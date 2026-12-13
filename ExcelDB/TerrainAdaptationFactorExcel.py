@@ -94,39 +94,74 @@ class TerrainAdaptationFactorExcel(object):
             return self._tab.String(o + self._tab.Pos)
         return None
 
-def TerrainAdaptationFactorExcelStart(builder): builder.StartObject(10)
+def TerrainAdaptationFactorExcelStart(builder):
+    builder.StartObject(10)
+
 def Start(builder):
-    return TerrainAdaptationFactorExcelStart(builder)
-def TerrainAdaptationFactorExcelAddTerrainAdaptationField(builder, terrainAdaptationField): builder.PrependInt32Slot(0, terrainAdaptationField, 0)
+    TerrainAdaptationFactorExcelStart(builder)
+
+def TerrainAdaptationFactorExcelAddTerrainAdaptationField(builder, terrainAdaptationField):
+    builder.PrependInt32Slot(0, terrainAdaptationField, 0)
+
 def AddTerrainAdaptationField(builder, terrainAdaptationField):
-    return TerrainAdaptationFactorExcelAddTerrainAdaptationField(builder, terrainAdaptationField)
-def TerrainAdaptationFactorExcelAddTerrainAdaptationStatField(builder, terrainAdaptationStatField): builder.PrependInt32Slot(1, terrainAdaptationStatField, 0)
+    TerrainAdaptationFactorExcelAddTerrainAdaptationField(builder, terrainAdaptationField)
+
+def TerrainAdaptationFactorExcelAddTerrainAdaptationStatField(builder, terrainAdaptationStatField):
+    builder.PrependInt32Slot(1, terrainAdaptationStatField, 0)
+
 def AddTerrainAdaptationStatField(builder, terrainAdaptationStatField):
-    return TerrainAdaptationFactorExcelAddTerrainAdaptationStatField(builder, terrainAdaptationStatField)
-def TerrainAdaptationFactorExcelAddShotFactorField(builder, shotFactorField): builder.PrependInt32Slot(2, shotFactorField, 0)
+    TerrainAdaptationFactorExcelAddTerrainAdaptationStatField(builder, terrainAdaptationStatField)
+
+def TerrainAdaptationFactorExcelAddShotFactorField(builder, shotFactorField):
+    builder.PrependInt32Slot(2, shotFactorField, 0)
+
 def AddShotFactorField(builder, shotFactorField):
-    return TerrainAdaptationFactorExcelAddShotFactorField(builder, shotFactorField)
-def TerrainAdaptationFactorExcelAddBlockFactorField(builder, blockFactorField): builder.PrependInt32Slot(3, blockFactorField, 0)
+    TerrainAdaptationFactorExcelAddShotFactorField(builder, shotFactorField)
+
+def TerrainAdaptationFactorExcelAddBlockFactorField(builder, blockFactorField):
+    builder.PrependInt32Slot(3, blockFactorField, 0)
+
 def AddBlockFactorField(builder, blockFactorField):
-    return TerrainAdaptationFactorExcelAddBlockFactorField(builder, blockFactorField)
-def TerrainAdaptationFactorExcelAddAccuracyFactorField(builder, accuracyFactorField): builder.PrependInt32Slot(4, accuracyFactorField, 0)
+    TerrainAdaptationFactorExcelAddBlockFactorField(builder, blockFactorField)
+
+def TerrainAdaptationFactorExcelAddAccuracyFactorField(builder, accuracyFactorField):
+    builder.PrependInt32Slot(4, accuracyFactorField, 0)
+
 def AddAccuracyFactorField(builder, accuracyFactorField):
-    return TerrainAdaptationFactorExcelAddAccuracyFactorField(builder, accuracyFactorField)
-def TerrainAdaptationFactorExcelAddDodgeFactorField(builder, dodgeFactorField): builder.PrependInt32Slot(5, dodgeFactorField, 0)
+    TerrainAdaptationFactorExcelAddAccuracyFactorField(builder, accuracyFactorField)
+
+def TerrainAdaptationFactorExcelAddDodgeFactorField(builder, dodgeFactorField):
+    builder.PrependInt32Slot(5, dodgeFactorField, 0)
+
 def AddDodgeFactorField(builder, dodgeFactorField):
-    return TerrainAdaptationFactorExcelAddDodgeFactorField(builder, dodgeFactorField)
-def TerrainAdaptationFactorExcelAddAttackPowerFactorField(builder, attackPowerFactorField): builder.PrependInt32Slot(6, attackPowerFactorField, 0)
+    TerrainAdaptationFactorExcelAddDodgeFactorField(builder, dodgeFactorField)
+
+def TerrainAdaptationFactorExcelAddAttackPowerFactorField(builder, attackPowerFactorField):
+    builder.PrependInt32Slot(6, attackPowerFactorField, 0)
+
 def AddAttackPowerFactorField(builder, attackPowerFactorField):
-    return TerrainAdaptationFactorExcelAddAttackPowerFactorField(builder, attackPowerFactorField)
-def TerrainAdaptationFactorExcelAddTerrainFactorDescription01Field(builder, terrainFactorDescription01Field): builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(terrainFactorDescription01Field), 0)
+    TerrainAdaptationFactorExcelAddAttackPowerFactorField(builder, attackPowerFactorField)
+
+def TerrainAdaptationFactorExcelAddTerrainFactorDescription01Field(builder, terrainFactorDescription01Field):
+    builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(terrainFactorDescription01Field), 0)
+
 def AddTerrainFactorDescription01Field(builder, terrainFactorDescription01Field):
-    return TerrainAdaptationFactorExcelAddTerrainFactorDescription01Field(builder, terrainFactorDescription01Field)
-def TerrainAdaptationFactorExcelAddTerrainFactorDescription02Field(builder, terrainFactorDescription02Field): builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(terrainFactorDescription02Field), 0)
+    TerrainAdaptationFactorExcelAddTerrainFactorDescription01Field(builder, terrainFactorDescription01Field)
+
+def TerrainAdaptationFactorExcelAddTerrainFactorDescription02Field(builder, terrainFactorDescription02Field):
+    builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(terrainFactorDescription02Field), 0)
+
 def AddTerrainFactorDescription02Field(builder, terrainFactorDescription02Field):
-    return TerrainAdaptationFactorExcelAddTerrainFactorDescription02Field(builder, terrainFactorDescription02Field)
-def TerrainAdaptationFactorExcelAddTerrainFactorDescription03Field(builder, terrainFactorDescription03Field): builder.PrependUOffsetTRelativeSlot(9, flatbuffers.number_types.UOffsetTFlags.py_type(terrainFactorDescription03Field), 0)
+    TerrainAdaptationFactorExcelAddTerrainFactorDescription02Field(builder, terrainFactorDescription02Field)
+
+def TerrainAdaptationFactorExcelAddTerrainFactorDescription03Field(builder, terrainFactorDescription03Field):
+    builder.PrependUOffsetTRelativeSlot(9, flatbuffers.number_types.UOffsetTFlags.py_type(terrainFactorDescription03Field), 0)
+
 def AddTerrainFactorDescription03Field(builder, terrainFactorDescription03Field):
-    return TerrainAdaptationFactorExcelAddTerrainFactorDescription03Field(builder, terrainFactorDescription03Field)
-def TerrainAdaptationFactorExcelEnd(builder): return builder.EndObject()
+    TerrainAdaptationFactorExcelAddTerrainFactorDescription03Field(builder, terrainFactorDescription03Field)
+
+def TerrainAdaptationFactorExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return TerrainAdaptationFactorExcelEnd(builder)

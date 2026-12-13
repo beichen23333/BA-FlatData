@@ -49,15 +49,26 @@ class CharacterAdaptationSeasonExcelTable(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         return o == 0
 
-def CharacterAdaptationSeasonExcelTableStart(builder): builder.StartObject(1)
+def CharacterAdaptationSeasonExcelTableStart(builder):
+    builder.StartObject(1)
+
 def Start(builder):
-    return CharacterAdaptationSeasonExcelTableStart(builder)
-def CharacterAdaptationSeasonExcelTableAddDataList(builder, dataList): builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+    CharacterAdaptationSeasonExcelTableStart(builder)
+
+def CharacterAdaptationSeasonExcelTableAddDataList(builder, dataList):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+
 def AddDataList(builder, dataList):
-    return CharacterAdaptationSeasonExcelTableAddDataList(builder, dataList)
-def CharacterAdaptationSeasonExcelTableStartDataListVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartDataListVector(builder, numElems):
+    CharacterAdaptationSeasonExcelTableAddDataList(builder, dataList)
+
+def CharacterAdaptationSeasonExcelTableStartDataListVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartDataListVector(builder, numElems: int) -> int:
     return CharacterAdaptationSeasonExcelTableStartDataListVector(builder, numElems)
-def CharacterAdaptationSeasonExcelTableEnd(builder): return builder.EndObject()
+
+def CharacterAdaptationSeasonExcelTableEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return CharacterAdaptationSeasonExcelTableEnd(builder)

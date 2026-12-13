@@ -391,144 +391,284 @@ class EventContentSeasonExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
-def EventContentSeasonExcelStart(builder): builder.StartObject(41)
+def EventContentSeasonExcelStart(builder):
+    builder.StartObject(41)
+
 def Start(builder):
-    return EventContentSeasonExcelStart(builder)
-def EventContentSeasonExcelAddEventContentIdField(builder, eventContentIdField): builder.PrependInt32Slot(0, eventContentIdField, 0)
+    EventContentSeasonExcelStart(builder)
+
+def EventContentSeasonExcelAddEventContentIdField(builder, eventContentIdField):
+    builder.PrependInt32Slot(0, eventContentIdField, 0)
+
 def AddEventContentIdField(builder, eventContentIdField):
-    return EventContentSeasonExcelAddEventContentIdField(builder, eventContentIdField)
-def EventContentSeasonExcelAddOriginalEventContentIdField(builder, originalEventContentIdField): builder.PrependInt32Slot(1, originalEventContentIdField, 0)
+    EventContentSeasonExcelAddEventContentIdField(builder, eventContentIdField)
+
+def EventContentSeasonExcelAddOriginalEventContentIdField(builder, originalEventContentIdField):
+    builder.PrependInt32Slot(1, originalEventContentIdField, 0)
+
 def AddOriginalEventContentIdField(builder, originalEventContentIdField):
-    return EventContentSeasonExcelAddOriginalEventContentIdField(builder, originalEventContentIdField)
-def EventContentSeasonExcelAddIsReturnField(builder, isReturnField): builder.PrependBoolSlot(2, isReturnField, 0)
+    EventContentSeasonExcelAddOriginalEventContentIdField(builder, originalEventContentIdField)
+
+def EventContentSeasonExcelAddIsReturnField(builder, isReturnField):
+    builder.PrependBoolSlot(2, isReturnField, 0)
+
 def AddIsReturnField(builder, isReturnField):
-    return EventContentSeasonExcelAddIsReturnField(builder, isReturnField)
-def EventContentSeasonExcelAddNameField(builder, nameField): builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(nameField), 0)
+    EventContentSeasonExcelAddIsReturnField(builder, isReturnField)
+
+def EventContentSeasonExcelAddNameField(builder, nameField):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(nameField), 0)
+
 def AddNameField(builder, nameField):
-    return EventContentSeasonExcelAddNameField(builder, nameField)
-def EventContentSeasonExcelAddEventContentTypeField(builder, eventContentTypeField): builder.PrependInt32Slot(4, eventContentTypeField, 0)
+    EventContentSeasonExcelAddNameField(builder, nameField)
+
+def EventContentSeasonExcelAddEventContentTypeField(builder, eventContentTypeField):
+    builder.PrependInt32Slot(4, eventContentTypeField, 0)
+
 def AddEventContentTypeField(builder, eventContentTypeField):
-    return EventContentSeasonExcelAddEventContentTypeField(builder, eventContentTypeField)
-def EventContentSeasonExcelAddOpenConditionContentField(builder, openConditionContentField): builder.PrependInt32Slot(5, openConditionContentField, 0)
+    EventContentSeasonExcelAddEventContentTypeField(builder, eventContentTypeField)
+
+def EventContentSeasonExcelAddOpenConditionContentField(builder, openConditionContentField):
+    builder.PrependInt32Slot(5, openConditionContentField, 0)
+
 def AddOpenConditionContentField(builder, openConditionContentField):
-    return EventContentSeasonExcelAddOpenConditionContentField(builder, openConditionContentField)
-def EventContentSeasonExcelAddEventCampaignStageIdField(builder, eventCampaignStageIdField): builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(eventCampaignStageIdField), 0)
+    EventContentSeasonExcelAddOpenConditionContentField(builder, openConditionContentField)
+
+def EventContentSeasonExcelAddEventCampaignStageIdField(builder, eventCampaignStageIdField):
+    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(eventCampaignStageIdField), 0)
+
 def AddEventCampaignStageIdField(builder, eventCampaignStageIdField):
-    return EventContentSeasonExcelAddEventCampaignStageIdField(builder, eventCampaignStageIdField)
-def EventContentSeasonExcelStartEventCampaignStageIdFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartEventCampaignStageIdFieldVector(builder, numElems):
+    EventContentSeasonExcelAddEventCampaignStageIdField(builder, eventCampaignStageIdField)
+
+def EventContentSeasonExcelStartEventCampaignStageIdFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartEventCampaignStageIdFieldVector(builder, numElems: int) -> int:
     return EventContentSeasonExcelStartEventCampaignStageIdFieldVector(builder, numElems)
-def EventContentSeasonExcelAddScenarioModeIdField(builder, scenarioModeIdField): builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(scenarioModeIdField), 0)
+
+def EventContentSeasonExcelAddScenarioModeIdField(builder, scenarioModeIdField):
+    builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(scenarioModeIdField), 0)
+
 def AddScenarioModeIdField(builder, scenarioModeIdField):
-    return EventContentSeasonExcelAddScenarioModeIdField(builder, scenarioModeIdField)
-def EventContentSeasonExcelStartScenarioModeIdFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartScenarioModeIdFieldVector(builder, numElems):
+    EventContentSeasonExcelAddScenarioModeIdField(builder, scenarioModeIdField)
+
+def EventContentSeasonExcelStartScenarioModeIdFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartScenarioModeIdFieldVector(builder, numElems: int) -> int:
     return EventContentSeasonExcelStartScenarioModeIdFieldVector(builder, numElems)
-def EventContentSeasonExcelAddScenarioGroupIdField(builder, scenarioGroupIdField): builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(scenarioGroupIdField), 0)
+
+def EventContentSeasonExcelAddScenarioGroupIdField(builder, scenarioGroupIdField):
+    builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(scenarioGroupIdField), 0)
+
 def AddScenarioGroupIdField(builder, scenarioGroupIdField):
-    return EventContentSeasonExcelAddScenarioGroupIdField(builder, scenarioGroupIdField)
-def EventContentSeasonExcelStartScenarioGroupIdFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartScenarioGroupIdFieldVector(builder, numElems):
+    EventContentSeasonExcelAddScenarioGroupIdField(builder, scenarioGroupIdField)
+
+def EventContentSeasonExcelStartScenarioGroupIdFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartScenarioGroupIdFieldVector(builder, numElems: int) -> int:
     return EventContentSeasonExcelStartScenarioGroupIdFieldVector(builder, numElems)
-def EventContentSeasonExcelAddEventDisplayField(builder, eventDisplayField): builder.PrependBoolSlot(9, eventDisplayField, 0)
+
+def EventContentSeasonExcelAddEventDisplayField(builder, eventDisplayField):
+    builder.PrependBoolSlot(9, eventDisplayField, 0)
+
 def AddEventDisplayField(builder, eventDisplayField):
-    return EventContentSeasonExcelAddEventDisplayField(builder, eventDisplayField)
-def EventContentSeasonExcelAddIconOrderField(builder, iconOrderField): builder.PrependInt32Slot(10, iconOrderField, 0)
+    EventContentSeasonExcelAddEventDisplayField(builder, eventDisplayField)
+
+def EventContentSeasonExcelAddIconOrderField(builder, iconOrderField):
+    builder.PrependInt32Slot(10, iconOrderField, 0)
+
 def AddIconOrderField(builder, iconOrderField):
-    return EventContentSeasonExcelAddIconOrderField(builder, iconOrderField)
-def EventContentSeasonExcelAddSubEventTypeField(builder, subEventTypeField): builder.PrependInt32Slot(11, subEventTypeField, 0)
+    EventContentSeasonExcelAddIconOrderField(builder, iconOrderField)
+
+def EventContentSeasonExcelAddSubEventTypeField(builder, subEventTypeField):
+    builder.PrependInt32Slot(11, subEventTypeField, 0)
+
 def AddSubEventTypeField(builder, subEventTypeField):
-    return EventContentSeasonExcelAddSubEventTypeField(builder, subEventTypeField)
-def EventContentSeasonExcelAddSubEventField(builder, subEventField): builder.PrependBoolSlot(12, subEventField, 0)
+    EventContentSeasonExcelAddSubEventTypeField(builder, subEventTypeField)
+
+def EventContentSeasonExcelAddSubEventField(builder, subEventField):
+    builder.PrependBoolSlot(12, subEventField, 0)
+
 def AddSubEventField(builder, subEventField):
-    return EventContentSeasonExcelAddSubEventField(builder, subEventField)
-def EventContentSeasonExcelAddEventItemIdField(builder, eventItemIdField): builder.PrependInt32Slot(13, eventItemIdField, 0)
+    EventContentSeasonExcelAddSubEventField(builder, subEventField)
+
+def EventContentSeasonExcelAddEventItemIdField(builder, eventItemIdField):
+    builder.PrependInt32Slot(13, eventItemIdField, 0)
+
 def AddEventItemIdField(builder, eventItemIdField):
-    return EventContentSeasonExcelAddEventItemIdField(builder, eventItemIdField)
-def EventContentSeasonExcelAddMainEventIdField(builder, mainEventIdField): builder.PrependInt32Slot(14, mainEventIdField, 0)
+    EventContentSeasonExcelAddEventItemIdField(builder, eventItemIdField)
+
+def EventContentSeasonExcelAddMainEventIdField(builder, mainEventIdField):
+    builder.PrependInt32Slot(14, mainEventIdField, 0)
+
 def AddMainEventIdField(builder, mainEventIdField):
-    return EventContentSeasonExcelAddMainEventIdField(builder, mainEventIdField)
-def EventContentSeasonExcelAddEventChangeOpenConditionField(builder, eventChangeOpenConditionField): builder.PrependInt32Slot(15, eventChangeOpenConditionField, 0)
+    EventContentSeasonExcelAddMainEventIdField(builder, mainEventIdField)
+
+def EventContentSeasonExcelAddEventChangeOpenConditionField(builder, eventChangeOpenConditionField):
+    builder.PrependInt32Slot(15, eventChangeOpenConditionField, 0)
+
 def AddEventChangeOpenConditionField(builder, eventChangeOpenConditionField):
-    return EventContentSeasonExcelAddEventChangeOpenConditionField(builder, eventChangeOpenConditionField)
-def EventContentSeasonExcelAddBeforehandExposedTimeField(builder, beforehandExposedTimeField): builder.PrependUOffsetTRelativeSlot(16, flatbuffers.number_types.UOffsetTFlags.py_type(beforehandExposedTimeField), 0)
+    EventContentSeasonExcelAddEventChangeOpenConditionField(builder, eventChangeOpenConditionField)
+
+def EventContentSeasonExcelAddBeforehandExposedTimeField(builder, beforehandExposedTimeField):
+    builder.PrependUOffsetTRelativeSlot(16, flatbuffers.number_types.UOffsetTFlags.py_type(beforehandExposedTimeField), 0)
+
 def AddBeforehandExposedTimeField(builder, beforehandExposedTimeField):
-    return EventContentSeasonExcelAddBeforehandExposedTimeField(builder, beforehandExposedTimeField)
-def EventContentSeasonExcelAddEventContentOpenTimeField(builder, eventContentOpenTimeField): builder.PrependUOffsetTRelativeSlot(17, flatbuffers.number_types.UOffsetTFlags.py_type(eventContentOpenTimeField), 0)
+    EventContentSeasonExcelAddBeforehandExposedTimeField(builder, beforehandExposedTimeField)
+
+def EventContentSeasonExcelAddEventContentOpenTimeField(builder, eventContentOpenTimeField):
+    builder.PrependUOffsetTRelativeSlot(17, flatbuffers.number_types.UOffsetTFlags.py_type(eventContentOpenTimeField), 0)
+
 def AddEventContentOpenTimeField(builder, eventContentOpenTimeField):
-    return EventContentSeasonExcelAddEventContentOpenTimeField(builder, eventContentOpenTimeField)
-def EventContentSeasonExcelAddEventContentCloseNoteTimeField(builder, eventContentCloseNoteTimeField): builder.PrependUOffsetTRelativeSlot(18, flatbuffers.number_types.UOffsetTFlags.py_type(eventContentCloseNoteTimeField), 0)
+    EventContentSeasonExcelAddEventContentOpenTimeField(builder, eventContentOpenTimeField)
+
+def EventContentSeasonExcelAddEventContentCloseNoteTimeField(builder, eventContentCloseNoteTimeField):
+    builder.PrependUOffsetTRelativeSlot(18, flatbuffers.number_types.UOffsetTFlags.py_type(eventContentCloseNoteTimeField), 0)
+
 def AddEventContentCloseNoteTimeField(builder, eventContentCloseNoteTimeField):
-    return EventContentSeasonExcelAddEventContentCloseNoteTimeField(builder, eventContentCloseNoteTimeField)
-def EventContentSeasonExcelAddEventContentCloseTimeField(builder, eventContentCloseTimeField): builder.PrependUOffsetTRelativeSlot(19, flatbuffers.number_types.UOffsetTFlags.py_type(eventContentCloseTimeField), 0)
+    EventContentSeasonExcelAddEventContentCloseNoteTimeField(builder, eventContentCloseNoteTimeField)
+
+def EventContentSeasonExcelAddEventContentCloseTimeField(builder, eventContentCloseTimeField):
+    builder.PrependUOffsetTRelativeSlot(19, flatbuffers.number_types.UOffsetTFlags.py_type(eventContentCloseTimeField), 0)
+
 def AddEventContentCloseTimeField(builder, eventContentCloseTimeField):
-    return EventContentSeasonExcelAddEventContentCloseTimeField(builder, eventContentCloseTimeField)
-def EventContentSeasonExcelAddExtensionTimeField(builder, extensionTimeField): builder.PrependUOffsetTRelativeSlot(20, flatbuffers.number_types.UOffsetTFlags.py_type(extensionTimeField), 0)
+    EventContentSeasonExcelAddEventContentCloseTimeField(builder, eventContentCloseTimeField)
+
+def EventContentSeasonExcelAddExtensionTimeField(builder, extensionTimeField):
+    builder.PrependUOffsetTRelativeSlot(20, flatbuffers.number_types.UOffsetTFlags.py_type(extensionTimeField), 0)
+
 def AddExtensionTimeField(builder, extensionTimeField):
-    return EventContentSeasonExcelAddExtensionTimeField(builder, extensionTimeField)
-def EventContentSeasonExcelAddMainIconParcelPathField(builder, mainIconParcelPathField): builder.PrependUOffsetTRelativeSlot(21, flatbuffers.number_types.UOffsetTFlags.py_type(mainIconParcelPathField), 0)
+    EventContentSeasonExcelAddExtensionTimeField(builder, extensionTimeField)
+
+def EventContentSeasonExcelAddMainIconParcelPathField(builder, mainIconParcelPathField):
+    builder.PrependUOffsetTRelativeSlot(21, flatbuffers.number_types.UOffsetTFlags.py_type(mainIconParcelPathField), 0)
+
 def AddMainIconParcelPathField(builder, mainIconParcelPathField):
-    return EventContentSeasonExcelAddMainIconParcelPathField(builder, mainIconParcelPathField)
-def EventContentSeasonExcelAddSubIconParcelPathField(builder, subIconParcelPathField): builder.PrependUOffsetTRelativeSlot(22, flatbuffers.number_types.UOffsetTFlags.py_type(subIconParcelPathField), 0)
+    EventContentSeasonExcelAddMainIconParcelPathField(builder, mainIconParcelPathField)
+
+def EventContentSeasonExcelAddSubIconParcelPathField(builder, subIconParcelPathField):
+    builder.PrependUOffsetTRelativeSlot(22, flatbuffers.number_types.UOffsetTFlags.py_type(subIconParcelPathField), 0)
+
 def AddSubIconParcelPathField(builder, subIconParcelPathField):
-    return EventContentSeasonExcelAddSubIconParcelPathField(builder, subIconParcelPathField)
-def EventContentSeasonExcelAddBeforehandBgImagePathField(builder, beforehandBgImagePathField): builder.PrependUOffsetTRelativeSlot(23, flatbuffers.number_types.UOffsetTFlags.py_type(beforehandBgImagePathField), 0)
+    EventContentSeasonExcelAddSubIconParcelPathField(builder, subIconParcelPathField)
+
+def EventContentSeasonExcelAddBeforehandBgImagePathField(builder, beforehandBgImagePathField):
+    builder.PrependUOffsetTRelativeSlot(23, flatbuffers.number_types.UOffsetTFlags.py_type(beforehandBgImagePathField), 0)
+
 def AddBeforehandBgImagePathField(builder, beforehandBgImagePathField):
-    return EventContentSeasonExcelAddBeforehandBgImagePathField(builder, beforehandBgImagePathField)
-def EventContentSeasonExcelAddMinigamePrologScenarioGroupIdField(builder, minigamePrologScenarioGroupIdField): builder.PrependInt32Slot(24, minigamePrologScenarioGroupIdField, 0)
+    EventContentSeasonExcelAddBeforehandBgImagePathField(builder, beforehandBgImagePathField)
+
+def EventContentSeasonExcelAddMinigamePrologScenarioGroupIdField(builder, minigamePrologScenarioGroupIdField):
+    builder.PrependInt32Slot(24, minigamePrologScenarioGroupIdField, 0)
+
 def AddMinigamePrologScenarioGroupIdField(builder, minigamePrologScenarioGroupIdField):
-    return EventContentSeasonExcelAddMinigamePrologScenarioGroupIdField(builder, minigamePrologScenarioGroupIdField)
-def EventContentSeasonExcelAddBeforehandScenarioGroupIdField(builder, beforehandScenarioGroupIdField): builder.PrependUOffsetTRelativeSlot(25, flatbuffers.number_types.UOffsetTFlags.py_type(beforehandScenarioGroupIdField), 0)
+    EventContentSeasonExcelAddMinigamePrologScenarioGroupIdField(builder, minigamePrologScenarioGroupIdField)
+
+def EventContentSeasonExcelAddBeforehandScenarioGroupIdField(builder, beforehandScenarioGroupIdField):
+    builder.PrependUOffsetTRelativeSlot(25, flatbuffers.number_types.UOffsetTFlags.py_type(beforehandScenarioGroupIdField), 0)
+
 def AddBeforehandScenarioGroupIdField(builder, beforehandScenarioGroupIdField):
-    return EventContentSeasonExcelAddBeforehandScenarioGroupIdField(builder, beforehandScenarioGroupIdField)
-def EventContentSeasonExcelStartBeforehandScenarioGroupIdFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartBeforehandScenarioGroupIdFieldVector(builder, numElems):
+    EventContentSeasonExcelAddBeforehandScenarioGroupIdField(builder, beforehandScenarioGroupIdField)
+
+def EventContentSeasonExcelStartBeforehandScenarioGroupIdFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartBeforehandScenarioGroupIdFieldVector(builder, numElems: int) -> int:
     return EventContentSeasonExcelStartBeforehandScenarioGroupIdFieldVector(builder, numElems)
-def EventContentSeasonExcelAddMainBannerImagePathField(builder, mainBannerImagePathField): builder.PrependUOffsetTRelativeSlot(26, flatbuffers.number_types.UOffsetTFlags.py_type(mainBannerImagePathField), 0)
+
+def EventContentSeasonExcelAddMainBannerImagePathField(builder, mainBannerImagePathField):
+    builder.PrependUOffsetTRelativeSlot(26, flatbuffers.number_types.UOffsetTFlags.py_type(mainBannerImagePathField), 0)
+
 def AddMainBannerImagePathField(builder, mainBannerImagePathField):
-    return EventContentSeasonExcelAddMainBannerImagePathField(builder, mainBannerImagePathField)
-def EventContentSeasonExcelAddMainBgImagePathField(builder, mainBgImagePathField): builder.PrependUOffsetTRelativeSlot(27, flatbuffers.number_types.UOffsetTFlags.py_type(mainBgImagePathField), 0)
+    EventContentSeasonExcelAddMainBannerImagePathField(builder, mainBannerImagePathField)
+
+def EventContentSeasonExcelAddMainBgImagePathField(builder, mainBgImagePathField):
+    builder.PrependUOffsetTRelativeSlot(27, flatbuffers.number_types.UOffsetTFlags.py_type(mainBgImagePathField), 0)
+
 def AddMainBgImagePathField(builder, mainBgImagePathField):
-    return EventContentSeasonExcelAddMainBgImagePathField(builder, mainBgImagePathField)
-def EventContentSeasonExcelAddShiftTriggerStageIdField(builder, shiftTriggerStageIdField): builder.PrependInt32Slot(28, shiftTriggerStageIdField, 0)
+    EventContentSeasonExcelAddMainBgImagePathField(builder, mainBgImagePathField)
+
+def EventContentSeasonExcelAddShiftTriggerStageIdField(builder, shiftTriggerStageIdField):
+    builder.PrependInt32Slot(28, shiftTriggerStageIdField, 0)
+
 def AddShiftTriggerStageIdField(builder, shiftTriggerStageIdField):
-    return EventContentSeasonExcelAddShiftTriggerStageIdField(builder, shiftTriggerStageIdField)
-def EventContentSeasonExcelAddShiftMainBgImagePathField(builder, shiftMainBgImagePathField): builder.PrependUOffsetTRelativeSlot(29, flatbuffers.number_types.UOffsetTFlags.py_type(shiftMainBgImagePathField), 0)
+    EventContentSeasonExcelAddShiftTriggerStageIdField(builder, shiftTriggerStageIdField)
+
+def EventContentSeasonExcelAddShiftMainBgImagePathField(builder, shiftMainBgImagePathField):
+    builder.PrependUOffsetTRelativeSlot(29, flatbuffers.number_types.UOffsetTFlags.py_type(shiftMainBgImagePathField), 0)
+
 def AddShiftMainBgImagePathField(builder, shiftMainBgImagePathField):
-    return EventContentSeasonExcelAddShiftMainBgImagePathField(builder, shiftMainBgImagePathField)
-def EventContentSeasonExcelAddMinigameLobbyPrefabNameField(builder, minigameLobbyPrefabNameField): builder.PrependUOffsetTRelativeSlot(30, flatbuffers.number_types.UOffsetTFlags.py_type(minigameLobbyPrefabNameField), 0)
+    EventContentSeasonExcelAddShiftMainBgImagePathField(builder, shiftMainBgImagePathField)
+
+def EventContentSeasonExcelAddMinigameLobbyPrefabNameField(builder, minigameLobbyPrefabNameField):
+    builder.PrependUOffsetTRelativeSlot(30, flatbuffers.number_types.UOffsetTFlags.py_type(minigameLobbyPrefabNameField), 0)
+
 def AddMinigameLobbyPrefabNameField(builder, minigameLobbyPrefabNameField):
-    return EventContentSeasonExcelAddMinigameLobbyPrefabNameField(builder, minigameLobbyPrefabNameField)
-def EventContentSeasonExcelAddMinigameVictoryPrefabNameField(builder, minigameVictoryPrefabNameField): builder.PrependUOffsetTRelativeSlot(31, flatbuffers.number_types.UOffsetTFlags.py_type(minigameVictoryPrefabNameField), 0)
+    EventContentSeasonExcelAddMinigameLobbyPrefabNameField(builder, minigameLobbyPrefabNameField)
+
+def EventContentSeasonExcelAddMinigameVictoryPrefabNameField(builder, minigameVictoryPrefabNameField):
+    builder.PrependUOffsetTRelativeSlot(31, flatbuffers.number_types.UOffsetTFlags.py_type(minigameVictoryPrefabNameField), 0)
+
 def AddMinigameVictoryPrefabNameField(builder, minigameVictoryPrefabNameField):
-    return EventContentSeasonExcelAddMinigameVictoryPrefabNameField(builder, minigameVictoryPrefabNameField)
-def EventContentSeasonExcelAddMinigameMissionBgPrefabNameField(builder, minigameMissionBgPrefabNameField): builder.PrependUOffsetTRelativeSlot(32, flatbuffers.number_types.UOffsetTFlags.py_type(minigameMissionBgPrefabNameField), 0)
+    EventContentSeasonExcelAddMinigameVictoryPrefabNameField(builder, minigameVictoryPrefabNameField)
+
+def EventContentSeasonExcelAddMinigameMissionBgPrefabNameField(builder, minigameMissionBgPrefabNameField):
+    builder.PrependUOffsetTRelativeSlot(32, flatbuffers.number_types.UOffsetTFlags.py_type(minigameMissionBgPrefabNameField), 0)
+
 def AddMinigameMissionBgPrefabNameField(builder, minigameMissionBgPrefabNameField):
-    return EventContentSeasonExcelAddMinigameMissionBgPrefabNameField(builder, minigameMissionBgPrefabNameField)
-def EventContentSeasonExcelAddMinigameMissionBgImagePathField(builder, minigameMissionBgImagePathField): builder.PrependUOffsetTRelativeSlot(33, flatbuffers.number_types.UOffsetTFlags.py_type(minigameMissionBgImagePathField), 0)
+    EventContentSeasonExcelAddMinigameMissionBgPrefabNameField(builder, minigameMissionBgPrefabNameField)
+
+def EventContentSeasonExcelAddMinigameMissionBgImagePathField(builder, minigameMissionBgImagePathField):
+    builder.PrependUOffsetTRelativeSlot(33, flatbuffers.number_types.UOffsetTFlags.py_type(minigameMissionBgImagePathField), 0)
+
 def AddMinigameMissionBgImagePathField(builder, minigameMissionBgImagePathField):
-    return EventContentSeasonExcelAddMinigameMissionBgImagePathField(builder, minigameMissionBgImagePathField)
-def EventContentSeasonExcelAddCardBgImagePathField(builder, cardBgImagePathField): builder.PrependUOffsetTRelativeSlot(34, flatbuffers.number_types.UOffsetTFlags.py_type(cardBgImagePathField), 0)
+    EventContentSeasonExcelAddMinigameMissionBgImagePathField(builder, minigameMissionBgImagePathField)
+
+def EventContentSeasonExcelAddCardBgImagePathField(builder, cardBgImagePathField):
+    builder.PrependUOffsetTRelativeSlot(34, flatbuffers.number_types.UOffsetTFlags.py_type(cardBgImagePathField), 0)
+
 def AddCardBgImagePathField(builder, cardBgImagePathField):
-    return EventContentSeasonExcelAddCardBgImagePathField(builder, cardBgImagePathField)
-def EventContentSeasonExcelAddEventAssistField(builder, eventAssistField): builder.PrependBoolSlot(35, eventAssistField, 0)
+    EventContentSeasonExcelAddCardBgImagePathField(builder, cardBgImagePathField)
+
+def EventContentSeasonExcelAddEventAssistField(builder, eventAssistField):
+    builder.PrependBoolSlot(35, eventAssistField, 0)
+
 def AddEventAssistField(builder, eventAssistField):
-    return EventContentSeasonExcelAddEventAssistField(builder, eventAssistField)
-def EventContentSeasonExcelAddEventContentReleaseTypeField(builder, eventContentReleaseTypeField): builder.PrependInt32Slot(36, eventContentReleaseTypeField, 0)
+    EventContentSeasonExcelAddEventAssistField(builder, eventAssistField)
+
+def EventContentSeasonExcelAddEventContentReleaseTypeField(builder, eventContentReleaseTypeField):
+    builder.PrependInt32Slot(36, eventContentReleaseTypeField, 0)
+
 def AddEventContentReleaseTypeField(builder, eventContentReleaseTypeField):
-    return EventContentSeasonExcelAddEventContentReleaseTypeField(builder, eventContentReleaseTypeField)
-def EventContentSeasonExcelAddEventContentStageRewardIdPermanentField(builder, eventContentStageRewardIdPermanentField): builder.PrependInt32Slot(37, eventContentStageRewardIdPermanentField, 0)
+    EventContentSeasonExcelAddEventContentReleaseTypeField(builder, eventContentReleaseTypeField)
+
+def EventContentSeasonExcelAddEventContentStageRewardIdPermanentField(builder, eventContentStageRewardIdPermanentField):
+    builder.PrependInt32Slot(37, eventContentStageRewardIdPermanentField, 0)
+
 def AddEventContentStageRewardIdPermanentField(builder, eventContentStageRewardIdPermanentField):
-    return EventContentSeasonExcelAddEventContentStageRewardIdPermanentField(builder, eventContentStageRewardIdPermanentField)
-def EventContentSeasonExcelAddRewardTagPermanentField(builder, rewardTagPermanentField): builder.PrependFloat32Slot(38, rewardTagPermanentField, 0.0)
+    EventContentSeasonExcelAddEventContentStageRewardIdPermanentField(builder, eventContentStageRewardIdPermanentField)
+
+def EventContentSeasonExcelAddRewardTagPermanentField(builder, rewardTagPermanentField):
+    builder.PrependFloat32Slot(38, rewardTagPermanentField, 0.0)
+
 def AddRewardTagPermanentField(builder, rewardTagPermanentField):
-    return EventContentSeasonExcelAddRewardTagPermanentField(builder, rewardTagPermanentField)
-def EventContentSeasonExcelAddMiniEventShortCutScenarioModeIdField(builder, miniEventShortCutScenarioModeIdField): builder.PrependInt32Slot(39, miniEventShortCutScenarioModeIdField, 0)
+    EventContentSeasonExcelAddRewardTagPermanentField(builder, rewardTagPermanentField)
+
+def EventContentSeasonExcelAddMiniEventShortCutScenarioModeIdField(builder, miniEventShortCutScenarioModeIdField):
+    builder.PrependInt32Slot(39, miniEventShortCutScenarioModeIdField, 0)
+
 def AddMiniEventShortCutScenarioModeIdField(builder, miniEventShortCutScenarioModeIdField):
-    return EventContentSeasonExcelAddMiniEventShortCutScenarioModeIdField(builder, miniEventShortCutScenarioModeIdField)
-def EventContentSeasonExcelAddScenarioContentCollectionGroupIdField(builder, scenarioContentCollectionGroupIdField): builder.PrependInt32Slot(40, scenarioContentCollectionGroupIdField, 0)
+    EventContentSeasonExcelAddMiniEventShortCutScenarioModeIdField(builder, miniEventShortCutScenarioModeIdField)
+
+def EventContentSeasonExcelAddScenarioContentCollectionGroupIdField(builder, scenarioContentCollectionGroupIdField):
+    builder.PrependInt32Slot(40, scenarioContentCollectionGroupIdField, 0)
+
 def AddScenarioContentCollectionGroupIdField(builder, scenarioContentCollectionGroupIdField):
-    return EventContentSeasonExcelAddScenarioContentCollectionGroupIdField(builder, scenarioContentCollectionGroupIdField)
-def EventContentSeasonExcelEnd(builder): return builder.EndObject()
+    EventContentSeasonExcelAddScenarioContentCollectionGroupIdField(builder, scenarioContentCollectionGroupIdField)
+
+def EventContentSeasonExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return EventContentSeasonExcelEnd(builder)

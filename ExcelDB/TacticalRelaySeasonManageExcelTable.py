@@ -49,15 +49,26 @@ class TacticalRelaySeasonManageExcelTable(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         return o == 0
 
-def TacticalRelaySeasonManageExcelTableStart(builder): builder.StartObject(1)
+def TacticalRelaySeasonManageExcelTableStart(builder):
+    builder.StartObject(1)
+
 def Start(builder):
-    return TacticalRelaySeasonManageExcelTableStart(builder)
-def TacticalRelaySeasonManageExcelTableAddDataList(builder, dataList): builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+    TacticalRelaySeasonManageExcelTableStart(builder)
+
+def TacticalRelaySeasonManageExcelTableAddDataList(builder, dataList):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+
 def AddDataList(builder, dataList):
-    return TacticalRelaySeasonManageExcelTableAddDataList(builder, dataList)
-def TacticalRelaySeasonManageExcelTableStartDataListVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartDataListVector(builder, numElems):
+    TacticalRelaySeasonManageExcelTableAddDataList(builder, dataList)
+
+def TacticalRelaySeasonManageExcelTableStartDataListVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartDataListVector(builder, numElems: int) -> int:
     return TacticalRelaySeasonManageExcelTableStartDataListVector(builder, numElems)
-def TacticalRelaySeasonManageExcelTableEnd(builder): return builder.EndObject()
+
+def TacticalRelaySeasonManageExcelTableEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return TacticalRelaySeasonManageExcelTableEnd(builder)

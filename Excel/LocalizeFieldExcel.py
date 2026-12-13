@@ -45,18 +45,32 @@ class LocalizeFieldExcel(object):
             return self._tab.String(o + self._tab.Pos)
         return None
 
-def LocalizeFieldExcelStart(builder): builder.StartObject(3)
+def LocalizeFieldExcelStart(builder):
+    builder.StartObject(3)
+
 def Start(builder):
-    return LocalizeFieldExcelStart(builder)
-def LocalizeFieldExcelAddKeyField(builder, keyField): builder.PrependUint32Slot(0, keyField, 0)
+    LocalizeFieldExcelStart(builder)
+
+def LocalizeFieldExcelAddKeyField(builder, keyField):
+    builder.PrependUint32Slot(0, keyField, 0)
+
 def AddKeyField(builder, keyField):
-    return LocalizeFieldExcelAddKeyField(builder, keyField)
-def LocalizeFieldExcelAddKrField(builder, krField): builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(krField), 0)
+    LocalizeFieldExcelAddKeyField(builder, keyField)
+
+def LocalizeFieldExcelAddKrField(builder, krField):
+    builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(krField), 0)
+
 def AddKrField(builder, krField):
-    return LocalizeFieldExcelAddKrField(builder, krField)
-def LocalizeFieldExcelAddJpField(builder, jpField): builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(jpField), 0)
+    LocalizeFieldExcelAddKrField(builder, krField)
+
+def LocalizeFieldExcelAddJpField(builder, jpField):
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(jpField), 0)
+
 def AddJpField(builder, jpField):
-    return LocalizeFieldExcelAddJpField(builder, jpField)
-def LocalizeFieldExcelEnd(builder): return builder.EndObject()
+    LocalizeFieldExcelAddJpField(builder, jpField)
+
+def LocalizeFieldExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return LocalizeFieldExcelEnd(builder)

@@ -140,42 +140,80 @@ class ShopRecruitMileageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         return o == 0
 
-def ShopRecruitMileageExcelStart(builder): builder.StartObject(8)
+def ShopRecruitMileageExcelStart(builder):
+    builder.StartObject(8)
+
 def Start(builder):
-    return ShopRecruitMileageExcelStart(builder)
-def ShopRecruitMileageExcelAddIdField(builder, idField): builder.PrependInt32Slot(0, idField, 0)
+    ShopRecruitMileageExcelStart(builder)
+
+def ShopRecruitMileageExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(0, idField, 0)
+
 def AddIdField(builder, idField):
-    return ShopRecruitMileageExcelAddIdField(builder, idField)
-def ShopRecruitMileageExcelAddMileageGroupIdField(builder, mileageGroupIdField): builder.PrependInt32Slot(1, mileageGroupIdField, 0)
+    ShopRecruitMileageExcelAddIdField(builder, idField)
+
+def ShopRecruitMileageExcelAddMileageGroupIdField(builder, mileageGroupIdField):
+    builder.PrependInt32Slot(1, mileageGroupIdField, 0)
+
 def AddMileageGroupIdField(builder, mileageGroupIdField):
-    return ShopRecruitMileageExcelAddMileageGroupIdField(builder, mileageGroupIdField)
-def ShopRecruitMileageExcelAddMileageRewardGroupIdField(builder, mileageRewardGroupIdField): builder.PrependInt32Slot(2, mileageRewardGroupIdField, 0)
+    ShopRecruitMileageExcelAddMileageGroupIdField(builder, mileageGroupIdField)
+
+def ShopRecruitMileageExcelAddMileageRewardGroupIdField(builder, mileageRewardGroupIdField):
+    builder.PrependInt32Slot(2, mileageRewardGroupIdField, 0)
+
 def AddMileageRewardGroupIdField(builder, mileageRewardGroupIdField):
-    return ShopRecruitMileageExcelAddMileageRewardGroupIdField(builder, mileageRewardGroupIdField)
-def ShopRecruitMileageExcelAddIsLoopField(builder, isLoopField): builder.PrependBoolSlot(3, isLoopField, 0)
+    ShopRecruitMileageExcelAddMileageRewardGroupIdField(builder, mileageRewardGroupIdField)
+
+def ShopRecruitMileageExcelAddIsLoopField(builder, isLoopField):
+    builder.PrependBoolSlot(3, isLoopField, 0)
+
 def AddIsLoopField(builder, isLoopField):
-    return ShopRecruitMileageExcelAddIsLoopField(builder, isLoopField)
-def ShopRecruitMileageExcelAddRequiredRecruitAmountField(builder, requiredRecruitAmountField): builder.PrependInt32Slot(4, requiredRecruitAmountField, 0)
+    ShopRecruitMileageExcelAddIsLoopField(builder, isLoopField)
+
+def ShopRecruitMileageExcelAddRequiredRecruitAmountField(builder, requiredRecruitAmountField):
+    builder.PrependInt32Slot(4, requiredRecruitAmountField, 0)
+
 def AddRequiredRecruitAmountField(builder, requiredRecruitAmountField):
-    return ShopRecruitMileageExcelAddRequiredRecruitAmountField(builder, requiredRecruitAmountField)
-def ShopRecruitMileageExcelAddRewardParcelTypeField(builder, rewardParcelTypeField): builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(rewardParcelTypeField), 0)
+    ShopRecruitMileageExcelAddRequiredRecruitAmountField(builder, requiredRecruitAmountField)
+
+def ShopRecruitMileageExcelAddRewardParcelTypeField(builder, rewardParcelTypeField):
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(rewardParcelTypeField), 0)
+
 def AddRewardParcelTypeField(builder, rewardParcelTypeField):
-    return ShopRecruitMileageExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
-def ShopRecruitMileageExcelStartRewardParcelTypeFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartRewardParcelTypeFieldVector(builder, numElems):
+    ShopRecruitMileageExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
+
+def ShopRecruitMileageExcelStartRewardParcelTypeFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartRewardParcelTypeFieldVector(builder, numElems: int) -> int:
     return ShopRecruitMileageExcelStartRewardParcelTypeFieldVector(builder, numElems)
-def ShopRecruitMileageExcelAddRewardParcelIdField(builder, rewardParcelIdField): builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(rewardParcelIdField), 0)
+
+def ShopRecruitMileageExcelAddRewardParcelIdField(builder, rewardParcelIdField):
+    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(rewardParcelIdField), 0)
+
 def AddRewardParcelIdField(builder, rewardParcelIdField):
-    return ShopRecruitMileageExcelAddRewardParcelIdField(builder, rewardParcelIdField)
-def ShopRecruitMileageExcelStartRewardParcelIdFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartRewardParcelIdFieldVector(builder, numElems):
+    ShopRecruitMileageExcelAddRewardParcelIdField(builder, rewardParcelIdField)
+
+def ShopRecruitMileageExcelStartRewardParcelIdFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartRewardParcelIdFieldVector(builder, numElems: int) -> int:
     return ShopRecruitMileageExcelStartRewardParcelIdFieldVector(builder, numElems)
-def ShopRecruitMileageExcelAddRewardParcelAmountField(builder, rewardParcelAmountField): builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(rewardParcelAmountField), 0)
+
+def ShopRecruitMileageExcelAddRewardParcelAmountField(builder, rewardParcelAmountField):
+    builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(rewardParcelAmountField), 0)
+
 def AddRewardParcelAmountField(builder, rewardParcelAmountField):
-    return ShopRecruitMileageExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)
-def ShopRecruitMileageExcelStartRewardParcelAmountFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartRewardParcelAmountFieldVector(builder, numElems):
+    ShopRecruitMileageExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)
+
+def ShopRecruitMileageExcelStartRewardParcelAmountFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartRewardParcelAmountFieldVector(builder, numElems: int) -> int:
     return ShopRecruitMileageExcelStartRewardParcelAmountFieldVector(builder, numElems)
-def ShopRecruitMileageExcelEnd(builder): return builder.EndObject()
+
+def ShopRecruitMileageExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return ShopRecruitMileageExcelEnd(builder)

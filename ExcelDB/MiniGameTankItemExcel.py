@@ -86,30 +86,56 @@ class MiniGameTankItemExcel(object):
             return self._tab.String(o + self._tab.Pos)
         return None
 
-def MiniGameTankItemExcelStart(builder): builder.StartObject(6)
+def MiniGameTankItemExcelStart(builder):
+    builder.StartObject(6)
+
 def Start(builder):
-    return MiniGameTankItemExcelStart(builder)
-def MiniGameTankItemExcelAddEventContentIdField(builder, eventContentIdField): builder.PrependInt32Slot(0, eventContentIdField, 0)
+    MiniGameTankItemExcelStart(builder)
+
+def MiniGameTankItemExcelAddEventContentIdField(builder, eventContentIdField):
+    builder.PrependInt32Slot(0, eventContentIdField, 0)
+
 def AddEventContentIdField(builder, eventContentIdField):
-    return MiniGameTankItemExcelAddEventContentIdField(builder, eventContentIdField)
-def MiniGameTankItemExcelAddUniqueIdField(builder, uniqueIdField): builder.PrependInt32Slot(1, uniqueIdField, 0)
+    MiniGameTankItemExcelAddEventContentIdField(builder, eventContentIdField)
+
+def MiniGameTankItemExcelAddUniqueIdField(builder, uniqueIdField):
+    builder.PrependInt32Slot(1, uniqueIdField, 0)
+
 def AddUniqueIdField(builder, uniqueIdField):
-    return MiniGameTankItemExcelAddUniqueIdField(builder, uniqueIdField)
-def MiniGameTankItemExcelAddItemTypeField(builder, itemTypeField): builder.PrependInt32Slot(2, itemTypeField, 0)
+    MiniGameTankItemExcelAddUniqueIdField(builder, uniqueIdField)
+
+def MiniGameTankItemExcelAddItemTypeField(builder, itemTypeField):
+    builder.PrependInt32Slot(2, itemTypeField, 0)
+
 def AddItemTypeField(builder, itemTypeField):
-    return MiniGameTankItemExcelAddItemTypeField(builder, itemTypeField)
-def MiniGameTankItemExcelAddItemParameterField(builder, itemParameterField): builder.PrependInt32Slot(3, itemParameterField, 0)
+    MiniGameTankItemExcelAddItemTypeField(builder, itemTypeField)
+
+def MiniGameTankItemExcelAddItemParameterField(builder, itemParameterField):
+    builder.PrependInt32Slot(3, itemParameterField, 0)
+
 def AddItemParameterField(builder, itemParameterField):
-    return MiniGameTankItemExcelAddItemParameterField(builder, itemParameterField)
-def MiniGameTankItemExcelAddSpawnLaneField(builder, spawnLaneField): builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(spawnLaneField), 0)
+    MiniGameTankItemExcelAddItemParameterField(builder, itemParameterField)
+
+def MiniGameTankItemExcelAddSpawnLaneField(builder, spawnLaneField):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(spawnLaneField), 0)
+
 def AddSpawnLaneField(builder, spawnLaneField):
-    return MiniGameTankItemExcelAddSpawnLaneField(builder, spawnLaneField)
-def MiniGameTankItemExcelStartSpawnLaneFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartSpawnLaneFieldVector(builder, numElems):
+    MiniGameTankItemExcelAddSpawnLaneField(builder, spawnLaneField)
+
+def MiniGameTankItemExcelStartSpawnLaneFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartSpawnLaneFieldVector(builder, numElems: int) -> int:
     return MiniGameTankItemExcelStartSpawnLaneFieldVector(builder, numElems)
-def MiniGameTankItemExcelAddPrefabNameField(builder, prefabNameField): builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(prefabNameField), 0)
+
+def MiniGameTankItemExcelAddPrefabNameField(builder, prefabNameField):
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(prefabNameField), 0)
+
 def AddPrefabNameField(builder, prefabNameField):
-    return MiniGameTankItemExcelAddPrefabNameField(builder, prefabNameField)
-def MiniGameTankItemExcelEnd(builder): return builder.EndObject()
+    MiniGameTankItemExcelAddPrefabNameField(builder, prefabNameField)
+
+def MiniGameTankItemExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return MiniGameTankItemExcelEnd(builder)

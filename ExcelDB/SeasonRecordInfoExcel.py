@@ -94,39 +94,74 @@ class SeasonRecordInfoExcel(object):
             return self._tab.String(o + self._tab.Pos)
         return None
 
-def SeasonRecordInfoExcelStart(builder): builder.StartObject(10)
+def SeasonRecordInfoExcelStart(builder):
+    builder.StartObject(10)
+
 def Start(builder):
-    return SeasonRecordInfoExcelStart(builder)
-def SeasonRecordInfoExcelAddIdField(builder, idField): builder.PrependInt32Slot(0, idField, 0)
+    SeasonRecordInfoExcelStart(builder)
+
+def SeasonRecordInfoExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(0, idField, 0)
+
 def AddIdField(builder, idField):
-    return SeasonRecordInfoExcelAddIdField(builder, idField)
-def SeasonRecordInfoExcelAddTargetGroupField(builder, targetGroupField): builder.PrependInt32Slot(1, targetGroupField, 0)
+    SeasonRecordInfoExcelAddIdField(builder, idField)
+
+def SeasonRecordInfoExcelAddTargetGroupField(builder, targetGroupField):
+    builder.PrependInt32Slot(1, targetGroupField, 0)
+
 def AddTargetGroupField(builder, targetGroupField):
-    return SeasonRecordInfoExcelAddTargetGroupField(builder, targetGroupField)
-def SeasonRecordInfoExcelAddAccountLevelLimitField(builder, accountLevelLimitField): builder.PrependInt32Slot(2, accountLevelLimitField, 0)
+    SeasonRecordInfoExcelAddTargetGroupField(builder, targetGroupField)
+
+def SeasonRecordInfoExcelAddAccountLevelLimitField(builder, accountLevelLimitField):
+    builder.PrependInt32Slot(2, accountLevelLimitField, 0)
+
 def AddAccountLevelLimitField(builder, accountLevelLimitField):
-    return SeasonRecordInfoExcelAddAccountLevelLimitField(builder, accountLevelLimitField)
-def SeasonRecordInfoExcelAddTitleField(builder, titleField): builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(titleField), 0)
+    SeasonRecordInfoExcelAddAccountLevelLimitField(builder, accountLevelLimitField)
+
+def SeasonRecordInfoExcelAddTitleField(builder, titleField):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(titleField), 0)
+
 def AddTitleField(builder, titleField):
-    return SeasonRecordInfoExcelAddTitleField(builder, titleField)
-def SeasonRecordInfoExcelAddStartDateField(builder, startDateField): builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(startDateField), 0)
+    SeasonRecordInfoExcelAddTitleField(builder, titleField)
+
+def SeasonRecordInfoExcelAddStartDateField(builder, startDateField):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(startDateField), 0)
+
 def AddStartDateField(builder, startDateField):
-    return SeasonRecordInfoExcelAddStartDateField(builder, startDateField)
-def SeasonRecordInfoExcelAddEndDateField(builder, endDateField): builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(endDateField), 0)
+    SeasonRecordInfoExcelAddStartDateField(builder, startDateField)
+
+def SeasonRecordInfoExcelAddEndDateField(builder, endDateField):
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(endDateField), 0)
+
 def AddEndDateField(builder, endDateField):
-    return SeasonRecordInfoExcelAddEndDateField(builder, endDateField)
-def SeasonRecordInfoExcelAddBasicRewardIdField(builder, basicRewardIdField): builder.PrependInt32Slot(6, basicRewardIdField, 0)
+    SeasonRecordInfoExcelAddEndDateField(builder, endDateField)
+
+def SeasonRecordInfoExcelAddBasicRewardIdField(builder, basicRewardIdField):
+    builder.PrependInt32Slot(6, basicRewardIdField, 0)
+
 def AddBasicRewardIdField(builder, basicRewardIdField):
-    return SeasonRecordInfoExcelAddBasicRewardIdField(builder, basicRewardIdField)
-def SeasonRecordInfoExcelAddAccumulatedRewardIdField(builder, accumulatedRewardIdField): builder.PrependInt32Slot(7, accumulatedRewardIdField, 0)
+    SeasonRecordInfoExcelAddBasicRewardIdField(builder, basicRewardIdField)
+
+def SeasonRecordInfoExcelAddAccumulatedRewardIdField(builder, accumulatedRewardIdField):
+    builder.PrependInt32Slot(7, accumulatedRewardIdField, 0)
+
 def AddAccumulatedRewardIdField(builder, accumulatedRewardIdField):
-    return SeasonRecordInfoExcelAddAccumulatedRewardIdField(builder, accumulatedRewardIdField)
-def SeasonRecordInfoExcelAddSupplementCostField(builder, supplementCostField): builder.PrependInt32Slot(8, supplementCostField, 0)
+    SeasonRecordInfoExcelAddAccumulatedRewardIdField(builder, accumulatedRewardIdField)
+
+def SeasonRecordInfoExcelAddSupplementCostField(builder, supplementCostField):
+    builder.PrependInt32Slot(8, supplementCostField, 0)
+
 def AddSupplementCostField(builder, supplementCostField):
-    return SeasonRecordInfoExcelAddSupplementCostField(builder, supplementCostField)
-def SeasonRecordInfoExcelAddTitleImagePathField(builder, titleImagePathField): builder.PrependUOffsetTRelativeSlot(9, flatbuffers.number_types.UOffsetTFlags.py_type(titleImagePathField), 0)
+    SeasonRecordInfoExcelAddSupplementCostField(builder, supplementCostField)
+
+def SeasonRecordInfoExcelAddTitleImagePathField(builder, titleImagePathField):
+    builder.PrependUOffsetTRelativeSlot(9, flatbuffers.number_types.UOffsetTFlags.py_type(titleImagePathField), 0)
+
 def AddTitleImagePathField(builder, titleImagePathField):
-    return SeasonRecordInfoExcelAddTitleImagePathField(builder, titleImagePathField)
-def SeasonRecordInfoExcelEnd(builder): return builder.EndObject()
+    SeasonRecordInfoExcelAddTitleImagePathField(builder, titleImagePathField)
+
+def SeasonRecordInfoExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return SeasonRecordInfoExcelEnd(builder)

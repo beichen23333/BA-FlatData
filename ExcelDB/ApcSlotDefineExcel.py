@@ -279,96 +279,188 @@ class ApcSlotDefineExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
-def ApcSlotDefineExcelStart(builder): builder.StartObject(25)
+def ApcSlotDefineExcelStart(builder):
+    builder.StartObject(25)
+
 def Start(builder):
-    return ApcSlotDefineExcelStart(builder)
-def ApcSlotDefineExcelAddApcSlotDefineIdField(builder, apcSlotDefineIdField): builder.PrependInt32Slot(0, apcSlotDefineIdField, 0)
+    ApcSlotDefineExcelStart(builder)
+
+def ApcSlotDefineExcelAddApcSlotDefineIdField(builder, apcSlotDefineIdField):
+    builder.PrependInt32Slot(0, apcSlotDefineIdField, 0)
+
 def AddApcSlotDefineIdField(builder, apcSlotDefineIdField):
-    return ApcSlotDefineExcelAddApcSlotDefineIdField(builder, apcSlotDefineIdField)
-def ApcSlotDefineExcelAddApcSlotAmountField(builder, apcSlotAmountField): builder.PrependInt32Slot(1, apcSlotAmountField, 0)
+    ApcSlotDefineExcelAddApcSlotDefineIdField(builder, apcSlotDefineIdField)
+
+def ApcSlotDefineExcelAddApcSlotAmountField(builder, apcSlotAmountField):
+    builder.PrependInt32Slot(1, apcSlotAmountField, 0)
+
 def AddApcSlotAmountField(builder, apcSlotAmountField):
-    return ApcSlotDefineExcelAddApcSlotAmountField(builder, apcSlotAmountField)
-def ApcSlotDefineExcelAddApcSlotSquadType01Field(builder, apcSlotSquadType01Field): builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(apcSlotSquadType01Field), 0)
+    ApcSlotDefineExcelAddApcSlotAmountField(builder, apcSlotAmountField)
+
+def ApcSlotDefineExcelAddApcSlotSquadType01Field(builder, apcSlotSquadType01Field):
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(apcSlotSquadType01Field), 0)
+
 def AddApcSlotSquadType01Field(builder, apcSlotSquadType01Field):
-    return ApcSlotDefineExcelAddApcSlotSquadType01Field(builder, apcSlotSquadType01Field)
-def ApcSlotDefineExcelStartApcSlotSquadType01FieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartApcSlotSquadType01FieldVector(builder, numElems):
+    ApcSlotDefineExcelAddApcSlotSquadType01Field(builder, apcSlotSquadType01Field)
+
+def ApcSlotDefineExcelStartApcSlotSquadType01FieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartApcSlotSquadType01FieldVector(builder, numElems: int) -> int:
     return ApcSlotDefineExcelStartApcSlotSquadType01FieldVector(builder, numElems)
-def ApcSlotDefineExcelAddApcSlotStartCooltime01Field(builder, apcSlotStartCooltime01Field): builder.PrependInt32Slot(3, apcSlotStartCooltime01Field, 0)
+
+def ApcSlotDefineExcelAddApcSlotStartCooltime01Field(builder, apcSlotStartCooltime01Field):
+    builder.PrependInt32Slot(3, apcSlotStartCooltime01Field, 0)
+
 def AddApcSlotStartCooltime01Field(builder, apcSlotStartCooltime01Field):
-    return ApcSlotDefineExcelAddApcSlotStartCooltime01Field(builder, apcSlotStartCooltime01Field)
-def ApcSlotDefineExcelAddApcSlotCooltime01Field(builder, apcSlotCooltime01Field): builder.PrependInt32Slot(4, apcSlotCooltime01Field, 0)
+    ApcSlotDefineExcelAddApcSlotStartCooltime01Field(builder, apcSlotStartCooltime01Field)
+
+def ApcSlotDefineExcelAddApcSlotCooltime01Field(builder, apcSlotCooltime01Field):
+    builder.PrependInt32Slot(4, apcSlotCooltime01Field, 0)
+
 def AddApcSlotCooltime01Field(builder, apcSlotCooltime01Field):
-    return ApcSlotDefineExcelAddApcSlotCooltime01Field(builder, apcSlotCooltime01Field)
-def ApcSlotDefineExcelAddApcSlotSquadType02Field(builder, apcSlotSquadType02Field): builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(apcSlotSquadType02Field), 0)
+    ApcSlotDefineExcelAddApcSlotCooltime01Field(builder, apcSlotCooltime01Field)
+
+def ApcSlotDefineExcelAddApcSlotSquadType02Field(builder, apcSlotSquadType02Field):
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(apcSlotSquadType02Field), 0)
+
 def AddApcSlotSquadType02Field(builder, apcSlotSquadType02Field):
-    return ApcSlotDefineExcelAddApcSlotSquadType02Field(builder, apcSlotSquadType02Field)
-def ApcSlotDefineExcelStartApcSlotSquadType02FieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartApcSlotSquadType02FieldVector(builder, numElems):
+    ApcSlotDefineExcelAddApcSlotSquadType02Field(builder, apcSlotSquadType02Field)
+
+def ApcSlotDefineExcelStartApcSlotSquadType02FieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartApcSlotSquadType02FieldVector(builder, numElems: int) -> int:
     return ApcSlotDefineExcelStartApcSlotSquadType02FieldVector(builder, numElems)
-def ApcSlotDefineExcelAddApcSlotStartCooltime02Field(builder, apcSlotStartCooltime02Field): builder.PrependInt32Slot(6, apcSlotStartCooltime02Field, 0)
+
+def ApcSlotDefineExcelAddApcSlotStartCooltime02Field(builder, apcSlotStartCooltime02Field):
+    builder.PrependInt32Slot(6, apcSlotStartCooltime02Field, 0)
+
 def AddApcSlotStartCooltime02Field(builder, apcSlotStartCooltime02Field):
-    return ApcSlotDefineExcelAddApcSlotStartCooltime02Field(builder, apcSlotStartCooltime02Field)
-def ApcSlotDefineExcelAddApcSlotCooltime02Field(builder, apcSlotCooltime02Field): builder.PrependInt32Slot(7, apcSlotCooltime02Field, 0)
+    ApcSlotDefineExcelAddApcSlotStartCooltime02Field(builder, apcSlotStartCooltime02Field)
+
+def ApcSlotDefineExcelAddApcSlotCooltime02Field(builder, apcSlotCooltime02Field):
+    builder.PrependInt32Slot(7, apcSlotCooltime02Field, 0)
+
 def AddApcSlotCooltime02Field(builder, apcSlotCooltime02Field):
-    return ApcSlotDefineExcelAddApcSlotCooltime02Field(builder, apcSlotCooltime02Field)
-def ApcSlotDefineExcelAddApcSlotSquadType03Field(builder, apcSlotSquadType03Field): builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(apcSlotSquadType03Field), 0)
+    ApcSlotDefineExcelAddApcSlotCooltime02Field(builder, apcSlotCooltime02Field)
+
+def ApcSlotDefineExcelAddApcSlotSquadType03Field(builder, apcSlotSquadType03Field):
+    builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(apcSlotSquadType03Field), 0)
+
 def AddApcSlotSquadType03Field(builder, apcSlotSquadType03Field):
-    return ApcSlotDefineExcelAddApcSlotSquadType03Field(builder, apcSlotSquadType03Field)
-def ApcSlotDefineExcelStartApcSlotSquadType03FieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartApcSlotSquadType03FieldVector(builder, numElems):
+    ApcSlotDefineExcelAddApcSlotSquadType03Field(builder, apcSlotSquadType03Field)
+
+def ApcSlotDefineExcelStartApcSlotSquadType03FieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartApcSlotSquadType03FieldVector(builder, numElems: int) -> int:
     return ApcSlotDefineExcelStartApcSlotSquadType03FieldVector(builder, numElems)
-def ApcSlotDefineExcelAddApcSlotStartCooltime03Field(builder, apcSlotStartCooltime03Field): builder.PrependInt32Slot(9, apcSlotStartCooltime03Field, 0)
+
+def ApcSlotDefineExcelAddApcSlotStartCooltime03Field(builder, apcSlotStartCooltime03Field):
+    builder.PrependInt32Slot(9, apcSlotStartCooltime03Field, 0)
+
 def AddApcSlotStartCooltime03Field(builder, apcSlotStartCooltime03Field):
-    return ApcSlotDefineExcelAddApcSlotStartCooltime03Field(builder, apcSlotStartCooltime03Field)
-def ApcSlotDefineExcelAddApcSlotCooltime03Field(builder, apcSlotCooltime03Field): builder.PrependInt32Slot(10, apcSlotCooltime03Field, 0)
+    ApcSlotDefineExcelAddApcSlotStartCooltime03Field(builder, apcSlotStartCooltime03Field)
+
+def ApcSlotDefineExcelAddApcSlotCooltime03Field(builder, apcSlotCooltime03Field):
+    builder.PrependInt32Slot(10, apcSlotCooltime03Field, 0)
+
 def AddApcSlotCooltime03Field(builder, apcSlotCooltime03Field):
-    return ApcSlotDefineExcelAddApcSlotCooltime03Field(builder, apcSlotCooltime03Field)
-def ApcSlotDefineExcelAddApcSlotSquadType04Field(builder, apcSlotSquadType04Field): builder.PrependUOffsetTRelativeSlot(11, flatbuffers.number_types.UOffsetTFlags.py_type(apcSlotSquadType04Field), 0)
+    ApcSlotDefineExcelAddApcSlotCooltime03Field(builder, apcSlotCooltime03Field)
+
+def ApcSlotDefineExcelAddApcSlotSquadType04Field(builder, apcSlotSquadType04Field):
+    builder.PrependUOffsetTRelativeSlot(11, flatbuffers.number_types.UOffsetTFlags.py_type(apcSlotSquadType04Field), 0)
+
 def AddApcSlotSquadType04Field(builder, apcSlotSquadType04Field):
-    return ApcSlotDefineExcelAddApcSlotSquadType04Field(builder, apcSlotSquadType04Field)
-def ApcSlotDefineExcelStartApcSlotSquadType04FieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartApcSlotSquadType04FieldVector(builder, numElems):
+    ApcSlotDefineExcelAddApcSlotSquadType04Field(builder, apcSlotSquadType04Field)
+
+def ApcSlotDefineExcelStartApcSlotSquadType04FieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartApcSlotSquadType04FieldVector(builder, numElems: int) -> int:
     return ApcSlotDefineExcelStartApcSlotSquadType04FieldVector(builder, numElems)
-def ApcSlotDefineExcelAddApcSlotStartCooltime04Field(builder, apcSlotStartCooltime04Field): builder.PrependInt32Slot(12, apcSlotStartCooltime04Field, 0)
+
+def ApcSlotDefineExcelAddApcSlotStartCooltime04Field(builder, apcSlotStartCooltime04Field):
+    builder.PrependInt32Slot(12, apcSlotStartCooltime04Field, 0)
+
 def AddApcSlotStartCooltime04Field(builder, apcSlotStartCooltime04Field):
-    return ApcSlotDefineExcelAddApcSlotStartCooltime04Field(builder, apcSlotStartCooltime04Field)
-def ApcSlotDefineExcelAddApcSlotCooltime04Field(builder, apcSlotCooltime04Field): builder.PrependInt32Slot(13, apcSlotCooltime04Field, 0)
+    ApcSlotDefineExcelAddApcSlotStartCooltime04Field(builder, apcSlotStartCooltime04Field)
+
+def ApcSlotDefineExcelAddApcSlotCooltime04Field(builder, apcSlotCooltime04Field):
+    builder.PrependInt32Slot(13, apcSlotCooltime04Field, 0)
+
 def AddApcSlotCooltime04Field(builder, apcSlotCooltime04Field):
-    return ApcSlotDefineExcelAddApcSlotCooltime04Field(builder, apcSlotCooltime04Field)
-def ApcSlotDefineExcelAddApcSynergyIdField(builder, apcSynergyIdField): builder.PrependInt32Slot(14, apcSynergyIdField, 0)
+    ApcSlotDefineExcelAddApcSlotCooltime04Field(builder, apcSlotCooltime04Field)
+
+def ApcSlotDefineExcelAddApcSynergyIdField(builder, apcSynergyIdField):
+    builder.PrependInt32Slot(14, apcSynergyIdField, 0)
+
 def AddApcSynergyIdField(builder, apcSynergyIdField):
-    return ApcSlotDefineExcelAddApcSynergyIdField(builder, apcSynergyIdField)
-def ApcSlotDefineExcelAddAddCostRuleField(builder, addCostRuleField): builder.PrependUOffsetTRelativeSlot(15, flatbuffers.number_types.UOffsetTFlags.py_type(addCostRuleField), 0)
+    ApcSlotDefineExcelAddApcSynergyIdField(builder, apcSynergyIdField)
+
+def ApcSlotDefineExcelAddAddCostRuleField(builder, addCostRuleField):
+    builder.PrependUOffsetTRelativeSlot(15, flatbuffers.number_types.UOffsetTFlags.py_type(addCostRuleField), 0)
+
 def AddAddCostRuleField(builder, addCostRuleField):
-    return ApcSlotDefineExcelAddAddCostRuleField(builder, addCostRuleField)
-def ApcSlotDefineExcelAddStatType01Field(builder, statType01Field): builder.PrependInt32Slot(16, statType01Field, 0)
+    ApcSlotDefineExcelAddAddCostRuleField(builder, addCostRuleField)
+
+def ApcSlotDefineExcelAddStatType01Field(builder, statType01Field):
+    builder.PrependInt32Slot(16, statType01Field, 0)
+
 def AddStatType01Field(builder, statType01Field):
-    return ApcSlotDefineExcelAddStatType01Field(builder, statType01Field)
-def ApcSlotDefineExcelAddStatAdd01Field(builder, statAdd01Field): builder.PrependInt32Slot(17, statAdd01Field, 0)
+    ApcSlotDefineExcelAddStatType01Field(builder, statType01Field)
+
+def ApcSlotDefineExcelAddStatAdd01Field(builder, statAdd01Field):
+    builder.PrependInt32Slot(17, statAdd01Field, 0)
+
 def AddStatAdd01Field(builder, statAdd01Field):
-    return ApcSlotDefineExcelAddStatAdd01Field(builder, statAdd01Field)
-def ApcSlotDefineExcelAddStatMultiply01Field(builder, statMultiply01Field): builder.PrependInt32Slot(18, statMultiply01Field, 0)
+    ApcSlotDefineExcelAddStatAdd01Field(builder, statAdd01Field)
+
+def ApcSlotDefineExcelAddStatMultiply01Field(builder, statMultiply01Field):
+    builder.PrependInt32Slot(18, statMultiply01Field, 0)
+
 def AddStatMultiply01Field(builder, statMultiply01Field):
-    return ApcSlotDefineExcelAddStatMultiply01Field(builder, statMultiply01Field)
-def ApcSlotDefineExcelAddStatType02Field(builder, statType02Field): builder.PrependInt32Slot(19, statType02Field, 0)
+    ApcSlotDefineExcelAddStatMultiply01Field(builder, statMultiply01Field)
+
+def ApcSlotDefineExcelAddStatType02Field(builder, statType02Field):
+    builder.PrependInt32Slot(19, statType02Field, 0)
+
 def AddStatType02Field(builder, statType02Field):
-    return ApcSlotDefineExcelAddStatType02Field(builder, statType02Field)
-def ApcSlotDefineExcelAddStatAdd02Field(builder, statAdd02Field): builder.PrependInt32Slot(20, statAdd02Field, 0)
+    ApcSlotDefineExcelAddStatType02Field(builder, statType02Field)
+
+def ApcSlotDefineExcelAddStatAdd02Field(builder, statAdd02Field):
+    builder.PrependInt32Slot(20, statAdd02Field, 0)
+
 def AddStatAdd02Field(builder, statAdd02Field):
-    return ApcSlotDefineExcelAddStatAdd02Field(builder, statAdd02Field)
-def ApcSlotDefineExcelAddStatMultiply02Field(builder, statMultiply02Field): builder.PrependInt32Slot(21, statMultiply02Field, 0)
+    ApcSlotDefineExcelAddStatAdd02Field(builder, statAdd02Field)
+
+def ApcSlotDefineExcelAddStatMultiply02Field(builder, statMultiply02Field):
+    builder.PrependInt32Slot(21, statMultiply02Field, 0)
+
 def AddStatMultiply02Field(builder, statMultiply02Field):
-    return ApcSlotDefineExcelAddStatMultiply02Field(builder, statMultiply02Field)
-def ApcSlotDefineExcelAddStatType03Field(builder, statType03Field): builder.PrependInt32Slot(22, statType03Field, 0)
+    ApcSlotDefineExcelAddStatMultiply02Field(builder, statMultiply02Field)
+
+def ApcSlotDefineExcelAddStatType03Field(builder, statType03Field):
+    builder.PrependInt32Slot(22, statType03Field, 0)
+
 def AddStatType03Field(builder, statType03Field):
-    return ApcSlotDefineExcelAddStatType03Field(builder, statType03Field)
-def ApcSlotDefineExcelAddStatAdd03Field(builder, statAdd03Field): builder.PrependInt32Slot(23, statAdd03Field, 0)
+    ApcSlotDefineExcelAddStatType03Field(builder, statType03Field)
+
+def ApcSlotDefineExcelAddStatAdd03Field(builder, statAdd03Field):
+    builder.PrependInt32Slot(23, statAdd03Field, 0)
+
 def AddStatAdd03Field(builder, statAdd03Field):
-    return ApcSlotDefineExcelAddStatAdd03Field(builder, statAdd03Field)
-def ApcSlotDefineExcelAddStatMultiply03Field(builder, statMultiply03Field): builder.PrependInt32Slot(24, statMultiply03Field, 0)
+    ApcSlotDefineExcelAddStatAdd03Field(builder, statAdd03Field)
+
+def ApcSlotDefineExcelAddStatMultiply03Field(builder, statMultiply03Field):
+    builder.PrependInt32Slot(24, statMultiply03Field, 0)
+
 def AddStatMultiply03Field(builder, statMultiply03Field):
-    return ApcSlotDefineExcelAddStatMultiply03Field(builder, statMultiply03Field)
-def ApcSlotDefineExcelEnd(builder): return builder.EndObject()
+    ApcSlotDefineExcelAddStatMultiply03Field(builder, statMultiply03Field)
+
+def ApcSlotDefineExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return ApcSlotDefineExcelEnd(builder)

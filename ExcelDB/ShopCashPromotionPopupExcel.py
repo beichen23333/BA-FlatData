@@ -107,39 +107,74 @@ class ShopCashPromotionPopupExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         return o == 0
 
-def ShopCashPromotionPopupExcelStart(builder): builder.StartObject(9)
+def ShopCashPromotionPopupExcelStart(builder):
+    builder.StartObject(9)
+
 def Start(builder):
-    return ShopCashPromotionPopupExcelStart(builder)
-def ShopCashPromotionPopupExcelAddIdField(builder, idField): builder.PrependInt32Slot(0, idField, 0)
+    ShopCashPromotionPopupExcelStart(builder)
+
+def ShopCashPromotionPopupExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(0, idField, 0)
+
 def AddIdField(builder, idField):
-    return ShopCashPromotionPopupExcelAddIdField(builder, idField)
-def ShopCashPromotionPopupExcelAddDevNameField(builder, devNameField): builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(devNameField), 0)
+    ShopCashPromotionPopupExcelAddIdField(builder, idField)
+
+def ShopCashPromotionPopupExcelAddDevNameField(builder, devNameField):
+    builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(devNameField), 0)
+
 def AddDevNameField(builder, devNameField):
-    return ShopCashPromotionPopupExcelAddDevNameField(builder, devNameField)
-def ShopCashPromotionPopupExcelAddCharacterIdField(builder, characterIdField): builder.PrependInt32Slot(2, characterIdField, 0)
+    ShopCashPromotionPopupExcelAddDevNameField(builder, devNameField)
+
+def ShopCashPromotionPopupExcelAddCharacterIdField(builder, characterIdField):
+    builder.PrependInt32Slot(2, characterIdField, 0)
+
 def AddCharacterIdField(builder, characterIdField):
-    return ShopCashPromotionPopupExcelAddCharacterIdField(builder, characterIdField)
-def ShopCashPromotionPopupExcelAddIllustOffsetXField(builder, illustOffsetXField): builder.PrependFloat32Slot(3, illustOffsetXField, 0.0)
+    ShopCashPromotionPopupExcelAddCharacterIdField(builder, characterIdField)
+
+def ShopCashPromotionPopupExcelAddIllustOffsetXField(builder, illustOffsetXField):
+    builder.PrependFloat32Slot(3, illustOffsetXField, 0.0)
+
 def AddIllustOffsetXField(builder, illustOffsetXField):
-    return ShopCashPromotionPopupExcelAddIllustOffsetXField(builder, illustOffsetXField)
-def ShopCashPromotionPopupExcelAddIllustOffsetYField(builder, illustOffsetYField): builder.PrependFloat32Slot(4, illustOffsetYField, 0.0)
+    ShopCashPromotionPopupExcelAddIllustOffsetXField(builder, illustOffsetXField)
+
+def ShopCashPromotionPopupExcelAddIllustOffsetYField(builder, illustOffsetYField):
+    builder.PrependFloat32Slot(4, illustOffsetYField, 0.0)
+
 def AddIllustOffsetYField(builder, illustOffsetYField):
-    return ShopCashPromotionPopupExcelAddIllustOffsetYField(builder, illustOffsetYField)
-def ShopCashPromotionPopupExcelAddIllustScaleField(builder, illustScaleField): builder.PrependFloat32Slot(5, illustScaleField, 0.0)
+    ShopCashPromotionPopupExcelAddIllustOffsetYField(builder, illustOffsetYField)
+
+def ShopCashPromotionPopupExcelAddIllustScaleField(builder, illustScaleField):
+    builder.PrependFloat32Slot(5, illustScaleField, 0.0)
+
 def AddIllustScaleField(builder, illustScaleField):
-    return ShopCashPromotionPopupExcelAddIllustScaleField(builder, illustScaleField)
-def ShopCashPromotionPopupExcelAddTitleImagePathField(builder, titleImagePathField): builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(titleImagePathField), 0)
+    ShopCashPromotionPopupExcelAddIllustScaleField(builder, illustScaleField)
+
+def ShopCashPromotionPopupExcelAddTitleImagePathField(builder, titleImagePathField):
+    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(titleImagePathField), 0)
+
 def AddTitleImagePathField(builder, titleImagePathField):
-    return ShopCashPromotionPopupExcelAddTitleImagePathField(builder, titleImagePathField)
-def ShopCashPromotionPopupExcelAddLocalizeEtcIdField(builder, localizeEtcIdField): builder.PrependUint32Slot(7, localizeEtcIdField, 0)
+    ShopCashPromotionPopupExcelAddTitleImagePathField(builder, titleImagePathField)
+
+def ShopCashPromotionPopupExcelAddLocalizeEtcIdField(builder, localizeEtcIdField):
+    builder.PrependUint32Slot(7, localizeEtcIdField, 0)
+
 def AddLocalizeEtcIdField(builder, localizeEtcIdField):
-    return ShopCashPromotionPopupExcelAddLocalizeEtcIdField(builder, localizeEtcIdField)
-def ShopCashPromotionPopupExcelAddShopCashIdsField(builder, shopCashIdsField): builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(shopCashIdsField), 0)
+    ShopCashPromotionPopupExcelAddLocalizeEtcIdField(builder, localizeEtcIdField)
+
+def ShopCashPromotionPopupExcelAddShopCashIdsField(builder, shopCashIdsField):
+    builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(shopCashIdsField), 0)
+
 def AddShopCashIdsField(builder, shopCashIdsField):
-    return ShopCashPromotionPopupExcelAddShopCashIdsField(builder, shopCashIdsField)
-def ShopCashPromotionPopupExcelStartShopCashIdsFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartShopCashIdsFieldVector(builder, numElems):
+    ShopCashPromotionPopupExcelAddShopCashIdsField(builder, shopCashIdsField)
+
+def ShopCashPromotionPopupExcelStartShopCashIdsFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartShopCashIdsFieldVector(builder, numElems: int) -> int:
     return ShopCashPromotionPopupExcelStartShopCashIdsFieldVector(builder, numElems)
-def ShopCashPromotionPopupExcelEnd(builder): return builder.EndObject()
+
+def ShopCashPromotionPopupExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return ShopCashPromotionPopupExcelEnd(builder)

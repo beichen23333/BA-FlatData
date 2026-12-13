@@ -122,51 +122,98 @@ class MinigameJankenInfoExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
-def MinigameJankenInfoExcelStart(builder): builder.StartObject(14)
+def MinigameJankenInfoExcelStart(builder):
+    builder.StartObject(14)
+
 def Start(builder):
-    return MinigameJankenInfoExcelStart(builder)
-def MinigameJankenInfoExcelAddEventContentIdField(builder, eventContentIdField): builder.PrependInt32Slot(0, eventContentIdField, 0)
+    MinigameJankenInfoExcelStart(builder)
+
+def MinigameJankenInfoExcelAddEventContentIdField(builder, eventContentIdField):
+    builder.PrependInt32Slot(0, eventContentIdField, 0)
+
 def AddEventContentIdField(builder, eventContentIdField):
-    return MinigameJankenInfoExcelAddEventContentIdField(builder, eventContentIdField)
-def MinigameJankenInfoExcelAddCostParcelTypeField(builder, costParcelTypeField): builder.PrependInt32Slot(1, costParcelTypeField, 0)
+    MinigameJankenInfoExcelAddEventContentIdField(builder, eventContentIdField)
+
+def MinigameJankenInfoExcelAddCostParcelTypeField(builder, costParcelTypeField):
+    builder.PrependInt32Slot(1, costParcelTypeField, 0)
+
 def AddCostParcelTypeField(builder, costParcelTypeField):
-    return MinigameJankenInfoExcelAddCostParcelTypeField(builder, costParcelTypeField)
-def MinigameJankenInfoExcelAddCostParcelIdField(builder, costParcelIdField): builder.PrependInt32Slot(2, costParcelIdField, 0)
+    MinigameJankenInfoExcelAddCostParcelTypeField(builder, costParcelTypeField)
+
+def MinigameJankenInfoExcelAddCostParcelIdField(builder, costParcelIdField):
+    builder.PrependInt32Slot(2, costParcelIdField, 0)
+
 def AddCostParcelIdField(builder, costParcelIdField):
-    return MinigameJankenInfoExcelAddCostParcelIdField(builder, costParcelIdField)
-def MinigameJankenInfoExcelAddMultipleMaxField(builder, multipleMaxField): builder.PrependInt32Slot(3, multipleMaxField, 0)
+    MinigameJankenInfoExcelAddCostParcelIdField(builder, costParcelIdField)
+
+def MinigameJankenInfoExcelAddMultipleMaxField(builder, multipleMaxField):
+    builder.PrependInt32Slot(3, multipleMaxField, 0)
+
 def AddMultipleMaxField(builder, multipleMaxField):
-    return MinigameJankenInfoExcelAddMultipleMaxField(builder, multipleMaxField)
-def MinigameJankenInfoExcelAddCostParcelEquipUpgradeTypeField(builder, costParcelEquipUpgradeTypeField): builder.PrependInt32Slot(4, costParcelEquipUpgradeTypeField, 0)
+    MinigameJankenInfoExcelAddMultipleMaxField(builder, multipleMaxField)
+
+def MinigameJankenInfoExcelAddCostParcelEquipUpgradeTypeField(builder, costParcelEquipUpgradeTypeField):
+    builder.PrependInt32Slot(4, costParcelEquipUpgradeTypeField, 0)
+
 def AddCostParcelEquipUpgradeTypeField(builder, costParcelEquipUpgradeTypeField):
-    return MinigameJankenInfoExcelAddCostParcelEquipUpgradeTypeField(builder, costParcelEquipUpgradeTypeField)
-def MinigameJankenInfoExcelAddCostParcelEquipUpgradeIdField(builder, costParcelEquipUpgradeIdField): builder.PrependInt32Slot(5, costParcelEquipUpgradeIdField, 0)
+    MinigameJankenInfoExcelAddCostParcelEquipUpgradeTypeField(builder, costParcelEquipUpgradeTypeField)
+
+def MinigameJankenInfoExcelAddCostParcelEquipUpgradeIdField(builder, costParcelEquipUpgradeIdField):
+    builder.PrependInt32Slot(5, costParcelEquipUpgradeIdField, 0)
+
 def AddCostParcelEquipUpgradeIdField(builder, costParcelEquipUpgradeIdField):
-    return MinigameJankenInfoExcelAddCostParcelEquipUpgradeIdField(builder, costParcelEquipUpgradeIdField)
-def MinigameJankenInfoExcelAddChallengeMultipleUnlockScoreField(builder, challengeMultipleUnlockScoreField): builder.PrependInt32Slot(6, challengeMultipleUnlockScoreField, 0)
+    MinigameJankenInfoExcelAddCostParcelEquipUpgradeIdField(builder, costParcelEquipUpgradeIdField)
+
+def MinigameJankenInfoExcelAddChallengeMultipleUnlockScoreField(builder, challengeMultipleUnlockScoreField):
+    builder.PrependInt32Slot(6, challengeMultipleUnlockScoreField, 0)
+
 def AddChallengeMultipleUnlockScoreField(builder, challengeMultipleUnlockScoreField):
-    return MinigameJankenInfoExcelAddChallengeMultipleUnlockScoreField(builder, challengeMultipleUnlockScoreField)
-def MinigameJankenInfoExcelAddNeedItemAmountT2Field(builder, needItemAmountT2Field): builder.PrependInt32Slot(7, needItemAmountT2Field, 0)
+    MinigameJankenInfoExcelAddChallengeMultipleUnlockScoreField(builder, challengeMultipleUnlockScoreField)
+
+def MinigameJankenInfoExcelAddNeedItemAmountT2Field(builder, needItemAmountT2Field):
+    builder.PrependInt32Slot(7, needItemAmountT2Field, 0)
+
 def AddNeedItemAmountT2Field(builder, needItemAmountT2Field):
-    return MinigameJankenInfoExcelAddNeedItemAmountT2Field(builder, needItemAmountT2Field)
-def MinigameJankenInfoExcelAddNeedItemAmountT3Field(builder, needItemAmountT3Field): builder.PrependInt32Slot(8, needItemAmountT3Field, 0)
+    MinigameJankenInfoExcelAddNeedItemAmountT2Field(builder, needItemAmountT2Field)
+
+def MinigameJankenInfoExcelAddNeedItemAmountT3Field(builder, needItemAmountT3Field):
+    builder.PrependInt32Slot(8, needItemAmountT3Field, 0)
+
 def AddNeedItemAmountT3Field(builder, needItemAmountT3Field):
-    return MinigameJankenInfoExcelAddNeedItemAmountT3Field(builder, needItemAmountT3Field)
-def MinigameJankenInfoExcelAddNeedItemAmountT4Field(builder, needItemAmountT4Field): builder.PrependInt32Slot(9, needItemAmountT4Field, 0)
+    MinigameJankenInfoExcelAddNeedItemAmountT3Field(builder, needItemAmountT3Field)
+
+def MinigameJankenInfoExcelAddNeedItemAmountT4Field(builder, needItemAmountT4Field):
+    builder.PrependInt32Slot(9, needItemAmountT4Field, 0)
+
 def AddNeedItemAmountT4Field(builder, needItemAmountT4Field):
-    return MinigameJankenInfoExcelAddNeedItemAmountT4Field(builder, needItemAmountT4Field)
-def MinigameJankenInfoExcelAddNeedItemAmountT5Field(builder, needItemAmountT5Field): builder.PrependInt32Slot(10, needItemAmountT5Field, 0)
+    MinigameJankenInfoExcelAddNeedItemAmountT4Field(builder, needItemAmountT4Field)
+
+def MinigameJankenInfoExcelAddNeedItemAmountT5Field(builder, needItemAmountT5Field):
+    builder.PrependInt32Slot(10, needItemAmountT5Field, 0)
+
 def AddNeedItemAmountT5Field(builder, needItemAmountT5Field):
-    return MinigameJankenInfoExcelAddNeedItemAmountT5Field(builder, needItemAmountT5Field)
-def MinigameJankenInfoExcelAddEquipmentMaxTierField(builder, equipmentMaxTierField): builder.PrependInt32Slot(11, equipmentMaxTierField, 0)
+    MinigameJankenInfoExcelAddNeedItemAmountT5Field(builder, needItemAmountT5Field)
+
+def MinigameJankenInfoExcelAddEquipmentMaxTierField(builder, equipmentMaxTierField):
+    builder.PrependInt32Slot(11, equipmentMaxTierField, 0)
+
 def AddEquipmentMaxTierField(builder, equipmentMaxTierField):
-    return MinigameJankenInfoExcelAddEquipmentMaxTierField(builder, equipmentMaxTierField)
-def MinigameJankenInfoExcelAddBGMIdField(builder, bGMIdField): builder.PrependInt32Slot(12, bGMIdField, 0)
+    MinigameJankenInfoExcelAddEquipmentMaxTierField(builder, equipmentMaxTierField)
+
+def MinigameJankenInfoExcelAddBGMIdField(builder, bGMIdField):
+    builder.PrependInt32Slot(12, bGMIdField, 0)
+
 def AddBGMIdField(builder, bGMIdField):
-    return MinigameJankenInfoExcelAddBGMIdField(builder, bGMIdField)
-def MinigameJankenInfoExcelAddScoreMaxStackField(builder, scoreMaxStackField): builder.PrependInt32Slot(13, scoreMaxStackField, 0)
+    MinigameJankenInfoExcelAddBGMIdField(builder, bGMIdField)
+
+def MinigameJankenInfoExcelAddScoreMaxStackField(builder, scoreMaxStackField):
+    builder.PrependInt32Slot(13, scoreMaxStackField, 0)
+
 def AddScoreMaxStackField(builder, scoreMaxStackField):
-    return MinigameJankenInfoExcelAddScoreMaxStackField(builder, scoreMaxStackField)
-def MinigameJankenInfoExcelEnd(builder): return builder.EndObject()
+    MinigameJankenInfoExcelAddScoreMaxStackField(builder, scoreMaxStackField)
+
+def MinigameJankenInfoExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return MinigameJankenInfoExcelEnd(builder)

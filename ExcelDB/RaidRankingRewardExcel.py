@@ -154,48 +154,92 @@ class RaidRankingRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         return o == 0
 
-def RaidRankingRewardExcelStart(builder): builder.StartObject(10)
+def RaidRankingRewardExcelStart(builder):
+    builder.StartObject(10)
+
 def Start(builder):
-    return RaidRankingRewardExcelStart(builder)
-def RaidRankingRewardExcelAddRankingRewardGroupIdField(builder, rankingRewardGroupIdField): builder.PrependInt32Slot(0, rankingRewardGroupIdField, 0)
+    RaidRankingRewardExcelStart(builder)
+
+def RaidRankingRewardExcelAddRankingRewardGroupIdField(builder, rankingRewardGroupIdField):
+    builder.PrependInt32Slot(0, rankingRewardGroupIdField, 0)
+
 def AddRankingRewardGroupIdField(builder, rankingRewardGroupIdField):
-    return RaidRankingRewardExcelAddRankingRewardGroupIdField(builder, rankingRewardGroupIdField)
-def RaidRankingRewardExcelAddIdField(builder, idField): builder.PrependInt32Slot(1, idField, 0)
+    RaidRankingRewardExcelAddRankingRewardGroupIdField(builder, rankingRewardGroupIdField)
+
+def RaidRankingRewardExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(1, idField, 0)
+
 def AddIdField(builder, idField):
-    return RaidRankingRewardExcelAddIdField(builder, idField)
-def RaidRankingRewardExcelAddRankStartField(builder, rankStartField): builder.PrependInt32Slot(2, rankStartField, 0)
+    RaidRankingRewardExcelAddIdField(builder, idField)
+
+def RaidRankingRewardExcelAddRankStartField(builder, rankStartField):
+    builder.PrependInt32Slot(2, rankStartField, 0)
+
 def AddRankStartField(builder, rankStartField):
-    return RaidRankingRewardExcelAddRankStartField(builder, rankStartField)
-def RaidRankingRewardExcelAddRankEndField(builder, rankEndField): builder.PrependInt32Slot(3, rankEndField, 0)
+    RaidRankingRewardExcelAddRankStartField(builder, rankStartField)
+
+def RaidRankingRewardExcelAddRankEndField(builder, rankEndField):
+    builder.PrependInt32Slot(3, rankEndField, 0)
+
 def AddRankEndField(builder, rankEndField):
-    return RaidRankingRewardExcelAddRankEndField(builder, rankEndField)
-def RaidRankingRewardExcelAddPercentRankStartField(builder, percentRankStartField): builder.PrependInt32Slot(4, percentRankStartField, 0)
+    RaidRankingRewardExcelAddRankEndField(builder, rankEndField)
+
+def RaidRankingRewardExcelAddPercentRankStartField(builder, percentRankStartField):
+    builder.PrependInt32Slot(4, percentRankStartField, 0)
+
 def AddPercentRankStartField(builder, percentRankStartField):
-    return RaidRankingRewardExcelAddPercentRankStartField(builder, percentRankStartField)
-def RaidRankingRewardExcelAddPercentRankEndField(builder, percentRankEndField): builder.PrependInt32Slot(5, percentRankEndField, 0)
+    RaidRankingRewardExcelAddPercentRankStartField(builder, percentRankStartField)
+
+def RaidRankingRewardExcelAddPercentRankEndField(builder, percentRankEndField):
+    builder.PrependInt32Slot(5, percentRankEndField, 0)
+
 def AddPercentRankEndField(builder, percentRankEndField):
-    return RaidRankingRewardExcelAddPercentRankEndField(builder, percentRankEndField)
-def RaidRankingRewardExcelAddTierField(builder, tierField): builder.PrependInt32Slot(6, tierField, 0)
+    RaidRankingRewardExcelAddPercentRankEndField(builder, percentRankEndField)
+
+def RaidRankingRewardExcelAddTierField(builder, tierField):
+    builder.PrependInt32Slot(6, tierField, 0)
+
 def AddTierField(builder, tierField):
-    return RaidRankingRewardExcelAddTierField(builder, tierField)
-def RaidRankingRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField): builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(rewardParcelTypeField), 0)
+    RaidRankingRewardExcelAddTierField(builder, tierField)
+
+def RaidRankingRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField):
+    builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(rewardParcelTypeField), 0)
+
 def AddRewardParcelTypeField(builder, rewardParcelTypeField):
-    return RaidRankingRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
-def RaidRankingRewardExcelStartRewardParcelTypeFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartRewardParcelTypeFieldVector(builder, numElems):
+    RaidRankingRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
+
+def RaidRankingRewardExcelStartRewardParcelTypeFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartRewardParcelTypeFieldVector(builder, numElems: int) -> int:
     return RaidRankingRewardExcelStartRewardParcelTypeFieldVector(builder, numElems)
-def RaidRankingRewardExcelAddRewardParcelUniqueIdField(builder, rewardParcelUniqueIdField): builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(rewardParcelUniqueIdField), 0)
+
+def RaidRankingRewardExcelAddRewardParcelUniqueIdField(builder, rewardParcelUniqueIdField):
+    builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(rewardParcelUniqueIdField), 0)
+
 def AddRewardParcelUniqueIdField(builder, rewardParcelUniqueIdField):
-    return RaidRankingRewardExcelAddRewardParcelUniqueIdField(builder, rewardParcelUniqueIdField)
-def RaidRankingRewardExcelStartRewardParcelUniqueIdFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartRewardParcelUniqueIdFieldVector(builder, numElems):
+    RaidRankingRewardExcelAddRewardParcelUniqueIdField(builder, rewardParcelUniqueIdField)
+
+def RaidRankingRewardExcelStartRewardParcelUniqueIdFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartRewardParcelUniqueIdFieldVector(builder, numElems: int) -> int:
     return RaidRankingRewardExcelStartRewardParcelUniqueIdFieldVector(builder, numElems)
-def RaidRankingRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField): builder.PrependUOffsetTRelativeSlot(9, flatbuffers.number_types.UOffsetTFlags.py_type(rewardParcelAmountField), 0)
+
+def RaidRankingRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField):
+    builder.PrependUOffsetTRelativeSlot(9, flatbuffers.number_types.UOffsetTFlags.py_type(rewardParcelAmountField), 0)
+
 def AddRewardParcelAmountField(builder, rewardParcelAmountField):
-    return RaidRankingRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)
-def RaidRankingRewardExcelStartRewardParcelAmountFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartRewardParcelAmountFieldVector(builder, numElems):
+    RaidRankingRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)
+
+def RaidRankingRewardExcelStartRewardParcelAmountFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartRewardParcelAmountFieldVector(builder, numElems: int) -> int:
     return RaidRankingRewardExcelStartRewardParcelAmountFieldVector(builder, numElems)
-def RaidRankingRewardExcelEnd(builder): return builder.EndObject()
+
+def RaidRankingRewardExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return RaidRankingRewardExcelEnd(builder)

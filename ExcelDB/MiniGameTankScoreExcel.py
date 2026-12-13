@@ -115,48 +115,92 @@ class MiniGameTankScoreExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
-def MiniGameTankScoreExcelStart(builder): builder.StartObject(13)
+def MiniGameTankScoreExcelStart(builder):
+    builder.StartObject(13)
+
 def Start(builder):
-    return MiniGameTankScoreExcelStart(builder)
-def MiniGameTankScoreExcelAddEventContentIdField(builder, eventContentIdField): builder.PrependInt32Slot(0, eventContentIdField, 0)
+    MiniGameTankScoreExcelStart(builder)
+
+def MiniGameTankScoreExcelAddEventContentIdField(builder, eventContentIdField):
+    builder.PrependInt32Slot(0, eventContentIdField, 0)
+
 def AddEventContentIdField(builder, eventContentIdField):
-    return MiniGameTankScoreExcelAddEventContentIdField(builder, eventContentIdField)
-def MiniGameTankScoreExcelAddDistanceScoreField(builder, distanceScoreField): builder.PrependInt32Slot(1, distanceScoreField, 0)
+    MiniGameTankScoreExcelAddEventContentIdField(builder, eventContentIdField)
+
+def MiniGameTankScoreExcelAddDistanceScoreField(builder, distanceScoreField):
+    builder.PrependInt32Slot(1, distanceScoreField, 0)
+
 def AddDistanceScoreField(builder, distanceScoreField):
-    return MiniGameTankScoreExcelAddDistanceScoreField(builder, distanceScoreField)
-def MiniGameTankScoreExcelAddDestroyScoreField(builder, destroyScoreField): builder.PrependInt32Slot(2, destroyScoreField, 0)
+    MiniGameTankScoreExcelAddDistanceScoreField(builder, distanceScoreField)
+
+def MiniGameTankScoreExcelAddDestroyScoreField(builder, destroyScoreField):
+    builder.PrependInt32Slot(2, destroyScoreField, 0)
+
 def AddDestroyScoreField(builder, destroyScoreField):
-    return MiniGameTankScoreExcelAddDestroyScoreField(builder, destroyScoreField)
-def MiniGameTankScoreExcelAddMinComboValueField(builder, minComboValueField): builder.PrependInt32Slot(3, minComboValueField, 0)
+    MiniGameTankScoreExcelAddDestroyScoreField(builder, destroyScoreField)
+
+def MiniGameTankScoreExcelAddMinComboValueField(builder, minComboValueField):
+    builder.PrependInt32Slot(3, minComboValueField, 0)
+
 def AddMinComboValueField(builder, minComboValueField):
-    return MiniGameTankScoreExcelAddMinComboValueField(builder, minComboValueField)
-def MiniGameTankScoreExcelAddComboStepIntervalField(builder, comboStepIntervalField): builder.PrependInt32Slot(4, comboStepIntervalField, 0)
+    MiniGameTankScoreExcelAddMinComboValueField(builder, minComboValueField)
+
+def MiniGameTankScoreExcelAddComboStepIntervalField(builder, comboStepIntervalField):
+    builder.PrependInt32Slot(4, comboStepIntervalField, 0)
+
 def AddComboStepIntervalField(builder, comboStepIntervalField):
-    return MiniGameTankScoreExcelAddComboStepIntervalField(builder, comboStepIntervalField)
-def MiniGameTankScoreExcelAddComboMultiplierField(builder, comboMultiplierField): builder.PrependFloat32Slot(5, comboMultiplierField, 0.0)
+    MiniGameTankScoreExcelAddComboStepIntervalField(builder, comboStepIntervalField)
+
+def MiniGameTankScoreExcelAddComboMultiplierField(builder, comboMultiplierField):
+    builder.PrependFloat32Slot(5, comboMultiplierField, 0.0)
+
 def AddComboMultiplierField(builder, comboMultiplierField):
-    return MiniGameTankScoreExcelAddComboMultiplierField(builder, comboMultiplierField)
-def MiniGameTankScoreExcelAddMaxComboMultiplierField(builder, maxComboMultiplierField): builder.PrependFloat32Slot(6, maxComboMultiplierField, 0.0)
+    MiniGameTankScoreExcelAddComboMultiplierField(builder, comboMultiplierField)
+
+def MiniGameTankScoreExcelAddMaxComboMultiplierField(builder, maxComboMultiplierField):
+    builder.PrependFloat32Slot(6, maxComboMultiplierField, 0.0)
+
 def AddMaxComboMultiplierField(builder, maxComboMultiplierField):
-    return MiniGameTankScoreExcelAddMaxComboMultiplierField(builder, maxComboMultiplierField)
-def MiniGameTankScoreExcelAddComboDurationField(builder, comboDurationField): builder.PrependInt32Slot(7, comboDurationField, 0)
+    MiniGameTankScoreExcelAddMaxComboMultiplierField(builder, maxComboMultiplierField)
+
+def MiniGameTankScoreExcelAddComboDurationField(builder, comboDurationField):
+    builder.PrependInt32Slot(7, comboDurationField, 0)
+
 def AddComboDurationField(builder, comboDurationField):
-    return MiniGameTankScoreExcelAddComboDurationField(builder, comboDurationField)
-def MiniGameTankScoreExcelAddRivalDestroyScoreField(builder, rivalDestroyScoreField): builder.PrependInt32Slot(8, rivalDestroyScoreField, 0)
+    MiniGameTankScoreExcelAddComboDurationField(builder, comboDurationField)
+
+def MiniGameTankScoreExcelAddRivalDestroyScoreField(builder, rivalDestroyScoreField):
+    builder.PrependInt32Slot(8, rivalDestroyScoreField, 0)
+
 def AddRivalDestroyScoreField(builder, rivalDestroyScoreField):
-    return MiniGameTankScoreExcelAddRivalDestroyScoreField(builder, rivalDestroyScoreField)
-def MiniGameTankScoreExcelAddBossTimeMaxScoreField(builder, bossTimeMaxScoreField): builder.PrependInt32Slot(9, bossTimeMaxScoreField, 0)
+    MiniGameTankScoreExcelAddRivalDestroyScoreField(builder, rivalDestroyScoreField)
+
+def MiniGameTankScoreExcelAddBossTimeMaxScoreField(builder, bossTimeMaxScoreField):
+    builder.PrependInt32Slot(9, bossTimeMaxScoreField, 0)
+
 def AddBossTimeMaxScoreField(builder, bossTimeMaxScoreField):
-    return MiniGameTankScoreExcelAddBossTimeMaxScoreField(builder, bossTimeMaxScoreField)
-def MiniGameTankScoreExcelAddBossPerSecMinusScoreField(builder, bossPerSecMinusScoreField): builder.PrependInt32Slot(10, bossPerSecMinusScoreField, 0)
+    MiniGameTankScoreExcelAddBossTimeMaxScoreField(builder, bossTimeMaxScoreField)
+
+def MiniGameTankScoreExcelAddBossPerSecMinusScoreField(builder, bossPerSecMinusScoreField):
+    builder.PrependInt32Slot(10, bossPerSecMinusScoreField, 0)
+
 def AddBossPerSecMinusScoreField(builder, bossPerSecMinusScoreField):
-    return MiniGameTankScoreExcelAddBossPerSecMinusScoreField(builder, bossPerSecMinusScoreField)
-def MiniGameTankScoreExcelAddBossHitScoreField(builder, bossHitScoreField): builder.PrependInt32Slot(11, bossHitScoreField, 0)
+    MiniGameTankScoreExcelAddBossPerSecMinusScoreField(builder, bossPerSecMinusScoreField)
+
+def MiniGameTankScoreExcelAddBossHitScoreField(builder, bossHitScoreField):
+    builder.PrependInt32Slot(11, bossHitScoreField, 0)
+
 def AddBossHitScoreField(builder, bossHitScoreField):
-    return MiniGameTankScoreExcelAddBossHitScoreField(builder, bossHitScoreField)
-def MiniGameTankScoreExcelAddBossHitMinusScoreField(builder, bossHitMinusScoreField): builder.PrependInt32Slot(12, bossHitMinusScoreField, 0)
+    MiniGameTankScoreExcelAddBossHitScoreField(builder, bossHitScoreField)
+
+def MiniGameTankScoreExcelAddBossHitMinusScoreField(builder, bossHitMinusScoreField):
+    builder.PrependInt32Slot(12, bossHitMinusScoreField, 0)
+
 def AddBossHitMinusScoreField(builder, bossHitMinusScoreField):
-    return MiniGameTankScoreExcelAddBossHitMinusScoreField(builder, bossHitMinusScoreField)
-def MiniGameTankScoreExcelEnd(builder): return builder.EndObject()
+    MiniGameTankScoreExcelAddBossHitMinusScoreField(builder, bossHitMinusScoreField)
+
+def MiniGameTankScoreExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return MiniGameTankScoreExcelEnd(builder)

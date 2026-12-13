@@ -49,15 +49,26 @@ class ProductStreakRecordExcelTable(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         return o == 0
 
-def ProductStreakRecordExcelTableStart(builder): builder.StartObject(1)
+def ProductStreakRecordExcelTableStart(builder):
+    builder.StartObject(1)
+
 def Start(builder):
-    return ProductStreakRecordExcelTableStart(builder)
-def ProductStreakRecordExcelTableAddDataList(builder, dataList): builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+    ProductStreakRecordExcelTableStart(builder)
+
+def ProductStreakRecordExcelTableAddDataList(builder, dataList):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+
 def AddDataList(builder, dataList):
-    return ProductStreakRecordExcelTableAddDataList(builder, dataList)
-def ProductStreakRecordExcelTableStartDataListVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartDataListVector(builder, numElems):
+    ProductStreakRecordExcelTableAddDataList(builder, dataList)
+
+def ProductStreakRecordExcelTableStartDataListVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartDataListVector(builder, numElems: int) -> int:
     return ProductStreakRecordExcelTableStartDataListVector(builder, numElems)
-def ProductStreakRecordExcelTableEnd(builder): return builder.EndObject()
+
+def ProductStreakRecordExcelTableEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return ProductStreakRecordExcelTableEnd(builder)

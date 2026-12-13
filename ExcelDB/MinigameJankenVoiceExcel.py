@@ -94,39 +94,74 @@ class MinigameJankenVoiceExcel(object):
             return self._tab.Get(flatbuffers.number_types.Uint32Flags, o + self._tab.Pos)
         return 0
 
-def MinigameJankenVoiceExcelStart(builder): builder.StartObject(10)
+def MinigameJankenVoiceExcelStart(builder):
+    builder.StartObject(10)
+
 def Start(builder):
-    return MinigameJankenVoiceExcelStart(builder)
-def MinigameJankenVoiceExcelAddIdField(builder, idField): builder.PrependInt32Slot(0, idField, 0)
+    MinigameJankenVoiceExcelStart(builder)
+
+def MinigameJankenVoiceExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(0, idField, 0)
+
 def AddIdField(builder, idField):
-    return MinigameJankenVoiceExcelAddIdField(builder, idField)
-def MinigameJankenVoiceExcelAddCharacterIdField(builder, characterIdField): builder.PrependInt32Slot(1, characterIdField, 0)
+    MinigameJankenVoiceExcelAddIdField(builder, idField)
+
+def MinigameJankenVoiceExcelAddCharacterIdField(builder, characterIdField):
+    builder.PrependInt32Slot(1, characterIdField, 0)
+
 def AddCharacterIdField(builder, characterIdField):
-    return MinigameJankenVoiceExcelAddCharacterIdField(builder, characterIdField)
-def MinigameJankenVoiceExcelAddCostumeUniqueIdField(builder, costumeUniqueIdField): builder.PrependInt32Slot(2, costumeUniqueIdField, 0)
+    MinigameJankenVoiceExcelAddCharacterIdField(builder, characterIdField)
+
+def MinigameJankenVoiceExcelAddCostumeUniqueIdField(builder, costumeUniqueIdField):
+    builder.PrependInt32Slot(2, costumeUniqueIdField, 0)
+
 def AddCostumeUniqueIdField(builder, costumeUniqueIdField):
-    return MinigameJankenVoiceExcelAddCostumeUniqueIdField(builder, costumeUniqueIdField)
-def MinigameJankenVoiceExcelAddEventContentIdField(builder, eventContentIdField): builder.PrependInt32Slot(3, eventContentIdField, 0)
+    MinigameJankenVoiceExcelAddCostumeUniqueIdField(builder, costumeUniqueIdField)
+
+def MinigameJankenVoiceExcelAddEventContentIdField(builder, eventContentIdField):
+    builder.PrependInt32Slot(3, eventContentIdField, 0)
+
 def AddEventContentIdField(builder, eventContentIdField):
-    return MinigameJankenVoiceExcelAddEventContentIdField(builder, eventContentIdField)
-def MinigameJankenVoiceExcelAddVoiceConditionField(builder, voiceConditionField): builder.PrependInt32Slot(4, voiceConditionField, 0)
+    MinigameJankenVoiceExcelAddEventContentIdField(builder, eventContentIdField)
+
+def MinigameJankenVoiceExcelAddVoiceConditionField(builder, voiceConditionField):
+    builder.PrependInt32Slot(4, voiceConditionField, 0)
+
 def AddVoiceConditionField(builder, voiceConditionField):
-    return MinigameJankenVoiceExcelAddVoiceConditionField(builder, voiceConditionField)
-def MinigameJankenVoiceExcelAddAnimationNameField(builder, animationNameField): builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(animationNameField), 0)
+    MinigameJankenVoiceExcelAddVoiceConditionField(builder, voiceConditionField)
+
+def MinigameJankenVoiceExcelAddAnimationNameField(builder, animationNameField):
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(animationNameField), 0)
+
 def AddAnimationNameField(builder, animationNameField):
-    return MinigameJankenVoiceExcelAddAnimationNameField(builder, animationNameField)
-def MinigameJankenVoiceExcelAddDurationField(builder, durationField): builder.PrependInt32Slot(6, durationField, 0)
+    MinigameJankenVoiceExcelAddAnimationNameField(builder, animationNameField)
+
+def MinigameJankenVoiceExcelAddDurationField(builder, durationField):
+    builder.PrependInt32Slot(6, durationField, 0)
+
 def AddDurationField(builder, durationField):
-    return MinigameJankenVoiceExcelAddDurationField(builder, durationField)
-def MinigameJankenVoiceExcelAddLocalizeKRField(builder, localizeKRField): builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(localizeKRField), 0)
+    MinigameJankenVoiceExcelAddDurationField(builder, durationField)
+
+def MinigameJankenVoiceExcelAddLocalizeKRField(builder, localizeKRField):
+    builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(localizeKRField), 0)
+
 def AddLocalizeKRField(builder, localizeKRField):
-    return MinigameJankenVoiceExcelAddLocalizeKRField(builder, localizeKRField)
-def MinigameJankenVoiceExcelAddLocalizeJPField(builder, localizeJPField): builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(localizeJPField), 0)
+    MinigameJankenVoiceExcelAddLocalizeKRField(builder, localizeKRField)
+
+def MinigameJankenVoiceExcelAddLocalizeJPField(builder, localizeJPField):
+    builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(localizeJPField), 0)
+
 def AddLocalizeJPField(builder, localizeJPField):
-    return MinigameJankenVoiceExcelAddLocalizeJPField(builder, localizeJPField)
-def MinigameJankenVoiceExcelAddVoiceIdField(builder, voiceIdField): builder.PrependUint32Slot(9, voiceIdField, 0)
+    MinigameJankenVoiceExcelAddLocalizeJPField(builder, localizeJPField)
+
+def MinigameJankenVoiceExcelAddVoiceIdField(builder, voiceIdField):
+    builder.PrependUint32Slot(9, voiceIdField, 0)
+
 def AddVoiceIdField(builder, voiceIdField):
-    return MinigameJankenVoiceExcelAddVoiceIdField(builder, voiceIdField)
-def MinigameJankenVoiceExcelEnd(builder): return builder.EndObject()
+    MinigameJankenVoiceExcelAddVoiceIdField(builder, voiceIdField)
+
+def MinigameJankenVoiceExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return MinigameJankenVoiceExcelEnd(builder)

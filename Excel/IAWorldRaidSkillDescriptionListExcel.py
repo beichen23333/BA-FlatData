@@ -152,42 +152,80 @@ class IAWorldRaidSkillDescriptionListExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         return o == 0
 
-def IAWorldRaidSkillDescriptionListExcelStart(builder): builder.StartObject(6)
+def IAWorldRaidSkillDescriptionListExcelStart(builder):
+    builder.StartObject(6)
+
 def Start(builder):
-    return IAWorldRaidSkillDescriptionListExcelStart(builder)
-def IAWorldRaidSkillDescriptionListExcelAddIdField(builder, idField): builder.PrependInt32Slot(0, idField, 0)
+    IAWorldRaidSkillDescriptionListExcelStart(builder)
+
+def IAWorldRaidSkillDescriptionListExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(0, idField, 0)
+
 def AddIdField(builder, idField):
-    return IAWorldRaidSkillDescriptionListExcelAddIdField(builder, idField)
-def IAWorldRaidSkillDescriptionListExcelAddGlobalSkillGroupIdField(builder, globalSkillGroupIdField): builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(globalSkillGroupIdField), 0)
+    IAWorldRaidSkillDescriptionListExcelAddIdField(builder, idField)
+
+def IAWorldRaidSkillDescriptionListExcelAddGlobalSkillGroupIdField(builder, globalSkillGroupIdField):
+    builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(globalSkillGroupIdField), 0)
+
 def AddGlobalSkillGroupIdField(builder, globalSkillGroupIdField):
-    return IAWorldRaidSkillDescriptionListExcelAddGlobalSkillGroupIdField(builder, globalSkillGroupIdField)
-def IAWorldRaidSkillDescriptionListExcelStartGlobalSkillGroupIdFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartGlobalSkillGroupIdFieldVector(builder, numElems):
+    IAWorldRaidSkillDescriptionListExcelAddGlobalSkillGroupIdField(builder, globalSkillGroupIdField)
+
+def IAWorldRaidSkillDescriptionListExcelStartGlobalSkillGroupIdFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartGlobalSkillGroupIdFieldVector(builder, numElems: int) -> int:
     return IAWorldRaidSkillDescriptionListExcelStartGlobalSkillGroupIdFieldVector(builder, numElems)
-def IAWorldRaidSkillDescriptionListExcelAddGlobalSkillRemoveConditionField(builder, globalSkillRemoveConditionField): builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(globalSkillRemoveConditionField), 0)
+
+def IAWorldRaidSkillDescriptionListExcelAddGlobalSkillRemoveConditionField(builder, globalSkillRemoveConditionField):
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(globalSkillRemoveConditionField), 0)
+
 def AddGlobalSkillRemoveConditionField(builder, globalSkillRemoveConditionField):
-    return IAWorldRaidSkillDescriptionListExcelAddGlobalSkillRemoveConditionField(builder, globalSkillRemoveConditionField)
-def IAWorldRaidSkillDescriptionListExcelStartGlobalSkillRemoveConditionFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartGlobalSkillRemoveConditionFieldVector(builder, numElems):
+    IAWorldRaidSkillDescriptionListExcelAddGlobalSkillRemoveConditionField(builder, globalSkillRemoveConditionField)
+
+def IAWorldRaidSkillDescriptionListExcelStartGlobalSkillRemoveConditionFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartGlobalSkillRemoveConditionFieldVector(builder, numElems: int) -> int:
     return IAWorldRaidSkillDescriptionListExcelStartGlobalSkillRemoveConditionFieldVector(builder, numElems)
-def IAWorldRaidSkillDescriptionListExcelAddGlobalSkillHighlightResourceField(builder, globalSkillHighlightResourceField): builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(globalSkillHighlightResourceField), 0)
+
+def IAWorldRaidSkillDescriptionListExcelAddGlobalSkillHighlightResourceField(builder, globalSkillHighlightResourceField):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(globalSkillHighlightResourceField), 0)
+
 def AddGlobalSkillHighlightResourceField(builder, globalSkillHighlightResourceField):
-    return IAWorldRaidSkillDescriptionListExcelAddGlobalSkillHighlightResourceField(builder, globalSkillHighlightResourceField)
-def IAWorldRaidSkillDescriptionListExcelStartGlobalSkillHighlightResourceFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartGlobalSkillHighlightResourceFieldVector(builder, numElems):
+    IAWorldRaidSkillDescriptionListExcelAddGlobalSkillHighlightResourceField(builder, globalSkillHighlightResourceField)
+
+def IAWorldRaidSkillDescriptionListExcelStartGlobalSkillHighlightResourceFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartGlobalSkillHighlightResourceFieldVector(builder, numElems: int) -> int:
     return IAWorldRaidSkillDescriptionListExcelStartGlobalSkillHighlightResourceFieldVector(builder, numElems)
-def IAWorldRaidSkillDescriptionListExcelAddSkillGroupIdField(builder, skillGroupIdField): builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(skillGroupIdField), 0)
+
+def IAWorldRaidSkillDescriptionListExcelAddSkillGroupIdField(builder, skillGroupIdField):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(skillGroupIdField), 0)
+
 def AddSkillGroupIdField(builder, skillGroupIdField):
-    return IAWorldRaidSkillDescriptionListExcelAddSkillGroupIdField(builder, skillGroupIdField)
-def IAWorldRaidSkillDescriptionListExcelStartSkillGroupIdFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartSkillGroupIdFieldVector(builder, numElems):
+    IAWorldRaidSkillDescriptionListExcelAddSkillGroupIdField(builder, skillGroupIdField)
+
+def IAWorldRaidSkillDescriptionListExcelStartSkillGroupIdFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartSkillGroupIdFieldVector(builder, numElems: int) -> int:
     return IAWorldRaidSkillDescriptionListExcelStartSkillGroupIdFieldVector(builder, numElems)
-def IAWorldRaidSkillDescriptionListExcelAddHighlightResourceField(builder, highlightResourceField): builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(highlightResourceField), 0)
+
+def IAWorldRaidSkillDescriptionListExcelAddHighlightResourceField(builder, highlightResourceField):
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(highlightResourceField), 0)
+
 def AddHighlightResourceField(builder, highlightResourceField):
-    return IAWorldRaidSkillDescriptionListExcelAddHighlightResourceField(builder, highlightResourceField)
-def IAWorldRaidSkillDescriptionListExcelStartHighlightResourceFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartHighlightResourceFieldVector(builder, numElems):
+    IAWorldRaidSkillDescriptionListExcelAddHighlightResourceField(builder, highlightResourceField)
+
+def IAWorldRaidSkillDescriptionListExcelStartHighlightResourceFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartHighlightResourceFieldVector(builder, numElems: int) -> int:
     return IAWorldRaidSkillDescriptionListExcelStartHighlightResourceFieldVector(builder, numElems)
-def IAWorldRaidSkillDescriptionListExcelEnd(builder): return builder.EndObject()
+
+def IAWorldRaidSkillDescriptionListExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return IAWorldRaidSkillDescriptionListExcelEnd(builder)

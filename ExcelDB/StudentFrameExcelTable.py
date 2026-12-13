@@ -49,15 +49,26 @@ class StudentFrameExcelTable(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         return o == 0
 
-def StudentFrameExcelTableStart(builder): builder.StartObject(1)
+def StudentFrameExcelTableStart(builder):
+    builder.StartObject(1)
+
 def Start(builder):
-    return StudentFrameExcelTableStart(builder)
-def StudentFrameExcelTableAddDataList(builder, dataList): builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+    StudentFrameExcelTableStart(builder)
+
+def StudentFrameExcelTableAddDataList(builder, dataList):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+
 def AddDataList(builder, dataList):
-    return StudentFrameExcelTableAddDataList(builder, dataList)
-def StudentFrameExcelTableStartDataListVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartDataListVector(builder, numElems):
+    StudentFrameExcelTableAddDataList(builder, dataList)
+
+def StudentFrameExcelTableStartDataListVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartDataListVector(builder, numElems: int) -> int:
     return StudentFrameExcelTableStartDataListVector(builder, numElems)
-def StudentFrameExcelTableEnd(builder): return builder.EndObject()
+
+def StudentFrameExcelTableEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return StudentFrameExcelTableEnd(builder)

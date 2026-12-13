@@ -52,21 +52,38 @@ class MinigameJankenFixedEchelonSetExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
-def MinigameJankenFixedEchelonSetExcelStart(builder): builder.StartObject(4)
+def MinigameJankenFixedEchelonSetExcelStart(builder):
+    builder.StartObject(4)
+
 def Start(builder):
-    return MinigameJankenFixedEchelonSetExcelStart(builder)
-def MinigameJankenFixedEchelonSetExcelAddFixedEchelonIDField(builder, fixedEchelonIDField): builder.PrependInt32Slot(0, fixedEchelonIDField, 0)
+    MinigameJankenFixedEchelonSetExcelStart(builder)
+
+def MinigameJankenFixedEchelonSetExcelAddFixedEchelonIDField(builder, fixedEchelonIDField):
+    builder.PrependInt32Slot(0, fixedEchelonIDField, 0)
+
 def AddFixedEchelonIDField(builder, fixedEchelonIDField):
-    return MinigameJankenFixedEchelonSetExcelAddFixedEchelonIDField(builder, fixedEchelonIDField)
-def MinigameJankenFixedEchelonSetExcelAddEchelonSceneSkipField(builder, echelonSceneSkipField): builder.PrependBoolSlot(1, echelonSceneSkipField, 0)
+    MinigameJankenFixedEchelonSetExcelAddFixedEchelonIDField(builder, fixedEchelonIDField)
+
+def MinigameJankenFixedEchelonSetExcelAddEchelonSceneSkipField(builder, echelonSceneSkipField):
+    builder.PrependBoolSlot(1, echelonSceneSkipField, 0)
+
 def AddEchelonSceneSkipField(builder, echelonSceneSkipField):
-    return MinigameJankenFixedEchelonSetExcelAddEchelonSceneSkipField(builder, echelonSceneSkipField)
-def MinigameJankenFixedEchelonSetExcelAddCharacterIDField(builder, characterIDField): builder.PrependInt32Slot(2, characterIDField, 0)
+    MinigameJankenFixedEchelonSetExcelAddEchelonSceneSkipField(builder, echelonSceneSkipField)
+
+def MinigameJankenFixedEchelonSetExcelAddCharacterIDField(builder, characterIDField):
+    builder.PrependInt32Slot(2, characterIDField, 0)
+
 def AddCharacterIDField(builder, characterIDField):
-    return MinigameJankenFixedEchelonSetExcelAddCharacterIDField(builder, characterIDField)
-def MinigameJankenFixedEchelonSetExcelAddEquipMentIDField(builder, equipMentIDField): builder.PrependInt32Slot(3, equipMentIDField, 0)
+    MinigameJankenFixedEchelonSetExcelAddCharacterIDField(builder, characterIDField)
+
+def MinigameJankenFixedEchelonSetExcelAddEquipMentIDField(builder, equipMentIDField):
+    builder.PrependInt32Slot(3, equipMentIDField, 0)
+
 def AddEquipMentIDField(builder, equipMentIDField):
-    return MinigameJankenFixedEchelonSetExcelAddEquipMentIDField(builder, equipMentIDField)
-def MinigameJankenFixedEchelonSetExcelEnd(builder): return builder.EndObject()
+    MinigameJankenFixedEchelonSetExcelAddEquipMentIDField(builder, equipMentIDField)
+
+def MinigameJankenFixedEchelonSetExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return MinigameJankenFixedEchelonSetExcelEnd(builder)

@@ -49,15 +49,26 @@ class ShopCashPromotionPopupExcelTable(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         return o == 0
 
-def ShopCashPromotionPopupExcelTableStart(builder): builder.StartObject(1)
+def ShopCashPromotionPopupExcelTableStart(builder):
+    builder.StartObject(1)
+
 def Start(builder):
-    return ShopCashPromotionPopupExcelTableStart(builder)
-def ShopCashPromotionPopupExcelTableAddDataList(builder, dataList): builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+    ShopCashPromotionPopupExcelTableStart(builder)
+
+def ShopCashPromotionPopupExcelTableAddDataList(builder, dataList):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+
 def AddDataList(builder, dataList):
-    return ShopCashPromotionPopupExcelTableAddDataList(builder, dataList)
-def ShopCashPromotionPopupExcelTableStartDataListVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartDataListVector(builder, numElems):
+    ShopCashPromotionPopupExcelTableAddDataList(builder, dataList)
+
+def ShopCashPromotionPopupExcelTableStartDataListVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartDataListVector(builder, numElems: int) -> int:
     return ShopCashPromotionPopupExcelTableStartDataListVector(builder, numElems)
-def ShopCashPromotionPopupExcelTableEnd(builder): return builder.EndObject()
+
+def ShopCashPromotionPopupExcelTableEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return ShopCashPromotionPopupExcelTableEnd(builder)

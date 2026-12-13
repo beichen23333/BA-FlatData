@@ -198,78 +198,152 @@ class InteractiveWorldRaidBossGroupExcel(object):
             return bool(self._tab.Get(flatbuffers.number_types.BoolFlags, o + self._tab.Pos))
         return False
 
-def InteractiveWorldRaidBossGroupExcelStart(builder): builder.StartObject(22)
+def InteractiveWorldRaidBossGroupExcelStart(builder):
+    builder.StartObject(22)
+
 def Start(builder):
-    return InteractiveWorldRaidBossGroupExcelStart(builder)
-def InteractiveWorldRaidBossGroupExcelAddIdField(builder, idField): builder.PrependInt32Slot(0, idField, 0)
+    InteractiveWorldRaidBossGroupExcelStart(builder)
+
+def InteractiveWorldRaidBossGroupExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(0, idField, 0)
+
 def AddIdField(builder, idField):
-    return InteractiveWorldRaidBossGroupExcelAddIdField(builder, idField)
-def InteractiveWorldRaidBossGroupExcelAddWorldRaidBossGroupIdField(builder, worldRaidBossGroupIdField): builder.PrependInt32Slot(1, worldRaidBossGroupIdField, 0)
+    InteractiveWorldRaidBossGroupExcelAddIdField(builder, idField)
+
+def InteractiveWorldRaidBossGroupExcelAddWorldRaidBossGroupIdField(builder, worldRaidBossGroupIdField):
+    builder.PrependInt32Slot(1, worldRaidBossGroupIdField, 0)
+
 def AddWorldRaidBossGroupIdField(builder, worldRaidBossGroupIdField):
-    return InteractiveWorldRaidBossGroupExcelAddWorldRaidBossGroupIdField(builder, worldRaidBossGroupIdField)
-def InteractiveWorldRaidBossGroupExcelAddWorldBossHPLinkGroupField(builder, worldBossHPLinkGroupField): builder.PrependInt32Slot(2, worldBossHPLinkGroupField, 0)
+    InteractiveWorldRaidBossGroupExcelAddWorldRaidBossGroupIdField(builder, worldRaidBossGroupIdField)
+
+def InteractiveWorldRaidBossGroupExcelAddWorldBossHPLinkGroupField(builder, worldBossHPLinkGroupField):
+    builder.PrependInt32Slot(2, worldBossHPLinkGroupField, 0)
+
 def AddWorldBossHPLinkGroupField(builder, worldBossHPLinkGroupField):
-    return InteractiveWorldRaidBossGroupExcelAddWorldBossHPLinkGroupField(builder, worldBossHPLinkGroupField)
-def InteractiveWorldRaidBossGroupExcelAddWorldBossNameField(builder, worldBossNameField): builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(worldBossNameField), 0)
+    InteractiveWorldRaidBossGroupExcelAddWorldBossHPLinkGroupField(builder, worldBossHPLinkGroupField)
+
+def InteractiveWorldRaidBossGroupExcelAddWorldBossNameField(builder, worldBossNameField):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(worldBossNameField), 0)
+
 def AddWorldBossNameField(builder, worldBossNameField):
-    return InteractiveWorldRaidBossGroupExcelAddWorldBossNameField(builder, worldBossNameField)
-def InteractiveWorldRaidBossGroupExcelAddWorldBossPopupPortraitField(builder, worldBossPopupPortraitField): builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(worldBossPopupPortraitField), 0)
+    InteractiveWorldRaidBossGroupExcelAddWorldBossNameField(builder, worldBossNameField)
+
+def InteractiveWorldRaidBossGroupExcelAddWorldBossPopupPortraitField(builder, worldBossPopupPortraitField):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(worldBossPopupPortraitField), 0)
+
 def AddWorldBossPopupPortraitField(builder, worldBossPopupPortraitField):
-    return InteractiveWorldRaidBossGroupExcelAddWorldBossPopupPortraitField(builder, worldBossPopupPortraitField)
-def InteractiveWorldRaidBossGroupExcelAddWorldBossPopupNameTextureField(builder, worldBossPopupNameTextureField): builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(worldBossPopupNameTextureField), 0)
+    InteractiveWorldRaidBossGroupExcelAddWorldBossPopupPortraitField(builder, worldBossPopupPortraitField)
+
+def InteractiveWorldRaidBossGroupExcelAddWorldBossPopupNameTextureField(builder, worldBossPopupNameTextureField):
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(worldBossPopupNameTextureField), 0)
+
 def AddWorldBossPopupNameTextureField(builder, worldBossPopupNameTextureField):
-    return InteractiveWorldRaidBossGroupExcelAddWorldBossPopupNameTextureField(builder, worldBossPopupNameTextureField)
-def InteractiveWorldRaidBossGroupExcelAddWorldBossPopupBGField(builder, worldBossPopupBGField): builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(worldBossPopupBGField), 0)
+    InteractiveWorldRaidBossGroupExcelAddWorldBossPopupNameTextureField(builder, worldBossPopupNameTextureField)
+
+def InteractiveWorldRaidBossGroupExcelAddWorldBossPopupBGField(builder, worldBossPopupBGField):
+    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(worldBossPopupBGField), 0)
+
 def AddWorldBossPopupBGField(builder, worldBossPopupBGField):
-    return InteractiveWorldRaidBossGroupExcelAddWorldBossPopupBGField(builder, worldBossPopupBGField)
-def InteractiveWorldRaidBossGroupExcelAddWorldBossParcelPortraitField(builder, worldBossParcelPortraitField): builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(worldBossParcelPortraitField), 0)
+    InteractiveWorldRaidBossGroupExcelAddWorldBossPopupBGField(builder, worldBossPopupBGField)
+
+def InteractiveWorldRaidBossGroupExcelAddWorldBossParcelPortraitField(builder, worldBossParcelPortraitField):
+    builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(worldBossParcelPortraitField), 0)
+
 def AddWorldBossParcelPortraitField(builder, worldBossParcelPortraitField):
-    return InteractiveWorldRaidBossGroupExcelAddWorldBossParcelPortraitField(builder, worldBossParcelPortraitField)
-def InteractiveWorldRaidBossGroupExcelAddWorldBossListParcelField(builder, worldBossListParcelField): builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(worldBossListParcelField), 0)
+    InteractiveWorldRaidBossGroupExcelAddWorldBossParcelPortraitField(builder, worldBossParcelPortraitField)
+
+def InteractiveWorldRaidBossGroupExcelAddWorldBossListParcelField(builder, worldBossListParcelField):
+    builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(worldBossListParcelField), 0)
+
 def AddWorldBossListParcelField(builder, worldBossListParcelField):
-    return InteractiveWorldRaidBossGroupExcelAddWorldBossListParcelField(builder, worldBossListParcelField)
-def InteractiveWorldRaidBossGroupExcelAddWorldBossHPField(builder, worldBossHPField): builder.PrependInt32Slot(9, worldBossHPField, 0)
+    InteractiveWorldRaidBossGroupExcelAddWorldBossListParcelField(builder, worldBossListParcelField)
+
+def InteractiveWorldRaidBossGroupExcelAddWorldBossHPField(builder, worldBossHPField):
+    builder.PrependInt32Slot(9, worldBossHPField, 0)
+
 def AddWorldBossHPField(builder, worldBossHPField):
-    return InteractiveWorldRaidBossGroupExcelAddWorldBossHPField(builder, worldBossHPField)
-def InteractiveWorldRaidBossGroupExcelAddUIHideBeforeSpawnField(builder, uIHideBeforeSpawnField): builder.PrependBoolSlot(10, uIHideBeforeSpawnField, 0)
+    InteractiveWorldRaidBossGroupExcelAddWorldBossHPField(builder, worldBossHPField)
+
+def InteractiveWorldRaidBossGroupExcelAddUIHideBeforeSpawnField(builder, uIHideBeforeSpawnField):
+    builder.PrependBoolSlot(10, uIHideBeforeSpawnField, 0)
+
 def AddUIHideBeforeSpawnField(builder, uIHideBeforeSpawnField):
-    return InteractiveWorldRaidBossGroupExcelAddUIHideBeforeSpawnField(builder, uIHideBeforeSpawnField)
-def InteractiveWorldRaidBossGroupExcelAddHideAnotherBossKilledField(builder, hideAnotherBossKilledField): builder.PrependBoolSlot(11, hideAnotherBossKilledField, 0)
+    InteractiveWorldRaidBossGroupExcelAddUIHideBeforeSpawnField(builder, uIHideBeforeSpawnField)
+
+def InteractiveWorldRaidBossGroupExcelAddHideAnotherBossKilledField(builder, hideAnotherBossKilledField):
+    builder.PrependBoolSlot(11, hideAnotherBossKilledField, 0)
+
 def AddHideAnotherBossKilledField(builder, hideAnotherBossKilledField):
-    return InteractiveWorldRaidBossGroupExcelAddHideAnotherBossKilledField(builder, hideAnotherBossKilledField)
-def InteractiveWorldRaidBossGroupExcelAddWorldBossClearRewardGroupIdField(builder, worldBossClearRewardGroupIdField): builder.PrependInt32Slot(12, worldBossClearRewardGroupIdField, 0)
+    InteractiveWorldRaidBossGroupExcelAddHideAnotherBossKilledField(builder, hideAnotherBossKilledField)
+
+def InteractiveWorldRaidBossGroupExcelAddWorldBossClearRewardGroupIdField(builder, worldBossClearRewardGroupIdField):
+    builder.PrependInt32Slot(12, worldBossClearRewardGroupIdField, 0)
+
 def AddWorldBossClearRewardGroupIdField(builder, worldBossClearRewardGroupIdField):
-    return InteractiveWorldRaidBossGroupExcelAddWorldBossClearRewardGroupIdField(builder, worldBossClearRewardGroupIdField)
-def InteractiveWorldRaidBossGroupExcelAddAnotherBossKilledField(builder, anotherBossKilledField): builder.PrependUOffsetTRelativeSlot(13, flatbuffers.number_types.UOffsetTFlags.py_type(anotherBossKilledField), 0)
+    InteractiveWorldRaidBossGroupExcelAddWorldBossClearRewardGroupIdField(builder, worldBossClearRewardGroupIdField)
+
+def InteractiveWorldRaidBossGroupExcelAddAnotherBossKilledField(builder, anotherBossKilledField):
+    builder.PrependUOffsetTRelativeSlot(13, flatbuffers.number_types.UOffsetTFlags.py_type(anotherBossKilledField), 0)
+
 def AddAnotherBossKilledField(builder, anotherBossKilledField):
-    return InteractiveWorldRaidBossGroupExcelAddAnotherBossKilledField(builder, anotherBossKilledField)
-def InteractiveWorldRaidBossGroupExcelStartAnotherBossKilledFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartAnotherBossKilledFieldVector(builder, numElems):
+    InteractiveWorldRaidBossGroupExcelAddAnotherBossKilledField(builder, anotherBossKilledField)
+
+def InteractiveWorldRaidBossGroupExcelStartAnotherBossKilledFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartAnotherBossKilledFieldVector(builder, numElems: int) -> int:
     return InteractiveWorldRaidBossGroupExcelStartAnotherBossKilledFieldVector(builder, numElems)
-def InteractiveWorldRaidBossGroupExcelAddEchelonConstraintGroupIdField(builder, echelonConstraintGroupIdField): builder.PrependInt32Slot(14, echelonConstraintGroupIdField, 0)
+
+def InteractiveWorldRaidBossGroupExcelAddEchelonConstraintGroupIdField(builder, echelonConstraintGroupIdField):
+    builder.PrependInt32Slot(14, echelonConstraintGroupIdField, 0)
+
 def AddEchelonConstraintGroupIdField(builder, echelonConstraintGroupIdField):
-    return InteractiveWorldRaidBossGroupExcelAddEchelonConstraintGroupIdField(builder, echelonConstraintGroupIdField)
-def InteractiveWorldRaidBossGroupExcelAddExclusiveOperatorBossSpawnField(builder, exclusiveOperatorBossSpawnField): builder.PrependUOffsetTRelativeSlot(15, flatbuffers.number_types.UOffsetTFlags.py_type(exclusiveOperatorBossSpawnField), 0)
+    InteractiveWorldRaidBossGroupExcelAddEchelonConstraintGroupIdField(builder, echelonConstraintGroupIdField)
+
+def InteractiveWorldRaidBossGroupExcelAddExclusiveOperatorBossSpawnField(builder, exclusiveOperatorBossSpawnField):
+    builder.PrependUOffsetTRelativeSlot(15, flatbuffers.number_types.UOffsetTFlags.py_type(exclusiveOperatorBossSpawnField), 0)
+
 def AddExclusiveOperatorBossSpawnField(builder, exclusiveOperatorBossSpawnField):
-    return InteractiveWorldRaidBossGroupExcelAddExclusiveOperatorBossSpawnField(builder, exclusiveOperatorBossSpawnField)
-def InteractiveWorldRaidBossGroupExcelAddExclusiveOperatorBossKillField(builder, exclusiveOperatorBossKillField): builder.PrependUOffsetTRelativeSlot(16, flatbuffers.number_types.UOffsetTFlags.py_type(exclusiveOperatorBossKillField), 0)
+    InteractiveWorldRaidBossGroupExcelAddExclusiveOperatorBossSpawnField(builder, exclusiveOperatorBossSpawnField)
+
+def InteractiveWorldRaidBossGroupExcelAddExclusiveOperatorBossKillField(builder, exclusiveOperatorBossKillField):
+    builder.PrependUOffsetTRelativeSlot(16, flatbuffers.number_types.UOffsetTFlags.py_type(exclusiveOperatorBossKillField), 0)
+
 def AddExclusiveOperatorBossKillField(builder, exclusiveOperatorBossKillField):
-    return InteractiveWorldRaidBossGroupExcelAddExclusiveOperatorBossKillField(builder, exclusiveOperatorBossKillField)
-def InteractiveWorldRaidBossGroupExcelAddExclusiveOperatorScenarioBattleField(builder, exclusiveOperatorScenarioBattleField): builder.PrependUOffsetTRelativeSlot(17, flatbuffers.number_types.UOffsetTFlags.py_type(exclusiveOperatorScenarioBattleField), 0)
+    InteractiveWorldRaidBossGroupExcelAddExclusiveOperatorBossKillField(builder, exclusiveOperatorBossKillField)
+
+def InteractiveWorldRaidBossGroupExcelAddExclusiveOperatorScenarioBattleField(builder, exclusiveOperatorScenarioBattleField):
+    builder.PrependUOffsetTRelativeSlot(17, flatbuffers.number_types.UOffsetTFlags.py_type(exclusiveOperatorScenarioBattleField), 0)
+
 def AddExclusiveOperatorScenarioBattleField(builder, exclusiveOperatorScenarioBattleField):
-    return InteractiveWorldRaidBossGroupExcelAddExclusiveOperatorScenarioBattleField(builder, exclusiveOperatorScenarioBattleField)
-def InteractiveWorldRaidBossGroupExcelAddExclusiveOperatorBossDamagedField(builder, exclusiveOperatorBossDamagedField): builder.PrependUOffsetTRelativeSlot(18, flatbuffers.number_types.UOffsetTFlags.py_type(exclusiveOperatorBossDamagedField), 0)
+    InteractiveWorldRaidBossGroupExcelAddExclusiveOperatorScenarioBattleField(builder, exclusiveOperatorScenarioBattleField)
+
+def InteractiveWorldRaidBossGroupExcelAddExclusiveOperatorBossDamagedField(builder, exclusiveOperatorBossDamagedField):
+    builder.PrependUOffsetTRelativeSlot(18, flatbuffers.number_types.UOffsetTFlags.py_type(exclusiveOperatorBossDamagedField), 0)
+
 def AddExclusiveOperatorBossDamagedField(builder, exclusiveOperatorBossDamagedField):
-    return InteractiveWorldRaidBossGroupExcelAddExclusiveOperatorBossDamagedField(builder, exclusiveOperatorBossDamagedField)
-def InteractiveWorldRaidBossGroupExcelAddBossGroupOpenConditionField(builder, bossGroupOpenConditionField): builder.PrependInt32Slot(19, bossGroupOpenConditionField, 0)
+    InteractiveWorldRaidBossGroupExcelAddExclusiveOperatorBossDamagedField(builder, exclusiveOperatorBossDamagedField)
+
+def InteractiveWorldRaidBossGroupExcelAddBossGroupOpenConditionField(builder, bossGroupOpenConditionField):
+    builder.PrependInt32Slot(19, bossGroupOpenConditionField, 0)
+
 def AddBossGroupOpenConditionField(builder, bossGroupOpenConditionField):
-    return InteractiveWorldRaidBossGroupExcelAddBossGroupOpenConditionField(builder, bossGroupOpenConditionField)
-def InteractiveWorldRaidBossGroupExcelAddRaidScenarioBattleLocalizeKeyField(builder, raidScenarioBattleLocalizeKeyField): builder.PrependUOffsetTRelativeSlot(20, flatbuffers.number_types.UOffsetTFlags.py_type(raidScenarioBattleLocalizeKeyField), 0)
+    InteractiveWorldRaidBossGroupExcelAddBossGroupOpenConditionField(builder, bossGroupOpenConditionField)
+
+def InteractiveWorldRaidBossGroupExcelAddRaidScenarioBattleLocalizeKeyField(builder, raidScenarioBattleLocalizeKeyField):
+    builder.PrependUOffsetTRelativeSlot(20, flatbuffers.number_types.UOffsetTFlags.py_type(raidScenarioBattleLocalizeKeyField), 0)
+
 def AddRaidScenarioBattleLocalizeKeyField(builder, raidScenarioBattleLocalizeKeyField):
-    return InteractiveWorldRaidBossGroupExcelAddRaidScenarioBattleLocalizeKeyField(builder, raidScenarioBattleLocalizeKeyField)
-def InteractiveWorldRaidBossGroupExcelAddIsSeasonFinalBossField(builder, isSeasonFinalBossField): builder.PrependBoolSlot(21, isSeasonFinalBossField, 0)
+    InteractiveWorldRaidBossGroupExcelAddRaidScenarioBattleLocalizeKeyField(builder, raidScenarioBattleLocalizeKeyField)
+
+def InteractiveWorldRaidBossGroupExcelAddIsSeasonFinalBossField(builder, isSeasonFinalBossField):
+    builder.PrependBoolSlot(21, isSeasonFinalBossField, 0)
+
 def AddIsSeasonFinalBossField(builder, isSeasonFinalBossField):
-    return InteractiveWorldRaidBossGroupExcelAddIsSeasonFinalBossField(builder, isSeasonFinalBossField)
-def InteractiveWorldRaidBossGroupExcelEnd(builder): return builder.EndObject()
+    InteractiveWorldRaidBossGroupExcelAddIsSeasonFinalBossField(builder, isSeasonFinalBossField)
+
+def InteractiveWorldRaidBossGroupExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return InteractiveWorldRaidBossGroupExcelEnd(builder)

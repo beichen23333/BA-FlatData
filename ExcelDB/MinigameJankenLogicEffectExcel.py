@@ -45,18 +45,32 @@ class MinigameJankenLogicEffectExcel(object):
             return self._tab.String(o + self._tab.Pos)
         return None
 
-def MinigameJankenLogicEffectExcelStart(builder): builder.StartObject(3)
+def MinigameJankenLogicEffectExcelStart(builder):
+    builder.StartObject(3)
+
 def Start(builder):
-    return MinigameJankenLogicEffectExcelStart(builder)
-def MinigameJankenLogicEffectExcelAddIdField(builder, idField): builder.PrependInt32Slot(0, idField, 0)
+    MinigameJankenLogicEffectExcelStart(builder)
+
+def MinigameJankenLogicEffectExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(0, idField, 0)
+
 def AddIdField(builder, idField):
-    return MinigameJankenLogicEffectExcelAddIdField(builder, idField)
-def MinigameJankenLogicEffectExcelAddTargetField(builder, targetField): builder.PrependUint32Slot(1, targetField, 0)
+    MinigameJankenLogicEffectExcelAddIdField(builder, idField)
+
+def MinigameJankenLogicEffectExcelAddTargetField(builder, targetField):
+    builder.PrependUint32Slot(1, targetField, 0)
+
 def AddTargetField(builder, targetField):
-    return MinigameJankenLogicEffectExcelAddTargetField(builder, targetField)
-def MinigameJankenLogicEffectExcelAddPathField(builder, pathField): builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(pathField), 0)
+    MinigameJankenLogicEffectExcelAddTargetField(builder, targetField)
+
+def MinigameJankenLogicEffectExcelAddPathField(builder, pathField):
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(pathField), 0)
+
 def AddPathField(builder, pathField):
-    return MinigameJankenLogicEffectExcelAddPathField(builder, pathField)
-def MinigameJankenLogicEffectExcelEnd(builder): return builder.EndObject()
+    MinigameJankenLogicEffectExcelAddPathField(builder, pathField)
+
+def MinigameJankenLogicEffectExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return MinigameJankenLogicEffectExcelEnd(builder)

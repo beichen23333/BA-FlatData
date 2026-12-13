@@ -169,63 +169,122 @@ class ShopCashStepupExcel(object):
             return bool(self._tab.Get(flatbuffers.number_types.BoolFlags, o + self._tab.Pos))
         return False
 
-def ShopCashStepupExcelStart(builder): builder.StartObject(16)
+def ShopCashStepupExcelStart(builder):
+    builder.StartObject(16)
+
 def Start(builder):
-    return ShopCashStepupExcelStart(builder)
-def ShopCashStepupExcelAddIdField(builder, idField): builder.PrependInt32Slot(0, idField, 0)
+    ShopCashStepupExcelStart(builder)
+
+def ShopCashStepupExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(0, idField, 0)
+
 def AddIdField(builder, idField):
-    return ShopCashStepupExcelAddIdField(builder, idField)
-def ShopCashStepupExcelAddStepField(builder, stepField): builder.PrependInt32Slot(1, stepField, 0)
+    ShopCashStepupExcelAddIdField(builder, idField)
+
+def ShopCashStepupExcelAddStepField(builder, stepField):
+    builder.PrependInt32Slot(1, stepField, 0)
+
 def AddStepField(builder, stepField):
-    return ShopCashStepupExcelAddStepField(builder, stepField)
-def ShopCashStepupExcelAddIsFreeProductField(builder, isFreeProductField): builder.PrependBoolSlot(2, isFreeProductField, 0)
+    ShopCashStepupExcelAddStepField(builder, stepField)
+
+def ShopCashStepupExcelAddIsFreeProductField(builder, isFreeProductField):
+    builder.PrependBoolSlot(2, isFreeProductField, 0)
+
 def AddIsFreeProductField(builder, isFreeProductField):
-    return ShopCashStepupExcelAddIsFreeProductField(builder, isFreeProductField)
-def ShopCashStepupExcelAddShopCashIdsField(builder, shopCashIdsField): builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(shopCashIdsField), 0)
+    ShopCashStepupExcelAddIsFreeProductField(builder, isFreeProductField)
+
+def ShopCashStepupExcelAddShopCashIdsField(builder, shopCashIdsField):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(shopCashIdsField), 0)
+
 def AddShopCashIdsField(builder, shopCashIdsField):
-    return ShopCashStepupExcelAddShopCashIdsField(builder, shopCashIdsField)
-def ShopCashStepupExcelStartShopCashIdsFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartShopCashIdsFieldVector(builder, numElems):
+    ShopCashStepupExcelAddShopCashIdsField(builder, shopCashIdsField)
+
+def ShopCashStepupExcelStartShopCashIdsFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartShopCashIdsFieldVector(builder, numElems: int) -> int:
     return ShopCashStepupExcelStartShopCashIdsFieldVector(builder, numElems)
-def ShopCashStepupExcelAddTargetGroupField(builder, targetGroupField): builder.PrependInt32Slot(4, targetGroupField, 0)
+
+def ShopCashStepupExcelAddTargetGroupField(builder, targetGroupField):
+    builder.PrependInt32Slot(4, targetGroupField, 0)
+
 def AddTargetGroupField(builder, targetGroupField):
-    return ShopCashStepupExcelAddTargetGroupField(builder, targetGroupField)
-def ShopCashStepupExcelAddTitlePathField(builder, titlePathField): builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(titlePathField), 0)
+    ShopCashStepupExcelAddTargetGroupField(builder, targetGroupField)
+
+def ShopCashStepupExcelAddTitlePathField(builder, titlePathField):
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(titlePathField), 0)
+
 def AddTitlePathField(builder, titlePathField):
-    return ShopCashStepupExcelAddTitlePathField(builder, titlePathField)
-def ShopCashStepupExcelAddColorsField(builder, colorsField): builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(colorsField), 0)
+    ShopCashStepupExcelAddTitlePathField(builder, titlePathField)
+
+def ShopCashStepupExcelAddColorsField(builder, colorsField):
+    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(colorsField), 0)
+
 def AddColorsField(builder, colorsField):
-    return ShopCashStepupExcelAddColorsField(builder, colorsField)
-def ShopCashStepupExcelStartColorsFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartColorsFieldVector(builder, numElems):
+    ShopCashStepupExcelAddColorsField(builder, colorsField)
+
+def ShopCashStepupExcelStartColorsFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartColorsFieldVector(builder, numElems: int) -> int:
     return ShopCashStepupExcelStartColorsFieldVector(builder, numElems)
-def ShopCashStepupExcelAddLocalizeCodeIdField(builder, localizeCodeIdField): builder.PrependUint32Slot(7, localizeCodeIdField, 0)
+
+def ShopCashStepupExcelAddLocalizeCodeIdField(builder, localizeCodeIdField):
+    builder.PrependUint32Slot(7, localizeCodeIdField, 0)
+
 def AddLocalizeCodeIdField(builder, localizeCodeIdField):
-    return ShopCashStepupExcelAddLocalizeCodeIdField(builder, localizeCodeIdField)
-def ShopCashStepupExcelAddBottomBoxPrefabNameField(builder, bottomBoxPrefabNameField): builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(bottomBoxPrefabNameField), 0)
+    ShopCashStepupExcelAddLocalizeCodeIdField(builder, localizeCodeIdField)
+
+def ShopCashStepupExcelAddBottomBoxPrefabNameField(builder, bottomBoxPrefabNameField):
+    builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(bottomBoxPrefabNameField), 0)
+
 def AddBottomBoxPrefabNameField(builder, bottomBoxPrefabNameField):
-    return ShopCashStepupExcelAddBottomBoxPrefabNameField(builder, bottomBoxPrefabNameField)
-def ShopCashStepupExcelAddCategoryTypeField(builder, categoryTypeField): builder.PrependInt32Slot(9, categoryTypeField, 0)
+    ShopCashStepupExcelAddBottomBoxPrefabNameField(builder, bottomBoxPrefabNameField)
+
+def ShopCashStepupExcelAddCategoryTypeField(builder, categoryTypeField):
+    builder.PrependInt32Slot(9, categoryTypeField, 0)
+
 def AddCategoryTypeField(builder, categoryTypeField):
-    return ShopCashStepupExcelAddCategoryTypeField(builder, categoryTypeField)
-def ShopCashStepupExcelAddStepupDisplayTagField(builder, stepupDisplayTagField): builder.PrependInt32Slot(10, stepupDisplayTagField, 0)
+    ShopCashStepupExcelAddCategoryTypeField(builder, categoryTypeField)
+
+def ShopCashStepupExcelAddStepupDisplayTagField(builder, stepupDisplayTagField):
+    builder.PrependInt32Slot(10, stepupDisplayTagField, 0)
+
 def AddStepupDisplayTagField(builder, stepupDisplayTagField):
-    return ShopCashStepupExcelAddStepupDisplayTagField(builder, stepupDisplayTagField)
-def ShopCashStepupExcelAddProductSaleTypeField(builder, productSaleTypeField): builder.PrependInt32Slot(11, productSaleTypeField, 0)
+    ShopCashStepupExcelAddStepupDisplayTagField(builder, stepupDisplayTagField)
+
+def ShopCashStepupExcelAddProductSaleTypeField(builder, productSaleTypeField):
+    builder.PrependInt32Slot(11, productSaleTypeField, 0)
+
 def AddProductSaleTypeField(builder, productSaleTypeField):
-    return ShopCashStepupExcelAddProductSaleTypeField(builder, productSaleTypeField)
-def ShopCashStepupExcelAddSalePeriodFromField(builder, salePeriodFromField): builder.PrependUOffsetTRelativeSlot(12, flatbuffers.number_types.UOffsetTFlags.py_type(salePeriodFromField), 0)
+    ShopCashStepupExcelAddProductSaleTypeField(builder, productSaleTypeField)
+
+def ShopCashStepupExcelAddSalePeriodFromField(builder, salePeriodFromField):
+    builder.PrependUOffsetTRelativeSlot(12, flatbuffers.number_types.UOffsetTFlags.py_type(salePeriodFromField), 0)
+
 def AddSalePeriodFromField(builder, salePeriodFromField):
-    return ShopCashStepupExcelAddSalePeriodFromField(builder, salePeriodFromField)
-def ShopCashStepupExcelAddSalePeriodToField(builder, salePeriodToField): builder.PrependUOffsetTRelativeSlot(13, flatbuffers.number_types.UOffsetTFlags.py_type(salePeriodToField), 0)
+    ShopCashStepupExcelAddSalePeriodFromField(builder, salePeriodFromField)
+
+def ShopCashStepupExcelAddSalePeriodToField(builder, salePeriodToField):
+    builder.PrependUOffsetTRelativeSlot(13, flatbuffers.number_types.UOffsetTFlags.py_type(salePeriodToField), 0)
+
 def AddSalePeriodToField(builder, salePeriodToField):
-    return ShopCashStepupExcelAddSalePeriodToField(builder, salePeriodToField)
-def ShopCashStepupExcelAddProductSaleDayField(builder, productSaleDayField): builder.PrependInt32Slot(14, productSaleDayField, 0)
+    ShopCashStepupExcelAddSalePeriodToField(builder, salePeriodToField)
+
+def ShopCashStepupExcelAddProductSaleDayField(builder, productSaleDayField):
+    builder.PrependInt32Slot(14, productSaleDayField, 0)
+
 def AddProductSaleDayField(builder, productSaleDayField):
-    return ShopCashStepupExcelAddProductSaleDayField(builder, productSaleDayField)
-def ShopCashStepupExcelAddPeriodTagField(builder, periodTagField): builder.PrependBoolSlot(15, periodTagField, 0)
+    ShopCashStepupExcelAddProductSaleDayField(builder, productSaleDayField)
+
+def ShopCashStepupExcelAddPeriodTagField(builder, periodTagField):
+    builder.PrependBoolSlot(15, periodTagField, 0)
+
 def AddPeriodTagField(builder, periodTagField):
-    return ShopCashStepupExcelAddPeriodTagField(builder, periodTagField)
-def ShopCashStepupExcelEnd(builder): return builder.EndObject()
+    ShopCashStepupExcelAddPeriodTagField(builder, periodTagField)
+
+def ShopCashStepupExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return ShopCashStepupExcelEnd(builder)

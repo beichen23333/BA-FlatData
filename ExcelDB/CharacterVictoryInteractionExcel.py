@@ -248,105 +248,206 @@ class CharacterVictoryInteractionExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
-def CharacterVictoryInteractionExcelStart(builder): builder.StartObject(32)
+def CharacterVictoryInteractionExcelStart(builder):
+    builder.StartObject(32)
+
 def Start(builder):
-    return CharacterVictoryInteractionExcelStart(builder)
-def CharacterVictoryInteractionExcelAddInteractionIdField(builder, interactionIdField): builder.PrependInt32Slot(0, interactionIdField, 0)
+    CharacterVictoryInteractionExcelStart(builder)
+
+def CharacterVictoryInteractionExcelAddInteractionIdField(builder, interactionIdField):
+    builder.PrependInt32Slot(0, interactionIdField, 0)
+
 def AddInteractionIdField(builder, interactionIdField):
-    return CharacterVictoryInteractionExcelAddInteractionIdField(builder, interactionIdField)
-def CharacterVictoryInteractionExcelAddOverrideIfEchelonExtensionField(builder, overrideIfEchelonExtensionField): builder.PrependBoolSlot(1, overrideIfEchelonExtensionField, 0)
+    CharacterVictoryInteractionExcelAddInteractionIdField(builder, interactionIdField)
+
+def CharacterVictoryInteractionExcelAddOverrideIfEchelonExtensionField(builder, overrideIfEchelonExtensionField):
+    builder.PrependBoolSlot(1, overrideIfEchelonExtensionField, 0)
+
 def AddOverrideIfEchelonExtensionField(builder, overrideIfEchelonExtensionField):
-    return CharacterVictoryInteractionExcelAddOverrideIfEchelonExtensionField(builder, overrideIfEchelonExtensionField)
-def CharacterVictoryInteractionExcelAddCostumeId01Field(builder, costumeId01Field): builder.PrependInt32Slot(2, costumeId01Field, 0)
+    CharacterVictoryInteractionExcelAddOverrideIfEchelonExtensionField(builder, overrideIfEchelonExtensionField)
+
+def CharacterVictoryInteractionExcelAddCostumeId01Field(builder, costumeId01Field):
+    builder.PrependInt32Slot(2, costumeId01Field, 0)
+
 def AddCostumeId01Field(builder, costumeId01Field):
-    return CharacterVictoryInteractionExcelAddCostumeId01Field(builder, costumeId01Field)
-def CharacterVictoryInteractionExcelAddPositionIndex01Field(builder, positionIndex01Field): builder.PrependInt32Slot(3, positionIndex01Field, 0)
+    CharacterVictoryInteractionExcelAddCostumeId01Field(builder, costumeId01Field)
+
+def CharacterVictoryInteractionExcelAddPositionIndex01Field(builder, positionIndex01Field):
+    builder.PrependInt32Slot(3, positionIndex01Field, 0)
+
 def AddPositionIndex01Field(builder, positionIndex01Field):
-    return CharacterVictoryInteractionExcelAddPositionIndex01Field(builder, positionIndex01Field)
-def CharacterVictoryInteractionExcelAddVictoryStartAnimationPath01Field(builder, victoryStartAnimationPath01Field): builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(victoryStartAnimationPath01Field), 0)
+    CharacterVictoryInteractionExcelAddPositionIndex01Field(builder, positionIndex01Field)
+
+def CharacterVictoryInteractionExcelAddVictoryStartAnimationPath01Field(builder, victoryStartAnimationPath01Field):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(victoryStartAnimationPath01Field), 0)
+
 def AddVictoryStartAnimationPath01Field(builder, victoryStartAnimationPath01Field):
-    return CharacterVictoryInteractionExcelAddVictoryStartAnimationPath01Field(builder, victoryStartAnimationPath01Field)
-def CharacterVictoryInteractionExcelAddVictoryEndAnimationPath01Field(builder, victoryEndAnimationPath01Field): builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(victoryEndAnimationPath01Field), 0)
+    CharacterVictoryInteractionExcelAddVictoryStartAnimationPath01Field(builder, victoryStartAnimationPath01Field)
+
+def CharacterVictoryInteractionExcelAddVictoryEndAnimationPath01Field(builder, victoryEndAnimationPath01Field):
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(victoryEndAnimationPath01Field), 0)
+
 def AddVictoryEndAnimationPath01Field(builder, victoryEndAnimationPath01Field):
-    return CharacterVictoryInteractionExcelAddVictoryEndAnimationPath01Field(builder, victoryEndAnimationPath01Field)
-def CharacterVictoryInteractionExcelAddVoiceEvent01Field(builder, voiceEvent01Field): builder.PrependInt32Slot(6, voiceEvent01Field, 0)
+    CharacterVictoryInteractionExcelAddVictoryEndAnimationPath01Field(builder, victoryEndAnimationPath01Field)
+
+def CharacterVictoryInteractionExcelAddVoiceEvent01Field(builder, voiceEvent01Field):
+    builder.PrependInt32Slot(6, voiceEvent01Field, 0)
+
 def AddVoiceEvent01Field(builder, voiceEvent01Field):
-    return CharacterVictoryInteractionExcelAddVoiceEvent01Field(builder, voiceEvent01Field)
-def CharacterVictoryInteractionExcelAddCostumeId02Field(builder, costumeId02Field): builder.PrependInt32Slot(7, costumeId02Field, 0)
+    CharacterVictoryInteractionExcelAddVoiceEvent01Field(builder, voiceEvent01Field)
+
+def CharacterVictoryInteractionExcelAddCostumeId02Field(builder, costumeId02Field):
+    builder.PrependInt32Slot(7, costumeId02Field, 0)
+
 def AddCostumeId02Field(builder, costumeId02Field):
-    return CharacterVictoryInteractionExcelAddCostumeId02Field(builder, costumeId02Field)
-def CharacterVictoryInteractionExcelAddPositionIndex02Field(builder, positionIndex02Field): builder.PrependInt32Slot(8, positionIndex02Field, 0)
+    CharacterVictoryInteractionExcelAddCostumeId02Field(builder, costumeId02Field)
+
+def CharacterVictoryInteractionExcelAddPositionIndex02Field(builder, positionIndex02Field):
+    builder.PrependInt32Slot(8, positionIndex02Field, 0)
+
 def AddPositionIndex02Field(builder, positionIndex02Field):
-    return CharacterVictoryInteractionExcelAddPositionIndex02Field(builder, positionIndex02Field)
-def CharacterVictoryInteractionExcelAddVictoryStartAnimationPath02Field(builder, victoryStartAnimationPath02Field): builder.PrependUOffsetTRelativeSlot(9, flatbuffers.number_types.UOffsetTFlags.py_type(victoryStartAnimationPath02Field), 0)
+    CharacterVictoryInteractionExcelAddPositionIndex02Field(builder, positionIndex02Field)
+
+def CharacterVictoryInteractionExcelAddVictoryStartAnimationPath02Field(builder, victoryStartAnimationPath02Field):
+    builder.PrependUOffsetTRelativeSlot(9, flatbuffers.number_types.UOffsetTFlags.py_type(victoryStartAnimationPath02Field), 0)
+
 def AddVictoryStartAnimationPath02Field(builder, victoryStartAnimationPath02Field):
-    return CharacterVictoryInteractionExcelAddVictoryStartAnimationPath02Field(builder, victoryStartAnimationPath02Field)
-def CharacterVictoryInteractionExcelAddVictoryEndAnimationPath02Field(builder, victoryEndAnimationPath02Field): builder.PrependUOffsetTRelativeSlot(10, flatbuffers.number_types.UOffsetTFlags.py_type(victoryEndAnimationPath02Field), 0)
+    CharacterVictoryInteractionExcelAddVictoryStartAnimationPath02Field(builder, victoryStartAnimationPath02Field)
+
+def CharacterVictoryInteractionExcelAddVictoryEndAnimationPath02Field(builder, victoryEndAnimationPath02Field):
+    builder.PrependUOffsetTRelativeSlot(10, flatbuffers.number_types.UOffsetTFlags.py_type(victoryEndAnimationPath02Field), 0)
+
 def AddVictoryEndAnimationPath02Field(builder, victoryEndAnimationPath02Field):
-    return CharacterVictoryInteractionExcelAddVictoryEndAnimationPath02Field(builder, victoryEndAnimationPath02Field)
-def CharacterVictoryInteractionExcelAddVoiceEvent02Field(builder, voiceEvent02Field): builder.PrependInt32Slot(11, voiceEvent02Field, 0)
+    CharacterVictoryInteractionExcelAddVictoryEndAnimationPath02Field(builder, victoryEndAnimationPath02Field)
+
+def CharacterVictoryInteractionExcelAddVoiceEvent02Field(builder, voiceEvent02Field):
+    builder.PrependInt32Slot(11, voiceEvent02Field, 0)
+
 def AddVoiceEvent02Field(builder, voiceEvent02Field):
-    return CharacterVictoryInteractionExcelAddVoiceEvent02Field(builder, voiceEvent02Field)
-def CharacterVictoryInteractionExcelAddCostumeId03Field(builder, costumeId03Field): builder.PrependInt32Slot(12, costumeId03Field, 0)
+    CharacterVictoryInteractionExcelAddVoiceEvent02Field(builder, voiceEvent02Field)
+
+def CharacterVictoryInteractionExcelAddCostumeId03Field(builder, costumeId03Field):
+    builder.PrependInt32Slot(12, costumeId03Field, 0)
+
 def AddCostumeId03Field(builder, costumeId03Field):
-    return CharacterVictoryInteractionExcelAddCostumeId03Field(builder, costumeId03Field)
-def CharacterVictoryInteractionExcelAddPositionIndex03Field(builder, positionIndex03Field): builder.PrependInt32Slot(13, positionIndex03Field, 0)
+    CharacterVictoryInteractionExcelAddCostumeId03Field(builder, costumeId03Field)
+
+def CharacterVictoryInteractionExcelAddPositionIndex03Field(builder, positionIndex03Field):
+    builder.PrependInt32Slot(13, positionIndex03Field, 0)
+
 def AddPositionIndex03Field(builder, positionIndex03Field):
-    return CharacterVictoryInteractionExcelAddPositionIndex03Field(builder, positionIndex03Field)
-def CharacterVictoryInteractionExcelAddVictoryStartAnimationPath03Field(builder, victoryStartAnimationPath03Field): builder.PrependUOffsetTRelativeSlot(14, flatbuffers.number_types.UOffsetTFlags.py_type(victoryStartAnimationPath03Field), 0)
+    CharacterVictoryInteractionExcelAddPositionIndex03Field(builder, positionIndex03Field)
+
+def CharacterVictoryInteractionExcelAddVictoryStartAnimationPath03Field(builder, victoryStartAnimationPath03Field):
+    builder.PrependUOffsetTRelativeSlot(14, flatbuffers.number_types.UOffsetTFlags.py_type(victoryStartAnimationPath03Field), 0)
+
 def AddVictoryStartAnimationPath03Field(builder, victoryStartAnimationPath03Field):
-    return CharacterVictoryInteractionExcelAddVictoryStartAnimationPath03Field(builder, victoryStartAnimationPath03Field)
-def CharacterVictoryInteractionExcelAddVictoryEndAnimationPath03Field(builder, victoryEndAnimationPath03Field): builder.PrependUOffsetTRelativeSlot(15, flatbuffers.number_types.UOffsetTFlags.py_type(victoryEndAnimationPath03Field), 0)
+    CharacterVictoryInteractionExcelAddVictoryStartAnimationPath03Field(builder, victoryStartAnimationPath03Field)
+
+def CharacterVictoryInteractionExcelAddVictoryEndAnimationPath03Field(builder, victoryEndAnimationPath03Field):
+    builder.PrependUOffsetTRelativeSlot(15, flatbuffers.number_types.UOffsetTFlags.py_type(victoryEndAnimationPath03Field), 0)
+
 def AddVictoryEndAnimationPath03Field(builder, victoryEndAnimationPath03Field):
-    return CharacterVictoryInteractionExcelAddVictoryEndAnimationPath03Field(builder, victoryEndAnimationPath03Field)
-def CharacterVictoryInteractionExcelAddVoiceEvent03Field(builder, voiceEvent03Field): builder.PrependInt32Slot(16, voiceEvent03Field, 0)
+    CharacterVictoryInteractionExcelAddVictoryEndAnimationPath03Field(builder, victoryEndAnimationPath03Field)
+
+def CharacterVictoryInteractionExcelAddVoiceEvent03Field(builder, voiceEvent03Field):
+    builder.PrependInt32Slot(16, voiceEvent03Field, 0)
+
 def AddVoiceEvent03Field(builder, voiceEvent03Field):
-    return CharacterVictoryInteractionExcelAddVoiceEvent03Field(builder, voiceEvent03Field)
-def CharacterVictoryInteractionExcelAddCostumeId04Field(builder, costumeId04Field): builder.PrependInt32Slot(17, costumeId04Field, 0)
+    CharacterVictoryInteractionExcelAddVoiceEvent03Field(builder, voiceEvent03Field)
+
+def CharacterVictoryInteractionExcelAddCostumeId04Field(builder, costumeId04Field):
+    builder.PrependInt32Slot(17, costumeId04Field, 0)
+
 def AddCostumeId04Field(builder, costumeId04Field):
-    return CharacterVictoryInteractionExcelAddCostumeId04Field(builder, costumeId04Field)
-def CharacterVictoryInteractionExcelAddPositionIndex04Field(builder, positionIndex04Field): builder.PrependInt32Slot(18, positionIndex04Field, 0)
+    CharacterVictoryInteractionExcelAddCostumeId04Field(builder, costumeId04Field)
+
+def CharacterVictoryInteractionExcelAddPositionIndex04Field(builder, positionIndex04Field):
+    builder.PrependInt32Slot(18, positionIndex04Field, 0)
+
 def AddPositionIndex04Field(builder, positionIndex04Field):
-    return CharacterVictoryInteractionExcelAddPositionIndex04Field(builder, positionIndex04Field)
-def CharacterVictoryInteractionExcelAddVictoryStartAnimationPath04Field(builder, victoryStartAnimationPath04Field): builder.PrependUOffsetTRelativeSlot(19, flatbuffers.number_types.UOffsetTFlags.py_type(victoryStartAnimationPath04Field), 0)
+    CharacterVictoryInteractionExcelAddPositionIndex04Field(builder, positionIndex04Field)
+
+def CharacterVictoryInteractionExcelAddVictoryStartAnimationPath04Field(builder, victoryStartAnimationPath04Field):
+    builder.PrependUOffsetTRelativeSlot(19, flatbuffers.number_types.UOffsetTFlags.py_type(victoryStartAnimationPath04Field), 0)
+
 def AddVictoryStartAnimationPath04Field(builder, victoryStartAnimationPath04Field):
-    return CharacterVictoryInteractionExcelAddVictoryStartAnimationPath04Field(builder, victoryStartAnimationPath04Field)
-def CharacterVictoryInteractionExcelAddVictoryEndAnimationPath04Field(builder, victoryEndAnimationPath04Field): builder.PrependUOffsetTRelativeSlot(20, flatbuffers.number_types.UOffsetTFlags.py_type(victoryEndAnimationPath04Field), 0)
+    CharacterVictoryInteractionExcelAddVictoryStartAnimationPath04Field(builder, victoryStartAnimationPath04Field)
+
+def CharacterVictoryInteractionExcelAddVictoryEndAnimationPath04Field(builder, victoryEndAnimationPath04Field):
+    builder.PrependUOffsetTRelativeSlot(20, flatbuffers.number_types.UOffsetTFlags.py_type(victoryEndAnimationPath04Field), 0)
+
 def AddVictoryEndAnimationPath04Field(builder, victoryEndAnimationPath04Field):
-    return CharacterVictoryInteractionExcelAddVictoryEndAnimationPath04Field(builder, victoryEndAnimationPath04Field)
-def CharacterVictoryInteractionExcelAddVoiceEvent04Field(builder, voiceEvent04Field): builder.PrependInt32Slot(21, voiceEvent04Field, 0)
+    CharacterVictoryInteractionExcelAddVictoryEndAnimationPath04Field(builder, victoryEndAnimationPath04Field)
+
+def CharacterVictoryInteractionExcelAddVoiceEvent04Field(builder, voiceEvent04Field):
+    builder.PrependInt32Slot(21, voiceEvent04Field, 0)
+
 def AddVoiceEvent04Field(builder, voiceEvent04Field):
-    return CharacterVictoryInteractionExcelAddVoiceEvent04Field(builder, voiceEvent04Field)
-def CharacterVictoryInteractionExcelAddCostumeId05Field(builder, costumeId05Field): builder.PrependInt32Slot(22, costumeId05Field, 0)
+    CharacterVictoryInteractionExcelAddVoiceEvent04Field(builder, voiceEvent04Field)
+
+def CharacterVictoryInteractionExcelAddCostumeId05Field(builder, costumeId05Field):
+    builder.PrependInt32Slot(22, costumeId05Field, 0)
+
 def AddCostumeId05Field(builder, costumeId05Field):
-    return CharacterVictoryInteractionExcelAddCostumeId05Field(builder, costumeId05Field)
-def CharacterVictoryInteractionExcelAddPositionIndex05Field(builder, positionIndex05Field): builder.PrependInt32Slot(23, positionIndex05Field, 0)
+    CharacterVictoryInteractionExcelAddCostumeId05Field(builder, costumeId05Field)
+
+def CharacterVictoryInteractionExcelAddPositionIndex05Field(builder, positionIndex05Field):
+    builder.PrependInt32Slot(23, positionIndex05Field, 0)
+
 def AddPositionIndex05Field(builder, positionIndex05Field):
-    return CharacterVictoryInteractionExcelAddPositionIndex05Field(builder, positionIndex05Field)
-def CharacterVictoryInteractionExcelAddVictoryStartAnimationPath05Field(builder, victoryStartAnimationPath05Field): builder.PrependUOffsetTRelativeSlot(24, flatbuffers.number_types.UOffsetTFlags.py_type(victoryStartAnimationPath05Field), 0)
+    CharacterVictoryInteractionExcelAddPositionIndex05Field(builder, positionIndex05Field)
+
+def CharacterVictoryInteractionExcelAddVictoryStartAnimationPath05Field(builder, victoryStartAnimationPath05Field):
+    builder.PrependUOffsetTRelativeSlot(24, flatbuffers.number_types.UOffsetTFlags.py_type(victoryStartAnimationPath05Field), 0)
+
 def AddVictoryStartAnimationPath05Field(builder, victoryStartAnimationPath05Field):
-    return CharacterVictoryInteractionExcelAddVictoryStartAnimationPath05Field(builder, victoryStartAnimationPath05Field)
-def CharacterVictoryInteractionExcelAddVictoryEndAnimationPath05Field(builder, victoryEndAnimationPath05Field): builder.PrependUOffsetTRelativeSlot(25, flatbuffers.number_types.UOffsetTFlags.py_type(victoryEndAnimationPath05Field), 0)
+    CharacterVictoryInteractionExcelAddVictoryStartAnimationPath05Field(builder, victoryStartAnimationPath05Field)
+
+def CharacterVictoryInteractionExcelAddVictoryEndAnimationPath05Field(builder, victoryEndAnimationPath05Field):
+    builder.PrependUOffsetTRelativeSlot(25, flatbuffers.number_types.UOffsetTFlags.py_type(victoryEndAnimationPath05Field), 0)
+
 def AddVictoryEndAnimationPath05Field(builder, victoryEndAnimationPath05Field):
-    return CharacterVictoryInteractionExcelAddVictoryEndAnimationPath05Field(builder, victoryEndAnimationPath05Field)
-def CharacterVictoryInteractionExcelAddVoiceEvent05Field(builder, voiceEvent05Field): builder.PrependInt32Slot(26, voiceEvent05Field, 0)
+    CharacterVictoryInteractionExcelAddVictoryEndAnimationPath05Field(builder, victoryEndAnimationPath05Field)
+
+def CharacterVictoryInteractionExcelAddVoiceEvent05Field(builder, voiceEvent05Field):
+    builder.PrependInt32Slot(26, voiceEvent05Field, 0)
+
 def AddVoiceEvent05Field(builder, voiceEvent05Field):
-    return CharacterVictoryInteractionExcelAddVoiceEvent05Field(builder, voiceEvent05Field)
-def CharacterVictoryInteractionExcelAddCostumeId06Field(builder, costumeId06Field): builder.PrependInt32Slot(27, costumeId06Field, 0)
+    CharacterVictoryInteractionExcelAddVoiceEvent05Field(builder, voiceEvent05Field)
+
+def CharacterVictoryInteractionExcelAddCostumeId06Field(builder, costumeId06Field):
+    builder.PrependInt32Slot(27, costumeId06Field, 0)
+
 def AddCostumeId06Field(builder, costumeId06Field):
-    return CharacterVictoryInteractionExcelAddCostumeId06Field(builder, costumeId06Field)
-def CharacterVictoryInteractionExcelAddPositionIndex06Field(builder, positionIndex06Field): builder.PrependInt32Slot(28, positionIndex06Field, 0)
+    CharacterVictoryInteractionExcelAddCostumeId06Field(builder, costumeId06Field)
+
+def CharacterVictoryInteractionExcelAddPositionIndex06Field(builder, positionIndex06Field):
+    builder.PrependInt32Slot(28, positionIndex06Field, 0)
+
 def AddPositionIndex06Field(builder, positionIndex06Field):
-    return CharacterVictoryInteractionExcelAddPositionIndex06Field(builder, positionIndex06Field)
-def CharacterVictoryInteractionExcelAddVictoryStartAnimationPath06Field(builder, victoryStartAnimationPath06Field): builder.PrependUOffsetTRelativeSlot(29, flatbuffers.number_types.UOffsetTFlags.py_type(victoryStartAnimationPath06Field), 0)
+    CharacterVictoryInteractionExcelAddPositionIndex06Field(builder, positionIndex06Field)
+
+def CharacterVictoryInteractionExcelAddVictoryStartAnimationPath06Field(builder, victoryStartAnimationPath06Field):
+    builder.PrependUOffsetTRelativeSlot(29, flatbuffers.number_types.UOffsetTFlags.py_type(victoryStartAnimationPath06Field), 0)
+
 def AddVictoryStartAnimationPath06Field(builder, victoryStartAnimationPath06Field):
-    return CharacterVictoryInteractionExcelAddVictoryStartAnimationPath06Field(builder, victoryStartAnimationPath06Field)
-def CharacterVictoryInteractionExcelAddVictoryEndAnimationPath06Field(builder, victoryEndAnimationPath06Field): builder.PrependUOffsetTRelativeSlot(30, flatbuffers.number_types.UOffsetTFlags.py_type(victoryEndAnimationPath06Field), 0)
+    CharacterVictoryInteractionExcelAddVictoryStartAnimationPath06Field(builder, victoryStartAnimationPath06Field)
+
+def CharacterVictoryInteractionExcelAddVictoryEndAnimationPath06Field(builder, victoryEndAnimationPath06Field):
+    builder.PrependUOffsetTRelativeSlot(30, flatbuffers.number_types.UOffsetTFlags.py_type(victoryEndAnimationPath06Field), 0)
+
 def AddVictoryEndAnimationPath06Field(builder, victoryEndAnimationPath06Field):
-    return CharacterVictoryInteractionExcelAddVictoryEndAnimationPath06Field(builder, victoryEndAnimationPath06Field)
-def CharacterVictoryInteractionExcelAddVoiceEvent06Field(builder, voiceEvent06Field): builder.PrependInt32Slot(31, voiceEvent06Field, 0)
+    CharacterVictoryInteractionExcelAddVictoryEndAnimationPath06Field(builder, victoryEndAnimationPath06Field)
+
+def CharacterVictoryInteractionExcelAddVoiceEvent06Field(builder, voiceEvent06Field):
+    builder.PrependInt32Slot(31, voiceEvent06Field, 0)
+
 def AddVoiceEvent06Field(builder, voiceEvent06Field):
-    return CharacterVictoryInteractionExcelAddVoiceEvent06Field(builder, voiceEvent06Field)
-def CharacterVictoryInteractionExcelEnd(builder): return builder.EndObject()
+    CharacterVictoryInteractionExcelAddVoiceEvent06Field(builder, voiceEvent06Field)
+
+def CharacterVictoryInteractionExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return CharacterVictoryInteractionExcelEnd(builder)

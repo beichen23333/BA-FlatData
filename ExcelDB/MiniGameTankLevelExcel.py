@@ -209,66 +209,128 @@ class MiniGameTankLevelExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         return o == 0
 
-def MiniGameTankLevelExcelStart(builder): builder.StartObject(15)
+def MiniGameTankLevelExcelStart(builder):
+    builder.StartObject(15)
+
 def Start(builder):
-    return MiniGameTankLevelExcelStart(builder)
-def MiniGameTankLevelExcelAddEventContentIdField(builder, eventContentIdField): builder.PrependInt32Slot(0, eventContentIdField, 0)
+    MiniGameTankLevelExcelStart(builder)
+
+def MiniGameTankLevelExcelAddEventContentIdField(builder, eventContentIdField):
+    builder.PrependInt32Slot(0, eventContentIdField, 0)
+
 def AddEventContentIdField(builder, eventContentIdField):
-    return MiniGameTankLevelExcelAddEventContentIdField(builder, eventContentIdField)
-def MiniGameTankLevelExcelAddStageIdField(builder, stageIdField): builder.PrependInt32Slot(1, stageIdField, 0)
+    MiniGameTankLevelExcelAddEventContentIdField(builder, eventContentIdField)
+
+def MiniGameTankLevelExcelAddStageIdField(builder, stageIdField):
+    builder.PrependInt32Slot(1, stageIdField, 0)
+
 def AddStageIdField(builder, stageIdField):
-    return MiniGameTankLevelExcelAddStageIdField(builder, stageIdField)
-def MiniGameTankLevelExcelAddArtLevelField(builder, artLevelField): builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(artLevelField), 0)
+    MiniGameTankLevelExcelAddStageIdField(builder, stageIdField)
+
+def MiniGameTankLevelExcelAddArtLevelField(builder, artLevelField):
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(artLevelField), 0)
+
 def AddArtLevelField(builder, artLevelField):
-    return MiniGameTankLevelExcelAddArtLevelField(builder, artLevelField)
-def MiniGameTankLevelExcelAddBGMIdField(builder, bGMIdField): builder.PrependInt32Slot(3, bGMIdField, 0)
+    MiniGameTankLevelExcelAddArtLevelField(builder, artLevelField)
+
+def MiniGameTankLevelExcelAddBGMIdField(builder, bGMIdField):
+    builder.PrependInt32Slot(3, bGMIdField, 0)
+
 def AddBGMIdField(builder, bGMIdField):
-    return MiniGameTankLevelExcelAddBGMIdField(builder, bGMIdField)
-def MiniGameTankLevelExcelAddFirstPatternDistanceField(builder, firstPatternDistanceField): builder.PrependInt32Slot(4, firstPatternDistanceField, 0)
+    MiniGameTankLevelExcelAddBGMIdField(builder, bGMIdField)
+
+def MiniGameTankLevelExcelAddFirstPatternDistanceField(builder, firstPatternDistanceField):
+    builder.PrependInt32Slot(4, firstPatternDistanceField, 0)
+
 def AddFirstPatternDistanceField(builder, firstPatternDistanceField):
-    return MiniGameTankLevelExcelAddFirstPatternDistanceField(builder, firstPatternDistanceField)
-def MiniGameTankLevelExcelAddGoalCreateDistanceField(builder, goalCreateDistanceField): builder.PrependInt32Slot(5, goalCreateDistanceField, 0)
+    MiniGameTankLevelExcelAddFirstPatternDistanceField(builder, firstPatternDistanceField)
+
+def MiniGameTankLevelExcelAddGoalCreateDistanceField(builder, goalCreateDistanceField):
+    builder.PrependInt32Slot(5, goalCreateDistanceField, 0)
+
 def AddGoalCreateDistanceField(builder, goalCreateDistanceField):
-    return MiniGameTankLevelExcelAddGoalCreateDistanceField(builder, goalCreateDistanceField)
-def MiniGameTankLevelExcelAddRivalRushDistanceField(builder, rivalRushDistanceField): builder.PrependInt32Slot(6, rivalRushDistanceField, 0)
+    MiniGameTankLevelExcelAddGoalCreateDistanceField(builder, goalCreateDistanceField)
+
+def MiniGameTankLevelExcelAddRivalRushDistanceField(builder, rivalRushDistanceField):
+    builder.PrependInt32Slot(6, rivalRushDistanceField, 0)
+
 def AddRivalRushDistanceField(builder, rivalRushDistanceField):
-    return MiniGameTankLevelExcelAddRivalRushDistanceField(builder, rivalRushDistanceField)
-def MiniGameTankLevelExcelAddRivalCharacterIdField(builder, rivalCharacterIdField): builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(rivalCharacterIdField), 0)
+    MiniGameTankLevelExcelAddRivalRushDistanceField(builder, rivalRushDistanceField)
+
+def MiniGameTankLevelExcelAddRivalCharacterIdField(builder, rivalCharacterIdField):
+    builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(rivalCharacterIdField), 0)
+
 def AddRivalCharacterIdField(builder, rivalCharacterIdField):
-    return MiniGameTankLevelExcelAddRivalCharacterIdField(builder, rivalCharacterIdField)
-def MiniGameTankLevelExcelStartRivalCharacterIdFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartRivalCharacterIdFieldVector(builder, numElems):
+    MiniGameTankLevelExcelAddRivalCharacterIdField(builder, rivalCharacterIdField)
+
+def MiniGameTankLevelExcelStartRivalCharacterIdFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartRivalCharacterIdFieldVector(builder, numElems: int) -> int:
     return MiniGameTankLevelExcelStartRivalCharacterIdFieldVector(builder, numElems)
-def MiniGameTankLevelExcelAddRivalVanishTimeField(builder, rivalVanishTimeField): builder.PrependInt32Slot(8, rivalVanishTimeField, 0)
+
+def MiniGameTankLevelExcelAddRivalVanishTimeField(builder, rivalVanishTimeField):
+    builder.PrependInt32Slot(8, rivalVanishTimeField, 0)
+
 def AddRivalVanishTimeField(builder, rivalVanishTimeField):
-    return MiniGameTankLevelExcelAddRivalVanishTimeField(builder, rivalVanishTimeField)
-def MiniGameTankLevelExcelAddRivalIntervalField(builder, rivalIntervalField): builder.PrependInt32Slot(9, rivalIntervalField, 0)
+    MiniGameTankLevelExcelAddRivalVanishTimeField(builder, rivalVanishTimeField)
+
+def MiniGameTankLevelExcelAddRivalIntervalField(builder, rivalIntervalField):
+    builder.PrependInt32Slot(9, rivalIntervalField, 0)
+
 def AddRivalIntervalField(builder, rivalIntervalField):
-    return MiniGameTankLevelExcelAddRivalIntervalField(builder, rivalIntervalField)
-def MiniGameTankLevelExcelAddMinVerticalSpacingField(builder, minVerticalSpacingField): builder.PrependInt32Slot(10, minVerticalSpacingField, 0)
+    MiniGameTankLevelExcelAddRivalIntervalField(builder, rivalIntervalField)
+
+def MiniGameTankLevelExcelAddMinVerticalSpacingField(builder, minVerticalSpacingField):
+    builder.PrependInt32Slot(10, minVerticalSpacingField, 0)
+
 def AddMinVerticalSpacingField(builder, minVerticalSpacingField):
-    return MiniGameTankLevelExcelAddMinVerticalSpacingField(builder, minVerticalSpacingField)
-def MiniGameTankLevelExcelAddMaxVerticalSpacingField(builder, maxVerticalSpacingField): builder.PrependInt32Slot(11, maxVerticalSpacingField, 0)
+    MiniGameTankLevelExcelAddMinVerticalSpacingField(builder, minVerticalSpacingField)
+
+def MiniGameTankLevelExcelAddMaxVerticalSpacingField(builder, maxVerticalSpacingField):
+    builder.PrependInt32Slot(11, maxVerticalSpacingField, 0)
+
 def AddMaxVerticalSpacingField(builder, maxVerticalSpacingField):
-    return MiniGameTankLevelExcelAddMaxVerticalSpacingField(builder, maxVerticalSpacingField)
-def MiniGameTankLevelExcelAddItemIdField(builder, itemIdField): builder.PrependUOffsetTRelativeSlot(12, flatbuffers.number_types.UOffsetTFlags.py_type(itemIdField), 0)
+    MiniGameTankLevelExcelAddMaxVerticalSpacingField(builder, maxVerticalSpacingField)
+
+def MiniGameTankLevelExcelAddItemIdField(builder, itemIdField):
+    builder.PrependUOffsetTRelativeSlot(12, flatbuffers.number_types.UOffsetTFlags.py_type(itemIdField), 0)
+
 def AddItemIdField(builder, itemIdField):
-    return MiniGameTankLevelExcelAddItemIdField(builder, itemIdField)
-def MiniGameTankLevelExcelStartItemIdFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartItemIdFieldVector(builder, numElems):
+    MiniGameTankLevelExcelAddItemIdField(builder, itemIdField)
+
+def MiniGameTankLevelExcelStartItemIdFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartItemIdFieldVector(builder, numElems: int) -> int:
     return MiniGameTankLevelExcelStartItemIdFieldVector(builder, numElems)
-def MiniGameTankLevelExcelAddItemCreateDistanceField(builder, itemCreateDistanceField): builder.PrependUOffsetTRelativeSlot(13, flatbuffers.number_types.UOffsetTFlags.py_type(itemCreateDistanceField), 0)
+
+def MiniGameTankLevelExcelAddItemCreateDistanceField(builder, itemCreateDistanceField):
+    builder.PrependUOffsetTRelativeSlot(13, flatbuffers.number_types.UOffsetTFlags.py_type(itemCreateDistanceField), 0)
+
 def AddItemCreateDistanceField(builder, itemCreateDistanceField):
-    return MiniGameTankLevelExcelAddItemCreateDistanceField(builder, itemCreateDistanceField)
-def MiniGameTankLevelExcelStartItemCreateDistanceFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartItemCreateDistanceFieldVector(builder, numElems):
+    MiniGameTankLevelExcelAddItemCreateDistanceField(builder, itemCreateDistanceField)
+
+def MiniGameTankLevelExcelStartItemCreateDistanceFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartItemCreateDistanceFieldVector(builder, numElems: int) -> int:
     return MiniGameTankLevelExcelStartItemCreateDistanceFieldVector(builder, numElems)
-def MiniGameTankLevelExcelAddItemIntervalField(builder, itemIntervalField): builder.PrependUOffsetTRelativeSlot(14, flatbuffers.number_types.UOffsetTFlags.py_type(itemIntervalField), 0)
+
+def MiniGameTankLevelExcelAddItemIntervalField(builder, itemIntervalField):
+    builder.PrependUOffsetTRelativeSlot(14, flatbuffers.number_types.UOffsetTFlags.py_type(itemIntervalField), 0)
+
 def AddItemIntervalField(builder, itemIntervalField):
-    return MiniGameTankLevelExcelAddItemIntervalField(builder, itemIntervalField)
-def MiniGameTankLevelExcelStartItemIntervalFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartItemIntervalFieldVector(builder, numElems):
+    MiniGameTankLevelExcelAddItemIntervalField(builder, itemIntervalField)
+
+def MiniGameTankLevelExcelStartItemIntervalFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartItemIntervalFieldVector(builder, numElems: int) -> int:
     return MiniGameTankLevelExcelStartItemIntervalFieldVector(builder, numElems)
-def MiniGameTankLevelExcelEnd(builder): return builder.EndObject()
+
+def MiniGameTankLevelExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return MiniGameTankLevelExcelEnd(builder)

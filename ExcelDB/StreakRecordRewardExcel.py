@@ -126,36 +126,68 @@ class StreakRecordRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         return o == 0
 
-def StreakRecordRewardExcelStart(builder): builder.StartObject(6)
+def StreakRecordRewardExcelStart(builder):
+    builder.StartObject(6)
+
 def Start(builder):
-    return StreakRecordRewardExcelStart(builder)
-def StreakRecordRewardExcelAddGroupIdField(builder, groupIdField): builder.PrependInt32Slot(0, groupIdField, 0)
+    StreakRecordRewardExcelStart(builder)
+
+def StreakRecordRewardExcelAddGroupIdField(builder, groupIdField):
+    builder.PrependInt32Slot(0, groupIdField, 0)
+
 def AddGroupIdField(builder, groupIdField):
-    return StreakRecordRewardExcelAddGroupIdField(builder, groupIdField)
-def StreakRecordRewardExcelAddStepField(builder, stepField): builder.PrependInt32Slot(1, stepField, 0)
+    StreakRecordRewardExcelAddGroupIdField(builder, groupIdField)
+
+def StreakRecordRewardExcelAddStepField(builder, stepField):
+    builder.PrependInt32Slot(1, stepField, 0)
+
 def AddStepField(builder, stepField):
-    return StreakRecordRewardExcelAddStepField(builder, stepField)
-def StreakRecordRewardExcelAddStreakDayField(builder, streakDayField): builder.PrependInt32Slot(2, streakDayField, 0)
+    StreakRecordRewardExcelAddStepField(builder, stepField)
+
+def StreakRecordRewardExcelAddStreakDayField(builder, streakDayField):
+    builder.PrependInt32Slot(2, streakDayField, 0)
+
 def AddStreakDayField(builder, streakDayField):
-    return StreakRecordRewardExcelAddStreakDayField(builder, streakDayField)
-def StreakRecordRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField): builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(rewardParcelTypeField), 0)
+    StreakRecordRewardExcelAddStreakDayField(builder, streakDayField)
+
+def StreakRecordRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(rewardParcelTypeField), 0)
+
 def AddRewardParcelTypeField(builder, rewardParcelTypeField):
-    return StreakRecordRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
-def StreakRecordRewardExcelStartRewardParcelTypeFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartRewardParcelTypeFieldVector(builder, numElems):
+    StreakRecordRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
+
+def StreakRecordRewardExcelStartRewardParcelTypeFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartRewardParcelTypeFieldVector(builder, numElems: int) -> int:
     return StreakRecordRewardExcelStartRewardParcelTypeFieldVector(builder, numElems)
-def StreakRecordRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField): builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(rewardParcelIdField), 0)
+
+def StreakRecordRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(rewardParcelIdField), 0)
+
 def AddRewardParcelIdField(builder, rewardParcelIdField):
-    return StreakRecordRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField)
-def StreakRecordRewardExcelStartRewardParcelIdFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartRewardParcelIdFieldVector(builder, numElems):
+    StreakRecordRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField)
+
+def StreakRecordRewardExcelStartRewardParcelIdFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartRewardParcelIdFieldVector(builder, numElems: int) -> int:
     return StreakRecordRewardExcelStartRewardParcelIdFieldVector(builder, numElems)
-def StreakRecordRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField): builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(rewardParcelAmountField), 0)
+
+def StreakRecordRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField):
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(rewardParcelAmountField), 0)
+
 def AddRewardParcelAmountField(builder, rewardParcelAmountField):
-    return StreakRecordRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)
-def StreakRecordRewardExcelStartRewardParcelAmountFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartRewardParcelAmountFieldVector(builder, numElems):
+    StreakRecordRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)
+
+def StreakRecordRewardExcelStartRewardParcelAmountFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartRewardParcelAmountFieldVector(builder, numElems: int) -> int:
     return StreakRecordRewardExcelStartRewardParcelAmountFieldVector(builder, numElems)
-def StreakRecordRewardExcelEnd(builder): return builder.EndObject()
+
+def StreakRecordRewardExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return StreakRecordRewardExcelEnd(builder)

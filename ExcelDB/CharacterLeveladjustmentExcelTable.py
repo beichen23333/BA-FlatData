@@ -49,15 +49,26 @@ class CharacterLeveladjustmentExcelTable(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         return o == 0
 
-def CharacterLeveladjustmentExcelTableStart(builder): builder.StartObject(1)
+def CharacterLeveladjustmentExcelTableStart(builder):
+    builder.StartObject(1)
+
 def Start(builder):
-    return CharacterLeveladjustmentExcelTableStart(builder)
-def CharacterLeveladjustmentExcelTableAddDataList(builder, dataList): builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+    CharacterLeveladjustmentExcelTableStart(builder)
+
+def CharacterLeveladjustmentExcelTableAddDataList(builder, dataList):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+
 def AddDataList(builder, dataList):
-    return CharacterLeveladjustmentExcelTableAddDataList(builder, dataList)
-def CharacterLeveladjustmentExcelTableStartDataListVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartDataListVector(builder, numElems):
+    CharacterLeveladjustmentExcelTableAddDataList(builder, dataList)
+
+def CharacterLeveladjustmentExcelTableStartDataListVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartDataListVector(builder, numElems: int) -> int:
     return CharacterLeveladjustmentExcelTableStartDataListVector(builder, numElems)
-def CharacterLeveladjustmentExcelTableEnd(builder): return builder.EndObject()
+
+def CharacterLeveladjustmentExcelTableEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return CharacterLeveladjustmentExcelTableEnd(builder)

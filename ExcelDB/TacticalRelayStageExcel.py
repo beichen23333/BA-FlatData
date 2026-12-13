@@ -362,129 +362,254 @@ class TacticalRelayStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(72))
         return o == 0
 
-def TacticalRelayStageExcelStart(builder): builder.StartObject(35)
+def TacticalRelayStageExcelStart(builder):
+    builder.StartObject(35)
+
 def Start(builder):
-    return TacticalRelayStageExcelStart(builder)
-def TacticalRelayStageExcelAddIdField(builder, idField): builder.PrependInt32Slot(0, idField, 0)
+    TacticalRelayStageExcelStart(builder)
+
+def TacticalRelayStageExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(0, idField, 0)
+
 def AddIdField(builder, idField):
-    return TacticalRelayStageExcelAddIdField(builder, idField)
-def TacticalRelayStageExcelAddNameField(builder, nameField): builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(nameField), 0)
+    TacticalRelayStageExcelAddIdField(builder, idField)
+
+def TacticalRelayStageExcelAddNameField(builder, nameField):
+    builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(nameField), 0)
+
 def AddNameField(builder, nameField):
-    return TacticalRelayStageExcelAddNameField(builder, nameField)
-def TacticalRelayStageExcelAddSeasonIdField(builder, seasonIdField): builder.PrependInt32Slot(2, seasonIdField, 0)
+    TacticalRelayStageExcelAddNameField(builder, nameField)
+
+def TacticalRelayStageExcelAddSeasonIdField(builder, seasonIdField):
+    builder.PrependInt32Slot(2, seasonIdField, 0)
+
 def AddSeasonIdField(builder, seasonIdField):
-    return TacticalRelayStageExcelAddSeasonIdField(builder, seasonIdField)
-def TacticalRelayStageExcelAddStageTypeField(builder, stageTypeField): builder.PrependInt32Slot(3, stageTypeField, 0)
+    TacticalRelayStageExcelAddSeasonIdField(builder, seasonIdField)
+
+def TacticalRelayStageExcelAddStageTypeField(builder, stageTypeField):
+    builder.PrependInt32Slot(3, stageTypeField, 0)
+
 def AddStageTypeField(builder, stageTypeField):
-    return TacticalRelayStageExcelAddStageTypeField(builder, stageTypeField)
-def TacticalRelayStageExcelAddStageNumberField(builder, stageNumberField): builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(stageNumberField), 0)
+    TacticalRelayStageExcelAddStageTypeField(builder, stageTypeField)
+
+def TacticalRelayStageExcelAddStageNumberField(builder, stageNumberField):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(stageNumberField), 0)
+
 def AddStageNumberField(builder, stageNumberField):
-    return TacticalRelayStageExcelAddStageNumberField(builder, stageNumberField)
-def TacticalRelayStageExcelAddStageDifficultyField(builder, stageDifficultyField): builder.PrependInt32Slot(5, stageDifficultyField, 0)
+    TacticalRelayStageExcelAddStageNumberField(builder, stageNumberField)
+
+def TacticalRelayStageExcelAddStageDifficultyField(builder, stageDifficultyField):
+    builder.PrependInt32Slot(5, stageDifficultyField, 0)
+
 def AddStageDifficultyField(builder, stageDifficultyField):
-    return TacticalRelayStageExcelAddStageDifficultyField(builder, stageDifficultyField)
-def TacticalRelayStageExcelAddWavesPerSectionsField(builder, wavesPerSectionsField): builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(wavesPerSectionsField), 0)
+    TacticalRelayStageExcelAddStageDifficultyField(builder, stageDifficultyField)
+
+def TacticalRelayStageExcelAddWavesPerSectionsField(builder, wavesPerSectionsField):
+    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(wavesPerSectionsField), 0)
+
 def AddWavesPerSectionsField(builder, wavesPerSectionsField):
-    return TacticalRelayStageExcelAddWavesPerSectionsField(builder, wavesPerSectionsField)
-def TacticalRelayStageExcelStartWavesPerSectionsFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartWavesPerSectionsFieldVector(builder, numElems):
+    TacticalRelayStageExcelAddWavesPerSectionsField(builder, wavesPerSectionsField)
+
+def TacticalRelayStageExcelStartWavesPerSectionsFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartWavesPerSectionsFieldVector(builder, numElems: int) -> int:
     return TacticalRelayStageExcelStartWavesPerSectionsFieldVector(builder, numElems)
-def TacticalRelayStageExcelAddBattleDurationField(builder, battleDurationField): builder.PrependInt32Slot(7, battleDurationField, 0)
+
+def TacticalRelayStageExcelAddBattleDurationField(builder, battleDurationField):
+    builder.PrependInt32Slot(7, battleDurationField, 0)
+
 def AddBattleDurationField(builder, battleDurationField):
-    return TacticalRelayStageExcelAddBattleDurationField(builder, battleDurationField)
-def TacticalRelayStageExcelAddRecommandLevelField(builder, recommandLevelField): builder.PrependInt32Slot(8, recommandLevelField, 0)
+    TacticalRelayStageExcelAddBattleDurationField(builder, battleDurationField)
+
+def TacticalRelayStageExcelAddRecommandLevelField(builder, recommandLevelField):
+    builder.PrependInt32Slot(8, recommandLevelField, 0)
+
 def AddRecommandLevelField(builder, recommandLevelField):
-    return TacticalRelayStageExcelAddRecommandLevelField(builder, recommandLevelField)
-def TacticalRelayStageExcelAddRecommandLevelGapForGuideField(builder, recommandLevelGapForGuideField): builder.PrependInt32Slot(9, recommandLevelGapForGuideField, 0)
+    TacticalRelayStageExcelAddRecommandLevelField(builder, recommandLevelField)
+
+def TacticalRelayStageExcelAddRecommandLevelGapForGuideField(builder, recommandLevelGapForGuideField):
+    builder.PrependInt32Slot(9, recommandLevelGapForGuideField, 0)
+
 def AddRecommandLevelGapForGuideField(builder, recommandLevelGapForGuideField):
-    return TacticalRelayStageExcelAddRecommandLevelGapForGuideField(builder, recommandLevelGapForGuideField)
-def TacticalRelayStageExcelAddMinEquipmentTierForGuideField(builder, minEquipmentTierForGuideField): builder.PrependUOffsetTRelativeSlot(10, flatbuffers.number_types.UOffsetTFlags.py_type(minEquipmentTierForGuideField), 0)
+    TacticalRelayStageExcelAddRecommandLevelGapForGuideField(builder, recommandLevelGapForGuideField)
+
+def TacticalRelayStageExcelAddMinEquipmentTierForGuideField(builder, minEquipmentTierForGuideField):
+    builder.PrependUOffsetTRelativeSlot(10, flatbuffers.number_types.UOffsetTFlags.py_type(minEquipmentTierForGuideField), 0)
+
 def AddMinEquipmentTierForGuideField(builder, minEquipmentTierForGuideField):
-    return TacticalRelayStageExcelAddMinEquipmentTierForGuideField(builder, minEquipmentTierForGuideField)
-def TacticalRelayStageExcelStartMinEquipmentTierForGuideFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartMinEquipmentTierForGuideFieldVector(builder, numElems):
+    TacticalRelayStageExcelAddMinEquipmentTierForGuideField(builder, minEquipmentTierForGuideField)
+
+def TacticalRelayStageExcelStartMinEquipmentTierForGuideFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartMinEquipmentTierForGuideFieldVector(builder, numElems: int) -> int:
     return TacticalRelayStageExcelStartMinEquipmentTierForGuideFieldVector(builder, numElems)
-def TacticalRelayStageExcelAddMinSkillLevelForGuideField(builder, minSkillLevelForGuideField): builder.PrependUOffsetTRelativeSlot(11, flatbuffers.number_types.UOffsetTFlags.py_type(minSkillLevelForGuideField), 0)
+
+def TacticalRelayStageExcelAddMinSkillLevelForGuideField(builder, minSkillLevelForGuideField):
+    builder.PrependUOffsetTRelativeSlot(11, flatbuffers.number_types.UOffsetTFlags.py_type(minSkillLevelForGuideField), 0)
+
 def AddMinSkillLevelForGuideField(builder, minSkillLevelForGuideField):
-    return TacticalRelayStageExcelAddMinSkillLevelForGuideField(builder, minSkillLevelForGuideField)
-def TacticalRelayStageExcelStartMinSkillLevelForGuideFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartMinSkillLevelForGuideFieldVector(builder, numElems):
+    TacticalRelayStageExcelAddMinSkillLevelForGuideField(builder, minSkillLevelForGuideField)
+
+def TacticalRelayStageExcelStartMinSkillLevelForGuideFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartMinSkillLevelForGuideFieldVector(builder, numElems: int) -> int:
     return TacticalRelayStageExcelStartMinSkillLevelForGuideFieldVector(builder, numElems)
-def TacticalRelayStageExcelAddPrevStageIdField(builder, prevStageIdField): builder.PrependInt32Slot(12, prevStageIdField, 0)
+
+def TacticalRelayStageExcelAddPrevStageIdField(builder, prevStageIdField):
+    builder.PrependInt32Slot(12, prevStageIdField, 0)
+
 def AddPrevStageIdField(builder, prevStageIdField):
-    return TacticalRelayStageExcelAddPrevStageIdField(builder, prevStageIdField)
-def TacticalRelayStageExcelAddGroundIDField(builder, groundIDField): builder.PrependInt32Slot(13, groundIDField, 0)
+    TacticalRelayStageExcelAddPrevStageIdField(builder, prevStageIdField)
+
+def TacticalRelayStageExcelAddGroundIDField(builder, groundIDField):
+    builder.PrependInt32Slot(13, groundIDField, 0)
+
 def AddGroundIDField(builder, groundIDField):
-    return TacticalRelayStageExcelAddGroundIDField(builder, groundIDField)
-def TacticalRelayStageExcelAddStageTopographyField(builder, stageTopographyField): builder.PrependInt32Slot(14, stageTopographyField, 0)
+    TacticalRelayStageExcelAddGroundIDField(builder, groundIDField)
+
+def TacticalRelayStageExcelAddStageTopographyField(builder, stageTopographyField):
+    builder.PrependInt32Slot(14, stageTopographyField, 0)
+
 def AddStageTopographyField(builder, stageTopographyField):
-    return TacticalRelayStageExcelAddStageTopographyField(builder, stageTopographyField)
-def TacticalRelayStageExcelAddEnemyArmorTypeField(builder, enemyArmorTypeField): builder.PrependInt32Slot(15, enemyArmorTypeField, 0)
+    TacticalRelayStageExcelAddStageTopographyField(builder, stageTopographyField)
+
+def TacticalRelayStageExcelAddEnemyArmorTypeField(builder, enemyArmorTypeField):
+    builder.PrependInt32Slot(15, enemyArmorTypeField, 0)
+
 def AddEnemyArmorTypeField(builder, enemyArmorTypeField):
-    return TacticalRelayStageExcelAddEnemyArmorTypeField(builder, enemyArmorTypeField)
-def TacticalRelayStageExcelAddEnemySubArmorTypeField(builder, enemySubArmorTypeField): builder.PrependInt32Slot(16, enemySubArmorTypeField, 0)
+    TacticalRelayStageExcelAddEnemyArmorTypeField(builder, enemyArmorTypeField)
+
+def TacticalRelayStageExcelAddEnemySubArmorTypeField(builder, enemySubArmorTypeField):
+    builder.PrependInt32Slot(16, enemySubArmorTypeField, 0)
+
 def AddEnemySubArmorTypeField(builder, enemySubArmorTypeField):
-    return TacticalRelayStageExcelAddEnemySubArmorTypeField(builder, enemySubArmorTypeField)
-def TacticalRelayStageExcelAddStageEnterCostTypeField(builder, stageEnterCostTypeField): builder.PrependInt32Slot(17, stageEnterCostTypeField, 0)
+    TacticalRelayStageExcelAddEnemySubArmorTypeField(builder, enemySubArmorTypeField)
+
+def TacticalRelayStageExcelAddStageEnterCostTypeField(builder, stageEnterCostTypeField):
+    builder.PrependInt32Slot(17, stageEnterCostTypeField, 0)
+
 def AddStageEnterCostTypeField(builder, stageEnterCostTypeField):
-    return TacticalRelayStageExcelAddStageEnterCostTypeField(builder, stageEnterCostTypeField)
-def TacticalRelayStageExcelAddStageEnterCostIdField(builder, stageEnterCostIdField): builder.PrependInt32Slot(18, stageEnterCostIdField, 0)
+    TacticalRelayStageExcelAddStageEnterCostTypeField(builder, stageEnterCostTypeField)
+
+def TacticalRelayStageExcelAddStageEnterCostIdField(builder, stageEnterCostIdField):
+    builder.PrependInt32Slot(18, stageEnterCostIdField, 0)
+
 def AddStageEnterCostIdField(builder, stageEnterCostIdField):
-    return TacticalRelayStageExcelAddStageEnterCostIdField(builder, stageEnterCostIdField)
-def TacticalRelayStageExcelAddStageEnterCostAmountField(builder, stageEnterCostAmountField): builder.PrependInt32Slot(19, stageEnterCostAmountField, 0)
+    TacticalRelayStageExcelAddStageEnterCostIdField(builder, stageEnterCostIdField)
+
+def TacticalRelayStageExcelAddStageEnterCostAmountField(builder, stageEnterCostAmountField):
+    builder.PrependInt32Slot(19, stageEnterCostAmountField, 0)
+
 def AddStageEnterCostAmountField(builder, stageEnterCostAmountField):
-    return TacticalRelayStageExcelAddStageEnterCostAmountField(builder, stageEnterCostAmountField)
-def TacticalRelayStageExcelAddTacticRewardExpField(builder, tacticRewardExpField): builder.PrependInt32Slot(20, tacticRewardExpField, 0)
+    TacticalRelayStageExcelAddStageEnterCostAmountField(builder, stageEnterCostAmountField)
+
+def TacticalRelayStageExcelAddTacticRewardExpField(builder, tacticRewardExpField):
+    builder.PrependInt32Slot(20, tacticRewardExpField, 0)
+
 def AddTacticRewardExpField(builder, tacticRewardExpField):
-    return TacticalRelayStageExcelAddTacticRewardExpField(builder, tacticRewardExpField)
-def TacticalRelayStageExcelAddStageRewardIdEgoField(builder, stageRewardIdEgoField): builder.PrependInt32Slot(21, stageRewardIdEgoField, 0)
+    TacticalRelayStageExcelAddTacticRewardExpField(builder, tacticRewardExpField)
+
+def TacticalRelayStageExcelAddStageRewardIdEgoField(builder, stageRewardIdEgoField):
+    builder.PrependInt32Slot(21, stageRewardIdEgoField, 0)
+
 def AddStageRewardIdEgoField(builder, stageRewardIdEgoField):
-    return TacticalRelayStageExcelAddStageRewardIdEgoField(builder, stageRewardIdEgoField)
-def TacticalRelayStageExcelAddStageRewardIdConsciousField(builder, stageRewardIdConsciousField): builder.PrependInt32Slot(22, stageRewardIdConsciousField, 0)
+    TacticalRelayStageExcelAddStageRewardIdEgoField(builder, stageRewardIdEgoField)
+
+def TacticalRelayStageExcelAddStageRewardIdConsciousField(builder, stageRewardIdConsciousField):
+    builder.PrependInt32Slot(22, stageRewardIdConsciousField, 0)
+
 def AddStageRewardIdConsciousField(builder, stageRewardIdConsciousField):
-    return TacticalRelayStageExcelAddStageRewardIdConsciousField(builder, stageRewardIdConsciousField)
-def TacticalRelayStageExcelAddStageRewardIdUnconsciousField(builder, stageRewardIdUnconsciousField): builder.PrependInt32Slot(23, stageRewardIdUnconsciousField, 0)
+    TacticalRelayStageExcelAddStageRewardIdConsciousField(builder, stageRewardIdConsciousField)
+
+def TacticalRelayStageExcelAddStageRewardIdUnconsciousField(builder, stageRewardIdUnconsciousField):
+    builder.PrependInt32Slot(23, stageRewardIdUnconsciousField, 0)
+
 def AddStageRewardIdUnconsciousField(builder, stageRewardIdUnconsciousField):
-    return TacticalRelayStageExcelAddStageRewardIdUnconsciousField(builder, stageRewardIdUnconsciousField)
-def TacticalRelayStageExcelAddStageRewardLocalizePrefabId01Field(builder, stageRewardLocalizePrefabId01Field): builder.PrependUint32Slot(24, stageRewardLocalizePrefabId01Field, 0)
+    TacticalRelayStageExcelAddStageRewardIdUnconsciousField(builder, stageRewardIdUnconsciousField)
+
+def TacticalRelayStageExcelAddStageRewardLocalizePrefabId01Field(builder, stageRewardLocalizePrefabId01Field):
+    builder.PrependUint32Slot(24, stageRewardLocalizePrefabId01Field, 0)
+
 def AddStageRewardLocalizePrefabId01Field(builder, stageRewardLocalizePrefabId01Field):
-    return TacticalRelayStageExcelAddStageRewardLocalizePrefabId01Field(builder, stageRewardLocalizePrefabId01Field)
-def TacticalRelayStageExcelAddStageRewardLocalizePrefabId02Field(builder, stageRewardLocalizePrefabId02Field): builder.PrependUint32Slot(25, stageRewardLocalizePrefabId02Field, 0)
+    TacticalRelayStageExcelAddStageRewardLocalizePrefabId01Field(builder, stageRewardLocalizePrefabId01Field)
+
+def TacticalRelayStageExcelAddStageRewardLocalizePrefabId02Field(builder, stageRewardLocalizePrefabId02Field):
+    builder.PrependUint32Slot(25, stageRewardLocalizePrefabId02Field, 0)
+
 def AddStageRewardLocalizePrefabId02Field(builder, stageRewardLocalizePrefabId02Field):
-    return TacticalRelayStageExcelAddStageRewardLocalizePrefabId02Field(builder, stageRewardLocalizePrefabId02Field)
-def TacticalRelayStageExcelAddStageRewardLocalizePrefabId03Field(builder, stageRewardLocalizePrefabId03Field): builder.PrependUint32Slot(26, stageRewardLocalizePrefabId03Field, 0)
+    TacticalRelayStageExcelAddStageRewardLocalizePrefabId02Field(builder, stageRewardLocalizePrefabId02Field)
+
+def TacticalRelayStageExcelAddStageRewardLocalizePrefabId03Field(builder, stageRewardLocalizePrefabId03Field):
+    builder.PrependUint32Slot(26, stageRewardLocalizePrefabId03Field, 0)
+
 def AddStageRewardLocalizePrefabId03Field(builder, stageRewardLocalizePrefabId03Field):
-    return TacticalRelayStageExcelAddStageRewardLocalizePrefabId03Field(builder, stageRewardLocalizePrefabId03Field)
-def TacticalRelayStageExcelAddEchelonCountField(builder, echelonCountField): builder.PrependInt32Slot(27, echelonCountField, 0)
+    TacticalRelayStageExcelAddStageRewardLocalizePrefabId03Field(builder, stageRewardLocalizePrefabId03Field)
+
+def TacticalRelayStageExcelAddEchelonCountField(builder, echelonCountField):
+    builder.PrependInt32Slot(27, echelonCountField, 0)
+
 def AddEchelonCountField(builder, echelonCountField):
-    return TacticalRelayStageExcelAddEchelonCountField(builder, echelonCountField)
-def TacticalRelayStageExcelAddApcSlotDefineIdField(builder, apcSlotDefineIdField): builder.PrependInt32Slot(28, apcSlotDefineIdField, 0)
+    TacticalRelayStageExcelAddEchelonCountField(builder, echelonCountField)
+
+def TacticalRelayStageExcelAddApcSlotDefineIdField(builder, apcSlotDefineIdField):
+    builder.PrependInt32Slot(28, apcSlotDefineIdField, 0)
+
 def AddApcSlotDefineIdField(builder, apcSlotDefineIdField):
-    return TacticalRelayStageExcelAddApcSlotDefineIdField(builder, apcSlotDefineIdField)
-def TacticalRelayStageExcelAddFavorCollectionScoreBonusIdField(builder, favorCollectionScoreBonusIdField): builder.PrependInt32Slot(29, favorCollectionScoreBonusIdField, 0)
+    TacticalRelayStageExcelAddApcSlotDefineIdField(builder, apcSlotDefineIdField)
+
+def TacticalRelayStageExcelAddFavorCollectionScoreBonusIdField(builder, favorCollectionScoreBonusIdField):
+    builder.PrependInt32Slot(29, favorCollectionScoreBonusIdField, 0)
+
 def AddFavorCollectionScoreBonusIdField(builder, favorCollectionScoreBonusIdField):
-    return TacticalRelayStageExcelAddFavorCollectionScoreBonusIdField(builder, favorCollectionScoreBonusIdField)
-def TacticalRelayStageExcelAddEchelonExtensionTypeField(builder, echelonExtensionTypeField): builder.PrependInt32Slot(30, echelonExtensionTypeField, 0)
+    TacticalRelayStageExcelAddFavorCollectionScoreBonusIdField(builder, favorCollectionScoreBonusIdField)
+
+def TacticalRelayStageExcelAddEchelonExtensionTypeField(builder, echelonExtensionTypeField):
+    builder.PrependInt32Slot(30, echelonExtensionTypeField, 0)
+
 def AddEchelonExtensionTypeField(builder, echelonExtensionTypeField):
-    return TacticalRelayStageExcelAddEchelonExtensionTypeField(builder, echelonExtensionTypeField)
-def TacticalRelayStageExcelAddAssistSlotField(builder, assistSlotField): builder.PrependInt32Slot(31, assistSlotField, 0)
+    TacticalRelayStageExcelAddEchelonExtensionTypeField(builder, echelonExtensionTypeField)
+
+def TacticalRelayStageExcelAddAssistSlotField(builder, assistSlotField):
+    builder.PrependInt32Slot(31, assistSlotField, 0)
+
 def AddAssistSlotField(builder, assistSlotField):
-    return TacticalRelayStageExcelAddAssistSlotField(builder, assistSlotField)
-def TacticalRelayStageExcelAddStageHintField(builder, stageHintField): builder.PrependUint32Slot(32, stageHintField, 0)
+    TacticalRelayStageExcelAddAssistSlotField(builder, assistSlotField)
+
+def TacticalRelayStageExcelAddStageHintField(builder, stageHintField):
+    builder.PrependUint32Slot(32, stageHintField, 0)
+
 def AddStageHintField(builder, stageHintField):
-    return TacticalRelayStageExcelAddStageHintField(builder, stageHintField)
-def TacticalRelayStageExcelAddWaveInfoTipIconPathField(builder, waveInfoTipIconPathField): builder.PrependUOffsetTRelativeSlot(33, flatbuffers.number_types.UOffsetTFlags.py_type(waveInfoTipIconPathField), 0)
+    TacticalRelayStageExcelAddStageHintField(builder, stageHintField)
+
+def TacticalRelayStageExcelAddWaveInfoTipIconPathField(builder, waveInfoTipIconPathField):
+    builder.PrependUOffsetTRelativeSlot(33, flatbuffers.number_types.UOffsetTFlags.py_type(waveInfoTipIconPathField), 0)
+
 def AddWaveInfoTipIconPathField(builder, waveInfoTipIconPathField):
-    return TacticalRelayStageExcelAddWaveInfoTipIconPathField(builder, waveInfoTipIconPathField)
-def TacticalRelayStageExcelStartWaveInfoTipIconPathFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartWaveInfoTipIconPathFieldVector(builder, numElems):
+    TacticalRelayStageExcelAddWaveInfoTipIconPathField(builder, waveInfoTipIconPathField)
+
+def TacticalRelayStageExcelStartWaveInfoTipIconPathFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartWaveInfoTipIconPathFieldVector(builder, numElems: int) -> int:
     return TacticalRelayStageExcelStartWaveInfoTipIconPathFieldVector(builder, numElems)
-def TacticalRelayStageExcelAddWaveInfoTipLocalizeEtcIdField(builder, waveInfoTipLocalizeEtcIdField): builder.PrependUOffsetTRelativeSlot(34, flatbuffers.number_types.UOffsetTFlags.py_type(waveInfoTipLocalizeEtcIdField), 0)
+
+def TacticalRelayStageExcelAddWaveInfoTipLocalizeEtcIdField(builder, waveInfoTipLocalizeEtcIdField):
+    builder.PrependUOffsetTRelativeSlot(34, flatbuffers.number_types.UOffsetTFlags.py_type(waveInfoTipLocalizeEtcIdField), 0)
+
 def AddWaveInfoTipLocalizeEtcIdField(builder, waveInfoTipLocalizeEtcIdField):
-    return TacticalRelayStageExcelAddWaveInfoTipLocalizeEtcIdField(builder, waveInfoTipLocalizeEtcIdField)
-def TacticalRelayStageExcelStartWaveInfoTipLocalizeEtcIdFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartWaveInfoTipLocalizeEtcIdFieldVector(builder, numElems):
+    TacticalRelayStageExcelAddWaveInfoTipLocalizeEtcIdField(builder, waveInfoTipLocalizeEtcIdField)
+
+def TacticalRelayStageExcelStartWaveInfoTipLocalizeEtcIdFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartWaveInfoTipLocalizeEtcIdFieldVector(builder, numElems: int) -> int:
     return TacticalRelayStageExcelStartWaveInfoTipLocalizeEtcIdFieldVector(builder, numElems)
-def TacticalRelayStageExcelEnd(builder): return builder.EndObject()
+
+def TacticalRelayStageExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return TacticalRelayStageExcelEnd(builder)

@@ -49,15 +49,26 @@ class MinigameJankenCharacterAiExcelTable(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         return o == 0
 
-def MinigameJankenCharacterAiExcelTableStart(builder): builder.StartObject(1)
+def MinigameJankenCharacterAiExcelTableStart(builder):
+    builder.StartObject(1)
+
 def Start(builder):
-    return MinigameJankenCharacterAiExcelTableStart(builder)
-def MinigameJankenCharacterAiExcelTableAddDataList(builder, dataList): builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+    MinigameJankenCharacterAiExcelTableStart(builder)
+
+def MinigameJankenCharacterAiExcelTableAddDataList(builder, dataList):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+
 def AddDataList(builder, dataList):
-    return MinigameJankenCharacterAiExcelTableAddDataList(builder, dataList)
-def MinigameJankenCharacterAiExcelTableStartDataListVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartDataListVector(builder, numElems):
+    MinigameJankenCharacterAiExcelTableAddDataList(builder, dataList)
+
+def MinigameJankenCharacterAiExcelTableStartDataListVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartDataListVector(builder, numElems: int) -> int:
     return MinigameJankenCharacterAiExcelTableStartDataListVector(builder, numElems)
-def MinigameJankenCharacterAiExcelTableEnd(builder): return builder.EndObject()
+
+def MinigameJankenCharacterAiExcelTableEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return MinigameJankenCharacterAiExcelTableEnd(builder)

@@ -4,3 +4,4 @@ class EventContentReleaseType:
     MainStory = 2
     PermanentSpecialOperate = 3
     PermanentConquest = 4
+    PermanentMiniGame = 5

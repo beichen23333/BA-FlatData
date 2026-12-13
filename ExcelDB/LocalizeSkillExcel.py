@@ -100,36 +100,68 @@ class LocalizeSkillExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         return o == 0
 
-def LocalizeSkillExcelStart(builder): builder.StartObject(8)
+def LocalizeSkillExcelStart(builder):
+    builder.StartObject(8)
+
 def Start(builder):
-    return LocalizeSkillExcelStart(builder)
-def LocalizeSkillExcelAddKeyField(builder, keyField): builder.PrependUint32Slot(0, keyField, 0)
+    LocalizeSkillExcelStart(builder)
+
+def LocalizeSkillExcelAddKeyField(builder, keyField):
+    builder.PrependUint32Slot(0, keyField, 0)
+
 def AddKeyField(builder, keyField):
-    return LocalizeSkillExcelAddKeyField(builder, keyField)
-def LocalizeSkillExcelAddNameKrField(builder, nameKrField): builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(nameKrField), 0)
+    LocalizeSkillExcelAddKeyField(builder, keyField)
+
+def LocalizeSkillExcelAddNameKrField(builder, nameKrField):
+    builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(nameKrField), 0)
+
 def AddNameKrField(builder, nameKrField):
-    return LocalizeSkillExcelAddNameKrField(builder, nameKrField)
-def LocalizeSkillExcelAddDescriptionKrField(builder, descriptionKrField): builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(descriptionKrField), 0)
+    LocalizeSkillExcelAddNameKrField(builder, nameKrField)
+
+def LocalizeSkillExcelAddDescriptionKrField(builder, descriptionKrField):
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(descriptionKrField), 0)
+
 def AddDescriptionKrField(builder, descriptionKrField):
-    return LocalizeSkillExcelAddDescriptionKrField(builder, descriptionKrField)
-def LocalizeSkillExcelAddSkillInvokeLocalizeKrField(builder, skillInvokeLocalizeKrField): builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(skillInvokeLocalizeKrField), 0)
+    LocalizeSkillExcelAddDescriptionKrField(builder, descriptionKrField)
+
+def LocalizeSkillExcelAddSkillInvokeLocalizeKrField(builder, skillInvokeLocalizeKrField):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(skillInvokeLocalizeKrField), 0)
+
 def AddSkillInvokeLocalizeKrField(builder, skillInvokeLocalizeKrField):
-    return LocalizeSkillExcelAddSkillInvokeLocalizeKrField(builder, skillInvokeLocalizeKrField)
-def LocalizeSkillExcelAddNameJpField(builder, nameJpField): builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(nameJpField), 0)
+    LocalizeSkillExcelAddSkillInvokeLocalizeKrField(builder, skillInvokeLocalizeKrField)
+
+def LocalizeSkillExcelAddNameJpField(builder, nameJpField):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(nameJpField), 0)
+
 def AddNameJpField(builder, nameJpField):
-    return LocalizeSkillExcelAddNameJpField(builder, nameJpField)
-def LocalizeSkillExcelAddDescriptionJpField(builder, descriptionJpField): builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(descriptionJpField), 0)
+    LocalizeSkillExcelAddNameJpField(builder, nameJpField)
+
+def LocalizeSkillExcelAddDescriptionJpField(builder, descriptionJpField):
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(descriptionJpField), 0)
+
 def AddDescriptionJpField(builder, descriptionJpField):
-    return LocalizeSkillExcelAddDescriptionJpField(builder, descriptionJpField)
-def LocalizeSkillExcelAddSkillInvokeLocalizeJpField(builder, skillInvokeLocalizeJpField): builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(skillInvokeLocalizeJpField), 0)
+    LocalizeSkillExcelAddDescriptionJpField(builder, descriptionJpField)
+
+def LocalizeSkillExcelAddSkillInvokeLocalizeJpField(builder, skillInvokeLocalizeJpField):
+    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(skillInvokeLocalizeJpField), 0)
+
 def AddSkillInvokeLocalizeJpField(builder, skillInvokeLocalizeJpField):
-    return LocalizeSkillExcelAddSkillInvokeLocalizeJpField(builder, skillInvokeLocalizeJpField)
-def LocalizeSkillExcelAddSkillEffectListField(builder, skillEffectListField): builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(skillEffectListField), 0)
+    LocalizeSkillExcelAddSkillInvokeLocalizeJpField(builder, skillInvokeLocalizeJpField)
+
+def LocalizeSkillExcelAddSkillEffectListField(builder, skillEffectListField):
+    builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(skillEffectListField), 0)
+
 def AddSkillEffectListField(builder, skillEffectListField):
-    return LocalizeSkillExcelAddSkillEffectListField(builder, skillEffectListField)
-def LocalizeSkillExcelStartSkillEffectListFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartSkillEffectListFieldVector(builder, numElems):
+    LocalizeSkillExcelAddSkillEffectListField(builder, skillEffectListField)
+
+def LocalizeSkillExcelStartSkillEffectListFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartSkillEffectListFieldVector(builder, numElems: int) -> int:
     return LocalizeSkillExcelStartSkillEffectListFieldVector(builder, numElems)
-def LocalizeSkillExcelEnd(builder): return builder.EndObject()
+
+def LocalizeSkillExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return LocalizeSkillExcelEnd(builder)

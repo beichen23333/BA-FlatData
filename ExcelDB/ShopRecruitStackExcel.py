@@ -72,27 +72,50 @@ class ShopRecruitStackExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         return o == 0
 
-def ShopRecruitStackExcelStart(builder): builder.StartObject(5)
+def ShopRecruitStackExcelStart(builder):
+    builder.StartObject(5)
+
 def Start(builder):
-    return ShopRecruitStackExcelStart(builder)
-def ShopRecruitStackExcelAddIdField(builder, idField): builder.PrependInt32Slot(0, idField, 0)
+    ShopRecruitStackExcelStart(builder)
+
+def ShopRecruitStackExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(0, idField, 0)
+
 def AddIdField(builder, idField):
-    return ShopRecruitStackExcelAddIdField(builder, idField)
-def ShopRecruitStackExcelAddRecruitStackItemIdField(builder, recruitStackItemIdField): builder.PrependInt32Slot(1, recruitStackItemIdField, 0)
+    ShopRecruitStackExcelAddIdField(builder, idField)
+
+def ShopRecruitStackExcelAddRecruitStackItemIdField(builder, recruitStackItemIdField):
+    builder.PrependInt32Slot(1, recruitStackItemIdField, 0)
+
 def AddRecruitStackItemIdField(builder, recruitStackItemIdField):
-    return ShopRecruitStackExcelAddRecruitStackItemIdField(builder, recruitStackItemIdField)
-def ShopRecruitStackExcelAddHalfStackField(builder, halfStackField): builder.PrependInt32Slot(2, halfStackField, 0)
+    ShopRecruitStackExcelAddRecruitStackItemIdField(builder, recruitStackItemIdField)
+
+def ShopRecruitStackExcelAddHalfStackField(builder, halfStackField):
+    builder.PrependInt32Slot(2, halfStackField, 0)
+
 def AddHalfStackField(builder, halfStackField):
-    return ShopRecruitStackExcelAddHalfStackField(builder, halfStackField)
-def ShopRecruitStackExcelAddFullStackField(builder, fullStackField): builder.PrependInt32Slot(3, fullStackField, 0)
+    ShopRecruitStackExcelAddHalfStackField(builder, halfStackField)
+
+def ShopRecruitStackExcelAddFullStackField(builder, fullStackField):
+    builder.PrependInt32Slot(3, fullStackField, 0)
+
 def AddFullStackField(builder, fullStackField):
-    return ShopRecruitStackExcelAddFullStackField(builder, fullStackField)
-def ShopRecruitStackExcelAddStackColorField(builder, stackColorField): builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(stackColorField), 0)
+    ShopRecruitStackExcelAddFullStackField(builder, fullStackField)
+
+def ShopRecruitStackExcelAddStackColorField(builder, stackColorField):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(stackColorField), 0)
+
 def AddStackColorField(builder, stackColorField):
-    return ShopRecruitStackExcelAddStackColorField(builder, stackColorField)
-def ShopRecruitStackExcelStartStackColorFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartStackColorFieldVector(builder, numElems):
+    ShopRecruitStackExcelAddStackColorField(builder, stackColorField)
+
+def ShopRecruitStackExcelStartStackColorFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartStackColorFieldVector(builder, numElems: int) -> int:
     return ShopRecruitStackExcelStartStackColorFieldVector(builder, numElems)
-def ShopRecruitStackExcelEnd(builder): return builder.EndObject()
+
+def ShopRecruitStackExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return ShopRecruitStackExcelEnd(builder)

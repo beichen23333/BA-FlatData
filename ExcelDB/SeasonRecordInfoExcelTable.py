@@ -49,15 +49,26 @@ class SeasonRecordInfoExcelTable(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         return o == 0
 
-def SeasonRecordInfoExcelTableStart(builder): builder.StartObject(1)
+def SeasonRecordInfoExcelTableStart(builder):
+    builder.StartObject(1)
+
 def Start(builder):
-    return SeasonRecordInfoExcelTableStart(builder)
-def SeasonRecordInfoExcelTableAddDataList(builder, dataList): builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+    SeasonRecordInfoExcelTableStart(builder)
+
+def SeasonRecordInfoExcelTableAddDataList(builder, dataList):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+
 def AddDataList(builder, dataList):
-    return SeasonRecordInfoExcelTableAddDataList(builder, dataList)
-def SeasonRecordInfoExcelTableStartDataListVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartDataListVector(builder, numElems):
+    SeasonRecordInfoExcelTableAddDataList(builder, dataList)
+
+def SeasonRecordInfoExcelTableStartDataListVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartDataListVector(builder, numElems: int) -> int:
     return SeasonRecordInfoExcelTableStartDataListVector(builder, numElems)
-def SeasonRecordInfoExcelTableEnd(builder): return builder.EndObject()
+
+def SeasonRecordInfoExcelTableEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return SeasonRecordInfoExcelTableEnd(builder)

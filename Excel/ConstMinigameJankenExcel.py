@@ -129,54 +129,104 @@ class ConstMinigameJankenExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
-def ConstMinigameJankenExcelStart(builder): builder.StartObject(15)
+def ConstMinigameJankenExcelStart(builder):
+    builder.StartObject(15)
+
 def Start(builder):
-    return ConstMinigameJankenExcelStart(builder)
-def ConstMinigameJankenExcelAddTimeLimitPerTurnField(builder, timeLimitPerTurnField): builder.PrependInt32Slot(0, timeLimitPerTurnField, 0)
+    ConstMinigameJankenExcelStart(builder)
+
+def ConstMinigameJankenExcelAddTimeLimitPerTurnField(builder, timeLimitPerTurnField):
+    builder.PrependInt32Slot(0, timeLimitPerTurnField, 0)
+
 def AddTimeLimitPerTurnField(builder, timeLimitPerTurnField):
-    return ConstMinigameJankenExcelAddTimeLimitPerTurnField(builder, timeLimitPerTurnField)
-def ConstMinigameJankenExcelAddMaxDamageRateField(builder, maxDamageRateField): builder.PrependInt32Slot(1, maxDamageRateField, 0)
+    ConstMinigameJankenExcelAddTimeLimitPerTurnField(builder, timeLimitPerTurnField)
+
+def ConstMinigameJankenExcelAddMaxDamageRateField(builder, maxDamageRateField):
+    builder.PrependInt32Slot(1, maxDamageRateField, 0)
+
 def AddMaxDamageRateField(builder, maxDamageRateField):
-    return ConstMinigameJankenExcelAddMaxDamageRateField(builder, maxDamageRateField)
-def ConstMinigameJankenExcelAddDamageCurveCoefficientField(builder, damageCurveCoefficientField): builder.PrependFloat32Slot(2, damageCurveCoefficientField, 0.0)
+    ConstMinigameJankenExcelAddMaxDamageRateField(builder, maxDamageRateField)
+
+def ConstMinigameJankenExcelAddDamageCurveCoefficientField(builder, damageCurveCoefficientField):
+    builder.PrependFloat32Slot(2, damageCurveCoefficientField, 0.0)
+
 def AddDamageCurveCoefficientField(builder, damageCurveCoefficientField):
-    return ConstMinigameJankenExcelAddDamageCurveCoefficientField(builder, damageCurveCoefficientField)
-def ConstMinigameJankenExcelAddDrawConstantAttackField(builder, drawConstantAttackField): builder.PrependInt32Slot(3, drawConstantAttackField, 0)
+    ConstMinigameJankenExcelAddDamageCurveCoefficientField(builder, damageCurveCoefficientField)
+
+def ConstMinigameJankenExcelAddDrawConstantAttackField(builder, drawConstantAttackField):
+    builder.PrependInt32Slot(3, drawConstantAttackField, 0)
+
 def AddDrawConstantAttackField(builder, drawConstantAttackField):
-    return ConstMinigameJankenExcelAddDrawConstantAttackField(builder, drawConstantAttackField)
-def ConstMinigameJankenExcelAddDrawConstantBlockField(builder, drawConstantBlockField): builder.PrependInt32Slot(4, drawConstantBlockField, 0)
+    ConstMinigameJankenExcelAddDrawConstantAttackField(builder, drawConstantAttackField)
+
+def ConstMinigameJankenExcelAddDrawConstantBlockField(builder, drawConstantBlockField):
+    builder.PrependInt32Slot(4, drawConstantBlockField, 0)
+
 def AddDrawConstantBlockField(builder, drawConstantBlockField):
-    return ConstMinigameJankenExcelAddDrawConstantBlockField(builder, drawConstantBlockField)
-def ConstMinigameJankenExcelAddWinSceneRateField(builder, winSceneRateField): builder.PrependInt32Slot(5, winSceneRateField, 0)
+    ConstMinigameJankenExcelAddDrawConstantBlockField(builder, drawConstantBlockField)
+
+def ConstMinigameJankenExcelAddWinSceneRateField(builder, winSceneRateField):
+    builder.PrependInt32Slot(5, winSceneRateField, 0)
+
 def AddWinSceneRateField(builder, winSceneRateField):
-    return ConstMinigameJankenExcelAddWinSceneRateField(builder, winSceneRateField)
-def ConstMinigameJankenExcelAddLoseSceneRateField(builder, loseSceneRateField): builder.PrependInt32Slot(6, loseSceneRateField, 0)
+    ConstMinigameJankenExcelAddWinSceneRateField(builder, winSceneRateField)
+
+def ConstMinigameJankenExcelAddLoseSceneRateField(builder, loseSceneRateField):
+    builder.PrependInt32Slot(6, loseSceneRateField, 0)
+
 def AddLoseSceneRateField(builder, loseSceneRateField):
-    return ConstMinigameJankenExcelAddLoseSceneRateField(builder, loseSceneRateField)
-def ConstMinigameJankenExcelAddEnemyAppearRateField(builder, enemyAppearRateField): builder.PrependInt32Slot(7, enemyAppearRateField, 0)
+    ConstMinigameJankenExcelAddLoseSceneRateField(builder, loseSceneRateField)
+
+def ConstMinigameJankenExcelAddEnemyAppearRateField(builder, enemyAppearRateField):
+    builder.PrependInt32Slot(7, enemyAppearRateField, 0)
+
 def AddEnemyAppearRateField(builder, enemyAppearRateField):
-    return ConstMinigameJankenExcelAddEnemyAppearRateField(builder, enemyAppearRateField)
-def ConstMinigameJankenExcelAddPlayerSpAtkConditionRateField(builder, playerSpAtkConditionRateField): builder.PrependInt32Slot(8, playerSpAtkConditionRateField, 0)
+    ConstMinigameJankenExcelAddEnemyAppearRateField(builder, enemyAppearRateField)
+
+def ConstMinigameJankenExcelAddPlayerSpAtkConditionRateField(builder, playerSpAtkConditionRateField):
+    builder.PrependInt32Slot(8, playerSpAtkConditionRateField, 0)
+
 def AddPlayerSpAtkConditionRateField(builder, playerSpAtkConditionRateField):
-    return ConstMinigameJankenExcelAddPlayerSpAtkConditionRateField(builder, playerSpAtkConditionRateField)
-def ConstMinigameJankenExcelAddEnemySpAtkConditionRateField(builder, enemySpAtkConditionRateField): builder.PrependInt32Slot(9, enemySpAtkConditionRateField, 0)
+    ConstMinigameJankenExcelAddPlayerSpAtkConditionRateField(builder, playerSpAtkConditionRateField)
+
+def ConstMinigameJankenExcelAddEnemySpAtkConditionRateField(builder, enemySpAtkConditionRateField):
+    builder.PrependInt32Slot(9, enemySpAtkConditionRateField, 0)
+
 def AddEnemySpAtkConditionRateField(builder, enemySpAtkConditionRateField):
-    return ConstMinigameJankenExcelAddEnemySpAtkConditionRateField(builder, enemySpAtkConditionRateField)
-def ConstMinigameJankenExcelAddATGGroggyFixedDamageField(builder, aTGGroggyFixedDamageField): builder.PrependInt32Slot(10, aTGGroggyFixedDamageField, 0)
+    ConstMinigameJankenExcelAddEnemySpAtkConditionRateField(builder, enemySpAtkConditionRateField)
+
+def ConstMinigameJankenExcelAddATGGroggyFixedDamageField(builder, aTGGroggyFixedDamageField):
+    builder.PrependInt32Slot(10, aTGGroggyFixedDamageField, 0)
+
 def AddATGGroggyFixedDamageField(builder, aTGGroggyFixedDamageField):
-    return ConstMinigameJankenExcelAddATGGroggyFixedDamageField(builder, aTGGroggyFixedDamageField)
-def ConstMinigameJankenExcelAddMaxSkillCostField(builder, maxSkillCostField): builder.PrependInt32Slot(11, maxSkillCostField, 0)
+    ConstMinigameJankenExcelAddATGGroggyFixedDamageField(builder, aTGGroggyFixedDamageField)
+
+def ConstMinigameJankenExcelAddMaxSkillCostField(builder, maxSkillCostField):
+    builder.PrependInt32Slot(11, maxSkillCostField, 0)
+
 def AddMaxSkillCostField(builder, maxSkillCostField):
-    return ConstMinigameJankenExcelAddMaxSkillCostField(builder, maxSkillCostField)
-def ConstMinigameJankenExcelAddTimeLimitQTEField(builder, timeLimitQTEField): builder.PrependInt32Slot(12, timeLimitQTEField, 0)
+    ConstMinigameJankenExcelAddMaxSkillCostField(builder, maxSkillCostField)
+
+def ConstMinigameJankenExcelAddTimeLimitQTEField(builder, timeLimitQTEField):
+    builder.PrependInt32Slot(12, timeLimitQTEField, 0)
+
 def AddTimeLimitQTEField(builder, timeLimitQTEField):
-    return ConstMinigameJankenExcelAddTimeLimitQTEField(builder, timeLimitQTEField)
-def ConstMinigameJankenExcelAddStageOutroTimeOffsetField(builder, stageOutroTimeOffsetField): builder.PrependInt32Slot(13, stageOutroTimeOffsetField, 0)
+    ConstMinigameJankenExcelAddTimeLimitQTEField(builder, timeLimitQTEField)
+
+def ConstMinigameJankenExcelAddStageOutroTimeOffsetField(builder, stageOutroTimeOffsetField):
+    builder.PrependInt32Slot(13, stageOutroTimeOffsetField, 0)
+
 def AddStageOutroTimeOffsetField(builder, stageOutroTimeOffsetField):
-    return ConstMinigameJankenExcelAddStageOutroTimeOffsetField(builder, stageOutroTimeOffsetField)
-def ConstMinigameJankenExcelAddUIBossHpBarCountField(builder, uIBossHpBarCountField): builder.PrependInt32Slot(14, uIBossHpBarCountField, 0)
+    ConstMinigameJankenExcelAddStageOutroTimeOffsetField(builder, stageOutroTimeOffsetField)
+
+def ConstMinigameJankenExcelAddUIBossHpBarCountField(builder, uIBossHpBarCountField):
+    builder.PrependInt32Slot(14, uIBossHpBarCountField, 0)
+
 def AddUIBossHpBarCountField(builder, uIBossHpBarCountField):
-    return ConstMinigameJankenExcelAddUIBossHpBarCountField(builder, uIBossHpBarCountField)
-def ConstMinigameJankenExcelEnd(builder): return builder.EndObject()
+    ConstMinigameJankenExcelAddUIBossHpBarCountField(builder, uIBossHpBarCountField)
+
+def ConstMinigameJankenExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return ConstMinigameJankenExcelEnd(builder)

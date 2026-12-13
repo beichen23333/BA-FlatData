@@ -66,27 +66,50 @@ class ProductStreakRecordExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
-def ProductStreakRecordExcelStart(builder): builder.StartObject(6)
+def ProductStreakRecordExcelStart(builder):
+    builder.StartObject(6)
+
 def Start(builder):
-    return ProductStreakRecordExcelStart(builder)
-def ProductStreakRecordExcelAddIdField(builder, idField): builder.PrependInt32Slot(0, idField, 0)
+    ProductStreakRecordExcelStart(builder)
+
+def ProductStreakRecordExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(0, idField, 0)
+
 def AddIdField(builder, idField):
-    return ProductStreakRecordExcelAddIdField(builder, idField)
-def ProductStreakRecordExcelAddProductIdField(builder, productIdField): builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(productIdField), 0)
+    ProductStreakRecordExcelAddIdField(builder, idField)
+
+def ProductStreakRecordExcelAddProductIdField(builder, productIdField):
+    builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(productIdField), 0)
+
 def AddProductIdField(builder, productIdField):
-    return ProductStreakRecordExcelAddProductIdField(builder, productIdField)
-def ProductStreakRecordExcelAddStoreTypeField(builder, storeTypeField): builder.PrependInt32Slot(2, storeTypeField, 0)
+    ProductStreakRecordExcelAddProductIdField(builder, productIdField)
+
+def ProductStreakRecordExcelAddStoreTypeField(builder, storeTypeField):
+    builder.PrependInt32Slot(2, storeTypeField, 0)
+
 def AddStoreTypeField(builder, storeTypeField):
-    return ProductStreakRecordExcelAddStoreTypeField(builder, storeTypeField)
-def ProductStreakRecordExcelAddPriceField(builder, priceField): builder.PrependInt32Slot(3, priceField, 0)
+    ProductStreakRecordExcelAddStoreTypeField(builder, storeTypeField)
+
+def ProductStreakRecordExcelAddPriceField(builder, priceField):
+    builder.PrependInt32Slot(3, priceField, 0)
+
 def AddPriceField(builder, priceField):
-    return ProductStreakRecordExcelAddPriceField(builder, priceField)
-def ProductStreakRecordExcelAddPurchaseCountLimitField(builder, purchaseCountLimitField): builder.PrependInt32Slot(4, purchaseCountLimitField, 0)
+    ProductStreakRecordExcelAddPriceField(builder, priceField)
+
+def ProductStreakRecordExcelAddPurchaseCountLimitField(builder, purchaseCountLimitField):
+    builder.PrependInt32Slot(4, purchaseCountLimitField, 0)
+
 def AddPurchaseCountLimitField(builder, purchaseCountLimitField):
-    return ProductStreakRecordExcelAddPurchaseCountLimitField(builder, purchaseCountLimitField)
-def ProductStreakRecordExcelAddStreakRecordIdField(builder, streakRecordIdField): builder.PrependInt32Slot(5, streakRecordIdField, 0)
+    ProductStreakRecordExcelAddPurchaseCountLimitField(builder, purchaseCountLimitField)
+
+def ProductStreakRecordExcelAddStreakRecordIdField(builder, streakRecordIdField):
+    builder.PrependInt32Slot(5, streakRecordIdField, 0)
+
 def AddStreakRecordIdField(builder, streakRecordIdField):
-    return ProductStreakRecordExcelAddStreakRecordIdField(builder, streakRecordIdField)
-def ProductStreakRecordExcelEnd(builder): return builder.EndObject()
+    ProductStreakRecordExcelAddStreakRecordIdField(builder, streakRecordIdField)
+
+def ProductStreakRecordExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return ProductStreakRecordExcelEnd(builder)

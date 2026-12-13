@@ -119,33 +119,62 @@ class SeasonRecordRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         return o == 0
 
-def SeasonRecordRewardExcelStart(builder): builder.StartObject(5)
+def SeasonRecordRewardExcelStart(builder):
+    builder.StartObject(5)
+
 def Start(builder):
-    return SeasonRecordRewardExcelStart(builder)
-def SeasonRecordRewardExcelAddGroupIdField(builder, groupIdField): builder.PrependInt32Slot(0, groupIdField, 0)
+    SeasonRecordRewardExcelStart(builder)
+
+def SeasonRecordRewardExcelAddGroupIdField(builder, groupIdField):
+    builder.PrependInt32Slot(0, groupIdField, 0)
+
 def AddGroupIdField(builder, groupIdField):
-    return SeasonRecordRewardExcelAddGroupIdField(builder, groupIdField)
-def SeasonRecordRewardExcelAddDayField(builder, dayField): builder.PrependInt32Slot(1, dayField, 0)
+    SeasonRecordRewardExcelAddGroupIdField(builder, groupIdField)
+
+def SeasonRecordRewardExcelAddDayField(builder, dayField):
+    builder.PrependInt32Slot(1, dayField, 0)
+
 def AddDayField(builder, dayField):
-    return SeasonRecordRewardExcelAddDayField(builder, dayField)
-def SeasonRecordRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField): builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(rewardParcelTypeField), 0)
+    SeasonRecordRewardExcelAddDayField(builder, dayField)
+
+def SeasonRecordRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField):
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(rewardParcelTypeField), 0)
+
 def AddRewardParcelTypeField(builder, rewardParcelTypeField):
-    return SeasonRecordRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
-def SeasonRecordRewardExcelStartRewardParcelTypeFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartRewardParcelTypeFieldVector(builder, numElems):
+    SeasonRecordRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
+
+def SeasonRecordRewardExcelStartRewardParcelTypeFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartRewardParcelTypeFieldVector(builder, numElems: int) -> int:
     return SeasonRecordRewardExcelStartRewardParcelTypeFieldVector(builder, numElems)
-def SeasonRecordRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField): builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(rewardParcelIdField), 0)
+
+def SeasonRecordRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(rewardParcelIdField), 0)
+
 def AddRewardParcelIdField(builder, rewardParcelIdField):
-    return SeasonRecordRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField)
-def SeasonRecordRewardExcelStartRewardParcelIdFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartRewardParcelIdFieldVector(builder, numElems):
+    SeasonRecordRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField)
+
+def SeasonRecordRewardExcelStartRewardParcelIdFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartRewardParcelIdFieldVector(builder, numElems: int) -> int:
     return SeasonRecordRewardExcelStartRewardParcelIdFieldVector(builder, numElems)
-def SeasonRecordRewardExcelAddRewardAmountField(builder, rewardAmountField): builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(rewardAmountField), 0)
+
+def SeasonRecordRewardExcelAddRewardAmountField(builder, rewardAmountField):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(rewardAmountField), 0)
+
 def AddRewardAmountField(builder, rewardAmountField):
-    return SeasonRecordRewardExcelAddRewardAmountField(builder, rewardAmountField)
-def SeasonRecordRewardExcelStartRewardAmountFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartRewardAmountFieldVector(builder, numElems):
+    SeasonRecordRewardExcelAddRewardAmountField(builder, rewardAmountField)
+
+def SeasonRecordRewardExcelStartRewardAmountFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartRewardAmountFieldVector(builder, numElems: int) -> int:
     return SeasonRecordRewardExcelStartRewardAmountFieldVector(builder, numElems)
-def SeasonRecordRewardExcelEnd(builder): return builder.EndObject()
+
+def SeasonRecordRewardExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return SeasonRecordRewardExcelEnd(builder)

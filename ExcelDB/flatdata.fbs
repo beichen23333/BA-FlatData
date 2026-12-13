@@ -296,6 +296,31 @@ table AudioAnimatorExcel {
     voice_hash_field:[uint];
 }
 
+table BGMExcel {
+    id_field:int;
+    nation_field:[Nation];
+    path_field:[string];
+    volume_field:[float];
+    loop_start_time_field:[float];
+    loop_end_time_field:[float];
+    loop_transtion_time_field:[float];
+    loop_offset_time_field:[float];
+}
+
+table BGMRaidExcel {
+    stage_id_field:int;
+    phase_index_field:int;
+    b_g_m_id_field:int;
+}
+
+table BGMUIExcel {
+    u_i_prefab_field:uint;
+    b_g_m_id_field:int;
+    b_g_m_id2nd_field:int;
+    b_g_m_id3rd_field:int;
+    event_content_id_field:int;
+}
+
 table BattleLevelFactorExcel {
     level_diff_field:int;
     damage_rate_field:int;
@@ -371,31 +396,6 @@ table BattlePassRewardExcel {
     reward_parcel_type_field:ParcelType;
     reward_parcel_unique_id_field:int;
     reward_parcel_amount_field:int;
-}
-
-table BGMExcel {
-    id_field:int;
-    nation_field:[Nation];
-    path_field:[string];
-    volume_field:[float];
-    loop_start_time_field:[float];
-    loop_end_time_field:[float];
-    loop_transtion_time_field:[float];
-    loop_offset_time_field:[float];
-}
-
-table BGMRaidExcel {
-    stage_id_field:int;
-    phase_index_field:int;
-    b_g_m_id_field:int;
-}
-
-table BGMUIExcel {
-    u_i_prefab_field:uint;
-    b_g_m_id_field:int;
-    b_g_m_id2nd_field:int;
-    b_g_m_id3rd_field:int;
-    event_content_id_field:int;
 }
 
 table BossExternalBTExcel {
@@ -589,6 +589,21 @@ table CampaignUnitExcel {
     is_tactic_skip_field:bool;
 }
 
+table CharacterAIExcel {
+    id_field:int;
+    engage_type_field:EngageType;
+    positioning_field:PositioningType;
+    check_can_use_auto_skill_field:bool;
+    distance_reduce_ratio_obstacle_path_field:int;
+    distance_reduce_obstacle_path_field:int;
+    distance_reduce_ratio_formation_path_field:int;
+    distance_reduce_formation_path_field:int;
+    minimum_position_gap_field:int;
+    can_use_obstacle_of_kneel_motion_field:bool;
+    can_use_obstacle_of_stand_motion_field:bool;
+    has_target_switching_motion_field:bool;
+}
+
 table CharacterAcademyTagsExcel {
     id_field:int;
     favor_tags_field:[Tag];
@@ -661,21 +676,6 @@ table CharacterAdaptationStepGrowthExcel {
     public_skill_level_field:int;
     passive_skill_level_field:int;
     extra_passive_skill_level_field:int;
-}
-
-table CharacterAIExcel {
-    id_field:int;
-    engage_type_field:EngageType;
-    positioning_field:PositioningType;
-    check_can_use_auto_skill_field:bool;
-    distance_reduce_ratio_obstacle_path_field:int;
-    distance_reduce_obstacle_path_field:int;
-    distance_reduce_ratio_formation_path_field:int;
-    distance_reduce_formation_path_field:int;
-    minimum_position_gap_field:int;
-    can_use_obstacle_of_kneel_motion_field:bool;
-    can_use_obstacle_of_stand_motion_field:bool;
-    has_target_switching_motion_field:bool;
 }
 
 table CharacterCalculationLimitExcel {
@@ -806,9 +806,6 @@ table CharacterEngraveExcel {
     id_field:int;
     unlock_all_node_field:bool;
     node_tree_id_field:int;
-    node_tree_ego_field:int;
-    node_tree_consciousness_field:int;
-    node_tree_unconscious_field:int;
 }
 
 table CharacterExcel {
@@ -914,6 +911,20 @@ table CharacterIllustCoordinateExcel {
     max_scale_field:float;
 }
 
+table CharacterLevelExcel {
+    level_field:int;
+    exp_field:int;
+    total_exp_field:int;
+}
+
+table CharacterLevelStatFactorExcel {
+    level_field:int;
+    critical_factor_field:int;
+    stability_factor_field:int;
+    defence_factor_field:int;
+    accuracy_factor_field:int;
+}
+
 table CharacterLeveladjustmentExcel {
     content_type_field:ContentType;
     difficulty_field:Difficulty;
@@ -928,20 +939,6 @@ table CharacterLeveladjustmentExcel {
     equip_slot_level02_field:int;
     equip_slot_tier03_field:int;
     equip_slot_level03_field:int;
-}
-
-table CharacterLevelExcel {
-    level_field:int;
-    exp_field:int;
-    total_exp_field:int;
-}
-
-table CharacterLevelStatFactorExcel {
-    level_field:int;
-    critical_factor_field:int;
-    stability_factor_field:int;
-    defence_factor_field:int;
-    accuracy_factor_field:int;
 }
 
 table CharacterPotentialExcel {
@@ -1521,20 +1518,25 @@ table ContentEnterCostReduceExcel {
     reduce_amount_field:int;
 }
 
-table ContentsFeverExcel {
-    condition_content_field:FeverBattleType;
-    skill_fever_check_condition_field:SkillPriorityCheckTarget;
-    skill_cost_fever_field:int;
-    fever_start_time_field:int;
-    fever_duration_time_field:int;
-}
-
 table ContentSpoilerPopupExcel {
     content_type_field:ContentType;
     spoiler_popup_title_field:uint;
     spoiler_popup_description_field:uint;
     popup_type_field:SpoilerPopupType;
     condition_scenario_mode_id_field:int;
+}
+
+table ContentTargetGroupExcel {
+    target_group_field:TargetGroup;
+    account_type_field:[AccountState];
+}
+
+table ContentsFeverExcel {
+    condition_content_field:FeverBattleType;
+    skill_fever_check_condition_field:SkillPriorityCheckTarget;
+    skill_cost_fever_field:int;
+    fever_start_time_field:int;
+    fever_duration_time_field:int;
 }
 
 table ContentsScenarioExcel {
@@ -1561,11 +1563,6 @@ table ContentsShortcutExcel {
     shortcut_content_id_field:int;
     shortcut_u_i_name_field:[string];
     localize_field:string;
-}
-
-table ContentTargetGroupExcel {
-    target_group_field:TargetGroup;
-    account_type_field:[AccountState];
 }
 
 table CostumeExcel {
@@ -1803,17 +1800,27 @@ table EmblemExcel {
     check_pass_count_field:int;
 }
 
+table EngraveInfoExcel {
+    id_field:int;
+    engrave_stage_field:EngraveStage;
+    b_g_field:string;
+    scenario_field:uint;
+    stage_name_field:uint;
+}
+
 table EngraveTreeExcel {
     id_field:int;
-    node_type_field:EngraveNodeType;
     node_index_field:int;
+    node_type_field:EngraveNodeType;
     is_unlock_field:bool;
-    pre_node_type_field:EngraveNodeType;
+    pre_node_type_field:[EngraveNodeType];
     pre_node_index_field:[int];
+    node_name_field:uint;
+    node_description_field:uint;
+    engrave_stage_field:EngraveStage;
     grade_type_field:NodeGrade;
     localize_etc_id_field:string;
     recipe_field:int;
-    max_level_field:int;
     learn_skill_slot_field:string;
     stat_type_field:[EquipmentOptionType];
     stat_value_field:[int];
@@ -2541,6 +2548,7 @@ table EventContentTreasureExcel {
     loop_round_field:int;
     use_prefab_name_field:string;
     treasure_b_g_image_path_field:string;
+    is_certain_open_field:bool;
 }
 
 table EventContentTreasureRewardExcel {
@@ -2567,6 +2575,8 @@ table EventContentTreasureRoundExcel {
     reward_i_d_field:[int];
     reward_amount_field:[int];
     treasure_cell_image_path_field:string;
+    certain_open_goods_id_field:int;
+    certain_open_charge_count_field:int;
 }
 
 table EventContentZoneExcel {
@@ -3484,15 +3494,15 @@ table LocalizeGachaShopExcel {
 table LocalizeSkillEffectExcel {
     key_field:uint;
     skill_filter_activate_field:bool;
-    skill_filter_logic_effect_category_field:LogicEffectCategory;
+    skill_filter_logic_effect_category_field:[LogicEffectCategory];
     icon_sprite_name_field:string;
     skill_effect_name_k_r_field:string;
     skill_effect_name_j_p_field:string;
     skill_effect_description_k_r_field:string;
     skill_effect_description_j_p_field:string;
-    suffix_text_k_r_field:string;
-    suffix_text_j_p_field:string;
-    suffix_label_field:string;
+    skill_effect_additional_desc_k_r_field:string;
+    skill_effect_additional_desc_j_p_field:string;
+    skill_effect_type_key_field:string;
     shared_character_parcels_field:[int];
     text_font_size_override_field:float;
 }
@@ -3516,6 +3526,13 @@ table LocalizeSkillNewExcel {
     name_jp_field:string;
     description_jp_field:string;
     skill_invoke_localize_jp_field:string;
+}
+
+table LocalizeSkillSuffixExcel {
+    key_field:uint;
+    suffix_description_k_r_field:string;
+    suffix_description_j_p_field:string;
+    suffix_label_field:string;
 }
 
 table LogicEffectCommonVisualExcel {
@@ -3578,172 +3595,13 @@ table MiniGameAudioAnimatorExcel {
     voice_hash_field:[uint];
 }
 
-table MinigameCCGCardExcel {
-    id_field:int;
-    type_field:CCGCardType;
-    is_disposal_field:bool;
-    active_skill_id_field:int;
-    active_skill_cost_field:int;
-    active_skille_cost_visible_field:bool;
-    passive_skill_id_field:[int];
-    passive_activate_count_field:int;
-    name_field:uint;
-    description_field:string;
-    image_path_field:string;
-    u_i_image_path_field:string;
-    tags_field:[CCGTagType];
-}
-
-table MinigameCCGCharacterExcel {
-    id_field:int;
-    type_field:CCGCharacterType;
-    active_skill_id_field:int;
-    active_skill_cost_field:int;
-    active_skille_cost_visible_field:bool;
-    active_skill_cooldown_field:int;
-    max_health_field:int;
-    passive_skill_id_field:[int];
-    name_field:uint;
-    description_field:string;
-    image_path_field:string;
-    u_i_image_path_field:string;
-    tags_field:[CCGTagType];
-}
-
-table MinigameCCGEnemyExcel {
-    id_field:int;
-    group_id_field:int;
-    character_type_field:CCGCharacterType;
-    order_field:int;
-    character_id_field:int;
-}
-
-table MinigameCCGEnemyGroupExcel {
-    group_id_field:int;
-    enemy_a_i_field:string;
-    enemy_b_g_m_field:int;
-    localize_enemy_group_name_field:uint;
-    localize_enemy_group_desc_field:uint;
-}
-
-table MinigameCCGInfoExcel {
-    event_content_id_field:int;
-    c_c_g_id_field:int;
-    cost_parcel_type_field:ParcelType;
-    cost_parcel_id_field:int;
-    cost_parcel_amount_field:int;
-    card_back_path_field:string;
-    perk_cost_parcel_type_field:ParcelType;
-    perk_cost_parcel_id_field:int;
-}
-
-table MinigameCCGLevelExcel {
-    level_id_field:int;
-    c_c_g_id_field:int;
-    floor_index_field:int;
-    background_path_field:string;
-    b_g_m_id_field:int;
-}
-
-table MinigameCCGLevelNodeExcel {
-    level_id_field:int;
-    node_id_field:int;
-    node_icon_field:CCGLevelNodeIcon;
-    stage_group_id_field:int;
-    next_node_id_field:[int];
-}
-
-table MinigameCCGLevelStageExcel {
-    id_field:int;
-    group_id_field:int;
-    enemy_group_id_field:[int];
-    stage_type_field:CCGStageType;
-    camp_discard_card_count_field:int;
-    camp_spr_path_field:string;
-    camp_background_path_field:string;
-    reward_type_field:CCGStageRewardType;
-    reward_count_field:int;
-    reward_card_group_id_field:int;
-    card_rarity_group_id_field:int;
-    is_skip_intro_scenario_field:bool;
-    intro_scenario_group_id_field:int;
-    is_skip_outro_scenario_field:bool;
-    outro_scenario_group_id_field:int;
-}
-
-table MinigameCCGLogicEffectExcel {
-    id_field:int;
-    data_load_path_field:string;
-    icon_field:string;
-}
-
-table MinigameCCGOpenDialogExcel {
-    dialog_id_field:int;
-    play_order_field:int;
-    condition_card_field:int;
-    dialog_field:uint;
-    duration_field:int;
-    voice_field:uint;
-}
-
-table MinigameCCGPerkExcel {
-    id_field:int;
-    c_c_g_id_field:int;
-    cost_parcel_amount_field:int;
-    reroll_point_field:int;
-    discard_point_field:int;
-    environment_logic_effect_id_field:[int];
-    required_perk_id_field:[int];
-    shop_order_field:int;
-    shop_icon_field:string;
-    shop_localize_title_field:uint;
-    shop_localize_desc_field:uint;
-}
-
-table MinigameCCGRewardCardExcel {
-    id_field:int;
-    group_id_field:int;
-    entity_type_field:CCGEntityType;
-    card_id_field:int;
-    card_rarity_field:int;
-}
-
-table MinigameCCGRewardCardRateExcel {
-    rarity_group_id_field:int;
-    card_rarity_field:int;
-    rate_field:int;
-}
-
-table MinigameCCGRewardItemExcel {
-    id_field:int;
-    c_c_g_id_field:int;
-    min_point_field:int;
-    reward_parcel_type_field:ParcelType;
-    reward_parcel_id_field:int;
-    reward_parcel_amount_field:int;
-    display_order_field:int;
-}
-
-table MinigameCCGSkillExcel {
-    id_field:int;
-    skill_type_field:string;
-    data_load_path_field:string;
-    name_field:uint;
-    description_field:uint;
-    skill_icon_field:string;
-}
-
-table MinigameCCGStartDeckCardExcel {
-    c_c_g_id_field:int;
-    card_id_field:int;
-}
-
-table MinigameCCGStartDeckCharacterExcel {
-    c_c_g_id_field:int;
-    character_id_field:int;
-}
-
 table MiniGameDefenseCharacterBanExcel {
+    event_content_id_field:int;
+    character_id_field:int;
+}
+
+table MiniGameDefenseFixedPoolEchelonExcel {
+    unique_id_field:int;
     event_content_id_field:int;
     character_id_field:int;
 }
@@ -3918,6 +3776,499 @@ table MiniGameDreamTimelineExcel {
     design_level_path_field:string;
 }
 
+table MiniGameMissionExcel {
+    id_field:int;
+    event_content_id_field:int;
+    group_id_field:int;
+    group_name_field:string;
+    category_field:MissionCategory;
+    description_field:uint;
+    reset_type_field:MissionResetType;
+    toast_display_type_field:MissionToastDisplayConditionType;
+    toast_image_path_field:string;
+    view_flag_field:bool;
+    display_order_field:int;
+    pre_mission_id_field:[int];
+    target_group_field:TargetGroup;
+    account_level_field:int;
+    shortcut_u_i_field:[string];
+    complete_condition_type_field:MissionCompleteConditionType;
+    is_complete_extension_time_field:bool;
+    complete_condition_count_field:int;
+    complete_condition_parameter_field:[int];
+    complete_condition_parameter_tag_field:[Tag];
+    reward_icon_field:string;
+    complete_condition_mission_id_field:[int];
+    complete_condition_mission_count_field:int;
+    mission_reward_parcel_type_field:[ParcelType];
+    mission_reward_parcel_id_field:[int];
+    mission_reward_amount_field:[int];
+    condition_reward_parcel_type_field:[ParcelType];
+    condition_reward_parcel_id_field:[int];
+    condition_reward_amount_field:[int];
+}
+
+table MiniGamePlayGuideExcel {
+    id_field:int;
+    event_content_id_field:int;
+    mini_game_type_field:EventContentType;
+    is_pc_build_field:bool;
+    display_order_field:int;
+    guide_title_field:string;
+    guide_image_path_field:string;
+    guide_text_field:string;
+}
+
+table MiniGameRhythmBgmExcel {
+    rhythm_bgm_id_field:int;
+    event_content_id_field:int;
+    stage_select_image_path_field:string;
+    bpm_field:int;
+    bgm_field:int;
+    bgm_name_text_field:string;
+    bgm_artist_text_field:string;
+    has_lyricist_field:bool;
+    bgm_composer_text_field:string;
+    bgm_length_field:int;
+}
+
+table MiniGameRhythmExcel {
+    unique_id_field:int;
+    rhythm_bgm_id_field:int;
+    preset_name_field:string;
+    stage_difficulty_field:Difficulty;
+    is_special_field:bool;
+    open_stage_score_amount_field:int;
+    max_hp_field:int;
+    miss_damage_field:int;
+    critical_h_p_restore_value_field:int;
+    max_score_field:int;
+    fever_score_rate_field:int;
+    note_score_rate_field:int;
+    combo_score_rate_field:int;
+    attack_score_rate_field:int;
+    fever_critical_rate_field:float;
+    fever_attack_rate_field:float;
+    max_hp_score_field:int;
+    rhythm_file_name_field:string;
+    art_level_scene_name_field:string;
+    combo_image_path_field:string;
+}
+
+table MiniGameRoadPuzzleAdditionalRewardExcel {
+    event_content_id_field:int;
+    unique_id_field:int;
+    reward_parcel_type_field:ParcelType;
+    reward_parcel_id_field:int;
+    reward_parcel_amount_field:int;
+}
+
+table MiniGameRoadPuzzleInfoExcel {
+    event_content_id_field:int;
+    event_use_cost_type_field:ParcelType;
+    event_use_cost_id_field:int;
+    cost_goods_id_field:int;
+    rail_set_reward_id_field:int;
+    instant_clear_round_field:int;
+}
+
+table MiniGameRoadPuzzleRailSetRewardExcel {
+    event_content_id_field:int;
+    unique_id_field:int;
+    localize_prefab_i_d_field:string;
+    reward_parcel_type_field:[ParcelType];
+    reward_parcel_id_field:[int];
+    reward_parcel_amount_field:[int];
+}
+
+table MiniGameRoadPuzzleRewardExcel {
+    event_content_id_field:int;
+    unique_id_field:int;
+    reward_parcel_type_field:[ParcelType];
+    reward_parcel_id_field:[int];
+    reward_parcel_amount_field:[int];
+}
+
+table MiniGameRoadPuzzleVoiceExcel {
+    event_content_id_field:int;
+    unique_id_field:int;
+    voice_condition_field:RoadPuzzleVoiceCondition;
+    voice_clip_field:uint;
+}
+
+table MiniGameShootingCharacterExcel {
+    unique_id_field:int;
+    spine_resource_name_field:string;
+    body_radius_field:float;
+    model_prefab_name_field:string;
+    normal_attack_skill_data_field:string;
+    public_skill_data_field:[string];
+    death_skill_data_field:string;
+    max_h_p_field:int;
+    attack_power_field:int;
+    defense_power_field:int;
+    critical_rate_field:int;
+    critical_damage_rate_field:int;
+    attack_range_field:int;
+    move_speed_field:int;
+    shot_time_field:int;
+    is_boss_field:bool;
+    scale_field:float;
+    ignore_obstacle_check_field:bool;
+    character_voice_group_id_field:int;
+}
+
+table MiniGameShootingGeasExcel {
+    unique_id_field:int;
+    geas_type_field:Geas;
+    icon_field:string;
+    probability_field:int;
+    max_overlap_count_field:int;
+    geas_data_field:string;
+    need_geas_id_field:int;
+    hide_in_pause_popup_field:bool;
+}
+
+table MiniGameShootingStageExcel {
+    unique_id_field:int;
+    bgm_id_field:[int];
+    cost_goods_id_field:int;
+    difficulty_field:Difficulty;
+    design_level_field:string;
+    art_level_field:string;
+    start_battle_duration_field:int;
+    default_battle_duration_field:int;
+    default_logic_effect_field:string;
+    camera_size_rate_field:float;
+    event_content_stage_reward_id_field:int;
+}
+
+table MiniGameShootingStageRewardExcel {
+    group_id_field:int;
+    reward_id_field:int;
+    clear_section_field:int;
+    reward_parcel_type_field:[ParcelType];
+    reward_parcel_id_field:[int];
+    reward_parcel_amount_field:[int];
+}
+
+table MiniGameTBGThemaRewardExcel {
+    event_content_id_field:int;
+    thema_round_field:int;
+    thema_unique_id_field:int;
+    is_loop_field:bool;
+    mini_game_t_b_g_thema_reward_type_field:MiniGameTBGThemaRewardType;
+    reward_parcel_type_field:[ParcelType];
+    reward_parcel_id_field:[int];
+    reward_parcel_amount_field:[int];
+}
+
+table MiniGameTankCharacterExcel {
+    event_content_id_field:int;
+    group_id_field:int;
+    unique_id_field:int;
+    prev_grade_id_field:int;
+    playable_field:bool;
+    grade_field:int;
+    tank_name_field:uint;
+    team_name_field:uint;
+    model_prefab_name_field:string;
+    icon_resource_name_field:string;
+    h_u_d_icon_resource_name_field:string;
+    unlock_condition_stage_id_field:int;
+    upgrade_item_parcel_type_field:ParcelType;
+    upgrade_item_parcel_id_field:int;
+    upgrade_item_amount_field:int;
+    max_h_p_field:int;
+    attack_power_field:int;
+    attack_cooltime_field:int;
+    deceleration_scale_field:float;
+    deceleration_cycle_field:int;
+    deceleration_time_field:int;
+    acceleration_field:int;
+    min_speed_field:int;
+    max_speed_field:int;
+    drift_speed_field:int;
+    dash_item_speed_field:int;
+    perfect_start_dash_speed_field:int;
+    rival_destroy_dash_speed_field:int;
+    rival_destroy_dash_duration_field:int;
+    cornering_field:int;
+    max_fuel_field:int;
+    fuel_reduction_amount_field:int;
+    fuel_reduction_rate_field:int;
+    min_boss_reaction_time_field:int;
+    max_boss_reaction_time_field:int;
+    min_boss_chase_time_field:int;
+    max_boss_chase_time_field:int;
+    min_boss_delay_time_field:int;
+    max_boss_delay_time_field:int;
+    normal_attack_skill_data_field:string;
+    public_skill_base_weight_field:[int];
+    public_skill_max_consecutive_field:[int];
+    public_skill_data_field:[string];
+}
+
+table MiniGameTankItemExcel {
+    event_content_id_field:int;
+    unique_id_field:int;
+    item_type_field:TankRacingItemType;
+    item_parameter_field:int;
+    spawn_lane_field:[int];
+    prefab_name_field:string;
+}
+
+table MiniGameTankLevelExcel {
+    event_content_id_field:int;
+    stage_id_field:int;
+    art_level_field:string;
+    b_g_m_id_field:int;
+    first_pattern_distance_field:int;
+    goal_create_distance_field:int;
+    rival_rush_distance_field:int;
+    rival_character_id_field:[int];
+    rival_vanish_time_field:int;
+    rival_interval_field:int;
+    min_vertical_spacing_field:int;
+    max_vertical_spacing_field:int;
+    item_id_field:[int];
+    item_create_distance_field:[int];
+    item_interval_field:[int];
+}
+
+table MiniGameTankObstacleExcel {
+    event_content_id_field:int;
+    unique_id_field:int;
+    prefab_name_field:string;
+    obstacle_type_field:TankRacingObstacleType;
+    falling_scan_distance_field:int;
+    falling_indicator_display_time_field:int;
+    falling_time_field:int;
+}
+
+table MiniGameTankPatternExcel {
+    event_content_id_field:int;
+    stage_id_field:int;
+    unique_id_field:int;
+    pattern_field:string;
+    base_weight_field:int;
+    min_req_speed_field:int;
+    max_req_speed_field:int;
+    max_consecutive_field:int;
+    spacing_field:int;
+}
+
+table MiniGameTankScoreExcel {
+    event_content_id_field:int;
+    distance_score_field:int;
+    destroy_score_field:int;
+    min_combo_value_field:int;
+    combo_step_interval_field:int;
+    combo_multiplier_field:float;
+    max_combo_multiplier_field:float;
+    combo_duration_field:int;
+    rival_destroy_score_field:int;
+    boss_time_max_score_field:int;
+    boss_per_sec_minus_score_field:int;
+    boss_hit_score_field:int;
+    boss_hit_minus_score_field:int;
+}
+
+table MiniGameTankStageExcel {
+    event_content_id_field:int;
+    unique_id_field:int;
+    stage_number_field:int;
+    name_field:uint;
+    stage_type_field:TankRacingStageType;
+    prev_stage_id_field:int;
+    stage_duration_field:int;
+    cost_parcel_type_field:ParcelType;
+    cost_parcel_id_field:int;
+    cost_parcel_amount_field:int;
+    reward_group_id_field:int;
+    star_goal_field:[StarGoalType];
+    star_goal_amount_field:[int];
+    boss_entry_player_tank_group_ids_field:[int];
+    boss_entry_boss_group_ids_field:[int];
+}
+
+table MiniGameTankVoiceExcel {
+    event_content_id_field:int;
+    character_group_id_field:int;
+    unique_id_field:int;
+    voice_condition_field:TankRacingVoiceCondition;
+    chat_bubble_type_field:TankRacingChatBubbleType;
+    voice_clip_field:uint;
+    subtitle_localize_k_r_field:string;
+    subtitle_localize_j_p_field:string;
+    subtitle_portrait_field:string;
+}
+
+table MinigameCCGCardExcel {
+    id_field:int;
+    type_field:CCGCardType;
+    is_disposal_field:bool;
+    active_skill_id_field:int;
+    active_skill_cost_field:int;
+    active_skille_cost_visible_field:bool;
+    passive_skill_id_field:[int];
+    passive_activate_count_field:int;
+    name_field:uint;
+    description_field:string;
+    image_path_field:string;
+    u_i_image_path_field:string;
+    tags_field:[CCGTagType];
+}
+
+table MinigameCCGCharacterExcel {
+    id_field:int;
+    type_field:CCGCharacterType;
+    active_skill_id_field:int;
+    active_skill_cost_field:int;
+    active_skille_cost_visible_field:bool;
+    active_skill_cooldown_field:int;
+    max_health_field:int;
+    passive_skill_id_field:[int];
+    name_field:uint;
+    description_field:string;
+    image_path_field:string;
+    u_i_image_path_field:string;
+    tags_field:[CCGTagType];
+}
+
+table MinigameCCGEnemyExcel {
+    id_field:int;
+    group_id_field:int;
+    character_type_field:CCGCharacterType;
+    order_field:int;
+    character_id_field:int;
+}
+
+table MinigameCCGEnemyGroupExcel {
+    group_id_field:int;
+    enemy_a_i_field:string;
+    enemy_b_g_m_field:int;
+    localize_enemy_group_name_field:uint;
+    localize_enemy_group_desc_field:uint;
+}
+
+table MinigameCCGInfoExcel {
+    event_content_id_field:int;
+    c_c_g_id_field:int;
+    cost_parcel_type_field:ParcelType;
+    cost_parcel_id_field:int;
+    cost_parcel_amount_field:int;
+    card_back_path_field:string;
+    perk_cost_parcel_type_field:ParcelType;
+    perk_cost_parcel_id_field:int;
+}
+
+table MinigameCCGLevelExcel {
+    level_id_field:int;
+    c_c_g_id_field:int;
+    floor_index_field:int;
+    background_path_field:string;
+    b_g_m_id_field:int;
+}
+
+table MinigameCCGLevelNodeExcel {
+    level_id_field:int;
+    node_id_field:int;
+    node_icon_field:CCGLevelNodeIcon;
+    stage_group_id_field:int;
+    next_node_id_field:[int];
+}
+
+table MinigameCCGLevelStageExcel {
+    id_field:int;
+    group_id_field:int;
+    enemy_group_id_field:[int];
+    stage_type_field:CCGStageType;
+    camp_discard_card_count_field:int;
+    camp_spr_path_field:string;
+    camp_background_path_field:string;
+    reward_type_field:CCGStageRewardType;
+    reward_count_field:int;
+    reward_card_group_id_field:int;
+    card_rarity_group_id_field:int;
+    is_skip_intro_scenario_field:bool;
+    intro_scenario_group_id_field:int;
+    is_skip_outro_scenario_field:bool;
+    outro_scenario_group_id_field:int;
+}
+
+table MinigameCCGLogicEffectExcel {
+    id_field:int;
+    data_load_path_field:string;
+    icon_field:string;
+}
+
+table MinigameCCGOpenDialogExcel {
+    dialog_id_field:int;
+    play_order_field:int;
+    condition_card_field:int;
+    dialog_field:uint;
+    duration_field:int;
+    voice_field:uint;
+}
+
+table MinigameCCGPerkExcel {
+    id_field:int;
+    c_c_g_id_field:int;
+    cost_parcel_amount_field:int;
+    reroll_point_field:int;
+    discard_point_field:int;
+    environment_logic_effect_id_field:[int];
+    required_perk_id_field:[int];
+    shop_order_field:int;
+    shop_icon_field:string;
+    shop_localize_title_field:uint;
+    shop_localize_desc_field:uint;
+}
+
+table MinigameCCGRewardCardExcel {
+    id_field:int;
+    group_id_field:int;
+    entity_type_field:CCGEntityType;
+    card_id_field:int;
+    card_rarity_field:int;
+}
+
+table MinigameCCGRewardCardRateExcel {
+    rarity_group_id_field:int;
+    card_rarity_field:int;
+    rate_field:int;
+}
+
+table MinigameCCGRewardItemExcel {
+    id_field:int;
+    c_c_g_id_field:int;
+    min_point_field:int;
+    reward_parcel_type_field:ParcelType;
+    reward_parcel_id_field:int;
+    reward_parcel_amount_field:int;
+    display_order_field:int;
+}
+
+table MinigameCCGSkillExcel {
+    id_field:int;
+    skill_type_field:string;
+    data_load_path_field:string;
+    name_field:uint;
+    description_field:uint;
+    skill_icon_field:string;
+}
+
+table MinigameCCGStartDeckCardExcel {
+    c_c_g_id_field:int;
+    card_id_field:int;
+}
+
+table MinigameCCGStartDeckCharacterExcel {
+    c_c_g_id_field:int;
+    character_id_field:int;
+}
+
 table MinigameDreamVoiceExcel {
     event_content_id_field:int;
     unique_id_field:int;
@@ -4068,102 +4419,6 @@ table MinigameJankenVoiceExcel {
     voice_id_field:uint;
 }
 
-table MiniGameMissionExcel {
-    id_field:int;
-    event_content_id_field:int;
-    group_id_field:int;
-    group_name_field:string;
-    category_field:MissionCategory;
-    description_field:uint;
-    reset_type_field:MissionResetType;
-    toast_display_type_field:MissionToastDisplayConditionType;
-    toast_image_path_field:string;
-    view_flag_field:bool;
-    display_order_field:int;
-    pre_mission_id_field:[int];
-    target_group_field:TargetGroup;
-    account_level_field:int;
-    shortcut_u_i_field:[string];
-    complete_condition_type_field:MissionCompleteConditionType;
-    is_complete_extension_time_field:bool;
-    complete_condition_count_field:int;
-    complete_condition_parameter_field:[int];
-    complete_condition_parameter_tag_field:[Tag];
-    reward_icon_field:string;
-    complete_condition_mission_id_field:[int];
-    complete_condition_mission_count_field:int;
-    mission_reward_parcel_type_field:[ParcelType];
-    mission_reward_parcel_id_field:[int];
-    mission_reward_amount_field:[int];
-    condition_reward_parcel_type_field:[ParcelType];
-    condition_reward_parcel_id_field:[int];
-    condition_reward_amount_field:[int];
-}
-
-table MiniGamePlayGuideExcel {
-    id_field:int;
-    event_content_id_field:int;
-    mini_game_type_field:EventContentType;
-    is_pc_build_field:bool;
-    display_order_field:int;
-    guide_title_field:string;
-    guide_image_path_field:string;
-    guide_text_field:string;
-}
-
-table MiniGameRhythmBgmExcel {
-    rhythm_bgm_id_field:int;
-    event_content_id_field:int;
-    stage_select_image_path_field:string;
-    bpm_field:int;
-    bgm_field:int;
-    bgm_name_text_field:string;
-    bgm_artist_text_field:string;
-    has_lyricist_field:bool;
-    bgm_composer_text_field:string;
-    bgm_length_field:int;
-}
-
-table MiniGameRhythmExcel {
-    unique_id_field:int;
-    rhythm_bgm_id_field:int;
-    preset_name_field:string;
-    stage_difficulty_field:Difficulty;
-    is_special_field:bool;
-    open_stage_score_amount_field:int;
-    max_hp_field:int;
-    miss_damage_field:int;
-    critical_h_p_restore_value_field:int;
-    max_score_field:int;
-    fever_score_rate_field:int;
-    note_score_rate_field:int;
-    combo_score_rate_field:int;
-    attack_score_rate_field:int;
-    fever_critical_rate_field:float;
-    fever_attack_rate_field:float;
-    max_hp_score_field:int;
-    rhythm_file_name_field:string;
-    art_level_scene_name_field:string;
-    combo_image_path_field:string;
-}
-
-table MiniGameRoadPuzzleAdditionalRewardExcel {
-    event_content_id_field:int;
-    unique_id_field:int;
-    reward_parcel_type_field:ParcelType;
-    reward_parcel_id_field:int;
-    reward_parcel_amount_field:int;
-}
-
-table MiniGameRoadPuzzleInfoExcel {
-    event_content_id_field:int;
-    event_use_cost_type_field:ParcelType;
-    event_use_cost_id_field:int;
-    cost_goods_id_field:int;
-    rail_set_reward_id_field:int;
-    instant_clear_round_field:int;
-}
-
 table MinigameRoadPuzzleMapExcel {
     event_content_id_field:int;
     unique_id_field:int;
@@ -4184,15 +4439,6 @@ table MinigameRoadPuzzleMapTileExcel {
     map_tile_type_field:RoadPuzzleMapTileType;
 }
 
-table MiniGameRoadPuzzleRailSetRewardExcel {
-    event_content_id_field:int;
-    unique_id_field:int;
-    localize_prefab_i_d_field:string;
-    reward_parcel_type_field:[ParcelType];
-    reward_parcel_id_field:[int];
-    reward_parcel_amount_field:[int];
-}
-
 table MinigameRoadPuzzleRailTileExcel {
     event_content_id_field:int;
     unique_id_field:int;
@@ -4200,14 +4446,6 @@ table MinigameRoadPuzzleRailTileExcel {
     original_tile_field:bool;
     prefab_name_field:string;
     rail_tile_type_field:RoadPuzzleRailTileType;
-}
-
-table MiniGameRoadPuzzleRewardExcel {
-    event_content_id_field:int;
-    unique_id_field:int;
-    reward_parcel_type_field:[ParcelType];
-    reward_parcel_id_field:[int];
-    reward_parcel_amount_field:[int];
 }
 
 table MinigameRoadPuzzleRoadRoundExcel {
@@ -4221,210 +4459,6 @@ table MinigameRoadPuzzleRoadRoundExcel {
     round_reward_field:int;
     additional_reward_i_d_field:[int];
     additional_reward_amount_field:[int];
-}
-
-table MiniGameRoadPuzzleVoiceExcel {
-    event_content_id_field:int;
-    unique_id_field:int;
-    voice_condition_field:RoadPuzzleVoiceCondition;
-    voice_clip_field:uint;
-}
-
-table MiniGameShootingCharacterExcel {
-    unique_id_field:int;
-    spine_resource_name_field:string;
-    body_radius_field:float;
-    model_prefab_name_field:string;
-    normal_attack_skill_data_field:string;
-    public_skill_data_field:[string];
-    death_skill_data_field:string;
-    max_h_p_field:int;
-    attack_power_field:int;
-    defense_power_field:int;
-    critical_rate_field:int;
-    critical_damage_rate_field:int;
-    attack_range_field:int;
-    move_speed_field:int;
-    shot_time_field:int;
-    is_boss_field:bool;
-    scale_field:float;
-    ignore_obstacle_check_field:bool;
-    character_voice_group_id_field:int;
-}
-
-table MiniGameShootingGeasExcel {
-    unique_id_field:int;
-    geas_type_field:Geas;
-    icon_field:string;
-    probability_field:int;
-    max_overlap_count_field:int;
-    geas_data_field:string;
-    need_geas_id_field:int;
-    hide_in_pause_popup_field:bool;
-}
-
-table MiniGameShootingStageExcel {
-    unique_id_field:int;
-    bgm_id_field:[int];
-    cost_goods_id_field:int;
-    difficulty_field:Difficulty;
-    design_level_field:string;
-    art_level_field:string;
-    start_battle_duration_field:int;
-    default_battle_duration_field:int;
-    default_logic_effect_field:string;
-    camera_size_rate_field:float;
-    event_content_stage_reward_id_field:int;
-}
-
-table MiniGameShootingStageRewardExcel {
-    group_id_field:int;
-    reward_id_field:int;
-    clear_section_field:int;
-    reward_parcel_type_field:[ParcelType];
-    reward_parcel_id_field:[int];
-    reward_parcel_amount_field:[int];
-}
-
-table MiniGameTankCharacterExcel {
-    event_content_id_field:int;
-    group_id_field:int;
-    unique_id_field:int;
-    prev_grade_id_field:int;
-    playable_field:bool;
-    grade_field:int;
-    tank_name_field:uint;
-    team_name_field:uint;
-    model_prefab_name_field:string;
-    icon_resource_name_field:string;
-    h_u_d_icon_resource_name_field:string;
-    unlock_condition_stage_id_field:int;
-    upgrade_item_parcel_type_field:ParcelType;
-    upgrade_item_parcel_id_field:int;
-    upgrade_item_amount_field:int;
-    max_h_p_field:int;
-    attack_power_field:int;
-    attack_cooltime_field:int;
-    deceleration_scale_field:float;
-    deceleration_cycle_field:int;
-    deceleration_time_field:int;
-    acceleration_field:int;
-    min_speed_field:int;
-    max_speed_field:int;
-    drift_speed_field:int;
-    dash_item_speed_field:int;
-    perfect_start_dash_speed_field:int;
-    rival_destroy_dash_speed_field:int;
-    rival_destroy_dash_duration_field:int;
-    cornering_field:int;
-    max_fuel_field:int;
-    fuel_reduction_amount_field:int;
-    fuel_reduction_rate_field:int;
-    min_boss_reaction_time_field:int;
-    max_boss_reaction_time_field:int;
-    min_boss_chase_time_field:int;
-    max_boss_chase_time_field:int;
-    min_boss_delay_time_field:int;
-    max_boss_delay_time_field:int;
-    normal_attack_skill_data_field:string;
-    public_skill_base_weight_field:[int];
-    public_skill_max_consecutive_field:[int];
-    public_skill_data_field:[string];
-}
-
-table MiniGameTankItemExcel {
-    event_content_id_field:int;
-    unique_id_field:int;
-    item_type_field:TankRacingItemType;
-    item_parameter_field:int;
-    spawn_lane_field:[int];
-    prefab_name_field:string;
-}
-
-table MiniGameTankLevelExcel {
-    event_content_id_field:int;
-    stage_id_field:int;
-    art_level_field:string;
-    b_g_m_id_field:int;
-    first_pattern_distance_field:int;
-    goal_create_distance_field:int;
-    rival_rush_distance_field:int;
-    rival_character_id_field:[int];
-    rival_vanish_time_field:int;
-    rival_interval_field:int;
-    min_vertical_spacing_field:int;
-    max_vertical_spacing_field:int;
-    item_id_field:[int];
-    item_create_distance_field:[int];
-    item_interval_field:[int];
-}
-
-table MiniGameTankObstacleExcel {
-    event_content_id_field:int;
-    unique_id_field:int;
-    prefab_name_field:string;
-    obstacle_type_field:TankRacingObstacleType;
-    falling_scan_distance_field:int;
-    falling_indicator_display_time_field:int;
-    falling_time_field:int;
-}
-
-table MiniGameTankPatternExcel {
-    event_content_id_field:int;
-    stage_id_field:int;
-    unique_id_field:int;
-    pattern_field:string;
-    base_weight_field:int;
-    min_req_speed_field:int;
-    max_req_speed_field:int;
-    max_consecutive_field:int;
-    spacing_field:int;
-}
-
-table MiniGameTankScoreExcel {
-    event_content_id_field:int;
-    distance_score_field:int;
-    destroy_score_field:int;
-    min_combo_value_field:int;
-    combo_step_interval_field:int;
-    combo_multiplier_field:float;
-    max_combo_multiplier_field:float;
-    combo_duration_field:int;
-    rival_destroy_score_field:int;
-    boss_time_max_score_field:int;
-    boss_per_sec_minus_score_field:int;
-    boss_hit_score_field:int;
-    boss_hit_minus_score_field:int;
-}
-
-table MiniGameTankStageExcel {
-    event_content_id_field:int;
-    unique_id_field:int;
-    stage_number_field:int;
-    name_field:uint;
-    stage_type_field:TankRacingStageType;
-    prev_stage_id_field:int;
-    stage_duration_field:int;
-    cost_parcel_type_field:ParcelType;
-    cost_parcel_id_field:int;
-    cost_parcel_amount_field:int;
-    reward_group_id_field:int;
-    star_goal_field:[StarGoalType];
-    star_goal_amount_field:[int];
-    boss_entry_player_tank_group_ids_field:[int];
-    boss_entry_boss_group_ids_field:[int];
-}
-
-table MiniGameTankVoiceExcel {
-    event_content_id_field:int;
-    character_group_id_field:int;
-    unique_id_field:int;
-    voice_condition_field:TankRacingVoiceCondition;
-    chat_bubble_type_field:TankRacingChatBubbleType;
-    voice_clip_field:uint;
-    subtitle_localize_k_r_field:string;
-    subtitle_localize_j_p_field:string;
-    subtitle_portrait_field:string;
 }
 
 table MinigameTBGDiceExcel {
@@ -4511,6 +4545,8 @@ table MinigameTBGObjectExcel {
     object_cost_type_field:ParcelType;
     object_cost_id_field:int;
     object_cost_amount_field:int;
+    session_cost_id_field:int;
+    session_cost_amount_field:int;
     disposable_field:bool;
     re_encounter_cost_field:bool;
 }
@@ -4530,9 +4566,12 @@ table MinigameTBGSeasonExcel {
     echelon_slot4_portrait_field:string;
     event_use_cost_type_field:ParcelType;
     event_use_cost_id_field:int;
+    session_use_cost_id_field:int;
     echelon_revival_cost_type_field:ParcelType;
     echelon_revival_cost_id_field:int;
     echelon_revival_cost_amount_field:int;
+    echelon_revival_session_cost_id_field:int;
+    echelon_revival_session_cost_amount_field:int;
     enemy_boss_h_p_field:int;
     enemy_minion_h_p_field:int;
     attack_damage_field:int;
@@ -4563,17 +4602,6 @@ table MinigameTBGThemaExcel {
     thema_goal_localize_field:string;
     instant_clear_cost_amount_field:int;
     is_tutorial_field:bool;
-}
-
-table MiniGameTBGThemaRewardExcel {
-    event_content_id_field:int;
-    thema_round_field:int;
-    thema_unique_id_field:int;
-    is_loop_field:bool;
-    mini_game_t_b_g_thema_reward_type_field:MiniGameTBGThemaRewardType;
-    reward_parcel_type_field:[ParcelType];
-    reward_parcel_id_field:[int];
-    reward_parcel_amount_field:[int];
 }
 
 table MinigameTBGVoiceExcel {
@@ -4617,6 +4645,12 @@ table MissionExcel {
     mission_reward_parcel_type_field:[ParcelType];
     mission_reward_parcel_id_field:[int];
     mission_reward_amount_field:[int];
+}
+
+table MissionRetroactiveCheckExcel {
+    id_field:int;
+    check_start_date_field:string;
+    mission_id_field:[int];
 }
 
 table MomotalkScheduleSpoilerPopupExcel {
@@ -4772,6 +4806,70 @@ table ParcelAutoSynthExcel {
     result_parcel_amount_field:int;
 }
 
+table PermanentMiniGameDefenseAutoExcel {
+    mini_game_defense_stage_id_field:int;
+    main_leader_slot_field:int;
+    main_character_id_field:[int];
+    support_character_id_field:[int];
+}
+
+table PermanentMiniGameExcel {
+    event_content_group_id_field:int;
+    original_event_content_id_field:int;
+    permanent_event_content_id_field:int;
+    event_content_type_field:EventContentType;
+    display_order_field:int;
+    score_reward_group_id_field:int;
+    session_cost_currency_icon_field:string;
+    session_cost_localize_etc_id_field:uint;
+    session_cost_id_field:int;
+    session_cost_amount_field:int;
+    mini_game_image_field:string;
+    mini_game_enter_button_image_field:string;
+    localize_title_field:uint;
+    localize_desc_field:uint;
+    spoiler_condition_scenario_group_id_field:int;
+    spoiler_popup_title_field:uint;
+    spoiler_popup_description_field:uint;
+    rank_name1_field:string;
+    rank_score1_field:int;
+    rank_name2_field:string;
+    rank_score2_field:int;
+    rank_name3_field:string;
+    rank_score3_field:int;
+    rank_name4_field:string;
+    rank_score4_field:int;
+    rank_name5_field:string;
+    rank_score5_field:int;
+}
+
+table PermanentMiniGameShootingScoreExcel {
+    permanent_event_content_id_field:int;
+    difficulty_score_normal_field:int;
+    difficulty_score_hard_field:int;
+    difficulty_score_free_field:int;
+    time_max_score_field:int;
+    per_sec_minus_score_field:int;
+}
+
+table PermanentMinigameScoreRewardExcel {
+    score_reward_group_id_field:int;
+    id_field:int;
+    score_start_field:int;
+    score_end_field:int;
+    tier_field:int;
+    reward_parcel_type_field:ParcelType;
+    reward_parcel_unique_id_field:[int];
+    reward_parcel_amount_field:[int];
+}
+
+table PermanentMiniGameTBGScoreExcel {
+    permanent_event_content_id_field:int;
+    area_clear_score_field:int;
+    encounter_score_field:int;
+    hidden_bonus_field:int;
+}
+
 table PermanentRaidManageExcel {
     type_field:RaidBossGroupType;
     open_raid_boss_group_field:[string];
@@ -4861,9 +4959,6 @@ table PresetCharacterGroupExcel {
     potential_level03_field:int;
     engrave_normal_node_index_field:int;
     engrave_special_node_indices_field:[int];
-    engrave_level_ego_field:int;
-    engrave_level_conscious_field:int;
-    engrave_level_unconscious_field:int;
 }
 
 table PresetCharacterGroupSettingExcel {
@@ -5135,6 +5230,39 @@ table RecipeSelectionGroupExcel {
     parcel_id_field:int;
     result_amount_min_field:int;
     result_amount_max_field:int;
+}
+
+table SNSInfoExcel {
+    id_field:int;
+    open_scenario_mode_id_field:int;
+    close_scenario_mode_id_field:int;
+    open_title_localize_key_field:uint;
+    close_title_localize_key_field:uint;
+    open_desc_localize_key_field:uint;
+    close_desc_localize_key_field:uint;
+}
+
+table SNSPostExcel {
+    id_field:int;
+    s_n_s_info_id_field:int;
+    master_post_id_field:int;
+    repost_s_n_s_profile_id_field:int;
+    s_n_s_profile_id_field:int;
+    post_text_localize_key_field:uint;
+    post_image_path_field:[string];
+    repost_min_num_field:int;
+    repost_max_num_field:int;
+    favor_min_num_field:int;
+    favor_max_num_field:int;
+}
+
+table SNSProfileExcel {
+    id_field:int;
+    dev_name_field:string;
+    profile_image_path_field:string;
+    name_localize_key_field:uint;
+    id_localize_key_field:uint;
+    mark_icon_visible_field:bool;
 }
 
 table ScenarioBGEffectExcel {
@@ -5671,6 +5799,7 @@ table ShopRefreshExcel {
     category_type_field:float;
     refresh_group_field:int;
     prob_field:int;
+    discount_ratio_field:int;
     buy_report_event_name_field:string;
     product_update_time_field:string;
     display_tag_field:ProductDisplayTag;
@@ -5737,39 +5866,6 @@ table SkillSelectExTooltipExcel {
     group_id_field:int;
     selectable_ex_skill_group_id_field:string;
     skill_use_condition_localize_id_field:string;
-}
-
-table SNSInfoExcel {
-    id_field:int;
-    open_scenario_mode_id_field:int;
-    close_scenario_mode_id_field:int;
-    open_title_localize_key_field:uint;
-    close_title_localize_key_field:uint;
-    open_desc_localize_key_field:uint;
-    close_desc_localize_key_field:uint;
-}
-
-table SNSPostExcel {
-    id_field:int;
-    s_n_s_info_id_field:int;
-    master_post_id_field:int;
-    repost_s_n_s_profile_id_field:int;
-    s_n_s_profile_id_field:int;
-    post_text_localize_key_field:uint;
-    post_image_path_field:[string];
-    repost_min_num_field:int;
-    repost_max_num_field:int;
-    favor_min_num_field:int;
-    favor_max_num_field:int;
-}
-
-table SNSProfileExcel {
-    id_field:int;
-    dev_name_field:string;
-    profile_image_path_field:string;
-    name_localize_key_field:uint;
-    id_localize_key_field:uint;
-    mark_icon_visible_field:bool;
 }
 
 table SoundUIExcel {
@@ -5893,6 +5989,17 @@ table SystemAssistSettingExcel {
     character_id_field:[int];
 }
 
+table TacticEntityEffectFilterExcel {
+    target_effect_name_field:string;
+    show_effect_to_vehicle_field:bool;
+    show_effect_to_boss_field:bool;
+}
+
+table TacticSkipExcel {
+    level_diff_field:int;
+    h_p_result_field:int;
+}
+
 table TacticalRelayCharacterBanExcel {
     season_group_id_field:int;
     character_id_field:int;
@@ -5985,17 +6092,6 @@ table TacticalSupportSystemExcel {
     interaction_skill_spine_field:string;
     retreat_frame_field:int;
     destroy_frame_field:int;
-}
-
-table TacticEntityEffectFilterExcel {
-    target_effect_name_field:string;
-    show_effect_to_vehicle_field:bool;
-    show_effect_to_boss_field:bool;
-}
-
-table TacticSkipExcel {
-    level_diff_field:int;
-    h_p_result_field:int;
 }
 
 table TerrainAdaptationFactorExcel {
@@ -6141,6 +6237,33 @@ table VoiceLogicEffectExcel {
     priority_field:int;
     voice_hash_field:[uint];
     voice_id_field:uint;
+}
+
+table VoiceMailContentExcel {
+    voice_mail_content_id_field:int;
+    voice_mail_id_field:int;
+    group_id_field:int;
+    localize_k_r_field:string;
+    localize_j_p_field:string;
+    voice_id_field:string;
+}
+
+table VoiceMailContentRewardExcel {
+    voice_mail_reward_id_field:int;
+    reward_parcel_type_field:[ParcelType];
+    reward_parcel_id_field:[int];
+    reward_parcel_amount_field:[int];
+}
+
+table VoiceMailExcel {
+    voice_mail_id_field:int;
+    character_id_field:int;
+    voice_mail_type_field:VoiceMailType;
+    unlock_favor_level_field:int;
+    pre_condition_voice_mail_id_field:[int];
+    voice_mail_reward_id_field:int;
+    group_duration_field:int;
+    group_volumes_field:[int];
 }
 
 table VoiceRoomExceptionExcel {
@@ -6487,6 +6610,18 @@ table AudioAnimatorExcelTable {
     data_list:[AudioAnimatorExcel];
 }
 
+table BGMExcelTable {
+    data_list:[BGMExcel];
+}
+
+table BGMRaidExcelTable {
+    data_list:[BGMRaidExcel];
+}
+
+table BGMUIExcelTable {
+    data_list:[BGMUIExcel];
+}
+
 table BattleLevelFactorExcelTable {
     data_list:[BattleLevelFactorExcel];
 }
@@ -6513,18 +6648,6 @@ table BattlePassMissionExcelTable {
 
 table BattlePassRewardExcelTable {
     data_list:[BattlePassRewardExcel];
-}
-
-table BGMExcelTable {
-    data_list:[BGMExcel];
-}
-
-table BGMRaidExcelTable {
-    data_list:[BGMRaidExcel];
-}
-
-table BGMUIExcelTable {
-    data_list:[BGMUIExcel];
 }
 
 table BossExternalBTExcelTable {
@@ -6579,6 +6702,10 @@ table CampaignUnitExcelTable {
     data_list:[CampaignUnitExcel];
 }
 
+table CharacterAIExcelTable {
+    data_list:[CharacterAIExcel];
+}
+
 table CharacterAcademyTagsExcelTable {
     data_list:[CharacterAcademyTagsExcel];
 }
@@ -6601,10 +6728,6 @@ table CharacterAdaptationSeasonExcelTable {
 
 table CharacterAdaptationStepGrowthExcelTable {
     data_list:[CharacterAdaptationStepGrowthExcel];
-}
-
-table CharacterAIExcelTable {
-    data_list:[CharacterAIExcel];
 }
 
 table CharacterCalculationLimitExcelTable {
@@ -6655,16 +6778,16 @@ table CharacterIllustCoordinateExcelTable {
     data_list:[CharacterIllustCoordinateExcel];
 }
 
-table CharacterLeveladjustmentExcelTable {
-    data_list:[CharacterLeveladjustmentExcel];
-}
-
 table CharacterLevelExcelTable {
     data_list:[CharacterLevelExcel];
 }
 
 table CharacterLevelStatFactorExcelTable {
     data_list:[CharacterLevelStatFactorExcel];
+}
+
+table CharacterLeveladjustmentExcelTable {
+    data_list:[CharacterLeveladjustmentExcel];
 }
 
 table CharacterPotentialExcelTable {
@@ -6811,12 +6934,16 @@ table ContentEnterCostReduceExcelTable {
     data_list:[ContentEnterCostReduceExcel];
 }
 
-table ContentsFeverExcelTable {
-    data_list:[ContentsFeverExcel];
-}
-
 table ContentSpoilerPopupExcelTable {
     data_list:[ContentSpoilerPopupExcel];
+}
+
+table ContentTargetGroupExcelTable {
+    data_list:[ContentTargetGroupExcel];
+}
+
+table ContentsFeverExcelTable {
+    data_list:[ContentsFeverExcel];
 }
 
 table ContentsScenarioExcelTable {
@@ -6825,10 +6952,6 @@ table ContentsScenarioExcelTable {
 
 table ContentsShortcutExcelTable {
     data_list:[ContentsShortcutExcel];
-}
-
-table ContentTargetGroupExcelTable {
-    data_list:[ContentTargetGroupExcel];
 }
 
 table CostumeExcelTable {
@@ -6877,6 +7000,10 @@ table EliminateRaidStageSeasonRewardExcelTable {
 
 table EmblemExcelTable {
     data_list:[EmblemExcel];
+}
+
+table EngraveInfoExcelTable {
+    data_list:[EngraveInfoExcel];
 }
 
 table EngraveTreeExcelTable {
@@ -7379,6 +7506,10 @@ table LocalizeSkillNewExcelTable {
     data_list:[LocalizeSkillNewExcel];
 }
 
+table LocalizeSkillSuffixExcelTable {
+    data_list:[LocalizeSkillSuffixExcel];
+}
+
 table LogicEffectCommonVisualExcelTable {
     data_list:[LogicEffectCommonVisualExcel];
 }
@@ -7393,6 +7524,154 @@ table MessagePopupExcelTable {
 
 table MiniGameAudioAnimatorExcelTable {
     data_list:[MiniGameAudioAnimatorExcel];
+}
+
+table MiniGameDefenseCharacterBanExcelTable {
+    data_list:[MiniGameDefenseCharacterBanExcel];
+}
+
+table MiniGameDefenseFixedPoolEchelonExcelTable {
+    data_list:[MiniGameDefenseFixedPoolEchelonExcel];
+}
+
+table MiniGameDefenseFixedStatExcelTable {
+    data_list:[MiniGameDefenseFixedStatExcel];
+}
+
+table MiniGameDefenseInfoExcelTable {
+    data_list:[MiniGameDefenseInfoExcel];
+}
+
+table MiniGameDefenseStageExcelTable {
+    data_list:[MiniGameDefenseStageExcel];
+}
+
+table MiniGameDreamCollectionScenarioExcelTable {
+    data_list:[MiniGameDreamCollectionScenarioExcel];
+}
+
+table MiniGameDreamDailyPointExcelTable {
+    data_list:[MiniGameDreamDailyPointExcel];
+}
+
+table MiniGameDreamEndingExcelTable {
+    data_list:[MiniGameDreamEndingExcel];
+}
+
+table MiniGameDreamEndingRewardExcelTable {
+    data_list:[MiniGameDreamEndingRewardExcel];
+}
+
+table MiniGameDreamInfoExcelTable {
+    data_list:[MiniGameDreamInfoExcel];
+}
+
+table MiniGameDreamParameterExcelTable {
+    data_list:[MiniGameDreamParameterExcel];
+}
+
+table MiniGameDreamReplayScenarioExcelTable {
+    data_list:[MiniGameDreamReplayScenarioExcel];
+}
+
+table MiniGameDreamScheduleExcelTable {
+    data_list:[MiniGameDreamScheduleExcel];
+}
+
+table MiniGameDreamScheduleResultExcelTable {
+    data_list:[MiniGameDreamScheduleResultExcel];
+}
+
+table MiniGameDreamTimelineExcelTable {
+    data_list:[MiniGameDreamTimelineExcel];
+}
+
+table MiniGameMissionExcelTable {
+    data_list:[MiniGameMissionExcel];
+}
+
+table MiniGamePlayGuideExcelTable {
+    data_list:[MiniGamePlayGuideExcel];
+}
+
+table MiniGameRhythmBgmExcelTable {
+    data_list:[MiniGameRhythmBgmExcel];
+}
+
+table MiniGameRhythmExcelTable {
+    data_list:[MiniGameRhythmExcel];
+}
+
+table MiniGameRoadPuzzleAdditionalRewardExcelTable {
+    data_list:[MiniGameRoadPuzzleAdditionalRewardExcel];
+}
+
+table MiniGameRoadPuzzleInfoExcelTable {
+    data_list:[MiniGameRoadPuzzleInfoExcel];
+}
+
+table MiniGameRoadPuzzleRailSetRewardExcelTable {
+    data_list:[MiniGameRoadPuzzleRailSetRewardExcel];
+}
+
+table MiniGameRoadPuzzleRewardExcelTable {
+    data_list:[MiniGameRoadPuzzleRewardExcel];
+}
+
+table MiniGameRoadPuzzleVoiceExcelTable {
+    data_list:[MiniGameRoadPuzzleVoiceExcel];
+}
+
+table MiniGameShootingCharacterExcelTable {
+    data_list:[MiniGameShootingCharacterExcel];
+}
+
+table MiniGameShootingGeasExcelTable {
+    data_list:[MiniGameShootingGeasExcel];
+}
+
+table MiniGameShootingStageExcelTable {
+    data_list:[MiniGameShootingStageExcel];
+}
+
+table MiniGameShootingStageRewardExcelTable {
+    data_list:[MiniGameShootingStageRewardExcel];
+}
+
+table MiniGameTBGThemaRewardExcelTable {
+    data_list:[MiniGameTBGThemaRewardExcel];
+}
+
+table MiniGameTankCharacterExcelTable {
+    data_list:[MiniGameTankCharacterExcel];
+}
+
+table MiniGameTankItemExcelTable {
+    data_list:[MiniGameTankItemExcel];
+}
+
+table MiniGameTankLevelExcelTable {
+    data_list:[MiniGameTankLevelExcel];
+}
+
+table MiniGameTankObstacleExcelTable {
+    data_list:[MiniGameTankObstacleExcel];
+}
+
+table MiniGameTankPatternExcelTable {
+    data_list:[MiniGameTankPatternExcel];
+}
+
+table MiniGameTankScoreExcelTable {
+    data_list:[MiniGameTankScoreExcel];
+}
+
+table MiniGameTankStageExcelTable {
+    data_list:[MiniGameTankStageExcel];
+}
+
+table MiniGameTankVoiceExcelTable {
+    data_list:[MiniGameTankVoiceExcel];
 }
 
 table MinigameCCGCardExcelTable {
@@ -7463,62 +7742,6 @@ table MinigameCCGStartDeckCharacterExcelTable {
     data_list:[MinigameCCGStartDeckCharacterExcel];
 }
 
-table MiniGameDefenseCharacterBanExcelTable {
-    data_list:[MiniGameDefenseCharacterBanExcel];
-}
-
-table MiniGameDefenseFixedStatExcelTable {
-    data_list:[MiniGameDefenseFixedStatExcel];
-}
-
-table MiniGameDefenseInfoExcelTable {
-    data_list:[MiniGameDefenseInfoExcel];
-}
-
-table MiniGameDefenseStageExcelTable {
-    data_list:[MiniGameDefenseStageExcel];
-}
-
-table MiniGameDreamCollectionScenarioExcelTable {
-    data_list:[MiniGameDreamCollectionScenarioExcel];
-}
-
-table MiniGameDreamDailyPointExcelTable {
-    data_list:[MiniGameDreamDailyPointExcel];
-}
-
-table MiniGameDreamEndingExcelTable {
-    data_list:[MiniGameDreamEndingExcel];
-}
-
-table MiniGameDreamEndingRewardExcelTable {
-    data_list:[MiniGameDreamEndingRewardExcel];
-}
-
-table MiniGameDreamInfoExcelTable {
-    data_list:[MiniGameDreamInfoExcel];
-}
-
-table MiniGameDreamParameterExcelTable {
-    data_list:[MiniGameDreamParameterExcel];
-}
-
-table MiniGameDreamReplayScenarioExcelTable {
-    data_list:[MiniGameDreamReplayScenarioExcel];
-}
-
-table MiniGameDreamScheduleExcelTable {
-    data_list:[MiniGameDreamScheduleExcel];
-}
-
-table MiniGameDreamScheduleResultExcelTable {
-    data_list:[MiniGameDreamScheduleResultExcel];
-}
-
-table MiniGameDreamTimelineExcelTable {
-    data_list:[MiniGameDreamTimelineExcel];
-}
-
 table MinigameDreamVoiceExcelTable {
     data_list:[MinigameDreamVoiceExcel];
 }
@@ -7567,30 +7790,6 @@ table MinigameJankenVoiceExcelTable {
     data_list:[MinigameJankenVoiceExcel];
 }
 
-table MiniGameMissionExcelTable {
-    data_list:[MiniGameMissionExcel];
-}
-
-table MiniGamePlayGuideExcelTable {
-    data_list:[MiniGamePlayGuideExcel];
-}
-
-table MiniGameRhythmBgmExcelTable {
-    data_list:[MiniGameRhythmBgmExcel];
-}
-
-table MiniGameRhythmExcelTable {
-    data_list:[MiniGameRhythmExcel];
-}
-
-table MiniGameRoadPuzzleAdditionalRewardExcelTable {
-    data_list:[MiniGameRoadPuzzleAdditionalRewardExcel];
-}
-
-table MiniGameRoadPuzzleInfoExcelTable {
-    data_list:[MiniGameRoadPuzzleInfoExcel];
-}
-
 table MinigameRoadPuzzleMapExcelTable {
     data_list:[MinigameRoadPuzzleMapExcel];
 }
@@ -7599,72 +7798,12 @@ table MinigameRoadPuzzleMapTileExcelTable {
     data_list:[MinigameRoadPuzzleMapTileExcel];
 }
 
-table MiniGameRoadPuzzleRailSetRewardExcelTable {
-    data_list:[MiniGameRoadPuzzleRailSetRewardExcel];
-}
-
 table MinigameRoadPuzzleRailTileExcelTable {
     data_list:[MinigameRoadPuzzleRailTileExcel];
 }
 
-table MiniGameRoadPuzzleRewardExcelTable {
-    data_list:[MiniGameRoadPuzzleRewardExcel];
-}
-
 table MinigameRoadPuzzleRoadRoundExcelTable {
     data_list:[MinigameRoadPuzzleRoadRoundExcel];
-}
-
-table MiniGameRoadPuzzleVoiceExcelTable {
-    data_list:[MiniGameRoadPuzzleVoiceExcel];
-}
-
-table MiniGameShootingCharacterExcelTable {
-    data_list:[MiniGameShootingCharacterExcel];
-}
-
-table MiniGameShootingGeasExcelTable {
-    data_list:[MiniGameShootingGeasExcel];
-}
-
-table MiniGameShootingStageExcelTable {
-    data_list:[MiniGameShootingStageExcel];
-}
-
-table MiniGameShootingStageRewardExcelTable {
-    data_list:[MiniGameShootingStageRewardExcel];
-}
-
-table MiniGameTankCharacterExcelTable {
-    data_list:[MiniGameTankCharacterExcel];
-}
-
-table MiniGameTankItemExcelTable {
-    data_list:[MiniGameTankItemExcel];
-}
-
-table MiniGameTankLevelExcelTable {
-    data_list:[MiniGameTankLevelExcel];
-}
-
-table MiniGameTankObstacleExcelTable {
-    data_list:[MiniGameTankObstacleExcel];
-}
-
-table MiniGameTankPatternExcelTable {
-    data_list:[MiniGameTankPatternExcel];
-}
-
-table MiniGameTankScoreExcelTable {
-    data_list:[MiniGameTankScoreExcel];
-}
-
-table MiniGameTankStageExcelTable {
-    data_list:[MiniGameTankStageExcel];
-}
-
-table MiniGameTankVoiceExcelTable {
-    data_list:[MiniGameTankVoiceExcel];
 }
 
 table MinigameTBGDiceExcelTable {
@@ -7699,10 +7838,6 @@ table MinigameTBGThemaExcelTable {
     data_list:[MinigameTBGThemaExcel];
 }
 
-table MiniGameTBGThemaRewardExcelTable {
-    data_list:[MiniGameTBGThemaRewardExcel];
-}
-
 table MinigameTBGVoiceExcelTable {
     data_list:[MinigameTBGVoiceExcel];
 }
@@ -7713,6 +7848,10 @@ table MissionEmergencyCompleteExcelTable {
 
 table MissionExcelTable {
     data_list:[MissionExcel];
+}
+
+table MissionRetroactiveCheckExcelTable {
+    data_list:[MissionRetroactiveCheckExcel];
 }
 
 table MomotalkScheduleSpoilerPopupExcelTable {
@@ -7753,6 +7892,26 @@ table OperatorExcelTable {
 
 table ParcelAutoSynthExcelTable {
     data_list:[ParcelAutoSynthExcel];
+}
+
+table PermanentMiniGameDefenseAutoExcelTable {
+    data_list:[PermanentMiniGameDefenseAutoExcel];
+}
+
+table PermanentMiniGameExcelTable {
+    data_list:[PermanentMiniGameExcel];
+}
+
+table PermanentMiniGameShootingScoreExcelTable {
+    data_list:[PermanentMiniGameShootingScoreExcel];
+}
+
+table PermanentMinigameScoreRewardExcelTable {
+    data_list:[PermanentMinigameScoreRewardExcel];
+}
+
+table PermanentMiniGameTBGScoreExcelTable {
+    data_list:[PermanentMiniGameTBGScoreExcel];
 }
 
 table PermanentRaidManageExcelTable {
@@ -7873,6 +8032,18 @@ table RecipeSelectionAutoUseExcelTable {
 
 table RecipeSelectionGroupExcelTable {
     data_list:[RecipeSelectionGroupExcel];
+}
+
+table SNSInfoExcelTable {
+    data_list:[SNSInfoExcel];
+}
+
+table SNSPostExcelTable {
+    data_list:[SNSPostExcel];
+}
+
+table SNSProfileExcelTable {
+    data_list:[SNSProfileExcel];
 }
 
 table ScenarioBGEffectExcelTable {
@@ -8043,18 +8214,6 @@ table SkillSelectExTooltipExcelTable {
     data_list:[SkillSelectExTooltipExcel];
 }
 
-table SNSInfoExcelTable {
-    data_list:[SNSInfoExcel];
-}
-
-table SNSPostExcelTable {
-    data_list:[SNSPostExcel];
-}
-
-table SNSProfileExcelTable {
-    data_list:[SNSProfileExcel];
-}
-
 table SoundUIExcelTable {
     data_list:[SoundUIExcel];
 }
@@ -8099,6 +8258,14 @@ table SystemAssistSettingExcelTable {
     data_list:[SystemAssistSettingExcel];
 }
 
+table TacticEntityEffectFilterExcelTable {
+    data_list:[TacticEntityEffectFilterExcel];
+}
+
+table TacticSkipExcelTable {
+    data_list:[TacticSkipExcel];
+}
+
 table TacticalRelayCharacterBanExcelTable {
     data_list:[TacticalRelayCharacterBanExcel];
 }
@@ -8117,14 +8284,6 @@ table TacticalRelayStageRewardExcelTable {
 
 table TacticalSupportSystemExcelTable {
     data_list:[TacticalSupportSystemExcel];
-}
-
-table TacticEntityEffectFilterExcelTable {
-    data_list:[TacticEntityEffectFilterExcel];
-}
-
-table TacticSkipExcelTable {
-    data_list:[TacticSkipExcel];
 }
 
 table TerrainAdaptationFactorExcelTable {
@@ -8185,6 +8344,18 @@ table VoiceExcelTable {
 
 table VoiceLogicEffectExcelTable {
     data_list:[VoiceLogicEffectExcel];
+}
+
+table VoiceMailContentExcelTable {
+    data_list:[VoiceMailContentExcel];
+}
+
+table VoiceMailContentRewardExcelTable {
+    data_list:[VoiceMailContentRewardExcel];
+}
+
+table VoiceMailExcelTable {
+    data_list:[VoiceMailExcel];
 }
 
 table VoiceRoomExceptionExcelTable {

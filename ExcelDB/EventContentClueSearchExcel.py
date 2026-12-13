@@ -80,33 +80,62 @@ class EventContentClueSearchExcel(object):
             return self._tab.String(o + self._tab.Pos)
         return None
 
-def EventContentClueSearchExcelStart(builder): builder.StartObject(8)
+def EventContentClueSearchExcelStart(builder):
+    builder.StartObject(8)
+
 def Start(builder):
-    return EventContentClueSearchExcelStart(builder)
-def EventContentClueSearchExcelAddEventContentIdField(builder, eventContentIdField): builder.PrependInt32Slot(0, eventContentIdField, 0)
+    EventContentClueSearchExcelStart(builder)
+
+def EventContentClueSearchExcelAddEventContentIdField(builder, eventContentIdField):
+    builder.PrependInt32Slot(0, eventContentIdField, 0)
+
 def AddEventContentIdField(builder, eventContentIdField):
-    return EventContentClueSearchExcelAddEventContentIdField(builder, eventContentIdField)
-def EventContentClueSearchExcelAddTitleLocalizeField(builder, titleLocalizeField): builder.PrependUint32Slot(1, titleLocalizeField, 0)
+    EventContentClueSearchExcelAddEventContentIdField(builder, eventContentIdField)
+
+def EventContentClueSearchExcelAddTitleLocalizeField(builder, titleLocalizeField):
+    builder.PrependUint32Slot(1, titleLocalizeField, 0)
+
 def AddTitleLocalizeField(builder, titleLocalizeField):
-    return EventContentClueSearchExcelAddTitleLocalizeField(builder, titleLocalizeField)
-def EventContentClueSearchExcelAddSearchCostGoodsIdField(builder, searchCostGoodsIdField): builder.PrependInt32Slot(2, searchCostGoodsIdField, 0)
+    EventContentClueSearchExcelAddTitleLocalizeField(builder, titleLocalizeField)
+
+def EventContentClueSearchExcelAddSearchCostGoodsIdField(builder, searchCostGoodsIdField):
+    builder.PrependInt32Slot(2, searchCostGoodsIdField, 0)
+
 def AddSearchCostGoodsIdField(builder, searchCostGoodsIdField):
-    return EventContentClueSearchExcelAddSearchCostGoodsIdField(builder, searchCostGoodsIdField)
-def EventContentClueSearchExcelAddDeductionPointItemIdField(builder, deductionPointItemIdField): builder.PrependInt32Slot(3, deductionPointItemIdField, 0)
+    EventContentClueSearchExcelAddSearchCostGoodsIdField(builder, searchCostGoodsIdField)
+
+def EventContentClueSearchExcelAddDeductionPointItemIdField(builder, deductionPointItemIdField):
+    builder.PrependInt32Slot(3, deductionPointItemIdField, 0)
+
 def AddDeductionPointItemIdField(builder, deductionPointItemIdField):
-    return EventContentClueSearchExcelAddDeductionPointItemIdField(builder, deductionPointItemIdField)
-def EventContentClueSearchExcelAddInspirationConvertCountField(builder, inspirationConvertCountField): builder.PrependInt32Slot(4, inspirationConvertCountField, 0)
+    EventContentClueSearchExcelAddDeductionPointItemIdField(builder, deductionPointItemIdField)
+
+def EventContentClueSearchExcelAddInspirationConvertCountField(builder, inspirationConvertCountField):
+    builder.PrependInt32Slot(4, inspirationConvertCountField, 0)
+
 def AddInspirationConvertCountField(builder, inspirationConvertCountField):
-    return EventContentClueSearchExcelAddInspirationConvertCountField(builder, inspirationConvertCountField)
-def EventContentClueSearchExcelAddMaxSearchCountField(builder, maxSearchCountField): builder.PrependInt32Slot(5, maxSearchCountField, 0)
+    EventContentClueSearchExcelAddInspirationConvertCountField(builder, inspirationConvertCountField)
+
+def EventContentClueSearchExcelAddMaxSearchCountField(builder, maxSearchCountField):
+    builder.PrependInt32Slot(5, maxSearchCountField, 0)
+
 def AddMaxSearchCountField(builder, maxSearchCountField):
-    return EventContentClueSearchExcelAddMaxSearchCountField(builder, maxSearchCountField)
-def EventContentClueSearchExcelAddUsePrefabNameField(builder, usePrefabNameField): builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(usePrefabNameField), 0)
+    EventContentClueSearchExcelAddMaxSearchCountField(builder, maxSearchCountField)
+
+def EventContentClueSearchExcelAddUsePrefabNameField(builder, usePrefabNameField):
+    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(usePrefabNameField), 0)
+
 def AddUsePrefabNameField(builder, usePrefabNameField):
-    return EventContentClueSearchExcelAddUsePrefabNameField(builder, usePrefabNameField)
-def EventContentClueSearchExcelAddClueBGImagePathField(builder, clueBGImagePathField): builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(clueBGImagePathField), 0)
+    EventContentClueSearchExcelAddUsePrefabNameField(builder, usePrefabNameField)
+
+def EventContentClueSearchExcelAddClueBGImagePathField(builder, clueBGImagePathField):
+    builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(clueBGImagePathField), 0)
+
 def AddClueBGImagePathField(builder, clueBGImagePathField):
-    return EventContentClueSearchExcelAddClueBGImagePathField(builder, clueBGImagePathField)
-def EventContentClueSearchExcelEnd(builder): return builder.EndObject()
+    EventContentClueSearchExcelAddClueBGImagePathField(builder, clueBGImagePathField)
+
+def EventContentClueSearchExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return EventContentClueSearchExcelEnd(builder)

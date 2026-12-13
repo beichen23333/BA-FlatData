@@ -59,3 +59,4 @@ class Club:
     FoxSquad = 57
     DivingClub = 58
     Class183 = 59
+    AssemblyOfArts = 60

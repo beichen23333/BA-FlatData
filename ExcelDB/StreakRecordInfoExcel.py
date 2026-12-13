@@ -108,45 +108,86 @@ class StreakRecordInfoExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
-def StreakRecordInfoExcelStart(builder): builder.StartObject(12)
+def StreakRecordInfoExcelStart(builder):
+    builder.StartObject(12)
+
 def Start(builder):
-    return StreakRecordInfoExcelStart(builder)
-def StreakRecordInfoExcelAddIdField(builder, idField): builder.PrependInt32Slot(0, idField, 0)
+    StreakRecordInfoExcelStart(builder)
+
+def StreakRecordInfoExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(0, idField, 0)
+
 def AddIdField(builder, idField):
-    return StreakRecordInfoExcelAddIdField(builder, idField)
-def StreakRecordInfoExcelAddDaySizeField(builder, daySizeField): builder.PrependInt32Slot(1, daySizeField, 0)
+    StreakRecordInfoExcelAddIdField(builder, idField)
+
+def StreakRecordInfoExcelAddDaySizeField(builder, daySizeField):
+    builder.PrependInt32Slot(1, daySizeField, 0)
+
 def AddDaySizeField(builder, daySizeField):
-    return StreakRecordInfoExcelAddDaySizeField(builder, daySizeField)
-def StreakRecordInfoExcelAddStartDateField(builder, startDateField): builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(startDateField), 0)
+    StreakRecordInfoExcelAddDaySizeField(builder, daySizeField)
+
+def StreakRecordInfoExcelAddStartDateField(builder, startDateField):
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(startDateField), 0)
+
 def AddStartDateField(builder, startDateField):
-    return StreakRecordInfoExcelAddStartDateField(builder, startDateField)
-def StreakRecordInfoExcelAddEndDateField(builder, endDateField): builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(endDateField), 0)
+    StreakRecordInfoExcelAddStartDateField(builder, startDateField)
+
+def StreakRecordInfoExcelAddEndDateField(builder, endDateField):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(endDateField), 0)
+
 def AddEndDateField(builder, endDateField):
-    return StreakRecordInfoExcelAddEndDateField(builder, endDateField)
-def StreakRecordInfoExcelAddFreeRewardGroupIdField(builder, freeRewardGroupIdField): builder.PrependInt32Slot(4, freeRewardGroupIdField, 0)
+    StreakRecordInfoExcelAddEndDateField(builder, endDateField)
+
+def StreakRecordInfoExcelAddFreeRewardGroupIdField(builder, freeRewardGroupIdField):
+    builder.PrependInt32Slot(4, freeRewardGroupIdField, 0)
+
 def AddFreeRewardGroupIdField(builder, freeRewardGroupIdField):
-    return StreakRecordInfoExcelAddFreeRewardGroupIdField(builder, freeRewardGroupIdField)
-def StreakRecordInfoExcelAddPurchaseRewardGroupIdField(builder, purchaseRewardGroupIdField): builder.PrependInt32Slot(5, purchaseRewardGroupIdField, 0)
+    StreakRecordInfoExcelAddFreeRewardGroupIdField(builder, freeRewardGroupIdField)
+
+def StreakRecordInfoExcelAddPurchaseRewardGroupIdField(builder, purchaseRewardGroupIdField):
+    builder.PrependInt32Slot(5, purchaseRewardGroupIdField, 0)
+
 def AddPurchaseRewardGroupIdField(builder, purchaseRewardGroupIdField):
-    return StreakRecordInfoExcelAddPurchaseRewardGroupIdField(builder, purchaseRewardGroupIdField)
-def StreakRecordInfoExcelAddTitleImagePathField(builder, titleImagePathField): builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(titleImagePathField), 0)
+    StreakRecordInfoExcelAddPurchaseRewardGroupIdField(builder, purchaseRewardGroupIdField)
+
+def StreakRecordInfoExcelAddTitleImagePathField(builder, titleImagePathField):
+    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(titleImagePathField), 0)
+
 def AddTitleImagePathField(builder, titleImagePathField):
-    return StreakRecordInfoExcelAddTitleImagePathField(builder, titleImagePathField)
-def StreakRecordInfoExcelAddDecorationImagePathField(builder, decorationImagePathField): builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(decorationImagePathField), 0)
+    StreakRecordInfoExcelAddTitleImagePathField(builder, titleImagePathField)
+
+def StreakRecordInfoExcelAddDecorationImagePathField(builder, decorationImagePathField):
+    builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(decorationImagePathField), 0)
+
 def AddDecorationImagePathField(builder, decorationImagePathField):
-    return StreakRecordInfoExcelAddDecorationImagePathField(builder, decorationImagePathField)
-def StreakRecordInfoExcelAddRestoreCostParcelTypeField(builder, restoreCostParcelTypeField): builder.PrependInt32Slot(8, restoreCostParcelTypeField, 0)
+    StreakRecordInfoExcelAddDecorationImagePathField(builder, decorationImagePathField)
+
+def StreakRecordInfoExcelAddRestoreCostParcelTypeField(builder, restoreCostParcelTypeField):
+    builder.PrependInt32Slot(8, restoreCostParcelTypeField, 0)
+
 def AddRestoreCostParcelTypeField(builder, restoreCostParcelTypeField):
-    return StreakRecordInfoExcelAddRestoreCostParcelTypeField(builder, restoreCostParcelTypeField)
-def StreakRecordInfoExcelAddRestoreCostParcelIdField(builder, restoreCostParcelIdField): builder.PrependInt32Slot(9, restoreCostParcelIdField, 0)
+    StreakRecordInfoExcelAddRestoreCostParcelTypeField(builder, restoreCostParcelTypeField)
+
+def StreakRecordInfoExcelAddRestoreCostParcelIdField(builder, restoreCostParcelIdField):
+    builder.PrependInt32Slot(9, restoreCostParcelIdField, 0)
+
 def AddRestoreCostParcelIdField(builder, restoreCostParcelIdField):
-    return StreakRecordInfoExcelAddRestoreCostParcelIdField(builder, restoreCostParcelIdField)
-def StreakRecordInfoExcelAddRestoreCostParcelAmountField(builder, restoreCostParcelAmountField): builder.PrependInt32Slot(10, restoreCostParcelAmountField, 0)
+    StreakRecordInfoExcelAddRestoreCostParcelIdField(builder, restoreCostParcelIdField)
+
+def StreakRecordInfoExcelAddRestoreCostParcelAmountField(builder, restoreCostParcelAmountField):
+    builder.PrependInt32Slot(10, restoreCostParcelAmountField, 0)
+
 def AddRestoreCostParcelAmountField(builder, restoreCostParcelAmountField):
-    return StreakRecordInfoExcelAddRestoreCostParcelAmountField(builder, restoreCostParcelAmountField)
-def StreakRecordInfoExcelAddCostIncreaseDayMaxField(builder, costIncreaseDayMaxField): builder.PrependInt32Slot(11, costIncreaseDayMaxField, 0)
+    StreakRecordInfoExcelAddRestoreCostParcelAmountField(builder, restoreCostParcelAmountField)
+
+def StreakRecordInfoExcelAddCostIncreaseDayMaxField(builder, costIncreaseDayMaxField):
+    builder.PrependInt32Slot(11, costIncreaseDayMaxField, 0)
+
 def AddCostIncreaseDayMaxField(builder, costIncreaseDayMaxField):
-    return StreakRecordInfoExcelAddCostIncreaseDayMaxField(builder, costIncreaseDayMaxField)
-def StreakRecordInfoExcelEnd(builder): return builder.EndObject()
+    StreakRecordInfoExcelAddCostIncreaseDayMaxField(builder, costIncreaseDayMaxField)
+
+def StreakRecordInfoExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return StreakRecordInfoExcelEnd(builder)

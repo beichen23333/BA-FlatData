@@ -59,24 +59,44 @@ class ShopCashScenarioResourceInfoExcel(object):
             return self._tab.String(o + self._tab.Pos)
         return None
 
-def ShopCashScenarioResourceInfoExcelStart(builder): builder.StartObject(5)
+def ShopCashScenarioResourceInfoExcelStart(builder):
+    builder.StartObject(5)
+
 def Start(builder):
-    return ShopCashScenarioResourceInfoExcelStart(builder)
-def ShopCashScenarioResourceInfoExcelAddScenarioResrouceInfoIdField(builder, scenarioResrouceInfoIdField): builder.PrependInt32Slot(0, scenarioResrouceInfoIdField, 0)
+    ShopCashScenarioResourceInfoExcelStart(builder)
+
+def ShopCashScenarioResourceInfoExcelAddScenarioResrouceInfoIdField(builder, scenarioResrouceInfoIdField):
+    builder.PrependInt32Slot(0, scenarioResrouceInfoIdField, 0)
+
 def AddScenarioResrouceInfoIdField(builder, scenarioResrouceInfoIdField):
-    return ShopCashScenarioResourceInfoExcelAddScenarioResrouceInfoIdField(builder, scenarioResrouceInfoIdField)
-def ShopCashScenarioResourceInfoExcelAddShopCashIdField(builder, shopCashIdField): builder.PrependInt32Slot(1, shopCashIdField, 0)
+    ShopCashScenarioResourceInfoExcelAddScenarioResrouceInfoIdField(builder, scenarioResrouceInfoIdField)
+
+def ShopCashScenarioResourceInfoExcelAddShopCashIdField(builder, shopCashIdField):
+    builder.PrependInt32Slot(1, shopCashIdField, 0)
+
 def AddShopCashIdField(builder, shopCashIdField):
-    return ShopCashScenarioResourceInfoExcelAddShopCashIdField(builder, shopCashIdField)
-def ShopCashScenarioResourceInfoExcelAddIconPathField(builder, iconPathField): builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(iconPathField), 0)
+    ShopCashScenarioResourceInfoExcelAddShopCashIdField(builder, shopCashIdField)
+
+def ShopCashScenarioResourceInfoExcelAddIconPathField(builder, iconPathField):
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(iconPathField), 0)
+
 def AddIconPathField(builder, iconPathField):
-    return ShopCashScenarioResourceInfoExcelAddIconPathField(builder, iconPathField)
-def ShopCashScenarioResourceInfoExcelAddRecommendIconPathField(builder, recommendIconPathField): builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(recommendIconPathField), 0)
+    ShopCashScenarioResourceInfoExcelAddIconPathField(builder, iconPathField)
+
+def ShopCashScenarioResourceInfoExcelAddRecommendIconPathField(builder, recommendIconPathField):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(recommendIconPathField), 0)
+
 def AddRecommendIconPathField(builder, recommendIconPathField):
-    return ShopCashScenarioResourceInfoExcelAddRecommendIconPathField(builder, recommendIconPathField)
-def ShopCashScenarioResourceInfoExcelAddRecommendPrefabPathField(builder, recommendPrefabPathField): builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(recommendPrefabPathField), 0)
+    ShopCashScenarioResourceInfoExcelAddRecommendIconPathField(builder, recommendIconPathField)
+
+def ShopCashScenarioResourceInfoExcelAddRecommendPrefabPathField(builder, recommendPrefabPathField):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(recommendPrefabPathField), 0)
+
 def AddRecommendPrefabPathField(builder, recommendPrefabPathField):
-    return ShopCashScenarioResourceInfoExcelAddRecommendPrefabPathField(builder, recommendPrefabPathField)
-def ShopCashScenarioResourceInfoExcelEnd(builder): return builder.EndObject()
+    ShopCashScenarioResourceInfoExcelAddRecommendPrefabPathField(builder, recommendPrefabPathField)
+
+def ShopCashScenarioResourceInfoExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return ShopCashScenarioResourceInfoExcelEnd(builder)

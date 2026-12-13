@@ -1138,6 +1138,8 @@ def pack_Excel_ConstContentsExcel(builder: flatbuffers.Builder, data: dict, encr
     CharacterUsageMinAccountSampleCount_val = convert_int(data.get('CharacterUsageMinAccountSampleCount', 0), password)
     CharacterUsageRawDataRetentionInDays_val = convert_int(data.get('CharacterUsageRawDataRetentionInDays', 0), password)
     CharacterUsageAggregateCycleInHours_val = convert_int(data.get('CharacterUsageAggregateCycleInHours', 0), password)
+    VoiceMailCharacterCoolTimeDay_val = convert_int(data.get('VoiceMailCharacterCoolTimeDay', 0), password)
+    PermanentMiniGameInitials_off = builder.CreateString(encrypt_string(data.get('PermanentMiniGameInitials', ''), password))
     Excel.ConstContentsExcel.Start(builder)
     Excel.ConstContentsExcel.AddUseSearchFieldOptimizeField(builder, UseSearchFieldOptimize_val)
     Excel.ConstContentsExcel.AddSearchUpdateTimeField(builder, SearchUpdateTime_val)
@@ -1149,6 +1151,8 @@ def pack_Excel_ConstContentsExcel(builder: flatbuffers.Builder, data: dict, encr
     Excel.ConstContentsExcel.AddCharacterUsageMinAccountSampleCountField(builder, CharacterUsageMinAccountSampleCount_val)
     Excel.ConstContentsExcel.AddCharacterUsageRawDataRetentionInDaysField(builder, CharacterUsageRawDataRetentionInDays_val)
     Excel.ConstContentsExcel.AddCharacterUsageAggregateCycleInHoursField(builder, CharacterUsageAggregateCycleInHours_val)
+    Excel.ConstContentsExcel.AddVoiceMailCharacterCoolTimeDayField(builder, VoiceMailCharacterCoolTimeDay_val)
+    Excel.ConstContentsExcel.AddPermanentMiniGameInitialsField(builder, PermanentMiniGameInitials_off)
     return Excel.ConstContentsExcel.End(builder)
 
 def pack_Excel_ConstEventCommonExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
@@ -1237,6 +1241,82 @@ def pack_Excel_ConstKeyMappingExcel(builder: flatbuffers.Builder, data: dict, en
     Excel.ConstKeyMappingExcel.AddControllerCursorClickScaleField(builder, ControllerCursorClickScale_val)
     Excel.ConstKeyMappingExcel.AddControllerScrollSensitivityField(builder, ControllerScrollSensitivity_val)
     return Excel.ConstKeyMappingExcel.End(builder)
+
+def pack_Excel_ConstMiniGameShootingExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("ConstMiniGameShooting") if encrypt else None
+    NormalStageId_val = convert_int(data.get('NormalStageId', 0), password)
+    NormalSectionCount_val = convert_int(data.get('NormalSectionCount', 0), password)
+    HardStageId_val = convert_int(data.get('HardStageId', 0), password)
+    HardSectionCount_val = convert_int(data.get('HardSectionCount', 0), password)
+    FreeStageId_val = convert_int(data.get('FreeStageId', 0), password)
+    FreeSectionCount_val = convert_int(data.get('FreeSectionCount', 0), password)
+    PlayerCharacterId_vec = 0
+    if 'PlayerCharacterId' in data:
+        PlayerCharacterId_items = data['PlayerCharacterId']
+        Excel.ConstMiniGameShootingExcel.StartPlayerCharacterIdFieldVector(builder, len(PlayerCharacterId_items))
+        for item in reversed(PlayerCharacterId_items):
+            builder.PrependInt32(convert_int(item, password))
+        PlayerCharacterId_vec = builder.EndVector()
+    HiddenPlayerCharacterId_val = convert_int(data.get('HiddenPlayerCharacterId', 0), password)
+    CameraSmoothTime_val = encrypt_float(data.get('CameraSmoothTime', 0), password)
+    SpawnEffectPath_off = builder.CreateString(encrypt_string(data.get('SpawnEffectPath', ''), password))
+    WaitTimeAfterSpawn_val = encrypt_float(data.get('WaitTimeAfterSpawn', 0), password)
+    FreeGearInterval_val = convert_int(data.get('FreeGearInterval', 0), password)
+    Excel.ConstMiniGameShootingExcel.Start(builder)
+    Excel.ConstMiniGameShootingExcel.AddNormalStageIdField(builder, NormalStageId_val)
+    Excel.ConstMiniGameShootingExcel.AddNormalSectionCountField(builder, NormalSectionCount_val)
+    Excel.ConstMiniGameShootingExcel.AddHardStageIdField(builder, HardStageId_val)
+    Excel.ConstMiniGameShootingExcel.AddHardSectionCountField(builder, HardSectionCount_val)
+    Excel.ConstMiniGameShootingExcel.AddFreeStageIdField(builder, FreeStageId_val)
+    Excel.ConstMiniGameShootingExcel.AddFreeSectionCountField(builder, FreeSectionCount_val)
+    Excel.ConstMiniGameShootingExcel.AddPlayerCharacterIdField(builder, PlayerCharacterId_vec)
+    Excel.ConstMiniGameShootingExcel.AddHiddenPlayerCharacterIdField(builder, HiddenPlayerCharacterId_val)
+    Excel.ConstMiniGameShootingExcel.AddCameraSmoothTimeField(builder, CameraSmoothTime_val)
+    Excel.ConstMiniGameShootingExcel.AddSpawnEffectPathField(builder, SpawnEffectPath_off)
+    Excel.ConstMiniGameShootingExcel.AddWaitTimeAfterSpawnField(builder, WaitTimeAfterSpawn_val)
+    Excel.ConstMiniGameShootingExcel.AddFreeGearIntervalField(builder, FreeGearInterval_val)
+    return Excel.ConstMiniGameShootingExcel.End(builder)
+
+def pack_Excel_ConstMiniGameTankExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("ConstMiniGameTank") if encrypt else None
+    StartCountDuration_val = convert_int(data.get('StartCountDuration', 0), password)
+    PerfectStartDuration_val = convert_int(data.get('PerfectStartDuration', 0), password)
+    FirstPatternTriggerOffset_val = convert_int(data.get('FirstPatternTriggerOffset', 0), password)
+    RivalSpawnOffset_val = convert_int(data.get('RivalSpawnOffset', 0), password)
+    BossSpawnOffset_val = convert_int(data.get('BossSpawnOffset', 0), password)
+    AppearSurplusSpeed_val = convert_int(data.get('AppearSurplusSpeed', 0), password)
+    DistanceToPlayer_val = convert_int(data.get('DistanceToPlayer', 0), password)
+    DisappearAccelerateValue_val = convert_int(data.get('DisappearAccelerateValue', 0), password)
+    DisappearDuration_val = convert_int(data.get('DisappearDuration', 0), password)
+    AdjustAccelerateTime_val = convert_int(data.get('AdjustAccelerateTime', 0), password)
+    ObstacleCheckInterval_val = convert_int(data.get('ObstacleCheckInterval', 0), password)
+    ProjectileSpeed_val = convert_int(data.get('ProjectileSpeed', 0), password)
+    ProjectileExtinctTime_val = convert_int(data.get('ProjectileExtinctTime', 0), password)
+    BossStageSpeed_val = convert_int(data.get('BossStageSpeed', 0), password)
+    ComboVoicePlayInterval_val = convert_int(data.get('ComboVoicePlayInterval', 0), password)
+    SpeedEffectThreshold1_val = convert_int(data.get('SpeedEffectThreshold1', 0), password)
+    SpeedEffectThreshold2_val = convert_int(data.get('SpeedEffectThreshold2', 0), password)
+    SpeedVisualMultiplier_val = encrypt_float(data.get('SpeedVisualMultiplier', 0), password)
+    Excel.ConstMiniGameTankExcel.Start(builder)
+    Excel.ConstMiniGameTankExcel.AddStartCountDurationField(builder, StartCountDuration_val)
+    Excel.ConstMiniGameTankExcel.AddPerfectStartDurationField(builder, PerfectStartDuration_val)
+    Excel.ConstMiniGameTankExcel.AddFirstPatternTriggerOffsetField(builder, FirstPatternTriggerOffset_val)
+    Excel.ConstMiniGameTankExcel.AddRivalSpawnOffsetField(builder, RivalSpawnOffset_val)
+    Excel.ConstMiniGameTankExcel.AddBossSpawnOffsetField(builder, BossSpawnOffset_val)
+    Excel.ConstMiniGameTankExcel.AddAppearSurplusSpeedField(builder, AppearSurplusSpeed_val)
+    Excel.ConstMiniGameTankExcel.AddDistanceToPlayerField(builder, DistanceToPlayer_val)
+    Excel.ConstMiniGameTankExcel.AddDisappearAccelerateValueField(builder, DisappearAccelerateValue_val)
+    Excel.ConstMiniGameTankExcel.AddDisappearDurationField(builder, DisappearDuration_val)
+    Excel.ConstMiniGameTankExcel.AddAdjustAccelerateTimeField(builder, AdjustAccelerateTime_val)
+    Excel.ConstMiniGameTankExcel.AddObstacleCheckIntervalField(builder, ObstacleCheckInterval_val)
+    Excel.ConstMiniGameTankExcel.AddProjectileSpeedField(builder, ProjectileSpeed_val)
+    Excel.ConstMiniGameTankExcel.AddProjectileExtinctTimeField(builder, ProjectileExtinctTime_val)
+    Excel.ConstMiniGameTankExcel.AddBossStageSpeedField(builder, BossStageSpeed_val)
+    Excel.ConstMiniGameTankExcel.AddComboVoicePlayIntervalField(builder, ComboVoicePlayInterval_val)
+    Excel.ConstMiniGameTankExcel.AddSpeedEffectThreshold1Field(builder, SpeedEffectThreshold1_val)
+    Excel.ConstMiniGameTankExcel.AddSpeedEffectThreshold2Field(builder, SpeedEffectThreshold2_val)
+    Excel.ConstMiniGameTankExcel.AddSpeedVisualMultiplierField(builder, SpeedVisualMultiplier_val)
+    return Excel.ConstMiniGameTankExcel.End(builder)
 
 def pack_Excel_ConstMinigameCCGExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ConstMinigameCCG") if encrypt else None
@@ -1358,82 +1438,6 @@ def pack_Excel_ConstMinigameRoadPuzzleExcel(builder: flatbuffers.Builder, data: 
     Excel.ConstMinigameRoadPuzzleExcel.AddStartStageIndexField(builder, StartStageIndex_val)
     Excel.ConstMinigameRoadPuzzleExcel.AddLoopStageIndexField(builder, LoopStageIndex_val)
     return Excel.ConstMinigameRoadPuzzleExcel.End(builder)
-
-def pack_Excel_ConstMiniGameShootingExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("ConstMiniGameShooting") if encrypt else None
-    NormalStageId_val = convert_int(data.get('NormalStageId', 0), password)
-    NormalSectionCount_val = convert_int(data.get('NormalSectionCount', 0), password)
-    HardStageId_val = convert_int(data.get('HardStageId', 0), password)
-    HardSectionCount_val = convert_int(data.get('HardSectionCount', 0), password)
-    FreeStageId_val = convert_int(data.get('FreeStageId', 0), password)
-    FreeSectionCount_val = convert_int(data.get('FreeSectionCount', 0), password)
-    PlayerCharacterId_vec = 0
-    if 'PlayerCharacterId' in data:
-        PlayerCharacterId_items = data['PlayerCharacterId']
-        Excel.ConstMiniGameShootingExcel.StartPlayerCharacterIdFieldVector(builder, len(PlayerCharacterId_items))
-        for item in reversed(PlayerCharacterId_items):
-            builder.PrependInt32(convert_int(item, password))
-        PlayerCharacterId_vec = builder.EndVector()
-    HiddenPlayerCharacterId_val = convert_int(data.get('HiddenPlayerCharacterId', 0), password)
-    CameraSmoothTime_val = encrypt_float(data.get('CameraSmoothTime', 0), password)
-    SpawnEffectPath_off = builder.CreateString(encrypt_string(data.get('SpawnEffectPath', ''), password))
-    WaitTimeAfterSpawn_val = encrypt_float(data.get('WaitTimeAfterSpawn', 0), password)
-    FreeGearInterval_val = convert_int(data.get('FreeGearInterval', 0), password)
-    Excel.ConstMiniGameShootingExcel.Start(builder)
-    Excel.ConstMiniGameShootingExcel.AddNormalStageIdField(builder, NormalStageId_val)
-    Excel.ConstMiniGameShootingExcel.AddNormalSectionCountField(builder, NormalSectionCount_val)
-    Excel.ConstMiniGameShootingExcel.AddHardStageIdField(builder, HardStageId_val)
-    Excel.ConstMiniGameShootingExcel.AddHardSectionCountField(builder, HardSectionCount_val)
-    Excel.ConstMiniGameShootingExcel.AddFreeStageIdField(builder, FreeStageId_val)
-    Excel.ConstMiniGameShootingExcel.AddFreeSectionCountField(builder, FreeSectionCount_val)
-    Excel.ConstMiniGameShootingExcel.AddPlayerCharacterIdField(builder, PlayerCharacterId_vec)
-    Excel.ConstMiniGameShootingExcel.AddHiddenPlayerCharacterIdField(builder, HiddenPlayerCharacterId_val)
-    Excel.ConstMiniGameShootingExcel.AddCameraSmoothTimeField(builder, CameraSmoothTime_val)
-    Excel.ConstMiniGameShootingExcel.AddSpawnEffectPathField(builder, SpawnEffectPath_off)
-    Excel.ConstMiniGameShootingExcel.AddWaitTimeAfterSpawnField(builder, WaitTimeAfterSpawn_val)
-    Excel.ConstMiniGameShootingExcel.AddFreeGearIntervalField(builder, FreeGearInterval_val)
-    return Excel.ConstMiniGameShootingExcel.End(builder)
-
-def pack_Excel_ConstMiniGameTankExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("ConstMiniGameTank") if encrypt else None
-    StartCountDuration_val = convert_int(data.get('StartCountDuration', 0), password)
-    PerfectStartDuration_val = convert_int(data.get('PerfectStartDuration', 0), password)
-    FirstPatternTriggerOffset_val = convert_int(data.get('FirstPatternTriggerOffset', 0), password)
-    RivalSpawnOffset_val = convert_int(data.get('RivalSpawnOffset', 0), password)
-    BossSpawnOffset_val = convert_int(data.get('BossSpawnOffset', 0), password)
-    AppearSurplusSpeed_val = convert_int(data.get('AppearSurplusSpeed', 0), password)
-    DistanceToPlayer_val = convert_int(data.get('DistanceToPlayer', 0), password)
-    DisappearAccelerateValue_val = convert_int(data.get('DisappearAccelerateValue', 0), password)
-    DisappearDuration_val = convert_int(data.get('DisappearDuration', 0), password)
-    AdjustAccelerateTime_val = convert_int(data.get('AdjustAccelerateTime', 0), password)
-    ObstacleCheckInterval_val = convert_int(data.get('ObstacleCheckInterval', 0), password)
-    ProjectileSpeed_val = convert_int(data.get('ProjectileSpeed', 0), password)
-    ProjectileExtinctTime_val = convert_int(data.get('ProjectileExtinctTime', 0), password)
-    BossStageSpeed_val = convert_int(data.get('BossStageSpeed', 0), password)
-    ComboVoicePlayInterval_val = convert_int(data.get('ComboVoicePlayInterval', 0), password)
-    SpeedEffectThreshold1_val = convert_int(data.get('SpeedEffectThreshold1', 0), password)
-    SpeedEffectThreshold2_val = convert_int(data.get('SpeedEffectThreshold2', 0), password)
-    SpeedVisualMultiplier_val = encrypt_float(data.get('SpeedVisualMultiplier', 0), password)
-    Excel.ConstMiniGameTankExcel.Start(builder)
-    Excel.ConstMiniGameTankExcel.AddStartCountDurationField(builder, StartCountDuration_val)
-    Excel.ConstMiniGameTankExcel.AddPerfectStartDurationField(builder, PerfectStartDuration_val)
-    Excel.ConstMiniGameTankExcel.AddFirstPatternTriggerOffsetField(builder, FirstPatternTriggerOffset_val)
-    Excel.ConstMiniGameTankExcel.AddRivalSpawnOffsetField(builder, RivalSpawnOffset_val)
-    Excel.ConstMiniGameTankExcel.AddBossSpawnOffsetField(builder, BossSpawnOffset_val)
-    Excel.ConstMiniGameTankExcel.AddAppearSurplusSpeedField(builder, AppearSurplusSpeed_val)
-    Excel.ConstMiniGameTankExcel.AddDistanceToPlayerField(builder, DistanceToPlayer_val)
-    Excel.ConstMiniGameTankExcel.AddDisappearAccelerateValueField(builder, DisappearAccelerateValue_val)
-    Excel.ConstMiniGameTankExcel.AddDisappearDurationField(builder, DisappearDuration_val)
-    Excel.ConstMiniGameTankExcel.AddAdjustAccelerateTimeField(builder, AdjustAccelerateTime_val)
-    Excel.ConstMiniGameTankExcel.AddObstacleCheckIntervalField(builder, ObstacleCheckInterval_val)
-    Excel.ConstMiniGameTankExcel.AddProjectileSpeedField(builder, ProjectileSpeed_val)
-    Excel.ConstMiniGameTankExcel.AddProjectileExtinctTimeField(builder, ProjectileExtinctTime_val)
-    Excel.ConstMiniGameTankExcel.AddBossStageSpeedField(builder, BossStageSpeed_val)
-    Excel.ConstMiniGameTankExcel.AddComboVoicePlayIntervalField(builder, ComboVoicePlayInterval_val)
-    Excel.ConstMiniGameTankExcel.AddSpeedEffectThreshold1Field(builder, SpeedEffectThreshold1_val)
-    Excel.ConstMiniGameTankExcel.AddSpeedEffectThreshold2Field(builder, SpeedEffectThreshold2_val)
-    Excel.ConstMiniGameTankExcel.AddSpeedVisualMultiplierField(builder, SpeedVisualMultiplier_val)
-    return Excel.ConstMiniGameTankExcel.End(builder)
 
 def pack_Excel_ConstMinigameTBGExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ConstMinigameTBG") if encrypt else None
@@ -2511,17 +2515,6 @@ def pack_Excel_LimitedStageSeasonExcel(builder: flatbuffers.Builder, data: dict,
     Excel.LimitedStageSeasonExcel.AddTypeCCountField(builder, TypeCCount_val)
     return Excel.LimitedStageSeasonExcel.End(builder)
 
-def pack_Excel_LocalizeCCGExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("LocalizeCCG") if encrypt else None
-    Key_val = convert_uint(data.get('Key', 0), password)
-    Kr_off = builder.CreateString(encrypt_string(data.get('Kr', ''), password))
-    Jp_off = builder.CreateString(encrypt_string(data.get('Jp', ''), password))
-    Excel.LocalizeCCGExcel.Start(builder)
-    Excel.LocalizeCCGExcel.AddKeyField(builder, Key_val)
-    Excel.LocalizeCCGExcel.AddKrField(builder, Kr_off)
-    Excel.LocalizeCCGExcel.AddJpField(builder, Jp_off)
-    return Excel.LocalizeCCGExcel.End(builder)
-
 def pack_Excel_LocalizeFieldExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("LocalizeField") if encrypt else None
     Key_val = convert_uint(data.get('Key', 0), password)
@@ -3204,6 +3197,17 @@ def pack_Excel_WeekDungeonFindGiftRewardExcel(builder: flatbuffers.Builder, data
     Excel.WeekDungeonFindGiftRewardExcel.AddRewardParcelProbabilityField(builder, RewardParcelProbability_vec)
     Excel.WeekDungeonFindGiftRewardExcel.AddDropItemModelPrefabPathField(builder, DropItemModelPrefabPath_vec)
     return Excel.WeekDungeonFindGiftRewardExcel.End(builder)
+
+def pack_Excel_LocalizeCCGExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("LocalizeCCG") if encrypt else None
+    Key_val = convert_uint(data.get('Key', 0), password)
+    Kr_off = builder.CreateString(encrypt_string(data.get('Kr', ''), password))
+    Jp_off = builder.CreateString(encrypt_string(data.get('Jp', ''), password))
+    Excel.LocalizeCCGExcel.Start(builder)
+    Excel.LocalizeCCGExcel.AddKeyField(builder, Key_val)
+    Excel.LocalizeCCGExcel.AddKrField(builder, Kr_off)
+    Excel.LocalizeCCGExcel.AddJpField(builder, Jp_off)
+    return Excel.LocalizeCCGExcel.End(builder)
 
 def pack_ExcelDB_AcademyFavorScheduleExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("AcademyFavorSchedule") if encrypt else None
@@ -4016,6 +4020,96 @@ def pack_ExcelDB_AudioAnimatorExcel(builder: flatbuffers.Builder, data: dict, en
     ExcelDB.AudioAnimatorExcel.AddVoiceHashField(builder, VoiceHash_vec)
     return ExcelDB.AudioAnimatorExcel.End(builder)
 
+def pack_ExcelDB_BGMExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("BGM") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    Nation_vec = 0
+    if 'Nation' in data:
+        Nation_items = data['Nation']
+        ExcelDB.BGMExcel.StartNationFieldVector(builder, len(Nation_items))
+        for item in reversed(Nation_items):
+            builder.PrependInt32(convert_int(item, password))
+        Nation_vec = builder.EndVector()
+    Path_vec = 0
+    if 'Path' in data:
+        Path_items = data['Path']
+        Path_offsets = [builder.CreateString(encrypt_string(item, password)) for item in Path_items]
+        ExcelDB.BGMExcel.StartPathFieldVector(builder, len(Path_offsets))
+        for offset in reversed(Path_offsets):
+            builder.PrependUOffsetTRelative(offset)
+        Path_vec = builder.EndVector()
+    Volume_vec = 0
+    if 'Volume' in data:
+        Volume_items = data['Volume']
+        ExcelDB.BGMExcel.StartVolumeFieldVector(builder, len(Volume_items))
+        for item in reversed(Volume_items):
+            builder.PrependFloat32(encrypt_float(item, password))
+        Volume_vec = builder.EndVector()
+    LoopStartTime_vec = 0
+    if 'LoopStartTime' in data:
+        LoopStartTime_items = data['LoopStartTime']
+        ExcelDB.BGMExcel.StartLoopStartTimeFieldVector(builder, len(LoopStartTime_items))
+        for item in reversed(LoopStartTime_items):
+            builder.PrependFloat32(encrypt_float(item, password))
+        LoopStartTime_vec = builder.EndVector()
+    LoopEndTime_vec = 0
+    if 'LoopEndTime' in data:
+        LoopEndTime_items = data['LoopEndTime']
+        ExcelDB.BGMExcel.StartLoopEndTimeFieldVector(builder, len(LoopEndTime_items))
+        for item in reversed(LoopEndTime_items):
+            builder.PrependFloat32(encrypt_float(item, password))
+        LoopEndTime_vec = builder.EndVector()
+    LoopTranstionTime_vec = 0
+    if 'LoopTranstionTime' in data:
+        LoopTranstionTime_items = data['LoopTranstionTime']
+        ExcelDB.BGMExcel.StartLoopTranstionTimeFieldVector(builder, len(LoopTranstionTime_items))
+        for item in reversed(LoopTranstionTime_items):
+            builder.PrependFloat32(encrypt_float(item, password))
+        LoopTranstionTime_vec = builder.EndVector()
+    LoopOffsetTime_vec = 0
+    if 'LoopOffsetTime' in data:
+        LoopOffsetTime_items = data['LoopOffsetTime']
+        ExcelDB.BGMExcel.StartLoopOffsetTimeFieldVector(builder, len(LoopOffsetTime_items))
+        for item in reversed(LoopOffsetTime_items):
+            builder.PrependFloat32(encrypt_float(item, password))
+        LoopOffsetTime_vec = builder.EndVector()
+    ExcelDB.BGMExcel.Start(builder)
+    ExcelDB.BGMExcel.AddIdField(builder, Id_val)
+    ExcelDB.BGMExcel.AddNationField(builder, Nation_vec)
+    ExcelDB.BGMExcel.AddPathField(builder, Path_vec)
+    ExcelDB.BGMExcel.AddVolumeField(builder, Volume_vec)
+    ExcelDB.BGMExcel.AddLoopStartTimeField(builder, LoopStartTime_vec)
+    ExcelDB.BGMExcel.AddLoopEndTimeField(builder, LoopEndTime_vec)
+    ExcelDB.BGMExcel.AddLoopTranstionTimeField(builder, LoopTranstionTime_vec)
+    ExcelDB.BGMExcel.AddLoopOffsetTimeField(builder, LoopOffsetTime_vec)
+    return ExcelDB.BGMExcel.End(builder)
+
+def pack_ExcelDB_BGMRaidExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("BGMRaid") if encrypt else None
+    StageId_val = convert_int(data.get('StageId', 0), password)
+    PhaseIndex_val = convert_int(data.get('PhaseIndex', 0), password)
+    BGMId_val = convert_int(data.get('BGMId', 0), password)
+    ExcelDB.BGMRaidExcel.Start(builder)
+    ExcelDB.BGMRaidExcel.AddStageIdField(builder, StageId_val)
+    ExcelDB.BGMRaidExcel.AddPhaseIndexField(builder, PhaseIndex_val)
+    ExcelDB.BGMRaidExcel.AddBGMIdField(builder, BGMId_val)
+    return ExcelDB.BGMRaidExcel.End(builder)
+
+def pack_ExcelDB_BGMUIExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("BGMUI") if encrypt else None
+    UIPrefab_val = convert_uint(data.get('UIPrefab', 0), password)
+    BGMId_val = convert_int(data.get('BGMId', 0), password)
+    BGMId2nd_val = convert_int(data.get('BGMId2nd', 0), password)
+    BGMId3rd_val = convert_int(data.get('BGMId3rd', 0), password)
+    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    ExcelDB.BGMUIExcel.Start(builder)
+    ExcelDB.BGMUIExcel.AddUIPrefabField(builder, UIPrefab_val)
+    ExcelDB.BGMUIExcel.AddBGMIdField(builder, BGMId_val)
+    ExcelDB.BGMUIExcel.AddBGMId2NdField(builder, BGMId2nd_val)
+    ExcelDB.BGMUIExcel.AddBGMId3RdField(builder, BGMId3rd_val)
+    ExcelDB.BGMUIExcel.AddEventContentIdField(builder, EventContentId_val)
+    return ExcelDB.BGMUIExcel.End(builder)
+
 def pack_ExcelDB_BattleLevelFactorExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("BattleLevelFactor") if encrypt else None
     LevelDiff_val = convert_int(data.get('LevelDiff', 0), password)
@@ -4193,96 +4287,6 @@ def pack_ExcelDB_BattlePassRewardExcel(builder: flatbuffers.Builder, data: dict,
     ExcelDB.BattlePassRewardExcel.AddRewardParcelUniqueIdField(builder, RewardParcelUniqueId_val)
     ExcelDB.BattlePassRewardExcel.AddRewardParcelAmountField(builder, RewardParcelAmount_val)
     return ExcelDB.BattlePassRewardExcel.End(builder)
-
-def pack_ExcelDB_BGMExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("BGM") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    Nation_vec = 0
-    if 'Nation' in data:
-        Nation_items = data['Nation']
-        ExcelDB.BGMExcel.StartNationFieldVector(builder, len(Nation_items))
-        for item in reversed(Nation_items):
-            builder.PrependInt32(convert_int(item, password))
-        Nation_vec = builder.EndVector()
-    Path_vec = 0
-    if 'Path' in data:
-        Path_items = data['Path']
-        Path_offsets = [builder.CreateString(encrypt_string(item, password)) for item in Path_items]
-        ExcelDB.BGMExcel.StartPathFieldVector(builder, len(Path_offsets))
-        for offset in reversed(Path_offsets):
-            builder.PrependUOffsetTRelative(offset)
-        Path_vec = builder.EndVector()
-    Volume_vec = 0
-    if 'Volume' in data:
-        Volume_items = data['Volume']
-        ExcelDB.BGMExcel.StartVolumeFieldVector(builder, len(Volume_items))
-        for item in reversed(Volume_items):
-            builder.PrependFloat32(encrypt_float(item, password))
-        Volume_vec = builder.EndVector()
-    LoopStartTime_vec = 0
-    if 'LoopStartTime' in data:
-        LoopStartTime_items = data['LoopStartTime']
-        ExcelDB.BGMExcel.StartLoopStartTimeFieldVector(builder, len(LoopStartTime_items))
-        for item in reversed(LoopStartTime_items):
-            builder.PrependFloat32(encrypt_float(item, password))
-        LoopStartTime_vec = builder.EndVector()
-    LoopEndTime_vec = 0
-    if 'LoopEndTime' in data:
-        LoopEndTime_items = data['LoopEndTime']
-        ExcelDB.BGMExcel.StartLoopEndTimeFieldVector(builder, len(LoopEndTime_items))
-        for item in reversed(LoopEndTime_items):
-            builder.PrependFloat32(encrypt_float(item, password))
-        LoopEndTime_vec = builder.EndVector()
-    LoopTranstionTime_vec = 0
-    if 'LoopTranstionTime' in data:
-        LoopTranstionTime_items = data['LoopTranstionTime']
-        ExcelDB.BGMExcel.StartLoopTranstionTimeFieldVector(builder, len(LoopTranstionTime_items))
-        for item in reversed(LoopTranstionTime_items):
-            builder.PrependFloat32(encrypt_float(item, password))
-        LoopTranstionTime_vec = builder.EndVector()
-    LoopOffsetTime_vec = 0
-    if 'LoopOffsetTime' in data:
-        LoopOffsetTime_items = data['LoopOffsetTime']
-        ExcelDB.BGMExcel.StartLoopOffsetTimeFieldVector(builder, len(LoopOffsetTime_items))
-        for item in reversed(LoopOffsetTime_items):
-            builder.PrependFloat32(encrypt_float(item, password))
-        LoopOffsetTime_vec = builder.EndVector()
-    ExcelDB.BGMExcel.Start(builder)
-    ExcelDB.BGMExcel.AddIdField(builder, Id_val)
-    ExcelDB.BGMExcel.AddNationField(builder, Nation_vec)
-    ExcelDB.BGMExcel.AddPathField(builder, Path_vec)
-    ExcelDB.BGMExcel.AddVolumeField(builder, Volume_vec)
-    ExcelDB.BGMExcel.AddLoopStartTimeField(builder, LoopStartTime_vec)
-    ExcelDB.BGMExcel.AddLoopEndTimeField(builder, LoopEndTime_vec)
-    ExcelDB.BGMExcel.AddLoopTranstionTimeField(builder, LoopTranstionTime_vec)
-    ExcelDB.BGMExcel.AddLoopOffsetTimeField(builder, LoopOffsetTime_vec)
-    return ExcelDB.BGMExcel.End(builder)
-
-def pack_ExcelDB_BGMRaidExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("BGMRaid") if encrypt else None
-    StageId_val = convert_int(data.get('StageId', 0), password)
-    PhaseIndex_val = convert_int(data.get('PhaseIndex', 0), password)
-    BGMId_val = convert_int(data.get('BGMId', 0), password)
-    ExcelDB.BGMRaidExcel.Start(builder)
-    ExcelDB.BGMRaidExcel.AddStageIdField(builder, StageId_val)
-    ExcelDB.BGMRaidExcel.AddPhaseIndexField(builder, PhaseIndex_val)
-    ExcelDB.BGMRaidExcel.AddBGMIdField(builder, BGMId_val)
-    return ExcelDB.BGMRaidExcel.End(builder)
-
-def pack_ExcelDB_BGMUIExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("BGMUI") if encrypt else None
-    UIPrefab_val = convert_uint(data.get('UIPrefab', 0), password)
-    BGMId_val = convert_int(data.get('BGMId', 0), password)
-    BGMId2nd_val = convert_int(data.get('BGMId2nd', 0), password)
-    BGMId3rd_val = convert_int(data.get('BGMId3rd', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    ExcelDB.BGMUIExcel.Start(builder)
-    ExcelDB.BGMUIExcel.AddUIPrefabField(builder, UIPrefab_val)
-    ExcelDB.BGMUIExcel.AddBGMIdField(builder, BGMId_val)
-    ExcelDB.BGMUIExcel.AddBGMId2NdField(builder, BGMId2nd_val)
-    ExcelDB.BGMUIExcel.AddBGMId3RdField(builder, BGMId3rd_val)
-    ExcelDB.BGMUIExcel.AddEventContentIdField(builder, EventContentId_val)
-    return ExcelDB.BGMUIExcel.End(builder)
 
 def pack_ExcelDB_BossExternalBTExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("BossExternalBT") if encrypt else None
@@ -4768,6 +4772,35 @@ def pack_ExcelDB_CampaignUnitExcel(builder: flatbuffers.Builder, data: dict, enc
     ExcelDB.CampaignUnitExcel.AddIsTacticSkipField(builder, IsTacticSkip_val)
     return ExcelDB.CampaignUnitExcel.End(builder)
 
+def pack_ExcelDB_CharacterAIExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("CharacterAI") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    EngageType_val = convert_int(data.get('EngageType', 0), password)
+    Positioning_val = convert_int(data.get('Positioning', 0), password)
+    CheckCanUseAutoSkill_val = data.get('CheckCanUseAutoSkill', 0)
+    DistanceReduceRatioObstaclePath_val = convert_int(data.get('DistanceReduceRatioObstaclePath', 0), password)
+    DistanceReduceObstaclePath_val = convert_int(data.get('DistanceReduceObstaclePath', 0), password)
+    DistanceReduceRatioFormationPath_val = convert_int(data.get('DistanceReduceRatioFormationPath', 0), password)
+    DistanceReduceFormationPath_val = convert_int(data.get('DistanceReduceFormationPath', 0), password)
+    MinimumPositionGap_val = convert_int(data.get('MinimumPositionGap', 0), password)
+    CanUseObstacleOfKneelMotion_val = data.get('CanUseObstacleOfKneelMotion', 0)
+    CanUseObstacleOfStandMotion_val = data.get('CanUseObstacleOfStandMotion', 0)
+    HasTargetSwitchingMotion_val = data.get('HasTargetSwitchingMotion', 0)
+    ExcelDB.CharacterAIExcel.Start(builder)
+    ExcelDB.CharacterAIExcel.AddIdField(builder, Id_val)
+    ExcelDB.CharacterAIExcel.AddEngageTypeField(builder, EngageType_val)
+    ExcelDB.CharacterAIExcel.AddPositioningField(builder, Positioning_val)
+    ExcelDB.CharacterAIExcel.AddCheckCanUseAutoSkillField(builder, CheckCanUseAutoSkill_val)
+    ExcelDB.CharacterAIExcel.AddDistanceReduceRatioObstaclePathField(builder, DistanceReduceRatioObstaclePath_val)
+    ExcelDB.CharacterAIExcel.AddDistanceReduceObstaclePathField(builder, DistanceReduceObstaclePath_val)
+    ExcelDB.CharacterAIExcel.AddDistanceReduceRatioFormationPathField(builder, DistanceReduceRatioFormationPath_val)
+    ExcelDB.CharacterAIExcel.AddDistanceReduceFormationPathField(builder, DistanceReduceFormationPath_val)
+    ExcelDB.CharacterAIExcel.AddMinimumPositionGapField(builder, MinimumPositionGap_val)
+    ExcelDB.CharacterAIExcel.AddCanUseObstacleOfKneelMotionField(builder, CanUseObstacleOfKneelMotion_val)
+    ExcelDB.CharacterAIExcel.AddCanUseObstacleOfStandMotionField(builder, CanUseObstacleOfStandMotion_val)
+    ExcelDB.CharacterAIExcel.AddHasTargetSwitchingMotionField(builder, HasTargetSwitchingMotion_val)
+    return ExcelDB.CharacterAIExcel.End(builder)
+
 def pack_ExcelDB_CharacterAcademyTagsExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterAcademyTags") if encrypt else None
     Id_val = convert_int(data.get('Id', 0), password)
@@ -4976,35 +5009,6 @@ def pack_ExcelDB_CharacterAdaptationStepGrowthExcel(builder: flatbuffers.Builder
     ExcelDB.CharacterAdaptationStepGrowthExcel.AddPassiveSkillLevelField(builder, PassiveSkillLevel_val)
     ExcelDB.CharacterAdaptationStepGrowthExcel.AddExtraPassiveSkillLevelField(builder, ExtraPassiveSkillLevel_val)
     return ExcelDB.CharacterAdaptationStepGrowthExcel.End(builder)
-
-def pack_ExcelDB_CharacterAIExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("CharacterAI") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    EngageType_val = convert_int(data.get('EngageType', 0), password)
-    Positioning_val = convert_int(data.get('Positioning', 0), password)
-    CheckCanUseAutoSkill_val = data.get('CheckCanUseAutoSkill', 0)
-    DistanceReduceRatioObstaclePath_val = convert_int(data.get('DistanceReduceRatioObstaclePath', 0), password)
-    DistanceReduceObstaclePath_val = convert_int(data.get('DistanceReduceObstaclePath', 0), password)
-    DistanceReduceRatioFormationPath_val = convert_int(data.get('DistanceReduceRatioFormationPath', 0), password)
-    DistanceReduceFormationPath_val = convert_int(data.get('DistanceReduceFormationPath', 0), password)
-    MinimumPositionGap_val = convert_int(data.get('MinimumPositionGap', 0), password)
-    CanUseObstacleOfKneelMotion_val = data.get('CanUseObstacleOfKneelMotion', 0)
-    CanUseObstacleOfStandMotion_val = data.get('CanUseObstacleOfStandMotion', 0)
-    HasTargetSwitchingMotion_val = data.get('HasTargetSwitchingMotion', 0)
-    ExcelDB.CharacterAIExcel.Start(builder)
-    ExcelDB.CharacterAIExcel.AddIdField(builder, Id_val)
-    ExcelDB.CharacterAIExcel.AddEngageTypeField(builder, EngageType_val)
-    ExcelDB.CharacterAIExcel.AddPositioningField(builder, Positioning_val)
-    ExcelDB.CharacterAIExcel.AddCheckCanUseAutoSkillField(builder, CheckCanUseAutoSkill_val)
-    ExcelDB.CharacterAIExcel.AddDistanceReduceRatioObstaclePathField(builder, DistanceReduceRatioObstaclePath_val)
-    ExcelDB.CharacterAIExcel.AddDistanceReduceObstaclePathField(builder, DistanceReduceObstaclePath_val)
-    ExcelDB.CharacterAIExcel.AddDistanceReduceRatioFormationPathField(builder, DistanceReduceRatioFormationPath_val)
-    ExcelDB.CharacterAIExcel.AddDistanceReduceFormationPathField(builder, DistanceReduceFormationPath_val)
-    ExcelDB.CharacterAIExcel.AddMinimumPositionGapField(builder, MinimumPositionGap_val)
-    ExcelDB.CharacterAIExcel.AddCanUseObstacleOfKneelMotionField(builder, CanUseObstacleOfKneelMotion_val)
-    ExcelDB.CharacterAIExcel.AddCanUseObstacleOfStandMotionField(builder, CanUseObstacleOfStandMotion_val)
-    ExcelDB.CharacterAIExcel.AddHasTargetSwitchingMotionField(builder, HasTargetSwitchingMotion_val)
-    return ExcelDB.CharacterAIExcel.End(builder)
 
 def pack_ExcelDB_CharacterCalculationLimitExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterCalculationLimit") if encrypt else None
@@ -5288,16 +5292,10 @@ def pack_ExcelDB_CharacterEngraveExcel(builder: flatbuffers.Builder, data: dict,
     Id_val = convert_int(data.get('Id', 0), password)
     UnlockAllNode_val = data.get('UnlockAllNode', 0)
     NodeTreeId_val = convert_int(data.get('NodeTreeId', 0), password)
-    NodeTreeEgo_val = convert_int(data.get('NodeTreeEgo', 0), password)
-    NodeTreeConsciousness_val = convert_int(data.get('NodeTreeConsciousness', 0), password)
-    NodeTreeUnconscious_val = convert_int(data.get('NodeTreeUnconscious', 0), password)
     ExcelDB.CharacterEngraveExcel.Start(builder)
     ExcelDB.CharacterEngraveExcel.AddIdField(builder, Id_val)
     ExcelDB.CharacterEngraveExcel.AddUnlockAllNodeField(builder, UnlockAllNode_val)
     ExcelDB.CharacterEngraveExcel.AddNodeTreeIdField(builder, NodeTreeId_val)
-    ExcelDB.CharacterEngraveExcel.AddNodeTreeEgoField(builder, NodeTreeEgo_val)
-    ExcelDB.CharacterEngraveExcel.AddNodeTreeConsciousnessField(builder, NodeTreeConsciousness_val)
-    ExcelDB.CharacterEngraveExcel.AddNodeTreeUnconsciousField(builder, NodeTreeUnconscious_val)
     return ExcelDB.CharacterEngraveExcel.End(builder)
 
 def pack_ExcelDB_CharacterExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
@@ -5550,6 +5548,32 @@ def pack_ExcelDB_CharacterIllustCoordinateExcel(builder: flatbuffers.Builder, da
     ExcelDB.CharacterIllustCoordinateExcel.AddMaxScaleField(builder, MaxScale_val)
     return ExcelDB.CharacterIllustCoordinateExcel.End(builder)
 
+def pack_ExcelDB_CharacterLevelExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("CharacterLevel") if encrypt else None
+    Level_val = convert_int(data.get('Level', 0), password)
+    Exp_val = convert_int(data.get('Exp', 0), password)
+    TotalExp_val = convert_int(data.get('TotalExp', 0), password)
+    ExcelDB.CharacterLevelExcel.Start(builder)
+    ExcelDB.CharacterLevelExcel.AddLevelField(builder, Level_val)
+    ExcelDB.CharacterLevelExcel.AddExpField(builder, Exp_val)
+    ExcelDB.CharacterLevelExcel.AddTotalExpField(builder, TotalExp_val)
+    return ExcelDB.CharacterLevelExcel.End(builder)
+
+def pack_ExcelDB_CharacterLevelStatFactorExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("CharacterLevelStatFactor") if encrypt else None
+    Level_val = convert_int(data.get('Level', 0), password)
+    CriticalFactor_val = convert_int(data.get('CriticalFactor', 0), password)
+    StabilityFactor_val = convert_int(data.get('StabilityFactor', 0), password)
+    DefenceFactor_val = convert_int(data.get('DefenceFactor', 0), password)
+    AccuracyFactor_val = convert_int(data.get('AccuracyFactor', 0), password)
+    ExcelDB.CharacterLevelStatFactorExcel.Start(builder)
+    ExcelDB.CharacterLevelStatFactorExcel.AddLevelField(builder, Level_val)
+    ExcelDB.CharacterLevelStatFactorExcel.AddCriticalFactorField(builder, CriticalFactor_val)
+    ExcelDB.CharacterLevelStatFactorExcel.AddStabilityFactorField(builder, StabilityFactor_val)
+    ExcelDB.CharacterLevelStatFactorExcel.AddDefenceFactorField(builder, DefenceFactor_val)
+    ExcelDB.CharacterLevelStatFactorExcel.AddAccuracyFactorField(builder, AccuracyFactor_val)
+    return ExcelDB.CharacterLevelStatFactorExcel.End(builder)
+
 def pack_ExcelDB_CharacterLeveladjustmentExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterLeveladjustment") if encrypt else None
     ContentType_val = convert_int(data.get('ContentType', 0), password)
@@ -5580,32 +5604,6 @@ def pack_ExcelDB_CharacterLeveladjustmentExcel(builder: flatbuffers.Builder, dat
     ExcelDB.CharacterLeveladjustmentExcel.AddEquipSlotTier03Field(builder, EquipSlotTier03_val)
     ExcelDB.CharacterLeveladjustmentExcel.AddEquipSlotLevel03Field(builder, EquipSlotLevel03_val)
     return ExcelDB.CharacterLeveladjustmentExcel.End(builder)
-
-def pack_ExcelDB_CharacterLevelExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("CharacterLevel") if encrypt else None
-    Level_val = convert_int(data.get('Level', 0), password)
-    Exp_val = convert_int(data.get('Exp', 0), password)
-    TotalExp_val = convert_int(data.get('TotalExp', 0), password)
-    ExcelDB.CharacterLevelExcel.Start(builder)
-    ExcelDB.CharacterLevelExcel.AddLevelField(builder, Level_val)
-    ExcelDB.CharacterLevelExcel.AddExpField(builder, Exp_val)
-    ExcelDB.CharacterLevelExcel.AddTotalExpField(builder, TotalExp_val)
-    return ExcelDB.CharacterLevelExcel.End(builder)
-
-def pack_ExcelDB_CharacterLevelStatFactorExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("CharacterLevelStatFactor") if encrypt else None
-    Level_val = convert_int(data.get('Level', 0), password)
-    CriticalFactor_val = convert_int(data.get('CriticalFactor', 0), password)
-    StabilityFactor_val = convert_int(data.get('StabilityFactor', 0), password)
-    DefenceFactor_val = convert_int(data.get('DefenceFactor', 0), password)
-    AccuracyFactor_val = convert_int(data.get('AccuracyFactor', 0), password)
-    ExcelDB.CharacterLevelStatFactorExcel.Start(builder)
-    ExcelDB.CharacterLevelStatFactorExcel.AddLevelField(builder, Level_val)
-    ExcelDB.CharacterLevelStatFactorExcel.AddCriticalFactorField(builder, CriticalFactor_val)
-    ExcelDB.CharacterLevelStatFactorExcel.AddStabilityFactorField(builder, StabilityFactor_val)
-    ExcelDB.CharacterLevelStatFactorExcel.AddDefenceFactorField(builder, DefenceFactor_val)
-    ExcelDB.CharacterLevelStatFactorExcel.AddAccuracyFactorField(builder, AccuracyFactor_val)
-    return ExcelDB.CharacterLevelStatFactorExcel.End(builder)
 
 def pack_ExcelDB_CharacterPotentialExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterPotential") if encrypt else None
@@ -7087,21 +7085,6 @@ def pack_ExcelDB_ContentEnterCostReduceExcel(builder: flatbuffers.Builder, data:
     ExcelDB.ContentEnterCostReduceExcel.AddReduceAmountField(builder, ReduceAmount_val)
     return ExcelDB.ContentEnterCostReduceExcel.End(builder)
 
-def pack_ExcelDB_ContentsFeverExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("ContentsFever") if encrypt else None
-    ConditionContent_val = convert_int(data.get('ConditionContent', 0), password)
-    SkillFeverCheckCondition_val = convert_int(data.get('SkillFeverCheckCondition', 0), password)
-    SkillCostFever_val = convert_int(data.get('SkillCostFever', 0), password)
-    FeverStartTime_val = convert_int(data.get('FeverStartTime', 0), password)
-    FeverDurationTime_val = convert_int(data.get('FeverDurationTime', 0), password)
-    ExcelDB.ContentsFeverExcel.Start(builder)
-    ExcelDB.ContentsFeverExcel.AddConditionContentField(builder, ConditionContent_val)
-    ExcelDB.ContentsFeverExcel.AddSkillFeverCheckConditionField(builder, SkillFeverCheckCondition_val)
-    ExcelDB.ContentsFeverExcel.AddSkillCostFeverField(builder, SkillCostFever_val)
-    ExcelDB.ContentsFeverExcel.AddFeverStartTimeField(builder, FeverStartTime_val)
-    ExcelDB.ContentsFeverExcel.AddFeverDurationTimeField(builder, FeverDurationTime_val)
-    return ExcelDB.ContentsFeverExcel.End(builder)
-
 def pack_ExcelDB_ContentSpoilerPopupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ContentSpoilerPopup") if encrypt else None
     ContentType_val = convert_int(data.get('ContentType', 0), password)
@@ -7116,6 +7099,36 @@ def pack_ExcelDB_ContentSpoilerPopupExcel(builder: flatbuffers.Builder, data: di
     ExcelDB.ContentSpoilerPopupExcel.AddPopupTypeField(builder, PopupType_val)
     ExcelDB.ContentSpoilerPopupExcel.AddConditionScenarioModeIdField(builder, ConditionScenarioModeId_val)
     return ExcelDB.ContentSpoilerPopupExcel.End(builder)
+
+def pack_ExcelDB_ContentTargetGroupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("ContentTargetGroup") if encrypt else None
+    TargetGroup_val = convert_int(data.get('TargetGroup', 0), password)
+    AccountType_vec = 0
+    if 'AccountType' in data:
+        AccountType_items = data['AccountType']
+        ExcelDB.ContentTargetGroupExcel.StartAccountTypeFieldVector(builder, len(AccountType_items))
+        for item in reversed(AccountType_items):
+            builder.PrependInt32(convert_int(item, password))
+        AccountType_vec = builder.EndVector()
+    ExcelDB.ContentTargetGroupExcel.Start(builder)
+    ExcelDB.ContentTargetGroupExcel.AddTargetGroupField(builder, TargetGroup_val)
+    ExcelDB.ContentTargetGroupExcel.AddAccountTypeField(builder, AccountType_vec)
+    return ExcelDB.ContentTargetGroupExcel.End(builder)
+
+def pack_ExcelDB_ContentsFeverExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("ContentsFever") if encrypt else None
+    ConditionContent_val = convert_int(data.get('ConditionContent', 0), password)
+    SkillFeverCheckCondition_val = convert_int(data.get('SkillFeverCheckCondition', 0), password)
+    SkillCostFever_val = convert_int(data.get('SkillCostFever', 0), password)
+    FeverStartTime_val = convert_int(data.get('FeverStartTime', 0), password)
+    FeverDurationTime_val = convert_int(data.get('FeverDurationTime', 0), password)
+    ExcelDB.ContentsFeverExcel.Start(builder)
+    ExcelDB.ContentsFeverExcel.AddConditionContentField(builder, ConditionContent_val)
+    ExcelDB.ContentsFeverExcel.AddSkillFeverCheckConditionField(builder, SkillFeverCheckCondition_val)
+    ExcelDB.ContentsFeverExcel.AddSkillCostFeverField(builder, SkillCostFever_val)
+    ExcelDB.ContentsFeverExcel.AddFeverStartTimeField(builder, FeverStartTime_val)
+    ExcelDB.ContentsFeverExcel.AddFeverDurationTimeField(builder, FeverDurationTime_val)
+    return ExcelDB.ContentsFeverExcel.End(builder)
 
 def pack_ExcelDB_ContentsScenarioExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ContentsScenario") if encrypt else None
@@ -7179,21 +7192,6 @@ def pack_ExcelDB_ContentsShortcutExcel(builder: flatbuffers.Builder, data: dict,
     ExcelDB.ContentsShortcutExcel.AddShortcutUINameField(builder, ShortcutUIName_vec)
     ExcelDB.ContentsShortcutExcel.AddLocalizeField(builder, Localize_off)
     return ExcelDB.ContentsShortcutExcel.End(builder)
-
-def pack_ExcelDB_ContentTargetGroupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("ContentTargetGroup") if encrypt else None
-    TargetGroup_val = convert_int(data.get('TargetGroup', 0), password)
-    AccountType_vec = 0
-    if 'AccountType' in data:
-        AccountType_items = data['AccountType']
-        ExcelDB.ContentTargetGroupExcel.StartAccountTypeFieldVector(builder, len(AccountType_items))
-        for item in reversed(AccountType_items):
-            builder.PrependInt32(convert_int(item, password))
-        AccountType_vec = builder.EndVector()
-    ExcelDB.ContentTargetGroupExcel.Start(builder)
-    ExcelDB.ContentTargetGroupExcel.AddTargetGroupField(builder, TargetGroup_val)
-    ExcelDB.ContentTargetGroupExcel.AddAccountTypeField(builder, AccountType_vec)
-    return ExcelDB.ContentTargetGroupExcel.End(builder)
 
 def pack_ExcelDB_CostumeExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Costume") if encrypt else None
@@ -7776,13 +7774,34 @@ def pack_ExcelDB_EmblemExcel(builder: flatbuffers.Builder, data: dict, encrypt=T
     ExcelDB.EmblemExcel.AddCheckPassCountField(builder, CheckPassCount_val)
     return ExcelDB.EmblemExcel.End(builder)
 
+def pack_ExcelDB_EngraveInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("EngraveInfo") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    EngraveStage_val = convert_int(data.get('EngraveStage', 0), password)
+    BG_off = builder.CreateString(encrypt_string(data.get('BG', ''), password))
+    Scenario_val = convert_uint(data.get('Scenario', 0), password)
+    StageName_val = convert_uint(data.get('StageName', 0), password)
+    ExcelDB.EngraveInfoExcel.Start(builder)
+    ExcelDB.EngraveInfoExcel.AddIdField(builder, Id_val)
+    ExcelDB.EngraveInfoExcel.AddEngraveStageField(builder, EngraveStage_val)
+    ExcelDB.EngraveInfoExcel.AddBGField(builder, BG_off)
+    ExcelDB.EngraveInfoExcel.AddScenarioField(builder, Scenario_val)
+    ExcelDB.EngraveInfoExcel.AddStageNameField(builder, StageName_val)
+    return ExcelDB.EngraveInfoExcel.End(builder)
+
 def pack_ExcelDB_EngraveTreeExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EngraveTree") if encrypt else None
     Id_val = convert_int(data.get('Id', 0), password)
-    NodeType_val = convert_int(data.get('NodeType', 0), password)
     NodeIndex_val = convert_int(data.get('NodeIndex', 0), password)
+    NodeType_val = convert_int(data.get('NodeType', 0), password)
     IsUnlock_val = data.get('IsUnlock', 0)
-    PreNodeType_val = convert_int(data.get('PreNodeType', 0), password)
+    PreNodeType_vec = 0
+    if 'PreNodeType' in data:
+        PreNodeType_items = data['PreNodeType']
+        ExcelDB.EngraveTreeExcel.StartPreNodeTypeFieldVector(builder, len(PreNodeType_items))
+        for item in reversed(PreNodeType_items):
+            builder.PrependInt32(convert_int(item, password))
+        PreNodeType_vec = builder.EndVector()
     PreNodeIndex_vec = 0
     if 'PreNodeIndex' in data:
         PreNodeIndex_items = data['PreNodeIndex']
@@ -7790,10 +7809,12 @@ def pack_ExcelDB_EngraveTreeExcel(builder: flatbuffers.Builder, data: dict, encr
         for item in reversed(PreNodeIndex_items):
             builder.PrependInt32(convert_int(item, password))
         PreNodeIndex_vec = builder.EndVector()
+    NodeName_val = convert_uint(data.get('NodeName', 0), password)
+    NodeDescription_val = convert_uint(data.get('NodeDescription', 0), password)
+    EngraveStage_val = convert_int(data.get('EngraveStage', 0), password)
     GradeType_val = convert_int(data.get('GradeType', 0), password)
     LocalizeEtcId_off = builder.CreateString(encrypt_string(data.get('LocalizeEtcId', ''), password))
     Recipe_val = convert_int(data.get('Recipe', 0), password)
-    MaxLevel_val = convert_int(data.get('MaxLevel', 0), password)
     LearnSkillSlot_off = builder.CreateString(encrypt_string(data.get('LearnSkillSlot', ''), password))
     StatType_vec = 0
     if 'StatType' in data:
@@ -7811,15 +7832,17 @@ def pack_ExcelDB_EngraveTreeExcel(builder: flatbuffers.Builder, data: dict, encr
         StatValue_vec = builder.EndVector()
     ExcelDB.EngraveTreeExcel.Start(builder)
     ExcelDB.EngraveTreeExcel.AddIdField(builder, Id_val)
-    ExcelDB.EngraveTreeExcel.AddNodeTypeField(builder, NodeType_val)
     ExcelDB.EngraveTreeExcel.AddNodeIndexField(builder, NodeIndex_val)
+    ExcelDB.EngraveTreeExcel.AddNodeTypeField(builder, NodeType_val)
     ExcelDB.EngraveTreeExcel.AddIsUnlockField(builder, IsUnlock_val)
-    ExcelDB.EngraveTreeExcel.AddPreNodeTypeField(builder, PreNodeType_val)
+    ExcelDB.EngraveTreeExcel.AddPreNodeTypeField(builder, PreNodeType_vec)
     ExcelDB.EngraveTreeExcel.AddPreNodeIndexField(builder, PreNodeIndex_vec)
+    ExcelDB.EngraveTreeExcel.AddNodeNameField(builder, NodeName_val)
+    ExcelDB.EngraveTreeExcel.AddNodeDescriptionField(builder, NodeDescription_val)
+    ExcelDB.EngraveTreeExcel.AddEngraveStageField(builder, EngraveStage_val)
     ExcelDB.EngraveTreeExcel.AddGradeTypeField(builder, GradeType_val)
     ExcelDB.EngraveTreeExcel.AddLocalizeEtcIdField(builder, LocalizeEtcId_off)
     ExcelDB.EngraveTreeExcel.AddRecipeField(builder, Recipe_val)
-    ExcelDB.EngraveTreeExcel.AddMaxLevelField(builder, MaxLevel_val)
     ExcelDB.EngraveTreeExcel.AddLearnSkillSlotField(builder, LearnSkillSlot_off)
     ExcelDB.EngraveTreeExcel.AddStatTypeField(builder, StatType_vec)
     ExcelDB.EngraveTreeExcel.AddStatValueField(builder, StatValue_vec)
@@ -9714,12 +9737,14 @@ def pack_ExcelDB_EventContentTreasureExcel(builder: flatbuffers.Builder, data: d
     LoopRound_val = convert_int(data.get('LoopRound', 0), password)
     UsePrefabName_off = builder.CreateString(encrypt_string(data.get('UsePrefabName', ''), password))
     TreasureBGImagePath_off = builder.CreateString(encrypt_string(data.get('TreasureBGImagePath', ''), password))
+    IsCertainOpen_val = data.get('IsCertainOpen', 0)
     ExcelDB.EventContentTreasureExcel.Start(builder)
     ExcelDB.EventContentTreasureExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.EventContentTreasureExcel.AddTitleLocalizeField(builder, TitleLocalize_off)
     ExcelDB.EventContentTreasureExcel.AddLoopRoundField(builder, LoopRound_val)
     ExcelDB.EventContentTreasureExcel.AddUsePrefabNameField(builder, UsePrefabName_off)
     ExcelDB.EventContentTreasureExcel.AddTreasureBGImagePathField(builder, TreasureBGImagePath_off)
+    ExcelDB.EventContentTreasureExcel.AddIsCertainOpenField(builder, IsCertainOpen_val)
     return ExcelDB.EventContentTreasureExcel.End(builder)
 
 def pack_ExcelDB_EventContentTreasureRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
@@ -9796,6 +9821,8 @@ def pack_ExcelDB_EventContentTreasureRoundExcel(builder: flatbuffers.Builder, da
             builder.PrependInt32(convert_int(item, password))
         RewardAmount_vec = builder.EndVector()
     TreasureCellImagePath_off = builder.CreateString(encrypt_string(data.get('TreasureCellImagePath', ''), password))
+    CertainOpenGoodsId_val = convert_int(data.get('CertainOpenGoodsId', 0), password)
+    CertainOpenChargeCount_val = convert_int(data.get('CertainOpenChargeCount', 0), password)
     ExcelDB.EventContentTreasureRoundExcel.Start(builder)
     ExcelDB.EventContentTreasureRoundExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.EventContentTreasureRoundExcel.AddTreasureRoundField(builder, TreasureRound_val)
@@ -9806,6 +9833,8 @@ def pack_ExcelDB_EventContentTreasureRoundExcel(builder: flatbuffers.Builder, da
     ExcelDB.EventContentTreasureRoundExcel.AddRewardIDField(builder, RewardID_vec)
     ExcelDB.EventContentTreasureRoundExcel.AddRewardAmountField(builder, RewardAmount_vec)
     ExcelDB.EventContentTreasureRoundExcel.AddTreasureCellImagePathField(builder, TreasureCellImagePath_off)
+    ExcelDB.EventContentTreasureRoundExcel.AddCertainOpenGoodsIdField(builder, CertainOpenGoodsId_val)
+    ExcelDB.EventContentTreasureRoundExcel.AddCertainOpenChargeCountField(builder, CertainOpenChargeCount_val)
     return ExcelDB.EventContentTreasureRoundExcel.End(builder)
 
 def pack_ExcelDB_EventContentZoneExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
@@ -12398,15 +12427,21 @@ def pack_ExcelDB_LocalizeSkillEffectExcel(builder: flatbuffers.Builder, data: di
     password = create_key("LocalizeSkillEffect") if encrypt else None
     Key_val = convert_uint(data.get('Key', 0), password)
     SkillFilterActivate_val = data.get('SkillFilterActivate', 0)
-    SkillFilterLogicEffectCategory_val = convert_int(data.get('SkillFilterLogicEffectCategory', 0), password)
+    SkillFilterLogicEffectCategory_vec = 0
+    if 'SkillFilterLogicEffectCategory' in data:
+        SkillFilterLogicEffectCategory_items = data['SkillFilterLogicEffectCategory']
+        ExcelDB.LocalizeSkillEffectExcel.StartSkillFilterLogicEffectCategoryFieldVector(builder, len(SkillFilterLogicEffectCategory_items))
+        for item in reversed(SkillFilterLogicEffectCategory_items):
+            builder.PrependInt32(convert_int(item, password))
+        SkillFilterLogicEffectCategory_vec = builder.EndVector()
     IconSpriteName_off = builder.CreateString(encrypt_string(data.get('IconSpriteName', ''), password))
     SkillEffectNameKR_off = builder.CreateString(encrypt_string(data.get('SkillEffectNameKR', ''), password))
     SkillEffectNameJP_off = builder.CreateString(encrypt_string(data.get('SkillEffectNameJP', ''), password))
     SkillEffectDescriptionKR_off = builder.CreateString(encrypt_string(data.get('SkillEffectDescriptionKR', ''), password))
     SkillEffectDescriptionJP_off = builder.CreateString(encrypt_string(data.get('SkillEffectDescriptionJP', ''), password))
-    SuffixTextKR_off = builder.CreateString(encrypt_string(data.get('SuffixTextKR', ''), password))
-    SuffixTextJP_off = builder.CreateString(encrypt_string(data.get('SuffixTextJP', ''), password))
-    SuffixLabel_off = builder.CreateString(encrypt_string(data.get('SuffixLabel', ''), password))
+    SkillEffectAdditionalDescKR_off = builder.CreateString(encrypt_string(data.get('SkillEffectAdditionalDescKR', ''), password))
+    SkillEffectAdditionalDescJP_off = builder.CreateString(encrypt_string(data.get('SkillEffectAdditionalDescJP', ''), password))
+    SkillEffectTypeKey_off = builder.CreateString(encrypt_string(data.get('SkillEffectTypeKey', ''), password))
     SharedCharacterParcels_vec = 0
     if 'SharedCharacterParcels' in data:
         SharedCharacterParcels_items = data['SharedCharacterParcels']
@@ -12418,15 +12453,15 @@ def pack_ExcelDB_LocalizeSkillEffectExcel(builder: flatbuffers.Builder, data: di
     ExcelDB.LocalizeSkillEffectExcel.Start(builder)
     ExcelDB.LocalizeSkillEffectExcel.AddKeyField(builder, Key_val)
     ExcelDB.LocalizeSkillEffectExcel.AddSkillFilterActivateField(builder, SkillFilterActivate_val)
-    ExcelDB.LocalizeSkillEffectExcel.AddSkillFilterLogicEffectCategoryField(builder, SkillFilterLogicEffectCategory_val)
+    ExcelDB.LocalizeSkillEffectExcel.AddSkillFilterLogicEffectCategoryField(builder, SkillFilterLogicEffectCategory_vec)
     ExcelDB.LocalizeSkillEffectExcel.AddIconSpriteNameField(builder, IconSpriteName_off)
     ExcelDB.LocalizeSkillEffectExcel.AddSkillEffectNameKRField(builder, SkillEffectNameKR_off)
     ExcelDB.LocalizeSkillEffectExcel.AddSkillEffectNameJPField(builder, SkillEffectNameJP_off)
     ExcelDB.LocalizeSkillEffectExcel.AddSkillEffectDescriptionKRField(builder, SkillEffectDescriptionKR_off)
     ExcelDB.LocalizeSkillEffectExcel.AddSkillEffectDescriptionJPField(builder, SkillEffectDescriptionJP_off)
-    ExcelDB.LocalizeSkillEffectExcel.AddSuffixTextKRField(builder, SuffixTextKR_off)
-    ExcelDB.LocalizeSkillEffectExcel.AddSuffixTextJPField(builder, SuffixTextJP_off)
-    ExcelDB.LocalizeSkillEffectExcel.AddSuffixLabelField(builder, SuffixLabel_off)
+    ExcelDB.LocalizeSkillEffectExcel.AddSkillEffectAdditionalDescKRField(builder, SkillEffectAdditionalDescKR_off)
+    ExcelDB.LocalizeSkillEffectExcel.AddSkillEffectAdditionalDescJPField(builder, SkillEffectAdditionalDescJP_off)
+    ExcelDB.LocalizeSkillEffectExcel.AddSkillEffectTypeKeyField(builder, SkillEffectTypeKey_off)
     ExcelDB.LocalizeSkillEffectExcel.AddSharedCharacterParcelsField(builder, SharedCharacterParcels_vec)
     ExcelDB.LocalizeSkillEffectExcel.AddTextFontSizeOverrideField(builder, TextFontSizeOverride_val)
     return ExcelDB.LocalizeSkillEffectExcel.End(builder)
@@ -12476,6 +12511,19 @@ def pack_ExcelDB_LocalizeSkillNewExcel(builder: flatbuffers.Builder, data: dict,
     ExcelDB.LocalizeSkillNewExcel.AddDescriptionJpField(builder, DescriptionJp_off)
     ExcelDB.LocalizeSkillNewExcel.AddSkillInvokeLocalizeJpField(builder, SkillInvokeLocalizeJp_off)
     return ExcelDB.LocalizeSkillNewExcel.End(builder)
+
+def pack_ExcelDB_LocalizeSkillSuffixExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("LocalizeSkillSuffix") if encrypt else None
+    Key_val = convert_uint(data.get('Key', 0), password)
+    SuffixDescriptionKR_off = builder.CreateString(encrypt_string(data.get('SuffixDescriptionKR', ''), password))
+    SuffixDescriptionJP_off = builder.CreateString(encrypt_string(data.get('SuffixDescriptionJP', ''), password))
+    SuffixLabel_off = builder.CreateString(encrypt_string(data.get('SuffixLabel', ''), password))
+    ExcelDB.LocalizeSkillSuffixExcel.Start(builder)
+    ExcelDB.LocalizeSkillSuffixExcel.AddKeyField(builder, Key_val)
+    ExcelDB.LocalizeSkillSuffixExcel.AddSuffixDescriptionKRField(builder, SuffixDescriptionKR_off)
+    ExcelDB.LocalizeSkillSuffixExcel.AddSuffixDescriptionJPField(builder, SuffixDescriptionJP_off)
+    ExcelDB.LocalizeSkillSuffixExcel.AddSuffixLabelField(builder, SuffixLabel_off)
+    return ExcelDB.LocalizeSkillSuffixExcel.End(builder)
 
 def pack_ExcelDB_LogicEffectCommonVisualExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("LogicEffectCommonVisual") if encrypt else None
@@ -12644,367 +12692,6 @@ def pack_ExcelDB_MiniGameAudioAnimatorExcel(builder: flatbuffers.Builder, data: 
     ExcelDB.MiniGameAudioAnimatorExcel.AddVoiceHashField(builder, VoiceHash_vec)
     return ExcelDB.MiniGameAudioAnimatorExcel.End(builder)
 
-def pack_ExcelDB_MinigameCCGCardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameCCGCard") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    Type_val = convert_int(data.get('Type', 0), password)
-    IsDisposal_val = data.get('IsDisposal', 0)
-    ActiveSkillId_val = convert_int(data.get('ActiveSkillId', 0), password)
-    ActiveSkillCost_val = convert_int(data.get('ActiveSkillCost', 0), password)
-    ActiveSkilleCostVisible_val = data.get('ActiveSkilleCostVisible', 0)
-    PassiveSkillId_vec = 0
-    if 'PassiveSkillId' in data:
-        PassiveSkillId_items = data['PassiveSkillId']
-        ExcelDB.MinigameCCGCardExcel.StartPassiveSkillIdFieldVector(builder, len(PassiveSkillId_items))
-        for item in reversed(PassiveSkillId_items):
-            builder.PrependInt32(convert_int(item, password))
-        PassiveSkillId_vec = builder.EndVector()
-    PassiveActivateCount_val = convert_int(data.get('PassiveActivateCount', 0), password)
-    Name_val = convert_uint(data.get('Name', 0), password)
-    Description_off = builder.CreateString(encrypt_string(data.get('Description', ''), password))
-    ImagePath_off = builder.CreateString(encrypt_string(data.get('ImagePath', ''), password))
-    UIImagePath_off = builder.CreateString(encrypt_string(data.get('UIImagePath', ''), password))
-    Tags_vec = 0
-    if 'Tags' in data:
-        Tags_items = data['Tags']
-        ExcelDB.MinigameCCGCardExcel.StartTagsFieldVector(builder, len(Tags_items))
-        for item in reversed(Tags_items):
-            builder.PrependInt32(convert_int(item, password))
-        Tags_vec = builder.EndVector()
-    ExcelDB.MinigameCCGCardExcel.Start(builder)
-    ExcelDB.MinigameCCGCardExcel.AddIdField(builder, Id_val)
-    ExcelDB.MinigameCCGCardExcel.AddTypeField(builder, Type_val)
-    ExcelDB.MinigameCCGCardExcel.AddIsDisposalField(builder, IsDisposal_val)
-    ExcelDB.MinigameCCGCardExcel.AddActiveSkillIdField(builder, ActiveSkillId_val)
-    ExcelDB.MinigameCCGCardExcel.AddActiveSkillCostField(builder, ActiveSkillCost_val)
-    ExcelDB.MinigameCCGCardExcel.AddActiveSkilleCostVisibleField(builder, ActiveSkilleCostVisible_val)
-    ExcelDB.MinigameCCGCardExcel.AddPassiveSkillIdField(builder, PassiveSkillId_vec)
-    ExcelDB.MinigameCCGCardExcel.AddPassiveActivateCountField(builder, PassiveActivateCount_val)
-    ExcelDB.MinigameCCGCardExcel.AddNameField(builder, Name_val)
-    ExcelDB.MinigameCCGCardExcel.AddDescriptionField(builder, Description_off)
-    ExcelDB.MinigameCCGCardExcel.AddImagePathField(builder, ImagePath_off)
-    ExcelDB.MinigameCCGCardExcel.AddUIImagePathField(builder, UIImagePath_off)
-    ExcelDB.MinigameCCGCardExcel.AddTagsField(builder, Tags_vec)
-    return ExcelDB.MinigameCCGCardExcel.End(builder)
-
-def pack_ExcelDB_MinigameCCGCharacterExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameCCGCharacter") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    Type_val = convert_int(data.get('Type', 0), password)
-    ActiveSkillId_val = convert_int(data.get('ActiveSkillId', 0), password)
-    ActiveSkillCost_val = convert_int(data.get('ActiveSkillCost', 0), password)
-    ActiveSkilleCostVisible_val = data.get('ActiveSkilleCostVisible', 0)
-    ActiveSkillCooldown_val = convert_int(data.get('ActiveSkillCooldown', 0), password)
-    MaxHealth_val = convert_int(data.get('MaxHealth', 0), password)
-    PassiveSkillId_vec = 0
-    if 'PassiveSkillId' in data:
-        PassiveSkillId_items = data['PassiveSkillId']
-        ExcelDB.MinigameCCGCharacterExcel.StartPassiveSkillIdFieldVector(builder, len(PassiveSkillId_items))
-        for item in reversed(PassiveSkillId_items):
-            builder.PrependInt32(convert_int(item, password))
-        PassiveSkillId_vec = builder.EndVector()
-    Name_val = convert_uint(data.get('Name', 0), password)
-    Description_off = builder.CreateString(encrypt_string(data.get('Description', ''), password))
-    ImagePath_off = builder.CreateString(encrypt_string(data.get('ImagePath', ''), password))
-    UIImagePath_off = builder.CreateString(encrypt_string(data.get('UIImagePath', ''), password))
-    Tags_vec = 0
-    if 'Tags' in data:
-        Tags_items = data['Tags']
-        ExcelDB.MinigameCCGCharacterExcel.StartTagsFieldVector(builder, len(Tags_items))
-        for item in reversed(Tags_items):
-            builder.PrependInt32(convert_int(item, password))
-        Tags_vec = builder.EndVector()
-    ExcelDB.MinigameCCGCharacterExcel.Start(builder)
-    ExcelDB.MinigameCCGCharacterExcel.AddIdField(builder, Id_val)
-    ExcelDB.MinigameCCGCharacterExcel.AddTypeField(builder, Type_val)
-    ExcelDB.MinigameCCGCharacterExcel.AddActiveSkillIdField(builder, ActiveSkillId_val)
-    ExcelDB.MinigameCCGCharacterExcel.AddActiveSkillCostField(builder, ActiveSkillCost_val)
-    ExcelDB.MinigameCCGCharacterExcel.AddActiveSkilleCostVisibleField(builder, ActiveSkilleCostVisible_val)
-    ExcelDB.MinigameCCGCharacterExcel.AddActiveSkillCooldownField(builder, ActiveSkillCooldown_val)
-    ExcelDB.MinigameCCGCharacterExcel.AddMaxHealthField(builder, MaxHealth_val)
-    ExcelDB.MinigameCCGCharacterExcel.AddPassiveSkillIdField(builder, PassiveSkillId_vec)
-    ExcelDB.MinigameCCGCharacterExcel.AddNameField(builder, Name_val)
-    ExcelDB.MinigameCCGCharacterExcel.AddDescriptionField(builder, Description_off)
-    ExcelDB.MinigameCCGCharacterExcel.AddImagePathField(builder, ImagePath_off)
-    ExcelDB.MinigameCCGCharacterExcel.AddUIImagePathField(builder, UIImagePath_off)
-    ExcelDB.MinigameCCGCharacterExcel.AddTagsField(builder, Tags_vec)
-    return ExcelDB.MinigameCCGCharacterExcel.End(builder)
-
-def pack_ExcelDB_MinigameCCGEnemyExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameCCGEnemy") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
-    CharacterType_val = convert_int(data.get('CharacterType', 0), password)
-    Order_val = convert_int(data.get('Order', 0), password)
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
-    ExcelDB.MinigameCCGEnemyExcel.Start(builder)
-    ExcelDB.MinigameCCGEnemyExcel.AddIdField(builder, Id_val)
-    ExcelDB.MinigameCCGEnemyExcel.AddGroupIdField(builder, GroupId_val)
-    ExcelDB.MinigameCCGEnemyExcel.AddCharacterTypeField(builder, CharacterType_val)
-    ExcelDB.MinigameCCGEnemyExcel.AddOrderField(builder, Order_val)
-    ExcelDB.MinigameCCGEnemyExcel.AddCharacterIdField(builder, CharacterId_val)
-    return ExcelDB.MinigameCCGEnemyExcel.End(builder)
-
-def pack_ExcelDB_MinigameCCGEnemyGroupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameCCGEnemyGroup") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
-    EnemyAI_off = builder.CreateString(encrypt_string(data.get('EnemyAI', ''), password))
-    EnemyBGM_val = convert_int(data.get('EnemyBGM', 0), password)
-    LocalizeEnemyGroupName_val = convert_uint(data.get('LocalizeEnemyGroupName', 0), password)
-    LocalizeEnemyGroupDesc_val = convert_uint(data.get('LocalizeEnemyGroupDesc', 0), password)
-    ExcelDB.MinigameCCGEnemyGroupExcel.Start(builder)
-    ExcelDB.MinigameCCGEnemyGroupExcel.AddGroupIdField(builder, GroupId_val)
-    ExcelDB.MinigameCCGEnemyGroupExcel.AddEnemyAIField(builder, EnemyAI_off)
-    ExcelDB.MinigameCCGEnemyGroupExcel.AddEnemyBGMField(builder, EnemyBGM_val)
-    ExcelDB.MinigameCCGEnemyGroupExcel.AddLocalizeEnemyGroupNameField(builder, LocalizeEnemyGroupName_val)
-    ExcelDB.MinigameCCGEnemyGroupExcel.AddLocalizeEnemyGroupDescField(builder, LocalizeEnemyGroupDesc_val)
-    return ExcelDB.MinigameCCGEnemyGroupExcel.End(builder)
-
-def pack_ExcelDB_MinigameCCGInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameCCGInfo") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    CCGId_val = convert_int(data.get('CCGId', 0), password)
-    CostParcelType_val = convert_int(data.get('CostParcelType', 0), password)
-    CostParcelId_val = convert_int(data.get('CostParcelId', 0), password)
-    CostParcelAmount_val = convert_int(data.get('CostParcelAmount', 0), password)
-    CardBackPath_off = builder.CreateString(encrypt_string(data.get('CardBackPath', ''), password))
-    PerkCostParcelType_val = convert_int(data.get('PerkCostParcelType', 0), password)
-    PerkCostParcelId_val = convert_int(data.get('PerkCostParcelId', 0), password)
-    ExcelDB.MinigameCCGInfoExcel.Start(builder)
-    ExcelDB.MinigameCCGInfoExcel.AddEventContentIdField(builder, EventContentId_val)
-    ExcelDB.MinigameCCGInfoExcel.AddCCGIdField(builder, CCGId_val)
-    ExcelDB.MinigameCCGInfoExcel.AddCostParcelTypeField(builder, CostParcelType_val)
-    ExcelDB.MinigameCCGInfoExcel.AddCostParcelIdField(builder, CostParcelId_val)
-    ExcelDB.MinigameCCGInfoExcel.AddCostParcelAmountField(builder, CostParcelAmount_val)
-    ExcelDB.MinigameCCGInfoExcel.AddCardBackPathField(builder, CardBackPath_off)
-    ExcelDB.MinigameCCGInfoExcel.AddPerkCostParcelTypeField(builder, PerkCostParcelType_val)
-    ExcelDB.MinigameCCGInfoExcel.AddPerkCostParcelIdField(builder, PerkCostParcelId_val)
-    return ExcelDB.MinigameCCGInfoExcel.End(builder)
-
-def pack_ExcelDB_MinigameCCGLevelExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameCCGLevel") if encrypt else None
-    LevelId_val = convert_int(data.get('LevelId', 0), password)
-    CCGId_val = convert_int(data.get('CCGId', 0), password)
-    FloorIndex_val = convert_int(data.get('FloorIndex', 0), password)
-    BackgroundPath_off = builder.CreateString(encrypt_string(data.get('BackgroundPath', ''), password))
-    BGMId_val = convert_int(data.get('BGMId', 0), password)
-    ExcelDB.MinigameCCGLevelExcel.Start(builder)
-    ExcelDB.MinigameCCGLevelExcel.AddLevelIdField(builder, LevelId_val)
-    ExcelDB.MinigameCCGLevelExcel.AddCCGIdField(builder, CCGId_val)
-    ExcelDB.MinigameCCGLevelExcel.AddFloorIndexField(builder, FloorIndex_val)
-    ExcelDB.MinigameCCGLevelExcel.AddBackgroundPathField(builder, BackgroundPath_off)
-    ExcelDB.MinigameCCGLevelExcel.AddBGMIdField(builder, BGMId_val)
-    return ExcelDB.MinigameCCGLevelExcel.End(builder)
-
-def pack_ExcelDB_MinigameCCGLevelNodeExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameCCGLevelNode") if encrypt else None
-    LevelId_val = convert_int(data.get('LevelId', 0), password)
-    NodeId_val = convert_int(data.get('NodeId', 0), password)
-    NodeIcon_val = convert_int(data.get('NodeIcon', 0), password)
-    StageGroupId_val = convert_int(data.get('StageGroupId', 0), password)
-    NextNodeId_vec = 0
-    if 'NextNodeId' in data:
-        NextNodeId_items = data['NextNodeId']
-        ExcelDB.MinigameCCGLevelNodeExcel.StartNextNodeIdFieldVector(builder, len(NextNodeId_items))
-        for item in reversed(NextNodeId_items):
-            builder.PrependInt32(convert_int(item, password))
-        NextNodeId_vec = builder.EndVector()
-    ExcelDB.MinigameCCGLevelNodeExcel.Start(builder)
-    ExcelDB.MinigameCCGLevelNodeExcel.AddLevelIdField(builder, LevelId_val)
-    ExcelDB.MinigameCCGLevelNodeExcel.AddNodeIdField(builder, NodeId_val)
-    ExcelDB.MinigameCCGLevelNodeExcel.AddNodeIconField(builder, NodeIcon_val)
-    ExcelDB.MinigameCCGLevelNodeExcel.AddStageGroupIdField(builder, StageGroupId_val)
-    ExcelDB.MinigameCCGLevelNodeExcel.AddNextNodeIdField(builder, NextNodeId_vec)
-    return ExcelDB.MinigameCCGLevelNodeExcel.End(builder)
-
-def pack_ExcelDB_MinigameCCGLevelStageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameCCGLevelStage") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
-    EnemyGroupId_vec = 0
-    if 'EnemyGroupId' in data:
-        EnemyGroupId_items = data['EnemyGroupId']
-        ExcelDB.MinigameCCGLevelStageExcel.StartEnemyGroupIdFieldVector(builder, len(EnemyGroupId_items))
-        for item in reversed(EnemyGroupId_items):
-            builder.PrependInt32(convert_int(item, password))
-        EnemyGroupId_vec = builder.EndVector()
-    StageType_val = convert_int(data.get('StageType', 0), password)
-    CampDiscardCardCount_val = convert_int(data.get('CampDiscardCardCount', 0), password)
-    CampSprPath_off = builder.CreateString(encrypt_string(data.get('CampSprPath', ''), password))
-    CampBackgroundPath_off = builder.CreateString(encrypt_string(data.get('CampBackgroundPath', ''), password))
-    RewardType_val = convert_int(data.get('RewardType', 0), password)
-    RewardCount_val = convert_int(data.get('RewardCount', 0), password)
-    RewardCardGroupId_val = convert_int(data.get('RewardCardGroupId', 0), password)
-    CardRarityGroupId_val = convert_int(data.get('CardRarityGroupId', 0), password)
-    IsSkipIntroScenario_val = data.get('IsSkipIntroScenario', 0)
-    IntroScenarioGroupId_val = convert_int(data.get('IntroScenarioGroupId', 0), password)
-    IsSkipOutroScenario_val = data.get('IsSkipOutroScenario', 0)
-    OutroScenarioGroupId_val = convert_int(data.get('OutroScenarioGroupId', 0), password)
-    ExcelDB.MinigameCCGLevelStageExcel.Start(builder)
-    ExcelDB.MinigameCCGLevelStageExcel.AddIdField(builder, Id_val)
-    ExcelDB.MinigameCCGLevelStageExcel.AddGroupIdField(builder, GroupId_val)
-    ExcelDB.MinigameCCGLevelStageExcel.AddEnemyGroupIdField(builder, EnemyGroupId_vec)
-    ExcelDB.MinigameCCGLevelStageExcel.AddStageTypeField(builder, StageType_val)
-    ExcelDB.MinigameCCGLevelStageExcel.AddCampDiscardCardCountField(builder, CampDiscardCardCount_val)
-    ExcelDB.MinigameCCGLevelStageExcel.AddCampSprPathField(builder, CampSprPath_off)
-    ExcelDB.MinigameCCGLevelStageExcel.AddCampBackgroundPathField(builder, CampBackgroundPath_off)
-    ExcelDB.MinigameCCGLevelStageExcel.AddRewardTypeField(builder, RewardType_val)
-    ExcelDB.MinigameCCGLevelStageExcel.AddRewardCountField(builder, RewardCount_val)
-    ExcelDB.MinigameCCGLevelStageExcel.AddRewardCardGroupIdField(builder, RewardCardGroupId_val)
-    ExcelDB.MinigameCCGLevelStageExcel.AddCardRarityGroupIdField(builder, CardRarityGroupId_val)
-    ExcelDB.MinigameCCGLevelStageExcel.AddIsSkipIntroScenarioField(builder, IsSkipIntroScenario_val)
-    ExcelDB.MinigameCCGLevelStageExcel.AddIntroScenarioGroupIdField(builder, IntroScenarioGroupId_val)
-    ExcelDB.MinigameCCGLevelStageExcel.AddIsSkipOutroScenarioField(builder, IsSkipOutroScenario_val)
-    ExcelDB.MinigameCCGLevelStageExcel.AddOutroScenarioGroupIdField(builder, OutroScenarioGroupId_val)
-    return ExcelDB.MinigameCCGLevelStageExcel.End(builder)
-
-def pack_ExcelDB_MinigameCCGLogicEffectExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameCCGLogicEffect") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    DataLoadPath_off = builder.CreateString(encrypt_string(data.get('DataLoadPath', ''), password))
-    Icon_off = builder.CreateString(encrypt_string(data.get('Icon', ''), password))
-    ExcelDB.MinigameCCGLogicEffectExcel.Start(builder)
-    ExcelDB.MinigameCCGLogicEffectExcel.AddIdField(builder, Id_val)
-    ExcelDB.MinigameCCGLogicEffectExcel.AddDataLoadPathField(builder, DataLoadPath_off)
-    ExcelDB.MinigameCCGLogicEffectExcel.AddIconField(builder, Icon_off)
-    return ExcelDB.MinigameCCGLogicEffectExcel.End(builder)
-
-def pack_ExcelDB_MinigameCCGOpenDialogExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameCCGOpenDialog") if encrypt else None
-    DialogId_val = convert_int(data.get('DialogId', 0), password)
-    PlayOrder_val = convert_int(data.get('PlayOrder', 0), password)
-    ConditionCard_val = convert_int(data.get('ConditionCard', 0), password)
-    Dialog_val = convert_uint(data.get('Dialog', 0), password)
-    Duration_val = convert_int(data.get('Duration', 0), password)
-    Voice_val = convert_uint(data.get('Voice', 0), password)
-    ExcelDB.MinigameCCGOpenDialogExcel.Start(builder)
-    ExcelDB.MinigameCCGOpenDialogExcel.AddDialogIdField(builder, DialogId_val)
-    ExcelDB.MinigameCCGOpenDialogExcel.AddPlayOrderField(builder, PlayOrder_val)
-    ExcelDB.MinigameCCGOpenDialogExcel.AddConditionCardField(builder, ConditionCard_val)
-    ExcelDB.MinigameCCGOpenDialogExcel.AddDialogField(builder, Dialog_val)
-    ExcelDB.MinigameCCGOpenDialogExcel.AddDurationField(builder, Duration_val)
-    ExcelDB.MinigameCCGOpenDialogExcel.AddVoiceField(builder, Voice_val)
-    return ExcelDB.MinigameCCGOpenDialogExcel.End(builder)
-
-def pack_ExcelDB_MinigameCCGPerkExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameCCGPerk") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    CCGId_val = convert_int(data.get('CCGId', 0), password)
-    CostParcelAmount_val = convert_int(data.get('CostParcelAmount', 0), password)
-    RerollPoint_val = convert_int(data.get('RerollPoint', 0), password)
-    DiscardPoint_val = convert_int(data.get('DiscardPoint', 0), password)
-    EnvironmentLogicEffectId_vec = 0
-    if 'EnvironmentLogicEffectId' in data:
-        EnvironmentLogicEffectId_items = data['EnvironmentLogicEffectId']
-        ExcelDB.MinigameCCGPerkExcel.StartEnvironmentLogicEffectIdFieldVector(builder, len(EnvironmentLogicEffectId_items))
-        for item in reversed(EnvironmentLogicEffectId_items):
-            builder.PrependInt32(convert_int(item, password))
-        EnvironmentLogicEffectId_vec = builder.EndVector()
-    RequiredPerkId_vec = 0
-    if 'RequiredPerkId' in data:
-        RequiredPerkId_items = data['RequiredPerkId']
-        ExcelDB.MinigameCCGPerkExcel.StartRequiredPerkIdFieldVector(builder, len(RequiredPerkId_items))
-        for item in reversed(RequiredPerkId_items):
-            builder.PrependInt32(convert_int(item, password))
-        RequiredPerkId_vec = builder.EndVector()
-    ShopOrder_val = convert_int(data.get('ShopOrder', 0), password)
-    ShopIcon_off = builder.CreateString(encrypt_string(data.get('ShopIcon', ''), password))
-    ShopLocalizeTitle_val = convert_uint(data.get('ShopLocalizeTitle', 0), password)
-    ShopLocalizeDesc_val = convert_uint(data.get('ShopLocalizeDesc', 0), password)
-    ExcelDB.MinigameCCGPerkExcel.Start(builder)
-    ExcelDB.MinigameCCGPerkExcel.AddIdField(builder, Id_val)
-    ExcelDB.MinigameCCGPerkExcel.AddCCGIdField(builder, CCGId_val)
-    ExcelDB.MinigameCCGPerkExcel.AddCostParcelAmountField(builder, CostParcelAmount_val)
-    ExcelDB.MinigameCCGPerkExcel.AddRerollPointField(builder, RerollPoint_val)
-    ExcelDB.MinigameCCGPerkExcel.AddDiscardPointField(builder, DiscardPoint_val)
-    ExcelDB.MinigameCCGPerkExcel.AddEnvironmentLogicEffectIdField(builder, EnvironmentLogicEffectId_vec)
-    ExcelDB.MinigameCCGPerkExcel.AddRequiredPerkIdField(builder, RequiredPerkId_vec)
-    ExcelDB.MinigameCCGPerkExcel.AddShopOrderField(builder, ShopOrder_val)
-    ExcelDB.MinigameCCGPerkExcel.AddShopIconField(builder, ShopIcon_off)
-    ExcelDB.MinigameCCGPerkExcel.AddShopLocalizeTitleField(builder, ShopLocalizeTitle_val)
-    ExcelDB.MinigameCCGPerkExcel.AddShopLocalizeDescField(builder, ShopLocalizeDesc_val)
-    return ExcelDB.MinigameCCGPerkExcel.End(builder)
-
-def pack_ExcelDB_MinigameCCGRewardCardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameCCGRewardCard") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
-    EntityType_val = convert_int(data.get('EntityType', 0), password)
-    CardId_val = convert_int(data.get('CardId', 0), password)
-    CardRarity_val = convert_int(data.get('CardRarity', 0), password)
-    ExcelDB.MinigameCCGRewardCardExcel.Start(builder)
-    ExcelDB.MinigameCCGRewardCardExcel.AddIdField(builder, Id_val)
-    ExcelDB.MinigameCCGRewardCardExcel.AddGroupIdField(builder, GroupId_val)
-    ExcelDB.MinigameCCGRewardCardExcel.AddEntityTypeField(builder, EntityType_val)
-    ExcelDB.MinigameCCGRewardCardExcel.AddCardIdField(builder, CardId_val)
-    ExcelDB.MinigameCCGRewardCardExcel.AddCardRarityField(builder, CardRarity_val)
-    return ExcelDB.MinigameCCGRewardCardExcel.End(builder)
-
-def pack_ExcelDB_MinigameCCGRewardCardRateExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameCCGRewardCardRate") if encrypt else None
-    RarityGroupId_val = convert_int(data.get('RarityGroupId', 0), password)
-    CardRarity_val = convert_int(data.get('CardRarity', 0), password)
-    Rate_val = convert_int(data.get('Rate', 0), password)
-    ExcelDB.MinigameCCGRewardCardRateExcel.Start(builder)
-    ExcelDB.MinigameCCGRewardCardRateExcel.AddRarityGroupIdField(builder, RarityGroupId_val)
-    ExcelDB.MinigameCCGRewardCardRateExcel.AddCardRarityField(builder, CardRarity_val)
-    ExcelDB.MinigameCCGRewardCardRateExcel.AddRateField(builder, Rate_val)
-    return ExcelDB.MinigameCCGRewardCardRateExcel.End(builder)
-
-def pack_ExcelDB_MinigameCCGRewardItemExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameCCGRewardItem") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    CCGId_val = convert_int(data.get('CCGId', 0), password)
-    MinPoint_val = convert_int(data.get('MinPoint', 0), password)
-    RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardParcelId_val = convert_int(data.get('RewardParcelId', 0), password)
-    RewardParcelAmount_val = convert_int(data.get('RewardParcelAmount', 0), password)
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
-    ExcelDB.MinigameCCGRewardItemExcel.Start(builder)
-    ExcelDB.MinigameCCGRewardItemExcel.AddIdField(builder, Id_val)
-    ExcelDB.MinigameCCGRewardItemExcel.AddCCGIdField(builder, CCGId_val)
-    ExcelDB.MinigameCCGRewardItemExcel.AddMinPointField(builder, MinPoint_val)
-    ExcelDB.MinigameCCGRewardItemExcel.AddRewardParcelTypeField(builder, RewardParcelType_val)
-    ExcelDB.MinigameCCGRewardItemExcel.AddRewardParcelIdField(builder, RewardParcelId_val)
-    ExcelDB.MinigameCCGRewardItemExcel.AddRewardParcelAmountField(builder, RewardParcelAmount_val)
-    ExcelDB.MinigameCCGRewardItemExcel.AddDisplayOrderField(builder, DisplayOrder_val)
-    return ExcelDB.MinigameCCGRewardItemExcel.End(builder)
-
-def pack_ExcelDB_MinigameCCGSkillExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameCCGSkill") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    SkillType_off = builder.CreateString(encrypt_string(data.get('SkillType', ''), password))
-    DataLoadPath_off = builder.CreateString(encrypt_string(data.get('DataLoadPath', ''), password))
-    Name_val = convert_uint(data.get('Name', 0), password)
-    Description_val = convert_uint(data.get('Description', 0), password)
-    SkillIcon_off = builder.CreateString(encrypt_string(data.get('SkillIcon', ''), password))
-    ExcelDB.MinigameCCGSkillExcel.Start(builder)
-    ExcelDB.MinigameCCGSkillExcel.AddIdField(builder, Id_val)
-    ExcelDB.MinigameCCGSkillExcel.AddSkillTypeField(builder, SkillType_off)
-    ExcelDB.MinigameCCGSkillExcel.AddDataLoadPathField(builder, DataLoadPath_off)
-    ExcelDB.MinigameCCGSkillExcel.AddNameField(builder, Name_val)
-    ExcelDB.MinigameCCGSkillExcel.AddDescriptionField(builder, Description_val)
-    ExcelDB.MinigameCCGSkillExcel.AddSkillIconField(builder, SkillIcon_off)
-    return ExcelDB.MinigameCCGSkillExcel.End(builder)
-
-def pack_ExcelDB_MinigameCCGStartDeckCardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameCCGStartDeckCard") if encrypt else None
-    CCGId_val = convert_int(data.get('CCGId', 0), password)
-    CardId_val = convert_int(data.get('CardId', 0), password)
-    ExcelDB.MinigameCCGStartDeckCardExcel.Start(builder)
-    ExcelDB.MinigameCCGStartDeckCardExcel.AddCCGIdField(builder, CCGId_val)
-    ExcelDB.MinigameCCGStartDeckCardExcel.AddCardIdField(builder, CardId_val)
-    return ExcelDB.MinigameCCGStartDeckCardExcel.End(builder)
-
-def pack_ExcelDB_MinigameCCGStartDeckCharacterExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameCCGStartDeckCharacter") if encrypt else None
-    CCGId_val = convert_int(data.get('CCGId', 0), password)
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
-    ExcelDB.MinigameCCGStartDeckCharacterExcel.Start(builder)
-    ExcelDB.MinigameCCGStartDeckCharacterExcel.AddCCGIdField(builder, CCGId_val)
-    ExcelDB.MinigameCCGStartDeckCharacterExcel.AddCharacterIdField(builder, CharacterId_val)
-    return ExcelDB.MinigameCCGStartDeckCharacterExcel.End(builder)
-
 def pack_ExcelDB_MiniGameDefenseCharacterBanExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameDefenseCharacterBan") if encrypt else None
     EventContentId_val = convert_int(data.get('EventContentId', 0), password)
@@ -13013,6 +12700,17 @@ def pack_ExcelDB_MiniGameDefenseCharacterBanExcel(builder: flatbuffers.Builder, 
     ExcelDB.MiniGameDefenseCharacterBanExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.MiniGameDefenseCharacterBanExcel.AddCharacterIdField(builder, CharacterId_val)
     return ExcelDB.MiniGameDefenseCharacterBanExcel.End(builder)
+
+def pack_ExcelDB_MiniGameDefenseFixedPoolEchelonExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MiniGameDefenseFixedPoolEchelon") if encrypt else None
+    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    ExcelDB.MiniGameDefenseFixedPoolEchelonExcel.Start(builder)
+    ExcelDB.MiniGameDefenseFixedPoolEchelonExcel.AddUniqueIdField(builder, UniqueId_val)
+    ExcelDB.MiniGameDefenseFixedPoolEchelonExcel.AddEventContentIdField(builder, EventContentId_val)
+    ExcelDB.MiniGameDefenseFixedPoolEchelonExcel.AddCharacterIdField(builder, CharacterId_val)
+    return ExcelDB.MiniGameDefenseFixedPoolEchelonExcel.End(builder)
 
 def pack_ExcelDB_MiniGameDefenseFixedStatExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameDefenseFixedStat") if encrypt else None
@@ -13425,336 +13123,6 @@ def pack_ExcelDB_MiniGameDreamTimelineExcel(builder: flatbuffers.Builder, data: 
     ExcelDB.MiniGameDreamTimelineExcel.AddDesignLevelPathField(builder, DesignLevelPath_off)
     return ExcelDB.MiniGameDreamTimelineExcel.End(builder)
 
-def pack_ExcelDB_MinigameDreamVoiceExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameDreamVoice") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
-    VoiceCondition_val = convert_int(data.get('VoiceCondition', 0), password)
-    VoiceClip_val = convert_uint(data.get('VoiceClip', 0), password)
-    ExcelDB.MinigameDreamVoiceExcel.Start(builder)
-    ExcelDB.MinigameDreamVoiceExcel.AddEventContentIdField(builder, EventContentId_val)
-    ExcelDB.MinigameDreamVoiceExcel.AddUniqueIdField(builder, UniqueId_val)
-    ExcelDB.MinigameDreamVoiceExcel.AddVoiceConditionField(builder, VoiceCondition_val)
-    ExcelDB.MinigameDreamVoiceExcel.AddVoiceClipField(builder, VoiceClip_val)
-    return ExcelDB.MinigameDreamVoiceExcel.End(builder)
-
-def pack_ExcelDB_MinigameJankenCharacterAiExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameJankenCharacterAi") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
-    Rock_val = convert_int(data.get('Rock', 0), password)
-    Scissor_val = convert_int(data.get('Scissor', 0), password)
-    Paper_val = convert_int(data.get('Paper', 0), password)
-    GroupChance_val = convert_int(data.get('GroupChance', 0), password)
-    ExcelDB.MinigameJankenCharacterAiExcel.Start(builder)
-    ExcelDB.MinigameJankenCharacterAiExcel.AddIdField(builder, Id_val)
-    ExcelDB.MinigameJankenCharacterAiExcel.AddGroupIdField(builder, GroupId_val)
-    ExcelDB.MinigameJankenCharacterAiExcel.AddRockField(builder, Rock_val)
-    ExcelDB.MinigameJankenCharacterAiExcel.AddScissorField(builder, Scissor_val)
-    ExcelDB.MinigameJankenCharacterAiExcel.AddPaperField(builder, Paper_val)
-    ExcelDB.MinigameJankenCharacterAiExcel.AddGroupChanceField(builder, GroupChance_val)
-    return ExcelDB.MinigameJankenCharacterAiExcel.End(builder)
-
-def pack_ExcelDB_MinigameJankenCharacterExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameJankenCharacter") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    IsPlayable_val = data.get('IsPlayable', 0)
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
-    IconResourceName_off = builder.CreateString(encrypt_string(data.get('IconResourceName', ''), password))
-    IconDecoResourceName_off = builder.CreateString(encrypt_string(data.get('IconDecoResourceName', ''), password))
-    NameTagResourceName_off = builder.CreateString(encrypt_string(data.get('NameTagResourceName', ''), password))
-    BattlePortraitResource_off = builder.CreateString(encrypt_string(data.get('BattlePortraitResource', ''), password))
-    SkillIconResourceName_off = builder.CreateString(encrypt_string(data.get('SkillIconResourceName', ''), password))
-    SkillCardResourceName_off = builder.CreateString(encrypt_string(data.get('SkillCardResourceName', ''), password))
-    LocalizeId_val = convert_uint(data.get('LocalizeId', 0), password)
-    CharacterNameLocalizeId_val = convert_uint(data.get('CharacterNameLocalizeId', 0), password)
-    AttackPower_val = convert_int(data.get('AttackPower', 0), password)
-    HitPoint_val = convert_int(data.get('HitPoint', 0), password)
-    BlockPower_val = convert_int(data.get('BlockPower', 0), password)
-    JankenSkill_val = convert_int(data.get('JankenSkill', 0), password)
-    IsBoss_val = data.get('IsBoss', 0)
-    IsBossUnit_val = data.get('IsBossUnit', 0)
-    ATGGauge_val = convert_int(data.get('ATGGauge', 0), password)
-    ATGDmgBlock_val = encrypt_float(data.get('ATGDmgBlock', 0), password)
-    ATGDmgHit_val = encrypt_float(data.get('ATGDmgHit', 0), password)
-    ATGLogicEffect_val = convert_int(data.get('ATGLogicEffect', 0), password)
-    ModelPrefabName_off = builder.CreateString(encrypt_string(data.get('ModelPrefabName', ''), password))
-    AiProfile_val = convert_int(data.get('AiProfile', 0), password)
-    ExcelDB.MinigameJankenCharacterExcel.Start(builder)
-    ExcelDB.MinigameJankenCharacterExcel.AddIdField(builder, Id_val)
-    ExcelDB.MinigameJankenCharacterExcel.AddIsPlayableField(builder, IsPlayable_val)
-    ExcelDB.MinigameJankenCharacterExcel.AddDisplayOrderField(builder, DisplayOrder_val)
-    ExcelDB.MinigameJankenCharacterExcel.AddIconResourceNameField(builder, IconResourceName_off)
-    ExcelDB.MinigameJankenCharacterExcel.AddIconDecoResourceNameField(builder, IconDecoResourceName_off)
-    ExcelDB.MinigameJankenCharacterExcel.AddNameTagResourceNameField(builder, NameTagResourceName_off)
-    ExcelDB.MinigameJankenCharacterExcel.AddBattlePortraitResourceField(builder, BattlePortraitResource_off)
-    ExcelDB.MinigameJankenCharacterExcel.AddSkillIconResourceNameField(builder, SkillIconResourceName_off)
-    ExcelDB.MinigameJankenCharacterExcel.AddSkillCardResourceNameField(builder, SkillCardResourceName_off)
-    ExcelDB.MinigameJankenCharacterExcel.AddLocalizeIdField(builder, LocalizeId_val)
-    ExcelDB.MinigameJankenCharacterExcel.AddCharacterNameLocalizeIdField(builder, CharacterNameLocalizeId_val)
-    ExcelDB.MinigameJankenCharacterExcel.AddAttackPowerField(builder, AttackPower_val)
-    ExcelDB.MinigameJankenCharacterExcel.AddHitPointField(builder, HitPoint_val)
-    ExcelDB.MinigameJankenCharacterExcel.AddBlockPowerField(builder, BlockPower_val)
-    ExcelDB.MinigameJankenCharacterExcel.AddJankenSkillField(builder, JankenSkill_val)
-    ExcelDB.MinigameJankenCharacterExcel.AddIsBossField(builder, IsBoss_val)
-    ExcelDB.MinigameJankenCharacterExcel.AddIsBossUnitField(builder, IsBossUnit_val)
-    ExcelDB.MinigameJankenCharacterExcel.AddATGGaugeField(builder, ATGGauge_val)
-    ExcelDB.MinigameJankenCharacterExcel.AddATGDmgBlockField(builder, ATGDmgBlock_val)
-    ExcelDB.MinigameJankenCharacterExcel.AddATGDmgHitField(builder, ATGDmgHit_val)
-    ExcelDB.MinigameJankenCharacterExcel.AddATGLogicEffectField(builder, ATGLogicEffect_val)
-    ExcelDB.MinigameJankenCharacterExcel.AddModelPrefabNameField(builder, ModelPrefabName_off)
-    ExcelDB.MinigameJankenCharacterExcel.AddAiProfileField(builder, AiProfile_val)
-    return ExcelDB.MinigameJankenCharacterExcel.End(builder)
-
-def pack_ExcelDB_MinigameJankenCharacterSkillExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameJankenCharacterSkill") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    LocalizeId_val = convert_uint(data.get('LocalizeId', 0), password)
-    DataLoadPath_off = builder.CreateString(encrypt_string(data.get('DataLoadPath', ''), password))
-    JankenLogicEffect_val = convert_int(data.get('JankenLogicEffect', 0), password)
-    SkillCost_val = convert_int(data.get('SkillCost', 0), password)
-    OncePerMatch_val = data.get('OncePerMatch', 0)
-    ExcelDB.MinigameJankenCharacterSkillExcel.Start(builder)
-    ExcelDB.MinigameJankenCharacterSkillExcel.AddIdField(builder, Id_val)
-    ExcelDB.MinigameJankenCharacterSkillExcel.AddLocalizeIdField(builder, LocalizeId_val)
-    ExcelDB.MinigameJankenCharacterSkillExcel.AddDataLoadPathField(builder, DataLoadPath_off)
-    ExcelDB.MinigameJankenCharacterSkillExcel.AddJankenLogicEffectField(builder, JankenLogicEffect_val)
-    ExcelDB.MinigameJankenCharacterSkillExcel.AddSkillCostField(builder, SkillCost_val)
-    ExcelDB.MinigameJankenCharacterSkillExcel.AddOncePerMatchField(builder, OncePerMatch_val)
-    return ExcelDB.MinigameJankenCharacterSkillExcel.End(builder)
-
-def pack_ExcelDB_MinigameJankenEquipmentExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameJankenEquipment") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    EquipmentGroup_val = convert_int(data.get('EquipmentGroup', 0), password)
-    Tier_val = convert_int(data.get('Tier', 0), password)
-    LocalizeId_val = convert_uint(data.get('LocalizeId', 0), password)
-    UnlockConditionStage_val = convert_int(data.get('UnlockConditionStage', 0), password)
-    AttackPower_val = convert_int(data.get('AttackPower', 0), password)
-    HitPoint_val = convert_int(data.get('HitPoint', 0), password)
-    ModelPrefabName_off = builder.CreateString(encrypt_string(data.get('ModelPrefabName', ''), password))
-    IconResourceName_off = builder.CreateString(encrypt_string(data.get('IconResourceName', ''), password))
-    ExcelDB.MinigameJankenEquipmentExcel.Start(builder)
-    ExcelDB.MinigameJankenEquipmentExcel.AddIdField(builder, Id_val)
-    ExcelDB.MinigameJankenEquipmentExcel.AddEventContentIdField(builder, EventContentId_val)
-    ExcelDB.MinigameJankenEquipmentExcel.AddEquipmentGroupField(builder, EquipmentGroup_val)
-    ExcelDB.MinigameJankenEquipmentExcel.AddTierField(builder, Tier_val)
-    ExcelDB.MinigameJankenEquipmentExcel.AddLocalizeIdField(builder, LocalizeId_val)
-    ExcelDB.MinigameJankenEquipmentExcel.AddUnlockConditionStageField(builder, UnlockConditionStage_val)
-    ExcelDB.MinigameJankenEquipmentExcel.AddAttackPowerField(builder, AttackPower_val)
-    ExcelDB.MinigameJankenEquipmentExcel.AddHitPointField(builder, HitPoint_val)
-    ExcelDB.MinigameJankenEquipmentExcel.AddModelPrefabNameField(builder, ModelPrefabName_off)
-    ExcelDB.MinigameJankenEquipmentExcel.AddIconResourceNameField(builder, IconResourceName_off)
-    return ExcelDB.MinigameJankenEquipmentExcel.End(builder)
-
-def pack_ExcelDB_MinigameJankenFixedEchelonSetExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameJankenFixedEchelonSet") if encrypt else None
-    FixedEchelonID_val = convert_int(data.get('FixedEchelonID', 0), password)
-    EchelonSceneSkip_val = data.get('EchelonSceneSkip', 0)
-    CharacterID_val = convert_int(data.get('CharacterID', 0), password)
-    EquipMentID_val = convert_int(data.get('EquipMentID', 0), password)
-    ExcelDB.MinigameJankenFixedEchelonSetExcel.Start(builder)
-    ExcelDB.MinigameJankenFixedEchelonSetExcel.AddFixedEchelonIDField(builder, FixedEchelonID_val)
-    ExcelDB.MinigameJankenFixedEchelonSetExcel.AddEchelonSceneSkipField(builder, EchelonSceneSkip_val)
-    ExcelDB.MinigameJankenFixedEchelonSetExcel.AddCharacterIDField(builder, CharacterID_val)
-    ExcelDB.MinigameJankenFixedEchelonSetExcel.AddEquipMentIDField(builder, EquipMentID_val)
-    return ExcelDB.MinigameJankenFixedEchelonSetExcel.End(builder)
-
-def pack_ExcelDB_MinigameJankenInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameJankenInfo") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    CostParcelType_val = convert_int(data.get('CostParcelType', 0), password)
-    CostParcelId_val = convert_int(data.get('CostParcelId', 0), password)
-    MultipleMax_val = convert_int(data.get('MultipleMax', 0), password)
-    CostParcelEquipUpgradeType_val = convert_int(data.get('CostParcelEquipUpgradeType', 0), password)
-    CostParcelEquipUpgradeId_val = convert_int(data.get('CostParcelEquipUpgradeId', 0), password)
-    ChallengeMultipleUnlockScore_val = convert_int(data.get('ChallengeMultipleUnlockScore', 0), password)
-    NeedItemAmountT2_val = convert_int(data.get('NeedItemAmountT2', 0), password)
-    NeedItemAmountT3_val = convert_int(data.get('NeedItemAmountT3', 0), password)
-    NeedItemAmountT4_val = convert_int(data.get('NeedItemAmountT4', 0), password)
-    NeedItemAmountT5_val = convert_int(data.get('NeedItemAmountT5', 0), password)
-    EquipmentMaxTier_val = convert_int(data.get('EquipmentMaxTier', 0), password)
-    BGMId_val = convert_int(data.get('BGMId', 0), password)
-    ScoreMaxStack_val = convert_int(data.get('ScoreMaxStack', 0), password)
-    ExcelDB.MinigameJankenInfoExcel.Start(builder)
-    ExcelDB.MinigameJankenInfoExcel.AddEventContentIdField(builder, EventContentId_val)
-    ExcelDB.MinigameJankenInfoExcel.AddCostParcelTypeField(builder, CostParcelType_val)
-    ExcelDB.MinigameJankenInfoExcel.AddCostParcelIdField(builder, CostParcelId_val)
-    ExcelDB.MinigameJankenInfoExcel.AddMultipleMaxField(builder, MultipleMax_val)
-    ExcelDB.MinigameJankenInfoExcel.AddCostParcelEquipUpgradeTypeField(builder, CostParcelEquipUpgradeType_val)
-    ExcelDB.MinigameJankenInfoExcel.AddCostParcelEquipUpgradeIdField(builder, CostParcelEquipUpgradeId_val)
-    ExcelDB.MinigameJankenInfoExcel.AddChallengeMultipleUnlockScoreField(builder, ChallengeMultipleUnlockScore_val)
-    ExcelDB.MinigameJankenInfoExcel.AddNeedItemAmountT2Field(builder, NeedItemAmountT2_val)
-    ExcelDB.MinigameJankenInfoExcel.AddNeedItemAmountT3Field(builder, NeedItemAmountT3_val)
-    ExcelDB.MinigameJankenInfoExcel.AddNeedItemAmountT4Field(builder, NeedItemAmountT4_val)
-    ExcelDB.MinigameJankenInfoExcel.AddNeedItemAmountT5Field(builder, NeedItemAmountT5_val)
-    ExcelDB.MinigameJankenInfoExcel.AddEquipmentMaxTierField(builder, EquipmentMaxTier_val)
-    ExcelDB.MinigameJankenInfoExcel.AddBGMIdField(builder, BGMId_val)
-    ExcelDB.MinigameJankenInfoExcel.AddScoreMaxStackField(builder, ScoreMaxStack_val)
-    return ExcelDB.MinigameJankenInfoExcel.End(builder)
-
-def pack_ExcelDB_MinigameJankenLogicEffectExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameJankenLogicEffect") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    Target_val = convert_uint(data.get('Target', 0), password)
-    Path_off = builder.CreateString(encrypt_string(data.get('Path', ''), password))
-    ExcelDB.MinigameJankenLogicEffectExcel.Start(builder)
-    ExcelDB.MinigameJankenLogicEffectExcel.AddIdField(builder, Id_val)
-    ExcelDB.MinigameJankenLogicEffectExcel.AddTargetField(builder, Target_val)
-    ExcelDB.MinigameJankenLogicEffectExcel.AddPathField(builder, Path_off)
-    return ExcelDB.MinigameJankenLogicEffectExcel.End(builder)
-
-def pack_ExcelDB_MinigameJankenRewardScoreExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameJankenRewardScore") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    StackedScore_vec = 0
-    if 'StackedScore' in data:
-        StackedScore_items = data['StackedScore']
-        ExcelDB.MinigameJankenRewardScoreExcel.StartStackedScoreFieldVector(builder, len(StackedScore_items))
-        for item in reversed(StackedScore_items):
-            builder.PrependInt32(convert_int(item, password))
-        StackedScore_vec = builder.EndVector()
-    ScoreRewardId_vec = 0
-    if 'ScoreRewardId' in data:
-        ScoreRewardId_items = data['ScoreRewardId']
-        ExcelDB.MinigameJankenRewardScoreExcel.StartScoreRewardIdFieldVector(builder, len(ScoreRewardId_items))
-        for item in reversed(ScoreRewardId_items):
-            builder.PrependInt32(convert_int(item, password))
-        ScoreRewardId_vec = builder.EndVector()
-    ExcelDB.MinigameJankenRewardScoreExcel.Start(builder)
-    ExcelDB.MinigameJankenRewardScoreExcel.AddIdField(builder, Id_val)
-    ExcelDB.MinigameJankenRewardScoreExcel.AddEventContentIdField(builder, EventContentId_val)
-    ExcelDB.MinigameJankenRewardScoreExcel.AddStackedScoreField(builder, StackedScore_vec)
-    ExcelDB.MinigameJankenRewardScoreExcel.AddScoreRewardIdField(builder, ScoreRewardId_vec)
-    return ExcelDB.MinigameJankenRewardScoreExcel.End(builder)
-
-def pack_ExcelDB_MinigameJankenRewardScoreItemExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameJankenRewardScoreItem") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    ParcelType_vec = 0
-    if 'ParcelType' in data:
-        ParcelType_items = data['ParcelType']
-        ExcelDB.MinigameJankenRewardScoreItemExcel.StartParcelTypeFieldVector(builder, len(ParcelType_items))
-        for item in reversed(ParcelType_items):
-            builder.PrependInt32(convert_int(item, password))
-        ParcelType_vec = builder.EndVector()
-    ParcelUniqueId_vec = 0
-    if 'ParcelUniqueId' in data:
-        ParcelUniqueId_items = data['ParcelUniqueId']
-        ExcelDB.MinigameJankenRewardScoreItemExcel.StartParcelUniqueIdFieldVector(builder, len(ParcelUniqueId_items))
-        for item in reversed(ParcelUniqueId_items):
-            builder.PrependInt32(convert_int(item, password))
-        ParcelUniqueId_vec = builder.EndVector()
-    Amount_vec = 0
-    if 'Amount' in data:
-        Amount_items = data['Amount']
-        ExcelDB.MinigameJankenRewardScoreItemExcel.StartAmountFieldVector(builder, len(Amount_items))
-        for item in reversed(Amount_items):
-            builder.PrependInt32(convert_int(item, password))
-        Amount_vec = builder.EndVector()
-    ExcelDB.MinigameJankenRewardScoreItemExcel.Start(builder)
-    ExcelDB.MinigameJankenRewardScoreItemExcel.AddIdField(builder, Id_val)
-    ExcelDB.MinigameJankenRewardScoreItemExcel.AddEventContentIdField(builder, EventContentId_val)
-    ExcelDB.MinigameJankenRewardScoreItemExcel.AddParcelTypeField(builder, ParcelType_vec)
-    ExcelDB.MinigameJankenRewardScoreItemExcel.AddParcelUniqueIdField(builder, ParcelUniqueId_vec)
-    ExcelDB.MinigameJankenRewardScoreItemExcel.AddAmountField(builder, Amount_vec)
-    return ExcelDB.MinigameJankenRewardScoreItemExcel.End(builder)
-
-def pack_ExcelDB_MinigameJankenStageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameJankenStage") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    Name_off = builder.CreateString(encrypt_string(data.get('Name', ''), password))
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    JankenStageType_val = convert_int(data.get('JankenStageType', 0), password)
-    StageTypeLocalize_val = convert_uint(data.get('StageTypeLocalize', 0), password)
-    StageNumber_val = convert_int(data.get('StageNumber', 0), password)
-    StageDisplay_val = convert_int(data.get('StageDisplay', 0), password)
-    PrevStageId_val = convert_int(data.get('PrevStageId', 0), password)
-    EnemyId_val = convert_int(data.get('EnemyId', 0), password)
-    StageDiscription_val = convert_uint(data.get('StageDiscription', 0), password)
-    SKillCostEventChance_val = convert_int(data.get('SKillCostEventChance', 0), password)
-    StageEnterCostType_val = convert_int(data.get('StageEnterCostType', 0), password)
-    StageEnterCostId_val = convert_int(data.get('StageEnterCostId', 0), password)
-    StageEnterCostAmount_val = convert_int(data.get('StageEnterCostAmount', 0), password)
-    EventContentStageRewardId_val = convert_int(data.get('EventContentStageRewardId', 0), password)
-    EnterScenarioGroupId_val = convert_int(data.get('EnterScenarioGroupId', 0), password)
-    ClearScenarioGroupId_val = convert_int(data.get('ClearScenarioGroupId', 0), password)
-    StarGoal_vec = 0
-    if 'StarGoal' in data:
-        StarGoal_items = data['StarGoal']
-        ExcelDB.MinigameJankenStageExcel.StartStarGoalFieldVector(builder, len(StarGoal_items))
-        for item in reversed(StarGoal_items):
-            builder.PrependInt32(convert_int(item, password))
-        StarGoal_vec = builder.EndVector()
-    StarGoalAmount_vec = 0
-    if 'StarGoalAmount' in data:
-        StarGoalAmount_items = data['StarGoalAmount']
-        ExcelDB.MinigameJankenStageExcel.StartStarGoalAmountFieldVector(builder, len(StarGoalAmount_items))
-        for item in reversed(StarGoalAmount_items):
-            builder.PrependInt32(convert_int(item, password))
-        StarGoalAmount_vec = builder.EndVector()
-    EnemyInfoImage_off = builder.CreateString(encrypt_string(data.get('EnemyInfoImage', ''), password))
-    EnemyInfoDifficulty_val = convert_uint(data.get('EnemyInfoDifficulty', 0), password)
-    StageIconName_off = builder.CreateString(encrypt_string(data.get('StageIconName', ''), password))
-    FixedEchelon_val = convert_int(data.get('FixedEchelon', 0), password)
-    Bgm_val = convert_int(data.get('Bgm', 0), password)
-    BgmClimax_val = convert_int(data.get('BgmClimax', 0), password)
-    ExcelDB.MinigameJankenStageExcel.Start(builder)
-    ExcelDB.MinigameJankenStageExcel.AddIdField(builder, Id_val)
-    ExcelDB.MinigameJankenStageExcel.AddNameField(builder, Name_off)
-    ExcelDB.MinigameJankenStageExcel.AddEventContentIdField(builder, EventContentId_val)
-    ExcelDB.MinigameJankenStageExcel.AddJankenStageTypeField(builder, JankenStageType_val)
-    ExcelDB.MinigameJankenStageExcel.AddStageTypeLocalizeField(builder, StageTypeLocalize_val)
-    ExcelDB.MinigameJankenStageExcel.AddStageNumberField(builder, StageNumber_val)
-    ExcelDB.MinigameJankenStageExcel.AddStageDisplayField(builder, StageDisplay_val)
-    ExcelDB.MinigameJankenStageExcel.AddPrevStageIdField(builder, PrevStageId_val)
-    ExcelDB.MinigameJankenStageExcel.AddEnemyIdField(builder, EnemyId_val)
-    ExcelDB.MinigameJankenStageExcel.AddStageDiscriptionField(builder, StageDiscription_val)
-    ExcelDB.MinigameJankenStageExcel.AddSKillCostEventChanceField(builder, SKillCostEventChance_val)
-    ExcelDB.MinigameJankenStageExcel.AddStageEnterCostTypeField(builder, StageEnterCostType_val)
-    ExcelDB.MinigameJankenStageExcel.AddStageEnterCostIdField(builder, StageEnterCostId_val)
-    ExcelDB.MinigameJankenStageExcel.AddStageEnterCostAmountField(builder, StageEnterCostAmount_val)
-    ExcelDB.MinigameJankenStageExcel.AddEventContentStageRewardIdField(builder, EventContentStageRewardId_val)
-    ExcelDB.MinigameJankenStageExcel.AddEnterScenarioGroupIdField(builder, EnterScenarioGroupId_val)
-    ExcelDB.MinigameJankenStageExcel.AddClearScenarioGroupIdField(builder, ClearScenarioGroupId_val)
-    ExcelDB.MinigameJankenStageExcel.AddStarGoalField(builder, StarGoal_vec)
-    ExcelDB.MinigameJankenStageExcel.AddStarGoalAmountField(builder, StarGoalAmount_vec)
-    ExcelDB.MinigameJankenStageExcel.AddEnemyInfoImageField(builder, EnemyInfoImage_off)
-    ExcelDB.MinigameJankenStageExcel.AddEnemyInfoDifficultyField(builder, EnemyInfoDifficulty_val)
-    ExcelDB.MinigameJankenStageExcel.AddStageIconNameField(builder, StageIconName_off)
-    ExcelDB.MinigameJankenStageExcel.AddFixedEchelonField(builder, FixedEchelon_val)
-    ExcelDB.MinigameJankenStageExcel.AddBgmField(builder, Bgm_val)
-    ExcelDB.MinigameJankenStageExcel.AddBgmClimaxField(builder, BgmClimax_val)
-    return ExcelDB.MinigameJankenStageExcel.End(builder)
-
-def pack_ExcelDB_MinigameJankenVoiceExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameJankenVoice") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
-    CostumeUniqueId_val = convert_int(data.get('CostumeUniqueId', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    VoiceCondition_val = convert_int(data.get('VoiceCondition', 0), password)
-    AnimationName_off = builder.CreateString(encrypt_string(data.get('AnimationName', ''), password))
-    Duration_val = convert_int(data.get('Duration', 0), password)
-    LocalizeKR_off = builder.CreateString(encrypt_string(data.get('LocalizeKR', ''), password))
-    LocalizeJP_off = builder.CreateString(encrypt_string(data.get('LocalizeJP', ''), password))
-    VoiceId_val = convert_uint(data.get('VoiceId', 0), password)
-    ExcelDB.MinigameJankenVoiceExcel.Start(builder)
-    ExcelDB.MinigameJankenVoiceExcel.AddIdField(builder, Id_val)
-    ExcelDB.MinigameJankenVoiceExcel.AddCharacterIdField(builder, CharacterId_val)
-    ExcelDB.MinigameJankenVoiceExcel.AddCostumeUniqueIdField(builder, CostumeUniqueId_val)
-    ExcelDB.MinigameJankenVoiceExcel.AddEventContentIdField(builder, EventContentId_val)
-    ExcelDB.MinigameJankenVoiceExcel.AddVoiceConditionField(builder, VoiceCondition_val)
-    ExcelDB.MinigameJankenVoiceExcel.AddAnimationNameField(builder, AnimationName_off)
-    ExcelDB.MinigameJankenVoiceExcel.AddDurationField(builder, Duration_val)
-    ExcelDB.MinigameJankenVoiceExcel.AddLocalizeKRField(builder, LocalizeKR_off)
-    ExcelDB.MinigameJankenVoiceExcel.AddLocalizeJPField(builder, LocalizeJP_off)
-    ExcelDB.MinigameJankenVoiceExcel.AddVoiceIdField(builder, VoiceId_val)
-    return ExcelDB.MinigameJankenVoiceExcel.End(builder)
-
 def pack_ExcelDB_MiniGameMissionExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameMission") if encrypt else None
     Id_val = convert_int(data.get('Id', 0), password)
@@ -14008,62 +13376,6 @@ def pack_ExcelDB_MiniGameRoadPuzzleInfoExcel(builder: flatbuffers.Builder, data:
     ExcelDB.MiniGameRoadPuzzleInfoExcel.AddInstantClearRoundField(builder, InstantClearRound_val)
     return ExcelDB.MiniGameRoadPuzzleInfoExcel.End(builder)
 
-def pack_ExcelDB_MinigameRoadPuzzleMapExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameRoadPuzzleMap") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
-    MapGroupId_val = convert_int(data.get('MapGroupId', 0), password)
-    Map_off = builder.CreateString(encrypt_string(data.get('Map', ''), password))
-    MapBG_off = builder.CreateString(encrypt_string(data.get('MapBG', ''), password))
-    BGMId_val = convert_int(data.get('BGMId', 0), password)
-    AvailableRailTile_vec = 0
-    if 'AvailableRailTile' in data:
-        AvailableRailTile_items = data['AvailableRailTile']
-        ExcelDB.MinigameRoadPuzzleMapExcel.StartAvailableRailTileFieldVector(builder, len(AvailableRailTile_items))
-        for item in reversed(AvailableRailTile_items):
-            builder.PrependInt32(convert_int(item, password))
-        AvailableRailTile_vec = builder.EndVector()
-    AvailableRailTileAmount_vec = 0
-    if 'AvailableRailTileAmount' in data:
-        AvailableRailTileAmount_items = data['AvailableRailTileAmount']
-        ExcelDB.MinigameRoadPuzzleMapExcel.StartAvailableRailTileAmountFieldVector(builder, len(AvailableRailTileAmount_items))
-        for item in reversed(AvailableRailTileAmount_items):
-            builder.PrependInt32(convert_int(item, password))
-        AvailableRailTileAmount_vec = builder.EndVector()
-    OriginalTileCount_vec = 0
-    if 'OriginalTileCount' in data:
-        OriginalTileCount_items = data['OriginalTileCount']
-        ExcelDB.MinigameRoadPuzzleMapExcel.StartOriginalTileCountFieldVector(builder, len(OriginalTileCount_items))
-        for item in reversed(OriginalTileCount_items):
-            builder.PrependInt32(convert_int(item, password))
-        OriginalTileCount_vec = builder.EndVector()
-    TrainSpeed_val = encrypt_float(data.get('TrainSpeed', 0), password)
-    ExcelDB.MinigameRoadPuzzleMapExcel.Start(builder)
-    ExcelDB.MinigameRoadPuzzleMapExcel.AddEventContentIdField(builder, EventContentId_val)
-    ExcelDB.MinigameRoadPuzzleMapExcel.AddUniqueIdField(builder, UniqueId_val)
-    ExcelDB.MinigameRoadPuzzleMapExcel.AddMapGroupIdField(builder, MapGroupId_val)
-    ExcelDB.MinigameRoadPuzzleMapExcel.AddMapField(builder, Map_off)
-    ExcelDB.MinigameRoadPuzzleMapExcel.AddMapBGField(builder, MapBG_off)
-    ExcelDB.MinigameRoadPuzzleMapExcel.AddBGMIdField(builder, BGMId_val)
-    ExcelDB.MinigameRoadPuzzleMapExcel.AddAvailableRailTileField(builder, AvailableRailTile_vec)
-    ExcelDB.MinigameRoadPuzzleMapExcel.AddAvailableRailTileAmountField(builder, AvailableRailTileAmount_vec)
-    ExcelDB.MinigameRoadPuzzleMapExcel.AddOriginalTileCountField(builder, OriginalTileCount_vec)
-    ExcelDB.MinigameRoadPuzzleMapExcel.AddTrainSpeedField(builder, TrainSpeed_val)
-    return ExcelDB.MinigameRoadPuzzleMapExcel.End(builder)
-
-def pack_ExcelDB_MinigameRoadPuzzleMapTileExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameRoadPuzzleMapTile") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
-    PrefabName_off = builder.CreateString(encrypt_string(data.get('PrefabName', ''), password))
-    MapTileType_val = convert_int(data.get('MapTileType', 0), password)
-    ExcelDB.MinigameRoadPuzzleMapTileExcel.Start(builder)
-    ExcelDB.MinigameRoadPuzzleMapTileExcel.AddEventContentIdField(builder, EventContentId_val)
-    ExcelDB.MinigameRoadPuzzleMapTileExcel.AddUniqueIdField(builder, UniqueId_val)
-    ExcelDB.MinigameRoadPuzzleMapTileExcel.AddPrefabNameField(builder, PrefabName_off)
-    ExcelDB.MinigameRoadPuzzleMapTileExcel.AddMapTileTypeField(builder, MapTileType_val)
-    return ExcelDB.MinigameRoadPuzzleMapTileExcel.End(builder)
-
 def pack_ExcelDB_MiniGameRoadPuzzleRailSetRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameRoadPuzzleRailSetReward") if encrypt else None
     EventContentId_val = convert_int(data.get('EventContentId', 0), password)
@@ -14099,23 +13411,6 @@ def pack_ExcelDB_MiniGameRoadPuzzleRailSetRewardExcel(builder: flatbuffers.Build
     ExcelDB.MiniGameRoadPuzzleRailSetRewardExcel.AddRewardParcelAmountField(builder, RewardParcelAmount_vec)
     return ExcelDB.MiniGameRoadPuzzleRailSetRewardExcel.End(builder)
 
-def pack_ExcelDB_MinigameRoadPuzzleRailTileExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameRoadPuzzleRailTile") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
-    OriginalTile_val = data.get('OriginalTile', 0)
-    PrefabName_off = builder.CreateString(encrypt_string(data.get('PrefabName', ''), password))
-    RailTileType_val = convert_int(data.get('RailTileType', 0), password)
-    ExcelDB.MinigameRoadPuzzleRailTileExcel.Start(builder)
-    ExcelDB.MinigameRoadPuzzleRailTileExcel.AddEventContentIdField(builder, EventContentId_val)
-    ExcelDB.MinigameRoadPuzzleRailTileExcel.AddUniqueIdField(builder, UniqueId_val)
-    ExcelDB.MinigameRoadPuzzleRailTileExcel.AddGroupIdField(builder, GroupId_val)
-    ExcelDB.MinigameRoadPuzzleRailTileExcel.AddOriginalTileField(builder, OriginalTile_val)
-    ExcelDB.MinigameRoadPuzzleRailTileExcel.AddPrefabNameField(builder, PrefabName_off)
-    ExcelDB.MinigameRoadPuzzleRailTileExcel.AddRailTileTypeField(builder, RailTileType_val)
-    return ExcelDB.MinigameRoadPuzzleRailTileExcel.End(builder)
-
 def pack_ExcelDB_MiniGameRoadPuzzleRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameRoadPuzzleReward") if encrypt else None
     EventContentId_val = convert_int(data.get('EventContentId', 0), password)
@@ -14148,43 +13443,6 @@ def pack_ExcelDB_MiniGameRoadPuzzleRewardExcel(builder: flatbuffers.Builder, dat
     ExcelDB.MiniGameRoadPuzzleRewardExcel.AddRewardParcelIdField(builder, RewardParcelId_vec)
     ExcelDB.MiniGameRoadPuzzleRewardExcel.AddRewardParcelAmountField(builder, RewardParcelAmount_vec)
     return ExcelDB.MiniGameRoadPuzzleRewardExcel.End(builder)
-
-def pack_ExcelDB_MinigameRoadPuzzleRoadRoundExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MinigameRoadPuzzleRoadRound") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
-    Round_val = convert_int(data.get('Round', 0), password)
-    IsLoop_val = data.get('IsLoop', 0)
-    EnterScenarioGroupId_val = convert_int(data.get('EnterScenarioGroupId', 0), password)
-    EndScenarioGroupId_val = convert_int(data.get('EndScenarioGroupId', 0), password)
-    MapGroupId_val = convert_int(data.get('MapGroupId', 0), password)
-    RoundReward_val = convert_int(data.get('RoundReward', 0), password)
-    AdditionalRewardID_vec = 0
-    if 'AdditionalRewardID' in data:
-        AdditionalRewardID_items = data['AdditionalRewardID']
-        ExcelDB.MinigameRoadPuzzleRoadRoundExcel.StartAdditionalRewardIDFieldVector(builder, len(AdditionalRewardID_items))
-        for item in reversed(AdditionalRewardID_items):
-            builder.PrependInt32(convert_int(item, password))
-        AdditionalRewardID_vec = builder.EndVector()
-    AdditionalRewardAmount_vec = 0
-    if 'AdditionalRewardAmount' in data:
-        AdditionalRewardAmount_items = data['AdditionalRewardAmount']
-        ExcelDB.MinigameRoadPuzzleRoadRoundExcel.StartAdditionalRewardAmountFieldVector(builder, len(AdditionalRewardAmount_items))
-        for item in reversed(AdditionalRewardAmount_items):
-            builder.PrependInt32(convert_int(item, password))
-        AdditionalRewardAmount_vec = builder.EndVector()
-    ExcelDB.MinigameRoadPuzzleRoadRoundExcel.Start(builder)
-    ExcelDB.MinigameRoadPuzzleRoadRoundExcel.AddEventContentIdField(builder, EventContentId_val)
-    ExcelDB.MinigameRoadPuzzleRoadRoundExcel.AddUniqueIdField(builder, UniqueId_val)
-    ExcelDB.MinigameRoadPuzzleRoadRoundExcel.AddRoundField(builder, Round_val)
-    ExcelDB.MinigameRoadPuzzleRoadRoundExcel.AddIsLoopField(builder, IsLoop_val)
-    ExcelDB.MinigameRoadPuzzleRoadRoundExcel.AddEnterScenarioGroupIdField(builder, EnterScenarioGroupId_val)
-    ExcelDB.MinigameRoadPuzzleRoadRoundExcel.AddEndScenarioGroupIdField(builder, EndScenarioGroupId_val)
-    ExcelDB.MinigameRoadPuzzleRoadRoundExcel.AddMapGroupIdField(builder, MapGroupId_val)
-    ExcelDB.MinigameRoadPuzzleRoadRoundExcel.AddRoundRewardField(builder, RoundReward_val)
-    ExcelDB.MinigameRoadPuzzleRoadRoundExcel.AddAdditionalRewardIDField(builder, AdditionalRewardID_vec)
-    ExcelDB.MinigameRoadPuzzleRoadRoundExcel.AddAdditionalRewardAmountField(builder, AdditionalRewardAmount_vec)
-    return ExcelDB.MinigameRoadPuzzleRoadRoundExcel.End(builder)
 
 def pack_ExcelDB_MiniGameRoadPuzzleVoiceExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameRoadPuzzleVoice") if encrypt else None
@@ -14337,6 +13595,45 @@ def pack_ExcelDB_MiniGameShootingStageRewardExcel(builder: flatbuffers.Builder, 
     ExcelDB.MiniGameShootingStageRewardExcel.AddRewardParcelIdField(builder, RewardParcelId_vec)
     ExcelDB.MiniGameShootingStageRewardExcel.AddRewardParcelAmountField(builder, RewardParcelAmount_vec)
     return ExcelDB.MiniGameShootingStageRewardExcel.End(builder)
+
+def pack_ExcelDB_MiniGameTBGThemaRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MiniGameTBGThemaReward") if encrypt else None
+    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    ThemaRound_val = convert_int(data.get('ThemaRound', 0), password)
+    ThemaUniqueId_val = convert_int(data.get('ThemaUniqueId', 0), password)
+    IsLoop_val = data.get('IsLoop', 0)
+    MiniGameTBGThemaRewardType_val = convert_int(data.get('MiniGameTBGThemaRewardType', 0), password)
+    RewardParcelType_vec = 0
+    if 'RewardParcelType' in data:
+        RewardParcelType_items = data['RewardParcelType']
+        ExcelDB.MiniGameTBGThemaRewardExcel.StartRewardParcelTypeFieldVector(builder, len(RewardParcelType_items))
+        for item in reversed(RewardParcelType_items):
+            builder.PrependInt32(convert_int(item, password))
+        RewardParcelType_vec = builder.EndVector()
+    RewardParcelId_vec = 0
+    if 'RewardParcelId' in data:
+        RewardParcelId_items = data['RewardParcelId']
+        ExcelDB.MiniGameTBGThemaRewardExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
+        for item in reversed(RewardParcelId_items):
+            builder.PrependInt32(convert_int(item, password))
+        RewardParcelId_vec = builder.EndVector()
+    RewardParcelAmount_vec = 0
+    if 'RewardParcelAmount' in data:
+        RewardParcelAmount_items = data['RewardParcelAmount']
+        ExcelDB.MiniGameTBGThemaRewardExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
+        for item in reversed(RewardParcelAmount_items):
+            builder.PrependInt32(convert_int(item, password))
+        RewardParcelAmount_vec = builder.EndVector()
+    ExcelDB.MiniGameTBGThemaRewardExcel.Start(builder)
+    ExcelDB.MiniGameTBGThemaRewardExcel.AddEventContentIdField(builder, EventContentId_val)
+    ExcelDB.MiniGameTBGThemaRewardExcel.AddThemaRoundField(builder, ThemaRound_val)
+    ExcelDB.MiniGameTBGThemaRewardExcel.AddThemaUniqueIdField(builder, ThemaUniqueId_val)
+    ExcelDB.MiniGameTBGThemaRewardExcel.AddIsLoopField(builder, IsLoop_val)
+    ExcelDB.MiniGameTBGThemaRewardExcel.AddMiniGameTBGThemaRewardTypeField(builder, MiniGameTBGThemaRewardType_val)
+    ExcelDB.MiniGameTBGThemaRewardExcel.AddRewardParcelTypeField(builder, RewardParcelType_vec)
+    ExcelDB.MiniGameTBGThemaRewardExcel.AddRewardParcelIdField(builder, RewardParcelId_vec)
+    ExcelDB.MiniGameTBGThemaRewardExcel.AddRewardParcelAmountField(builder, RewardParcelAmount_vec)
+    return ExcelDB.MiniGameTBGThemaRewardExcel.End(builder)
 
 def pack_ExcelDB_MiniGameTankCharacterExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameTankCharacter") if encrypt else None
@@ -14685,6 +13982,807 @@ def pack_ExcelDB_MiniGameTankVoiceExcel(builder: flatbuffers.Builder, data: dict
     ExcelDB.MiniGameTankVoiceExcel.AddSubtitlePortraitField(builder, SubtitlePortrait_off)
     return ExcelDB.MiniGameTankVoiceExcel.End(builder)
 
+def pack_ExcelDB_MinigameCCGCardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameCCGCard") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    Type_val = convert_int(data.get('Type', 0), password)
+    IsDisposal_val = data.get('IsDisposal', 0)
+    ActiveSkillId_val = convert_int(data.get('ActiveSkillId', 0), password)
+    ActiveSkillCost_val = convert_int(data.get('ActiveSkillCost', 0), password)
+    ActiveSkilleCostVisible_val = data.get('ActiveSkilleCostVisible', 0)
+    PassiveSkillId_vec = 0
+    if 'PassiveSkillId' in data:
+        PassiveSkillId_items = data['PassiveSkillId']
+        ExcelDB.MinigameCCGCardExcel.StartPassiveSkillIdFieldVector(builder, len(PassiveSkillId_items))
+        for item in reversed(PassiveSkillId_items):
+            builder.PrependInt32(convert_int(item, password))
+        PassiveSkillId_vec = builder.EndVector()
+    PassiveActivateCount_val = convert_int(data.get('PassiveActivateCount', 0), password)
+    Name_val = convert_uint(data.get('Name', 0), password)
+    Description_off = builder.CreateString(encrypt_string(data.get('Description', ''), password))
+    ImagePath_off = builder.CreateString(encrypt_string(data.get('ImagePath', ''), password))
+    UIImagePath_off = builder.CreateString(encrypt_string(data.get('UIImagePath', ''), password))
+    Tags_vec = 0
+    if 'Tags' in data:
+        Tags_items = data['Tags']
+        ExcelDB.MinigameCCGCardExcel.StartTagsFieldVector(builder, len(Tags_items))
+        for item in reversed(Tags_items):
+            builder.PrependInt32(convert_int(item, password))
+        Tags_vec = builder.EndVector()
+    ExcelDB.MinigameCCGCardExcel.Start(builder)
+    ExcelDB.MinigameCCGCardExcel.AddIdField(builder, Id_val)
+    ExcelDB.MinigameCCGCardExcel.AddTypeField(builder, Type_val)
+    ExcelDB.MinigameCCGCardExcel.AddIsDisposalField(builder, IsDisposal_val)
+    ExcelDB.MinigameCCGCardExcel.AddActiveSkillIdField(builder, ActiveSkillId_val)
+    ExcelDB.MinigameCCGCardExcel.AddActiveSkillCostField(builder, ActiveSkillCost_val)
+    ExcelDB.MinigameCCGCardExcel.AddActiveSkilleCostVisibleField(builder, ActiveSkilleCostVisible_val)
+    ExcelDB.MinigameCCGCardExcel.AddPassiveSkillIdField(builder, PassiveSkillId_vec)
+    ExcelDB.MinigameCCGCardExcel.AddPassiveActivateCountField(builder, PassiveActivateCount_val)
+    ExcelDB.MinigameCCGCardExcel.AddNameField(builder, Name_val)
+    ExcelDB.MinigameCCGCardExcel.AddDescriptionField(builder, Description_off)
+    ExcelDB.MinigameCCGCardExcel.AddImagePathField(builder, ImagePath_off)
+    ExcelDB.MinigameCCGCardExcel.AddUIImagePathField(builder, UIImagePath_off)
+    ExcelDB.MinigameCCGCardExcel.AddTagsField(builder, Tags_vec)
+    return ExcelDB.MinigameCCGCardExcel.End(builder)
+
+def pack_ExcelDB_MinigameCCGCharacterExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameCCGCharacter") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    Type_val = convert_int(data.get('Type', 0), password)
+    ActiveSkillId_val = convert_int(data.get('ActiveSkillId', 0), password)
+    ActiveSkillCost_val = convert_int(data.get('ActiveSkillCost', 0), password)
+    ActiveSkilleCostVisible_val = data.get('ActiveSkilleCostVisible', 0)
+    ActiveSkillCooldown_val = convert_int(data.get('ActiveSkillCooldown', 0), password)
+    MaxHealth_val = convert_int(data.get('MaxHealth', 0), password)
+    PassiveSkillId_vec = 0
+    if 'PassiveSkillId' in data:
+        PassiveSkillId_items = data['PassiveSkillId']
+        ExcelDB.MinigameCCGCharacterExcel.StartPassiveSkillIdFieldVector(builder, len(PassiveSkillId_items))
+        for item in reversed(PassiveSkillId_items):
+            builder.PrependInt32(convert_int(item, password))
+        PassiveSkillId_vec = builder.EndVector()
+    Name_val = convert_uint(data.get('Name', 0), password)
+    Description_off = builder.CreateString(encrypt_string(data.get('Description', ''), password))
+    ImagePath_off = builder.CreateString(encrypt_string(data.get('ImagePath', ''), password))
+    UIImagePath_off = builder.CreateString(encrypt_string(data.get('UIImagePath', ''), password))
+    Tags_vec = 0
+    if 'Tags' in data:
+        Tags_items = data['Tags']
+        ExcelDB.MinigameCCGCharacterExcel.StartTagsFieldVector(builder, len(Tags_items))
+        for item in reversed(Tags_items):
+            builder.PrependInt32(convert_int(item, password))
+        Tags_vec = builder.EndVector()
+    ExcelDB.MinigameCCGCharacterExcel.Start(builder)
+    ExcelDB.MinigameCCGCharacterExcel.AddIdField(builder, Id_val)
+    ExcelDB.MinigameCCGCharacterExcel.AddTypeField(builder, Type_val)
+    ExcelDB.MinigameCCGCharacterExcel.AddActiveSkillIdField(builder, ActiveSkillId_val)
+    ExcelDB.MinigameCCGCharacterExcel.AddActiveSkillCostField(builder, ActiveSkillCost_val)
+    ExcelDB.MinigameCCGCharacterExcel.AddActiveSkilleCostVisibleField(builder, ActiveSkilleCostVisible_val)
+    ExcelDB.MinigameCCGCharacterExcel.AddActiveSkillCooldownField(builder, ActiveSkillCooldown_val)
+    ExcelDB.MinigameCCGCharacterExcel.AddMaxHealthField(builder, MaxHealth_val)
+    ExcelDB.MinigameCCGCharacterExcel.AddPassiveSkillIdField(builder, PassiveSkillId_vec)
+    ExcelDB.MinigameCCGCharacterExcel.AddNameField(builder, Name_val)
+    ExcelDB.MinigameCCGCharacterExcel.AddDescriptionField(builder, Description_off)
+    ExcelDB.MinigameCCGCharacterExcel.AddImagePathField(builder, ImagePath_off)
+    ExcelDB.MinigameCCGCharacterExcel.AddUIImagePathField(builder, UIImagePath_off)
+    ExcelDB.MinigameCCGCharacterExcel.AddTagsField(builder, Tags_vec)
+    return ExcelDB.MinigameCCGCharacterExcel.End(builder)
+
+def pack_ExcelDB_MinigameCCGEnemyExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameCCGEnemy") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    CharacterType_val = convert_int(data.get('CharacterType', 0), password)
+    Order_val = convert_int(data.get('Order', 0), password)
+    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    ExcelDB.MinigameCCGEnemyExcel.Start(builder)
+    ExcelDB.MinigameCCGEnemyExcel.AddIdField(builder, Id_val)
+    ExcelDB.MinigameCCGEnemyExcel.AddGroupIdField(builder, GroupId_val)
+    ExcelDB.MinigameCCGEnemyExcel.AddCharacterTypeField(builder, CharacterType_val)
+    ExcelDB.MinigameCCGEnemyExcel.AddOrderField(builder, Order_val)
+    ExcelDB.MinigameCCGEnemyExcel.AddCharacterIdField(builder, CharacterId_val)
+    return ExcelDB.MinigameCCGEnemyExcel.End(builder)
+
+def pack_ExcelDB_MinigameCCGEnemyGroupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameCCGEnemyGroup") if encrypt else None
+    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    EnemyAI_off = builder.CreateString(encrypt_string(data.get('EnemyAI', ''), password))
+    EnemyBGM_val = convert_int(data.get('EnemyBGM', 0), password)
+    LocalizeEnemyGroupName_val = convert_uint(data.get('LocalizeEnemyGroupName', 0), password)
+    LocalizeEnemyGroupDesc_val = convert_uint(data.get('LocalizeEnemyGroupDesc', 0), password)
+    ExcelDB.MinigameCCGEnemyGroupExcel.Start(builder)
+    ExcelDB.MinigameCCGEnemyGroupExcel.AddGroupIdField(builder, GroupId_val)
+    ExcelDB.MinigameCCGEnemyGroupExcel.AddEnemyAIField(builder, EnemyAI_off)
+    ExcelDB.MinigameCCGEnemyGroupExcel.AddEnemyBGMField(builder, EnemyBGM_val)
+    ExcelDB.MinigameCCGEnemyGroupExcel.AddLocalizeEnemyGroupNameField(builder, LocalizeEnemyGroupName_val)
+    ExcelDB.MinigameCCGEnemyGroupExcel.AddLocalizeEnemyGroupDescField(builder, LocalizeEnemyGroupDesc_val)
+    return ExcelDB.MinigameCCGEnemyGroupExcel.End(builder)
+
+def pack_ExcelDB_MinigameCCGInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameCCGInfo") if encrypt else None
+    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    CCGId_val = convert_int(data.get('CCGId', 0), password)
+    CostParcelType_val = convert_int(data.get('CostParcelType', 0), password)
+    CostParcelId_val = convert_int(data.get('CostParcelId', 0), password)
+    CostParcelAmount_val = convert_int(data.get('CostParcelAmount', 0), password)
+    CardBackPath_off = builder.CreateString(encrypt_string(data.get('CardBackPath', ''), password))
+    PerkCostParcelType_val = convert_int(data.get('PerkCostParcelType', 0), password)
+    PerkCostParcelId_val = convert_int(data.get('PerkCostParcelId', 0), password)
+    ExcelDB.MinigameCCGInfoExcel.Start(builder)
+    ExcelDB.MinigameCCGInfoExcel.AddEventContentIdField(builder, EventContentId_val)
+    ExcelDB.MinigameCCGInfoExcel.AddCCGIdField(builder, CCGId_val)
+    ExcelDB.MinigameCCGInfoExcel.AddCostParcelTypeField(builder, CostParcelType_val)
+    ExcelDB.MinigameCCGInfoExcel.AddCostParcelIdField(builder, CostParcelId_val)
+    ExcelDB.MinigameCCGInfoExcel.AddCostParcelAmountField(builder, CostParcelAmount_val)
+    ExcelDB.MinigameCCGInfoExcel.AddCardBackPathField(builder, CardBackPath_off)
+    ExcelDB.MinigameCCGInfoExcel.AddPerkCostParcelTypeField(builder, PerkCostParcelType_val)
+    ExcelDB.MinigameCCGInfoExcel.AddPerkCostParcelIdField(builder, PerkCostParcelId_val)
+    return ExcelDB.MinigameCCGInfoExcel.End(builder)
+
+def pack_ExcelDB_MinigameCCGLevelExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameCCGLevel") if encrypt else None
+    LevelId_val = convert_int(data.get('LevelId', 0), password)
+    CCGId_val = convert_int(data.get('CCGId', 0), password)
+    FloorIndex_val = convert_int(data.get('FloorIndex', 0), password)
+    BackgroundPath_off = builder.CreateString(encrypt_string(data.get('BackgroundPath', ''), password))
+    BGMId_val = convert_int(data.get('BGMId', 0), password)
+    ExcelDB.MinigameCCGLevelExcel.Start(builder)
+    ExcelDB.MinigameCCGLevelExcel.AddLevelIdField(builder, LevelId_val)
+    ExcelDB.MinigameCCGLevelExcel.AddCCGIdField(builder, CCGId_val)
+    ExcelDB.MinigameCCGLevelExcel.AddFloorIndexField(builder, FloorIndex_val)
+    ExcelDB.MinigameCCGLevelExcel.AddBackgroundPathField(builder, BackgroundPath_off)
+    ExcelDB.MinigameCCGLevelExcel.AddBGMIdField(builder, BGMId_val)
+    return ExcelDB.MinigameCCGLevelExcel.End(builder)
+
+def pack_ExcelDB_MinigameCCGLevelNodeExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameCCGLevelNode") if encrypt else None
+    LevelId_val = convert_int(data.get('LevelId', 0), password)
+    NodeId_val = convert_int(data.get('NodeId', 0), password)
+    NodeIcon_val = convert_int(data.get('NodeIcon', 0), password)
+    StageGroupId_val = convert_int(data.get('StageGroupId', 0), password)
+    NextNodeId_vec = 0
+    if 'NextNodeId' in data:
+        NextNodeId_items = data['NextNodeId']
+        ExcelDB.MinigameCCGLevelNodeExcel.StartNextNodeIdFieldVector(builder, len(NextNodeId_items))
+        for item in reversed(NextNodeId_items):
+            builder.PrependInt32(convert_int(item, password))
+        NextNodeId_vec = builder.EndVector()
+    ExcelDB.MinigameCCGLevelNodeExcel.Start(builder)
+    ExcelDB.MinigameCCGLevelNodeExcel.AddLevelIdField(builder, LevelId_val)
+    ExcelDB.MinigameCCGLevelNodeExcel.AddNodeIdField(builder, NodeId_val)
+    ExcelDB.MinigameCCGLevelNodeExcel.AddNodeIconField(builder, NodeIcon_val)
+    ExcelDB.MinigameCCGLevelNodeExcel.AddStageGroupIdField(builder, StageGroupId_val)
+    ExcelDB.MinigameCCGLevelNodeExcel.AddNextNodeIdField(builder, NextNodeId_vec)
+    return ExcelDB.MinigameCCGLevelNodeExcel.End(builder)
+
+def pack_ExcelDB_MinigameCCGLevelStageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameCCGLevelStage") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    EnemyGroupId_vec = 0
+    if 'EnemyGroupId' in data:
+        EnemyGroupId_items = data['EnemyGroupId']
+        ExcelDB.MinigameCCGLevelStageExcel.StartEnemyGroupIdFieldVector(builder, len(EnemyGroupId_items))
+        for item in reversed(EnemyGroupId_items):
+            builder.PrependInt32(convert_int(item, password))
+        EnemyGroupId_vec = builder.EndVector()
+    StageType_val = convert_int(data.get('StageType', 0), password)
+    CampDiscardCardCount_val = convert_int(data.get('CampDiscardCardCount', 0), password)
+    CampSprPath_off = builder.CreateString(encrypt_string(data.get('CampSprPath', ''), password))
+    CampBackgroundPath_off = builder.CreateString(encrypt_string(data.get('CampBackgroundPath', ''), password))
+    RewardType_val = convert_int(data.get('RewardType', 0), password)
+    RewardCount_val = convert_int(data.get('RewardCount', 0), password)
+    RewardCardGroupId_val = convert_int(data.get('RewardCardGroupId', 0), password)
+    CardRarityGroupId_val = convert_int(data.get('CardRarityGroupId', 0), password)
+    IsSkipIntroScenario_val = data.get('IsSkipIntroScenario', 0)
+    IntroScenarioGroupId_val = convert_int(data.get('IntroScenarioGroupId', 0), password)
+    IsSkipOutroScenario_val = data.get('IsSkipOutroScenario', 0)
+    OutroScenarioGroupId_val = convert_int(data.get('OutroScenarioGroupId', 0), password)
+    ExcelDB.MinigameCCGLevelStageExcel.Start(builder)
+    ExcelDB.MinigameCCGLevelStageExcel.AddIdField(builder, Id_val)
+    ExcelDB.MinigameCCGLevelStageExcel.AddGroupIdField(builder, GroupId_val)
+    ExcelDB.MinigameCCGLevelStageExcel.AddEnemyGroupIdField(builder, EnemyGroupId_vec)
+    ExcelDB.MinigameCCGLevelStageExcel.AddStageTypeField(builder, StageType_val)
+    ExcelDB.MinigameCCGLevelStageExcel.AddCampDiscardCardCountField(builder, CampDiscardCardCount_val)
+    ExcelDB.MinigameCCGLevelStageExcel.AddCampSprPathField(builder, CampSprPath_off)
+    ExcelDB.MinigameCCGLevelStageExcel.AddCampBackgroundPathField(builder, CampBackgroundPath_off)
+    ExcelDB.MinigameCCGLevelStageExcel.AddRewardTypeField(builder, RewardType_val)
+    ExcelDB.MinigameCCGLevelStageExcel.AddRewardCountField(builder, RewardCount_val)
+    ExcelDB.MinigameCCGLevelStageExcel.AddRewardCardGroupIdField(builder, RewardCardGroupId_val)
+    ExcelDB.MinigameCCGLevelStageExcel.AddCardRarityGroupIdField(builder, CardRarityGroupId_val)
+    ExcelDB.MinigameCCGLevelStageExcel.AddIsSkipIntroScenarioField(builder, IsSkipIntroScenario_val)
+    ExcelDB.MinigameCCGLevelStageExcel.AddIntroScenarioGroupIdField(builder, IntroScenarioGroupId_val)
+    ExcelDB.MinigameCCGLevelStageExcel.AddIsSkipOutroScenarioField(builder, IsSkipOutroScenario_val)
+    ExcelDB.MinigameCCGLevelStageExcel.AddOutroScenarioGroupIdField(builder, OutroScenarioGroupId_val)
+    return ExcelDB.MinigameCCGLevelStageExcel.End(builder)
+
+def pack_ExcelDB_MinigameCCGLogicEffectExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameCCGLogicEffect") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    DataLoadPath_off = builder.CreateString(encrypt_string(data.get('DataLoadPath', ''), password))
+    Icon_off = builder.CreateString(encrypt_string(data.get('Icon', ''), password))
+    ExcelDB.MinigameCCGLogicEffectExcel.Start(builder)
+    ExcelDB.MinigameCCGLogicEffectExcel.AddIdField(builder, Id_val)
+    ExcelDB.MinigameCCGLogicEffectExcel.AddDataLoadPathField(builder, DataLoadPath_off)
+    ExcelDB.MinigameCCGLogicEffectExcel.AddIconField(builder, Icon_off)
+    return ExcelDB.MinigameCCGLogicEffectExcel.End(builder)
+
+def pack_ExcelDB_MinigameCCGOpenDialogExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameCCGOpenDialog") if encrypt else None
+    DialogId_val = convert_int(data.get('DialogId', 0), password)
+    PlayOrder_val = convert_int(data.get('PlayOrder', 0), password)
+    ConditionCard_val = convert_int(data.get('ConditionCard', 0), password)
+    Dialog_val = convert_uint(data.get('Dialog', 0), password)
+    Duration_val = convert_int(data.get('Duration', 0), password)
+    Voice_val = convert_uint(data.get('Voice', 0), password)
+    ExcelDB.MinigameCCGOpenDialogExcel.Start(builder)
+    ExcelDB.MinigameCCGOpenDialogExcel.AddDialogIdField(builder, DialogId_val)
+    ExcelDB.MinigameCCGOpenDialogExcel.AddPlayOrderField(builder, PlayOrder_val)
+    ExcelDB.MinigameCCGOpenDialogExcel.AddConditionCardField(builder, ConditionCard_val)
+    ExcelDB.MinigameCCGOpenDialogExcel.AddDialogField(builder, Dialog_val)
+    ExcelDB.MinigameCCGOpenDialogExcel.AddDurationField(builder, Duration_val)
+    ExcelDB.MinigameCCGOpenDialogExcel.AddVoiceField(builder, Voice_val)
+    return ExcelDB.MinigameCCGOpenDialogExcel.End(builder)
+
+def pack_ExcelDB_MinigameCCGPerkExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameCCGPerk") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    CCGId_val = convert_int(data.get('CCGId', 0), password)
+    CostParcelAmount_val = convert_int(data.get('CostParcelAmount', 0), password)
+    RerollPoint_val = convert_int(data.get('RerollPoint', 0), password)
+    DiscardPoint_val = convert_int(data.get('DiscardPoint', 0), password)
+    EnvironmentLogicEffectId_vec = 0
+    if 'EnvironmentLogicEffectId' in data:
+        EnvironmentLogicEffectId_items = data['EnvironmentLogicEffectId']
+        ExcelDB.MinigameCCGPerkExcel.StartEnvironmentLogicEffectIdFieldVector(builder, len(EnvironmentLogicEffectId_items))
+        for item in reversed(EnvironmentLogicEffectId_items):
+            builder.PrependInt32(convert_int(item, password))
+        EnvironmentLogicEffectId_vec = builder.EndVector()
+    RequiredPerkId_vec = 0
+    if 'RequiredPerkId' in data:
+        RequiredPerkId_items = data['RequiredPerkId']
+        ExcelDB.MinigameCCGPerkExcel.StartRequiredPerkIdFieldVector(builder, len(RequiredPerkId_items))
+        for item in reversed(RequiredPerkId_items):
+            builder.PrependInt32(convert_int(item, password))
+        RequiredPerkId_vec = builder.EndVector()
+    ShopOrder_val = convert_int(data.get('ShopOrder', 0), password)
+    ShopIcon_off = builder.CreateString(encrypt_string(data.get('ShopIcon', ''), password))
+    ShopLocalizeTitle_val = convert_uint(data.get('ShopLocalizeTitle', 0), password)
+    ShopLocalizeDesc_val = convert_uint(data.get('ShopLocalizeDesc', 0), password)
+    ExcelDB.MinigameCCGPerkExcel.Start(builder)
+    ExcelDB.MinigameCCGPerkExcel.AddIdField(builder, Id_val)
+    ExcelDB.MinigameCCGPerkExcel.AddCCGIdField(builder, CCGId_val)
+    ExcelDB.MinigameCCGPerkExcel.AddCostParcelAmountField(builder, CostParcelAmount_val)
+    ExcelDB.MinigameCCGPerkExcel.AddRerollPointField(builder, RerollPoint_val)
+    ExcelDB.MinigameCCGPerkExcel.AddDiscardPointField(builder, DiscardPoint_val)
+    ExcelDB.MinigameCCGPerkExcel.AddEnvironmentLogicEffectIdField(builder, EnvironmentLogicEffectId_vec)
+    ExcelDB.MinigameCCGPerkExcel.AddRequiredPerkIdField(builder, RequiredPerkId_vec)
+    ExcelDB.MinigameCCGPerkExcel.AddShopOrderField(builder, ShopOrder_val)
+    ExcelDB.MinigameCCGPerkExcel.AddShopIconField(builder, ShopIcon_off)
+    ExcelDB.MinigameCCGPerkExcel.AddShopLocalizeTitleField(builder, ShopLocalizeTitle_val)
+    ExcelDB.MinigameCCGPerkExcel.AddShopLocalizeDescField(builder, ShopLocalizeDesc_val)
+    return ExcelDB.MinigameCCGPerkExcel.End(builder)
+
+def pack_ExcelDB_MinigameCCGRewardCardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameCCGRewardCard") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    EntityType_val = convert_int(data.get('EntityType', 0), password)
+    CardId_val = convert_int(data.get('CardId', 0), password)
+    CardRarity_val = convert_int(data.get('CardRarity', 0), password)
+    ExcelDB.MinigameCCGRewardCardExcel.Start(builder)
+    ExcelDB.MinigameCCGRewardCardExcel.AddIdField(builder, Id_val)
+    ExcelDB.MinigameCCGRewardCardExcel.AddGroupIdField(builder, GroupId_val)
+    ExcelDB.MinigameCCGRewardCardExcel.AddEntityTypeField(builder, EntityType_val)
+    ExcelDB.MinigameCCGRewardCardExcel.AddCardIdField(builder, CardId_val)
+    ExcelDB.MinigameCCGRewardCardExcel.AddCardRarityField(builder, CardRarity_val)
+    return ExcelDB.MinigameCCGRewardCardExcel.End(builder)
+
+def pack_ExcelDB_MinigameCCGRewardCardRateExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameCCGRewardCardRate") if encrypt else None
+    RarityGroupId_val = convert_int(data.get('RarityGroupId', 0), password)
+    CardRarity_val = convert_int(data.get('CardRarity', 0), password)
+    Rate_val = convert_int(data.get('Rate', 0), password)
+    ExcelDB.MinigameCCGRewardCardRateExcel.Start(builder)
+    ExcelDB.MinigameCCGRewardCardRateExcel.AddRarityGroupIdField(builder, RarityGroupId_val)
+    ExcelDB.MinigameCCGRewardCardRateExcel.AddCardRarityField(builder, CardRarity_val)
+    ExcelDB.MinigameCCGRewardCardRateExcel.AddRateField(builder, Rate_val)
+    return ExcelDB.MinigameCCGRewardCardRateExcel.End(builder)
+
+def pack_ExcelDB_MinigameCCGRewardItemExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameCCGRewardItem") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    CCGId_val = convert_int(data.get('CCGId', 0), password)
+    MinPoint_val = convert_int(data.get('MinPoint', 0), password)
+    RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
+    RewardParcelId_val = convert_int(data.get('RewardParcelId', 0), password)
+    RewardParcelAmount_val = convert_int(data.get('RewardParcelAmount', 0), password)
+    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    ExcelDB.MinigameCCGRewardItemExcel.Start(builder)
+    ExcelDB.MinigameCCGRewardItemExcel.AddIdField(builder, Id_val)
+    ExcelDB.MinigameCCGRewardItemExcel.AddCCGIdField(builder, CCGId_val)
+    ExcelDB.MinigameCCGRewardItemExcel.AddMinPointField(builder, MinPoint_val)
+    ExcelDB.MinigameCCGRewardItemExcel.AddRewardParcelTypeField(builder, RewardParcelType_val)
+    ExcelDB.MinigameCCGRewardItemExcel.AddRewardParcelIdField(builder, RewardParcelId_val)
+    ExcelDB.MinigameCCGRewardItemExcel.AddRewardParcelAmountField(builder, RewardParcelAmount_val)
+    ExcelDB.MinigameCCGRewardItemExcel.AddDisplayOrderField(builder, DisplayOrder_val)
+    return ExcelDB.MinigameCCGRewardItemExcel.End(builder)
+
+def pack_ExcelDB_MinigameCCGSkillExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameCCGSkill") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    SkillType_off = builder.CreateString(encrypt_string(data.get('SkillType', ''), password))
+    DataLoadPath_off = builder.CreateString(encrypt_string(data.get('DataLoadPath', ''), password))
+    Name_val = convert_uint(data.get('Name', 0), password)
+    Description_val = convert_uint(data.get('Description', 0), password)
+    SkillIcon_off = builder.CreateString(encrypt_string(data.get('SkillIcon', ''), password))
+    ExcelDB.MinigameCCGSkillExcel.Start(builder)
+    ExcelDB.MinigameCCGSkillExcel.AddIdField(builder, Id_val)
+    ExcelDB.MinigameCCGSkillExcel.AddSkillTypeField(builder, SkillType_off)
+    ExcelDB.MinigameCCGSkillExcel.AddDataLoadPathField(builder, DataLoadPath_off)
+    ExcelDB.MinigameCCGSkillExcel.AddNameField(builder, Name_val)
+    ExcelDB.MinigameCCGSkillExcel.AddDescriptionField(builder, Description_val)
+    ExcelDB.MinigameCCGSkillExcel.AddSkillIconField(builder, SkillIcon_off)
+    return ExcelDB.MinigameCCGSkillExcel.End(builder)
+
+def pack_ExcelDB_MinigameCCGStartDeckCardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameCCGStartDeckCard") if encrypt else None
+    CCGId_val = convert_int(data.get('CCGId', 0), password)
+    CardId_val = convert_int(data.get('CardId', 0), password)
+    ExcelDB.MinigameCCGStartDeckCardExcel.Start(builder)
+    ExcelDB.MinigameCCGStartDeckCardExcel.AddCCGIdField(builder, CCGId_val)
+    ExcelDB.MinigameCCGStartDeckCardExcel.AddCardIdField(builder, CardId_val)
+    return ExcelDB.MinigameCCGStartDeckCardExcel.End(builder)
+
+def pack_ExcelDB_MinigameCCGStartDeckCharacterExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameCCGStartDeckCharacter") if encrypt else None
+    CCGId_val = convert_int(data.get('CCGId', 0), password)
+    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    ExcelDB.MinigameCCGStartDeckCharacterExcel.Start(builder)
+    ExcelDB.MinigameCCGStartDeckCharacterExcel.AddCCGIdField(builder, CCGId_val)
+    ExcelDB.MinigameCCGStartDeckCharacterExcel.AddCharacterIdField(builder, CharacterId_val)
+    return ExcelDB.MinigameCCGStartDeckCharacterExcel.End(builder)
+
+def pack_ExcelDB_MinigameDreamVoiceExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameDreamVoice") if encrypt else None
+    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    VoiceCondition_val = convert_int(data.get('VoiceCondition', 0), password)
+    VoiceClip_val = convert_uint(data.get('VoiceClip', 0), password)
+    ExcelDB.MinigameDreamVoiceExcel.Start(builder)
+    ExcelDB.MinigameDreamVoiceExcel.AddEventContentIdField(builder, EventContentId_val)
+    ExcelDB.MinigameDreamVoiceExcel.AddUniqueIdField(builder, UniqueId_val)
+    ExcelDB.MinigameDreamVoiceExcel.AddVoiceConditionField(builder, VoiceCondition_val)
+    ExcelDB.MinigameDreamVoiceExcel.AddVoiceClipField(builder, VoiceClip_val)
+    return ExcelDB.MinigameDreamVoiceExcel.End(builder)
+
+def pack_ExcelDB_MinigameJankenCharacterAiExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameJankenCharacterAi") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    Rock_val = convert_int(data.get('Rock', 0), password)
+    Scissor_val = convert_int(data.get('Scissor', 0), password)
+    Paper_val = convert_int(data.get('Paper', 0), password)
+    GroupChance_val = convert_int(data.get('GroupChance', 0), password)
+    ExcelDB.MinigameJankenCharacterAiExcel.Start(builder)
+    ExcelDB.MinigameJankenCharacterAiExcel.AddIdField(builder, Id_val)
+    ExcelDB.MinigameJankenCharacterAiExcel.AddGroupIdField(builder, GroupId_val)
+    ExcelDB.MinigameJankenCharacterAiExcel.AddRockField(builder, Rock_val)
+    ExcelDB.MinigameJankenCharacterAiExcel.AddScissorField(builder, Scissor_val)
+    ExcelDB.MinigameJankenCharacterAiExcel.AddPaperField(builder, Paper_val)
+    ExcelDB.MinigameJankenCharacterAiExcel.AddGroupChanceField(builder, GroupChance_val)
+    return ExcelDB.MinigameJankenCharacterAiExcel.End(builder)
+
+def pack_ExcelDB_MinigameJankenCharacterExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameJankenCharacter") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    IsPlayable_val = data.get('IsPlayable', 0)
+    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    IconResourceName_off = builder.CreateString(encrypt_string(data.get('IconResourceName', ''), password))
+    IconDecoResourceName_off = builder.CreateString(encrypt_string(data.get('IconDecoResourceName', ''), password))
+    NameTagResourceName_off = builder.CreateString(encrypt_string(data.get('NameTagResourceName', ''), password))
+    BattlePortraitResource_off = builder.CreateString(encrypt_string(data.get('BattlePortraitResource', ''), password))
+    SkillIconResourceName_off = builder.CreateString(encrypt_string(data.get('SkillIconResourceName', ''), password))
+    SkillCardResourceName_off = builder.CreateString(encrypt_string(data.get('SkillCardResourceName', ''), password))
+    LocalizeId_val = convert_uint(data.get('LocalizeId', 0), password)
+    CharacterNameLocalizeId_val = convert_uint(data.get('CharacterNameLocalizeId', 0), password)
+    AttackPower_val = convert_int(data.get('AttackPower', 0), password)
+    HitPoint_val = convert_int(data.get('HitPoint', 0), password)
+    BlockPower_val = convert_int(data.get('BlockPower', 0), password)
+    JankenSkill_val = convert_int(data.get('JankenSkill', 0), password)
+    IsBoss_val = data.get('IsBoss', 0)
+    IsBossUnit_val = data.get('IsBossUnit', 0)
+    ATGGauge_val = convert_int(data.get('ATGGauge', 0), password)
+    ATGDmgBlock_val = encrypt_float(data.get('ATGDmgBlock', 0), password)
+    ATGDmgHit_val = encrypt_float(data.get('ATGDmgHit', 0), password)
+    ATGLogicEffect_val = convert_int(data.get('ATGLogicEffect', 0), password)
+    ModelPrefabName_off = builder.CreateString(encrypt_string(data.get('ModelPrefabName', ''), password))
+    AiProfile_val = convert_int(data.get('AiProfile', 0), password)
+    ExcelDB.MinigameJankenCharacterExcel.Start(builder)
+    ExcelDB.MinigameJankenCharacterExcel.AddIdField(builder, Id_val)
+    ExcelDB.MinigameJankenCharacterExcel.AddIsPlayableField(builder, IsPlayable_val)
+    ExcelDB.MinigameJankenCharacterExcel.AddDisplayOrderField(builder, DisplayOrder_val)
+    ExcelDB.MinigameJankenCharacterExcel.AddIconResourceNameField(builder, IconResourceName_off)
+    ExcelDB.MinigameJankenCharacterExcel.AddIconDecoResourceNameField(builder, IconDecoResourceName_off)
+    ExcelDB.MinigameJankenCharacterExcel.AddNameTagResourceNameField(builder, NameTagResourceName_off)
+    ExcelDB.MinigameJankenCharacterExcel.AddBattlePortraitResourceField(builder, BattlePortraitResource_off)
+    ExcelDB.MinigameJankenCharacterExcel.AddSkillIconResourceNameField(builder, SkillIconResourceName_off)
+    ExcelDB.MinigameJankenCharacterExcel.AddSkillCardResourceNameField(builder, SkillCardResourceName_off)
+    ExcelDB.MinigameJankenCharacterExcel.AddLocalizeIdField(builder, LocalizeId_val)
+    ExcelDB.MinigameJankenCharacterExcel.AddCharacterNameLocalizeIdField(builder, CharacterNameLocalizeId_val)
+    ExcelDB.MinigameJankenCharacterExcel.AddAttackPowerField(builder, AttackPower_val)
+    ExcelDB.MinigameJankenCharacterExcel.AddHitPointField(builder, HitPoint_val)
+    ExcelDB.MinigameJankenCharacterExcel.AddBlockPowerField(builder, BlockPower_val)
+    ExcelDB.MinigameJankenCharacterExcel.AddJankenSkillField(builder, JankenSkill_val)
+    ExcelDB.MinigameJankenCharacterExcel.AddIsBossField(builder, IsBoss_val)
+    ExcelDB.MinigameJankenCharacterExcel.AddIsBossUnitField(builder, IsBossUnit_val)
+    ExcelDB.MinigameJankenCharacterExcel.AddATGGaugeField(builder, ATGGauge_val)
+    ExcelDB.MinigameJankenCharacterExcel.AddATGDmgBlockField(builder, ATGDmgBlock_val)
+    ExcelDB.MinigameJankenCharacterExcel.AddATGDmgHitField(builder, ATGDmgHit_val)
+    ExcelDB.MinigameJankenCharacterExcel.AddATGLogicEffectField(builder, ATGLogicEffect_val)
+    ExcelDB.MinigameJankenCharacterExcel.AddModelPrefabNameField(builder, ModelPrefabName_off)
+    ExcelDB.MinigameJankenCharacterExcel.AddAiProfileField(builder, AiProfile_val)
+    return ExcelDB.MinigameJankenCharacterExcel.End(builder)
+
+def pack_ExcelDB_MinigameJankenCharacterSkillExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameJankenCharacterSkill") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    LocalizeId_val = convert_uint(data.get('LocalizeId', 0), password)
+    DataLoadPath_off = builder.CreateString(encrypt_string(data.get('DataLoadPath', ''), password))
+    JankenLogicEffect_val = convert_int(data.get('JankenLogicEffect', 0), password)
+    SkillCost_val = convert_int(data.get('SkillCost', 0), password)
+    OncePerMatch_val = data.get('OncePerMatch', 0)
+    ExcelDB.MinigameJankenCharacterSkillExcel.Start(builder)
+    ExcelDB.MinigameJankenCharacterSkillExcel.AddIdField(builder, Id_val)
+    ExcelDB.MinigameJankenCharacterSkillExcel.AddLocalizeIdField(builder, LocalizeId_val)
+    ExcelDB.MinigameJankenCharacterSkillExcel.AddDataLoadPathField(builder, DataLoadPath_off)
+    ExcelDB.MinigameJankenCharacterSkillExcel.AddJankenLogicEffectField(builder, JankenLogicEffect_val)
+    ExcelDB.MinigameJankenCharacterSkillExcel.AddSkillCostField(builder, SkillCost_val)
+    ExcelDB.MinigameJankenCharacterSkillExcel.AddOncePerMatchField(builder, OncePerMatch_val)
+    return ExcelDB.MinigameJankenCharacterSkillExcel.End(builder)
+
+def pack_ExcelDB_MinigameJankenEquipmentExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameJankenEquipment") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EquipmentGroup_val = convert_int(data.get('EquipmentGroup', 0), password)
+    Tier_val = convert_int(data.get('Tier', 0), password)
+    LocalizeId_val = convert_uint(data.get('LocalizeId', 0), password)
+    UnlockConditionStage_val = convert_int(data.get('UnlockConditionStage', 0), password)
+    AttackPower_val = convert_int(data.get('AttackPower', 0), password)
+    HitPoint_val = convert_int(data.get('HitPoint', 0), password)
+    ModelPrefabName_off = builder.CreateString(encrypt_string(data.get('ModelPrefabName', ''), password))
+    IconResourceName_off = builder.CreateString(encrypt_string(data.get('IconResourceName', ''), password))
+    ExcelDB.MinigameJankenEquipmentExcel.Start(builder)
+    ExcelDB.MinigameJankenEquipmentExcel.AddIdField(builder, Id_val)
+    ExcelDB.MinigameJankenEquipmentExcel.AddEventContentIdField(builder, EventContentId_val)
+    ExcelDB.MinigameJankenEquipmentExcel.AddEquipmentGroupField(builder, EquipmentGroup_val)
+    ExcelDB.MinigameJankenEquipmentExcel.AddTierField(builder, Tier_val)
+    ExcelDB.MinigameJankenEquipmentExcel.AddLocalizeIdField(builder, LocalizeId_val)
+    ExcelDB.MinigameJankenEquipmentExcel.AddUnlockConditionStageField(builder, UnlockConditionStage_val)
+    ExcelDB.MinigameJankenEquipmentExcel.AddAttackPowerField(builder, AttackPower_val)
+    ExcelDB.MinigameJankenEquipmentExcel.AddHitPointField(builder, HitPoint_val)
+    ExcelDB.MinigameJankenEquipmentExcel.AddModelPrefabNameField(builder, ModelPrefabName_off)
+    ExcelDB.MinigameJankenEquipmentExcel.AddIconResourceNameField(builder, IconResourceName_off)
+    return ExcelDB.MinigameJankenEquipmentExcel.End(builder)
+
+def pack_ExcelDB_MinigameJankenFixedEchelonSetExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameJankenFixedEchelonSet") if encrypt else None
+    FixedEchelonID_val = convert_int(data.get('FixedEchelonID', 0), password)
+    EchelonSceneSkip_val = data.get('EchelonSceneSkip', 0)
+    CharacterID_val = convert_int(data.get('CharacterID', 0), password)
+    EquipMentID_val = convert_int(data.get('EquipMentID', 0), password)
+    ExcelDB.MinigameJankenFixedEchelonSetExcel.Start(builder)
+    ExcelDB.MinigameJankenFixedEchelonSetExcel.AddFixedEchelonIDField(builder, FixedEchelonID_val)
+    ExcelDB.MinigameJankenFixedEchelonSetExcel.AddEchelonSceneSkipField(builder, EchelonSceneSkip_val)
+    ExcelDB.MinigameJankenFixedEchelonSetExcel.AddCharacterIDField(builder, CharacterID_val)
+    ExcelDB.MinigameJankenFixedEchelonSetExcel.AddEquipMentIDField(builder, EquipMentID_val)
+    return ExcelDB.MinigameJankenFixedEchelonSetExcel.End(builder)
+
+def pack_ExcelDB_MinigameJankenInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameJankenInfo") if encrypt else None
+    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    CostParcelType_val = convert_int(data.get('CostParcelType', 0), password)
+    CostParcelId_val = convert_int(data.get('CostParcelId', 0), password)
+    MultipleMax_val = convert_int(data.get('MultipleMax', 0), password)
+    CostParcelEquipUpgradeType_val = convert_int(data.get('CostParcelEquipUpgradeType', 0), password)
+    CostParcelEquipUpgradeId_val = convert_int(data.get('CostParcelEquipUpgradeId', 0), password)
+    ChallengeMultipleUnlockScore_val = convert_int(data.get('ChallengeMultipleUnlockScore', 0), password)
+    NeedItemAmountT2_val = convert_int(data.get('NeedItemAmountT2', 0), password)
+    NeedItemAmountT3_val = convert_int(data.get('NeedItemAmountT3', 0), password)
+    NeedItemAmountT4_val = convert_int(data.get('NeedItemAmountT4', 0), password)
+    NeedItemAmountT5_val = convert_int(data.get('NeedItemAmountT5', 0), password)
+    EquipmentMaxTier_val = convert_int(data.get('EquipmentMaxTier', 0), password)
+    BGMId_val = convert_int(data.get('BGMId', 0), password)
+    ScoreMaxStack_val = convert_int(data.get('ScoreMaxStack', 0), password)
+    ExcelDB.MinigameJankenInfoExcel.Start(builder)
+    ExcelDB.MinigameJankenInfoExcel.AddEventContentIdField(builder, EventContentId_val)
+    ExcelDB.MinigameJankenInfoExcel.AddCostParcelTypeField(builder, CostParcelType_val)
+    ExcelDB.MinigameJankenInfoExcel.AddCostParcelIdField(builder, CostParcelId_val)
+    ExcelDB.MinigameJankenInfoExcel.AddMultipleMaxField(builder, MultipleMax_val)
+    ExcelDB.MinigameJankenInfoExcel.AddCostParcelEquipUpgradeTypeField(builder, CostParcelEquipUpgradeType_val)
+    ExcelDB.MinigameJankenInfoExcel.AddCostParcelEquipUpgradeIdField(builder, CostParcelEquipUpgradeId_val)
+    ExcelDB.MinigameJankenInfoExcel.AddChallengeMultipleUnlockScoreField(builder, ChallengeMultipleUnlockScore_val)
+    ExcelDB.MinigameJankenInfoExcel.AddNeedItemAmountT2Field(builder, NeedItemAmountT2_val)
+    ExcelDB.MinigameJankenInfoExcel.AddNeedItemAmountT3Field(builder, NeedItemAmountT3_val)
+    ExcelDB.MinigameJankenInfoExcel.AddNeedItemAmountT4Field(builder, NeedItemAmountT4_val)
+    ExcelDB.MinigameJankenInfoExcel.AddNeedItemAmountT5Field(builder, NeedItemAmountT5_val)
+    ExcelDB.MinigameJankenInfoExcel.AddEquipmentMaxTierField(builder, EquipmentMaxTier_val)
+    ExcelDB.MinigameJankenInfoExcel.AddBGMIdField(builder, BGMId_val)
+    ExcelDB.MinigameJankenInfoExcel.AddScoreMaxStackField(builder, ScoreMaxStack_val)
+    return ExcelDB.MinigameJankenInfoExcel.End(builder)
+
+def pack_ExcelDB_MinigameJankenLogicEffectExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameJankenLogicEffect") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    Target_val = convert_uint(data.get('Target', 0), password)
+    Path_off = builder.CreateString(encrypt_string(data.get('Path', ''), password))
+    ExcelDB.MinigameJankenLogicEffectExcel.Start(builder)
+    ExcelDB.MinigameJankenLogicEffectExcel.AddIdField(builder, Id_val)
+    ExcelDB.MinigameJankenLogicEffectExcel.AddTargetField(builder, Target_val)
+    ExcelDB.MinigameJankenLogicEffectExcel.AddPathField(builder, Path_off)
+    return ExcelDB.MinigameJankenLogicEffectExcel.End(builder)
+
+def pack_ExcelDB_MinigameJankenRewardScoreExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameJankenRewardScore") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    StackedScore_vec = 0
+    if 'StackedScore' in data:
+        StackedScore_items = data['StackedScore']
+        ExcelDB.MinigameJankenRewardScoreExcel.StartStackedScoreFieldVector(builder, len(StackedScore_items))
+        for item in reversed(StackedScore_items):
+            builder.PrependInt32(convert_int(item, password))
+        StackedScore_vec = builder.EndVector()
+    ScoreRewardId_vec = 0
+    if 'ScoreRewardId' in data:
+        ScoreRewardId_items = data['ScoreRewardId']
+        ExcelDB.MinigameJankenRewardScoreExcel.StartScoreRewardIdFieldVector(builder, len(ScoreRewardId_items))
+        for item in reversed(ScoreRewardId_items):
+            builder.PrependInt32(convert_int(item, password))
+        ScoreRewardId_vec = builder.EndVector()
+    ExcelDB.MinigameJankenRewardScoreExcel.Start(builder)
+    ExcelDB.MinigameJankenRewardScoreExcel.AddIdField(builder, Id_val)
+    ExcelDB.MinigameJankenRewardScoreExcel.AddEventContentIdField(builder, EventContentId_val)
+    ExcelDB.MinigameJankenRewardScoreExcel.AddStackedScoreField(builder, StackedScore_vec)
+    ExcelDB.MinigameJankenRewardScoreExcel.AddScoreRewardIdField(builder, ScoreRewardId_vec)
+    return ExcelDB.MinigameJankenRewardScoreExcel.End(builder)
+
+def pack_ExcelDB_MinigameJankenRewardScoreItemExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameJankenRewardScoreItem") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    ParcelType_vec = 0
+    if 'ParcelType' in data:
+        ParcelType_items = data['ParcelType']
+        ExcelDB.MinigameJankenRewardScoreItemExcel.StartParcelTypeFieldVector(builder, len(ParcelType_items))
+        for item in reversed(ParcelType_items):
+            builder.PrependInt32(convert_int(item, password))
+        ParcelType_vec = builder.EndVector()
+    ParcelUniqueId_vec = 0
+    if 'ParcelUniqueId' in data:
+        ParcelUniqueId_items = data['ParcelUniqueId']
+        ExcelDB.MinigameJankenRewardScoreItemExcel.StartParcelUniqueIdFieldVector(builder, len(ParcelUniqueId_items))
+        for item in reversed(ParcelUniqueId_items):
+            builder.PrependInt32(convert_int(item, password))
+        ParcelUniqueId_vec = builder.EndVector()
+    Amount_vec = 0
+    if 'Amount' in data:
+        Amount_items = data['Amount']
+        ExcelDB.MinigameJankenRewardScoreItemExcel.StartAmountFieldVector(builder, len(Amount_items))
+        for item in reversed(Amount_items):
+            builder.PrependInt32(convert_int(item, password))
+        Amount_vec = builder.EndVector()
+    ExcelDB.MinigameJankenRewardScoreItemExcel.Start(builder)
+    ExcelDB.MinigameJankenRewardScoreItemExcel.AddIdField(builder, Id_val)
+    ExcelDB.MinigameJankenRewardScoreItemExcel.AddEventContentIdField(builder, EventContentId_val)
+    ExcelDB.MinigameJankenRewardScoreItemExcel.AddParcelTypeField(builder, ParcelType_vec)
+    ExcelDB.MinigameJankenRewardScoreItemExcel.AddParcelUniqueIdField(builder, ParcelUniqueId_vec)
+    ExcelDB.MinigameJankenRewardScoreItemExcel.AddAmountField(builder, Amount_vec)
+    return ExcelDB.MinigameJankenRewardScoreItemExcel.End(builder)
+
+def pack_ExcelDB_MinigameJankenStageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameJankenStage") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    Name_off = builder.CreateString(encrypt_string(data.get('Name', ''), password))
+    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    JankenStageType_val = convert_int(data.get('JankenStageType', 0), password)
+    StageTypeLocalize_val = convert_uint(data.get('StageTypeLocalize', 0), password)
+    StageNumber_val = convert_int(data.get('StageNumber', 0), password)
+    StageDisplay_val = convert_int(data.get('StageDisplay', 0), password)
+    PrevStageId_val = convert_int(data.get('PrevStageId', 0), password)
+    EnemyId_val = convert_int(data.get('EnemyId', 0), password)
+    StageDiscription_val = convert_uint(data.get('StageDiscription', 0), password)
+    SKillCostEventChance_val = convert_int(data.get('SKillCostEventChance', 0), password)
+    StageEnterCostType_val = convert_int(data.get('StageEnterCostType', 0), password)
+    StageEnterCostId_val = convert_int(data.get('StageEnterCostId', 0), password)
+    StageEnterCostAmount_val = convert_int(data.get('StageEnterCostAmount', 0), password)
+    EventContentStageRewardId_val = convert_int(data.get('EventContentStageRewardId', 0), password)
+    EnterScenarioGroupId_val = convert_int(data.get('EnterScenarioGroupId', 0), password)
+    ClearScenarioGroupId_val = convert_int(data.get('ClearScenarioGroupId', 0), password)
+    StarGoal_vec = 0
+    if 'StarGoal' in data:
+        StarGoal_items = data['StarGoal']
+        ExcelDB.MinigameJankenStageExcel.StartStarGoalFieldVector(builder, len(StarGoal_items))
+        for item in reversed(StarGoal_items):
+            builder.PrependInt32(convert_int(item, password))
+        StarGoal_vec = builder.EndVector()
+    StarGoalAmount_vec = 0
+    if 'StarGoalAmount' in data:
+        StarGoalAmount_items = data['StarGoalAmount']
+        ExcelDB.MinigameJankenStageExcel.StartStarGoalAmountFieldVector(builder, len(StarGoalAmount_items))
+        for item in reversed(StarGoalAmount_items):
+            builder.PrependInt32(convert_int(item, password))
+        StarGoalAmount_vec = builder.EndVector()
+    EnemyInfoImage_off = builder.CreateString(encrypt_string(data.get('EnemyInfoImage', ''), password))
+    EnemyInfoDifficulty_val = convert_uint(data.get('EnemyInfoDifficulty', 0), password)
+    StageIconName_off = builder.CreateString(encrypt_string(data.get('StageIconName', ''), password))
+    FixedEchelon_val = convert_int(data.get('FixedEchelon', 0), password)
+    Bgm_val = convert_int(data.get('Bgm', 0), password)
+    BgmClimax_val = convert_int(data.get('BgmClimax', 0), password)
+    ExcelDB.MinigameJankenStageExcel.Start(builder)
+    ExcelDB.MinigameJankenStageExcel.AddIdField(builder, Id_val)
+    ExcelDB.MinigameJankenStageExcel.AddNameField(builder, Name_off)
+    ExcelDB.MinigameJankenStageExcel.AddEventContentIdField(builder, EventContentId_val)
+    ExcelDB.MinigameJankenStageExcel.AddJankenStageTypeField(builder, JankenStageType_val)
+    ExcelDB.MinigameJankenStageExcel.AddStageTypeLocalizeField(builder, StageTypeLocalize_val)
+    ExcelDB.MinigameJankenStageExcel.AddStageNumberField(builder, StageNumber_val)
+    ExcelDB.MinigameJankenStageExcel.AddStageDisplayField(builder, StageDisplay_val)
+    ExcelDB.MinigameJankenStageExcel.AddPrevStageIdField(builder, PrevStageId_val)
+    ExcelDB.MinigameJankenStageExcel.AddEnemyIdField(builder, EnemyId_val)
+    ExcelDB.MinigameJankenStageExcel.AddStageDiscriptionField(builder, StageDiscription_val)
+    ExcelDB.MinigameJankenStageExcel.AddSKillCostEventChanceField(builder, SKillCostEventChance_val)
+    ExcelDB.MinigameJankenStageExcel.AddStageEnterCostTypeField(builder, StageEnterCostType_val)
+    ExcelDB.MinigameJankenStageExcel.AddStageEnterCostIdField(builder, StageEnterCostId_val)
+    ExcelDB.MinigameJankenStageExcel.AddStageEnterCostAmountField(builder, StageEnterCostAmount_val)
+    ExcelDB.MinigameJankenStageExcel.AddEventContentStageRewardIdField(builder, EventContentStageRewardId_val)
+    ExcelDB.MinigameJankenStageExcel.AddEnterScenarioGroupIdField(builder, EnterScenarioGroupId_val)
+    ExcelDB.MinigameJankenStageExcel.AddClearScenarioGroupIdField(builder, ClearScenarioGroupId_val)
+    ExcelDB.MinigameJankenStageExcel.AddStarGoalField(builder, StarGoal_vec)
+    ExcelDB.MinigameJankenStageExcel.AddStarGoalAmountField(builder, StarGoalAmount_vec)
+    ExcelDB.MinigameJankenStageExcel.AddEnemyInfoImageField(builder, EnemyInfoImage_off)
+    ExcelDB.MinigameJankenStageExcel.AddEnemyInfoDifficultyField(builder, EnemyInfoDifficulty_val)
+    ExcelDB.MinigameJankenStageExcel.AddStageIconNameField(builder, StageIconName_off)
+    ExcelDB.MinigameJankenStageExcel.AddFixedEchelonField(builder, FixedEchelon_val)
+    ExcelDB.MinigameJankenStageExcel.AddBgmField(builder, Bgm_val)
+    ExcelDB.MinigameJankenStageExcel.AddBgmClimaxField(builder, BgmClimax_val)
+    return ExcelDB.MinigameJankenStageExcel.End(builder)
+
+def pack_ExcelDB_MinigameJankenVoiceExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameJankenVoice") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    CostumeUniqueId_val = convert_int(data.get('CostumeUniqueId', 0), password)
+    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    VoiceCondition_val = convert_int(data.get('VoiceCondition', 0), password)
+    AnimationName_off = builder.CreateString(encrypt_string(data.get('AnimationName', ''), password))
+    Duration_val = convert_int(data.get('Duration', 0), password)
+    LocalizeKR_off = builder.CreateString(encrypt_string(data.get('LocalizeKR', ''), password))
+    LocalizeJP_off = builder.CreateString(encrypt_string(data.get('LocalizeJP', ''), password))
+    VoiceId_val = convert_uint(data.get('VoiceId', 0), password)
+    ExcelDB.MinigameJankenVoiceExcel.Start(builder)
+    ExcelDB.MinigameJankenVoiceExcel.AddIdField(builder, Id_val)
+    ExcelDB.MinigameJankenVoiceExcel.AddCharacterIdField(builder, CharacterId_val)
+    ExcelDB.MinigameJankenVoiceExcel.AddCostumeUniqueIdField(builder, CostumeUniqueId_val)
+    ExcelDB.MinigameJankenVoiceExcel.AddEventContentIdField(builder, EventContentId_val)
+    ExcelDB.MinigameJankenVoiceExcel.AddVoiceConditionField(builder, VoiceCondition_val)
+    ExcelDB.MinigameJankenVoiceExcel.AddAnimationNameField(builder, AnimationName_off)
+    ExcelDB.MinigameJankenVoiceExcel.AddDurationField(builder, Duration_val)
+    ExcelDB.MinigameJankenVoiceExcel.AddLocalizeKRField(builder, LocalizeKR_off)
+    ExcelDB.MinigameJankenVoiceExcel.AddLocalizeJPField(builder, LocalizeJP_off)
+    ExcelDB.MinigameJankenVoiceExcel.AddVoiceIdField(builder, VoiceId_val)
+    return ExcelDB.MinigameJankenVoiceExcel.End(builder)
+
+def pack_ExcelDB_MinigameRoadPuzzleMapExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameRoadPuzzleMap") if encrypt else None
+    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    MapGroupId_val = convert_int(data.get('MapGroupId', 0), password)
+    Map_off = builder.CreateString(encrypt_string(data.get('Map', ''), password))
+    MapBG_off = builder.CreateString(encrypt_string(data.get('MapBG', ''), password))
+    BGMId_val = convert_int(data.get('BGMId', 0), password)
+    AvailableRailTile_vec = 0
+    if 'AvailableRailTile' in data:
+        AvailableRailTile_items = data['AvailableRailTile']
+        ExcelDB.MinigameRoadPuzzleMapExcel.StartAvailableRailTileFieldVector(builder, len(AvailableRailTile_items))
+        for item in reversed(AvailableRailTile_items):
+            builder.PrependInt32(convert_int(item, password))
+        AvailableRailTile_vec = builder.EndVector()
+    AvailableRailTileAmount_vec = 0
+    if 'AvailableRailTileAmount' in data:
+        AvailableRailTileAmount_items = data['AvailableRailTileAmount']
+        ExcelDB.MinigameRoadPuzzleMapExcel.StartAvailableRailTileAmountFieldVector(builder, len(AvailableRailTileAmount_items))
+        for item in reversed(AvailableRailTileAmount_items):
+            builder.PrependInt32(convert_int(item, password))
+        AvailableRailTileAmount_vec = builder.EndVector()
+    OriginalTileCount_vec = 0
+    if 'OriginalTileCount' in data:
+        OriginalTileCount_items = data['OriginalTileCount']
+        ExcelDB.MinigameRoadPuzzleMapExcel.StartOriginalTileCountFieldVector(builder, len(OriginalTileCount_items))
+        for item in reversed(OriginalTileCount_items):
+            builder.PrependInt32(convert_int(item, password))
+        OriginalTileCount_vec = builder.EndVector()
+    TrainSpeed_val = encrypt_float(data.get('TrainSpeed', 0), password)
+    ExcelDB.MinigameRoadPuzzleMapExcel.Start(builder)
+    ExcelDB.MinigameRoadPuzzleMapExcel.AddEventContentIdField(builder, EventContentId_val)
+    ExcelDB.MinigameRoadPuzzleMapExcel.AddUniqueIdField(builder, UniqueId_val)
+    ExcelDB.MinigameRoadPuzzleMapExcel.AddMapGroupIdField(builder, MapGroupId_val)
+    ExcelDB.MinigameRoadPuzzleMapExcel.AddMapField(builder, Map_off)
+    ExcelDB.MinigameRoadPuzzleMapExcel.AddMapBGField(builder, MapBG_off)
+    ExcelDB.MinigameRoadPuzzleMapExcel.AddBGMIdField(builder, BGMId_val)
+    ExcelDB.MinigameRoadPuzzleMapExcel.AddAvailableRailTileField(builder, AvailableRailTile_vec)
+    ExcelDB.MinigameRoadPuzzleMapExcel.AddAvailableRailTileAmountField(builder, AvailableRailTileAmount_vec)
+    ExcelDB.MinigameRoadPuzzleMapExcel.AddOriginalTileCountField(builder, OriginalTileCount_vec)
+    ExcelDB.MinigameRoadPuzzleMapExcel.AddTrainSpeedField(builder, TrainSpeed_val)
+    return ExcelDB.MinigameRoadPuzzleMapExcel.End(builder)
+
+def pack_ExcelDB_MinigameRoadPuzzleMapTileExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameRoadPuzzleMapTile") if encrypt else None
+    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    PrefabName_off = builder.CreateString(encrypt_string(data.get('PrefabName', ''), password))
+    MapTileType_val = convert_int(data.get('MapTileType', 0), password)
+    ExcelDB.MinigameRoadPuzzleMapTileExcel.Start(builder)
+    ExcelDB.MinigameRoadPuzzleMapTileExcel.AddEventContentIdField(builder, EventContentId_val)
+    ExcelDB.MinigameRoadPuzzleMapTileExcel.AddUniqueIdField(builder, UniqueId_val)
+    ExcelDB.MinigameRoadPuzzleMapTileExcel.AddPrefabNameField(builder, PrefabName_off)
+    ExcelDB.MinigameRoadPuzzleMapTileExcel.AddMapTileTypeField(builder, MapTileType_val)
+    return ExcelDB.MinigameRoadPuzzleMapTileExcel.End(builder)
+
+def pack_ExcelDB_MinigameRoadPuzzleRailTileExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameRoadPuzzleRailTile") if encrypt else None
+    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    OriginalTile_val = data.get('OriginalTile', 0)
+    PrefabName_off = builder.CreateString(encrypt_string(data.get('PrefabName', ''), password))
+    RailTileType_val = convert_int(data.get('RailTileType', 0), password)
+    ExcelDB.MinigameRoadPuzzleRailTileExcel.Start(builder)
+    ExcelDB.MinigameRoadPuzzleRailTileExcel.AddEventContentIdField(builder, EventContentId_val)
+    ExcelDB.MinigameRoadPuzzleRailTileExcel.AddUniqueIdField(builder, UniqueId_val)
+    ExcelDB.MinigameRoadPuzzleRailTileExcel.AddGroupIdField(builder, GroupId_val)
+    ExcelDB.MinigameRoadPuzzleRailTileExcel.AddOriginalTileField(builder, OriginalTile_val)
+    ExcelDB.MinigameRoadPuzzleRailTileExcel.AddPrefabNameField(builder, PrefabName_off)
+    ExcelDB.MinigameRoadPuzzleRailTileExcel.AddRailTileTypeField(builder, RailTileType_val)
+    return ExcelDB.MinigameRoadPuzzleRailTileExcel.End(builder)
+
+def pack_ExcelDB_MinigameRoadPuzzleRoadRoundExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MinigameRoadPuzzleRoadRound") if encrypt else None
+    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    Round_val = convert_int(data.get('Round', 0), password)
+    IsLoop_val = data.get('IsLoop', 0)
+    EnterScenarioGroupId_val = convert_int(data.get('EnterScenarioGroupId', 0), password)
+    EndScenarioGroupId_val = convert_int(data.get('EndScenarioGroupId', 0), password)
+    MapGroupId_val = convert_int(data.get('MapGroupId', 0), password)
+    RoundReward_val = convert_int(data.get('RoundReward', 0), password)
+    AdditionalRewardID_vec = 0
+    if 'AdditionalRewardID' in data:
+        AdditionalRewardID_items = data['AdditionalRewardID']
+        ExcelDB.MinigameRoadPuzzleRoadRoundExcel.StartAdditionalRewardIDFieldVector(builder, len(AdditionalRewardID_items))
+        for item in reversed(AdditionalRewardID_items):
+            builder.PrependInt32(convert_int(item, password))
+        AdditionalRewardID_vec = builder.EndVector()
+    AdditionalRewardAmount_vec = 0
+    if 'AdditionalRewardAmount' in data:
+        AdditionalRewardAmount_items = data['AdditionalRewardAmount']
+        ExcelDB.MinigameRoadPuzzleRoadRoundExcel.StartAdditionalRewardAmountFieldVector(builder, len(AdditionalRewardAmount_items))
+        for item in reversed(AdditionalRewardAmount_items):
+            builder.PrependInt32(convert_int(item, password))
+        AdditionalRewardAmount_vec = builder.EndVector()
+    ExcelDB.MinigameRoadPuzzleRoadRoundExcel.Start(builder)
+    ExcelDB.MinigameRoadPuzzleRoadRoundExcel.AddEventContentIdField(builder, EventContentId_val)
+    ExcelDB.MinigameRoadPuzzleRoadRoundExcel.AddUniqueIdField(builder, UniqueId_val)
+    ExcelDB.MinigameRoadPuzzleRoadRoundExcel.AddRoundField(builder, Round_val)
+    ExcelDB.MinigameRoadPuzzleRoadRoundExcel.AddIsLoopField(builder, IsLoop_val)
+    ExcelDB.MinigameRoadPuzzleRoadRoundExcel.AddEnterScenarioGroupIdField(builder, EnterScenarioGroupId_val)
+    ExcelDB.MinigameRoadPuzzleRoadRoundExcel.AddEndScenarioGroupIdField(builder, EndScenarioGroupId_val)
+    ExcelDB.MinigameRoadPuzzleRoadRoundExcel.AddMapGroupIdField(builder, MapGroupId_val)
+    ExcelDB.MinigameRoadPuzzleRoadRoundExcel.AddRoundRewardField(builder, RoundReward_val)
+    ExcelDB.MinigameRoadPuzzleRoadRoundExcel.AddAdditionalRewardIDField(builder, AdditionalRewardID_vec)
+    ExcelDB.MinigameRoadPuzzleRoadRoundExcel.AddAdditionalRewardAmountField(builder, AdditionalRewardAmount_vec)
+    return ExcelDB.MinigameRoadPuzzleRoadRoundExcel.End(builder)
+
 def pack_ExcelDB_MinigameTBGDiceExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameTBGDice") if encrypt else None
     EventContentId_val = convert_int(data.get('EventContentId', 0), password)
@@ -14859,6 +14957,8 @@ def pack_ExcelDB_MinigameTBGObjectExcel(builder: flatbuffers.Builder, data: dict
     ObjectCostType_val = convert_int(data.get('ObjectCostType', 0), password)
     ObjectCostId_val = convert_int(data.get('ObjectCostId', 0), password)
     ObjectCostAmount_val = convert_int(data.get('ObjectCostAmount', 0), password)
+    SessionCostId_val = convert_int(data.get('SessionCostId', 0), password)
+    SessionCostAmount_val = convert_int(data.get('SessionCostAmount', 0), password)
     Disposable_val = data.get('Disposable', 0)
     ReEncounterCost_val = data.get('ReEncounterCost', 0)
     ExcelDB.MinigameTBGObjectExcel.Start(builder)
@@ -14869,6 +14969,8 @@ def pack_ExcelDB_MinigameTBGObjectExcel(builder: flatbuffers.Builder, data: dict
     ExcelDB.MinigameTBGObjectExcel.AddObjectCostTypeField(builder, ObjectCostType_val)
     ExcelDB.MinigameTBGObjectExcel.AddObjectCostIdField(builder, ObjectCostId_val)
     ExcelDB.MinigameTBGObjectExcel.AddObjectCostAmountField(builder, ObjectCostAmount_val)
+    ExcelDB.MinigameTBGObjectExcel.AddSessionCostIdField(builder, SessionCostId_val)
+    ExcelDB.MinigameTBGObjectExcel.AddSessionCostAmountField(builder, SessionCostAmount_val)
     ExcelDB.MinigameTBGObjectExcel.AddDisposableField(builder, Disposable_val)
     ExcelDB.MinigameTBGObjectExcel.AddReEncounterCostField(builder, ReEncounterCost_val)
     return ExcelDB.MinigameTBGObjectExcel.End(builder)
@@ -14889,9 +14991,12 @@ def pack_ExcelDB_MinigameTBGSeasonExcel(builder: flatbuffers.Builder, data: dict
     EchelonSlot4Portrait_off = builder.CreateString(encrypt_string(data.get('EchelonSlot4Portrait', ''), password))
     EventUseCostType_val = convert_int(data.get('EventUseCostType', 0), password)
     EventUseCostId_val = convert_int(data.get('EventUseCostId', 0), password)
+    SessionUseCostId_val = convert_int(data.get('SessionUseCostId', 0), password)
     EchelonRevivalCostType_val = convert_int(data.get('EchelonRevivalCostType', 0), password)
     EchelonRevivalCostId_val = convert_int(data.get('EchelonRevivalCostId', 0), password)
     EchelonRevivalCostAmount_val = convert_int(data.get('EchelonRevivalCostAmount', 0), password)
+    EchelonRevivalSessionCostId_val = convert_int(data.get('EchelonRevivalSessionCostId', 0), password)
+    EchelonRevivalSessionCostAmount_val = convert_int(data.get('EchelonRevivalSessionCostAmount', 0), password)
     EnemyBossHP_val = convert_int(data.get('EnemyBossHP', 0), password)
     EnemyMinionHP_val = convert_int(data.get('EnemyMinionHP', 0), password)
     AttackDamage_val = convert_int(data.get('AttackDamage', 0), password)
@@ -14919,9 +15024,12 @@ def pack_ExcelDB_MinigameTBGSeasonExcel(builder: flatbuffers.Builder, data: dict
     ExcelDB.MinigameTBGSeasonExcel.AddEchelonSlot4PortraitField(builder, EchelonSlot4Portrait_off)
     ExcelDB.MinigameTBGSeasonExcel.AddEventUseCostTypeField(builder, EventUseCostType_val)
     ExcelDB.MinigameTBGSeasonExcel.AddEventUseCostIdField(builder, EventUseCostId_val)
+    ExcelDB.MinigameTBGSeasonExcel.AddSessionUseCostIdField(builder, SessionUseCostId_val)
     ExcelDB.MinigameTBGSeasonExcel.AddEchelonRevivalCostTypeField(builder, EchelonRevivalCostType_val)
     ExcelDB.MinigameTBGSeasonExcel.AddEchelonRevivalCostIdField(builder, EchelonRevivalCostId_val)
     ExcelDB.MinigameTBGSeasonExcel.AddEchelonRevivalCostAmountField(builder, EchelonRevivalCostAmount_val)
+    ExcelDB.MinigameTBGSeasonExcel.AddEchelonRevivalSessionCostIdField(builder, EchelonRevivalSessionCostId_val)
+    ExcelDB.MinigameTBGSeasonExcel.AddEchelonRevivalSessionCostAmountField(builder, EchelonRevivalSessionCostAmount_val)
     ExcelDB.MinigameTBGSeasonExcel.AddEnemyBossHPField(builder, EnemyBossHP_val)
     ExcelDB.MinigameTBGSeasonExcel.AddEnemyMinionHPField(builder, EnemyMinionHP_val)
     ExcelDB.MinigameTBGSeasonExcel.AddAttackDamageField(builder, AttackDamage_val)
@@ -14983,45 +15091,6 @@ def pack_ExcelDB_MinigameTBGThemaExcel(builder: flatbuffers.Builder, data: dict,
     ExcelDB.MinigameTBGThemaExcel.AddInstantClearCostAmountField(builder, InstantClearCostAmount_val)
     ExcelDB.MinigameTBGThemaExcel.AddIsTutorialField(builder, IsTutorial_val)
     return ExcelDB.MinigameTBGThemaExcel.End(builder)
-
-def pack_ExcelDB_MiniGameTBGThemaRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("MiniGameTBGThemaReward") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    ThemaRound_val = convert_int(data.get('ThemaRound', 0), password)
-    ThemaUniqueId_val = convert_int(data.get('ThemaUniqueId', 0), password)
-    IsLoop_val = data.get('IsLoop', 0)
-    MiniGameTBGThemaRewardType_val = convert_int(data.get('MiniGameTBGThemaRewardType', 0), password)
-    RewardParcelType_vec = 0
-    if 'RewardParcelType' in data:
-        RewardParcelType_items = data['RewardParcelType']
-        ExcelDB.MiniGameTBGThemaRewardExcel.StartRewardParcelTypeFieldVector(builder, len(RewardParcelType_items))
-        for item in reversed(RewardParcelType_items):
-            builder.PrependInt32(convert_int(item, password))
-        RewardParcelType_vec = builder.EndVector()
-    RewardParcelId_vec = 0
-    if 'RewardParcelId' in data:
-        RewardParcelId_items = data['RewardParcelId']
-        ExcelDB.MiniGameTBGThemaRewardExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
-        for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
-        RewardParcelId_vec = builder.EndVector()
-    RewardParcelAmount_vec = 0
-    if 'RewardParcelAmount' in data:
-        RewardParcelAmount_items = data['RewardParcelAmount']
-        ExcelDB.MiniGameTBGThemaRewardExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
-        for item in reversed(RewardParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
-        RewardParcelAmount_vec = builder.EndVector()
-    ExcelDB.MiniGameTBGThemaRewardExcel.Start(builder)
-    ExcelDB.MiniGameTBGThemaRewardExcel.AddEventContentIdField(builder, EventContentId_val)
-    ExcelDB.MiniGameTBGThemaRewardExcel.AddThemaRoundField(builder, ThemaRound_val)
-    ExcelDB.MiniGameTBGThemaRewardExcel.AddThemaUniqueIdField(builder, ThemaUniqueId_val)
-    ExcelDB.MiniGameTBGThemaRewardExcel.AddIsLoopField(builder, IsLoop_val)
-    ExcelDB.MiniGameTBGThemaRewardExcel.AddMiniGameTBGThemaRewardTypeField(builder, MiniGameTBGThemaRewardType_val)
-    ExcelDB.MiniGameTBGThemaRewardExcel.AddRewardParcelTypeField(builder, RewardParcelType_vec)
-    ExcelDB.MiniGameTBGThemaRewardExcel.AddRewardParcelIdField(builder, RewardParcelId_vec)
-    ExcelDB.MiniGameTBGThemaRewardExcel.AddRewardParcelAmountField(builder, RewardParcelAmount_vec)
-    return ExcelDB.MiniGameTBGThemaRewardExcel.End(builder)
 
 def pack_ExcelDB_MinigameTBGVoiceExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameTBGVoice") if encrypt else None
@@ -15154,6 +15223,23 @@ def pack_ExcelDB_MissionExcel(builder: flatbuffers.Builder, data: dict, encrypt=
     ExcelDB.MissionExcel.AddMissionRewardParcelIdField(builder, MissionRewardParcelId_vec)
     ExcelDB.MissionExcel.AddMissionRewardAmountField(builder, MissionRewardAmount_vec)
     return ExcelDB.MissionExcel.End(builder)
+
+def pack_ExcelDB_MissionRetroactiveCheckExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MissionRetroactiveCheck") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    CheckStartDate_off = builder.CreateString(encrypt_string(data.get('CheckStartDate', ''), password))
+    MissionId_vec = 0
+    if 'MissionId' in data:
+        MissionId_items = data['MissionId']
+        ExcelDB.MissionRetroactiveCheckExcel.StartMissionIdFieldVector(builder, len(MissionId_items))
+        for item in reversed(MissionId_items):
+            builder.PrependInt32(convert_int(item, password))
+        MissionId_vec = builder.EndVector()
+    ExcelDB.MissionRetroactiveCheckExcel.Start(builder)
+    ExcelDB.MissionRetroactiveCheckExcel.AddIdField(builder, Id_val)
+    ExcelDB.MissionRetroactiveCheckExcel.AddCheckStartDateField(builder, CheckStartDate_off)
+    ExcelDB.MissionRetroactiveCheckExcel.AddMissionIdField(builder, MissionId_vec)
+    return ExcelDB.MissionRetroactiveCheckExcel.End(builder)
 
 def pack_ExcelDB_MomotalkScheduleSpoilerPopupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MomotalkScheduleSpoilerPopup") if encrypt else None
@@ -15526,6 +15612,153 @@ def pack_ExcelDB_ParcelAutoSynthExcel(builder: flatbuffers.Builder, data: dict, 
     ExcelDB.ParcelAutoSynthExcel.AddResultParcelAmountField(builder, ResultParcelAmount_val)
     return ExcelDB.ParcelAutoSynthExcel.End(builder)
 
+def pack_ExcelDB_PermanentMiniGameDefenseAutoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("PermanentMiniGameDefenseAuto") if encrypt else None
+    MiniGameDefenseStageId_val = convert_int(data.get('MiniGameDefenseStageId', 0), password)
+    MainLeaderSlot_val = convert_int(data.get('MainLeaderSlot', 0), password)
+    MainCharacterId_vec = 0
+    if 'MainCharacterId' in data:
+        MainCharacterId_items = data['MainCharacterId']
+        ExcelDB.PermanentMiniGameDefenseAutoExcel.StartMainCharacterIdFieldVector(builder, len(MainCharacterId_items))
+        for item in reversed(MainCharacterId_items):
+            builder.PrependInt32(convert_int(item, password))
+        MainCharacterId_vec = builder.EndVector()
+    SupportCharacterId_vec = 0
+    if 'SupportCharacterId' in data:
+        SupportCharacterId_items = data['SupportCharacterId']
+        ExcelDB.PermanentMiniGameDefenseAutoExcel.StartSupportCharacterIdFieldVector(builder, len(SupportCharacterId_items))
+        for item in reversed(SupportCharacterId_items):
+            builder.PrependInt32(convert_int(item, password))
+        SupportCharacterId_vec = builder.EndVector()
+    ExcelDB.PermanentMiniGameDefenseAutoExcel.Start(builder)
+    ExcelDB.PermanentMiniGameDefenseAutoExcel.AddMiniGameDefenseStageIdField(builder, MiniGameDefenseStageId_val)
+    ExcelDB.PermanentMiniGameDefenseAutoExcel.AddMainLeaderSlotField(builder, MainLeaderSlot_val)
+    ExcelDB.PermanentMiniGameDefenseAutoExcel.AddMainCharacterIdField(builder, MainCharacterId_vec)
+    ExcelDB.PermanentMiniGameDefenseAutoExcel.AddSupportCharacterIdField(builder, SupportCharacterId_vec)
+    return ExcelDB.PermanentMiniGameDefenseAutoExcel.End(builder)
+
+def pack_ExcelDB_PermanentMiniGameExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("PermanentMiniGame") if encrypt else None
+    EventContentGroupId_val = convert_int(data.get('EventContentGroupId', 0), password)
+    OriginalEventContentId_val = convert_int(data.get('OriginalEventContentId', 0), password)
+    PermanentEventContentId_val = convert_int(data.get('PermanentEventContentId', 0), password)
+    EventContentType_val = convert_int(data.get('EventContentType', 0), password)
+    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    ScoreRewardGroupId_val = convert_int(data.get('ScoreRewardGroupId', 0), password)
+    SessionCostCurrencyIcon_off = builder.CreateString(encrypt_string(data.get('SessionCostCurrencyIcon', ''), password))
+    SessionCostLocalizeEtcId_val = convert_uint(data.get('SessionCostLocalizeEtcId', 0), password)
+    SessionCostId_val = convert_int(data.get('SessionCostId', 0), password)
+    SessionCostAmount_val = convert_int(data.get('SessionCostAmount', 0), password)
+    MiniGameImage_off = builder.CreateString(encrypt_string(data.get('MiniGameImage', ''), password))
+    MiniGameEnterButtonImage_off = builder.CreateString(encrypt_string(data.get('MiniGameEnterButtonImage', ''), password))
+    LocalizeTitle_val = convert_uint(data.get('LocalizeTitle', 0), password)
+    LocalizeDesc_val = convert_uint(data.get('LocalizeDesc', 0), password)
+    SpoilerConditionScenarioGroupId_val = convert_int(data.get('SpoilerConditionScenarioGroupId', 0), password)
+    SpoilerPopupTitle_val = convert_uint(data.get('SpoilerPopupTitle', 0), password)
+    SpoilerPopupDescription_val = convert_uint(data.get('SpoilerPopupDescription', 0), password)
+    RankName1_off = builder.CreateString(encrypt_string(data.get('RankName1', ''), password))
+    RankScore1_val = convert_int(data.get('RankScore1', 0), password)
+    RankName2_off = builder.CreateString(encrypt_string(data.get('RankName2', ''), password))
+    RankScore2_val = convert_int(data.get('RankScore2', 0), password)
+    RankName3_off = builder.CreateString(encrypt_string(data.get('RankName3', ''), password))
+    RankScore3_val = convert_int(data.get('RankScore3', 0), password)
+    RankName4_off = builder.CreateString(encrypt_string(data.get('RankName4', ''), password))
+    RankScore4_val = convert_int(data.get('RankScore4', 0), password)
+    RankName5_off = builder.CreateString(encrypt_string(data.get('RankName5', ''), password))
+    RankScore5_val = convert_int(data.get('RankScore5', 0), password)
+    ExcelDB.PermanentMiniGameExcel.Start(builder)
+    ExcelDB.PermanentMiniGameExcel.AddEventContentGroupIdField(builder, EventContentGroupId_val)
+    ExcelDB.PermanentMiniGameExcel.AddOriginalEventContentIdField(builder, OriginalEventContentId_val)
+    ExcelDB.PermanentMiniGameExcel.AddPermanentEventContentIdField(builder, PermanentEventContentId_val)
+    ExcelDB.PermanentMiniGameExcel.AddEventContentTypeField(builder, EventContentType_val)
+    ExcelDB.PermanentMiniGameExcel.AddDisplayOrderField(builder, DisplayOrder_val)
+    ExcelDB.PermanentMiniGameExcel.AddScoreRewardGroupIdField(builder, ScoreRewardGroupId_val)
+    ExcelDB.PermanentMiniGameExcel.AddSessionCostCurrencyIconField(builder, SessionCostCurrencyIcon_off)
+    ExcelDB.PermanentMiniGameExcel.AddSessionCostLocalizeEtcIdField(builder, SessionCostLocalizeEtcId_val)
+    ExcelDB.PermanentMiniGameExcel.AddSessionCostIdField(builder, SessionCostId_val)
+    ExcelDB.PermanentMiniGameExcel.AddSessionCostAmountField(builder, SessionCostAmount_val)
+    ExcelDB.PermanentMiniGameExcel.AddMiniGameImageField(builder, MiniGameImage_off)
+    ExcelDB.PermanentMiniGameExcel.AddMiniGameEnterButtonImageField(builder, MiniGameEnterButtonImage_off)
+    ExcelDB.PermanentMiniGameExcel.AddLocalizeTitleField(builder, LocalizeTitle_val)
+    ExcelDB.PermanentMiniGameExcel.AddLocalizeDescField(builder, LocalizeDesc_val)
+    ExcelDB.PermanentMiniGameExcel.AddSpoilerConditionScenarioGroupIdField(builder, SpoilerConditionScenarioGroupId_val)
+    ExcelDB.PermanentMiniGameExcel.AddSpoilerPopupTitleField(builder, SpoilerPopupTitle_val)
+    ExcelDB.PermanentMiniGameExcel.AddSpoilerPopupDescriptionField(builder, SpoilerPopupDescription_val)
+    ExcelDB.PermanentMiniGameExcel.AddRankName1Field(builder, RankName1_off)
+    ExcelDB.PermanentMiniGameExcel.AddRankScore1Field(builder, RankScore1_val)
+    ExcelDB.PermanentMiniGameExcel.AddRankName2Field(builder, RankName2_off)
+    ExcelDB.PermanentMiniGameExcel.AddRankScore2Field(builder, RankScore2_val)
+    ExcelDB.PermanentMiniGameExcel.AddRankName3Field(builder, RankName3_off)
+    ExcelDB.PermanentMiniGameExcel.AddRankScore3Field(builder, RankScore3_val)
+    ExcelDB.PermanentMiniGameExcel.AddRankName4Field(builder, RankName4_off)
+    ExcelDB.PermanentMiniGameExcel.AddRankScore4Field(builder, RankScore4_val)
+    ExcelDB.PermanentMiniGameExcel.AddRankName5Field(builder, RankName5_off)
+    ExcelDB.PermanentMiniGameExcel.AddRankScore5Field(builder, RankScore5_val)
+    return ExcelDB.PermanentMiniGameExcel.End(builder)
+
+def pack_ExcelDB_PermanentMiniGameShootingScoreExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("PermanentMiniGameShootingScore") if encrypt else None
+    PermanentEventContentId_val = convert_int(data.get('PermanentEventContentId', 0), password)
+    DifficultyScoreNormal_val = convert_int(data.get('DifficultyScoreNormal', 0), password)
+    DifficultyScoreHard_val = convert_int(data.get('DifficultyScoreHard', 0), password)
+    DifficultyScoreFree_val = convert_int(data.get('DifficultyScoreFree', 0), password)
+    TimeMaxScore_val = convert_int(data.get('TimeMaxScore', 0), password)
+    PerSecMinusScore_val = convert_int(data.get('PerSecMinusScore', 0), password)
+    ExcelDB.PermanentMiniGameShootingScoreExcel.Start(builder)
+    ExcelDB.PermanentMiniGameShootingScoreExcel.AddPermanentEventContentIdField(builder, PermanentEventContentId_val)
+    ExcelDB.PermanentMiniGameShootingScoreExcel.AddDifficultyScoreNormalField(builder, DifficultyScoreNormal_val)
+    ExcelDB.PermanentMiniGameShootingScoreExcel.AddDifficultyScoreHardField(builder, DifficultyScoreHard_val)
+    ExcelDB.PermanentMiniGameShootingScoreExcel.AddDifficultyScoreFreeField(builder, DifficultyScoreFree_val)
+    ExcelDB.PermanentMiniGameShootingScoreExcel.AddTimeMaxScoreField(builder, TimeMaxScore_val)
+    ExcelDB.PermanentMiniGameShootingScoreExcel.AddPerSecMinusScoreField(builder, PerSecMinusScore_val)
+    return ExcelDB.PermanentMiniGameShootingScoreExcel.End(builder)
+
+def pack_ExcelDB_PermanentMinigameScoreRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("PermanentMinigameScoreReward") if encrypt else None
+    ScoreRewardGroupId_val = convert_int(data.get('ScoreRewardGroupId', 0), password)
+    Id_val = convert_int(data.get('Id', 0), password)
+    ScoreStart_val = convert_int(data.get('ScoreStart', 0), password)
+    ScoreEnd_val = convert_int(data.get('ScoreEnd', 0), password)
+    Tier_val = convert_int(data.get('Tier', 0), password)
+    RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
+    RewardParcelUniqueId_vec = 0
+    if 'RewardParcelUniqueId' in data:
+        RewardParcelUniqueId_items = data['RewardParcelUniqueId']
+        ExcelDB.PermanentMinigameScoreRewardExcel.StartRewardParcelUniqueIdFieldVector(builder, len(RewardParcelUniqueId_items))
+        for item in reversed(RewardParcelUniqueId_items):
+            builder.PrependInt32(convert_int(item, password))
+        RewardParcelUniqueId_vec = builder.EndVector()
+    RewardParcelAmount_vec = 0
+    if 'RewardParcelAmount' in data:
+        RewardParcelAmount_items = data['RewardParcelAmount']
+        ExcelDB.PermanentMinigameScoreRewardExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
+        for item in reversed(RewardParcelAmount_items):
+            builder.PrependInt32(convert_int(item, password))
+        RewardParcelAmount_vec = builder.EndVector()
+    ExcelDB.PermanentMinigameScoreRewardExcel.Start(builder)
+    ExcelDB.PermanentMinigameScoreRewardExcel.AddScoreRewardGroupIdField(builder, ScoreRewardGroupId_val)
+    ExcelDB.PermanentMinigameScoreRewardExcel.AddIdField(builder, Id_val)
+    ExcelDB.PermanentMinigameScoreRewardExcel.AddScoreStartField(builder, ScoreStart_val)
+    ExcelDB.PermanentMinigameScoreRewardExcel.AddScoreEndField(builder, ScoreEnd_val)
+    ExcelDB.PermanentMinigameScoreRewardExcel.AddTierField(builder, Tier_val)
+    ExcelDB.PermanentMinigameScoreRewardExcel.AddRewardParcelTypeField(builder, RewardParcelType_val)
+    ExcelDB.PermanentMinigameScoreRewardExcel.AddRewardParcelUniqueIdField(builder, RewardParcelUniqueId_vec)
+    ExcelDB.PermanentMinigameScoreRewardExcel.AddRewardParcelAmountField(builder, RewardParcelAmount_vec)
+    return ExcelDB.PermanentMinigameScoreRewardExcel.End(builder)
+
+def pack_ExcelDB_PermanentMiniGameTBGScoreExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("PermanentMiniGameTBGScore") if encrypt else None
+    PermanentEventContentId_val = convert_int(data.get('PermanentEventContentId', 0), password)
+    AreaClearScore_val = convert_int(data.get('AreaClearScore', 0), password)
+    EncounterScore_val = convert_int(data.get('EncounterScore', 0), password)
+    HiddenBonus_val = convert_int(data.get('HiddenBonus', 0), password)
+    ExcelDB.PermanentMiniGameTBGScoreExcel.Start(builder)
+    ExcelDB.PermanentMiniGameTBGScoreExcel.AddPermanentEventContentIdField(builder, PermanentEventContentId_val)
+    ExcelDB.PermanentMiniGameTBGScoreExcel.AddAreaClearScoreField(builder, AreaClearScore_val)
+    ExcelDB.PermanentMiniGameTBGScoreExcel.AddEncounterScoreField(builder, EncounterScore_val)
+    ExcelDB.PermanentMiniGameTBGScoreExcel.AddHiddenBonusField(builder, HiddenBonus_val)
+    return ExcelDB.PermanentMiniGameTBGScoreExcel.End(builder)
+
 def pack_ExcelDB_PermanentRaidManageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("PermanentRaidManage") if encrypt else None
     Type_val = convert_int(data.get('Type', 0), password)
@@ -15695,9 +15928,6 @@ def pack_ExcelDB_PresetCharacterGroupExcel(builder: flatbuffers.Builder, data: d
         for item in reversed(EngraveSpecialNodeIndices_items):
             builder.PrependInt32(convert_int(item, password))
         EngraveSpecialNodeIndices_vec = builder.EndVector()
-    EngraveLevelEgo_val = convert_int(data.get('EngraveLevelEgo', 0), password)
-    EngraveLevelConscious_val = convert_int(data.get('EngraveLevelConscious', 0), password)
-    EngraveLevelUnconscious_val = convert_int(data.get('EngraveLevelUnconscious', 0), password)
     ExcelDB.PresetCharacterGroupExcel.Start(builder)
     ExcelDB.PresetCharacterGroupExcel.AddPresetCharacterGroupIdField(builder, PresetCharacterGroupId_val)
     ExcelDB.PresetCharacterGroupExcel.AddGetPresetTypeField(builder, GetPresetType_off)
@@ -15734,9 +15964,6 @@ def pack_ExcelDB_PresetCharacterGroupExcel(builder: flatbuffers.Builder, data: d
     ExcelDB.PresetCharacterGroupExcel.AddPotentialLevel03Field(builder, PotentialLevel03_val)
     ExcelDB.PresetCharacterGroupExcel.AddEngraveNormalNodeIndexField(builder, EngraveNormalNodeIndex_val)
     ExcelDB.PresetCharacterGroupExcel.AddEngraveSpecialNodeIndicesField(builder, EngraveSpecialNodeIndices_vec)
-    ExcelDB.PresetCharacterGroupExcel.AddEngraveLevelEgoField(builder, EngraveLevelEgo_val)
-    ExcelDB.PresetCharacterGroupExcel.AddEngraveLevelConsciousField(builder, EngraveLevelConscious_val)
-    ExcelDB.PresetCharacterGroupExcel.AddEngraveLevelUnconsciousField(builder, EngraveLevelUnconscious_val)
     return ExcelDB.PresetCharacterGroupExcel.End(builder)
 
 def pack_ExcelDB_PresetCharacterGroupSettingExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
@@ -16585,6 +16812,76 @@ def pack_ExcelDB_RecipeSelectionGroupExcel(builder: flatbuffers.Builder, data: d
     ExcelDB.RecipeSelectionGroupExcel.AddResultAmountMinField(builder, ResultAmountMin_val)
     ExcelDB.RecipeSelectionGroupExcel.AddResultAmountMaxField(builder, ResultAmountMax_val)
     return ExcelDB.RecipeSelectionGroupExcel.End(builder)
+
+def pack_ExcelDB_SNSInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("SNSInfo") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    OpenScenarioModeId_val = convert_int(data.get('OpenScenarioModeId', 0), password)
+    CloseScenarioModeId_val = convert_int(data.get('CloseScenarioModeId', 0), password)
+    OpenTitleLocalizeKey_val = convert_uint(data.get('OpenTitleLocalizeKey', 0), password)
+    CloseTitleLocalizeKey_val = convert_uint(data.get('CloseTitleLocalizeKey', 0), password)
+    OpenDescLocalizeKey_val = convert_uint(data.get('OpenDescLocalizeKey', 0), password)
+    CloseDescLocalizeKey_val = convert_uint(data.get('CloseDescLocalizeKey', 0), password)
+    ExcelDB.SNSInfoExcel.Start(builder)
+    ExcelDB.SNSInfoExcel.AddIdField(builder, Id_val)
+    ExcelDB.SNSInfoExcel.AddOpenScenarioModeIdField(builder, OpenScenarioModeId_val)
+    ExcelDB.SNSInfoExcel.AddCloseScenarioModeIdField(builder, CloseScenarioModeId_val)
+    ExcelDB.SNSInfoExcel.AddOpenTitleLocalizeKeyField(builder, OpenTitleLocalizeKey_val)
+    ExcelDB.SNSInfoExcel.AddCloseTitleLocalizeKeyField(builder, CloseTitleLocalizeKey_val)
+    ExcelDB.SNSInfoExcel.AddOpenDescLocalizeKeyField(builder, OpenDescLocalizeKey_val)
+    ExcelDB.SNSInfoExcel.AddCloseDescLocalizeKeyField(builder, CloseDescLocalizeKey_val)
+    return ExcelDB.SNSInfoExcel.End(builder)
+
+def pack_ExcelDB_SNSPostExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("SNSPost") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    SNSInfoId_val = convert_int(data.get('SNSInfoId', 0), password)
+    MasterPostId_val = convert_int(data.get('MasterPostId', 0), password)
+    RepostSNSProfileId_val = convert_int(data.get('RepostSNSProfileId', 0), password)
+    SNSProfileId_val = convert_int(data.get('SNSProfileId', 0), password)
+    PostTextLocalizeKey_val = convert_uint(data.get('PostTextLocalizeKey', 0), password)
+    PostImagePath_vec = 0
+    if 'PostImagePath' in data:
+        PostImagePath_items = data['PostImagePath']
+        PostImagePath_offsets = [builder.CreateString(encrypt_string(item, password)) for item in PostImagePath_items]
+        ExcelDB.SNSPostExcel.StartPostImagePathFieldVector(builder, len(PostImagePath_offsets))
+        for offset in reversed(PostImagePath_offsets):
+            builder.PrependUOffsetTRelative(offset)
+        PostImagePath_vec = builder.EndVector()
+    RepostMinNum_val = convert_int(data.get('RepostMinNum', 0), password)
+    RepostMaxNum_val = convert_int(data.get('RepostMaxNum', 0), password)
+    FavorMinNum_val = convert_int(data.get('FavorMinNum', 0), password)
+    FavorMaxNum_val = convert_int(data.get('FavorMaxNum', 0), password)
+    ExcelDB.SNSPostExcel.Start(builder)
+    ExcelDB.SNSPostExcel.AddIdField(builder, Id_val)
+    ExcelDB.SNSPostExcel.AddSNSInfoIdField(builder, SNSInfoId_val)
+    ExcelDB.SNSPostExcel.AddMasterPostIdField(builder, MasterPostId_val)
+    ExcelDB.SNSPostExcel.AddRepostSNSProfileIdField(builder, RepostSNSProfileId_val)
+    ExcelDB.SNSPostExcel.AddSNSProfileIdField(builder, SNSProfileId_val)
+    ExcelDB.SNSPostExcel.AddPostTextLocalizeKeyField(builder, PostTextLocalizeKey_val)
+    ExcelDB.SNSPostExcel.AddPostImagePathField(builder, PostImagePath_vec)
+    ExcelDB.SNSPostExcel.AddRepostMinNumField(builder, RepostMinNum_val)
+    ExcelDB.SNSPostExcel.AddRepostMaxNumField(builder, RepostMaxNum_val)
+    ExcelDB.SNSPostExcel.AddFavorMinNumField(builder, FavorMinNum_val)
+    ExcelDB.SNSPostExcel.AddFavorMaxNumField(builder, FavorMaxNum_val)
+    return ExcelDB.SNSPostExcel.End(builder)
+
+def pack_ExcelDB_SNSProfileExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("SNSProfile") if encrypt else None
+    Id_val = convert_int(data.get('Id', 0), password)
+    DevName_off = builder.CreateString(encrypt_string(data.get('DevName', ''), password))
+    ProfileImagePath_off = builder.CreateString(encrypt_string(data.get('ProfileImagePath', ''), password))
+    NameLocalizeKey_val = convert_uint(data.get('NameLocalizeKey', 0), password)
+    IdLocalizeKey_val = convert_uint(data.get('IdLocalizeKey', 0), password)
+    MarkIconVisible_val = data.get('MarkIconVisible', 0)
+    ExcelDB.SNSProfileExcel.Start(builder)
+    ExcelDB.SNSProfileExcel.AddIdField(builder, Id_val)
+    ExcelDB.SNSProfileExcel.AddDevNameField(builder, DevName_off)
+    ExcelDB.SNSProfileExcel.AddProfileImagePathField(builder, ProfileImagePath_off)
+    ExcelDB.SNSProfileExcel.AddNameLocalizeKeyField(builder, NameLocalizeKey_val)
+    ExcelDB.SNSProfileExcel.AddIdLocalizeKeyField(builder, IdLocalizeKey_val)
+    ExcelDB.SNSProfileExcel.AddMarkIconVisibleField(builder, MarkIconVisible_val)
+    return ExcelDB.SNSProfileExcel.End(builder)
 
 def pack_ExcelDB_ScenarioBGEffectExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ScenarioBGEffect") if encrypt else None
@@ -17813,6 +18110,7 @@ def pack_ExcelDB_ShopRefreshExcel(builder: flatbuffers.Builder, data: dict, encr
     CategoryType_val = encrypt_float(data.get('CategoryType', 0), password)
     RefreshGroup_val = convert_int(data.get('RefreshGroup', 0), password)
     Prob_val = convert_int(data.get('Prob', 0), password)
+    DiscountRatio_val = convert_int(data.get('DiscountRatio', 0), password)
     BuyReportEventName_off = builder.CreateString(encrypt_string(data.get('BuyReportEventName', ''), password))
     ProductUpdateTime_off = builder.CreateString(encrypt_string(data.get('ProductUpdateTime', ''), password))
     DisplayTag_val = convert_int(data.get('DisplayTag', 0), password)
@@ -17829,6 +18127,7 @@ def pack_ExcelDB_ShopRefreshExcel(builder: flatbuffers.Builder, data: dict, encr
     ExcelDB.ShopRefreshExcel.AddCategoryTypeField(builder, CategoryType_val)
     ExcelDB.ShopRefreshExcel.AddRefreshGroupField(builder, RefreshGroup_val)
     ExcelDB.ShopRefreshExcel.AddProbField(builder, Prob_val)
+    ExcelDB.ShopRefreshExcel.AddDiscountRatioField(builder, DiscountRatio_val)
     ExcelDB.ShopRefreshExcel.AddBuyReportEventNameField(builder, BuyReportEventName_off)
     ExcelDB.ShopRefreshExcel.AddProductUpdateTimeField(builder, ProductUpdateTime_off)
     ExcelDB.ShopRefreshExcel.AddDisplayTagField(builder, DisplayTag_val)
@@ -17966,76 +18265,6 @@ def pack_ExcelDB_SkillSelectExTooltipExcel(builder: flatbuffers.Builder, data: d
     ExcelDB.SkillSelectExTooltipExcel.AddSelectableExSkillGroupIdField(builder, SelectableExSkillGroupId_off)
     ExcelDB.SkillSelectExTooltipExcel.AddSkillUseConditionLocalizeIdField(builder, SkillUseConditionLocalizeId_off)
     return ExcelDB.SkillSelectExTooltipExcel.End(builder)
-
-def pack_ExcelDB_SNSInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("SNSInfo") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    OpenScenarioModeId_val = convert_int(data.get('OpenScenarioModeId', 0), password)
-    CloseScenarioModeId_val = convert_int(data.get('CloseScenarioModeId', 0), password)
-    OpenTitleLocalizeKey_val = convert_uint(data.get('OpenTitleLocalizeKey', 0), password)
-    CloseTitleLocalizeKey_val = convert_uint(data.get('CloseTitleLocalizeKey', 0), password)
-    OpenDescLocalizeKey_val = convert_uint(data.get('OpenDescLocalizeKey', 0), password)
-    CloseDescLocalizeKey_val = convert_uint(data.get('CloseDescLocalizeKey', 0), password)
-    ExcelDB.SNSInfoExcel.Start(builder)
-    ExcelDB.SNSInfoExcel.AddIdField(builder, Id_val)
-    ExcelDB.SNSInfoExcel.AddOpenScenarioModeIdField(builder, OpenScenarioModeId_val)
-    ExcelDB.SNSInfoExcel.AddCloseScenarioModeIdField(builder, CloseScenarioModeId_val)
-    ExcelDB.SNSInfoExcel.AddOpenTitleLocalizeKeyField(builder, OpenTitleLocalizeKey_val)
-    ExcelDB.SNSInfoExcel.AddCloseTitleLocalizeKeyField(builder, CloseTitleLocalizeKey_val)
-    ExcelDB.SNSInfoExcel.AddOpenDescLocalizeKeyField(builder, OpenDescLocalizeKey_val)
-    ExcelDB.SNSInfoExcel.AddCloseDescLocalizeKeyField(builder, CloseDescLocalizeKey_val)
-    return ExcelDB.SNSInfoExcel.End(builder)
-
-def pack_ExcelDB_SNSPostExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("SNSPost") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    SNSInfoId_val = convert_int(data.get('SNSInfoId', 0), password)
-    MasterPostId_val = convert_int(data.get('MasterPostId', 0), password)
-    RepostSNSProfileId_val = convert_int(data.get('RepostSNSProfileId', 0), password)
-    SNSProfileId_val = convert_int(data.get('SNSProfileId', 0), password)
-    PostTextLocalizeKey_val = convert_uint(data.get('PostTextLocalizeKey', 0), password)
-    PostImagePath_vec = 0
-    if 'PostImagePath' in data:
-        PostImagePath_items = data['PostImagePath']
-        PostImagePath_offsets = [builder.CreateString(encrypt_string(item, password)) for item in PostImagePath_items]
-        ExcelDB.SNSPostExcel.StartPostImagePathFieldVector(builder, len(PostImagePath_offsets))
-        for offset in reversed(PostImagePath_offsets):
-            builder.PrependUOffsetTRelative(offset)
-        PostImagePath_vec = builder.EndVector()
-    RepostMinNum_val = convert_int(data.get('RepostMinNum', 0), password)
-    RepostMaxNum_val = convert_int(data.get('RepostMaxNum', 0), password)
-    FavorMinNum_val = convert_int(data.get('FavorMinNum', 0), password)
-    FavorMaxNum_val = convert_int(data.get('FavorMaxNum', 0), password)
-    ExcelDB.SNSPostExcel.Start(builder)
-    ExcelDB.SNSPostExcel.AddIdField(builder, Id_val)
-    ExcelDB.SNSPostExcel.AddSNSInfoIdField(builder, SNSInfoId_val)
-    ExcelDB.SNSPostExcel.AddMasterPostIdField(builder, MasterPostId_val)
-    ExcelDB.SNSPostExcel.AddRepostSNSProfileIdField(builder, RepostSNSProfileId_val)
-    ExcelDB.SNSPostExcel.AddSNSProfileIdField(builder, SNSProfileId_val)
-    ExcelDB.SNSPostExcel.AddPostTextLocalizeKeyField(builder, PostTextLocalizeKey_val)
-    ExcelDB.SNSPostExcel.AddPostImagePathField(builder, PostImagePath_vec)
-    ExcelDB.SNSPostExcel.AddRepostMinNumField(builder, RepostMinNum_val)
-    ExcelDB.SNSPostExcel.AddRepostMaxNumField(builder, RepostMaxNum_val)
-    ExcelDB.SNSPostExcel.AddFavorMinNumField(builder, FavorMinNum_val)
-    ExcelDB.SNSPostExcel.AddFavorMaxNumField(builder, FavorMaxNum_val)
-    return ExcelDB.SNSPostExcel.End(builder)
-
-def pack_ExcelDB_SNSProfileExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("SNSProfile") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    DevName_off = builder.CreateString(encrypt_string(data.get('DevName', ''), password))
-    ProfileImagePath_off = builder.CreateString(encrypt_string(data.get('ProfileImagePath', ''), password))
-    NameLocalizeKey_val = convert_uint(data.get('NameLocalizeKey', 0), password)
-    IdLocalizeKey_val = convert_uint(data.get('IdLocalizeKey', 0), password)
-    MarkIconVisible_val = data.get('MarkIconVisible', 0)
-    ExcelDB.SNSProfileExcel.Start(builder)
-    ExcelDB.SNSProfileExcel.AddIdField(builder, Id_val)
-    ExcelDB.SNSProfileExcel.AddDevNameField(builder, DevName_off)
-    ExcelDB.SNSProfileExcel.AddProfileImagePathField(builder, ProfileImagePath_off)
-    ExcelDB.SNSProfileExcel.AddNameLocalizeKeyField(builder, NameLocalizeKey_val)
-    ExcelDB.SNSProfileExcel.AddIdLocalizeKeyField(builder, IdLocalizeKey_val)
-    ExcelDB.SNSProfileExcel.AddMarkIconVisibleField(builder, MarkIconVisible_val)
-    return ExcelDB.SNSProfileExcel.End(builder)
 
 def pack_ExcelDB_SoundUIExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("SoundUI") if encrypt else None
@@ -18310,6 +18539,26 @@ def pack_ExcelDB_SystemAssistSettingExcel(builder: flatbuffers.Builder, data: di
     ExcelDB.SystemAssistSettingExcel.AddCharacterIdField(builder, CharacterId_vec)
     return ExcelDB.SystemAssistSettingExcel.End(builder)
 
+def pack_ExcelDB_TacticEntityEffectFilterExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("TacticEntityEffectFilter") if encrypt else None
+    TargetEffectName_off = builder.CreateString(encrypt_string(data.get('TargetEffectName', ''), password))
+    ShowEffectToVehicle_val = data.get('ShowEffectToVehicle', 0)
+    ShowEffectToBoss_val = data.get('ShowEffectToBoss', 0)
+    ExcelDB.TacticEntityEffectFilterExcel.Start(builder)
+    ExcelDB.TacticEntityEffectFilterExcel.AddTargetEffectNameField(builder, TargetEffectName_off)
+    ExcelDB.TacticEntityEffectFilterExcel.AddShowEffectToVehicleField(builder, ShowEffectToVehicle_val)
+    ExcelDB.TacticEntityEffectFilterExcel.AddShowEffectToBossField(builder, ShowEffectToBoss_val)
+    return ExcelDB.TacticEntityEffectFilterExcel.End(builder)
+
+def pack_ExcelDB_TacticSkipExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("TacticSkip") if encrypt else None
+    LevelDiff_val = convert_int(data.get('LevelDiff', 0), password)
+    HPResult_val = convert_int(data.get('HPResult', 0), password)
+    ExcelDB.TacticSkipExcel.Start(builder)
+    ExcelDB.TacticSkipExcel.AddLevelDiffField(builder, LevelDiff_val)
+    ExcelDB.TacticSkipExcel.AddHPResultField(builder, HPResult_val)
+    return ExcelDB.TacticSkipExcel.End(builder)
+
 def pack_ExcelDB_TacticalRelayCharacterBanExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("TacticalRelayCharacterBan") if encrypt else None
     SeasonGroupId_val = convert_int(data.get('SeasonGroupId', 0), password)
@@ -18523,26 +18772,6 @@ def pack_ExcelDB_TacticalSupportSystemExcel(builder: flatbuffers.Builder, data: 
     ExcelDB.TacticalSupportSystemExcel.AddRetreatFrameField(builder, RetreatFrame_val)
     ExcelDB.TacticalSupportSystemExcel.AddDestroyFrameField(builder, DestroyFrame_val)
     return ExcelDB.TacticalSupportSystemExcel.End(builder)
-
-def pack_ExcelDB_TacticEntityEffectFilterExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("TacticEntityEffectFilter") if encrypt else None
-    TargetEffectName_off = builder.CreateString(encrypt_string(data.get('TargetEffectName', ''), password))
-    ShowEffectToVehicle_val = data.get('ShowEffectToVehicle', 0)
-    ShowEffectToBoss_val = data.get('ShowEffectToBoss', 0)
-    ExcelDB.TacticEntityEffectFilterExcel.Start(builder)
-    ExcelDB.TacticEntityEffectFilterExcel.AddTargetEffectNameField(builder, TargetEffectName_off)
-    ExcelDB.TacticEntityEffectFilterExcel.AddShowEffectToVehicleField(builder, ShowEffectToVehicle_val)
-    ExcelDB.TacticEntityEffectFilterExcel.AddShowEffectToBossField(builder, ShowEffectToBoss_val)
-    return ExcelDB.TacticEntityEffectFilterExcel.End(builder)
-
-def pack_ExcelDB_TacticSkipExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
-    password = create_key("TacticSkip") if encrypt else None
-    LevelDiff_val = convert_int(data.get('LevelDiff', 0), password)
-    HPResult_val = convert_int(data.get('HPResult', 0), password)
-    ExcelDB.TacticSkipExcel.Start(builder)
-    ExcelDB.TacticSkipExcel.AddLevelDiffField(builder, LevelDiff_val)
-    ExcelDB.TacticSkipExcel.AddHPResultField(builder, HPResult_val)
-    return ExcelDB.TacticSkipExcel.End(builder)
 
 def pack_ExcelDB_TerrainAdaptationFactorExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("TerrainAdaptationFactor") if encrypt else None
@@ -18976,6 +19205,87 @@ def pack_ExcelDB_VoiceLogicEffectExcel(builder: flatbuffers.Builder, data: dict,
     ExcelDB.VoiceLogicEffectExcel.AddVoiceHashField(builder, VoiceHash_vec)
     ExcelDB.VoiceLogicEffectExcel.AddVoiceIdField(builder, VoiceId_val)
     return ExcelDB.VoiceLogicEffectExcel.End(builder)
+
+def pack_ExcelDB_VoiceMailContentExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("VoiceMailContent") if encrypt else None
+    VoiceMailContentId_val = convert_int(data.get('VoiceMailContentId', 0), password)
+    VoiceMailId_val = convert_int(data.get('VoiceMailId', 0), password)
+    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    LocalizeKR_off = builder.CreateString(encrypt_string(data.get('LocalizeKR', ''), password))
+    LocalizeJP_off = builder.CreateString(encrypt_string(data.get('LocalizeJP', ''), password))
+    VoiceId_off = builder.CreateString(encrypt_string(data.get('VoiceId', ''), password))
+    ExcelDB.VoiceMailContentExcel.Start(builder)
+    ExcelDB.VoiceMailContentExcel.AddVoiceMailContentIdField(builder, VoiceMailContentId_val)
+    ExcelDB.VoiceMailContentExcel.AddVoiceMailIdField(builder, VoiceMailId_val)
+    ExcelDB.VoiceMailContentExcel.AddGroupIdField(builder, GroupId_val)
+    ExcelDB.VoiceMailContentExcel.AddLocalizeKRField(builder, LocalizeKR_off)
+    ExcelDB.VoiceMailContentExcel.AddLocalizeJPField(builder, LocalizeJP_off)
+    ExcelDB.VoiceMailContentExcel.AddVoiceIdField(builder, VoiceId_off)
+    return ExcelDB.VoiceMailContentExcel.End(builder)
+
+def pack_ExcelDB_VoiceMailContentRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("VoiceMailContentReward") if encrypt else None
+    VoiceMailRewardId_val = convert_int(data.get('VoiceMailRewardId', 0), password)
+    RewardParcelType_vec = 0
+    if 'RewardParcelType' in data:
+        RewardParcelType_items = data['RewardParcelType']
+        ExcelDB.VoiceMailContentRewardExcel.StartRewardParcelTypeFieldVector(builder, len(RewardParcelType_items))
+        for item in reversed(RewardParcelType_items):
+            builder.PrependInt32(convert_int(item, password))
+        RewardParcelType_vec = builder.EndVector()
+    RewardParcelId_vec = 0
+    if 'RewardParcelId' in data:
+        RewardParcelId_items = data['RewardParcelId']
+        ExcelDB.VoiceMailContentRewardExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
+        for item in reversed(RewardParcelId_items):
+            builder.PrependInt32(convert_int(item, password))
+        RewardParcelId_vec = builder.EndVector()
+    RewardParcelAmount_vec = 0
+    if 'RewardParcelAmount' in data:
+        RewardParcelAmount_items = data['RewardParcelAmount']
+        ExcelDB.VoiceMailContentRewardExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
+        for item in reversed(RewardParcelAmount_items):
+            builder.PrependInt32(convert_int(item, password))
+        RewardParcelAmount_vec = builder.EndVector()
+    ExcelDB.VoiceMailContentRewardExcel.Start(builder)
+    ExcelDB.VoiceMailContentRewardExcel.AddVoiceMailRewardIdField(builder, VoiceMailRewardId_val)
+    ExcelDB.VoiceMailContentRewardExcel.AddRewardParcelTypeField(builder, RewardParcelType_vec)
+    ExcelDB.VoiceMailContentRewardExcel.AddRewardParcelIdField(builder, RewardParcelId_vec)
+    ExcelDB.VoiceMailContentRewardExcel.AddRewardParcelAmountField(builder, RewardParcelAmount_vec)
+    return ExcelDB.VoiceMailContentRewardExcel.End(builder)
+
+def pack_ExcelDB_VoiceMailExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("VoiceMail") if encrypt else None
+    VoiceMailId_val = convert_int(data.get('VoiceMailId', 0), password)
+    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    VoiceMailType_val = convert_int(data.get('VoiceMailType', 0), password)
+    UnlockFavorLevel_val = convert_int(data.get('UnlockFavorLevel', 0), password)
+    PreConditionVoiceMailId_vec = 0
+    if 'PreConditionVoiceMailId' in data:
+        PreConditionVoiceMailId_items = data['PreConditionVoiceMailId']
+        ExcelDB.VoiceMailExcel.StartPreConditionVoiceMailIdFieldVector(builder, len(PreConditionVoiceMailId_items))
+        for item in reversed(PreConditionVoiceMailId_items):
+            builder.PrependInt32(convert_int(item, password))
+        PreConditionVoiceMailId_vec = builder.EndVector()
+    VoiceMailRewardId_val = convert_int(data.get('VoiceMailRewardId', 0), password)
+    GroupDuration_val = convert_int(data.get('GroupDuration', 0), password)
+    GroupVolumes_vec = 0
+    if 'GroupVolumes' in data:
+        GroupVolumes_items = data['GroupVolumes']
+        ExcelDB.VoiceMailExcel.StartGroupVolumesFieldVector(builder, len(GroupVolumes_items))
+        for item in reversed(GroupVolumes_items):
+            builder.PrependInt32(convert_int(item, password))
+        GroupVolumes_vec = builder.EndVector()
+    ExcelDB.VoiceMailExcel.Start(builder)
+    ExcelDB.VoiceMailExcel.AddVoiceMailIdField(builder, VoiceMailId_val)
+    ExcelDB.VoiceMailExcel.AddCharacterIdField(builder, CharacterId_val)
+    ExcelDB.VoiceMailExcel.AddVoiceMailTypeField(builder, VoiceMailType_val)
+    ExcelDB.VoiceMailExcel.AddUnlockFavorLevelField(builder, UnlockFavorLevel_val)
+    ExcelDB.VoiceMailExcel.AddPreConditionVoiceMailIdField(builder, PreConditionVoiceMailId_vec)
+    ExcelDB.VoiceMailExcel.AddVoiceMailRewardIdField(builder, VoiceMailRewardId_val)
+    ExcelDB.VoiceMailExcel.AddGroupDurationField(builder, GroupDuration_val)
+    ExcelDB.VoiceMailExcel.AddGroupVolumesField(builder, GroupVolumes_vec)
+    return ExcelDB.VoiceMailExcel.End(builder)
 
 def pack_ExcelDB_VoiceRoomExceptionExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("VoiceRoomException") if encrypt else None
@@ -19846,6 +20156,26 @@ def pack_Excel_ConstKeyMappingExcelTable(builder: flatbuffers.Builder, dump_list
     Excel.ConstKeyMappingExcelTable.AddDataList(builder, data_list)
     return Excel.ConstKeyMappingExcelTable.End(builder)
 
+def pack_Excel_ConstMiniGameShootingExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_Excel_ConstMiniGameShootingExcel(builder, record, encrypt) for record in dump_list]
+    Excel.ConstMiniGameShootingExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    Excel.ConstMiniGameShootingExcelTable.Start(builder)
+    Excel.ConstMiniGameShootingExcelTable.AddDataList(builder, data_list)
+    return Excel.ConstMiniGameShootingExcelTable.End(builder)
+
+def pack_Excel_ConstMiniGameTankExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_Excel_ConstMiniGameTankExcel(builder, record, encrypt) for record in dump_list]
+    Excel.ConstMiniGameTankExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    Excel.ConstMiniGameTankExcelTable.Start(builder)
+    Excel.ConstMiniGameTankExcelTable.AddDataList(builder, data_list)
+    return Excel.ConstMiniGameTankExcelTable.End(builder)
+
 def pack_Excel_ConstMinigameCCGExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_Excel_ConstMinigameCCGExcel(builder, record, encrypt) for record in dump_list]
     Excel.ConstMinigameCCGExcelTable.StartDataListVector(builder, len(offsets))
@@ -19875,26 +20205,6 @@ def pack_Excel_ConstMinigameRoadPuzzleExcelTable(builder: flatbuffers.Builder, d
     Excel.ConstMinigameRoadPuzzleExcelTable.Start(builder)
     Excel.ConstMinigameRoadPuzzleExcelTable.AddDataList(builder, data_list)
     return Excel.ConstMinigameRoadPuzzleExcelTable.End(builder)
-
-def pack_Excel_ConstMiniGameShootingExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_Excel_ConstMiniGameShootingExcel(builder, record, encrypt) for record in dump_list]
-    Excel.ConstMiniGameShootingExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    Excel.ConstMiniGameShootingExcelTable.Start(builder)
-    Excel.ConstMiniGameShootingExcelTable.AddDataList(builder, data_list)
-    return Excel.ConstMiniGameShootingExcelTable.End(builder)
-
-def pack_Excel_ConstMiniGameTankExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_Excel_ConstMiniGameTankExcel(builder, record, encrypt) for record in dump_list]
-    Excel.ConstMiniGameTankExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    Excel.ConstMiniGameTankExcelTable.Start(builder)
-    Excel.ConstMiniGameTankExcelTable.AddDataList(builder, data_list)
-    return Excel.ConstMiniGameTankExcelTable.End(builder)
 
 def pack_Excel_ConstMinigameTBGExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_Excel_ConstMinigameTBGExcel(builder, record, encrypt) for record in dump_list]
@@ -20246,16 +20556,6 @@ def pack_Excel_LimitedStageSeasonExcelTable(builder: flatbuffers.Builder, dump_l
     Excel.LimitedStageSeasonExcelTable.AddDataList(builder, data_list)
     return Excel.LimitedStageSeasonExcelTable.End(builder)
 
-def pack_Excel_LocalizeCCGExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_Excel_LocalizeCCGExcel(builder, record, encrypt) for record in dump_list]
-    Excel.LocalizeCCGExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    Excel.LocalizeCCGExcelTable.Start(builder)
-    Excel.LocalizeCCGExcelTable.AddDataList(builder, data_list)
-    return Excel.LocalizeCCGExcelTable.End(builder)
-
 def pack_Excel_LocalizeFieldExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_Excel_LocalizeFieldExcel(builder, record, encrypt) for record in dump_list]
     Excel.LocalizeFieldExcelTable.StartDataListVector(builder, len(offsets))
@@ -20475,6 +20775,16 @@ def pack_Excel_WeekDungeonFindGiftRewardExcelTable(builder: flatbuffers.Builder,
     Excel.WeekDungeonFindGiftRewardExcelTable.Start(builder)
     Excel.WeekDungeonFindGiftRewardExcelTable.AddDataList(builder, data_list)
     return Excel.WeekDungeonFindGiftRewardExcelTable.End(builder)
+
+def pack_Excel_LocalizeCCGExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_Excel_LocalizeCCGExcel(builder, record, encrypt) for record in dump_list]
+    Excel.LocalizeCCGExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    Excel.LocalizeCCGExcelTable.Start(builder)
+    Excel.LocalizeCCGExcelTable.AddDataList(builder, data_list)
+    return Excel.LocalizeCCGExcelTable.End(builder)
 
 def pack_ExcelDB_AcademyFavorScheduleExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_AcademyFavorScheduleExcel(builder, record, encrypt) for record in dump_list]
@@ -20716,6 +21026,36 @@ def pack_ExcelDB_AudioAnimatorExcelTable(builder: flatbuffers.Builder, dump_list
     ExcelDB.AudioAnimatorExcelTable.AddDataList(builder, data_list)
     return ExcelDB.AudioAnimatorExcelTable.End(builder)
 
+def pack_ExcelDB_BGMExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_BGMExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.BGMExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.BGMExcelTable.Start(builder)
+    ExcelDB.BGMExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.BGMExcelTable.End(builder)
+
+def pack_ExcelDB_BGMRaidExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_BGMRaidExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.BGMRaidExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.BGMRaidExcelTable.Start(builder)
+    ExcelDB.BGMRaidExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.BGMRaidExcelTable.End(builder)
+
+def pack_ExcelDB_BGMUIExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_BGMUIExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.BGMUIExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.BGMUIExcelTable.Start(builder)
+    ExcelDB.BGMUIExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.BGMUIExcelTable.End(builder)
+
 def pack_ExcelDB_BattleLevelFactorExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_BattleLevelFactorExcel(builder, record, encrypt) for record in dump_list]
     ExcelDB.BattleLevelFactorExcelTable.StartDataListVector(builder, len(offsets))
@@ -20785,36 +21125,6 @@ def pack_ExcelDB_BattlePassRewardExcelTable(builder: flatbuffers.Builder, dump_l
     ExcelDB.BattlePassRewardExcelTable.Start(builder)
     ExcelDB.BattlePassRewardExcelTable.AddDataList(builder, data_list)
     return ExcelDB.BattlePassRewardExcelTable.End(builder)
-
-def pack_ExcelDB_BGMExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_BGMExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.BGMExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.BGMExcelTable.Start(builder)
-    ExcelDB.BGMExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.BGMExcelTable.End(builder)
-
-def pack_ExcelDB_BGMRaidExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_BGMRaidExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.BGMRaidExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.BGMRaidExcelTable.Start(builder)
-    ExcelDB.BGMRaidExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.BGMRaidExcelTable.End(builder)
-
-def pack_ExcelDB_BGMUIExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_BGMUIExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.BGMUIExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.BGMUIExcelTable.Start(builder)
-    ExcelDB.BGMUIExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.BGMUIExcelTable.End(builder)
 
 def pack_ExcelDB_BossExternalBTExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_BossExternalBTExcel(builder, record, encrypt) for record in dump_list]
@@ -20946,6 +21256,16 @@ def pack_ExcelDB_CampaignUnitExcelTable(builder: flatbuffers.Builder, dump_list:
     ExcelDB.CampaignUnitExcelTable.AddDataList(builder, data_list)
     return ExcelDB.CampaignUnitExcelTable.End(builder)
 
+def pack_ExcelDB_CharacterAIExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_CharacterAIExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.CharacterAIExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.CharacterAIExcelTable.Start(builder)
+    ExcelDB.CharacterAIExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.CharacterAIExcelTable.End(builder)
+
 def pack_ExcelDB_CharacterAcademyTagsExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_CharacterAcademyTagsExcel(builder, record, encrypt) for record in dump_list]
     ExcelDB.CharacterAcademyTagsExcelTable.StartDataListVector(builder, len(offsets))
@@ -21005,16 +21325,6 @@ def pack_ExcelDB_CharacterAdaptationStepGrowthExcelTable(builder: flatbuffers.Bu
     ExcelDB.CharacterAdaptationStepGrowthExcelTable.Start(builder)
     ExcelDB.CharacterAdaptationStepGrowthExcelTable.AddDataList(builder, data_list)
     return ExcelDB.CharacterAdaptationStepGrowthExcelTable.End(builder)
-
-def pack_ExcelDB_CharacterAIExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_CharacterAIExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.CharacterAIExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.CharacterAIExcelTable.Start(builder)
-    ExcelDB.CharacterAIExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.CharacterAIExcelTable.End(builder)
 
 def pack_ExcelDB_CharacterCalculationLimitExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_CharacterCalculationLimitExcel(builder, record, encrypt) for record in dump_list]
@@ -21136,16 +21446,6 @@ def pack_ExcelDB_CharacterIllustCoordinateExcelTable(builder: flatbuffers.Builde
     ExcelDB.CharacterIllustCoordinateExcelTable.AddDataList(builder, data_list)
     return ExcelDB.CharacterIllustCoordinateExcelTable.End(builder)
 
-def pack_ExcelDB_CharacterLeveladjustmentExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_CharacterLeveladjustmentExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.CharacterLeveladjustmentExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.CharacterLeveladjustmentExcelTable.Start(builder)
-    ExcelDB.CharacterLeveladjustmentExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.CharacterLeveladjustmentExcelTable.End(builder)
-
 def pack_ExcelDB_CharacterLevelExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_CharacterLevelExcel(builder, record, encrypt) for record in dump_list]
     ExcelDB.CharacterLevelExcelTable.StartDataListVector(builder, len(offsets))
@@ -21165,6 +21465,16 @@ def pack_ExcelDB_CharacterLevelStatFactorExcelTable(builder: flatbuffers.Builder
     ExcelDB.CharacterLevelStatFactorExcelTable.Start(builder)
     ExcelDB.CharacterLevelStatFactorExcelTable.AddDataList(builder, data_list)
     return ExcelDB.CharacterLevelStatFactorExcelTable.End(builder)
+
+def pack_ExcelDB_CharacterLeveladjustmentExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_CharacterLeveladjustmentExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.CharacterLeveladjustmentExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.CharacterLeveladjustmentExcelTable.Start(builder)
+    ExcelDB.CharacterLeveladjustmentExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.CharacterLeveladjustmentExcelTable.End(builder)
 
 def pack_ExcelDB_CharacterPotentialExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_CharacterPotentialExcel(builder, record, encrypt) for record in dump_list]
@@ -21526,16 +21836,6 @@ def pack_ExcelDB_ContentEnterCostReduceExcelTable(builder: flatbuffers.Builder, 
     ExcelDB.ContentEnterCostReduceExcelTable.AddDataList(builder, data_list)
     return ExcelDB.ContentEnterCostReduceExcelTable.End(builder)
 
-def pack_ExcelDB_ContentsFeverExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_ContentsFeverExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.ContentsFeverExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.ContentsFeverExcelTable.Start(builder)
-    ExcelDB.ContentsFeverExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.ContentsFeverExcelTable.End(builder)
-
 def pack_ExcelDB_ContentSpoilerPopupExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_ContentSpoilerPopupExcel(builder, record, encrypt) for record in dump_list]
     ExcelDB.ContentSpoilerPopupExcelTable.StartDataListVector(builder, len(offsets))
@@ -21545,6 +21845,26 @@ def pack_ExcelDB_ContentSpoilerPopupExcelTable(builder: flatbuffers.Builder, dum
     ExcelDB.ContentSpoilerPopupExcelTable.Start(builder)
     ExcelDB.ContentSpoilerPopupExcelTable.AddDataList(builder, data_list)
     return ExcelDB.ContentSpoilerPopupExcelTable.End(builder)
+
+def pack_ExcelDB_ContentTargetGroupExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_ContentTargetGroupExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.ContentTargetGroupExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.ContentTargetGroupExcelTable.Start(builder)
+    ExcelDB.ContentTargetGroupExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.ContentTargetGroupExcelTable.End(builder)
+
+def pack_ExcelDB_ContentsFeverExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_ContentsFeverExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.ContentsFeverExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.ContentsFeverExcelTable.Start(builder)
+    ExcelDB.ContentsFeverExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.ContentsFeverExcelTable.End(builder)
 
 def pack_ExcelDB_ContentsScenarioExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_ContentsScenarioExcel(builder, record, encrypt) for record in dump_list]
@@ -21565,16 +21885,6 @@ def pack_ExcelDB_ContentsShortcutExcelTable(builder: flatbuffers.Builder, dump_l
     ExcelDB.ContentsShortcutExcelTable.Start(builder)
     ExcelDB.ContentsShortcutExcelTable.AddDataList(builder, data_list)
     return ExcelDB.ContentsShortcutExcelTable.End(builder)
-
-def pack_ExcelDB_ContentTargetGroupExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_ContentTargetGroupExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.ContentTargetGroupExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.ContentTargetGroupExcelTable.Start(builder)
-    ExcelDB.ContentTargetGroupExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.ContentTargetGroupExcelTable.End(builder)
 
 def pack_ExcelDB_CostumeExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_CostumeExcel(builder, record, encrypt) for record in dump_list]
@@ -21695,6 +22005,16 @@ def pack_ExcelDB_EmblemExcelTable(builder: flatbuffers.Builder, dump_list: list,
     ExcelDB.EmblemExcelTable.Start(builder)
     ExcelDB.EmblemExcelTable.AddDataList(builder, data_list)
     return ExcelDB.EmblemExcelTable.End(builder)
+
+def pack_ExcelDB_EngraveInfoExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_EngraveInfoExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.EngraveInfoExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.EngraveInfoExcelTable.Start(builder)
+    ExcelDB.EngraveInfoExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.EngraveInfoExcelTable.End(builder)
 
 def pack_ExcelDB_EngraveTreeExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_EngraveTreeExcel(builder, record, encrypt) for record in dump_list]
@@ -22946,6 +23266,16 @@ def pack_ExcelDB_LocalizeSkillNewExcelTable(builder: flatbuffers.Builder, dump_l
     ExcelDB.LocalizeSkillNewExcelTable.AddDataList(builder, data_list)
     return ExcelDB.LocalizeSkillNewExcelTable.End(builder)
 
+def pack_ExcelDB_LocalizeSkillSuffixExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_LocalizeSkillSuffixExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.LocalizeSkillSuffixExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.LocalizeSkillSuffixExcelTable.Start(builder)
+    ExcelDB.LocalizeSkillSuffixExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.LocalizeSkillSuffixExcelTable.End(builder)
+
 def pack_ExcelDB_LogicEffectCommonVisualExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_LogicEffectCommonVisualExcel(builder, record, encrypt) for record in dump_list]
     ExcelDB.LogicEffectCommonVisualExcelTable.StartDataListVector(builder, len(offsets))
@@ -22985,6 +23315,376 @@ def pack_ExcelDB_MiniGameAudioAnimatorExcelTable(builder: flatbuffers.Builder, d
     ExcelDB.MiniGameAudioAnimatorExcelTable.Start(builder)
     ExcelDB.MiniGameAudioAnimatorExcelTable.AddDataList(builder, data_list)
     return ExcelDB.MiniGameAudioAnimatorExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameDefenseCharacterBanExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameDefenseCharacterBanExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameDefenseCharacterBanExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameDefenseCharacterBanExcelTable.Start(builder)
+    ExcelDB.MiniGameDefenseCharacterBanExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameDefenseCharacterBanExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameDefenseFixedPoolEchelonExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameDefenseFixedPoolEchelonExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameDefenseFixedPoolEchelonExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameDefenseFixedPoolEchelonExcelTable.Start(builder)
+    ExcelDB.MiniGameDefenseFixedPoolEchelonExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameDefenseFixedPoolEchelonExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameDefenseFixedStatExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameDefenseFixedStatExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameDefenseFixedStatExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameDefenseFixedStatExcelTable.Start(builder)
+    ExcelDB.MiniGameDefenseFixedStatExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameDefenseFixedStatExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameDefenseInfoExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameDefenseInfoExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameDefenseInfoExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameDefenseInfoExcelTable.Start(builder)
+    ExcelDB.MiniGameDefenseInfoExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameDefenseInfoExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameDefenseStageExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameDefenseStageExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameDefenseStageExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameDefenseStageExcelTable.Start(builder)
+    ExcelDB.MiniGameDefenseStageExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameDefenseStageExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameDreamCollectionScenarioExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameDreamCollectionScenarioExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameDreamCollectionScenarioExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameDreamCollectionScenarioExcelTable.Start(builder)
+    ExcelDB.MiniGameDreamCollectionScenarioExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameDreamCollectionScenarioExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameDreamDailyPointExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameDreamDailyPointExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameDreamDailyPointExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameDreamDailyPointExcelTable.Start(builder)
+    ExcelDB.MiniGameDreamDailyPointExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameDreamDailyPointExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameDreamEndingExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameDreamEndingExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameDreamEndingExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameDreamEndingExcelTable.Start(builder)
+    ExcelDB.MiniGameDreamEndingExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameDreamEndingExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameDreamEndingRewardExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameDreamEndingRewardExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameDreamEndingRewardExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameDreamEndingRewardExcelTable.Start(builder)
+    ExcelDB.MiniGameDreamEndingRewardExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameDreamEndingRewardExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameDreamInfoExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameDreamInfoExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameDreamInfoExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameDreamInfoExcelTable.Start(builder)
+    ExcelDB.MiniGameDreamInfoExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameDreamInfoExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameDreamParameterExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameDreamParameterExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameDreamParameterExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameDreamParameterExcelTable.Start(builder)
+    ExcelDB.MiniGameDreamParameterExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameDreamParameterExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameDreamReplayScenarioExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameDreamReplayScenarioExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameDreamReplayScenarioExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameDreamReplayScenarioExcelTable.Start(builder)
+    ExcelDB.MiniGameDreamReplayScenarioExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameDreamReplayScenarioExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameDreamScheduleExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameDreamScheduleExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameDreamScheduleExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameDreamScheduleExcelTable.Start(builder)
+    ExcelDB.MiniGameDreamScheduleExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameDreamScheduleExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameDreamScheduleResultExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameDreamScheduleResultExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameDreamScheduleResultExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameDreamScheduleResultExcelTable.Start(builder)
+    ExcelDB.MiniGameDreamScheduleResultExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameDreamScheduleResultExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameDreamTimelineExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameDreamTimelineExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameDreamTimelineExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameDreamTimelineExcelTable.Start(builder)
+    ExcelDB.MiniGameDreamTimelineExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameDreamTimelineExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameMissionExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameMissionExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameMissionExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameMissionExcelTable.Start(builder)
+    ExcelDB.MiniGameMissionExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameMissionExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGamePlayGuideExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGamePlayGuideExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGamePlayGuideExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGamePlayGuideExcelTable.Start(builder)
+    ExcelDB.MiniGamePlayGuideExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGamePlayGuideExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameRhythmBgmExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameRhythmBgmExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameRhythmBgmExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameRhythmBgmExcelTable.Start(builder)
+    ExcelDB.MiniGameRhythmBgmExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameRhythmBgmExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameRhythmExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameRhythmExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameRhythmExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameRhythmExcelTable.Start(builder)
+    ExcelDB.MiniGameRhythmExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameRhythmExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameRoadPuzzleAdditionalRewardExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameRoadPuzzleAdditionalRewardExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameRoadPuzzleAdditionalRewardExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameRoadPuzzleAdditionalRewardExcelTable.Start(builder)
+    ExcelDB.MiniGameRoadPuzzleAdditionalRewardExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameRoadPuzzleAdditionalRewardExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameRoadPuzzleInfoExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameRoadPuzzleInfoExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameRoadPuzzleInfoExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameRoadPuzzleInfoExcelTable.Start(builder)
+    ExcelDB.MiniGameRoadPuzzleInfoExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameRoadPuzzleInfoExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameRoadPuzzleRailSetRewardExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameRoadPuzzleRailSetRewardExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameRoadPuzzleRailSetRewardExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameRoadPuzzleRailSetRewardExcelTable.Start(builder)
+    ExcelDB.MiniGameRoadPuzzleRailSetRewardExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameRoadPuzzleRailSetRewardExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameRoadPuzzleRewardExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameRoadPuzzleRewardExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameRoadPuzzleRewardExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameRoadPuzzleRewardExcelTable.Start(builder)
+    ExcelDB.MiniGameRoadPuzzleRewardExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameRoadPuzzleRewardExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameRoadPuzzleVoiceExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameRoadPuzzleVoiceExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameRoadPuzzleVoiceExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameRoadPuzzleVoiceExcelTable.Start(builder)
+    ExcelDB.MiniGameRoadPuzzleVoiceExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameRoadPuzzleVoiceExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameShootingCharacterExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameShootingCharacterExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameShootingCharacterExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameShootingCharacterExcelTable.Start(builder)
+    ExcelDB.MiniGameShootingCharacterExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameShootingCharacterExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameShootingGeasExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameShootingGeasExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameShootingGeasExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameShootingGeasExcelTable.Start(builder)
+    ExcelDB.MiniGameShootingGeasExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameShootingGeasExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameShootingStageExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameShootingStageExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameShootingStageExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameShootingStageExcelTable.Start(builder)
+    ExcelDB.MiniGameShootingStageExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameShootingStageExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameShootingStageRewardExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameShootingStageRewardExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameShootingStageRewardExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameShootingStageRewardExcelTable.Start(builder)
+    ExcelDB.MiniGameShootingStageRewardExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameShootingStageRewardExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameTBGThemaRewardExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameTBGThemaRewardExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameTBGThemaRewardExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameTBGThemaRewardExcelTable.Start(builder)
+    ExcelDB.MiniGameTBGThemaRewardExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameTBGThemaRewardExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameTankCharacterExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameTankCharacterExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameTankCharacterExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameTankCharacterExcelTable.Start(builder)
+    ExcelDB.MiniGameTankCharacterExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameTankCharacterExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameTankItemExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameTankItemExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameTankItemExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameTankItemExcelTable.Start(builder)
+    ExcelDB.MiniGameTankItemExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameTankItemExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameTankLevelExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameTankLevelExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameTankLevelExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameTankLevelExcelTable.Start(builder)
+    ExcelDB.MiniGameTankLevelExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameTankLevelExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameTankObstacleExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameTankObstacleExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameTankObstacleExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameTankObstacleExcelTable.Start(builder)
+    ExcelDB.MiniGameTankObstacleExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameTankObstacleExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameTankPatternExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameTankPatternExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameTankPatternExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameTankPatternExcelTable.Start(builder)
+    ExcelDB.MiniGameTankPatternExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameTankPatternExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameTankScoreExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameTankScoreExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameTankScoreExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameTankScoreExcelTable.Start(builder)
+    ExcelDB.MiniGameTankScoreExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameTankScoreExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameTankStageExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameTankStageExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameTankStageExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameTankStageExcelTable.Start(builder)
+    ExcelDB.MiniGameTankStageExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameTankStageExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameTankVoiceExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameTankVoiceExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameTankVoiceExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameTankVoiceExcelTable.Start(builder)
+    ExcelDB.MiniGameTankVoiceExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameTankVoiceExcelTable.End(builder)
 
 def pack_ExcelDB_MinigameCCGCardExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_MinigameCCGCardExcel(builder, record, encrypt) for record in dump_list]
@@ -23156,146 +23856,6 @@ def pack_ExcelDB_MinigameCCGStartDeckCharacterExcelTable(builder: flatbuffers.Bu
     ExcelDB.MinigameCCGStartDeckCharacterExcelTable.AddDataList(builder, data_list)
     return ExcelDB.MinigameCCGStartDeckCharacterExcelTable.End(builder)
 
-def pack_ExcelDB_MiniGameDefenseCharacterBanExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameDefenseCharacterBanExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameDefenseCharacterBanExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameDefenseCharacterBanExcelTable.Start(builder)
-    ExcelDB.MiniGameDefenseCharacterBanExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameDefenseCharacterBanExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameDefenseFixedStatExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameDefenseFixedStatExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameDefenseFixedStatExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameDefenseFixedStatExcelTable.Start(builder)
-    ExcelDB.MiniGameDefenseFixedStatExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameDefenseFixedStatExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameDefenseInfoExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameDefenseInfoExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameDefenseInfoExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameDefenseInfoExcelTable.Start(builder)
-    ExcelDB.MiniGameDefenseInfoExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameDefenseInfoExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameDefenseStageExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameDefenseStageExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameDefenseStageExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameDefenseStageExcelTable.Start(builder)
-    ExcelDB.MiniGameDefenseStageExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameDefenseStageExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameDreamCollectionScenarioExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameDreamCollectionScenarioExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameDreamCollectionScenarioExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameDreamCollectionScenarioExcelTable.Start(builder)
-    ExcelDB.MiniGameDreamCollectionScenarioExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameDreamCollectionScenarioExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameDreamDailyPointExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameDreamDailyPointExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameDreamDailyPointExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameDreamDailyPointExcelTable.Start(builder)
-    ExcelDB.MiniGameDreamDailyPointExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameDreamDailyPointExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameDreamEndingExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameDreamEndingExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameDreamEndingExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameDreamEndingExcelTable.Start(builder)
-    ExcelDB.MiniGameDreamEndingExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameDreamEndingExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameDreamEndingRewardExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameDreamEndingRewardExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameDreamEndingRewardExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameDreamEndingRewardExcelTable.Start(builder)
-    ExcelDB.MiniGameDreamEndingRewardExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameDreamEndingRewardExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameDreamInfoExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameDreamInfoExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameDreamInfoExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameDreamInfoExcelTable.Start(builder)
-    ExcelDB.MiniGameDreamInfoExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameDreamInfoExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameDreamParameterExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameDreamParameterExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameDreamParameterExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameDreamParameterExcelTable.Start(builder)
-    ExcelDB.MiniGameDreamParameterExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameDreamParameterExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameDreamReplayScenarioExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameDreamReplayScenarioExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameDreamReplayScenarioExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameDreamReplayScenarioExcelTable.Start(builder)
-    ExcelDB.MiniGameDreamReplayScenarioExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameDreamReplayScenarioExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameDreamScheduleExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameDreamScheduleExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameDreamScheduleExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameDreamScheduleExcelTable.Start(builder)
-    ExcelDB.MiniGameDreamScheduleExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameDreamScheduleExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameDreamScheduleResultExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameDreamScheduleResultExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameDreamScheduleResultExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameDreamScheduleResultExcelTable.Start(builder)
-    ExcelDB.MiniGameDreamScheduleResultExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameDreamScheduleResultExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameDreamTimelineExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameDreamTimelineExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameDreamTimelineExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameDreamTimelineExcelTable.Start(builder)
-    ExcelDB.MiniGameDreamTimelineExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameDreamTimelineExcelTable.End(builder)
-
 def pack_ExcelDB_MinigameDreamVoiceExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_MinigameDreamVoiceExcel(builder, record, encrypt) for record in dump_list]
     ExcelDB.MinigameDreamVoiceExcelTable.StartDataListVector(builder, len(offsets))
@@ -23416,66 +23976,6 @@ def pack_ExcelDB_MinigameJankenVoiceExcelTable(builder: flatbuffers.Builder, dum
     ExcelDB.MinigameJankenVoiceExcelTable.AddDataList(builder, data_list)
     return ExcelDB.MinigameJankenVoiceExcelTable.End(builder)
 
-def pack_ExcelDB_MiniGameMissionExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameMissionExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameMissionExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameMissionExcelTable.Start(builder)
-    ExcelDB.MiniGameMissionExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameMissionExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGamePlayGuideExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGamePlayGuideExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGamePlayGuideExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGamePlayGuideExcelTable.Start(builder)
-    ExcelDB.MiniGamePlayGuideExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGamePlayGuideExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameRhythmBgmExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameRhythmBgmExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameRhythmBgmExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameRhythmBgmExcelTable.Start(builder)
-    ExcelDB.MiniGameRhythmBgmExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameRhythmBgmExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameRhythmExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameRhythmExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameRhythmExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameRhythmExcelTable.Start(builder)
-    ExcelDB.MiniGameRhythmExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameRhythmExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameRoadPuzzleAdditionalRewardExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameRoadPuzzleAdditionalRewardExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameRoadPuzzleAdditionalRewardExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameRoadPuzzleAdditionalRewardExcelTable.Start(builder)
-    ExcelDB.MiniGameRoadPuzzleAdditionalRewardExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameRoadPuzzleAdditionalRewardExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameRoadPuzzleInfoExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameRoadPuzzleInfoExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameRoadPuzzleInfoExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameRoadPuzzleInfoExcelTable.Start(builder)
-    ExcelDB.MiniGameRoadPuzzleInfoExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameRoadPuzzleInfoExcelTable.End(builder)
-
 def pack_ExcelDB_MinigameRoadPuzzleMapExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_MinigameRoadPuzzleMapExcel(builder, record, encrypt) for record in dump_list]
     ExcelDB.MinigameRoadPuzzleMapExcelTable.StartDataListVector(builder, len(offsets))
@@ -23496,16 +23996,6 @@ def pack_ExcelDB_MinigameRoadPuzzleMapTileExcelTable(builder: flatbuffers.Builde
     ExcelDB.MinigameRoadPuzzleMapTileExcelTable.AddDataList(builder, data_list)
     return ExcelDB.MinigameRoadPuzzleMapTileExcelTable.End(builder)
 
-def pack_ExcelDB_MiniGameRoadPuzzleRailSetRewardExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameRoadPuzzleRailSetRewardExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameRoadPuzzleRailSetRewardExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameRoadPuzzleRailSetRewardExcelTable.Start(builder)
-    ExcelDB.MiniGameRoadPuzzleRailSetRewardExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameRoadPuzzleRailSetRewardExcelTable.End(builder)
-
 def pack_ExcelDB_MinigameRoadPuzzleRailTileExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_MinigameRoadPuzzleRailTileExcel(builder, record, encrypt) for record in dump_list]
     ExcelDB.MinigameRoadPuzzleRailTileExcelTable.StartDataListVector(builder, len(offsets))
@@ -23516,16 +24006,6 @@ def pack_ExcelDB_MinigameRoadPuzzleRailTileExcelTable(builder: flatbuffers.Build
     ExcelDB.MinigameRoadPuzzleRailTileExcelTable.AddDataList(builder, data_list)
     return ExcelDB.MinigameRoadPuzzleRailTileExcelTable.End(builder)
 
-def pack_ExcelDB_MiniGameRoadPuzzleRewardExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameRoadPuzzleRewardExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameRoadPuzzleRewardExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameRoadPuzzleRewardExcelTable.Start(builder)
-    ExcelDB.MiniGameRoadPuzzleRewardExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameRoadPuzzleRewardExcelTable.End(builder)
-
 def pack_ExcelDB_MinigameRoadPuzzleRoadRoundExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_MinigameRoadPuzzleRoadRoundExcel(builder, record, encrypt) for record in dump_list]
     ExcelDB.MinigameRoadPuzzleRoadRoundExcelTable.StartDataListVector(builder, len(offsets))
@@ -23535,136 +24015,6 @@ def pack_ExcelDB_MinigameRoadPuzzleRoadRoundExcelTable(builder: flatbuffers.Buil
     ExcelDB.MinigameRoadPuzzleRoadRoundExcelTable.Start(builder)
     ExcelDB.MinigameRoadPuzzleRoadRoundExcelTable.AddDataList(builder, data_list)
     return ExcelDB.MinigameRoadPuzzleRoadRoundExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameRoadPuzzleVoiceExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameRoadPuzzleVoiceExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameRoadPuzzleVoiceExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameRoadPuzzleVoiceExcelTable.Start(builder)
-    ExcelDB.MiniGameRoadPuzzleVoiceExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameRoadPuzzleVoiceExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameShootingCharacterExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameShootingCharacterExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameShootingCharacterExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameShootingCharacterExcelTable.Start(builder)
-    ExcelDB.MiniGameShootingCharacterExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameShootingCharacterExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameShootingGeasExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameShootingGeasExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameShootingGeasExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameShootingGeasExcelTable.Start(builder)
-    ExcelDB.MiniGameShootingGeasExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameShootingGeasExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameShootingStageExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameShootingStageExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameShootingStageExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameShootingStageExcelTable.Start(builder)
-    ExcelDB.MiniGameShootingStageExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameShootingStageExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameShootingStageRewardExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameShootingStageRewardExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameShootingStageRewardExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameShootingStageRewardExcelTable.Start(builder)
-    ExcelDB.MiniGameShootingStageRewardExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameShootingStageRewardExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameTankCharacterExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameTankCharacterExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameTankCharacterExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameTankCharacterExcelTable.Start(builder)
-    ExcelDB.MiniGameTankCharacterExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameTankCharacterExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameTankItemExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameTankItemExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameTankItemExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameTankItemExcelTable.Start(builder)
-    ExcelDB.MiniGameTankItemExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameTankItemExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameTankLevelExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameTankLevelExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameTankLevelExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameTankLevelExcelTable.Start(builder)
-    ExcelDB.MiniGameTankLevelExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameTankLevelExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameTankObstacleExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameTankObstacleExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameTankObstacleExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameTankObstacleExcelTable.Start(builder)
-    ExcelDB.MiniGameTankObstacleExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameTankObstacleExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameTankPatternExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameTankPatternExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameTankPatternExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameTankPatternExcelTable.Start(builder)
-    ExcelDB.MiniGameTankPatternExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameTankPatternExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameTankScoreExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameTankScoreExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameTankScoreExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameTankScoreExcelTable.Start(builder)
-    ExcelDB.MiniGameTankScoreExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameTankScoreExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameTankStageExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameTankStageExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameTankStageExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameTankStageExcelTable.Start(builder)
-    ExcelDB.MiniGameTankStageExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameTankStageExcelTable.End(builder)
-
-def pack_ExcelDB_MiniGameTankVoiceExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameTankVoiceExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameTankVoiceExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameTankVoiceExcelTable.Start(builder)
-    ExcelDB.MiniGameTankVoiceExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameTankVoiceExcelTable.End(builder)
 
 def pack_ExcelDB_MinigameTBGDiceExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_MinigameTBGDiceExcel(builder, record, encrypt) for record in dump_list]
@@ -23746,16 +24096,6 @@ def pack_ExcelDB_MinigameTBGThemaExcelTable(builder: flatbuffers.Builder, dump_l
     ExcelDB.MinigameTBGThemaExcelTable.AddDataList(builder, data_list)
     return ExcelDB.MinigameTBGThemaExcelTable.End(builder)
 
-def pack_ExcelDB_MiniGameTBGThemaRewardExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_MiniGameTBGThemaRewardExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.MiniGameTBGThemaRewardExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.MiniGameTBGThemaRewardExcelTable.Start(builder)
-    ExcelDB.MiniGameTBGThemaRewardExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.MiniGameTBGThemaRewardExcelTable.End(builder)
-
 def pack_ExcelDB_MinigameTBGVoiceExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_MinigameTBGVoiceExcel(builder, record, encrypt) for record in dump_list]
     ExcelDB.MinigameTBGVoiceExcelTable.StartDataListVector(builder, len(offsets))
@@ -23785,6 +24125,16 @@ def pack_ExcelDB_MissionExcelTable(builder: flatbuffers.Builder, dump_list: list
     ExcelDB.MissionExcelTable.Start(builder)
     ExcelDB.MissionExcelTable.AddDataList(builder, data_list)
     return ExcelDB.MissionExcelTable.End(builder)
+
+def pack_ExcelDB_MissionRetroactiveCheckExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MissionRetroactiveCheckExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MissionRetroactiveCheckExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MissionRetroactiveCheckExcelTable.Start(builder)
+    ExcelDB.MissionRetroactiveCheckExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MissionRetroactiveCheckExcelTable.End(builder)
 
 def pack_ExcelDB_MomotalkScheduleSpoilerPopupExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_MomotalkScheduleSpoilerPopupExcel(builder, record, encrypt) for record in dump_list]
@@ -23885,6 +24235,56 @@ def pack_ExcelDB_ParcelAutoSynthExcelTable(builder: flatbuffers.Builder, dump_li
     ExcelDB.ParcelAutoSynthExcelTable.Start(builder)
     ExcelDB.ParcelAutoSynthExcelTable.AddDataList(builder, data_list)
     return ExcelDB.ParcelAutoSynthExcelTable.End(builder)
+
+def pack_ExcelDB_PermanentMiniGameDefenseAutoExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_PermanentMiniGameDefenseAutoExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.PermanentMiniGameDefenseAutoExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.PermanentMiniGameDefenseAutoExcelTable.Start(builder)
+    ExcelDB.PermanentMiniGameDefenseAutoExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.PermanentMiniGameDefenseAutoExcelTable.End(builder)
+
+def pack_ExcelDB_PermanentMiniGameExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_PermanentMiniGameExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.PermanentMiniGameExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.PermanentMiniGameExcelTable.Start(builder)
+    ExcelDB.PermanentMiniGameExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.PermanentMiniGameExcelTable.End(builder)
+
+def pack_ExcelDB_PermanentMiniGameShootingScoreExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_PermanentMiniGameShootingScoreExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.PermanentMiniGameShootingScoreExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.PermanentMiniGameShootingScoreExcelTable.Start(builder)
+    ExcelDB.PermanentMiniGameShootingScoreExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.PermanentMiniGameShootingScoreExcelTable.End(builder)
+
+def pack_ExcelDB_PermanentMinigameScoreRewardExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_PermanentMinigameScoreRewardExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.PermanentMinigameScoreRewardExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.PermanentMinigameScoreRewardExcelTable.Start(builder)
+    ExcelDB.PermanentMinigameScoreRewardExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.PermanentMinigameScoreRewardExcelTable.End(builder)
+
+def pack_ExcelDB_PermanentMiniGameTBGScoreExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_PermanentMiniGameTBGScoreExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.PermanentMiniGameTBGScoreExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.PermanentMiniGameTBGScoreExcelTable.Start(builder)
+    ExcelDB.PermanentMiniGameTBGScoreExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.PermanentMiniGameTBGScoreExcelTable.End(builder)
 
 def pack_ExcelDB_PermanentRaidManageExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_PermanentRaidManageExcel(builder, record, encrypt) for record in dump_list]
@@ -24185,6 +24585,36 @@ def pack_ExcelDB_RecipeSelectionGroupExcelTable(builder: flatbuffers.Builder, du
     ExcelDB.RecipeSelectionGroupExcelTable.Start(builder)
     ExcelDB.RecipeSelectionGroupExcelTable.AddDataList(builder, data_list)
     return ExcelDB.RecipeSelectionGroupExcelTable.End(builder)
+
+def pack_ExcelDB_SNSInfoExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_SNSInfoExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.SNSInfoExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.SNSInfoExcelTable.Start(builder)
+    ExcelDB.SNSInfoExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.SNSInfoExcelTable.End(builder)
+
+def pack_ExcelDB_SNSPostExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_SNSPostExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.SNSPostExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.SNSPostExcelTable.Start(builder)
+    ExcelDB.SNSPostExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.SNSPostExcelTable.End(builder)
+
+def pack_ExcelDB_SNSProfileExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_SNSProfileExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.SNSProfileExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.SNSProfileExcelTable.Start(builder)
+    ExcelDB.SNSProfileExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.SNSProfileExcelTable.End(builder)
 
 def pack_ExcelDB_ScenarioBGEffectExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_ScenarioBGEffectExcel(builder, record, encrypt) for record in dump_list]
@@ -24606,36 +25036,6 @@ def pack_ExcelDB_SkillSelectExTooltipExcelTable(builder: flatbuffers.Builder, du
     ExcelDB.SkillSelectExTooltipExcelTable.AddDataList(builder, data_list)
     return ExcelDB.SkillSelectExTooltipExcelTable.End(builder)
 
-def pack_ExcelDB_SNSInfoExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_SNSInfoExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.SNSInfoExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.SNSInfoExcelTable.Start(builder)
-    ExcelDB.SNSInfoExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.SNSInfoExcelTable.End(builder)
-
-def pack_ExcelDB_SNSPostExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_SNSPostExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.SNSPostExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.SNSPostExcelTable.Start(builder)
-    ExcelDB.SNSPostExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.SNSPostExcelTable.End(builder)
-
-def pack_ExcelDB_SNSProfileExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_SNSProfileExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.SNSProfileExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.SNSProfileExcelTable.Start(builder)
-    ExcelDB.SNSProfileExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.SNSProfileExcelTable.End(builder)
-
 def pack_ExcelDB_SoundUIExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_SoundUIExcel(builder, record, encrypt) for record in dump_list]
     ExcelDB.SoundUIExcelTable.StartDataListVector(builder, len(offsets))
@@ -24746,6 +25146,26 @@ def pack_ExcelDB_SystemAssistSettingExcelTable(builder: flatbuffers.Builder, dum
     ExcelDB.SystemAssistSettingExcelTable.AddDataList(builder, data_list)
     return ExcelDB.SystemAssistSettingExcelTable.End(builder)
 
+def pack_ExcelDB_TacticEntityEffectFilterExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_TacticEntityEffectFilterExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.TacticEntityEffectFilterExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.TacticEntityEffectFilterExcelTable.Start(builder)
+    ExcelDB.TacticEntityEffectFilterExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.TacticEntityEffectFilterExcelTable.End(builder)
+
+def pack_ExcelDB_TacticSkipExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_TacticSkipExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.TacticSkipExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.TacticSkipExcelTable.Start(builder)
+    ExcelDB.TacticSkipExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.TacticSkipExcelTable.End(builder)
+
 def pack_ExcelDB_TacticalRelayCharacterBanExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_TacticalRelayCharacterBanExcel(builder, record, encrypt) for record in dump_list]
     ExcelDB.TacticalRelayCharacterBanExcelTable.StartDataListVector(builder, len(offsets))
@@ -24795,26 +25215,6 @@ def pack_ExcelDB_TacticalSupportSystemExcelTable(builder: flatbuffers.Builder, d
     ExcelDB.TacticalSupportSystemExcelTable.Start(builder)
     ExcelDB.TacticalSupportSystemExcelTable.AddDataList(builder, data_list)
     return ExcelDB.TacticalSupportSystemExcelTable.End(builder)
-
-def pack_ExcelDB_TacticEntityEffectFilterExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_TacticEntityEffectFilterExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.TacticEntityEffectFilterExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.TacticEntityEffectFilterExcelTable.Start(builder)
-    ExcelDB.TacticEntityEffectFilterExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.TacticEntityEffectFilterExcelTable.End(builder)
-
-def pack_ExcelDB_TacticSkipExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
-    offsets = [pack_ExcelDB_TacticSkipExcel(builder, record, encrypt) for record in dump_list]
-    ExcelDB.TacticSkipExcelTable.StartDataListVector(builder, len(offsets))
-    for offset in reversed(offsets):
-        builder.PrependUOffsetTRelative(offset)
-    data_list = builder.EndVector()
-    ExcelDB.TacticSkipExcelTable.Start(builder)
-    ExcelDB.TacticSkipExcelTable.AddDataList(builder, data_list)
-    return ExcelDB.TacticSkipExcelTable.End(builder)
 
 def pack_ExcelDB_TerrainAdaptationFactorExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_TerrainAdaptationFactorExcel(builder, record, encrypt) for record in dump_list]
@@ -24965,6 +25365,36 @@ def pack_ExcelDB_VoiceLogicEffectExcelTable(builder: flatbuffers.Builder, dump_l
     ExcelDB.VoiceLogicEffectExcelTable.Start(builder)
     ExcelDB.VoiceLogicEffectExcelTable.AddDataList(builder, data_list)
     return ExcelDB.VoiceLogicEffectExcelTable.End(builder)
+
+def pack_ExcelDB_VoiceMailContentExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_VoiceMailContentExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.VoiceMailContentExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.VoiceMailContentExcelTable.Start(builder)
+    ExcelDB.VoiceMailContentExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.VoiceMailContentExcelTable.End(builder)
+
+def pack_ExcelDB_VoiceMailContentRewardExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_VoiceMailContentRewardExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.VoiceMailContentRewardExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.VoiceMailContentRewardExcelTable.Start(builder)
+    ExcelDB.VoiceMailContentRewardExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.VoiceMailContentRewardExcelTable.End(builder)
+
+def pack_ExcelDB_VoiceMailExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_VoiceMailExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.VoiceMailExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.VoiceMailExcelTable.Start(builder)
+    ExcelDB.VoiceMailExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.VoiceMailExcelTable.End(builder)
 
 def pack_ExcelDB_VoiceRoomExceptionExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_VoiceRoomExceptionExcel(builder, record, encrypt) for record in dump_list]

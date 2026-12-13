@@ -746,6 +746,12 @@ enum EngraveNodeType:int {
     Special = 2,
 }
 
+enum EngraveStage:int {
+    Talent = 0,
+    InnerPsyche = 1,
+    Inherent = 2,
+}
+
 enum ClanRewardType:int {
     None = 0,
     AssistTerm = 1,
@@ -1160,6 +1166,7 @@ enum EventContentReleaseType:int {
     MainStory = 2,
     PermanentSpecialOperate = 3,
     PermanentConquest = 4,
+    PermanentMiniGame = 5,
 }
 
 enum SubEventType:int {
@@ -1474,6 +1481,7 @@ enum FurnitureFunctionType:int {
     VideoPlay = 2,
     TrophyCollection = 3,
     InteractionBGMPlay = 4,
+    MiniGamePlay = 5,
 }
 
 enum EmblemCategory:int {
@@ -1490,6 +1498,7 @@ enum EmblemCategory:int {
     MultiFloorRaid = 10,
     Potential = 11,
     BattlePass = 12,
+    PermanentMiniGame = 13,
 }
 
 enum EmblemDisplayType:int {
@@ -1769,6 +1778,7 @@ enum MailType:int {
     ExpiryStreakRecordItem = 36,
     ExpirySeasonRecordItem = 37,
     PaymentCenterStreakRecord = 38,
+    ExpiryGlobalAttendanceItem = 39,
 }
 
 enum AttendanceType:int {
@@ -1982,43 +1992,6 @@ enum Geas:int {
     Evasion = 13,
 }
 
-enum TankRacingStageType:int {
-    None = 0,
-    Racing = 1,
-    Boss = 2,
-    Free = 3,
-}
-
-enum TankRacingObstacleType:int {
-    None = 0,
-    Fixed = 1,
-    Falling = 2,
-}
-
-enum TankRacingItemType:int {
-    None = 0,
-    Fuel = 1,
-    Dash = 2,
-}
-
-enum TankRacingVoiceCondition:int {
-    None = 0,
-    CharacterSelect = 1,
-    MiniGameStart = 2,
-    DashItemGet = 3,
-    EtcItemGet = 4,
-    GunFire = 5,
-    Combo = 6,
-    BossSkill = 7,
-    UpgradeSelect = 8,
-}
-
-enum TankRacingChatBubbleType:int {
-    None = 0,
-    Normal = 1,
-    Dynamic = 2,
-}
-
 enum TBGObjectType:int {
     None = 0,
     EnemyBoss = 1,
@@ -2090,6 +2063,43 @@ enum MiniGameTBGThemaRewardType:int {
     TreasureReward = 0,
     EmptyTreasureReward = 1,
     HiddenThemaTreasureReward = 2,
+}
+
+enum TankRacingStageType:int {
+    None = 0,
+    Racing = 1,
+    Boss = 2,
+    Free = 3,
+}
+
+enum TankRacingObstacleType:int {
+    None = 0,
+    Fixed = 1,
+    Falling = 2,
+}
+
+enum TankRacingItemType:int {
+    None = 0,
+    Fuel = 1,
+    Dash = 2,
+}
+
+enum TankRacingVoiceCondition:int {
+    None = 0,
+    CharacterSelect = 1,
+    MiniGameStart = 2,
+    DashItemGet = 3,
+    EtcItemGet = 4,
+    GunFire = 5,
+    Combo = 6,
+    BossSkill = 7,
+    UpgradeSelect = 8,
+}
+
+enum TankRacingChatBubbleType:int {
+    None = 0,
+    Normal = 1,
+    Dynamic = 2,
 }
 
 enum MissionCategory:int {
@@ -2319,6 +2329,7 @@ enum MissionCompleteConditionType:int {
     Reset_ClearSpecificCampaignStageWithAdaptationCount = 199,
     Reset_ClearSpecificPermanentRaidCount = 200,
     Reset_CharacterAtSpecificSkillLevelReachCount = 201,
+    Achieve_VoiceMailListenCount = 202,
 }
 
 enum MissionToastDisplayConditionType:int {
@@ -2853,6 +2864,7 @@ enum ScenarioContentType:int {
     EliminateRaid = 15,
     MultiFloorRaid = 16,
     EventContentPermanent = 17,
+    Engrave = 18,
 }
 
 enum MemoryLobbyCategory:int {
@@ -2978,6 +2990,7 @@ enum GachaDisplayTag:int {
     SelectLimited = 10,
     NewbieDateLimited = 11,
     Unowned = 12,
+    SelectRecruitNotForSale = 13,
 }
 
 enum ShopRefresherType:int {
@@ -3052,6 +3065,7 @@ enum MessagePopupLayout:int {
     ImageBig = 1,
     ImageSmall = 2,
     UnlockCondition = 3,
+    CheckConfirm = 4,
 }
 
 enum MessagePopupImagePositionType:int {
@@ -6207,5 +6221,11 @@ enum Club:int {
     FoxSquad = 57,
     DivingClub = 58,
     Class183 = 59,
+    AssemblyOfArts = 60,
+}
+
+enum VoiceMailType:int {
+    Normal = 0,
+    Favor = 1,
 }
 

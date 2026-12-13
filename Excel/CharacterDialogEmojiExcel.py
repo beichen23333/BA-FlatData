@@ -73,30 +73,56 @@ class CharacterDialogEmojiExcel(object):
             return self._tab.String(o + self._tab.Pos)
         return None
 
-def CharacterDialogEmojiExcelStart(builder): builder.StartObject(7)
+def CharacterDialogEmojiExcelStart(builder):
+    builder.StartObject(7)
+
 def Start(builder):
-    return CharacterDialogEmojiExcelStart(builder)
-def CharacterDialogEmojiExcelAddGroupIdField(builder, groupIdField): builder.PrependInt32Slot(0, groupIdField, 0)
+    CharacterDialogEmojiExcelStart(builder)
+
+def CharacterDialogEmojiExcelAddGroupIdField(builder, groupIdField):
+    builder.PrependInt32Slot(0, groupIdField, 0)
+
 def AddGroupIdField(builder, groupIdField):
-    return CharacterDialogEmojiExcelAddGroupIdField(builder, groupIdField)
-def CharacterDialogEmojiExcelAddTargetIndexField(builder, targetIndexField): builder.PrependInt32Slot(1, targetIndexField, 0)
+    CharacterDialogEmojiExcelAddGroupIdField(builder, groupIdField)
+
+def CharacterDialogEmojiExcelAddTargetIndexField(builder, targetIndexField):
+    builder.PrependInt32Slot(1, targetIndexField, 0)
+
 def AddTargetIndexField(builder, targetIndexField):
-    return CharacterDialogEmojiExcelAddTargetIndexField(builder, targetIndexField)
-def CharacterDialogEmojiExcelAddDialogTypeField(builder, dialogTypeField): builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(dialogTypeField), 0)
+    CharacterDialogEmojiExcelAddTargetIndexField(builder, targetIndexField)
+
+def CharacterDialogEmojiExcelAddDialogTypeField(builder, dialogTypeField):
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(dialogTypeField), 0)
+
 def AddDialogTypeField(builder, dialogTypeField):
-    return CharacterDialogEmojiExcelAddDialogTypeField(builder, dialogTypeField)
-def CharacterDialogEmojiExcelAddDurationField(builder, durationField): builder.PrependInt32Slot(3, durationField, 0)
+    CharacterDialogEmojiExcelAddDialogTypeField(builder, dialogTypeField)
+
+def CharacterDialogEmojiExcelAddDurationField(builder, durationField):
+    builder.PrependInt32Slot(3, durationField, 0)
+
 def AddDurationField(builder, durationField):
-    return CharacterDialogEmojiExcelAddDurationField(builder, durationField)
-def CharacterDialogEmojiExcelAddHideUIField(builder, hideUIField): builder.PrependBoolSlot(4, hideUIField, 0)
+    CharacterDialogEmojiExcelAddDurationField(builder, durationField)
+
+def CharacterDialogEmojiExcelAddHideUIField(builder, hideUIField):
+    builder.PrependBoolSlot(4, hideUIField, 0)
+
 def AddHideUIField(builder, hideUIField):
-    return CharacterDialogEmojiExcelAddHideUIField(builder, hideUIField)
-def CharacterDialogEmojiExcelAddLocalizeKRField(builder, localizeKRField): builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(localizeKRField), 0)
+    CharacterDialogEmojiExcelAddHideUIField(builder, hideUIField)
+
+def CharacterDialogEmojiExcelAddLocalizeKRField(builder, localizeKRField):
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(localizeKRField), 0)
+
 def AddLocalizeKRField(builder, localizeKRField):
-    return CharacterDialogEmojiExcelAddLocalizeKRField(builder, localizeKRField)
-def CharacterDialogEmojiExcelAddLocalizeJPField(builder, localizeJPField): builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(localizeJPField), 0)
+    CharacterDialogEmojiExcelAddLocalizeKRField(builder, localizeKRField)
+
+def CharacterDialogEmojiExcelAddLocalizeJPField(builder, localizeJPField):
+    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(localizeJPField), 0)
+
 def AddLocalizeJPField(builder, localizeJPField):
-    return CharacterDialogEmojiExcelAddLocalizeJPField(builder, localizeJPField)
-def CharacterDialogEmojiExcelEnd(builder): return builder.EndObject()
+    CharacterDialogEmojiExcelAddLocalizeJPField(builder, localizeJPField)
+
+def CharacterDialogEmojiExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return CharacterDialogEmojiExcelEnd(builder)

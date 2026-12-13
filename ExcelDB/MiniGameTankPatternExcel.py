@@ -87,36 +87,68 @@ class MiniGameTankPatternExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
-def MiniGameTankPatternExcelStart(builder): builder.StartObject(9)
+def MiniGameTankPatternExcelStart(builder):
+    builder.StartObject(9)
+
 def Start(builder):
-    return MiniGameTankPatternExcelStart(builder)
-def MiniGameTankPatternExcelAddEventContentIdField(builder, eventContentIdField): builder.PrependInt32Slot(0, eventContentIdField, 0)
+    MiniGameTankPatternExcelStart(builder)
+
+def MiniGameTankPatternExcelAddEventContentIdField(builder, eventContentIdField):
+    builder.PrependInt32Slot(0, eventContentIdField, 0)
+
 def AddEventContentIdField(builder, eventContentIdField):
-    return MiniGameTankPatternExcelAddEventContentIdField(builder, eventContentIdField)
-def MiniGameTankPatternExcelAddStageIdField(builder, stageIdField): builder.PrependInt32Slot(1, stageIdField, 0)
+    MiniGameTankPatternExcelAddEventContentIdField(builder, eventContentIdField)
+
+def MiniGameTankPatternExcelAddStageIdField(builder, stageIdField):
+    builder.PrependInt32Slot(1, stageIdField, 0)
+
 def AddStageIdField(builder, stageIdField):
-    return MiniGameTankPatternExcelAddStageIdField(builder, stageIdField)
-def MiniGameTankPatternExcelAddUniqueIdField(builder, uniqueIdField): builder.PrependInt32Slot(2, uniqueIdField, 0)
+    MiniGameTankPatternExcelAddStageIdField(builder, stageIdField)
+
+def MiniGameTankPatternExcelAddUniqueIdField(builder, uniqueIdField):
+    builder.PrependInt32Slot(2, uniqueIdField, 0)
+
 def AddUniqueIdField(builder, uniqueIdField):
-    return MiniGameTankPatternExcelAddUniqueIdField(builder, uniqueIdField)
-def MiniGameTankPatternExcelAddPatternField(builder, patternField): builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(patternField), 0)
+    MiniGameTankPatternExcelAddUniqueIdField(builder, uniqueIdField)
+
+def MiniGameTankPatternExcelAddPatternField(builder, patternField):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(patternField), 0)
+
 def AddPatternField(builder, patternField):
-    return MiniGameTankPatternExcelAddPatternField(builder, patternField)
-def MiniGameTankPatternExcelAddBaseWeightField(builder, baseWeightField): builder.PrependInt32Slot(4, baseWeightField, 0)
+    MiniGameTankPatternExcelAddPatternField(builder, patternField)
+
+def MiniGameTankPatternExcelAddBaseWeightField(builder, baseWeightField):
+    builder.PrependInt32Slot(4, baseWeightField, 0)
+
 def AddBaseWeightField(builder, baseWeightField):
-    return MiniGameTankPatternExcelAddBaseWeightField(builder, baseWeightField)
-def MiniGameTankPatternExcelAddMinReqSpeedField(builder, minReqSpeedField): builder.PrependInt32Slot(5, minReqSpeedField, 0)
+    MiniGameTankPatternExcelAddBaseWeightField(builder, baseWeightField)
+
+def MiniGameTankPatternExcelAddMinReqSpeedField(builder, minReqSpeedField):
+    builder.PrependInt32Slot(5, minReqSpeedField, 0)
+
 def AddMinReqSpeedField(builder, minReqSpeedField):
-    return MiniGameTankPatternExcelAddMinReqSpeedField(builder, minReqSpeedField)
-def MiniGameTankPatternExcelAddMaxReqSpeedField(builder, maxReqSpeedField): builder.PrependInt32Slot(6, maxReqSpeedField, 0)
+    MiniGameTankPatternExcelAddMinReqSpeedField(builder, minReqSpeedField)
+
+def MiniGameTankPatternExcelAddMaxReqSpeedField(builder, maxReqSpeedField):
+    builder.PrependInt32Slot(6, maxReqSpeedField, 0)
+
 def AddMaxReqSpeedField(builder, maxReqSpeedField):
-    return MiniGameTankPatternExcelAddMaxReqSpeedField(builder, maxReqSpeedField)
-def MiniGameTankPatternExcelAddMaxConsecutiveField(builder, maxConsecutiveField): builder.PrependInt32Slot(7, maxConsecutiveField, 0)
+    MiniGameTankPatternExcelAddMaxReqSpeedField(builder, maxReqSpeedField)
+
+def MiniGameTankPatternExcelAddMaxConsecutiveField(builder, maxConsecutiveField):
+    builder.PrependInt32Slot(7, maxConsecutiveField, 0)
+
 def AddMaxConsecutiveField(builder, maxConsecutiveField):
-    return MiniGameTankPatternExcelAddMaxConsecutiveField(builder, maxConsecutiveField)
-def MiniGameTankPatternExcelAddSpacingField(builder, spacingField): builder.PrependInt32Slot(8, spacingField, 0)
+    MiniGameTankPatternExcelAddMaxConsecutiveField(builder, maxConsecutiveField)
+
+def MiniGameTankPatternExcelAddSpacingField(builder, spacingField):
+    builder.PrependInt32Slot(8, spacingField, 0)
+
 def AddSpacingField(builder, spacingField):
-    return MiniGameTankPatternExcelAddSpacingField(builder, spacingField)
-def MiniGameTankPatternExcelEnd(builder): return builder.EndObject()
+    MiniGameTankPatternExcelAddSpacingField(builder, spacingField)
+
+def MiniGameTankPatternExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return MiniGameTankPatternExcelEnd(builder)

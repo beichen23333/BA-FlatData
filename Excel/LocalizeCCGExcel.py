@@ -45,18 +45,32 @@ class LocalizeCCGExcel(object):
             return self._tab.String(o + self._tab.Pos)
         return None
 
-def LocalizeCCGExcelStart(builder): builder.StartObject(3)
+def LocalizeCCGExcelStart(builder):
+    builder.StartObject(3)
+
 def Start(builder):
-    return LocalizeCCGExcelStart(builder)
-def LocalizeCCGExcelAddKeyField(builder, keyField): builder.PrependUint32Slot(0, keyField, 0)
+    LocalizeCCGExcelStart(builder)
+
+def LocalizeCCGExcelAddKeyField(builder, keyField):
+    builder.PrependUint32Slot(0, keyField, 0)
+
 def AddKeyField(builder, keyField):
-    return LocalizeCCGExcelAddKeyField(builder, keyField)
-def LocalizeCCGExcelAddKrField(builder, krField): builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(krField), 0)
+    LocalizeCCGExcelAddKeyField(builder, keyField)
+
+def LocalizeCCGExcelAddKrField(builder, krField):
+    builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(krField), 0)
+
 def AddKrField(builder, krField):
-    return LocalizeCCGExcelAddKrField(builder, krField)
-def LocalizeCCGExcelAddJpField(builder, jpField): builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(jpField), 0)
+    LocalizeCCGExcelAddKrField(builder, krField)
+
+def LocalizeCCGExcelAddJpField(builder, jpField):
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(jpField), 0)
+
 def AddJpField(builder, jpField):
-    return LocalizeCCGExcelAddJpField(builder, jpField)
-def LocalizeCCGExcelEnd(builder): return builder.EndObject()
+    LocalizeCCGExcelAddJpField(builder, jpField)
+
+def LocalizeCCGExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return LocalizeCCGExcelEnd(builder)

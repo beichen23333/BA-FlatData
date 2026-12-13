@@ -52,21 +52,38 @@ class LocalizeErrorExcel(object):
             return self._tab.String(o + self._tab.Pos)
         return None
 
-def LocalizeErrorExcelStart(builder): builder.StartObject(4)
+def LocalizeErrorExcelStart(builder):
+    builder.StartObject(4)
+
 def Start(builder):
-    return LocalizeErrorExcelStart(builder)
-def LocalizeErrorExcelAddKeyField(builder, keyField): builder.PrependUint32Slot(0, keyField, 0)
+    LocalizeErrorExcelStart(builder)
+
+def LocalizeErrorExcelAddKeyField(builder, keyField):
+    builder.PrependUint32Slot(0, keyField, 0)
+
 def AddKeyField(builder, keyField):
-    return LocalizeErrorExcelAddKeyField(builder, keyField)
-def LocalizeErrorExcelAddErrorLevelField(builder, errorLevelField): builder.PrependInt32Slot(1, errorLevelField, 0)
+    LocalizeErrorExcelAddKeyField(builder, keyField)
+
+def LocalizeErrorExcelAddErrorLevelField(builder, errorLevelField):
+    builder.PrependInt32Slot(1, errorLevelField, 0)
+
 def AddErrorLevelField(builder, errorLevelField):
-    return LocalizeErrorExcelAddErrorLevelField(builder, errorLevelField)
-def LocalizeErrorExcelAddKrField(builder, krField): builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(krField), 0)
+    LocalizeErrorExcelAddErrorLevelField(builder, errorLevelField)
+
+def LocalizeErrorExcelAddKrField(builder, krField):
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(krField), 0)
+
 def AddKrField(builder, krField):
-    return LocalizeErrorExcelAddKrField(builder, krField)
-def LocalizeErrorExcelAddJpField(builder, jpField): builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(jpField), 0)
+    LocalizeErrorExcelAddKrField(builder, krField)
+
+def LocalizeErrorExcelAddJpField(builder, jpField):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(jpField), 0)
+
 def AddJpField(builder, jpField):
-    return LocalizeErrorExcelAddJpField(builder, jpField)
-def LocalizeErrorExcelEnd(builder): return builder.EndObject()
+    LocalizeErrorExcelAddJpField(builder, jpField)
+
+def LocalizeErrorExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return LocalizeErrorExcelEnd(builder)

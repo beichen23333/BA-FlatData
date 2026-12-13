@@ -66,27 +66,50 @@ class MinigameJankenCharacterSkillExcel(object):
             return bool(self._tab.Get(flatbuffers.number_types.BoolFlags, o + self._tab.Pos))
         return False
 
-def MinigameJankenCharacterSkillExcelStart(builder): builder.StartObject(6)
+def MinigameJankenCharacterSkillExcelStart(builder):
+    builder.StartObject(6)
+
 def Start(builder):
-    return MinigameJankenCharacterSkillExcelStart(builder)
-def MinigameJankenCharacterSkillExcelAddIdField(builder, idField): builder.PrependInt32Slot(0, idField, 0)
+    MinigameJankenCharacterSkillExcelStart(builder)
+
+def MinigameJankenCharacterSkillExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(0, idField, 0)
+
 def AddIdField(builder, idField):
-    return MinigameJankenCharacterSkillExcelAddIdField(builder, idField)
-def MinigameJankenCharacterSkillExcelAddLocalizeIdField(builder, localizeIdField): builder.PrependUint32Slot(1, localizeIdField, 0)
+    MinigameJankenCharacterSkillExcelAddIdField(builder, idField)
+
+def MinigameJankenCharacterSkillExcelAddLocalizeIdField(builder, localizeIdField):
+    builder.PrependUint32Slot(1, localizeIdField, 0)
+
 def AddLocalizeIdField(builder, localizeIdField):
-    return MinigameJankenCharacterSkillExcelAddLocalizeIdField(builder, localizeIdField)
-def MinigameJankenCharacterSkillExcelAddDataLoadPathField(builder, dataLoadPathField): builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(dataLoadPathField), 0)
+    MinigameJankenCharacterSkillExcelAddLocalizeIdField(builder, localizeIdField)
+
+def MinigameJankenCharacterSkillExcelAddDataLoadPathField(builder, dataLoadPathField):
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(dataLoadPathField), 0)
+
 def AddDataLoadPathField(builder, dataLoadPathField):
-    return MinigameJankenCharacterSkillExcelAddDataLoadPathField(builder, dataLoadPathField)
-def MinigameJankenCharacterSkillExcelAddJankenLogicEffectField(builder, jankenLogicEffectField): builder.PrependInt32Slot(3, jankenLogicEffectField, 0)
+    MinigameJankenCharacterSkillExcelAddDataLoadPathField(builder, dataLoadPathField)
+
+def MinigameJankenCharacterSkillExcelAddJankenLogicEffectField(builder, jankenLogicEffectField):
+    builder.PrependInt32Slot(3, jankenLogicEffectField, 0)
+
 def AddJankenLogicEffectField(builder, jankenLogicEffectField):
-    return MinigameJankenCharacterSkillExcelAddJankenLogicEffectField(builder, jankenLogicEffectField)
-def MinigameJankenCharacterSkillExcelAddSkillCostField(builder, skillCostField): builder.PrependInt32Slot(4, skillCostField, 0)
+    MinigameJankenCharacterSkillExcelAddJankenLogicEffectField(builder, jankenLogicEffectField)
+
+def MinigameJankenCharacterSkillExcelAddSkillCostField(builder, skillCostField):
+    builder.PrependInt32Slot(4, skillCostField, 0)
+
 def AddSkillCostField(builder, skillCostField):
-    return MinigameJankenCharacterSkillExcelAddSkillCostField(builder, skillCostField)
-def MinigameJankenCharacterSkillExcelAddOncePerMatchField(builder, oncePerMatchField): builder.PrependBoolSlot(5, oncePerMatchField, 0)
+    MinigameJankenCharacterSkillExcelAddSkillCostField(builder, skillCostField)
+
+def MinigameJankenCharacterSkillExcelAddOncePerMatchField(builder, oncePerMatchField):
+    builder.PrependBoolSlot(5, oncePerMatchField, 0)
+
 def AddOncePerMatchField(builder, oncePerMatchField):
-    return MinigameJankenCharacterSkillExcelAddOncePerMatchField(builder, oncePerMatchField)
-def MinigameJankenCharacterSkillExcelEnd(builder): return builder.EndObject()
+    MinigameJankenCharacterSkillExcelAddOncePerMatchField(builder, oncePerMatchField)
+
+def MinigameJankenCharacterSkillExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return MinigameJankenCharacterSkillExcelEnd(builder)

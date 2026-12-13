@@ -80,33 +80,62 @@ class TacticalRelayStageRewardExcel(object):
             return bool(self._tab.Get(flatbuffers.number_types.BoolFlags, o + self._tab.Pos))
         return False
 
-def TacticalRelayStageRewardExcelStart(builder): builder.StartObject(8)
+def TacticalRelayStageRewardExcelStart(builder):
+    builder.StartObject(8)
+
 def Start(builder):
-    return TacticalRelayStageRewardExcelStart(builder)
-def TacticalRelayStageRewardExcelAddGroupIdField(builder, groupIdField): builder.PrependInt32Slot(0, groupIdField, 0)
+    TacticalRelayStageRewardExcelStart(builder)
+
+def TacticalRelayStageRewardExcelAddGroupIdField(builder, groupIdField):
+    builder.PrependInt32Slot(0, groupIdField, 0)
+
 def AddGroupIdField(builder, groupIdField):
-    return TacticalRelayStageRewardExcelAddGroupIdField(builder, groupIdField)
-def TacticalRelayStageRewardExcelAddRewardTagField(builder, rewardTagField): builder.PrependFloat32Slot(1, rewardTagField, 0.0)
+    TacticalRelayStageRewardExcelAddGroupIdField(builder, groupIdField)
+
+def TacticalRelayStageRewardExcelAddRewardTagField(builder, rewardTagField):
+    builder.PrependFloat32Slot(1, rewardTagField, 0.0)
+
 def AddRewardTagField(builder, rewardTagField):
-    return TacticalRelayStageRewardExcelAddRewardTagField(builder, rewardTagField)
-def TacticalRelayStageRewardExcelAddClearWaveField(builder, clearWaveField): builder.PrependInt32Slot(2, clearWaveField, 0)
+    TacticalRelayStageRewardExcelAddRewardTagField(builder, rewardTagField)
+
+def TacticalRelayStageRewardExcelAddClearWaveField(builder, clearWaveField):
+    builder.PrependInt32Slot(2, clearWaveField, 0)
+
 def AddClearWaveField(builder, clearWaveField):
-    return TacticalRelayStageRewardExcelAddClearWaveField(builder, clearWaveField)
-def TacticalRelayStageRewardExcelAddRewardProbField(builder, rewardProbField): builder.PrependInt32Slot(3, rewardProbField, 0)
+    TacticalRelayStageRewardExcelAddClearWaveField(builder, clearWaveField)
+
+def TacticalRelayStageRewardExcelAddRewardProbField(builder, rewardProbField):
+    builder.PrependInt32Slot(3, rewardProbField, 0)
+
 def AddRewardProbField(builder, rewardProbField):
-    return TacticalRelayStageRewardExcelAddRewardProbField(builder, rewardProbField)
-def TacticalRelayStageRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField): builder.PrependInt32Slot(4, rewardParcelTypeField, 0)
+    TacticalRelayStageRewardExcelAddRewardProbField(builder, rewardProbField)
+
+def TacticalRelayStageRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField):
+    builder.PrependInt32Slot(4, rewardParcelTypeField, 0)
+
 def AddRewardParcelTypeField(builder, rewardParcelTypeField):
-    return TacticalRelayStageRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
-def TacticalRelayStageRewardExcelAddRewardIdField(builder, rewardIdField): builder.PrependInt32Slot(5, rewardIdField, 0)
+    TacticalRelayStageRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
+
+def TacticalRelayStageRewardExcelAddRewardIdField(builder, rewardIdField):
+    builder.PrependInt32Slot(5, rewardIdField, 0)
+
 def AddRewardIdField(builder, rewardIdField):
-    return TacticalRelayStageRewardExcelAddRewardIdField(builder, rewardIdField)
-def TacticalRelayStageRewardExcelAddRewardAmountField(builder, rewardAmountField): builder.PrependInt32Slot(6, rewardAmountField, 0)
+    TacticalRelayStageRewardExcelAddRewardIdField(builder, rewardIdField)
+
+def TacticalRelayStageRewardExcelAddRewardAmountField(builder, rewardAmountField):
+    builder.PrependInt32Slot(6, rewardAmountField, 0)
+
 def AddRewardAmountField(builder, rewardAmountField):
-    return TacticalRelayStageRewardExcelAddRewardAmountField(builder, rewardAmountField)
-def TacticalRelayStageRewardExcelAddIsDisplayedField(builder, isDisplayedField): builder.PrependBoolSlot(7, isDisplayedField, 0)
+    TacticalRelayStageRewardExcelAddRewardAmountField(builder, rewardAmountField)
+
+def TacticalRelayStageRewardExcelAddIsDisplayedField(builder, isDisplayedField):
+    builder.PrependBoolSlot(7, isDisplayedField, 0)
+
 def AddIsDisplayedField(builder, isDisplayedField):
-    return TacticalRelayStageRewardExcelAddIsDisplayedField(builder, isDisplayedField)
-def TacticalRelayStageRewardExcelEnd(builder): return builder.EndObject()
+    TacticalRelayStageRewardExcelAddIsDisplayedField(builder, isDisplayedField)
+
+def TacticalRelayStageRewardExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return TacticalRelayStageRewardExcelEnd(builder)

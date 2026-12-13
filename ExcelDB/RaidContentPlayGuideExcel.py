@@ -73,30 +73,56 @@ class RaidContentPlayGuideExcel(object):
             return self._tab.Get(flatbuffers.number_types.Uint32Flags, o + self._tab.Pos)
         return 0
 
-def RaidContentPlayGuideExcelStart(builder): builder.StartObject(7)
+def RaidContentPlayGuideExcelStart(builder):
+    builder.StartObject(7)
+
 def Start(builder):
-    return RaidContentPlayGuideExcelStart(builder)
-def RaidContentPlayGuideExcelAddIdField(builder, idField): builder.PrependInt32Slot(0, idField, 0)
+    RaidContentPlayGuideExcelStart(builder)
+
+def RaidContentPlayGuideExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(0, idField, 0)
+
 def AddIdField(builder, idField):
-    return RaidContentPlayGuideExcelAddIdField(builder, idField)
-def RaidContentPlayGuideExcelAddRaidBossGroupTypeField(builder, raidBossGroupTypeField): builder.PrependInt32Slot(1, raidBossGroupTypeField, 0)
+    RaidContentPlayGuideExcelAddIdField(builder, idField)
+
+def RaidContentPlayGuideExcelAddRaidBossGroupTypeField(builder, raidBossGroupTypeField):
+    builder.PrependInt32Slot(1, raidBossGroupTypeField, 0)
+
 def AddRaidBossGroupTypeField(builder, raidBossGroupTypeField):
-    return RaidContentPlayGuideExcelAddRaidBossGroupTypeField(builder, raidBossGroupTypeField)
-def RaidContentPlayGuideExcelAddIsPCBuildField(builder, isPCBuildField): builder.PrependBoolSlot(2, isPCBuildField, 0)
+    RaidContentPlayGuideExcelAddRaidBossGroupTypeField(builder, raidBossGroupTypeField)
+
+def RaidContentPlayGuideExcelAddIsPCBuildField(builder, isPCBuildField):
+    builder.PrependBoolSlot(2, isPCBuildField, 0)
+
 def AddIsPCBuildField(builder, isPCBuildField):
-    return RaidContentPlayGuideExcelAddIsPCBuildField(builder, isPCBuildField)
-def RaidContentPlayGuideExcelAddDisplayOrderField(builder, displayOrderField): builder.PrependInt32Slot(3, displayOrderField, 0)
+    RaidContentPlayGuideExcelAddIsPCBuildField(builder, isPCBuildField)
+
+def RaidContentPlayGuideExcelAddDisplayOrderField(builder, displayOrderField):
+    builder.PrependInt32Slot(3, displayOrderField, 0)
+
 def AddDisplayOrderField(builder, displayOrderField):
-    return RaidContentPlayGuideExcelAddDisplayOrderField(builder, displayOrderField)
-def RaidContentPlayGuideExcelAddGuideTitleField(builder, guideTitleField): builder.PrependUint32Slot(4, guideTitleField, 0)
+    RaidContentPlayGuideExcelAddDisplayOrderField(builder, displayOrderField)
+
+def RaidContentPlayGuideExcelAddGuideTitleField(builder, guideTitleField):
+    builder.PrependUint32Slot(4, guideTitleField, 0)
+
 def AddGuideTitleField(builder, guideTitleField):
-    return RaidContentPlayGuideExcelAddGuideTitleField(builder, guideTitleField)
-def RaidContentPlayGuideExcelAddGuideImagePathField(builder, guideImagePathField): builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(guideImagePathField), 0)
+    RaidContentPlayGuideExcelAddGuideTitleField(builder, guideTitleField)
+
+def RaidContentPlayGuideExcelAddGuideImagePathField(builder, guideImagePathField):
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(guideImagePathField), 0)
+
 def AddGuideImagePathField(builder, guideImagePathField):
-    return RaidContentPlayGuideExcelAddGuideImagePathField(builder, guideImagePathField)
-def RaidContentPlayGuideExcelAddGuideTextField(builder, guideTextField): builder.PrependUint32Slot(6, guideTextField, 0)
+    RaidContentPlayGuideExcelAddGuideImagePathField(builder, guideImagePathField)
+
+def RaidContentPlayGuideExcelAddGuideTextField(builder, guideTextField):
+    builder.PrependUint32Slot(6, guideTextField, 0)
+
 def AddGuideTextField(builder, guideTextField):
-    return RaidContentPlayGuideExcelAddGuideTextField(builder, guideTextField)
-def RaidContentPlayGuideExcelEnd(builder): return builder.EndObject()
+    RaidContentPlayGuideExcelAddGuideTextField(builder, guideTextField)
+
+def RaidContentPlayGuideExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return RaidContentPlayGuideExcelEnd(builder)

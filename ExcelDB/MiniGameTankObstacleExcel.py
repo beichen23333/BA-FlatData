@@ -73,30 +73,56 @@ class MiniGameTankObstacleExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
-def MiniGameTankObstacleExcelStart(builder): builder.StartObject(7)
+def MiniGameTankObstacleExcelStart(builder):
+    builder.StartObject(7)
+
 def Start(builder):
-    return MiniGameTankObstacleExcelStart(builder)
-def MiniGameTankObstacleExcelAddEventContentIdField(builder, eventContentIdField): builder.PrependInt32Slot(0, eventContentIdField, 0)
+    MiniGameTankObstacleExcelStart(builder)
+
+def MiniGameTankObstacleExcelAddEventContentIdField(builder, eventContentIdField):
+    builder.PrependInt32Slot(0, eventContentIdField, 0)
+
 def AddEventContentIdField(builder, eventContentIdField):
-    return MiniGameTankObstacleExcelAddEventContentIdField(builder, eventContentIdField)
-def MiniGameTankObstacleExcelAddUniqueIdField(builder, uniqueIdField): builder.PrependInt32Slot(1, uniqueIdField, 0)
+    MiniGameTankObstacleExcelAddEventContentIdField(builder, eventContentIdField)
+
+def MiniGameTankObstacleExcelAddUniqueIdField(builder, uniqueIdField):
+    builder.PrependInt32Slot(1, uniqueIdField, 0)
+
 def AddUniqueIdField(builder, uniqueIdField):
-    return MiniGameTankObstacleExcelAddUniqueIdField(builder, uniqueIdField)
-def MiniGameTankObstacleExcelAddPrefabNameField(builder, prefabNameField): builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(prefabNameField), 0)
+    MiniGameTankObstacleExcelAddUniqueIdField(builder, uniqueIdField)
+
+def MiniGameTankObstacleExcelAddPrefabNameField(builder, prefabNameField):
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(prefabNameField), 0)
+
 def AddPrefabNameField(builder, prefabNameField):
-    return MiniGameTankObstacleExcelAddPrefabNameField(builder, prefabNameField)
-def MiniGameTankObstacleExcelAddObstacleTypeField(builder, obstacleTypeField): builder.PrependInt32Slot(3, obstacleTypeField, 0)
+    MiniGameTankObstacleExcelAddPrefabNameField(builder, prefabNameField)
+
+def MiniGameTankObstacleExcelAddObstacleTypeField(builder, obstacleTypeField):
+    builder.PrependInt32Slot(3, obstacleTypeField, 0)
+
 def AddObstacleTypeField(builder, obstacleTypeField):
-    return MiniGameTankObstacleExcelAddObstacleTypeField(builder, obstacleTypeField)
-def MiniGameTankObstacleExcelAddFallingScanDistanceField(builder, fallingScanDistanceField): builder.PrependInt32Slot(4, fallingScanDistanceField, 0)
+    MiniGameTankObstacleExcelAddObstacleTypeField(builder, obstacleTypeField)
+
+def MiniGameTankObstacleExcelAddFallingScanDistanceField(builder, fallingScanDistanceField):
+    builder.PrependInt32Slot(4, fallingScanDistanceField, 0)
+
 def AddFallingScanDistanceField(builder, fallingScanDistanceField):
-    return MiniGameTankObstacleExcelAddFallingScanDistanceField(builder, fallingScanDistanceField)
-def MiniGameTankObstacleExcelAddFallingIndicatorDisplayTimeField(builder, fallingIndicatorDisplayTimeField): builder.PrependInt32Slot(5, fallingIndicatorDisplayTimeField, 0)
+    MiniGameTankObstacleExcelAddFallingScanDistanceField(builder, fallingScanDistanceField)
+
+def MiniGameTankObstacleExcelAddFallingIndicatorDisplayTimeField(builder, fallingIndicatorDisplayTimeField):
+    builder.PrependInt32Slot(5, fallingIndicatorDisplayTimeField, 0)
+
 def AddFallingIndicatorDisplayTimeField(builder, fallingIndicatorDisplayTimeField):
-    return MiniGameTankObstacleExcelAddFallingIndicatorDisplayTimeField(builder, fallingIndicatorDisplayTimeField)
-def MiniGameTankObstacleExcelAddFallingTimeField(builder, fallingTimeField): builder.PrependInt32Slot(6, fallingTimeField, 0)
+    MiniGameTankObstacleExcelAddFallingIndicatorDisplayTimeField(builder, fallingIndicatorDisplayTimeField)
+
+def MiniGameTankObstacleExcelAddFallingTimeField(builder, fallingTimeField):
+    builder.PrependInt32Slot(6, fallingTimeField, 0)
+
 def AddFallingTimeField(builder, fallingTimeField):
-    return MiniGameTankObstacleExcelAddFallingTimeField(builder, fallingTimeField)
-def MiniGameTankObstacleExcelEnd(builder): return builder.EndObject()
+    MiniGameTankObstacleExcelAddFallingTimeField(builder, fallingTimeField)
+
+def MiniGameTankObstacleExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return MiniGameTankObstacleExcelEnd(builder)

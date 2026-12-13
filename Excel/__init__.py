@@ -21,11 +21,11 @@ from .ConstContentsExcel import ConstContentsExcel
 from .ConstEventCommonExcel import ConstEventCommonExcel
 from .ConstFieldExcel import ConstFieldExcel
 from .ConstKeyMappingExcel import ConstKeyMappingExcel
+from .ConstMiniGameShootingExcel import ConstMiniGameShootingExcel
+from .ConstMiniGameTankExcel import ConstMiniGameTankExcel
 from .ConstMinigameCCGExcel import ConstMinigameCCGExcel
 from .ConstMinigameJankenExcel import ConstMinigameJankenExcel
 from .ConstMinigameRoadPuzzleExcel import ConstMinigameRoadPuzzleExcel
-from .ConstMiniGameShootingExcel import ConstMiniGameShootingExcel
-from .ConstMiniGameTankExcel import ConstMiniGameTankExcel
 from .ConstMinigameTBGExcel import ConstMinigameTBGExcel
 from .ConstNewbieContentExcel import ConstNewbieContentExcel
 from .ConstStrategyExcel import ConstStrategyExcel
@@ -64,7 +64,6 @@ from .KnockBackExcel import KnockBackExcel
 from .LimitedStageExcel import LimitedStageExcel
 from .LimitedStageRewardExcel import LimitedStageRewardExcel
 from .LimitedStageSeasonExcel import LimitedStageSeasonExcel
-from .LocalizeCCGExcel import LocalizeCCGExcel
 from .LocalizeFieldExcel import LocalizeFieldExcel
 from .LocalizeKeyMappingExcel import LocalizeKeyMappingExcel
 from .LocalizeSNSExcel import LocalizeSNSExcel
@@ -95,6 +94,7 @@ from .TacticTimeAttackSimulatorConfigExcel import TacticTimeAttackSimulatorConfi
 from .TagExcel import TagExcel
 from .TranscendenceRecipeExcel import TranscendenceRecipeExcel
 from .WeekDungeonFindGiftRewardExcel import WeekDungeonFindGiftRewardExcel
+from .LocalizeCCGExcel import LocalizeCCGExcel
 from .BattleExcelTable import BattleExcelTable
 from .BossPhaseExcelTable import BossPhaseExcelTable
 from .BuffParticleExcelTable import BuffParticleExcelTable
@@ -111,11 +111,11 @@ from .ConstContentsExcelTable import ConstContentsExcelTable
 from .ConstEventCommonExcelTable import ConstEventCommonExcelTable
 from .ConstFieldExcelTable import ConstFieldExcelTable
 from .ConstKeyMappingExcelTable import ConstKeyMappingExcelTable
+from .ConstMiniGameShootingExcelTable import ConstMiniGameShootingExcelTable
+from .ConstMiniGameTankExcelTable import ConstMiniGameTankExcelTable
 from .ConstMinigameCCGExcelTable import ConstMinigameCCGExcelTable
 from .ConstMinigameJankenExcelTable import ConstMinigameJankenExcelTable
 from .ConstMinigameRoadPuzzleExcelTable import ConstMinigameRoadPuzzleExcelTable
-from .ConstMiniGameShootingExcelTable import ConstMiniGameShootingExcelTable
-from .ConstMiniGameTankExcelTable import ConstMiniGameTankExcelTable
 from .ConstMinigameTBGExcelTable import ConstMinigameTBGExcelTable
 from .ConstNewbieContentExcelTable import ConstNewbieContentExcelTable
 from .ConstStrategyExcelTable import ConstStrategyExcelTable
@@ -151,7 +151,6 @@ from .KnockBackExcelTable import KnockBackExcelTable
 from .LimitedStageExcelTable import LimitedStageExcelTable
 from .LimitedStageRewardExcelTable import LimitedStageRewardExcelTable
 from .LimitedStageSeasonExcelTable import LimitedStageSeasonExcelTable
-from .LocalizeCCGExcelTable import LocalizeCCGExcelTable
 from .LocalizeFieldExcelTable import LocalizeFieldExcelTable
 from .LocalizeKeyMappingExcelTable import LocalizeKeyMappingExcelTable
 from .LocalizeSNSExcelTable import LocalizeSNSExcelTable
@@ -174,3 +173,4 @@ from .TacticTimeAttackSimulatorConfigExcelTable import TacticTimeAttackSimulator
 from .TagExcelTable import TagExcelTable
 from .TranscendenceRecipeExcelTable import TranscendenceRecipeExcelTable
 from .WeekDungeonFindGiftRewardExcelTable import WeekDungeonFindGiftRewardExcelTable
+from .LocalizeCCGExcelTable import LocalizeCCGExcelTable

@@ -66,27 +66,50 @@ class CharacterAdaptationExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
-def CharacterAdaptationExcelStart(builder): builder.StartObject(6)
+def CharacterAdaptationExcelStart(builder):
+    builder.StartObject(6)
+
 def Start(builder):
-    return CharacterAdaptationExcelStart(builder)
-def CharacterAdaptationExcelAddSeasonIdField(builder, seasonIdField): builder.PrependInt32Slot(0, seasonIdField, 0)
+    CharacterAdaptationExcelStart(builder)
+
+def CharacterAdaptationExcelAddSeasonIdField(builder, seasonIdField):
+    builder.PrependInt32Slot(0, seasonIdField, 0)
+
 def AddSeasonIdField(builder, seasonIdField):
-    return CharacterAdaptationExcelAddSeasonIdField(builder, seasonIdField)
-def CharacterAdaptationExcelAddAdaptationCharacterIdField(builder, adaptationCharacterIdField): builder.PrependInt32Slot(1, adaptationCharacterIdField, 0)
+    CharacterAdaptationExcelAddSeasonIdField(builder, seasonIdField)
+
+def CharacterAdaptationExcelAddAdaptationCharacterIdField(builder, adaptationCharacterIdField):
+    builder.PrependInt32Slot(1, adaptationCharacterIdField, 0)
+
 def AddAdaptationCharacterIdField(builder, adaptationCharacterIdField):
-    return CharacterAdaptationExcelAddAdaptationCharacterIdField(builder, adaptationCharacterIdField)
-def CharacterAdaptationExcelAddChooseBtnPathField(builder, chooseBtnPathField): builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(chooseBtnPathField), 0)
+    CharacterAdaptationExcelAddAdaptationCharacterIdField(builder, adaptationCharacterIdField)
+
+def CharacterAdaptationExcelAddChooseBtnPathField(builder, chooseBtnPathField):
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(chooseBtnPathField), 0)
+
 def AddChooseBtnPathField(builder, chooseBtnPathField):
-    return CharacterAdaptationExcelAddChooseBtnPathField(builder, chooseBtnPathField)
-def CharacterAdaptationExcelAddProgressOrderField(builder, progressOrderField): builder.PrependInt32Slot(3, progressOrderField, 0)
+    CharacterAdaptationExcelAddChooseBtnPathField(builder, chooseBtnPathField)
+
+def CharacterAdaptationExcelAddProgressOrderField(builder, progressOrderField):
+    builder.PrependInt32Slot(3, progressOrderField, 0)
+
 def AddProgressOrderField(builder, progressOrderField):
-    return CharacterAdaptationExcelAddProgressOrderField(builder, progressOrderField)
-def CharacterAdaptationExcelAddAdaptationMissionStepCountField(builder, adaptationMissionStepCountField): builder.PrependInt32Slot(4, adaptationMissionStepCountField, 0)
+    CharacterAdaptationExcelAddProgressOrderField(builder, progressOrderField)
+
+def CharacterAdaptationExcelAddAdaptationMissionStepCountField(builder, adaptationMissionStepCountField):
+    builder.PrependInt32Slot(4, adaptationMissionStepCountField, 0)
+
 def AddAdaptationMissionStepCountField(builder, adaptationMissionStepCountField):
-    return CharacterAdaptationExcelAddAdaptationMissionStepCountField(builder, adaptationMissionStepCountField)
-def CharacterAdaptationExcelAddCharacterStepGrowthGroupIdField(builder, characterStepGrowthGroupIdField): builder.PrependInt32Slot(5, characterStepGrowthGroupIdField, 0)
+    CharacterAdaptationExcelAddAdaptationMissionStepCountField(builder, adaptationMissionStepCountField)
+
+def CharacterAdaptationExcelAddCharacterStepGrowthGroupIdField(builder, characterStepGrowthGroupIdField):
+    builder.PrependInt32Slot(5, characterStepGrowthGroupIdField, 0)
+
 def AddCharacterStepGrowthGroupIdField(builder, characterStepGrowthGroupIdField):
-    return CharacterAdaptationExcelAddCharacterStepGrowthGroupIdField(builder, characterStepGrowthGroupIdField)
-def CharacterAdaptationExcelEnd(builder): return builder.EndObject()
+    CharacterAdaptationExcelAddCharacterStepGrowthGroupIdField(builder, characterStepGrowthGroupIdField)
+
+def CharacterAdaptationExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return CharacterAdaptationExcelEnd(builder)

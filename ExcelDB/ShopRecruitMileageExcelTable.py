@@ -49,15 +49,26 @@ class ShopRecruitMileageExcelTable(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         return o == 0
 
-def ShopRecruitMileageExcelTableStart(builder): builder.StartObject(1)
+def ShopRecruitMileageExcelTableStart(builder):
+    builder.StartObject(1)
+
 def Start(builder):
-    return ShopRecruitMileageExcelTableStart(builder)
-def ShopRecruitMileageExcelTableAddDataList(builder, dataList): builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+    ShopRecruitMileageExcelTableStart(builder)
+
+def ShopRecruitMileageExcelTableAddDataList(builder, dataList):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+
 def AddDataList(builder, dataList):
-    return ShopRecruitMileageExcelTableAddDataList(builder, dataList)
-def ShopRecruitMileageExcelTableStartDataListVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartDataListVector(builder, numElems):
+    ShopRecruitMileageExcelTableAddDataList(builder, dataList)
+
+def ShopRecruitMileageExcelTableStartDataListVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartDataListVector(builder, numElems: int) -> int:
     return ShopRecruitMileageExcelTableStartDataListVector(builder, numElems)
-def ShopRecruitMileageExcelTableEnd(builder): return builder.EndObject()
+
+def ShopRecruitMileageExcelTableEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return ShopRecruitMileageExcelTableEnd(builder)

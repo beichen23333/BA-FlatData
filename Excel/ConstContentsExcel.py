@@ -94,39 +94,100 @@ class ConstContentsExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
-def ConstContentsExcelStart(builder): builder.StartObject(10)
+    # ConstContentsExcel
+    def VoiceMailCharacterCoolTimeDayField(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+        return 0
+
+    # ConstContentsExcel
+    def PermanentMiniGameInitialsField(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
+def ConstContentsExcelStart(builder):
+    builder.StartObject(12)
+
 def Start(builder):
-    return ConstContentsExcelStart(builder)
-def ConstContentsExcelAddUseSearchFieldOptimizeField(builder, useSearchFieldOptimizeField): builder.PrependBoolSlot(0, useSearchFieldOptimizeField, 0)
+    ConstContentsExcelStart(builder)
+
+def ConstContentsExcelAddUseSearchFieldOptimizeField(builder, useSearchFieldOptimizeField):
+    builder.PrependBoolSlot(0, useSearchFieldOptimizeField, 0)
+
 def AddUseSearchFieldOptimizeField(builder, useSearchFieldOptimizeField):
-    return ConstContentsExcelAddUseSearchFieldOptimizeField(builder, useSearchFieldOptimizeField)
-def ConstContentsExcelAddSearchUpdateTimeField(builder, searchUpdateTimeField): builder.PrependFloat32Slot(1, searchUpdateTimeField, 0.0)
+    ConstContentsExcelAddUseSearchFieldOptimizeField(builder, useSearchFieldOptimizeField)
+
+def ConstContentsExcelAddSearchUpdateTimeField(builder, searchUpdateTimeField):
+    builder.PrependFloat32Slot(1, searchUpdateTimeField, 0.0)
+
 def AddSearchUpdateTimeField(builder, searchUpdateTimeField):
-    return ConstContentsExcelAddSearchUpdateTimeField(builder, searchUpdateTimeField)
-def ConstContentsExcelAddLobbyDayTimeFromField(builder, lobbyDayTimeFromField): builder.PrependInt32Slot(2, lobbyDayTimeFromField, 0)
+    ConstContentsExcelAddSearchUpdateTimeField(builder, searchUpdateTimeField)
+
+def ConstContentsExcelAddLobbyDayTimeFromField(builder, lobbyDayTimeFromField):
+    builder.PrependInt32Slot(2, lobbyDayTimeFromField, 0)
+
 def AddLobbyDayTimeFromField(builder, lobbyDayTimeFromField):
-    return ConstContentsExcelAddLobbyDayTimeFromField(builder, lobbyDayTimeFromField)
-def ConstContentsExcelAddLobbyNightTimeFromField(builder, lobbyNightTimeFromField): builder.PrependInt32Slot(3, lobbyNightTimeFromField, 0)
+    ConstContentsExcelAddLobbyDayTimeFromField(builder, lobbyDayTimeFromField)
+
+def ConstContentsExcelAddLobbyNightTimeFromField(builder, lobbyNightTimeFromField):
+    builder.PrependInt32Slot(3, lobbyNightTimeFromField, 0)
+
 def AddLobbyNightTimeFromField(builder, lobbyNightTimeFromField):
-    return ConstContentsExcelAddLobbyNightTimeFromField(builder, lobbyNightTimeFromField)
-def ConstContentsExcelAddCharacterUsageRaidRecentSeasonField(builder, characterUsageRaidRecentSeasonField): builder.PrependInt32Slot(4, characterUsageRaidRecentSeasonField, 0)
+    ConstContentsExcelAddLobbyNightTimeFromField(builder, lobbyNightTimeFromField)
+
+def ConstContentsExcelAddCharacterUsageRaidRecentSeasonField(builder, characterUsageRaidRecentSeasonField):
+    builder.PrependInt32Slot(4, characterUsageRaidRecentSeasonField, 0)
+
 def AddCharacterUsageRaidRecentSeasonField(builder, characterUsageRaidRecentSeasonField):
-    return ConstContentsExcelAddCharacterUsageRaidRecentSeasonField(builder, characterUsageRaidRecentSeasonField)
-def ConstContentsExcelAddCharacterUsageEliminateRaidRecentSeasonField(builder, characterUsageEliminateRaidRecentSeasonField): builder.PrependInt32Slot(5, characterUsageEliminateRaidRecentSeasonField, 0)
+    ConstContentsExcelAddCharacterUsageRaidRecentSeasonField(builder, characterUsageRaidRecentSeasonField)
+
+def ConstContentsExcelAddCharacterUsageEliminateRaidRecentSeasonField(builder, characterUsageEliminateRaidRecentSeasonField):
+    builder.PrependInt32Slot(5, characterUsageEliminateRaidRecentSeasonField, 0)
+
 def AddCharacterUsageEliminateRaidRecentSeasonField(builder, characterUsageEliminateRaidRecentSeasonField):
-    return ConstContentsExcelAddCharacterUsageEliminateRaidRecentSeasonField(builder, characterUsageEliminateRaidRecentSeasonField)
-def ConstContentsExcelAddCharacterUsageMinSampleDifficultyField(builder, characterUsageMinSampleDifficultyField): builder.PrependInt32Slot(6, characterUsageMinSampleDifficultyField, 0)
+    ConstContentsExcelAddCharacterUsageEliminateRaidRecentSeasonField(builder, characterUsageEliminateRaidRecentSeasonField)
+
+def ConstContentsExcelAddCharacterUsageMinSampleDifficultyField(builder, characterUsageMinSampleDifficultyField):
+    builder.PrependInt32Slot(6, characterUsageMinSampleDifficultyField, 0)
+
 def AddCharacterUsageMinSampleDifficultyField(builder, characterUsageMinSampleDifficultyField):
-    return ConstContentsExcelAddCharacterUsageMinSampleDifficultyField(builder, characterUsageMinSampleDifficultyField)
-def ConstContentsExcelAddCharacterUsageMinAccountSampleCountField(builder, characterUsageMinAccountSampleCountField): builder.PrependInt32Slot(7, characterUsageMinAccountSampleCountField, 0)
+    ConstContentsExcelAddCharacterUsageMinSampleDifficultyField(builder, characterUsageMinSampleDifficultyField)
+
+def ConstContentsExcelAddCharacterUsageMinAccountSampleCountField(builder, characterUsageMinAccountSampleCountField):
+    builder.PrependInt32Slot(7, characterUsageMinAccountSampleCountField, 0)
+
 def AddCharacterUsageMinAccountSampleCountField(builder, characterUsageMinAccountSampleCountField):
-    return ConstContentsExcelAddCharacterUsageMinAccountSampleCountField(builder, characterUsageMinAccountSampleCountField)
-def ConstContentsExcelAddCharacterUsageRawDataRetentionInDaysField(builder, characterUsageRawDataRetentionInDaysField): builder.PrependInt32Slot(8, characterUsageRawDataRetentionInDaysField, 0)
+    ConstContentsExcelAddCharacterUsageMinAccountSampleCountField(builder, characterUsageMinAccountSampleCountField)
+
+def ConstContentsExcelAddCharacterUsageRawDataRetentionInDaysField(builder, characterUsageRawDataRetentionInDaysField):
+    builder.PrependInt32Slot(8, characterUsageRawDataRetentionInDaysField, 0)
+
 def AddCharacterUsageRawDataRetentionInDaysField(builder, characterUsageRawDataRetentionInDaysField):
-    return ConstContentsExcelAddCharacterUsageRawDataRetentionInDaysField(builder, characterUsageRawDataRetentionInDaysField)
-def ConstContentsExcelAddCharacterUsageAggregateCycleInHoursField(builder, characterUsageAggregateCycleInHoursField): builder.PrependInt32Slot(9, characterUsageAggregateCycleInHoursField, 0)
+    ConstContentsExcelAddCharacterUsageRawDataRetentionInDaysField(builder, characterUsageRawDataRetentionInDaysField)
+
+def ConstContentsExcelAddCharacterUsageAggregateCycleInHoursField(builder, characterUsageAggregateCycleInHoursField):
+    builder.PrependInt32Slot(9, characterUsageAggregateCycleInHoursField, 0)
+
 def AddCharacterUsageAggregateCycleInHoursField(builder, characterUsageAggregateCycleInHoursField):
-    return ConstContentsExcelAddCharacterUsageAggregateCycleInHoursField(builder, characterUsageAggregateCycleInHoursField)
-def ConstContentsExcelEnd(builder): return builder.EndObject()
+    ConstContentsExcelAddCharacterUsageAggregateCycleInHoursField(builder, characterUsageAggregateCycleInHoursField)
+
+def ConstContentsExcelAddVoiceMailCharacterCoolTimeDayField(builder, voiceMailCharacterCoolTimeDayField):
+    builder.PrependInt32Slot(10, voiceMailCharacterCoolTimeDayField, 0)
+
+def AddVoiceMailCharacterCoolTimeDayField(builder, voiceMailCharacterCoolTimeDayField):
+    ConstContentsExcelAddVoiceMailCharacterCoolTimeDayField(builder, voiceMailCharacterCoolTimeDayField)
+
+def ConstContentsExcelAddPermanentMiniGameInitialsField(builder, permanentMiniGameInitialsField):
+    builder.PrependUOffsetTRelativeSlot(11, flatbuffers.number_types.UOffsetTFlags.py_type(permanentMiniGameInitialsField), 0)
+
+def AddPermanentMiniGameInitialsField(builder, permanentMiniGameInitialsField):
+    ConstContentsExcelAddPermanentMiniGameInitialsField(builder, permanentMiniGameInitialsField)
+
+def ConstContentsExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return ConstContentsExcelEnd(builder)

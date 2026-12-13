@@ -119,33 +119,62 @@ class MinigameJankenRewardScoreItemExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         return o == 0
 
-def MinigameJankenRewardScoreItemExcelStart(builder): builder.StartObject(5)
+def MinigameJankenRewardScoreItemExcelStart(builder):
+    builder.StartObject(5)
+
 def Start(builder):
-    return MinigameJankenRewardScoreItemExcelStart(builder)
-def MinigameJankenRewardScoreItemExcelAddIdField(builder, idField): builder.PrependInt32Slot(0, idField, 0)
+    MinigameJankenRewardScoreItemExcelStart(builder)
+
+def MinigameJankenRewardScoreItemExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(0, idField, 0)
+
 def AddIdField(builder, idField):
-    return MinigameJankenRewardScoreItemExcelAddIdField(builder, idField)
-def MinigameJankenRewardScoreItemExcelAddEventContentIdField(builder, eventContentIdField): builder.PrependInt32Slot(1, eventContentIdField, 0)
+    MinigameJankenRewardScoreItemExcelAddIdField(builder, idField)
+
+def MinigameJankenRewardScoreItemExcelAddEventContentIdField(builder, eventContentIdField):
+    builder.PrependInt32Slot(1, eventContentIdField, 0)
+
 def AddEventContentIdField(builder, eventContentIdField):
-    return MinigameJankenRewardScoreItemExcelAddEventContentIdField(builder, eventContentIdField)
-def MinigameJankenRewardScoreItemExcelAddParcelTypeField(builder, parcelTypeField): builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(parcelTypeField), 0)
+    MinigameJankenRewardScoreItemExcelAddEventContentIdField(builder, eventContentIdField)
+
+def MinigameJankenRewardScoreItemExcelAddParcelTypeField(builder, parcelTypeField):
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(parcelTypeField), 0)
+
 def AddParcelTypeField(builder, parcelTypeField):
-    return MinigameJankenRewardScoreItemExcelAddParcelTypeField(builder, parcelTypeField)
-def MinigameJankenRewardScoreItemExcelStartParcelTypeFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartParcelTypeFieldVector(builder, numElems):
+    MinigameJankenRewardScoreItemExcelAddParcelTypeField(builder, parcelTypeField)
+
+def MinigameJankenRewardScoreItemExcelStartParcelTypeFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartParcelTypeFieldVector(builder, numElems: int) -> int:
     return MinigameJankenRewardScoreItemExcelStartParcelTypeFieldVector(builder, numElems)
-def MinigameJankenRewardScoreItemExcelAddParcelUniqueIdField(builder, parcelUniqueIdField): builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(parcelUniqueIdField), 0)
+
+def MinigameJankenRewardScoreItemExcelAddParcelUniqueIdField(builder, parcelUniqueIdField):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(parcelUniqueIdField), 0)
+
 def AddParcelUniqueIdField(builder, parcelUniqueIdField):
-    return MinigameJankenRewardScoreItemExcelAddParcelUniqueIdField(builder, parcelUniqueIdField)
-def MinigameJankenRewardScoreItemExcelStartParcelUniqueIdFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartParcelUniqueIdFieldVector(builder, numElems):
+    MinigameJankenRewardScoreItemExcelAddParcelUniqueIdField(builder, parcelUniqueIdField)
+
+def MinigameJankenRewardScoreItemExcelStartParcelUniqueIdFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartParcelUniqueIdFieldVector(builder, numElems: int) -> int:
     return MinigameJankenRewardScoreItemExcelStartParcelUniqueIdFieldVector(builder, numElems)
-def MinigameJankenRewardScoreItemExcelAddAmountField(builder, amountField): builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(amountField), 0)
+
+def MinigameJankenRewardScoreItemExcelAddAmountField(builder, amountField):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(amountField), 0)
+
 def AddAmountField(builder, amountField):
-    return MinigameJankenRewardScoreItemExcelAddAmountField(builder, amountField)
-def MinigameJankenRewardScoreItemExcelStartAmountFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartAmountFieldVector(builder, numElems):
+    MinigameJankenRewardScoreItemExcelAddAmountField(builder, amountField)
+
+def MinigameJankenRewardScoreItemExcelStartAmountFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartAmountFieldVector(builder, numElems: int) -> int:
     return MinigameJankenRewardScoreItemExcelStartAmountFieldVector(builder, numElems)
-def MinigameJankenRewardScoreItemExcelEnd(builder): return builder.EndObject()
+
+def MinigameJankenRewardScoreItemExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return MinigameJankenRewardScoreItemExcelEnd(builder)

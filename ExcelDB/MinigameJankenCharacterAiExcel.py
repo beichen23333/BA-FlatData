@@ -66,27 +66,50 @@ class MinigameJankenCharacterAiExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
-def MinigameJankenCharacterAiExcelStart(builder): builder.StartObject(6)
+def MinigameJankenCharacterAiExcelStart(builder):
+    builder.StartObject(6)
+
 def Start(builder):
-    return MinigameJankenCharacterAiExcelStart(builder)
-def MinigameJankenCharacterAiExcelAddIdField(builder, idField): builder.PrependInt32Slot(0, idField, 0)
+    MinigameJankenCharacterAiExcelStart(builder)
+
+def MinigameJankenCharacterAiExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(0, idField, 0)
+
 def AddIdField(builder, idField):
-    return MinigameJankenCharacterAiExcelAddIdField(builder, idField)
-def MinigameJankenCharacterAiExcelAddGroupIdField(builder, groupIdField): builder.PrependInt32Slot(1, groupIdField, 0)
+    MinigameJankenCharacterAiExcelAddIdField(builder, idField)
+
+def MinigameJankenCharacterAiExcelAddGroupIdField(builder, groupIdField):
+    builder.PrependInt32Slot(1, groupIdField, 0)
+
 def AddGroupIdField(builder, groupIdField):
-    return MinigameJankenCharacterAiExcelAddGroupIdField(builder, groupIdField)
-def MinigameJankenCharacterAiExcelAddRockField(builder, rockField): builder.PrependInt32Slot(2, rockField, 0)
+    MinigameJankenCharacterAiExcelAddGroupIdField(builder, groupIdField)
+
+def MinigameJankenCharacterAiExcelAddRockField(builder, rockField):
+    builder.PrependInt32Slot(2, rockField, 0)
+
 def AddRockField(builder, rockField):
-    return MinigameJankenCharacterAiExcelAddRockField(builder, rockField)
-def MinigameJankenCharacterAiExcelAddScissorField(builder, scissorField): builder.PrependInt32Slot(3, scissorField, 0)
+    MinigameJankenCharacterAiExcelAddRockField(builder, rockField)
+
+def MinigameJankenCharacterAiExcelAddScissorField(builder, scissorField):
+    builder.PrependInt32Slot(3, scissorField, 0)
+
 def AddScissorField(builder, scissorField):
-    return MinigameJankenCharacterAiExcelAddScissorField(builder, scissorField)
-def MinigameJankenCharacterAiExcelAddPaperField(builder, paperField): builder.PrependInt32Slot(4, paperField, 0)
+    MinigameJankenCharacterAiExcelAddScissorField(builder, scissorField)
+
+def MinigameJankenCharacterAiExcelAddPaperField(builder, paperField):
+    builder.PrependInt32Slot(4, paperField, 0)
+
 def AddPaperField(builder, paperField):
-    return MinigameJankenCharacterAiExcelAddPaperField(builder, paperField)
-def MinigameJankenCharacterAiExcelAddGroupChanceField(builder, groupChanceField): builder.PrependInt32Slot(5, groupChanceField, 0)
+    MinigameJankenCharacterAiExcelAddPaperField(builder, paperField)
+
+def MinigameJankenCharacterAiExcelAddGroupChanceField(builder, groupChanceField):
+    builder.PrependInt32Slot(5, groupChanceField, 0)
+
 def AddGroupChanceField(builder, groupChanceField):
-    return MinigameJankenCharacterAiExcelAddGroupChanceField(builder, groupChanceField)
-def MinigameJankenCharacterAiExcelEnd(builder): return builder.EndObject()
+    MinigameJankenCharacterAiExcelAddGroupChanceField(builder, groupChanceField)
+
+def MinigameJankenCharacterAiExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return MinigameJankenCharacterAiExcelEnd(builder)

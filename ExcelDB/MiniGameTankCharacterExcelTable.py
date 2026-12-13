@@ -49,15 +49,26 @@ class MiniGameTankCharacterExcelTable(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         return o == 0
 
-def MiniGameTankCharacterExcelTableStart(builder): builder.StartObject(1)
+def MiniGameTankCharacterExcelTableStart(builder):
+    builder.StartObject(1)
+
 def Start(builder):
-    return MiniGameTankCharacterExcelTableStart(builder)
-def MiniGameTankCharacterExcelTableAddDataList(builder, dataList): builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+    MiniGameTankCharacterExcelTableStart(builder)
+
+def MiniGameTankCharacterExcelTableAddDataList(builder, dataList):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+
 def AddDataList(builder, dataList):
-    return MiniGameTankCharacterExcelTableAddDataList(builder, dataList)
-def MiniGameTankCharacterExcelTableStartDataListVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartDataListVector(builder, numElems):
+    MiniGameTankCharacterExcelTableAddDataList(builder, dataList)
+
+def MiniGameTankCharacterExcelTableStartDataListVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartDataListVector(builder, numElems: int) -> int:
     return MiniGameTankCharacterExcelTableStartDataListVector(builder, numElems)
-def MiniGameTankCharacterExcelTableEnd(builder): return builder.EndObject()
+
+def MiniGameTankCharacterExcelTableEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return MiniGameTankCharacterExcelTableEnd(builder)

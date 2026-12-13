@@ -107,39 +107,74 @@ class ShopCashRecommendExcel(object):
             return self._tab.Get(flatbuffers.number_types.Uint32Flags, o + self._tab.Pos)
         return 0
 
-def ShopCashRecommendExcelStart(builder): builder.StartObject(9)
+def ShopCashRecommendExcelStart(builder):
+    builder.StartObject(9)
+
 def Start(builder):
-    return ShopCashRecommendExcelStart(builder)
-def ShopCashRecommendExcelAddIdField(builder, idField): builder.PrependInt32Slot(0, idField, 0)
+    ShopCashRecommendExcelStart(builder)
+
+def ShopCashRecommendExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(0, idField, 0)
+
 def AddIdField(builder, idField):
-    return ShopCashRecommendExcelAddIdField(builder, idField)
-def ShopCashRecommendExcelAddRecommendPageTypeField(builder, recommendPageTypeField): builder.PrependInt32Slot(1, recommendPageTypeField, 0)
+    ShopCashRecommendExcelAddIdField(builder, idField)
+
+def ShopCashRecommendExcelAddRecommendPageTypeField(builder, recommendPageTypeField):
+    builder.PrependInt32Slot(1, recommendPageTypeField, 0)
+
 def AddRecommendPageTypeField(builder, recommendPageTypeField):
-    return ShopCashRecommendExcelAddRecommendPageTypeField(builder, recommendPageTypeField)
-def ShopCashRecommendExcelAddShopCashIdField(builder, shopCashIdField): builder.PrependInt32Slot(2, shopCashIdField, 0)
+    ShopCashRecommendExcelAddRecommendPageTypeField(builder, recommendPageTypeField)
+
+def ShopCashRecommendExcelAddShopCashIdField(builder, shopCashIdField):
+    builder.PrependInt32Slot(2, shopCashIdField, 0)
+
 def AddShopCashIdField(builder, shopCashIdField):
-    return ShopCashRecommendExcelAddShopCashIdField(builder, shopCashIdField)
-def ShopCashRecommendExcelAddDisplayOrderField(builder, displayOrderField): builder.PrependInt32Slot(3, displayOrderField, 0)
+    ShopCashRecommendExcelAddShopCashIdField(builder, shopCashIdField)
+
+def ShopCashRecommendExcelAddDisplayOrderField(builder, displayOrderField):
+    builder.PrependInt32Slot(3, displayOrderField, 0)
+
 def AddDisplayOrderField(builder, displayOrderField):
-    return ShopCashRecommendExcelAddDisplayOrderField(builder, displayOrderField)
-def ShopCashRecommendExcelAddVisiblePeriodFromField(builder, visiblePeriodFromField): builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(visiblePeriodFromField), 0)
+    ShopCashRecommendExcelAddDisplayOrderField(builder, displayOrderField)
+
+def ShopCashRecommendExcelAddVisiblePeriodFromField(builder, visiblePeriodFromField):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(visiblePeriodFromField), 0)
+
 def AddVisiblePeriodFromField(builder, visiblePeriodFromField):
-    return ShopCashRecommendExcelAddVisiblePeriodFromField(builder, visiblePeriodFromField)
-def ShopCashRecommendExcelAddVisiblePeriodToField(builder, visiblePeriodToField): builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(visiblePeriodToField), 0)
+    ShopCashRecommendExcelAddVisiblePeriodFromField(builder, visiblePeriodFromField)
+
+def ShopCashRecommendExcelAddVisiblePeriodToField(builder, visiblePeriodToField):
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(visiblePeriodToField), 0)
+
 def AddVisiblePeriodToField(builder, visiblePeriodToField):
-    return ShopCashRecommendExcelAddVisiblePeriodToField(builder, visiblePeriodToField)
-def ShopCashRecommendExcelAddVideoIdField(builder, videoIdField): builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(videoIdField), 0)
+    ShopCashRecommendExcelAddVisiblePeriodToField(builder, visiblePeriodToField)
+
+def ShopCashRecommendExcelAddVideoIdField(builder, videoIdField):
+    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(videoIdField), 0)
+
 def AddVideoIdField(builder, videoIdField):
-    return ShopCashRecommendExcelAddVideoIdField(builder, videoIdField)
-def ShopCashRecommendExcelStartVideoIdFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartVideoIdFieldVector(builder, numElems):
+    ShopCashRecommendExcelAddVideoIdField(builder, videoIdField)
+
+def ShopCashRecommendExcelStartVideoIdFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartVideoIdFieldVector(builder, numElems: int) -> int:
     return ShopCashRecommendExcelStartVideoIdFieldVector(builder, numElems)
-def ShopCashRecommendExcelAddImagePathField(builder, imagePathField): builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(imagePathField), 0)
+
+def ShopCashRecommendExcelAddImagePathField(builder, imagePathField):
+    builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(imagePathField), 0)
+
 def AddImagePathField(builder, imagePathField):
-    return ShopCashRecommendExcelAddImagePathField(builder, imagePathField)
-def ShopCashRecommendExcelAddInfoLocalizeCodeIdField(builder, infoLocalizeCodeIdField): builder.PrependUint32Slot(8, infoLocalizeCodeIdField, 0)
+    ShopCashRecommendExcelAddImagePathField(builder, imagePathField)
+
+def ShopCashRecommendExcelAddInfoLocalizeCodeIdField(builder, infoLocalizeCodeIdField):
+    builder.PrependUint32Slot(8, infoLocalizeCodeIdField, 0)
+
 def AddInfoLocalizeCodeIdField(builder, infoLocalizeCodeIdField):
-    return ShopCashRecommendExcelAddInfoLocalizeCodeIdField(builder, infoLocalizeCodeIdField)
-def ShopCashRecommendExcelEnd(builder): return builder.EndObject()
+    ShopCashRecommendExcelAddInfoLocalizeCodeIdField(builder, infoLocalizeCodeIdField)
+
+def ShopCashRecommendExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return ShopCashRecommendExcelEnd(builder)

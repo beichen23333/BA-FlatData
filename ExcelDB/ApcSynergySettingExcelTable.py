@@ -49,15 +49,26 @@ class ApcSynergySettingExcelTable(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         return o == 0
 
-def ApcSynergySettingExcelTableStart(builder): builder.StartObject(1)
+def ApcSynergySettingExcelTableStart(builder):
+    builder.StartObject(1)
+
 def Start(builder):
-    return ApcSynergySettingExcelTableStart(builder)
-def ApcSynergySettingExcelTableAddDataList(builder, dataList): builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+    ApcSynergySettingExcelTableStart(builder)
+
+def ApcSynergySettingExcelTableAddDataList(builder, dataList):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+
 def AddDataList(builder, dataList):
-    return ApcSynergySettingExcelTableAddDataList(builder, dataList)
-def ApcSynergySettingExcelTableStartDataListVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartDataListVector(builder, numElems):
+    ApcSynergySettingExcelTableAddDataList(builder, dataList)
+
+def ApcSynergySettingExcelTableStartDataListVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartDataListVector(builder, numElems: int) -> int:
     return ApcSynergySettingExcelTableStartDataListVector(builder, numElems)
-def ApcSynergySettingExcelTableEnd(builder): return builder.EndObject()
+
+def ApcSynergySettingExcelTableEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return ApcSynergySettingExcelTableEnd(builder)

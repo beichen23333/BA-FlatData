@@ -49,15 +49,26 @@ class StreakRecordInfoExcelTable(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         return o == 0
 
-def StreakRecordInfoExcelTableStart(builder): builder.StartObject(1)
+def StreakRecordInfoExcelTableStart(builder):
+    builder.StartObject(1)
+
 def Start(builder):
-    return StreakRecordInfoExcelTableStart(builder)
-def StreakRecordInfoExcelTableAddDataList(builder, dataList): builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+    StreakRecordInfoExcelTableStart(builder)
+
+def StreakRecordInfoExcelTableAddDataList(builder, dataList):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+
 def AddDataList(builder, dataList):
-    return StreakRecordInfoExcelTableAddDataList(builder, dataList)
-def StreakRecordInfoExcelTableStartDataListVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartDataListVector(builder, numElems):
+    StreakRecordInfoExcelTableAddDataList(builder, dataList)
+
+def StreakRecordInfoExcelTableStartDataListVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartDataListVector(builder, numElems: int) -> int:
     return StreakRecordInfoExcelTableStartDataListVector(builder, numElems)
-def StreakRecordInfoExcelTableEnd(builder): return builder.EndObject()
+
+def StreakRecordInfoExcelTableEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return StreakRecordInfoExcelTableEnd(builder)

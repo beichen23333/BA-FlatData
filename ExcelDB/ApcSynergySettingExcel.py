@@ -139,42 +139,80 @@ class ApcSynergySettingExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         return o == 0
 
-def ApcSynergySettingExcelStart(builder): builder.StartObject(7)
+def ApcSynergySettingExcelStart(builder):
+    builder.StartObject(7)
+
 def Start(builder):
-    return ApcSynergySettingExcelStart(builder)
-def ApcSynergySettingExcelAddIdField(builder, idField): builder.PrependInt32Slot(0, idField, 0)
+    ApcSynergySettingExcelStart(builder)
+
+def ApcSynergySettingExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(0, idField, 0)
+
 def AddIdField(builder, idField):
-    return ApcSynergySettingExcelAddIdField(builder, idField)
-def ApcSynergySettingExcelAddApcSynergyGroupIdField(builder, apcSynergyGroupIdField): builder.PrependInt32Slot(1, apcSynergyGroupIdField, 0)
+    ApcSynergySettingExcelAddIdField(builder, idField)
+
+def ApcSynergySettingExcelAddApcSynergyGroupIdField(builder, apcSynergyGroupIdField):
+    builder.PrependInt32Slot(1, apcSynergyGroupIdField, 0)
+
 def AddApcSynergyGroupIdField(builder, apcSynergyGroupIdField):
-    return ApcSynergySettingExcelAddApcSynergyGroupIdField(builder, apcSynergyGroupIdField)
-def ApcSynergySettingExcelAddTriggerTypeField(builder, triggerTypeField): builder.PrependInt32Slot(2, triggerTypeField, 0)
+    ApcSynergySettingExcelAddApcSynergyGroupIdField(builder, apcSynergyGroupIdField)
+
+def ApcSynergySettingExcelAddTriggerTypeField(builder, triggerTypeField):
+    builder.PrependInt32Slot(2, triggerTypeField, 0)
+
 def AddTriggerTypeField(builder, triggerTypeField):
-    return ApcSynergySettingExcelAddTriggerTypeField(builder, triggerTypeField)
-def ApcSynergySettingExcelAddTriggerValueField(builder, triggerValueField): builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(triggerValueField), 0)
+    ApcSynergySettingExcelAddTriggerTypeField(builder, triggerTypeField)
+
+def ApcSynergySettingExcelAddTriggerValueField(builder, triggerValueField):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(triggerValueField), 0)
+
 def AddTriggerValueField(builder, triggerValueField):
-    return ApcSynergySettingExcelAddTriggerValueField(builder, triggerValueField)
-def ApcSynergySettingExcelStartTriggerValueFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartTriggerValueFieldVector(builder, numElems):
+    ApcSynergySettingExcelAddTriggerValueField(builder, triggerValueField)
+
+def ApcSynergySettingExcelStartTriggerValueFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartTriggerValueFieldVector(builder, numElems: int) -> int:
     return ApcSynergySettingExcelStartTriggerValueFieldVector(builder, numElems)
-def ApcSynergySettingExcelAddTriggerValueCountField(builder, triggerValueCountField): builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(triggerValueCountField), 0)
+
+def ApcSynergySettingExcelAddTriggerValueCountField(builder, triggerValueCountField):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(triggerValueCountField), 0)
+
 def AddTriggerValueCountField(builder, triggerValueCountField):
-    return ApcSynergySettingExcelAddTriggerValueCountField(builder, triggerValueCountField)
-def ApcSynergySettingExcelStartTriggerValueCountFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartTriggerValueCountFieldVector(builder, numElems):
+    ApcSynergySettingExcelAddTriggerValueCountField(builder, triggerValueCountField)
+
+def ApcSynergySettingExcelStartTriggerValueCountFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartTriggerValueCountFieldVector(builder, numElems: int) -> int:
     return ApcSynergySettingExcelStartTriggerValueCountFieldVector(builder, numElems)
-def ApcSynergySettingExcelAddPassiveSkillGroupIdField(builder, passiveSkillGroupIdField): builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(passiveSkillGroupIdField), 0)
+
+def ApcSynergySettingExcelAddPassiveSkillGroupIdField(builder, passiveSkillGroupIdField):
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(passiveSkillGroupIdField), 0)
+
 def AddPassiveSkillGroupIdField(builder, passiveSkillGroupIdField):
-    return ApcSynergySettingExcelAddPassiveSkillGroupIdField(builder, passiveSkillGroupIdField)
-def ApcSynergySettingExcelStartPassiveSkillGroupIdFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartPassiveSkillGroupIdFieldVector(builder, numElems):
+    ApcSynergySettingExcelAddPassiveSkillGroupIdField(builder, passiveSkillGroupIdField)
+
+def ApcSynergySettingExcelStartPassiveSkillGroupIdFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartPassiveSkillGroupIdFieldVector(builder, numElems: int) -> int:
     return ApcSynergySettingExcelStartPassiveSkillGroupIdFieldVector(builder, numElems)
-def ApcSynergySettingExcelAddPassiveSkillLevelField(builder, passiveSkillLevelField): builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(passiveSkillLevelField), 0)
+
+def ApcSynergySettingExcelAddPassiveSkillLevelField(builder, passiveSkillLevelField):
+    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(passiveSkillLevelField), 0)
+
 def AddPassiveSkillLevelField(builder, passiveSkillLevelField):
-    return ApcSynergySettingExcelAddPassiveSkillLevelField(builder, passiveSkillLevelField)
-def ApcSynergySettingExcelStartPassiveSkillLevelFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartPassiveSkillLevelFieldVector(builder, numElems):
+    ApcSynergySettingExcelAddPassiveSkillLevelField(builder, passiveSkillLevelField)
+
+def ApcSynergySettingExcelStartPassiveSkillLevelFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartPassiveSkillLevelFieldVector(builder, numElems: int) -> int:
     return ApcSynergySettingExcelStartPassiveSkillLevelFieldVector(builder, numElems)
-def ApcSynergySettingExcelEnd(builder): return builder.EndObject()
+
+def ApcSynergySettingExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return ApcSynergySettingExcelEnd(builder)

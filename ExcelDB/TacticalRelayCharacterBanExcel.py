@@ -38,15 +38,26 @@ class TacticalRelayCharacterBanExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
-def TacticalRelayCharacterBanExcelStart(builder): builder.StartObject(2)
+def TacticalRelayCharacterBanExcelStart(builder):
+    builder.StartObject(2)
+
 def Start(builder):
-    return TacticalRelayCharacterBanExcelStart(builder)
-def TacticalRelayCharacterBanExcelAddSeasonGroupIdField(builder, seasonGroupIdField): builder.PrependInt32Slot(0, seasonGroupIdField, 0)
+    TacticalRelayCharacterBanExcelStart(builder)
+
+def TacticalRelayCharacterBanExcelAddSeasonGroupIdField(builder, seasonGroupIdField):
+    builder.PrependInt32Slot(0, seasonGroupIdField, 0)
+
 def AddSeasonGroupIdField(builder, seasonGroupIdField):
-    return TacticalRelayCharacterBanExcelAddSeasonGroupIdField(builder, seasonGroupIdField)
-def TacticalRelayCharacterBanExcelAddCharacterIdField(builder, characterIdField): builder.PrependInt32Slot(1, characterIdField, 0)
+    TacticalRelayCharacterBanExcelAddSeasonGroupIdField(builder, seasonGroupIdField)
+
+def TacticalRelayCharacterBanExcelAddCharacterIdField(builder, characterIdField):
+    builder.PrependInt32Slot(1, characterIdField, 0)
+
 def AddCharacterIdField(builder, characterIdField):
-    return TacticalRelayCharacterBanExcelAddCharacterIdField(builder, characterIdField)
-def TacticalRelayCharacterBanExcelEnd(builder): return builder.EndObject()
+    TacticalRelayCharacterBanExcelAddCharacterIdField(builder, characterIdField)
+
+def TacticalRelayCharacterBanExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return TacticalRelayCharacterBanExcelEnd(builder)

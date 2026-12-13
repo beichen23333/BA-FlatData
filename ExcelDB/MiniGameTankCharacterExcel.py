@@ -378,147 +378,290 @@ class MiniGameTankCharacterExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(88))
         return o == 0
 
-def MiniGameTankCharacterExcelStart(builder): builder.StartObject(43)
+def MiniGameTankCharacterExcelStart(builder):
+    builder.StartObject(43)
+
 def Start(builder):
-    return MiniGameTankCharacterExcelStart(builder)
-def MiniGameTankCharacterExcelAddEventContentIdField(builder, eventContentIdField): builder.PrependInt32Slot(0, eventContentIdField, 0)
+    MiniGameTankCharacterExcelStart(builder)
+
+def MiniGameTankCharacterExcelAddEventContentIdField(builder, eventContentIdField):
+    builder.PrependInt32Slot(0, eventContentIdField, 0)
+
 def AddEventContentIdField(builder, eventContentIdField):
-    return MiniGameTankCharacterExcelAddEventContentIdField(builder, eventContentIdField)
-def MiniGameTankCharacterExcelAddGroupIdField(builder, groupIdField): builder.PrependInt32Slot(1, groupIdField, 0)
+    MiniGameTankCharacterExcelAddEventContentIdField(builder, eventContentIdField)
+
+def MiniGameTankCharacterExcelAddGroupIdField(builder, groupIdField):
+    builder.PrependInt32Slot(1, groupIdField, 0)
+
 def AddGroupIdField(builder, groupIdField):
-    return MiniGameTankCharacterExcelAddGroupIdField(builder, groupIdField)
-def MiniGameTankCharacterExcelAddUniqueIdField(builder, uniqueIdField): builder.PrependInt32Slot(2, uniqueIdField, 0)
+    MiniGameTankCharacterExcelAddGroupIdField(builder, groupIdField)
+
+def MiniGameTankCharacterExcelAddUniqueIdField(builder, uniqueIdField):
+    builder.PrependInt32Slot(2, uniqueIdField, 0)
+
 def AddUniqueIdField(builder, uniqueIdField):
-    return MiniGameTankCharacterExcelAddUniqueIdField(builder, uniqueIdField)
-def MiniGameTankCharacterExcelAddPrevGradeIdField(builder, prevGradeIdField): builder.PrependInt32Slot(3, prevGradeIdField, 0)
+    MiniGameTankCharacterExcelAddUniqueIdField(builder, uniqueIdField)
+
+def MiniGameTankCharacterExcelAddPrevGradeIdField(builder, prevGradeIdField):
+    builder.PrependInt32Slot(3, prevGradeIdField, 0)
+
 def AddPrevGradeIdField(builder, prevGradeIdField):
-    return MiniGameTankCharacterExcelAddPrevGradeIdField(builder, prevGradeIdField)
-def MiniGameTankCharacterExcelAddPlayableField(builder, playableField): builder.PrependBoolSlot(4, playableField, 0)
+    MiniGameTankCharacterExcelAddPrevGradeIdField(builder, prevGradeIdField)
+
+def MiniGameTankCharacterExcelAddPlayableField(builder, playableField):
+    builder.PrependBoolSlot(4, playableField, 0)
+
 def AddPlayableField(builder, playableField):
-    return MiniGameTankCharacterExcelAddPlayableField(builder, playableField)
-def MiniGameTankCharacterExcelAddGradeField(builder, gradeField): builder.PrependInt32Slot(5, gradeField, 0)
+    MiniGameTankCharacterExcelAddPlayableField(builder, playableField)
+
+def MiniGameTankCharacterExcelAddGradeField(builder, gradeField):
+    builder.PrependInt32Slot(5, gradeField, 0)
+
 def AddGradeField(builder, gradeField):
-    return MiniGameTankCharacterExcelAddGradeField(builder, gradeField)
-def MiniGameTankCharacterExcelAddTankNameField(builder, tankNameField): builder.PrependUint32Slot(6, tankNameField, 0)
+    MiniGameTankCharacterExcelAddGradeField(builder, gradeField)
+
+def MiniGameTankCharacterExcelAddTankNameField(builder, tankNameField):
+    builder.PrependUint32Slot(6, tankNameField, 0)
+
 def AddTankNameField(builder, tankNameField):
-    return MiniGameTankCharacterExcelAddTankNameField(builder, tankNameField)
-def MiniGameTankCharacterExcelAddTeamNameField(builder, teamNameField): builder.PrependUint32Slot(7, teamNameField, 0)
+    MiniGameTankCharacterExcelAddTankNameField(builder, tankNameField)
+
+def MiniGameTankCharacterExcelAddTeamNameField(builder, teamNameField):
+    builder.PrependUint32Slot(7, teamNameField, 0)
+
 def AddTeamNameField(builder, teamNameField):
-    return MiniGameTankCharacterExcelAddTeamNameField(builder, teamNameField)
-def MiniGameTankCharacterExcelAddModelPrefabNameField(builder, modelPrefabNameField): builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(modelPrefabNameField), 0)
+    MiniGameTankCharacterExcelAddTeamNameField(builder, teamNameField)
+
+def MiniGameTankCharacterExcelAddModelPrefabNameField(builder, modelPrefabNameField):
+    builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(modelPrefabNameField), 0)
+
 def AddModelPrefabNameField(builder, modelPrefabNameField):
-    return MiniGameTankCharacterExcelAddModelPrefabNameField(builder, modelPrefabNameField)
-def MiniGameTankCharacterExcelAddIconResourceNameField(builder, iconResourceNameField): builder.PrependUOffsetTRelativeSlot(9, flatbuffers.number_types.UOffsetTFlags.py_type(iconResourceNameField), 0)
+    MiniGameTankCharacterExcelAddModelPrefabNameField(builder, modelPrefabNameField)
+
+def MiniGameTankCharacterExcelAddIconResourceNameField(builder, iconResourceNameField):
+    builder.PrependUOffsetTRelativeSlot(9, flatbuffers.number_types.UOffsetTFlags.py_type(iconResourceNameField), 0)
+
 def AddIconResourceNameField(builder, iconResourceNameField):
-    return MiniGameTankCharacterExcelAddIconResourceNameField(builder, iconResourceNameField)
-def MiniGameTankCharacterExcelAddHUDIconResourceNameField(builder, hUDIconResourceNameField): builder.PrependUOffsetTRelativeSlot(10, flatbuffers.number_types.UOffsetTFlags.py_type(hUDIconResourceNameField), 0)
+    MiniGameTankCharacterExcelAddIconResourceNameField(builder, iconResourceNameField)
+
+def MiniGameTankCharacterExcelAddHUDIconResourceNameField(builder, hUDIconResourceNameField):
+    builder.PrependUOffsetTRelativeSlot(10, flatbuffers.number_types.UOffsetTFlags.py_type(hUDIconResourceNameField), 0)
+
 def AddHUDIconResourceNameField(builder, hUDIconResourceNameField):
-    return MiniGameTankCharacterExcelAddHUDIconResourceNameField(builder, hUDIconResourceNameField)
-def MiniGameTankCharacterExcelAddUnlockConditionStageIdField(builder, unlockConditionStageIdField): builder.PrependInt32Slot(11, unlockConditionStageIdField, 0)
+    MiniGameTankCharacterExcelAddHUDIconResourceNameField(builder, hUDIconResourceNameField)
+
+def MiniGameTankCharacterExcelAddUnlockConditionStageIdField(builder, unlockConditionStageIdField):
+    builder.PrependInt32Slot(11, unlockConditionStageIdField, 0)
+
 def AddUnlockConditionStageIdField(builder, unlockConditionStageIdField):
-    return MiniGameTankCharacterExcelAddUnlockConditionStageIdField(builder, unlockConditionStageIdField)
-def MiniGameTankCharacterExcelAddUpgradeItemParcelTypeField(builder, upgradeItemParcelTypeField): builder.PrependInt32Slot(12, upgradeItemParcelTypeField, 0)
+    MiniGameTankCharacterExcelAddUnlockConditionStageIdField(builder, unlockConditionStageIdField)
+
+def MiniGameTankCharacterExcelAddUpgradeItemParcelTypeField(builder, upgradeItemParcelTypeField):
+    builder.PrependInt32Slot(12, upgradeItemParcelTypeField, 0)
+
 def AddUpgradeItemParcelTypeField(builder, upgradeItemParcelTypeField):
-    return MiniGameTankCharacterExcelAddUpgradeItemParcelTypeField(builder, upgradeItemParcelTypeField)
-def MiniGameTankCharacterExcelAddUpgradeItemParcelIdField(builder, upgradeItemParcelIdField): builder.PrependInt32Slot(13, upgradeItemParcelIdField, 0)
+    MiniGameTankCharacterExcelAddUpgradeItemParcelTypeField(builder, upgradeItemParcelTypeField)
+
+def MiniGameTankCharacterExcelAddUpgradeItemParcelIdField(builder, upgradeItemParcelIdField):
+    builder.PrependInt32Slot(13, upgradeItemParcelIdField, 0)
+
 def AddUpgradeItemParcelIdField(builder, upgradeItemParcelIdField):
-    return MiniGameTankCharacterExcelAddUpgradeItemParcelIdField(builder, upgradeItemParcelIdField)
-def MiniGameTankCharacterExcelAddUpgradeItemAmountField(builder, upgradeItemAmountField): builder.PrependInt32Slot(14, upgradeItemAmountField, 0)
+    MiniGameTankCharacterExcelAddUpgradeItemParcelIdField(builder, upgradeItemParcelIdField)
+
+def MiniGameTankCharacterExcelAddUpgradeItemAmountField(builder, upgradeItemAmountField):
+    builder.PrependInt32Slot(14, upgradeItemAmountField, 0)
+
 def AddUpgradeItemAmountField(builder, upgradeItemAmountField):
-    return MiniGameTankCharacterExcelAddUpgradeItemAmountField(builder, upgradeItemAmountField)
-def MiniGameTankCharacterExcelAddMaxHPField(builder, maxHPField): builder.PrependInt32Slot(15, maxHPField, 0)
+    MiniGameTankCharacterExcelAddUpgradeItemAmountField(builder, upgradeItemAmountField)
+
+def MiniGameTankCharacterExcelAddMaxHPField(builder, maxHPField):
+    builder.PrependInt32Slot(15, maxHPField, 0)
+
 def AddMaxHPField(builder, maxHPField):
-    return MiniGameTankCharacterExcelAddMaxHPField(builder, maxHPField)
-def MiniGameTankCharacterExcelAddAttackPowerField(builder, attackPowerField): builder.PrependInt32Slot(16, attackPowerField, 0)
+    MiniGameTankCharacterExcelAddMaxHPField(builder, maxHPField)
+
+def MiniGameTankCharacterExcelAddAttackPowerField(builder, attackPowerField):
+    builder.PrependInt32Slot(16, attackPowerField, 0)
+
 def AddAttackPowerField(builder, attackPowerField):
-    return MiniGameTankCharacterExcelAddAttackPowerField(builder, attackPowerField)
-def MiniGameTankCharacterExcelAddAttackCooltimeField(builder, attackCooltimeField): builder.PrependInt32Slot(17, attackCooltimeField, 0)
+    MiniGameTankCharacterExcelAddAttackPowerField(builder, attackPowerField)
+
+def MiniGameTankCharacterExcelAddAttackCooltimeField(builder, attackCooltimeField):
+    builder.PrependInt32Slot(17, attackCooltimeField, 0)
+
 def AddAttackCooltimeField(builder, attackCooltimeField):
-    return MiniGameTankCharacterExcelAddAttackCooltimeField(builder, attackCooltimeField)
-def MiniGameTankCharacterExcelAddDecelerationScaleField(builder, decelerationScaleField): builder.PrependFloat32Slot(18, decelerationScaleField, 0.0)
+    MiniGameTankCharacterExcelAddAttackCooltimeField(builder, attackCooltimeField)
+
+def MiniGameTankCharacterExcelAddDecelerationScaleField(builder, decelerationScaleField):
+    builder.PrependFloat32Slot(18, decelerationScaleField, 0.0)
+
 def AddDecelerationScaleField(builder, decelerationScaleField):
-    return MiniGameTankCharacterExcelAddDecelerationScaleField(builder, decelerationScaleField)
-def MiniGameTankCharacterExcelAddDecelerationCycleField(builder, decelerationCycleField): builder.PrependInt32Slot(19, decelerationCycleField, 0)
+    MiniGameTankCharacterExcelAddDecelerationScaleField(builder, decelerationScaleField)
+
+def MiniGameTankCharacterExcelAddDecelerationCycleField(builder, decelerationCycleField):
+    builder.PrependInt32Slot(19, decelerationCycleField, 0)
+
 def AddDecelerationCycleField(builder, decelerationCycleField):
-    return MiniGameTankCharacterExcelAddDecelerationCycleField(builder, decelerationCycleField)
-def MiniGameTankCharacterExcelAddDecelerationTimeField(builder, decelerationTimeField): builder.PrependInt32Slot(20, decelerationTimeField, 0)
+    MiniGameTankCharacterExcelAddDecelerationCycleField(builder, decelerationCycleField)
+
+def MiniGameTankCharacterExcelAddDecelerationTimeField(builder, decelerationTimeField):
+    builder.PrependInt32Slot(20, decelerationTimeField, 0)
+
 def AddDecelerationTimeField(builder, decelerationTimeField):
-    return MiniGameTankCharacterExcelAddDecelerationTimeField(builder, decelerationTimeField)
-def MiniGameTankCharacterExcelAddAccelerationField(builder, accelerationField): builder.PrependInt32Slot(21, accelerationField, 0)
+    MiniGameTankCharacterExcelAddDecelerationTimeField(builder, decelerationTimeField)
+
+def MiniGameTankCharacterExcelAddAccelerationField(builder, accelerationField):
+    builder.PrependInt32Slot(21, accelerationField, 0)
+
 def AddAccelerationField(builder, accelerationField):
-    return MiniGameTankCharacterExcelAddAccelerationField(builder, accelerationField)
-def MiniGameTankCharacterExcelAddMinSpeedField(builder, minSpeedField): builder.PrependInt32Slot(22, minSpeedField, 0)
+    MiniGameTankCharacterExcelAddAccelerationField(builder, accelerationField)
+
+def MiniGameTankCharacterExcelAddMinSpeedField(builder, minSpeedField):
+    builder.PrependInt32Slot(22, minSpeedField, 0)
+
 def AddMinSpeedField(builder, minSpeedField):
-    return MiniGameTankCharacterExcelAddMinSpeedField(builder, minSpeedField)
-def MiniGameTankCharacterExcelAddMaxSpeedField(builder, maxSpeedField): builder.PrependInt32Slot(23, maxSpeedField, 0)
+    MiniGameTankCharacterExcelAddMinSpeedField(builder, minSpeedField)
+
+def MiniGameTankCharacterExcelAddMaxSpeedField(builder, maxSpeedField):
+    builder.PrependInt32Slot(23, maxSpeedField, 0)
+
 def AddMaxSpeedField(builder, maxSpeedField):
-    return MiniGameTankCharacterExcelAddMaxSpeedField(builder, maxSpeedField)
-def MiniGameTankCharacterExcelAddDriftSpeedField(builder, driftSpeedField): builder.PrependInt32Slot(24, driftSpeedField, 0)
+    MiniGameTankCharacterExcelAddMaxSpeedField(builder, maxSpeedField)
+
+def MiniGameTankCharacterExcelAddDriftSpeedField(builder, driftSpeedField):
+    builder.PrependInt32Slot(24, driftSpeedField, 0)
+
 def AddDriftSpeedField(builder, driftSpeedField):
-    return MiniGameTankCharacterExcelAddDriftSpeedField(builder, driftSpeedField)
-def MiniGameTankCharacterExcelAddDashItemSpeedField(builder, dashItemSpeedField): builder.PrependInt32Slot(25, dashItemSpeedField, 0)
+    MiniGameTankCharacterExcelAddDriftSpeedField(builder, driftSpeedField)
+
+def MiniGameTankCharacterExcelAddDashItemSpeedField(builder, dashItemSpeedField):
+    builder.PrependInt32Slot(25, dashItemSpeedField, 0)
+
 def AddDashItemSpeedField(builder, dashItemSpeedField):
-    return MiniGameTankCharacterExcelAddDashItemSpeedField(builder, dashItemSpeedField)
-def MiniGameTankCharacterExcelAddPerfectStartDashSpeedField(builder, perfectStartDashSpeedField): builder.PrependInt32Slot(26, perfectStartDashSpeedField, 0)
+    MiniGameTankCharacterExcelAddDashItemSpeedField(builder, dashItemSpeedField)
+
+def MiniGameTankCharacterExcelAddPerfectStartDashSpeedField(builder, perfectStartDashSpeedField):
+    builder.PrependInt32Slot(26, perfectStartDashSpeedField, 0)
+
 def AddPerfectStartDashSpeedField(builder, perfectStartDashSpeedField):
-    return MiniGameTankCharacterExcelAddPerfectStartDashSpeedField(builder, perfectStartDashSpeedField)
-def MiniGameTankCharacterExcelAddRivalDestroyDashSpeedField(builder, rivalDestroyDashSpeedField): builder.PrependInt32Slot(27, rivalDestroyDashSpeedField, 0)
+    MiniGameTankCharacterExcelAddPerfectStartDashSpeedField(builder, perfectStartDashSpeedField)
+
+def MiniGameTankCharacterExcelAddRivalDestroyDashSpeedField(builder, rivalDestroyDashSpeedField):
+    builder.PrependInt32Slot(27, rivalDestroyDashSpeedField, 0)
+
 def AddRivalDestroyDashSpeedField(builder, rivalDestroyDashSpeedField):
-    return MiniGameTankCharacterExcelAddRivalDestroyDashSpeedField(builder, rivalDestroyDashSpeedField)
-def MiniGameTankCharacterExcelAddRivalDestroyDashDurationField(builder, rivalDestroyDashDurationField): builder.PrependInt32Slot(28, rivalDestroyDashDurationField, 0)
+    MiniGameTankCharacterExcelAddRivalDestroyDashSpeedField(builder, rivalDestroyDashSpeedField)
+
+def MiniGameTankCharacterExcelAddRivalDestroyDashDurationField(builder, rivalDestroyDashDurationField):
+    builder.PrependInt32Slot(28, rivalDestroyDashDurationField, 0)
+
 def AddRivalDestroyDashDurationField(builder, rivalDestroyDashDurationField):
-    return MiniGameTankCharacterExcelAddRivalDestroyDashDurationField(builder, rivalDestroyDashDurationField)
-def MiniGameTankCharacterExcelAddCorneringField(builder, corneringField): builder.PrependInt32Slot(29, corneringField, 0)
+    MiniGameTankCharacterExcelAddRivalDestroyDashDurationField(builder, rivalDestroyDashDurationField)
+
+def MiniGameTankCharacterExcelAddCorneringField(builder, corneringField):
+    builder.PrependInt32Slot(29, corneringField, 0)
+
 def AddCorneringField(builder, corneringField):
-    return MiniGameTankCharacterExcelAddCorneringField(builder, corneringField)
-def MiniGameTankCharacterExcelAddMaxFuelField(builder, maxFuelField): builder.PrependInt32Slot(30, maxFuelField, 0)
+    MiniGameTankCharacterExcelAddCorneringField(builder, corneringField)
+
+def MiniGameTankCharacterExcelAddMaxFuelField(builder, maxFuelField):
+    builder.PrependInt32Slot(30, maxFuelField, 0)
+
 def AddMaxFuelField(builder, maxFuelField):
-    return MiniGameTankCharacterExcelAddMaxFuelField(builder, maxFuelField)
-def MiniGameTankCharacterExcelAddFuelReductionAmountField(builder, fuelReductionAmountField): builder.PrependInt32Slot(31, fuelReductionAmountField, 0)
+    MiniGameTankCharacterExcelAddMaxFuelField(builder, maxFuelField)
+
+def MiniGameTankCharacterExcelAddFuelReductionAmountField(builder, fuelReductionAmountField):
+    builder.PrependInt32Slot(31, fuelReductionAmountField, 0)
+
 def AddFuelReductionAmountField(builder, fuelReductionAmountField):
-    return MiniGameTankCharacterExcelAddFuelReductionAmountField(builder, fuelReductionAmountField)
-def MiniGameTankCharacterExcelAddFuelReductionRateField(builder, fuelReductionRateField): builder.PrependInt32Slot(32, fuelReductionRateField, 0)
+    MiniGameTankCharacterExcelAddFuelReductionAmountField(builder, fuelReductionAmountField)
+
+def MiniGameTankCharacterExcelAddFuelReductionRateField(builder, fuelReductionRateField):
+    builder.PrependInt32Slot(32, fuelReductionRateField, 0)
+
 def AddFuelReductionRateField(builder, fuelReductionRateField):
-    return MiniGameTankCharacterExcelAddFuelReductionRateField(builder, fuelReductionRateField)
-def MiniGameTankCharacterExcelAddMinBossReactionTimeField(builder, minBossReactionTimeField): builder.PrependInt32Slot(33, minBossReactionTimeField, 0)
+    MiniGameTankCharacterExcelAddFuelReductionRateField(builder, fuelReductionRateField)
+
+def MiniGameTankCharacterExcelAddMinBossReactionTimeField(builder, minBossReactionTimeField):
+    builder.PrependInt32Slot(33, minBossReactionTimeField, 0)
+
 def AddMinBossReactionTimeField(builder, minBossReactionTimeField):
-    return MiniGameTankCharacterExcelAddMinBossReactionTimeField(builder, minBossReactionTimeField)
-def MiniGameTankCharacterExcelAddMaxBossReactionTimeField(builder, maxBossReactionTimeField): builder.PrependInt32Slot(34, maxBossReactionTimeField, 0)
+    MiniGameTankCharacterExcelAddMinBossReactionTimeField(builder, minBossReactionTimeField)
+
+def MiniGameTankCharacterExcelAddMaxBossReactionTimeField(builder, maxBossReactionTimeField):
+    builder.PrependInt32Slot(34, maxBossReactionTimeField, 0)
+
 def AddMaxBossReactionTimeField(builder, maxBossReactionTimeField):
-    return MiniGameTankCharacterExcelAddMaxBossReactionTimeField(builder, maxBossReactionTimeField)
-def MiniGameTankCharacterExcelAddMinBossChaseTimeField(builder, minBossChaseTimeField): builder.PrependInt32Slot(35, minBossChaseTimeField, 0)
+    MiniGameTankCharacterExcelAddMaxBossReactionTimeField(builder, maxBossReactionTimeField)
+
+def MiniGameTankCharacterExcelAddMinBossChaseTimeField(builder, minBossChaseTimeField):
+    builder.PrependInt32Slot(35, minBossChaseTimeField, 0)
+
 def AddMinBossChaseTimeField(builder, minBossChaseTimeField):
-    return MiniGameTankCharacterExcelAddMinBossChaseTimeField(builder, minBossChaseTimeField)
-def MiniGameTankCharacterExcelAddMaxBossChaseTimeField(builder, maxBossChaseTimeField): builder.PrependInt32Slot(36, maxBossChaseTimeField, 0)
+    MiniGameTankCharacterExcelAddMinBossChaseTimeField(builder, minBossChaseTimeField)
+
+def MiniGameTankCharacterExcelAddMaxBossChaseTimeField(builder, maxBossChaseTimeField):
+    builder.PrependInt32Slot(36, maxBossChaseTimeField, 0)
+
 def AddMaxBossChaseTimeField(builder, maxBossChaseTimeField):
-    return MiniGameTankCharacterExcelAddMaxBossChaseTimeField(builder, maxBossChaseTimeField)
-def MiniGameTankCharacterExcelAddMinBossDelayTimeField(builder, minBossDelayTimeField): builder.PrependInt32Slot(37, minBossDelayTimeField, 0)
+    MiniGameTankCharacterExcelAddMaxBossChaseTimeField(builder, maxBossChaseTimeField)
+
+def MiniGameTankCharacterExcelAddMinBossDelayTimeField(builder, minBossDelayTimeField):
+    builder.PrependInt32Slot(37, minBossDelayTimeField, 0)
+
 def AddMinBossDelayTimeField(builder, minBossDelayTimeField):
-    return MiniGameTankCharacterExcelAddMinBossDelayTimeField(builder, minBossDelayTimeField)
-def MiniGameTankCharacterExcelAddMaxBossDelayTimeField(builder, maxBossDelayTimeField): builder.PrependInt32Slot(38, maxBossDelayTimeField, 0)
+    MiniGameTankCharacterExcelAddMinBossDelayTimeField(builder, minBossDelayTimeField)
+
+def MiniGameTankCharacterExcelAddMaxBossDelayTimeField(builder, maxBossDelayTimeField):
+    builder.PrependInt32Slot(38, maxBossDelayTimeField, 0)
+
 def AddMaxBossDelayTimeField(builder, maxBossDelayTimeField):
-    return MiniGameTankCharacterExcelAddMaxBossDelayTimeField(builder, maxBossDelayTimeField)
-def MiniGameTankCharacterExcelAddNormalAttackSkillDataField(builder, normalAttackSkillDataField): builder.PrependUOffsetTRelativeSlot(39, flatbuffers.number_types.UOffsetTFlags.py_type(normalAttackSkillDataField), 0)
+    MiniGameTankCharacterExcelAddMaxBossDelayTimeField(builder, maxBossDelayTimeField)
+
+def MiniGameTankCharacterExcelAddNormalAttackSkillDataField(builder, normalAttackSkillDataField):
+    builder.PrependUOffsetTRelativeSlot(39, flatbuffers.number_types.UOffsetTFlags.py_type(normalAttackSkillDataField), 0)
+
 def AddNormalAttackSkillDataField(builder, normalAttackSkillDataField):
-    return MiniGameTankCharacterExcelAddNormalAttackSkillDataField(builder, normalAttackSkillDataField)
-def MiniGameTankCharacterExcelAddPublicSkillBaseWeightField(builder, publicSkillBaseWeightField): builder.PrependUOffsetTRelativeSlot(40, flatbuffers.number_types.UOffsetTFlags.py_type(publicSkillBaseWeightField), 0)
+    MiniGameTankCharacterExcelAddNormalAttackSkillDataField(builder, normalAttackSkillDataField)
+
+def MiniGameTankCharacterExcelAddPublicSkillBaseWeightField(builder, publicSkillBaseWeightField):
+    builder.PrependUOffsetTRelativeSlot(40, flatbuffers.number_types.UOffsetTFlags.py_type(publicSkillBaseWeightField), 0)
+
 def AddPublicSkillBaseWeightField(builder, publicSkillBaseWeightField):
-    return MiniGameTankCharacterExcelAddPublicSkillBaseWeightField(builder, publicSkillBaseWeightField)
-def MiniGameTankCharacterExcelStartPublicSkillBaseWeightFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartPublicSkillBaseWeightFieldVector(builder, numElems):
+    MiniGameTankCharacterExcelAddPublicSkillBaseWeightField(builder, publicSkillBaseWeightField)
+
+def MiniGameTankCharacterExcelStartPublicSkillBaseWeightFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartPublicSkillBaseWeightFieldVector(builder, numElems: int) -> int:
     return MiniGameTankCharacterExcelStartPublicSkillBaseWeightFieldVector(builder, numElems)
-def MiniGameTankCharacterExcelAddPublicSkillMaxConsecutiveField(builder, publicSkillMaxConsecutiveField): builder.PrependUOffsetTRelativeSlot(41, flatbuffers.number_types.UOffsetTFlags.py_type(publicSkillMaxConsecutiveField), 0)
+
+def MiniGameTankCharacterExcelAddPublicSkillMaxConsecutiveField(builder, publicSkillMaxConsecutiveField):
+    builder.PrependUOffsetTRelativeSlot(41, flatbuffers.number_types.UOffsetTFlags.py_type(publicSkillMaxConsecutiveField), 0)
+
 def AddPublicSkillMaxConsecutiveField(builder, publicSkillMaxConsecutiveField):
-    return MiniGameTankCharacterExcelAddPublicSkillMaxConsecutiveField(builder, publicSkillMaxConsecutiveField)
-def MiniGameTankCharacterExcelStartPublicSkillMaxConsecutiveFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartPublicSkillMaxConsecutiveFieldVector(builder, numElems):
+    MiniGameTankCharacterExcelAddPublicSkillMaxConsecutiveField(builder, publicSkillMaxConsecutiveField)
+
+def MiniGameTankCharacterExcelStartPublicSkillMaxConsecutiveFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartPublicSkillMaxConsecutiveFieldVector(builder, numElems: int) -> int:
     return MiniGameTankCharacterExcelStartPublicSkillMaxConsecutiveFieldVector(builder, numElems)
-def MiniGameTankCharacterExcelAddPublicSkillDataField(builder, publicSkillDataField): builder.PrependUOffsetTRelativeSlot(42, flatbuffers.number_types.UOffsetTFlags.py_type(publicSkillDataField), 0)
+
+def MiniGameTankCharacterExcelAddPublicSkillDataField(builder, publicSkillDataField):
+    builder.PrependUOffsetTRelativeSlot(42, flatbuffers.number_types.UOffsetTFlags.py_type(publicSkillDataField), 0)
+
 def AddPublicSkillDataField(builder, publicSkillDataField):
-    return MiniGameTankCharacterExcelAddPublicSkillDataField(builder, publicSkillDataField)
-def MiniGameTankCharacterExcelStartPublicSkillDataFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartPublicSkillDataFieldVector(builder, numElems):
+    MiniGameTankCharacterExcelAddPublicSkillDataField(builder, publicSkillDataField)
+
+def MiniGameTankCharacterExcelStartPublicSkillDataFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartPublicSkillDataFieldVector(builder, numElems: int) -> int:
     return MiniGameTankCharacterExcelStartPublicSkillDataFieldVector(builder, numElems)
-def MiniGameTankCharacterExcelEnd(builder): return builder.EndObject()
+
+def MiniGameTankCharacterExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return MiniGameTankCharacterExcelEnd(builder)

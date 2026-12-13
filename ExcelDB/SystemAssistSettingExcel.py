@@ -72,24 +72,44 @@ class SystemAssistSettingExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         return o == 0
 
-def SystemAssistSettingExcelStart(builder): builder.StartObject(4)
+def SystemAssistSettingExcelStart(builder):
+    builder.StartObject(4)
+
 def Start(builder):
-    return SystemAssistSettingExcelStart(builder)
-def SystemAssistSettingExcelAddBattleTypeField(builder, battleTypeField): builder.PrependInt32Slot(0, battleTypeField, 0)
+    SystemAssistSettingExcelStart(builder)
+
+def SystemAssistSettingExcelAddBattleTypeField(builder, battleTypeField):
+    builder.PrependInt32Slot(0, battleTypeField, 0)
+
 def AddBattleTypeField(builder, battleTypeField):
-    return SystemAssistSettingExcelAddBattleTypeField(builder, battleTypeField)
-def SystemAssistSettingExcelAddStageIdField(builder, stageIdField): builder.PrependInt32Slot(1, stageIdField, 0)
+    SystemAssistSettingExcelAddBattleTypeField(builder, battleTypeField)
+
+def SystemAssistSettingExcelAddStageIdField(builder, stageIdField):
+    builder.PrependInt32Slot(1, stageIdField, 0)
+
 def AddStageIdField(builder, stageIdField):
-    return SystemAssistSettingExcelAddStageIdField(builder, stageIdField)
-def SystemAssistSettingExcelAddCharacterSettingIdField(builder, characterSettingIdField): builder.PrependInt32Slot(2, characterSettingIdField, 0)
+    SystemAssistSettingExcelAddStageIdField(builder, stageIdField)
+
+def SystemAssistSettingExcelAddCharacterSettingIdField(builder, characterSettingIdField):
+    builder.PrependInt32Slot(2, characterSettingIdField, 0)
+
 def AddCharacterSettingIdField(builder, characterSettingIdField):
-    return SystemAssistSettingExcelAddCharacterSettingIdField(builder, characterSettingIdField)
-def SystemAssistSettingExcelAddCharacterIdField(builder, characterIdField): builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(characterIdField), 0)
+    SystemAssistSettingExcelAddCharacterSettingIdField(builder, characterSettingIdField)
+
+def SystemAssistSettingExcelAddCharacterIdField(builder, characterIdField):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(characterIdField), 0)
+
 def AddCharacterIdField(builder, characterIdField):
-    return SystemAssistSettingExcelAddCharacterIdField(builder, characterIdField)
-def SystemAssistSettingExcelStartCharacterIdFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartCharacterIdFieldVector(builder, numElems):
+    SystemAssistSettingExcelAddCharacterIdField(builder, characterIdField)
+
+def SystemAssistSettingExcelStartCharacterIdFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartCharacterIdFieldVector(builder, numElems: int) -> int:
     return SystemAssistSettingExcelStartCharacterIdFieldVector(builder, numElems)
-def SystemAssistSettingExcelEnd(builder): return builder.EndObject()
+
+def SystemAssistSettingExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return SystemAssistSettingExcelEnd(builder)

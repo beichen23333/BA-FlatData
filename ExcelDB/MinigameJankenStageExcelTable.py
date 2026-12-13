@@ -49,15 +49,26 @@ class MinigameJankenStageExcelTable(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         return o == 0
 
-def MinigameJankenStageExcelTableStart(builder): builder.StartObject(1)
+def MinigameJankenStageExcelTableStart(builder):
+    builder.StartObject(1)
+
 def Start(builder):
-    return MinigameJankenStageExcelTableStart(builder)
-def MinigameJankenStageExcelTableAddDataList(builder, dataList): builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+    MinigameJankenStageExcelTableStart(builder)
+
+def MinigameJankenStageExcelTableAddDataList(builder, dataList):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+
 def AddDataList(builder, dataList):
-    return MinigameJankenStageExcelTableAddDataList(builder, dataList)
-def MinigameJankenStageExcelTableStartDataListVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartDataListVector(builder, numElems):
+    MinigameJankenStageExcelTableAddDataList(builder, dataList)
+
+def MinigameJankenStageExcelTableStartDataListVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartDataListVector(builder, numElems: int) -> int:
     return MinigameJankenStageExcelTableStartDataListVector(builder, numElems)
-def MinigameJankenStageExcelTableEnd(builder): return builder.EndObject()
+
+def MinigameJankenStageExcelTableEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return MinigameJankenStageExcelTableEnd(builder)

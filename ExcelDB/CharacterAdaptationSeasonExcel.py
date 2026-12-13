@@ -66,27 +66,50 @@ class CharacterAdaptationSeasonExcel(object):
             return self._tab.String(o + self._tab.Pos)
         return None
 
-def CharacterAdaptationSeasonExcelStart(builder): builder.StartObject(6)
+def CharacterAdaptationSeasonExcelStart(builder):
+    builder.StartObject(6)
+
 def Start(builder):
-    return CharacterAdaptationSeasonExcelStart(builder)
-def CharacterAdaptationSeasonExcelAddIdField(builder, idField): builder.PrependInt32Slot(0, idField, 0)
+    CharacterAdaptationSeasonExcelStart(builder)
+
+def CharacterAdaptationSeasonExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(0, idField, 0)
+
 def AddIdField(builder, idField):
-    return CharacterAdaptationSeasonExcelAddIdField(builder, idField)
-def CharacterAdaptationSeasonExcelAddEnabledField(builder, enabledField): builder.PrependBoolSlot(1, enabledField, 0)
+    CharacterAdaptationSeasonExcelAddIdField(builder, idField)
+
+def CharacterAdaptationSeasonExcelAddEnabledField(builder, enabledField):
+    builder.PrependBoolSlot(1, enabledField, 0)
+
 def AddEnabledField(builder, enabledField):
-    return CharacterAdaptationSeasonExcelAddEnabledField(builder, enabledField)
-def CharacterAdaptationSeasonExcelAddStartDateField(builder, startDateField): builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(startDateField), 0)
+    CharacterAdaptationSeasonExcelAddEnabledField(builder, enabledField)
+
+def CharacterAdaptationSeasonExcelAddStartDateField(builder, startDateField):
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(startDateField), 0)
+
 def AddStartDateField(builder, startDateField):
-    return CharacterAdaptationSeasonExcelAddStartDateField(builder, startDateField)
-def CharacterAdaptationSeasonExcelAddEndDateField(builder, endDateField): builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(endDateField), 0)
+    CharacterAdaptationSeasonExcelAddStartDateField(builder, startDateField)
+
+def CharacterAdaptationSeasonExcelAddEndDateField(builder, endDateField):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(endDateField), 0)
+
 def AddEndDateField(builder, endDateField):
-    return CharacterAdaptationSeasonExcelAddEndDateField(builder, endDateField)
-def CharacterAdaptationSeasonExcelAddIconOrderField(builder, iconOrderField): builder.PrependInt32Slot(4, iconOrderField, 0)
+    CharacterAdaptationSeasonExcelAddEndDateField(builder, endDateField)
+
+def CharacterAdaptationSeasonExcelAddIconOrderField(builder, iconOrderField):
+    builder.PrependInt32Slot(4, iconOrderField, 0)
+
 def AddIconOrderField(builder, iconOrderField):
-    return CharacterAdaptationSeasonExcelAddIconOrderField(builder, iconOrderField)
-def CharacterAdaptationSeasonExcelAddLobbyBannerImageField(builder, lobbyBannerImageField): builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(lobbyBannerImageField), 0)
+    CharacterAdaptationSeasonExcelAddIconOrderField(builder, iconOrderField)
+
+def CharacterAdaptationSeasonExcelAddLobbyBannerImageField(builder, lobbyBannerImageField):
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(lobbyBannerImageField), 0)
+
 def AddLobbyBannerImageField(builder, lobbyBannerImageField):
-    return CharacterAdaptationSeasonExcelAddLobbyBannerImageField(builder, lobbyBannerImageField)
-def CharacterAdaptationSeasonExcelEnd(builder): return builder.EndObject()
+    CharacterAdaptationSeasonExcelAddLobbyBannerImageField(builder, lobbyBannerImageField)
+
+def CharacterAdaptationSeasonExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return CharacterAdaptationSeasonExcelEnd(builder)

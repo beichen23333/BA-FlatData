@@ -4,3 +4,4 @@ class FurnitureFunctionType:
     VideoPlay = 2
     TrophyCollection = 3
     InteractionBGMPlay = 4
+    MiniGamePlay = 5

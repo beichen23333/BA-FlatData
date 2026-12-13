@@ -49,15 +49,26 @@ class LocalizeKeyMappingExcelTable(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         return o == 0
 
-def LocalizeKeyMappingExcelTableStart(builder): builder.StartObject(1)
+def LocalizeKeyMappingExcelTableStart(builder):
+    builder.StartObject(1)
+
 def Start(builder):
-    return LocalizeKeyMappingExcelTableStart(builder)
-def LocalizeKeyMappingExcelTableAddDataList(builder, dataList): builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+    LocalizeKeyMappingExcelTableStart(builder)
+
+def LocalizeKeyMappingExcelTableAddDataList(builder, dataList):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+
 def AddDataList(builder, dataList):
-    return LocalizeKeyMappingExcelTableAddDataList(builder, dataList)
-def LocalizeKeyMappingExcelTableStartDataListVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartDataListVector(builder, numElems):
+    LocalizeKeyMappingExcelTableAddDataList(builder, dataList)
+
+def LocalizeKeyMappingExcelTableStartDataListVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartDataListVector(builder, numElems: int) -> int:
     return LocalizeKeyMappingExcelTableStartDataListVector(builder, numElems)
-def LocalizeKeyMappingExcelTableEnd(builder): return builder.EndObject()
+
+def LocalizeKeyMappingExcelTableEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return LocalizeKeyMappingExcelTableEnd(builder)

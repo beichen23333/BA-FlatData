@@ -66,27 +66,50 @@ class CharacterVoiceSubtitleExcel(object):
             return self._tab.String(o + self._tab.Pos)
         return None
 
-def CharacterVoiceSubtitleExcelStart(builder): builder.StartObject(6)
+def CharacterVoiceSubtitleExcelStart(builder):
+    builder.StartObject(6)
+
 def Start(builder):
-    return CharacterVoiceSubtitleExcelStart(builder)
-def CharacterVoiceSubtitleExcelAddLocalizeCVGroupField(builder, localizeCVGroupField): builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(localizeCVGroupField), 0)
+    CharacterVoiceSubtitleExcelStart(builder)
+
+def CharacterVoiceSubtitleExcelAddLocalizeCVGroupField(builder, localizeCVGroupField):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(localizeCVGroupField), 0)
+
 def AddLocalizeCVGroupField(builder, localizeCVGroupField):
-    return CharacterVoiceSubtitleExcelAddLocalizeCVGroupField(builder, localizeCVGroupField)
-def CharacterVoiceSubtitleExcelAddCharacterVoiceGroupIdField(builder, characterVoiceGroupIdField): builder.PrependInt32Slot(1, characterVoiceGroupIdField, 0)
+    CharacterVoiceSubtitleExcelAddLocalizeCVGroupField(builder, localizeCVGroupField)
+
+def CharacterVoiceSubtitleExcelAddCharacterVoiceGroupIdField(builder, characterVoiceGroupIdField):
+    builder.PrependInt32Slot(1, characterVoiceGroupIdField, 0)
+
 def AddCharacterVoiceGroupIdField(builder, characterVoiceGroupIdField):
-    return CharacterVoiceSubtitleExcelAddCharacterVoiceGroupIdField(builder, characterVoiceGroupIdField)
-def CharacterVoiceSubtitleExcelAddDurationField(builder, durationField): builder.PrependInt32Slot(2, durationField, 0)
+    CharacterVoiceSubtitleExcelAddCharacterVoiceGroupIdField(builder, characterVoiceGroupIdField)
+
+def CharacterVoiceSubtitleExcelAddDurationField(builder, durationField):
+    builder.PrependInt32Slot(2, durationField, 0)
+
 def AddDurationField(builder, durationField):
-    return CharacterVoiceSubtitleExcelAddDurationField(builder, durationField)
-def CharacterVoiceSubtitleExcelAddSeparateField(builder, separateField): builder.PrependBoolSlot(3, separateField, 0)
+    CharacterVoiceSubtitleExcelAddDurationField(builder, durationField)
+
+def CharacterVoiceSubtitleExcelAddSeparateField(builder, separateField):
+    builder.PrependBoolSlot(3, separateField, 0)
+
 def AddSeparateField(builder, separateField):
-    return CharacterVoiceSubtitleExcelAddSeparateField(builder, separateField)
-def CharacterVoiceSubtitleExcelAddLocalizeKRField(builder, localizeKRField): builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(localizeKRField), 0)
+    CharacterVoiceSubtitleExcelAddSeparateField(builder, separateField)
+
+def CharacterVoiceSubtitleExcelAddLocalizeKRField(builder, localizeKRField):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(localizeKRField), 0)
+
 def AddLocalizeKRField(builder, localizeKRField):
-    return CharacterVoiceSubtitleExcelAddLocalizeKRField(builder, localizeKRField)
-def CharacterVoiceSubtitleExcelAddLocalizeJPField(builder, localizeJPField): builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(localizeJPField), 0)
+    CharacterVoiceSubtitleExcelAddLocalizeKRField(builder, localizeKRField)
+
+def CharacterVoiceSubtitleExcelAddLocalizeJPField(builder, localizeJPField):
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(localizeJPField), 0)
+
 def AddLocalizeJPField(builder, localizeJPField):
-    return CharacterVoiceSubtitleExcelAddLocalizeJPField(builder, localizeJPField)
-def CharacterVoiceSubtitleExcelEnd(builder): return builder.EndObject()
+    CharacterVoiceSubtitleExcelAddLocalizeJPField(builder, localizeJPField)
+
+def CharacterVoiceSubtitleExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return CharacterVoiceSubtitleExcelEnd(builder)

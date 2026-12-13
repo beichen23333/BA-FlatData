@@ -133,39 +133,74 @@ class ShopCashTabGroupExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         return o == 0
 
-def ShopCashTabGroupExcelStart(builder): builder.StartObject(7)
+def ShopCashTabGroupExcelStart(builder):
+    builder.StartObject(7)
+
 def Start(builder):
-    return ShopCashTabGroupExcelStart(builder)
-def ShopCashTabGroupExcelAddIdField(builder, idField): builder.PrependInt32Slot(0, idField, 0)
+    ShopCashTabGroupExcelStart(builder)
+
+def ShopCashTabGroupExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(0, idField, 0)
+
 def AddIdField(builder, idField):
-    return ShopCashTabGroupExcelAddIdField(builder, idField)
-def ShopCashTabGroupExcelAddProductGroupTypeField(builder, productGroupTypeField): builder.PrependInt32Slot(1, productGroupTypeField, 0)
+    ShopCashTabGroupExcelAddIdField(builder, idField)
+
+def ShopCashTabGroupExcelAddProductGroupTypeField(builder, productGroupTypeField):
+    builder.PrependInt32Slot(1, productGroupTypeField, 0)
+
 def AddProductGroupTypeField(builder, productGroupTypeField):
-    return ShopCashTabGroupExcelAddProductGroupTypeField(builder, productGroupTypeField)
-def ShopCashTabGroupExcelAddDisplayOrderField(builder, displayOrderField): builder.PrependInt32Slot(2, displayOrderField, 0)
+    ShopCashTabGroupExcelAddProductGroupTypeField(builder, productGroupTypeField)
+
+def ShopCashTabGroupExcelAddDisplayOrderField(builder, displayOrderField):
+    builder.PrependInt32Slot(2, displayOrderField, 0)
+
 def AddDisplayOrderField(builder, displayOrderField):
-    return ShopCashTabGroupExcelAddDisplayOrderField(builder, displayOrderField)
-def ShopCashTabGroupExcelAddDisplayTagField(builder, displayTagField): builder.PrependInt32Slot(3, displayTagField, 0)
+    ShopCashTabGroupExcelAddDisplayOrderField(builder, displayOrderField)
+
+def ShopCashTabGroupExcelAddDisplayTagField(builder, displayTagField):
+    builder.PrependInt32Slot(3, displayTagField, 0)
+
 def AddDisplayTagField(builder, displayTagField):
-    return ShopCashTabGroupExcelAddDisplayTagField(builder, displayTagField)
-def ShopCashTabGroupExcelAddProductCategoryTypeField(builder, productCategoryTypeField): builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(productCategoryTypeField), 0)
+    ShopCashTabGroupExcelAddDisplayTagField(builder, displayTagField)
+
+def ShopCashTabGroupExcelAddProductCategoryTypeField(builder, productCategoryTypeField):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(productCategoryTypeField), 0)
+
 def AddProductCategoryTypeField(builder, productCategoryTypeField):
-    return ShopCashTabGroupExcelAddProductCategoryTypeField(builder, productCategoryTypeField)
-def ShopCashTabGroupExcelStartProductCategoryTypeFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartProductCategoryTypeFieldVector(builder, numElems):
+    ShopCashTabGroupExcelAddProductCategoryTypeField(builder, productCategoryTypeField)
+
+def ShopCashTabGroupExcelStartProductCategoryTypeFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartProductCategoryTypeFieldVector(builder, numElems: int) -> int:
     return ShopCashTabGroupExcelStartProductCategoryTypeFieldVector(builder, numElems)
-def ShopCashTabGroupExcelAddCategoryOrderField(builder, categoryOrderField): builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(categoryOrderField), 0)
+
+def ShopCashTabGroupExcelAddCategoryOrderField(builder, categoryOrderField):
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(categoryOrderField), 0)
+
 def AddCategoryOrderField(builder, categoryOrderField):
-    return ShopCashTabGroupExcelAddCategoryOrderField(builder, categoryOrderField)
-def ShopCashTabGroupExcelStartCategoryOrderFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartCategoryOrderFieldVector(builder, numElems):
+    ShopCashTabGroupExcelAddCategoryOrderField(builder, categoryOrderField)
+
+def ShopCashTabGroupExcelStartCategoryOrderFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartCategoryOrderFieldVector(builder, numElems: int) -> int:
     return ShopCashTabGroupExcelStartCategoryOrderFieldVector(builder, numElems)
-def ShopCashTabGroupExcelAddCategoryLocalizeCodeIdField(builder, categoryLocalizeCodeIdField): builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(categoryLocalizeCodeIdField), 0)
+
+def ShopCashTabGroupExcelAddCategoryLocalizeCodeIdField(builder, categoryLocalizeCodeIdField):
+    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(categoryLocalizeCodeIdField), 0)
+
 def AddCategoryLocalizeCodeIdField(builder, categoryLocalizeCodeIdField):
-    return ShopCashTabGroupExcelAddCategoryLocalizeCodeIdField(builder, categoryLocalizeCodeIdField)
-def ShopCashTabGroupExcelStartCategoryLocalizeCodeIdFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartCategoryLocalizeCodeIdFieldVector(builder, numElems):
+    ShopCashTabGroupExcelAddCategoryLocalizeCodeIdField(builder, categoryLocalizeCodeIdField)
+
+def ShopCashTabGroupExcelStartCategoryLocalizeCodeIdFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartCategoryLocalizeCodeIdFieldVector(builder, numElems: int) -> int:
     return ShopCashTabGroupExcelStartCategoryLocalizeCodeIdFieldVector(builder, numElems)
-def ShopCashTabGroupExcelEnd(builder): return builder.EndObject()
+
+def ShopCashTabGroupExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return ShopCashTabGroupExcelEnd(builder)

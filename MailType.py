@@ -38,3 +38,4 @@ class MailType:
     ExpiryStreakRecordItem = 36
     ExpirySeasonRecordItem = 37
     PaymentCenterStreakRecord = 38
+    ExpiryGlobalAttendanceItem = 39

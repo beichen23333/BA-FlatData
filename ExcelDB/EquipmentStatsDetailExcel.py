@@ -38,15 +38,26 @@ class EquipmentStatsDetailExcel(object):
             return bool(self._tab.Get(flatbuffers.number_types.BoolFlags, o + self._tab.Pos))
         return False
 
-def EquipmentStatsDetailExcelStart(builder): builder.StartObject(2)
+def EquipmentStatsDetailExcelStart(builder):
+    builder.StartObject(2)
+
 def Start(builder):
-    return EquipmentStatsDetailExcelStart(builder)
-def EquipmentStatsDetailExcelAddDetailShowStatsField(builder, detailShowStatsField): builder.PrependInt32Slot(0, detailShowStatsField, 0)
+    EquipmentStatsDetailExcelStart(builder)
+
+def EquipmentStatsDetailExcelAddDetailShowStatsField(builder, detailShowStatsField):
+    builder.PrependInt32Slot(0, detailShowStatsField, 0)
+
 def AddDetailShowStatsField(builder, detailShowStatsField):
-    return EquipmentStatsDetailExcelAddDetailShowStatsField(builder, detailShowStatsField)
-def EquipmentStatsDetailExcelAddIsStatsPercentField(builder, isStatsPercentField): builder.PrependBoolSlot(1, isStatsPercentField, 0)
+    EquipmentStatsDetailExcelAddDetailShowStatsField(builder, detailShowStatsField)
+
+def EquipmentStatsDetailExcelAddIsStatsPercentField(builder, isStatsPercentField):
+    builder.PrependBoolSlot(1, isStatsPercentField, 0)
+
 def AddIsStatsPercentField(builder, isStatsPercentField):
-    return EquipmentStatsDetailExcelAddIsStatsPercentField(builder, isStatsPercentField)
-def EquipmentStatsDetailExcelEnd(builder): return builder.EndObject()
+    EquipmentStatsDetailExcelAddIsStatsPercentField(builder, isStatsPercentField)
+
+def EquipmentStatsDetailExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return EquipmentStatsDetailExcelEnd(builder)

@@ -209,66 +209,128 @@ class MiniGameTankStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         return o == 0
 
-def MiniGameTankStageExcelStart(builder): builder.StartObject(15)
+def MiniGameTankStageExcelStart(builder):
+    builder.StartObject(15)
+
 def Start(builder):
-    return MiniGameTankStageExcelStart(builder)
-def MiniGameTankStageExcelAddEventContentIdField(builder, eventContentIdField): builder.PrependInt32Slot(0, eventContentIdField, 0)
+    MiniGameTankStageExcelStart(builder)
+
+def MiniGameTankStageExcelAddEventContentIdField(builder, eventContentIdField):
+    builder.PrependInt32Slot(0, eventContentIdField, 0)
+
 def AddEventContentIdField(builder, eventContentIdField):
-    return MiniGameTankStageExcelAddEventContentIdField(builder, eventContentIdField)
-def MiniGameTankStageExcelAddUniqueIdField(builder, uniqueIdField): builder.PrependInt32Slot(1, uniqueIdField, 0)
+    MiniGameTankStageExcelAddEventContentIdField(builder, eventContentIdField)
+
+def MiniGameTankStageExcelAddUniqueIdField(builder, uniqueIdField):
+    builder.PrependInt32Slot(1, uniqueIdField, 0)
+
 def AddUniqueIdField(builder, uniqueIdField):
-    return MiniGameTankStageExcelAddUniqueIdField(builder, uniqueIdField)
-def MiniGameTankStageExcelAddStageNumberField(builder, stageNumberField): builder.PrependInt32Slot(2, stageNumberField, 0)
+    MiniGameTankStageExcelAddUniqueIdField(builder, uniqueIdField)
+
+def MiniGameTankStageExcelAddStageNumberField(builder, stageNumberField):
+    builder.PrependInt32Slot(2, stageNumberField, 0)
+
 def AddStageNumberField(builder, stageNumberField):
-    return MiniGameTankStageExcelAddStageNumberField(builder, stageNumberField)
-def MiniGameTankStageExcelAddNameField(builder, nameField): builder.PrependUint32Slot(3, nameField, 0)
+    MiniGameTankStageExcelAddStageNumberField(builder, stageNumberField)
+
+def MiniGameTankStageExcelAddNameField(builder, nameField):
+    builder.PrependUint32Slot(3, nameField, 0)
+
 def AddNameField(builder, nameField):
-    return MiniGameTankStageExcelAddNameField(builder, nameField)
-def MiniGameTankStageExcelAddStageTypeField(builder, stageTypeField): builder.PrependInt32Slot(4, stageTypeField, 0)
+    MiniGameTankStageExcelAddNameField(builder, nameField)
+
+def MiniGameTankStageExcelAddStageTypeField(builder, stageTypeField):
+    builder.PrependInt32Slot(4, stageTypeField, 0)
+
 def AddStageTypeField(builder, stageTypeField):
-    return MiniGameTankStageExcelAddStageTypeField(builder, stageTypeField)
-def MiniGameTankStageExcelAddPrevStageIdField(builder, prevStageIdField): builder.PrependInt32Slot(5, prevStageIdField, 0)
+    MiniGameTankStageExcelAddStageTypeField(builder, stageTypeField)
+
+def MiniGameTankStageExcelAddPrevStageIdField(builder, prevStageIdField):
+    builder.PrependInt32Slot(5, prevStageIdField, 0)
+
 def AddPrevStageIdField(builder, prevStageIdField):
-    return MiniGameTankStageExcelAddPrevStageIdField(builder, prevStageIdField)
-def MiniGameTankStageExcelAddStageDurationField(builder, stageDurationField): builder.PrependInt32Slot(6, stageDurationField, 0)
+    MiniGameTankStageExcelAddPrevStageIdField(builder, prevStageIdField)
+
+def MiniGameTankStageExcelAddStageDurationField(builder, stageDurationField):
+    builder.PrependInt32Slot(6, stageDurationField, 0)
+
 def AddStageDurationField(builder, stageDurationField):
-    return MiniGameTankStageExcelAddStageDurationField(builder, stageDurationField)
-def MiniGameTankStageExcelAddCostParcelTypeField(builder, costParcelTypeField): builder.PrependInt32Slot(7, costParcelTypeField, 0)
+    MiniGameTankStageExcelAddStageDurationField(builder, stageDurationField)
+
+def MiniGameTankStageExcelAddCostParcelTypeField(builder, costParcelTypeField):
+    builder.PrependInt32Slot(7, costParcelTypeField, 0)
+
 def AddCostParcelTypeField(builder, costParcelTypeField):
-    return MiniGameTankStageExcelAddCostParcelTypeField(builder, costParcelTypeField)
-def MiniGameTankStageExcelAddCostParcelIdField(builder, costParcelIdField): builder.PrependInt32Slot(8, costParcelIdField, 0)
+    MiniGameTankStageExcelAddCostParcelTypeField(builder, costParcelTypeField)
+
+def MiniGameTankStageExcelAddCostParcelIdField(builder, costParcelIdField):
+    builder.PrependInt32Slot(8, costParcelIdField, 0)
+
 def AddCostParcelIdField(builder, costParcelIdField):
-    return MiniGameTankStageExcelAddCostParcelIdField(builder, costParcelIdField)
-def MiniGameTankStageExcelAddCostParcelAmountField(builder, costParcelAmountField): builder.PrependInt32Slot(9, costParcelAmountField, 0)
+    MiniGameTankStageExcelAddCostParcelIdField(builder, costParcelIdField)
+
+def MiniGameTankStageExcelAddCostParcelAmountField(builder, costParcelAmountField):
+    builder.PrependInt32Slot(9, costParcelAmountField, 0)
+
 def AddCostParcelAmountField(builder, costParcelAmountField):
-    return MiniGameTankStageExcelAddCostParcelAmountField(builder, costParcelAmountField)
-def MiniGameTankStageExcelAddRewardGroupIdField(builder, rewardGroupIdField): builder.PrependInt32Slot(10, rewardGroupIdField, 0)
+    MiniGameTankStageExcelAddCostParcelAmountField(builder, costParcelAmountField)
+
+def MiniGameTankStageExcelAddRewardGroupIdField(builder, rewardGroupIdField):
+    builder.PrependInt32Slot(10, rewardGroupIdField, 0)
+
 def AddRewardGroupIdField(builder, rewardGroupIdField):
-    return MiniGameTankStageExcelAddRewardGroupIdField(builder, rewardGroupIdField)
-def MiniGameTankStageExcelAddStarGoalField(builder, starGoalField): builder.PrependUOffsetTRelativeSlot(11, flatbuffers.number_types.UOffsetTFlags.py_type(starGoalField), 0)
+    MiniGameTankStageExcelAddRewardGroupIdField(builder, rewardGroupIdField)
+
+def MiniGameTankStageExcelAddStarGoalField(builder, starGoalField):
+    builder.PrependUOffsetTRelativeSlot(11, flatbuffers.number_types.UOffsetTFlags.py_type(starGoalField), 0)
+
 def AddStarGoalField(builder, starGoalField):
-    return MiniGameTankStageExcelAddStarGoalField(builder, starGoalField)
-def MiniGameTankStageExcelStartStarGoalFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartStarGoalFieldVector(builder, numElems):
+    MiniGameTankStageExcelAddStarGoalField(builder, starGoalField)
+
+def MiniGameTankStageExcelStartStarGoalFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartStarGoalFieldVector(builder, numElems: int) -> int:
     return MiniGameTankStageExcelStartStarGoalFieldVector(builder, numElems)
-def MiniGameTankStageExcelAddStarGoalAmountField(builder, starGoalAmountField): builder.PrependUOffsetTRelativeSlot(12, flatbuffers.number_types.UOffsetTFlags.py_type(starGoalAmountField), 0)
+
+def MiniGameTankStageExcelAddStarGoalAmountField(builder, starGoalAmountField):
+    builder.PrependUOffsetTRelativeSlot(12, flatbuffers.number_types.UOffsetTFlags.py_type(starGoalAmountField), 0)
+
 def AddStarGoalAmountField(builder, starGoalAmountField):
-    return MiniGameTankStageExcelAddStarGoalAmountField(builder, starGoalAmountField)
-def MiniGameTankStageExcelStartStarGoalAmountFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartStarGoalAmountFieldVector(builder, numElems):
+    MiniGameTankStageExcelAddStarGoalAmountField(builder, starGoalAmountField)
+
+def MiniGameTankStageExcelStartStarGoalAmountFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartStarGoalAmountFieldVector(builder, numElems: int) -> int:
     return MiniGameTankStageExcelStartStarGoalAmountFieldVector(builder, numElems)
-def MiniGameTankStageExcelAddBossEntryPlayerTankGroupIdsField(builder, bossEntryPlayerTankGroupIdsField): builder.PrependUOffsetTRelativeSlot(13, flatbuffers.number_types.UOffsetTFlags.py_type(bossEntryPlayerTankGroupIdsField), 0)
+
+def MiniGameTankStageExcelAddBossEntryPlayerTankGroupIdsField(builder, bossEntryPlayerTankGroupIdsField):
+    builder.PrependUOffsetTRelativeSlot(13, flatbuffers.number_types.UOffsetTFlags.py_type(bossEntryPlayerTankGroupIdsField), 0)
+
 def AddBossEntryPlayerTankGroupIdsField(builder, bossEntryPlayerTankGroupIdsField):
-    return MiniGameTankStageExcelAddBossEntryPlayerTankGroupIdsField(builder, bossEntryPlayerTankGroupIdsField)
-def MiniGameTankStageExcelStartBossEntryPlayerTankGroupIdsFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartBossEntryPlayerTankGroupIdsFieldVector(builder, numElems):
+    MiniGameTankStageExcelAddBossEntryPlayerTankGroupIdsField(builder, bossEntryPlayerTankGroupIdsField)
+
+def MiniGameTankStageExcelStartBossEntryPlayerTankGroupIdsFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartBossEntryPlayerTankGroupIdsFieldVector(builder, numElems: int) -> int:
     return MiniGameTankStageExcelStartBossEntryPlayerTankGroupIdsFieldVector(builder, numElems)
-def MiniGameTankStageExcelAddBossEntryBossGroupIdsField(builder, bossEntryBossGroupIdsField): builder.PrependUOffsetTRelativeSlot(14, flatbuffers.number_types.UOffsetTFlags.py_type(bossEntryBossGroupIdsField), 0)
+
+def MiniGameTankStageExcelAddBossEntryBossGroupIdsField(builder, bossEntryBossGroupIdsField):
+    builder.PrependUOffsetTRelativeSlot(14, flatbuffers.number_types.UOffsetTFlags.py_type(bossEntryBossGroupIdsField), 0)
+
 def AddBossEntryBossGroupIdsField(builder, bossEntryBossGroupIdsField):
-    return MiniGameTankStageExcelAddBossEntryBossGroupIdsField(builder, bossEntryBossGroupIdsField)
-def MiniGameTankStageExcelStartBossEntryBossGroupIdsFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartBossEntryBossGroupIdsFieldVector(builder, numElems):
+    MiniGameTankStageExcelAddBossEntryBossGroupIdsField(builder, bossEntryBossGroupIdsField)
+
+def MiniGameTankStageExcelStartBossEntryBossGroupIdsFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartBossEntryBossGroupIdsFieldVector(builder, numElems: int) -> int:
     return MiniGameTankStageExcelStartBossEntryBossGroupIdsFieldVector(builder, numElems)
-def MiniGameTankStageExcelEnd(builder): return builder.EndObject()
+
+def MiniGameTankStageExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return MiniGameTankStageExcelEnd(builder)

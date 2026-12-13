@@ -87,36 +87,68 @@ class LocalizeGachaShopExcel(object):
             return self._tab.String(o + self._tab.Pos)
         return None
 
-def LocalizeGachaShopExcelStart(builder): builder.StartObject(9)
+def LocalizeGachaShopExcelStart(builder):
+    builder.StartObject(9)
+
 def Start(builder):
-    return LocalizeGachaShopExcelStart(builder)
-def LocalizeGachaShopExcelAddGachaShopIdField(builder, gachaShopIdField): builder.PrependInt32Slot(0, gachaShopIdField, 0)
+    LocalizeGachaShopExcelStart(builder)
+
+def LocalizeGachaShopExcelAddGachaShopIdField(builder, gachaShopIdField):
+    builder.PrependInt32Slot(0, gachaShopIdField, 0)
+
 def AddGachaShopIdField(builder, gachaShopIdField):
-    return LocalizeGachaShopExcelAddGachaShopIdField(builder, gachaShopIdField)
-def LocalizeGachaShopExcelAddTabNameKrField(builder, tabNameKrField): builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(tabNameKrField), 0)
+    LocalizeGachaShopExcelAddGachaShopIdField(builder, gachaShopIdField)
+
+def LocalizeGachaShopExcelAddTabNameKrField(builder, tabNameKrField):
+    builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(tabNameKrField), 0)
+
 def AddTabNameKrField(builder, tabNameKrField):
-    return LocalizeGachaShopExcelAddTabNameKrField(builder, tabNameKrField)
-def LocalizeGachaShopExcelAddTabNameJpField(builder, tabNameJpField): builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(tabNameJpField), 0)
+    LocalizeGachaShopExcelAddTabNameKrField(builder, tabNameKrField)
+
+def LocalizeGachaShopExcelAddTabNameJpField(builder, tabNameJpField):
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(tabNameJpField), 0)
+
 def AddTabNameJpField(builder, tabNameJpField):
-    return LocalizeGachaShopExcelAddTabNameJpField(builder, tabNameJpField)
-def LocalizeGachaShopExcelAddTitleNameKrField(builder, titleNameKrField): builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(titleNameKrField), 0)
+    LocalizeGachaShopExcelAddTabNameJpField(builder, tabNameJpField)
+
+def LocalizeGachaShopExcelAddTitleNameKrField(builder, titleNameKrField):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(titleNameKrField), 0)
+
 def AddTitleNameKrField(builder, titleNameKrField):
-    return LocalizeGachaShopExcelAddTitleNameKrField(builder, titleNameKrField)
-def LocalizeGachaShopExcelAddTitleNameJpField(builder, titleNameJpField): builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(titleNameJpField), 0)
+    LocalizeGachaShopExcelAddTitleNameKrField(builder, titleNameKrField)
+
+def LocalizeGachaShopExcelAddTitleNameJpField(builder, titleNameJpField):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(titleNameJpField), 0)
+
 def AddTitleNameJpField(builder, titleNameJpField):
-    return LocalizeGachaShopExcelAddTitleNameJpField(builder, titleNameJpField)
-def LocalizeGachaShopExcelAddSubTitleKrField(builder, subTitleKrField): builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(subTitleKrField), 0)
+    LocalizeGachaShopExcelAddTitleNameJpField(builder, titleNameJpField)
+
+def LocalizeGachaShopExcelAddSubTitleKrField(builder, subTitleKrField):
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(subTitleKrField), 0)
+
 def AddSubTitleKrField(builder, subTitleKrField):
-    return LocalizeGachaShopExcelAddSubTitleKrField(builder, subTitleKrField)
-def LocalizeGachaShopExcelAddSubTitleJpField(builder, subTitleJpField): builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(subTitleJpField), 0)
+    LocalizeGachaShopExcelAddSubTitleKrField(builder, subTitleKrField)
+
+def LocalizeGachaShopExcelAddSubTitleJpField(builder, subTitleJpField):
+    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(subTitleJpField), 0)
+
 def AddSubTitleJpField(builder, subTitleJpField):
-    return LocalizeGachaShopExcelAddSubTitleJpField(builder, subTitleJpField)
-def LocalizeGachaShopExcelAddGachaDescriptionKrField(builder, gachaDescriptionKrField): builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(gachaDescriptionKrField), 0)
+    LocalizeGachaShopExcelAddSubTitleJpField(builder, subTitleJpField)
+
+def LocalizeGachaShopExcelAddGachaDescriptionKrField(builder, gachaDescriptionKrField):
+    builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(gachaDescriptionKrField), 0)
+
 def AddGachaDescriptionKrField(builder, gachaDescriptionKrField):
-    return LocalizeGachaShopExcelAddGachaDescriptionKrField(builder, gachaDescriptionKrField)
-def LocalizeGachaShopExcelAddGachaDescriptionJpField(builder, gachaDescriptionJpField): builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(gachaDescriptionJpField), 0)
+    LocalizeGachaShopExcelAddGachaDescriptionKrField(builder, gachaDescriptionKrField)
+
+def LocalizeGachaShopExcelAddGachaDescriptionJpField(builder, gachaDescriptionJpField):
+    builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(gachaDescriptionJpField), 0)
+
 def AddGachaDescriptionJpField(builder, gachaDescriptionJpField):
-    return LocalizeGachaShopExcelAddGachaDescriptionJpField(builder, gachaDescriptionJpField)
-def LocalizeGachaShopExcelEnd(builder): return builder.EndObject()
+    LocalizeGachaShopExcelAddGachaDescriptionJpField(builder, gachaDescriptionJpField)
+
+def LocalizeGachaShopExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return LocalizeGachaShopExcelEnd(builder)

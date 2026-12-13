@@ -115,48 +115,92 @@ class CharacterLeveladjustmentExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
-def CharacterLeveladjustmentExcelStart(builder): builder.StartObject(13)
+def CharacterLeveladjustmentExcelStart(builder):
+    builder.StartObject(13)
+
 def Start(builder):
-    return CharacterLeveladjustmentExcelStart(builder)
-def CharacterLeveladjustmentExcelAddContentTypeField(builder, contentTypeField): builder.PrependInt32Slot(0, contentTypeField, 0)
+    CharacterLeveladjustmentExcelStart(builder)
+
+def CharacterLeveladjustmentExcelAddContentTypeField(builder, contentTypeField):
+    builder.PrependInt32Slot(0, contentTypeField, 0)
+
 def AddContentTypeField(builder, contentTypeField):
-    return CharacterLeveladjustmentExcelAddContentTypeField(builder, contentTypeField)
-def CharacterLeveladjustmentExcelAddDifficultyField(builder, difficultyField): builder.PrependInt32Slot(1, difficultyField, 0)
+    CharacterLeveladjustmentExcelAddContentTypeField(builder, contentTypeField)
+
+def CharacterLeveladjustmentExcelAddDifficultyField(builder, difficultyField):
+    builder.PrependInt32Slot(1, difficultyField, 0)
+
 def AddDifficultyField(builder, difficultyField):
-    return CharacterLeveladjustmentExcelAddDifficultyField(builder, difficultyField)
-def CharacterLeveladjustmentExcelAddLevelField(builder, levelField): builder.PrependInt32Slot(2, levelField, 0)
+    CharacterLeveladjustmentExcelAddDifficultyField(builder, difficultyField)
+
+def CharacterLeveladjustmentExcelAddLevelField(builder, levelField):
+    builder.PrependInt32Slot(2, levelField, 0)
+
 def AddLevelField(builder, levelField):
-    return CharacterLeveladjustmentExcelAddLevelField(builder, levelField)
-def CharacterLeveladjustmentExcelAddExSkillLevelField(builder, exSkillLevelField): builder.PrependInt32Slot(3, exSkillLevelField, 0)
+    CharacterLeveladjustmentExcelAddLevelField(builder, levelField)
+
+def CharacterLeveladjustmentExcelAddExSkillLevelField(builder, exSkillLevelField):
+    builder.PrependInt32Slot(3, exSkillLevelField, 0)
+
 def AddExSkillLevelField(builder, exSkillLevelField):
-    return CharacterLeveladjustmentExcelAddExSkillLevelField(builder, exSkillLevelField)
-def CharacterLeveladjustmentExcelAddPublicSkillLevelField(builder, publicSkillLevelField): builder.PrependInt32Slot(4, publicSkillLevelField, 0)
+    CharacterLeveladjustmentExcelAddExSkillLevelField(builder, exSkillLevelField)
+
+def CharacterLeveladjustmentExcelAddPublicSkillLevelField(builder, publicSkillLevelField):
+    builder.PrependInt32Slot(4, publicSkillLevelField, 0)
+
 def AddPublicSkillLevelField(builder, publicSkillLevelField):
-    return CharacterLeveladjustmentExcelAddPublicSkillLevelField(builder, publicSkillLevelField)
-def CharacterLeveladjustmentExcelAddPassiveSkillLevelField(builder, passiveSkillLevelField): builder.PrependInt32Slot(5, passiveSkillLevelField, 0)
+    CharacterLeveladjustmentExcelAddPublicSkillLevelField(builder, publicSkillLevelField)
+
+def CharacterLeveladjustmentExcelAddPassiveSkillLevelField(builder, passiveSkillLevelField):
+    builder.PrependInt32Slot(5, passiveSkillLevelField, 0)
+
 def AddPassiveSkillLevelField(builder, passiveSkillLevelField):
-    return CharacterLeveladjustmentExcelAddPassiveSkillLevelField(builder, passiveSkillLevelField)
-def CharacterLeveladjustmentExcelAddExtraPassiveSkillLevelField(builder, extraPassiveSkillLevelField): builder.PrependInt32Slot(6, extraPassiveSkillLevelField, 0)
+    CharacterLeveladjustmentExcelAddPassiveSkillLevelField(builder, passiveSkillLevelField)
+
+def CharacterLeveladjustmentExcelAddExtraPassiveSkillLevelField(builder, extraPassiveSkillLevelField):
+    builder.PrependInt32Slot(6, extraPassiveSkillLevelField, 0)
+
 def AddExtraPassiveSkillLevelField(builder, extraPassiveSkillLevelField):
-    return CharacterLeveladjustmentExcelAddExtraPassiveSkillLevelField(builder, extraPassiveSkillLevelField)
-def CharacterLeveladjustmentExcelAddEquipSlotTier01Field(builder, equipSlotTier01Field): builder.PrependInt32Slot(7, equipSlotTier01Field, 0)
+    CharacterLeveladjustmentExcelAddExtraPassiveSkillLevelField(builder, extraPassiveSkillLevelField)
+
+def CharacterLeveladjustmentExcelAddEquipSlotTier01Field(builder, equipSlotTier01Field):
+    builder.PrependInt32Slot(7, equipSlotTier01Field, 0)
+
 def AddEquipSlotTier01Field(builder, equipSlotTier01Field):
-    return CharacterLeveladjustmentExcelAddEquipSlotTier01Field(builder, equipSlotTier01Field)
-def CharacterLeveladjustmentExcelAddEquipSlotLevel01Field(builder, equipSlotLevel01Field): builder.PrependInt32Slot(8, equipSlotLevel01Field, 0)
+    CharacterLeveladjustmentExcelAddEquipSlotTier01Field(builder, equipSlotTier01Field)
+
+def CharacterLeveladjustmentExcelAddEquipSlotLevel01Field(builder, equipSlotLevel01Field):
+    builder.PrependInt32Slot(8, equipSlotLevel01Field, 0)
+
 def AddEquipSlotLevel01Field(builder, equipSlotLevel01Field):
-    return CharacterLeveladjustmentExcelAddEquipSlotLevel01Field(builder, equipSlotLevel01Field)
-def CharacterLeveladjustmentExcelAddEquipSlotTier02Field(builder, equipSlotTier02Field): builder.PrependInt32Slot(9, equipSlotTier02Field, 0)
+    CharacterLeveladjustmentExcelAddEquipSlotLevel01Field(builder, equipSlotLevel01Field)
+
+def CharacterLeveladjustmentExcelAddEquipSlotTier02Field(builder, equipSlotTier02Field):
+    builder.PrependInt32Slot(9, equipSlotTier02Field, 0)
+
 def AddEquipSlotTier02Field(builder, equipSlotTier02Field):
-    return CharacterLeveladjustmentExcelAddEquipSlotTier02Field(builder, equipSlotTier02Field)
-def CharacterLeveladjustmentExcelAddEquipSlotLevel02Field(builder, equipSlotLevel02Field): builder.PrependInt32Slot(10, equipSlotLevel02Field, 0)
+    CharacterLeveladjustmentExcelAddEquipSlotTier02Field(builder, equipSlotTier02Field)
+
+def CharacterLeveladjustmentExcelAddEquipSlotLevel02Field(builder, equipSlotLevel02Field):
+    builder.PrependInt32Slot(10, equipSlotLevel02Field, 0)
+
 def AddEquipSlotLevel02Field(builder, equipSlotLevel02Field):
-    return CharacterLeveladjustmentExcelAddEquipSlotLevel02Field(builder, equipSlotLevel02Field)
-def CharacterLeveladjustmentExcelAddEquipSlotTier03Field(builder, equipSlotTier03Field): builder.PrependInt32Slot(11, equipSlotTier03Field, 0)
+    CharacterLeveladjustmentExcelAddEquipSlotLevel02Field(builder, equipSlotLevel02Field)
+
+def CharacterLeveladjustmentExcelAddEquipSlotTier03Field(builder, equipSlotTier03Field):
+    builder.PrependInt32Slot(11, equipSlotTier03Field, 0)
+
 def AddEquipSlotTier03Field(builder, equipSlotTier03Field):
-    return CharacterLeveladjustmentExcelAddEquipSlotTier03Field(builder, equipSlotTier03Field)
-def CharacterLeveladjustmentExcelAddEquipSlotLevel03Field(builder, equipSlotLevel03Field): builder.PrependInt32Slot(12, equipSlotLevel03Field, 0)
+    CharacterLeveladjustmentExcelAddEquipSlotTier03Field(builder, equipSlotTier03Field)
+
+def CharacterLeveladjustmentExcelAddEquipSlotLevel03Field(builder, equipSlotLevel03Field):
+    builder.PrependInt32Slot(12, equipSlotLevel03Field, 0)
+
 def AddEquipSlotLevel03Field(builder, equipSlotLevel03Field):
-    return CharacterLeveladjustmentExcelAddEquipSlotLevel03Field(builder, equipSlotLevel03Field)
-def CharacterLeveladjustmentExcelEnd(builder): return builder.EndObject()
+    CharacterLeveladjustmentExcelAddEquipSlotLevel03Field(builder, equipSlotLevel03Field)
+
+def CharacterLeveladjustmentExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return CharacterLeveladjustmentExcelEnd(builder)

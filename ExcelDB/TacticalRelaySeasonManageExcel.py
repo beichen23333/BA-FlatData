@@ -73,30 +73,56 @@ class TacticalRelaySeasonManageExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
-def TacticalRelaySeasonManageExcelStart(builder): builder.StartObject(7)
+def TacticalRelaySeasonManageExcelStart(builder):
+    builder.StartObject(7)
+
 def Start(builder):
-    return TacticalRelaySeasonManageExcelStart(builder)
-def TacticalRelaySeasonManageExcelAddSeasonIdField(builder, seasonIdField): builder.PrependInt32Slot(0, seasonIdField, 0)
+    TacticalRelaySeasonManageExcelStart(builder)
+
+def TacticalRelaySeasonManageExcelAddSeasonIdField(builder, seasonIdField):
+    builder.PrependInt32Slot(0, seasonIdField, 0)
+
 def AddSeasonIdField(builder, seasonIdField):
-    return TacticalRelaySeasonManageExcelAddSeasonIdField(builder, seasonIdField)
-def TacticalRelaySeasonManageExcelAddSeasonNameField(builder, seasonNameField): builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(seasonNameField), 0)
+    TacticalRelaySeasonManageExcelAddSeasonIdField(builder, seasonIdField)
+
+def TacticalRelaySeasonManageExcelAddSeasonNameField(builder, seasonNameField):
+    builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(seasonNameField), 0)
+
 def AddSeasonNameField(builder, seasonNameField):
-    return TacticalRelaySeasonManageExcelAddSeasonNameField(builder, seasonNameField)
-def TacticalRelaySeasonManageExcelAddSeasonStartDateField(builder, seasonStartDateField): builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(seasonStartDateField), 0)
+    TacticalRelaySeasonManageExcelAddSeasonNameField(builder, seasonNameField)
+
+def TacticalRelaySeasonManageExcelAddSeasonStartDateField(builder, seasonStartDateField):
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(seasonStartDateField), 0)
+
 def AddSeasonStartDateField(builder, seasonStartDateField):
-    return TacticalRelaySeasonManageExcelAddSeasonStartDateField(builder, seasonStartDateField)
-def TacticalRelaySeasonManageExcelAddEndNoteLabelStartDateField(builder, endNoteLabelStartDateField): builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(endNoteLabelStartDateField), 0)
+    TacticalRelaySeasonManageExcelAddSeasonStartDateField(builder, seasonStartDateField)
+
+def TacticalRelaySeasonManageExcelAddEndNoteLabelStartDateField(builder, endNoteLabelStartDateField):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(endNoteLabelStartDateField), 0)
+
 def AddEndNoteLabelStartDateField(builder, endNoteLabelStartDateField):
-    return TacticalRelaySeasonManageExcelAddEndNoteLabelStartDateField(builder, endNoteLabelStartDateField)
-def TacticalRelaySeasonManageExcelAddSeasonEndDateField(builder, seasonEndDateField): builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(seasonEndDateField), 0)
+    TacticalRelaySeasonManageExcelAddEndNoteLabelStartDateField(builder, endNoteLabelStartDateField)
+
+def TacticalRelaySeasonManageExcelAddSeasonEndDateField(builder, seasonEndDateField):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(seasonEndDateField), 0)
+
 def AddSeasonEndDateField(builder, seasonEndDateField):
-    return TacticalRelaySeasonManageExcelAddSeasonEndDateField(builder, seasonEndDateField)
-def TacticalRelaySeasonManageExcelAddPrevSeasonIdField(builder, prevSeasonIdField): builder.PrependInt32Slot(5, prevSeasonIdField, 0)
+    TacticalRelaySeasonManageExcelAddSeasonEndDateField(builder, seasonEndDateField)
+
+def TacticalRelaySeasonManageExcelAddPrevSeasonIdField(builder, prevSeasonIdField):
+    builder.PrependInt32Slot(5, prevSeasonIdField, 0)
+
 def AddPrevSeasonIdField(builder, prevSeasonIdField):
-    return TacticalRelaySeasonManageExcelAddPrevSeasonIdField(builder, prevSeasonIdField)
-def TacticalRelaySeasonManageExcelAddSeasonRankStillCountingField(builder, seasonRankStillCountingField): builder.PrependInt32Slot(6, seasonRankStillCountingField, 0)
+    TacticalRelaySeasonManageExcelAddPrevSeasonIdField(builder, prevSeasonIdField)
+
+def TacticalRelaySeasonManageExcelAddSeasonRankStillCountingField(builder, seasonRankStillCountingField):
+    builder.PrependInt32Slot(6, seasonRankStillCountingField, 0)
+
 def AddSeasonRankStillCountingField(builder, seasonRankStillCountingField):
-    return TacticalRelaySeasonManageExcelAddSeasonRankStillCountingField(builder, seasonRankStillCountingField)
-def TacticalRelaySeasonManageExcelEnd(builder): return builder.EndObject()
+    TacticalRelaySeasonManageExcelAddSeasonRankStillCountingField(builder, seasonRankStillCountingField)
+
+def TacticalRelaySeasonManageExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return TacticalRelaySeasonManageExcelEnd(builder)

@@ -49,15 +49,26 @@ class CharacterAdaptationGrowthReturnExcelTable(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         return o == 0
 
-def CharacterAdaptationGrowthReturnExcelTableStart(builder): builder.StartObject(1)
+def CharacterAdaptationGrowthReturnExcelTableStart(builder):
+    builder.StartObject(1)
+
 def Start(builder):
-    return CharacterAdaptationGrowthReturnExcelTableStart(builder)
-def CharacterAdaptationGrowthReturnExcelTableAddDataList(builder, dataList): builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+    CharacterAdaptationGrowthReturnExcelTableStart(builder)
+
+def CharacterAdaptationGrowthReturnExcelTableAddDataList(builder, dataList):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+
 def AddDataList(builder, dataList):
-    return CharacterAdaptationGrowthReturnExcelTableAddDataList(builder, dataList)
-def CharacterAdaptationGrowthReturnExcelTableStartDataListVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartDataListVector(builder, numElems):
+    CharacterAdaptationGrowthReturnExcelTableAddDataList(builder, dataList)
+
+def CharacterAdaptationGrowthReturnExcelTableStartDataListVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartDataListVector(builder, numElems: int) -> int:
     return CharacterAdaptationGrowthReturnExcelTableStartDataListVector(builder, numElems)
-def CharacterAdaptationGrowthReturnExcelTableEnd(builder): return builder.EndObject()
+
+def CharacterAdaptationGrowthReturnExcelTableEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return CharacterAdaptationGrowthReturnExcelTableEnd(builder)

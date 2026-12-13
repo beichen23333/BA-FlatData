@@ -141,48 +141,92 @@ class LevelExpMasterCoinExcel(object):
             return self._tab.String(o + self._tab.Pos)
         return None
 
-def LevelExpMasterCoinExcelStart(builder): builder.StartObject(11)
+def LevelExpMasterCoinExcelStart(builder):
+    builder.StartObject(11)
+
 def Start(builder):
-    return LevelExpMasterCoinExcelStart(builder)
-def LevelExpMasterCoinExcelAddIdField(builder, idField): builder.PrependInt32Slot(0, idField, 0)
+    LevelExpMasterCoinExcelStart(builder)
+
+def LevelExpMasterCoinExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(0, idField, 0)
+
 def AddIdField(builder, idField):
-    return LevelExpMasterCoinExcelAddIdField(builder, idField)
-def LevelExpMasterCoinExcelAddMinLevelField(builder, minLevelField): builder.PrependInt32Slot(1, minLevelField, 0)
+    LevelExpMasterCoinExcelAddIdField(builder, idField)
+
+def LevelExpMasterCoinExcelAddMinLevelField(builder, minLevelField):
+    builder.PrependInt32Slot(1, minLevelField, 0)
+
 def AddMinLevelField(builder, minLevelField):
-    return LevelExpMasterCoinExcelAddMinLevelField(builder, minLevelField)
-def LevelExpMasterCoinExcelAddMaxLevelField(builder, maxLevelField): builder.PrependInt32Slot(2, maxLevelField, 0)
+    LevelExpMasterCoinExcelAddMinLevelField(builder, minLevelField)
+
+def LevelExpMasterCoinExcelAddMaxLevelField(builder, maxLevelField):
+    builder.PrependInt32Slot(2, maxLevelField, 0)
+
 def AddMaxLevelField(builder, maxLevelField):
-    return LevelExpMasterCoinExcelAddMaxLevelField(builder, maxLevelField)
-def LevelExpMasterCoinExcelAddRatioField(builder, ratioField): builder.PrependInt32Slot(3, ratioField, 0)
+    LevelExpMasterCoinExcelAddMaxLevelField(builder, maxLevelField)
+
+def LevelExpMasterCoinExcelAddRatioField(builder, ratioField):
+    builder.PrependInt32Slot(3, ratioField, 0)
+
 def AddRatioField(builder, ratioField):
-    return LevelExpMasterCoinExcelAddRatioField(builder, ratioField)
-def LevelExpMasterCoinExcelAddProductMonthlyId1Field(builder, productMonthlyId1Field): builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(productMonthlyId1Field), 0)
+    LevelExpMasterCoinExcelAddRatioField(builder, ratioField)
+
+def LevelExpMasterCoinExcelAddProductMonthlyId1Field(builder, productMonthlyId1Field):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(productMonthlyId1Field), 0)
+
 def AddProductMonthlyId1Field(builder, productMonthlyId1Field):
-    return LevelExpMasterCoinExcelAddProductMonthlyId1Field(builder, productMonthlyId1Field)
-def LevelExpMasterCoinExcelStartProductMonthlyId1FieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartProductMonthlyId1FieldVector(builder, numElems):
+    LevelExpMasterCoinExcelAddProductMonthlyId1Field(builder, productMonthlyId1Field)
+
+def LevelExpMasterCoinExcelStartProductMonthlyId1FieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartProductMonthlyId1FieldVector(builder, numElems: int) -> int:
     return LevelExpMasterCoinExcelStartProductMonthlyId1FieldVector(builder, numElems)
-def LevelExpMasterCoinExcelAddPlusMasterCoinRatio1Field(builder, plusMasterCoinRatio1Field): builder.PrependInt32Slot(5, plusMasterCoinRatio1Field, 0)
+
+def LevelExpMasterCoinExcelAddPlusMasterCoinRatio1Field(builder, plusMasterCoinRatio1Field):
+    builder.PrependInt32Slot(5, plusMasterCoinRatio1Field, 0)
+
 def AddPlusMasterCoinRatio1Field(builder, plusMasterCoinRatio1Field):
-    return LevelExpMasterCoinExcelAddPlusMasterCoinRatio1Field(builder, plusMasterCoinRatio1Field)
-def LevelExpMasterCoinExcelAddPlusMasterCoinIconName1Field(builder, plusMasterCoinIconName1Field): builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(plusMasterCoinIconName1Field), 0)
+    LevelExpMasterCoinExcelAddPlusMasterCoinRatio1Field(builder, plusMasterCoinRatio1Field)
+
+def LevelExpMasterCoinExcelAddPlusMasterCoinIconName1Field(builder, plusMasterCoinIconName1Field):
+    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(plusMasterCoinIconName1Field), 0)
+
 def AddPlusMasterCoinIconName1Field(builder, plusMasterCoinIconName1Field):
-    return LevelExpMasterCoinExcelAddPlusMasterCoinIconName1Field(builder, plusMasterCoinIconName1Field)
-def LevelExpMasterCoinExcelAddProductMonthlyId2Field(builder, productMonthlyId2Field): builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(productMonthlyId2Field), 0)
+    LevelExpMasterCoinExcelAddPlusMasterCoinIconName1Field(builder, plusMasterCoinIconName1Field)
+
+def LevelExpMasterCoinExcelAddProductMonthlyId2Field(builder, productMonthlyId2Field):
+    builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(productMonthlyId2Field), 0)
+
 def AddProductMonthlyId2Field(builder, productMonthlyId2Field):
-    return LevelExpMasterCoinExcelAddProductMonthlyId2Field(builder, productMonthlyId2Field)
-def LevelExpMasterCoinExcelStartProductMonthlyId2FieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartProductMonthlyId2FieldVector(builder, numElems):
+    LevelExpMasterCoinExcelAddProductMonthlyId2Field(builder, productMonthlyId2Field)
+
+def LevelExpMasterCoinExcelStartProductMonthlyId2FieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartProductMonthlyId2FieldVector(builder, numElems: int) -> int:
     return LevelExpMasterCoinExcelStartProductMonthlyId2FieldVector(builder, numElems)
-def LevelExpMasterCoinExcelAddPlusMasterCoinRatio2Field(builder, plusMasterCoinRatio2Field): builder.PrependInt32Slot(8, plusMasterCoinRatio2Field, 0)
+
+def LevelExpMasterCoinExcelAddPlusMasterCoinRatio2Field(builder, plusMasterCoinRatio2Field):
+    builder.PrependInt32Slot(8, plusMasterCoinRatio2Field, 0)
+
 def AddPlusMasterCoinRatio2Field(builder, plusMasterCoinRatio2Field):
-    return LevelExpMasterCoinExcelAddPlusMasterCoinRatio2Field(builder, plusMasterCoinRatio2Field)
-def LevelExpMasterCoinExcelAddPlusMasterCoinIconName2Field(builder, plusMasterCoinIconName2Field): builder.PrependUOffsetTRelativeSlot(9, flatbuffers.number_types.UOffsetTFlags.py_type(plusMasterCoinIconName2Field), 0)
+    LevelExpMasterCoinExcelAddPlusMasterCoinRatio2Field(builder, plusMasterCoinRatio2Field)
+
+def LevelExpMasterCoinExcelAddPlusMasterCoinIconName2Field(builder, plusMasterCoinIconName2Field):
+    builder.PrependUOffsetTRelativeSlot(9, flatbuffers.number_types.UOffsetTFlags.py_type(plusMasterCoinIconName2Field), 0)
+
 def AddPlusMasterCoinIconName2Field(builder, plusMasterCoinIconName2Field):
-    return LevelExpMasterCoinExcelAddPlusMasterCoinIconName2Field(builder, plusMasterCoinIconName2Field)
-def LevelExpMasterCoinExcelAddPlusMasterCoinIconName3Field(builder, plusMasterCoinIconName3Field): builder.PrependUOffsetTRelativeSlot(10, flatbuffers.number_types.UOffsetTFlags.py_type(plusMasterCoinIconName3Field), 0)
+    LevelExpMasterCoinExcelAddPlusMasterCoinIconName2Field(builder, plusMasterCoinIconName2Field)
+
+def LevelExpMasterCoinExcelAddPlusMasterCoinIconName3Field(builder, plusMasterCoinIconName3Field):
+    builder.PrependUOffsetTRelativeSlot(10, flatbuffers.number_types.UOffsetTFlags.py_type(plusMasterCoinIconName3Field), 0)
+
 def AddPlusMasterCoinIconName3Field(builder, plusMasterCoinIconName3Field):
-    return LevelExpMasterCoinExcelAddPlusMasterCoinIconName3Field(builder, plusMasterCoinIconName3Field)
-def LevelExpMasterCoinExcelEnd(builder): return builder.EndObject()
+    LevelExpMasterCoinExcelAddPlusMasterCoinIconName3Field(builder, plusMasterCoinIconName3Field)
+
+def LevelExpMasterCoinExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return LevelExpMasterCoinExcelEnd(builder)

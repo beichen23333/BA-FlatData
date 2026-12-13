@@ -49,15 +49,26 @@ class EchelonRecommendPresetExcelTable(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         return o == 0
 
-def EchelonRecommendPresetExcelTableStart(builder): builder.StartObject(1)
+def EchelonRecommendPresetExcelTableStart(builder):
+    builder.StartObject(1)
+
 def Start(builder):
-    return EchelonRecommendPresetExcelTableStart(builder)
-def EchelonRecommendPresetExcelTableAddDataList(builder, dataList): builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+    EchelonRecommendPresetExcelTableStart(builder)
+
+def EchelonRecommendPresetExcelTableAddDataList(builder, dataList):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+
 def AddDataList(builder, dataList):
-    return EchelonRecommendPresetExcelTableAddDataList(builder, dataList)
-def EchelonRecommendPresetExcelTableStartDataListVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartDataListVector(builder, numElems):
+    EchelonRecommendPresetExcelTableAddDataList(builder, dataList)
+
+def EchelonRecommendPresetExcelTableStartDataListVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartDataListVector(builder, numElems: int) -> int:
     return EchelonRecommendPresetExcelTableStartDataListVector(builder, numElems)
-def EchelonRecommendPresetExcelTableEnd(builder): return builder.EndObject()
+
+def EchelonRecommendPresetExcelTableEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return EchelonRecommendPresetExcelTableEnd(builder)

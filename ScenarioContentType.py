@@ -17,3 +17,4 @@ class ScenarioContentType:
     EliminateRaid = 15
     MultiFloorRaid = 16
     EventContentPermanent = 17
+    Engrave = 18

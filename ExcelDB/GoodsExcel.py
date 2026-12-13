@@ -370,96 +370,188 @@ class GoodsExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         return o == 0
 
-def GoodsExcelStart(builder): builder.StartObject(18)
+def GoodsExcelStart(builder):
+    builder.StartObject(18)
+
 def Start(builder):
-    return GoodsExcelStart(builder)
-def GoodsExcelAddIdField(builder, idField): builder.PrependInt32Slot(0, idField, 0)
+    GoodsExcelStart(builder)
+
+def GoodsExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(0, idField, 0)
+
 def AddIdField(builder, idField):
-    return GoodsExcelAddIdField(builder, idField)
-def GoodsExcelAddTypeField(builder, typeField): builder.PrependInt32Slot(1, typeField, 0)
+    GoodsExcelAddIdField(builder, idField)
+
+def GoodsExcelAddTypeField(builder, typeField):
+    builder.PrependInt32Slot(1, typeField, 0)
+
 def AddTypeField(builder, typeField):
-    return GoodsExcelAddTypeField(builder, typeField)
-def GoodsExcelAddRarityField(builder, rarityField): builder.PrependInt32Slot(2, rarityField, 0)
+    GoodsExcelAddTypeField(builder, typeField)
+
+def GoodsExcelAddRarityField(builder, rarityField):
+    builder.PrependInt32Slot(2, rarityField, 0)
+
 def AddRarityField(builder, rarityField):
-    return GoodsExcelAddRarityField(builder, rarityField)
-def GoodsExcelAddIconPathField(builder, iconPathField): builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(iconPathField), 0)
+    GoodsExcelAddRarityField(builder, rarityField)
+
+def GoodsExcelAddIconPathField(builder, iconPathField):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(iconPathField), 0)
+
 def AddIconPathField(builder, iconPathField):
-    return GoodsExcelAddIconPathField(builder, iconPathField)
-def GoodsExcelAddConsumeParcelTypeField(builder, consumeParcelTypeField): builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(consumeParcelTypeField), 0)
+    GoodsExcelAddIconPathField(builder, iconPathField)
+
+def GoodsExcelAddConsumeParcelTypeField(builder, consumeParcelTypeField):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(consumeParcelTypeField), 0)
+
 def AddConsumeParcelTypeField(builder, consumeParcelTypeField):
-    return GoodsExcelAddConsumeParcelTypeField(builder, consumeParcelTypeField)
-def GoodsExcelStartConsumeParcelTypeFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartConsumeParcelTypeFieldVector(builder, numElems):
+    GoodsExcelAddConsumeParcelTypeField(builder, consumeParcelTypeField)
+
+def GoodsExcelStartConsumeParcelTypeFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartConsumeParcelTypeFieldVector(builder, numElems: int) -> int:
     return GoodsExcelStartConsumeParcelTypeFieldVector(builder, numElems)
-def GoodsExcelAddConsumeParcelIdField(builder, consumeParcelIdField): builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(consumeParcelIdField), 0)
+
+def GoodsExcelAddConsumeParcelIdField(builder, consumeParcelIdField):
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(consumeParcelIdField), 0)
+
 def AddConsumeParcelIdField(builder, consumeParcelIdField):
-    return GoodsExcelAddConsumeParcelIdField(builder, consumeParcelIdField)
-def GoodsExcelStartConsumeParcelIdFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartConsumeParcelIdFieldVector(builder, numElems):
+    GoodsExcelAddConsumeParcelIdField(builder, consumeParcelIdField)
+
+def GoodsExcelStartConsumeParcelIdFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartConsumeParcelIdFieldVector(builder, numElems: int) -> int:
     return GoodsExcelStartConsumeParcelIdFieldVector(builder, numElems)
-def GoodsExcelAddConsumeParcelAmountField(builder, consumeParcelAmountField): builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(consumeParcelAmountField), 0)
+
+def GoodsExcelAddConsumeParcelAmountField(builder, consumeParcelAmountField):
+    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(consumeParcelAmountField), 0)
+
 def AddConsumeParcelAmountField(builder, consumeParcelAmountField):
-    return GoodsExcelAddConsumeParcelAmountField(builder, consumeParcelAmountField)
-def GoodsExcelStartConsumeParcelAmountFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartConsumeParcelAmountFieldVector(builder, numElems):
+    GoodsExcelAddConsumeParcelAmountField(builder, consumeParcelAmountField)
+
+def GoodsExcelStartConsumeParcelAmountFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartConsumeParcelAmountFieldVector(builder, numElems: int) -> int:
     return GoodsExcelStartConsumeParcelAmountFieldVector(builder, numElems)
-def GoodsExcelAddConsumeConditionField(builder, consumeConditionField): builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(consumeConditionField), 0)
+
+def GoodsExcelAddConsumeConditionField(builder, consumeConditionField):
+    builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(consumeConditionField), 0)
+
 def AddConsumeConditionField(builder, consumeConditionField):
-    return GoodsExcelAddConsumeConditionField(builder, consumeConditionField)
-def GoodsExcelStartConsumeConditionFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartConsumeConditionFieldVector(builder, numElems):
+    GoodsExcelAddConsumeConditionField(builder, consumeConditionField)
+
+def GoodsExcelStartConsumeConditionFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartConsumeConditionFieldVector(builder, numElems: int) -> int:
     return GoodsExcelStartConsumeConditionFieldVector(builder, numElems)
-def GoodsExcelAddConsumeGachaTicketTypeField(builder, consumeGachaTicketTypeField): builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(consumeGachaTicketTypeField), 0)
+
+def GoodsExcelAddConsumeGachaTicketTypeField(builder, consumeGachaTicketTypeField):
+    builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(consumeGachaTicketTypeField), 0)
+
 def AddConsumeGachaTicketTypeField(builder, consumeGachaTicketTypeField):
-    return GoodsExcelAddConsumeGachaTicketTypeField(builder, consumeGachaTicketTypeField)
-def GoodsExcelStartConsumeGachaTicketTypeFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartConsumeGachaTicketTypeFieldVector(builder, numElems):
+    GoodsExcelAddConsumeGachaTicketTypeField(builder, consumeGachaTicketTypeField)
+
+def GoodsExcelStartConsumeGachaTicketTypeFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartConsumeGachaTicketTypeFieldVector(builder, numElems: int) -> int:
     return GoodsExcelStartConsumeGachaTicketTypeFieldVector(builder, numElems)
-def GoodsExcelAddConsumeGachaTicketTypeAmountField(builder, consumeGachaTicketTypeAmountField): builder.PrependUOffsetTRelativeSlot(9, flatbuffers.number_types.UOffsetTFlags.py_type(consumeGachaTicketTypeAmountField), 0)
+
+def GoodsExcelAddConsumeGachaTicketTypeAmountField(builder, consumeGachaTicketTypeAmountField):
+    builder.PrependUOffsetTRelativeSlot(9, flatbuffers.number_types.UOffsetTFlags.py_type(consumeGachaTicketTypeAmountField), 0)
+
 def AddConsumeGachaTicketTypeAmountField(builder, consumeGachaTicketTypeAmountField):
-    return GoodsExcelAddConsumeGachaTicketTypeAmountField(builder, consumeGachaTicketTypeAmountField)
-def GoodsExcelStartConsumeGachaTicketTypeAmountFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartConsumeGachaTicketTypeAmountFieldVector(builder, numElems):
+    GoodsExcelAddConsumeGachaTicketTypeAmountField(builder, consumeGachaTicketTypeAmountField)
+
+def GoodsExcelStartConsumeGachaTicketTypeAmountFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartConsumeGachaTicketTypeAmountFieldVector(builder, numElems: int) -> int:
     return GoodsExcelStartConsumeGachaTicketTypeAmountFieldVector(builder, numElems)
-def GoodsExcelAddCombinedGachaCostIdField(builder, combinedGachaCostIdField): builder.PrependInt32Slot(10, combinedGachaCostIdField, 0)
+
+def GoodsExcelAddCombinedGachaCostIdField(builder, combinedGachaCostIdField):
+    builder.PrependInt32Slot(10, combinedGachaCostIdField, 0)
+
 def AddCombinedGachaCostIdField(builder, combinedGachaCostIdField):
-    return GoodsExcelAddCombinedGachaCostIdField(builder, combinedGachaCostIdField)
-def GoodsExcelAddProductIdField(builder, productIdField): builder.PrependUOffsetTRelativeSlot(11, flatbuffers.number_types.UOffsetTFlags.py_type(productIdField), 0)
+    GoodsExcelAddCombinedGachaCostIdField(builder, combinedGachaCostIdField)
+
+def GoodsExcelAddProductIdField(builder, productIdField):
+    builder.PrependUOffsetTRelativeSlot(11, flatbuffers.number_types.UOffsetTFlags.py_type(productIdField), 0)
+
 def AddProductIdField(builder, productIdField):
-    return GoodsExcelAddProductIdField(builder, productIdField)
-def GoodsExcelAddConsumeExtraStepField(builder, consumeExtraStepField): builder.PrependUOffsetTRelativeSlot(12, flatbuffers.number_types.UOffsetTFlags.py_type(consumeExtraStepField), 0)
+    GoodsExcelAddProductIdField(builder, productIdField)
+
+def GoodsExcelAddConsumeExtraStepField(builder, consumeExtraStepField):
+    builder.PrependUOffsetTRelativeSlot(12, flatbuffers.number_types.UOffsetTFlags.py_type(consumeExtraStepField), 0)
+
 def AddConsumeExtraStepField(builder, consumeExtraStepField):
-    return GoodsExcelAddConsumeExtraStepField(builder, consumeExtraStepField)
-def GoodsExcelStartConsumeExtraStepFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartConsumeExtraStepFieldVector(builder, numElems):
+    GoodsExcelAddConsumeExtraStepField(builder, consumeExtraStepField)
+
+def GoodsExcelStartConsumeExtraStepFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartConsumeExtraStepFieldVector(builder, numElems: int) -> int:
     return GoodsExcelStartConsumeExtraStepFieldVector(builder, numElems)
-def GoodsExcelAddConsumeExtraAmountField(builder, consumeExtraAmountField): builder.PrependUOffsetTRelativeSlot(13, flatbuffers.number_types.UOffsetTFlags.py_type(consumeExtraAmountField), 0)
+
+def GoodsExcelAddConsumeExtraAmountField(builder, consumeExtraAmountField):
+    builder.PrependUOffsetTRelativeSlot(13, flatbuffers.number_types.UOffsetTFlags.py_type(consumeExtraAmountField), 0)
+
 def AddConsumeExtraAmountField(builder, consumeExtraAmountField):
-    return GoodsExcelAddConsumeExtraAmountField(builder, consumeExtraAmountField)
-def GoodsExcelStartConsumeExtraAmountFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartConsumeExtraAmountFieldVector(builder, numElems):
+    GoodsExcelAddConsumeExtraAmountField(builder, consumeExtraAmountField)
+
+def GoodsExcelStartConsumeExtraAmountFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartConsumeExtraAmountFieldVector(builder, numElems: int) -> int:
     return GoodsExcelStartConsumeExtraAmountFieldVector(builder, numElems)
-def GoodsExcelAddStateField(builder, stateField): builder.PrependInt32Slot(14, stateField, 0)
+
+def GoodsExcelAddStateField(builder, stateField):
+    builder.PrependInt32Slot(14, stateField, 0)
+
 def AddStateField(builder, stateField):
-    return GoodsExcelAddStateField(builder, stateField)
-def GoodsExcelAddParcelTypeField(builder, parcelTypeField): builder.PrependUOffsetTRelativeSlot(15, flatbuffers.number_types.UOffsetTFlags.py_type(parcelTypeField), 0)
+    GoodsExcelAddStateField(builder, stateField)
+
+def GoodsExcelAddParcelTypeField(builder, parcelTypeField):
+    builder.PrependUOffsetTRelativeSlot(15, flatbuffers.number_types.UOffsetTFlags.py_type(parcelTypeField), 0)
+
 def AddParcelTypeField(builder, parcelTypeField):
-    return GoodsExcelAddParcelTypeField(builder, parcelTypeField)
-def GoodsExcelStartParcelTypeFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartParcelTypeFieldVector(builder, numElems):
+    GoodsExcelAddParcelTypeField(builder, parcelTypeField)
+
+def GoodsExcelStartParcelTypeFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartParcelTypeFieldVector(builder, numElems: int) -> int:
     return GoodsExcelStartParcelTypeFieldVector(builder, numElems)
-def GoodsExcelAddParcelIdField(builder, parcelIdField): builder.PrependUOffsetTRelativeSlot(16, flatbuffers.number_types.UOffsetTFlags.py_type(parcelIdField), 0)
+
+def GoodsExcelAddParcelIdField(builder, parcelIdField):
+    builder.PrependUOffsetTRelativeSlot(16, flatbuffers.number_types.UOffsetTFlags.py_type(parcelIdField), 0)
+
 def AddParcelIdField(builder, parcelIdField):
-    return GoodsExcelAddParcelIdField(builder, parcelIdField)
-def GoodsExcelStartParcelIdFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartParcelIdFieldVector(builder, numElems):
+    GoodsExcelAddParcelIdField(builder, parcelIdField)
+
+def GoodsExcelStartParcelIdFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartParcelIdFieldVector(builder, numElems: int) -> int:
     return GoodsExcelStartParcelIdFieldVector(builder, numElems)
-def GoodsExcelAddParcelAmountField(builder, parcelAmountField): builder.PrependUOffsetTRelativeSlot(17, flatbuffers.number_types.UOffsetTFlags.py_type(parcelAmountField), 0)
+
+def GoodsExcelAddParcelAmountField(builder, parcelAmountField):
+    builder.PrependUOffsetTRelativeSlot(17, flatbuffers.number_types.UOffsetTFlags.py_type(parcelAmountField), 0)
+
 def AddParcelAmountField(builder, parcelAmountField):
-    return GoodsExcelAddParcelAmountField(builder, parcelAmountField)
-def GoodsExcelStartParcelAmountFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartParcelAmountFieldVector(builder, numElems):
+    GoodsExcelAddParcelAmountField(builder, parcelAmountField)
+
+def GoodsExcelStartParcelAmountFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartParcelAmountFieldVector(builder, numElems: int) -> int:
     return GoodsExcelStartParcelAmountFieldVector(builder, numElems)
-def GoodsExcelEnd(builder): return builder.EndObject()
+
+def GoodsExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return GoodsExcelEnd(builder)

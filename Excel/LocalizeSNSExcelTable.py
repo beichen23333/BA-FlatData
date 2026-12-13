@@ -49,15 +49,26 @@ class LocalizeSNSExcelTable(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         return o == 0
 
-def LocalizeSNSExcelTableStart(builder): builder.StartObject(1)
+def LocalizeSNSExcelTableStart(builder):
+    builder.StartObject(1)
+
 def Start(builder):
-    return LocalizeSNSExcelTableStart(builder)
-def LocalizeSNSExcelTableAddDataList(builder, dataList): builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+    LocalizeSNSExcelTableStart(builder)
+
+def LocalizeSNSExcelTableAddDataList(builder, dataList):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+
 def AddDataList(builder, dataList):
-    return LocalizeSNSExcelTableAddDataList(builder, dataList)
-def LocalizeSNSExcelTableStartDataListVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartDataListVector(builder, numElems):
+    LocalizeSNSExcelTableAddDataList(builder, dataList)
+
+def LocalizeSNSExcelTableStartDataListVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartDataListVector(builder, numElems: int) -> int:
     return LocalizeSNSExcelTableStartDataListVector(builder, numElems)
-def LocalizeSNSExcelTableEnd(builder): return builder.EndObject()
+
+def LocalizeSNSExcelTableEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return LocalizeSNSExcelTableEnd(builder)

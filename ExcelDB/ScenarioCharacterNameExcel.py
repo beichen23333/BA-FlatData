@@ -87,36 +87,68 @@ class ScenarioCharacterNameExcel(object):
             return self._tab.String(o + self._tab.Pos)
         return None
 
-def ScenarioCharacterNameExcelStart(builder): builder.StartObject(9)
+def ScenarioCharacterNameExcelStart(builder):
+    builder.StartObject(9)
+
 def Start(builder):
-    return ScenarioCharacterNameExcelStart(builder)
-def ScenarioCharacterNameExcelAddCharacterNameField(builder, characterNameField): builder.PrependUint32Slot(0, characterNameField, 0)
+    ScenarioCharacterNameExcelStart(builder)
+
+def ScenarioCharacterNameExcelAddCharacterNameField(builder, characterNameField):
+    builder.PrependUint32Slot(0, characterNameField, 0)
+
 def AddCharacterNameField(builder, characterNameField):
-    return ScenarioCharacterNameExcelAddCharacterNameField(builder, characterNameField)
-def ScenarioCharacterNameExcelAddProductionStepField(builder, productionStepField): builder.PrependInt32Slot(1, productionStepField, 0)
+    ScenarioCharacterNameExcelAddCharacterNameField(builder, characterNameField)
+
+def ScenarioCharacterNameExcelAddProductionStepField(builder, productionStepField):
+    builder.PrependInt32Slot(1, productionStepField, 0)
+
 def AddProductionStepField(builder, productionStepField):
-    return ScenarioCharacterNameExcelAddProductionStepField(builder, productionStepField)
-def ScenarioCharacterNameExcelAddNameKRField(builder, nameKRField): builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(nameKRField), 0)
+    ScenarioCharacterNameExcelAddProductionStepField(builder, productionStepField)
+
+def ScenarioCharacterNameExcelAddNameKRField(builder, nameKRField):
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(nameKRField), 0)
+
 def AddNameKRField(builder, nameKRField):
-    return ScenarioCharacterNameExcelAddNameKRField(builder, nameKRField)
-def ScenarioCharacterNameExcelAddNicknameKRField(builder, nicknameKRField): builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(nicknameKRField), 0)
+    ScenarioCharacterNameExcelAddNameKRField(builder, nameKRField)
+
+def ScenarioCharacterNameExcelAddNicknameKRField(builder, nicknameKRField):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(nicknameKRField), 0)
+
 def AddNicknameKRField(builder, nicknameKRField):
-    return ScenarioCharacterNameExcelAddNicknameKRField(builder, nicknameKRField)
-def ScenarioCharacterNameExcelAddNameJPField(builder, nameJPField): builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(nameJPField), 0)
+    ScenarioCharacterNameExcelAddNicknameKRField(builder, nicknameKRField)
+
+def ScenarioCharacterNameExcelAddNameJPField(builder, nameJPField):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(nameJPField), 0)
+
 def AddNameJPField(builder, nameJPField):
-    return ScenarioCharacterNameExcelAddNameJPField(builder, nameJPField)
-def ScenarioCharacterNameExcelAddNicknameJPField(builder, nicknameJPField): builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(nicknameJPField), 0)
+    ScenarioCharacterNameExcelAddNameJPField(builder, nameJPField)
+
+def ScenarioCharacterNameExcelAddNicknameJPField(builder, nicknameJPField):
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(nicknameJPField), 0)
+
 def AddNicknameJPField(builder, nicknameJPField):
-    return ScenarioCharacterNameExcelAddNicknameJPField(builder, nicknameJPField)
-def ScenarioCharacterNameExcelAddShapeField(builder, shapeField): builder.PrependInt32Slot(6, shapeField, 0)
+    ScenarioCharacterNameExcelAddNicknameJPField(builder, nicknameJPField)
+
+def ScenarioCharacterNameExcelAddShapeField(builder, shapeField):
+    builder.PrependInt32Slot(6, shapeField, 0)
+
 def AddShapeField(builder, shapeField):
-    return ScenarioCharacterNameExcelAddShapeField(builder, shapeField)
-def ScenarioCharacterNameExcelAddSpinePrefabNameField(builder, spinePrefabNameField): builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(spinePrefabNameField), 0)
+    ScenarioCharacterNameExcelAddShapeField(builder, shapeField)
+
+def ScenarioCharacterNameExcelAddSpinePrefabNameField(builder, spinePrefabNameField):
+    builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(spinePrefabNameField), 0)
+
 def AddSpinePrefabNameField(builder, spinePrefabNameField):
-    return ScenarioCharacterNameExcelAddSpinePrefabNameField(builder, spinePrefabNameField)
-def ScenarioCharacterNameExcelAddSmallPortraitField(builder, smallPortraitField): builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(smallPortraitField), 0)
+    ScenarioCharacterNameExcelAddSpinePrefabNameField(builder, spinePrefabNameField)
+
+def ScenarioCharacterNameExcelAddSmallPortraitField(builder, smallPortraitField):
+    builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(smallPortraitField), 0)
+
 def AddSmallPortraitField(builder, smallPortraitField):
-    return ScenarioCharacterNameExcelAddSmallPortraitField(builder, smallPortraitField)
-def ScenarioCharacterNameExcelEnd(builder): return builder.EndObject()
+    ScenarioCharacterNameExcelAddSmallPortraitField(builder, smallPortraitField)
+
+def ScenarioCharacterNameExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return ScenarioCharacterNameExcelEnd(builder)

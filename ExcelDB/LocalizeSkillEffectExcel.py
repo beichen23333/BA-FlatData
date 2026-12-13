@@ -39,11 +39,31 @@ class LocalizeSkillEffectExcel(object):
         return False
 
     # LocalizeSkillEffectExcel
-    def SkillFilterLogicEffectCategoryField(self):
+    def SkillFilterLogicEffectCategoryField(self, j):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            a = self._tab.Vector(o)
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
         return 0
+
+    # LocalizeSkillEffectExcel
+    def SkillFilterLogicEffectCategoryFieldAsNumpy(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
+        if o != 0:
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+        return 0
+
+    # LocalizeSkillEffectExcel
+    def SkillFilterLogicEffectCategoryFieldLength(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
+        if o != 0:
+            return self._tab.VectorLen(o)
+        return 0
+
+    # LocalizeSkillEffectExcel
+    def SkillFilterLogicEffectCategoryFieldIsNone(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
+        return o == 0
 
     # LocalizeSkillEffectExcel
     def IconSpriteNameField(self):
@@ -81,21 +101,21 @@ class LocalizeSkillEffectExcel(object):
         return None
 
     # LocalizeSkillEffectExcel
-    def SuffixTextKRField(self):
+    def SkillEffectAdditionalDescKRField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
             return self._tab.String(o + self._tab.Pos)
         return None
 
     # LocalizeSkillEffectExcel
-    def SuffixTextJPField(self):
+    def SkillEffectAdditionalDescJPField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
             return self._tab.String(o + self._tab.Pos)
         return None
 
     # LocalizeSkillEffectExcel
-    def SuffixLabelField(self):
+    def SkillEffectTypeKeyField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
             return self._tab.String(o + self._tab.Pos)
@@ -135,51 +155,104 @@ class LocalizeSkillEffectExcel(object):
             return self._tab.Get(flatbuffers.number_types.Float32Flags, o + self._tab.Pos)
         return 0.0
 
-def LocalizeSkillEffectExcelStart(builder): builder.StartObject(13)
+def LocalizeSkillEffectExcelStart(builder):
+    builder.StartObject(13)
+
 def Start(builder):
-    return LocalizeSkillEffectExcelStart(builder)
-def LocalizeSkillEffectExcelAddKeyField(builder, keyField): builder.PrependUint32Slot(0, keyField, 0)
+    LocalizeSkillEffectExcelStart(builder)
+
+def LocalizeSkillEffectExcelAddKeyField(builder, keyField):
+    builder.PrependUint32Slot(0, keyField, 0)
+
 def AddKeyField(builder, keyField):
-    return LocalizeSkillEffectExcelAddKeyField(builder, keyField)
-def LocalizeSkillEffectExcelAddSkillFilterActivateField(builder, skillFilterActivateField): builder.PrependBoolSlot(1, skillFilterActivateField, 0)
+    LocalizeSkillEffectExcelAddKeyField(builder, keyField)
+
+def LocalizeSkillEffectExcelAddSkillFilterActivateField(builder, skillFilterActivateField):
+    builder.PrependBoolSlot(1, skillFilterActivateField, 0)
+
 def AddSkillFilterActivateField(builder, skillFilterActivateField):
-    return LocalizeSkillEffectExcelAddSkillFilterActivateField(builder, skillFilterActivateField)
-def LocalizeSkillEffectExcelAddSkillFilterLogicEffectCategoryField(builder, skillFilterLogicEffectCategoryField): builder.PrependInt32Slot(2, skillFilterLogicEffectCategoryField, 0)
+    LocalizeSkillEffectExcelAddSkillFilterActivateField(builder, skillFilterActivateField)
+
+def LocalizeSkillEffectExcelAddSkillFilterLogicEffectCategoryField(builder, skillFilterLogicEffectCategoryField):
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(skillFilterLogicEffectCategoryField), 0)
+
 def AddSkillFilterLogicEffectCategoryField(builder, skillFilterLogicEffectCategoryField):
-    return LocalizeSkillEffectExcelAddSkillFilterLogicEffectCategoryField(builder, skillFilterLogicEffectCategoryField)
-def LocalizeSkillEffectExcelAddIconSpriteNameField(builder, iconSpriteNameField): builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(iconSpriteNameField), 0)
+    LocalizeSkillEffectExcelAddSkillFilterLogicEffectCategoryField(builder, skillFilterLogicEffectCategoryField)
+
+def LocalizeSkillEffectExcelStartSkillFilterLogicEffectCategoryFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartSkillFilterLogicEffectCategoryFieldVector(builder, numElems: int) -> int:
+    return LocalizeSkillEffectExcelStartSkillFilterLogicEffectCategoryFieldVector(builder, numElems)
+
+def LocalizeSkillEffectExcelAddIconSpriteNameField(builder, iconSpriteNameField):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(iconSpriteNameField), 0)
+
 def AddIconSpriteNameField(builder, iconSpriteNameField):
-    return LocalizeSkillEffectExcelAddIconSpriteNameField(builder, iconSpriteNameField)
-def LocalizeSkillEffectExcelAddSkillEffectNameKRField(builder, skillEffectNameKRField): builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(skillEffectNameKRField), 0)
+    LocalizeSkillEffectExcelAddIconSpriteNameField(builder, iconSpriteNameField)
+
+def LocalizeSkillEffectExcelAddSkillEffectNameKRField(builder, skillEffectNameKRField):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(skillEffectNameKRField), 0)
+
 def AddSkillEffectNameKRField(builder, skillEffectNameKRField):
-    return LocalizeSkillEffectExcelAddSkillEffectNameKRField(builder, skillEffectNameKRField)
-def LocalizeSkillEffectExcelAddSkillEffectNameJPField(builder, skillEffectNameJPField): builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(skillEffectNameJPField), 0)
+    LocalizeSkillEffectExcelAddSkillEffectNameKRField(builder, skillEffectNameKRField)
+
+def LocalizeSkillEffectExcelAddSkillEffectNameJPField(builder, skillEffectNameJPField):
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(skillEffectNameJPField), 0)
+
 def AddSkillEffectNameJPField(builder, skillEffectNameJPField):
-    return LocalizeSkillEffectExcelAddSkillEffectNameJPField(builder, skillEffectNameJPField)
-def LocalizeSkillEffectExcelAddSkillEffectDescriptionKRField(builder, skillEffectDescriptionKRField): builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(skillEffectDescriptionKRField), 0)
+    LocalizeSkillEffectExcelAddSkillEffectNameJPField(builder, skillEffectNameJPField)
+
+def LocalizeSkillEffectExcelAddSkillEffectDescriptionKRField(builder, skillEffectDescriptionKRField):
+    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(skillEffectDescriptionKRField), 0)
+
 def AddSkillEffectDescriptionKRField(builder, skillEffectDescriptionKRField):
-    return LocalizeSkillEffectExcelAddSkillEffectDescriptionKRField(builder, skillEffectDescriptionKRField)
-def LocalizeSkillEffectExcelAddSkillEffectDescriptionJPField(builder, skillEffectDescriptionJPField): builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(skillEffectDescriptionJPField), 0)
+    LocalizeSkillEffectExcelAddSkillEffectDescriptionKRField(builder, skillEffectDescriptionKRField)
+
+def LocalizeSkillEffectExcelAddSkillEffectDescriptionJPField(builder, skillEffectDescriptionJPField):
+    builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(skillEffectDescriptionJPField), 0)
+
 def AddSkillEffectDescriptionJPField(builder, skillEffectDescriptionJPField):
-    return LocalizeSkillEffectExcelAddSkillEffectDescriptionJPField(builder, skillEffectDescriptionJPField)
-def LocalizeSkillEffectExcelAddSuffixTextKRField(builder, suffixTextKRField): builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(suffixTextKRField), 0)
-def AddSuffixTextKRField(builder, suffixTextKRField):
-    return LocalizeSkillEffectExcelAddSuffixTextKRField(builder, suffixTextKRField)
-def LocalizeSkillEffectExcelAddSuffixTextJPField(builder, suffixTextJPField): builder.PrependUOffsetTRelativeSlot(9, flatbuffers.number_types.UOffsetTFlags.py_type(suffixTextJPField), 0)
-def AddSuffixTextJPField(builder, suffixTextJPField):
-    return LocalizeSkillEffectExcelAddSuffixTextJPField(builder, suffixTextJPField)
-def LocalizeSkillEffectExcelAddSuffixLabelField(builder, suffixLabelField): builder.PrependUOffsetTRelativeSlot(10, flatbuffers.number_types.UOffsetTFlags.py_type(suffixLabelField), 0)
-def AddSuffixLabelField(builder, suffixLabelField):
-    return LocalizeSkillEffectExcelAddSuffixLabelField(builder, suffixLabelField)
-def LocalizeSkillEffectExcelAddSharedCharacterParcelsField(builder, sharedCharacterParcelsField): builder.PrependUOffsetTRelativeSlot(11, flatbuffers.number_types.UOffsetTFlags.py_type(sharedCharacterParcelsField), 0)
+    LocalizeSkillEffectExcelAddSkillEffectDescriptionJPField(builder, skillEffectDescriptionJPField)
+
+def LocalizeSkillEffectExcelAddSkillEffectAdditionalDescKRField(builder, skillEffectAdditionalDescKRField):
+    builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(skillEffectAdditionalDescKRField), 0)
+
+def AddSkillEffectAdditionalDescKRField(builder, skillEffectAdditionalDescKRField):
+    LocalizeSkillEffectExcelAddSkillEffectAdditionalDescKRField(builder, skillEffectAdditionalDescKRField)
+
+def LocalizeSkillEffectExcelAddSkillEffectAdditionalDescJPField(builder, skillEffectAdditionalDescJPField):
+    builder.PrependUOffsetTRelativeSlot(9, flatbuffers.number_types.UOffsetTFlags.py_type(skillEffectAdditionalDescJPField), 0)
+
+def AddSkillEffectAdditionalDescJPField(builder, skillEffectAdditionalDescJPField):
+    LocalizeSkillEffectExcelAddSkillEffectAdditionalDescJPField(builder, skillEffectAdditionalDescJPField)
+
+def LocalizeSkillEffectExcelAddSkillEffectTypeKeyField(builder, skillEffectTypeKeyField):
+    builder.PrependUOffsetTRelativeSlot(10, flatbuffers.number_types.UOffsetTFlags.py_type(skillEffectTypeKeyField), 0)
+
+def AddSkillEffectTypeKeyField(builder, skillEffectTypeKeyField):
+    LocalizeSkillEffectExcelAddSkillEffectTypeKeyField(builder, skillEffectTypeKeyField)
+
+def LocalizeSkillEffectExcelAddSharedCharacterParcelsField(builder, sharedCharacterParcelsField):
+    builder.PrependUOffsetTRelativeSlot(11, flatbuffers.number_types.UOffsetTFlags.py_type(sharedCharacterParcelsField), 0)
+
 def AddSharedCharacterParcelsField(builder, sharedCharacterParcelsField):
-    return LocalizeSkillEffectExcelAddSharedCharacterParcelsField(builder, sharedCharacterParcelsField)
-def LocalizeSkillEffectExcelStartSharedCharacterParcelsFieldVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartSharedCharacterParcelsFieldVector(builder, numElems):
+    LocalizeSkillEffectExcelAddSharedCharacterParcelsField(builder, sharedCharacterParcelsField)
+
+def LocalizeSkillEffectExcelStartSharedCharacterParcelsFieldVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartSharedCharacterParcelsFieldVector(builder, numElems: int) -> int:
     return LocalizeSkillEffectExcelStartSharedCharacterParcelsFieldVector(builder, numElems)
-def LocalizeSkillEffectExcelAddTextFontSizeOverrideField(builder, textFontSizeOverrideField): builder.PrependFloat32Slot(12, textFontSizeOverrideField, 0.0)
+
+def LocalizeSkillEffectExcelAddTextFontSizeOverrideField(builder, textFontSizeOverrideField):
+    builder.PrependFloat32Slot(12, textFontSizeOverrideField, 0.0)
+
 def AddTextFontSizeOverrideField(builder, textFontSizeOverrideField):
-    return LocalizeSkillEffectExcelAddTextFontSizeOverrideField(builder, textFontSizeOverrideField)
-def LocalizeSkillEffectExcelEnd(builder): return builder.EndObject()
+    LocalizeSkillEffectExcelAddTextFontSizeOverrideField(builder, textFontSizeOverrideField)
+
+def LocalizeSkillEffectExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return LocalizeSkillEffectExcelEnd(builder)

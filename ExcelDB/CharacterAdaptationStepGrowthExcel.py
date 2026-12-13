@@ -122,51 +122,98 @@ class CharacterAdaptationStepGrowthExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
-def CharacterAdaptationStepGrowthExcelStart(builder): builder.StartObject(14)
+def CharacterAdaptationStepGrowthExcelStart(builder):
+    builder.StartObject(14)
+
 def Start(builder):
-    return CharacterAdaptationStepGrowthExcelStart(builder)
-def CharacterAdaptationStepGrowthExcelAddIdField(builder, idField): builder.PrependInt32Slot(0, idField, 0)
+    CharacterAdaptationStepGrowthExcelStart(builder)
+
+def CharacterAdaptationStepGrowthExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(0, idField, 0)
+
 def AddIdField(builder, idField):
-    return CharacterAdaptationStepGrowthExcelAddIdField(builder, idField)
-def CharacterAdaptationStepGrowthExcelAddGroupIdField(builder, groupIdField): builder.PrependInt32Slot(1, groupIdField, 0)
+    CharacterAdaptationStepGrowthExcelAddIdField(builder, idField)
+
+def CharacterAdaptationStepGrowthExcelAddGroupIdField(builder, groupIdField):
+    builder.PrependInt32Slot(1, groupIdField, 0)
+
 def AddGroupIdField(builder, groupIdField):
-    return CharacterAdaptationStepGrowthExcelAddGroupIdField(builder, groupIdField)
-def CharacterAdaptationStepGrowthExcelAddMissionStepField(builder, missionStepField): builder.PrependInt32Slot(2, missionStepField, 0)
+    CharacterAdaptationStepGrowthExcelAddGroupIdField(builder, groupIdField)
+
+def CharacterAdaptationStepGrowthExcelAddMissionStepField(builder, missionStepField):
+    builder.PrependInt32Slot(2, missionStepField, 0)
+
 def AddMissionStepField(builder, missionStepField):
-    return CharacterAdaptationStepGrowthExcelAddMissionStepField(builder, missionStepField)
-def CharacterAdaptationStepGrowthExcelAddCharacterLevelField(builder, characterLevelField): builder.PrependInt32Slot(3, characterLevelField, 0)
+    CharacterAdaptationStepGrowthExcelAddMissionStepField(builder, missionStepField)
+
+def CharacterAdaptationStepGrowthExcelAddCharacterLevelField(builder, characterLevelField):
+    builder.PrependInt32Slot(3, characterLevelField, 0)
+
 def AddCharacterLevelField(builder, characterLevelField):
-    return CharacterAdaptationStepGrowthExcelAddCharacterLevelField(builder, characterLevelField)
-def CharacterAdaptationStepGrowthExcelAddEquipSlot1TierField(builder, equipSlot1TierField): builder.PrependInt32Slot(4, equipSlot1TierField, 0)
+    CharacterAdaptationStepGrowthExcelAddCharacterLevelField(builder, characterLevelField)
+
+def CharacterAdaptationStepGrowthExcelAddEquipSlot1TierField(builder, equipSlot1TierField):
+    builder.PrependInt32Slot(4, equipSlot1TierField, 0)
+
 def AddEquipSlot1TierField(builder, equipSlot1TierField):
-    return CharacterAdaptationStepGrowthExcelAddEquipSlot1TierField(builder, equipSlot1TierField)
-def CharacterAdaptationStepGrowthExcelAddEquipSlot1LevelField(builder, equipSlot1LevelField): builder.PrependInt32Slot(5, equipSlot1LevelField, 0)
+    CharacterAdaptationStepGrowthExcelAddEquipSlot1TierField(builder, equipSlot1TierField)
+
+def CharacterAdaptationStepGrowthExcelAddEquipSlot1LevelField(builder, equipSlot1LevelField):
+    builder.PrependInt32Slot(5, equipSlot1LevelField, 0)
+
 def AddEquipSlot1LevelField(builder, equipSlot1LevelField):
-    return CharacterAdaptationStepGrowthExcelAddEquipSlot1LevelField(builder, equipSlot1LevelField)
-def CharacterAdaptationStepGrowthExcelAddEquipSlot2TierField(builder, equipSlot2TierField): builder.PrependInt32Slot(6, equipSlot2TierField, 0)
+    CharacterAdaptationStepGrowthExcelAddEquipSlot1LevelField(builder, equipSlot1LevelField)
+
+def CharacterAdaptationStepGrowthExcelAddEquipSlot2TierField(builder, equipSlot2TierField):
+    builder.PrependInt32Slot(6, equipSlot2TierField, 0)
+
 def AddEquipSlot2TierField(builder, equipSlot2TierField):
-    return CharacterAdaptationStepGrowthExcelAddEquipSlot2TierField(builder, equipSlot2TierField)
-def CharacterAdaptationStepGrowthExcelAddEquipSlot2LevelField(builder, equipSlot2LevelField): builder.PrependInt32Slot(7, equipSlot2LevelField, 0)
+    CharacterAdaptationStepGrowthExcelAddEquipSlot2TierField(builder, equipSlot2TierField)
+
+def CharacterAdaptationStepGrowthExcelAddEquipSlot2LevelField(builder, equipSlot2LevelField):
+    builder.PrependInt32Slot(7, equipSlot2LevelField, 0)
+
 def AddEquipSlot2LevelField(builder, equipSlot2LevelField):
-    return CharacterAdaptationStepGrowthExcelAddEquipSlot2LevelField(builder, equipSlot2LevelField)
-def CharacterAdaptationStepGrowthExcelAddEquipSlot3TierField(builder, equipSlot3TierField): builder.PrependInt32Slot(8, equipSlot3TierField, 0)
+    CharacterAdaptationStepGrowthExcelAddEquipSlot2LevelField(builder, equipSlot2LevelField)
+
+def CharacterAdaptationStepGrowthExcelAddEquipSlot3TierField(builder, equipSlot3TierField):
+    builder.PrependInt32Slot(8, equipSlot3TierField, 0)
+
 def AddEquipSlot3TierField(builder, equipSlot3TierField):
-    return CharacterAdaptationStepGrowthExcelAddEquipSlot3TierField(builder, equipSlot3TierField)
-def CharacterAdaptationStepGrowthExcelAddEquipSlot3LevelField(builder, equipSlot3LevelField): builder.PrependInt32Slot(9, equipSlot3LevelField, 0)
+    CharacterAdaptationStepGrowthExcelAddEquipSlot3TierField(builder, equipSlot3TierField)
+
+def CharacterAdaptationStepGrowthExcelAddEquipSlot3LevelField(builder, equipSlot3LevelField):
+    builder.PrependInt32Slot(9, equipSlot3LevelField, 0)
+
 def AddEquipSlot3LevelField(builder, equipSlot3LevelField):
-    return CharacterAdaptationStepGrowthExcelAddEquipSlot3LevelField(builder, equipSlot3LevelField)
-def CharacterAdaptationStepGrowthExcelAddExSkillLevelField(builder, exSkillLevelField): builder.PrependInt32Slot(10, exSkillLevelField, 0)
+    CharacterAdaptationStepGrowthExcelAddEquipSlot3LevelField(builder, equipSlot3LevelField)
+
+def CharacterAdaptationStepGrowthExcelAddExSkillLevelField(builder, exSkillLevelField):
+    builder.PrependInt32Slot(10, exSkillLevelField, 0)
+
 def AddExSkillLevelField(builder, exSkillLevelField):
-    return CharacterAdaptationStepGrowthExcelAddExSkillLevelField(builder, exSkillLevelField)
-def CharacterAdaptationStepGrowthExcelAddPublicSkillLevelField(builder, publicSkillLevelField): builder.PrependInt32Slot(11, publicSkillLevelField, 0)
+    CharacterAdaptationStepGrowthExcelAddExSkillLevelField(builder, exSkillLevelField)
+
+def CharacterAdaptationStepGrowthExcelAddPublicSkillLevelField(builder, publicSkillLevelField):
+    builder.PrependInt32Slot(11, publicSkillLevelField, 0)
+
 def AddPublicSkillLevelField(builder, publicSkillLevelField):
-    return CharacterAdaptationStepGrowthExcelAddPublicSkillLevelField(builder, publicSkillLevelField)
-def CharacterAdaptationStepGrowthExcelAddPassiveSkillLevelField(builder, passiveSkillLevelField): builder.PrependInt32Slot(12, passiveSkillLevelField, 0)
+    CharacterAdaptationStepGrowthExcelAddPublicSkillLevelField(builder, publicSkillLevelField)
+
+def CharacterAdaptationStepGrowthExcelAddPassiveSkillLevelField(builder, passiveSkillLevelField):
+    builder.PrependInt32Slot(12, passiveSkillLevelField, 0)
+
 def AddPassiveSkillLevelField(builder, passiveSkillLevelField):
-    return CharacterAdaptationStepGrowthExcelAddPassiveSkillLevelField(builder, passiveSkillLevelField)
-def CharacterAdaptationStepGrowthExcelAddExtraPassiveSkillLevelField(builder, extraPassiveSkillLevelField): builder.PrependInt32Slot(13, extraPassiveSkillLevelField, 0)
+    CharacterAdaptationStepGrowthExcelAddPassiveSkillLevelField(builder, passiveSkillLevelField)
+
+def CharacterAdaptationStepGrowthExcelAddExtraPassiveSkillLevelField(builder, extraPassiveSkillLevelField):
+    builder.PrependInt32Slot(13, extraPassiveSkillLevelField, 0)
+
 def AddExtraPassiveSkillLevelField(builder, extraPassiveSkillLevelField):
-    return CharacterAdaptationStepGrowthExcelAddExtraPassiveSkillLevelField(builder, extraPassiveSkillLevelField)
-def CharacterAdaptationStepGrowthExcelEnd(builder): return builder.EndObject()
+    CharacterAdaptationStepGrowthExcelAddExtraPassiveSkillLevelField(builder, extraPassiveSkillLevelField)
+
+def CharacterAdaptationStepGrowthExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return CharacterAdaptationStepGrowthExcelEnd(builder)

@@ -52,21 +52,38 @@ class LoadingImageExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
-def LoadingImageExcelStart(builder): builder.StartObject(4)
+def LoadingImageExcelStart(builder):
+    builder.StartObject(4)
+
 def Start(builder):
-    return LoadingImageExcelStart(builder)
-def LoadingImageExcelAddIDField(builder, iDField): builder.PrependInt32Slot(0, iDField, 0)
+    LoadingImageExcelStart(builder)
+
+def LoadingImageExcelAddIDField(builder, iDField):
+    builder.PrependInt32Slot(0, iDField, 0)
+
 def AddIDField(builder, iDField):
-    return LoadingImageExcelAddIDField(builder, iDField)
-def LoadingImageExcelAddImagePathKrField(builder, imagePathKrField): builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(imagePathKrField), 0)
+    LoadingImageExcelAddIDField(builder, iDField)
+
+def LoadingImageExcelAddImagePathKrField(builder, imagePathKrField):
+    builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(imagePathKrField), 0)
+
 def AddImagePathKrField(builder, imagePathKrField):
-    return LoadingImageExcelAddImagePathKrField(builder, imagePathKrField)
-def LoadingImageExcelAddImagePathJpField(builder, imagePathJpField): builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(imagePathJpField), 0)
+    LoadingImageExcelAddImagePathKrField(builder, imagePathKrField)
+
+def LoadingImageExcelAddImagePathJpField(builder, imagePathJpField):
+    builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(imagePathJpField), 0)
+
 def AddImagePathJpField(builder, imagePathJpField):
-    return LoadingImageExcelAddImagePathJpField(builder, imagePathJpField)
-def LoadingImageExcelAddDisplayWeightField(builder, displayWeightField): builder.PrependInt32Slot(3, displayWeightField, 0)
+    LoadingImageExcelAddImagePathJpField(builder, imagePathJpField)
+
+def LoadingImageExcelAddDisplayWeightField(builder, displayWeightField):
+    builder.PrependInt32Slot(3, displayWeightField, 0)
+
 def AddDisplayWeightField(builder, displayWeightField):
-    return LoadingImageExcelAddDisplayWeightField(builder, displayWeightField)
-def LoadingImageExcelEnd(builder): return builder.EndObject()
+    LoadingImageExcelAddDisplayWeightField(builder, displayWeightField)
+
+def LoadingImageExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return LoadingImageExcelEnd(builder)

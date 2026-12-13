@@ -66,27 +66,50 @@ class ScenarioModeDigestExcel(object):
             return self._tab.Get(flatbuffers.number_types.Uint32Flags, o + self._tab.Pos)
         return 0
 
-def ScenarioModeDigestExcelStart(builder): builder.StartObject(6)
+def ScenarioModeDigestExcelStart(builder):
+    builder.StartObject(6)
+
 def Start(builder):
-    return ScenarioModeDigestExcelStart(builder)
-def ScenarioModeDigestExcelAddIdField(builder, idField): builder.PrependInt32Slot(0, idField, 0)
+    ScenarioModeDigestExcelStart(builder)
+
+def ScenarioModeDigestExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(0, idField, 0)
+
 def AddIdField(builder, idField):
-    return ScenarioModeDigestExcelAddIdField(builder, idField)
-def ScenarioModeDigestExcelAddSeriesField(builder, seriesField): builder.PrependInt32Slot(1, seriesField, 0)
+    ScenarioModeDigestExcelAddIdField(builder, idField)
+
+def ScenarioModeDigestExcelAddSeriesField(builder, seriesField):
+    builder.PrependInt32Slot(1, seriesField, 0)
+
 def AddSeriesField(builder, seriesField):
-    return ScenarioModeDigestExcelAddSeriesField(builder, seriesField)
-def ScenarioModeDigestExcelAddOrderField(builder, orderField): builder.PrependInt32Slot(2, orderField, 0)
+    ScenarioModeDigestExcelAddSeriesField(builder, seriesField)
+
+def ScenarioModeDigestExcelAddOrderField(builder, orderField):
+    builder.PrependInt32Slot(2, orderField, 0)
+
 def AddOrderField(builder, orderField):
-    return ScenarioModeDigestExcelAddOrderField(builder, orderField)
-def ScenarioModeDigestExcelAddImagePathField(builder, imagePathField): builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(imagePathField), 0)
+    ScenarioModeDigestExcelAddOrderField(builder, orderField)
+
+def ScenarioModeDigestExcelAddImagePathField(builder, imagePathField):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(imagePathField), 0)
+
 def AddImagePathField(builder, imagePathField):
-    return ScenarioModeDigestExcelAddImagePathField(builder, imagePathField)
-def ScenarioModeDigestExcelAddVideoIdField(builder, videoIdField): builder.PrependInt32Slot(4, videoIdField, 0)
+    ScenarioModeDigestExcelAddImagePathField(builder, imagePathField)
+
+def ScenarioModeDigestExcelAddVideoIdField(builder, videoIdField):
+    builder.PrependInt32Slot(4, videoIdField, 0)
+
 def AddVideoIdField(builder, videoIdField):
-    return ScenarioModeDigestExcelAddVideoIdField(builder, videoIdField)
-def ScenarioModeDigestExcelAddLocalizeEtcIdField(builder, localizeEtcIdField): builder.PrependUint32Slot(5, localizeEtcIdField, 0)
+    ScenarioModeDigestExcelAddVideoIdField(builder, videoIdField)
+
+def ScenarioModeDigestExcelAddLocalizeEtcIdField(builder, localizeEtcIdField):
+    builder.PrependUint32Slot(5, localizeEtcIdField, 0)
+
 def AddLocalizeEtcIdField(builder, localizeEtcIdField):
-    return ScenarioModeDigestExcelAddLocalizeEtcIdField(builder, localizeEtcIdField)
-def ScenarioModeDigestExcelEnd(builder): return builder.EndObject()
+    ScenarioModeDigestExcelAddLocalizeEtcIdField(builder, localizeEtcIdField)
+
+def ScenarioModeDigestExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return ScenarioModeDigestExcelEnd(builder)

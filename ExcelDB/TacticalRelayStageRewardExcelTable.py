@@ -49,15 +49,26 @@ class TacticalRelayStageRewardExcelTable(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         return o == 0
 
-def TacticalRelayStageRewardExcelTableStart(builder): builder.StartObject(1)
+def TacticalRelayStageRewardExcelTableStart(builder):
+    builder.StartObject(1)
+
 def Start(builder):
-    return TacticalRelayStageRewardExcelTableStart(builder)
-def TacticalRelayStageRewardExcelTableAddDataList(builder, dataList): builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+    TacticalRelayStageRewardExcelTableStart(builder)
+
+def TacticalRelayStageRewardExcelTableAddDataList(builder, dataList):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+
 def AddDataList(builder, dataList):
-    return TacticalRelayStageRewardExcelTableAddDataList(builder, dataList)
-def TacticalRelayStageRewardExcelTableStartDataListVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartDataListVector(builder, numElems):
+    TacticalRelayStageRewardExcelTableAddDataList(builder, dataList)
+
+def TacticalRelayStageRewardExcelTableStartDataListVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartDataListVector(builder, numElems: int) -> int:
     return TacticalRelayStageRewardExcelTableStartDataListVector(builder, numElems)
-def TacticalRelayStageRewardExcelTableEnd(builder): return builder.EndObject()
+
+def TacticalRelayStageRewardExcelTableEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return TacticalRelayStageRewardExcelTableEnd(builder)

@@ -49,15 +49,26 @@ class CharacterSettingExcelTable(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         return o == 0
 
-def CharacterSettingExcelTableStart(builder): builder.StartObject(1)
+def CharacterSettingExcelTableStart(builder):
+    builder.StartObject(1)
+
 def Start(builder):
-    return CharacterSettingExcelTableStart(builder)
-def CharacterSettingExcelTableAddDataList(builder, dataList): builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+    CharacterSettingExcelTableStart(builder)
+
+def CharacterSettingExcelTableAddDataList(builder, dataList):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+
 def AddDataList(builder, dataList):
-    return CharacterSettingExcelTableAddDataList(builder, dataList)
-def CharacterSettingExcelTableStartDataListVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartDataListVector(builder, numElems):
+    CharacterSettingExcelTableAddDataList(builder, dataList)
+
+def CharacterSettingExcelTableStartDataListVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartDataListVector(builder, numElems: int) -> int:
     return CharacterSettingExcelTableStartDataListVector(builder, numElems)
-def CharacterSettingExcelTableEnd(builder): return builder.EndObject()
+
+def CharacterSettingExcelTableEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return CharacterSettingExcelTableEnd(builder)

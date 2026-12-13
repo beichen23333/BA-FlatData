@@ -668,285 +668,566 @@ class ConstCombatExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
-def ConstCombatExcelStart(builder): builder.StartObject(92)
+def ConstCombatExcelStart(builder):
+    builder.StartObject(92)
+
 def Start(builder):
-    return ConstCombatExcelStart(builder)
-def ConstCombatExcelAddSkillHandCountField(builder, skillHandCountField): builder.PrependInt32Slot(0, skillHandCountField, 0)
+    ConstCombatExcelStart(builder)
+
+def ConstCombatExcelAddSkillHandCountField(builder, skillHandCountField):
+    builder.PrependInt32Slot(0, skillHandCountField, 0)
+
 def AddSkillHandCountField(builder, skillHandCountField):
-    return ConstCombatExcelAddSkillHandCountField(builder, skillHandCountField)
-def ConstCombatExcelAddDyingTimeField(builder, dyingTimeField): builder.PrependInt32Slot(1, dyingTimeField, 0)
+    ConstCombatExcelAddSkillHandCountField(builder, skillHandCountField)
+
+def ConstCombatExcelAddDyingTimeField(builder, dyingTimeField):
+    builder.PrependInt32Slot(1, dyingTimeField, 0)
+
 def AddDyingTimeField(builder, dyingTimeField):
-    return ConstCombatExcelAddDyingTimeField(builder, dyingTimeField)
-def ConstCombatExcelAddBuffIconBlinkTimeField(builder, buffIconBlinkTimeField): builder.PrependInt32Slot(2, buffIconBlinkTimeField, 0)
+    ConstCombatExcelAddDyingTimeField(builder, dyingTimeField)
+
+def ConstCombatExcelAddBuffIconBlinkTimeField(builder, buffIconBlinkTimeField):
+    builder.PrependInt32Slot(2, buffIconBlinkTimeField, 0)
+
 def AddBuffIconBlinkTimeField(builder, buffIconBlinkTimeField):
-    return ConstCombatExcelAddBuffIconBlinkTimeField(builder, buffIconBlinkTimeField)
-def ConstCombatExcelAddShowBufficonEXSkillField(builder, showBufficonEXSkillField): builder.PrependBoolSlot(3, showBufficonEXSkillField, 0)
+    ConstCombatExcelAddBuffIconBlinkTimeField(builder, buffIconBlinkTimeField)
+
+def ConstCombatExcelAddShowBufficonEXSkillField(builder, showBufficonEXSkillField):
+    builder.PrependBoolSlot(3, showBufficonEXSkillField, 0)
+
 def AddShowBufficonEXSkillField(builder, showBufficonEXSkillField):
-    return ConstCombatExcelAddShowBufficonEXSkillField(builder, showBufficonEXSkillField)
-def ConstCombatExcelAddShowBufficonPassiveSkillField(builder, showBufficonPassiveSkillField): builder.PrependBoolSlot(4, showBufficonPassiveSkillField, 0)
+    ConstCombatExcelAddShowBufficonEXSkillField(builder, showBufficonEXSkillField)
+
+def ConstCombatExcelAddShowBufficonPassiveSkillField(builder, showBufficonPassiveSkillField):
+    builder.PrependBoolSlot(4, showBufficonPassiveSkillField, 0)
+
 def AddShowBufficonPassiveSkillField(builder, showBufficonPassiveSkillField):
-    return ConstCombatExcelAddShowBufficonPassiveSkillField(builder, showBufficonPassiveSkillField)
-def ConstCombatExcelAddShowBufficonExtraPassiveSkillField(builder, showBufficonExtraPassiveSkillField): builder.PrependBoolSlot(5, showBufficonExtraPassiveSkillField, 0)
+    ConstCombatExcelAddShowBufficonPassiveSkillField(builder, showBufficonPassiveSkillField)
+
+def ConstCombatExcelAddShowBufficonExtraPassiveSkillField(builder, showBufficonExtraPassiveSkillField):
+    builder.PrependBoolSlot(5, showBufficonExtraPassiveSkillField, 0)
+
 def AddShowBufficonExtraPassiveSkillField(builder, showBufficonExtraPassiveSkillField):
-    return ConstCombatExcelAddShowBufficonExtraPassiveSkillField(builder, showBufficonExtraPassiveSkillField)
-def ConstCombatExcelAddShowBufficonLeaderSkillField(builder, showBufficonLeaderSkillField): builder.PrependBoolSlot(6, showBufficonLeaderSkillField, 0)
+    ConstCombatExcelAddShowBufficonExtraPassiveSkillField(builder, showBufficonExtraPassiveSkillField)
+
+def ConstCombatExcelAddShowBufficonLeaderSkillField(builder, showBufficonLeaderSkillField):
+    builder.PrependBoolSlot(6, showBufficonLeaderSkillField, 0)
+
 def AddShowBufficonLeaderSkillField(builder, showBufficonLeaderSkillField):
-    return ConstCombatExcelAddShowBufficonLeaderSkillField(builder, showBufficonLeaderSkillField)
-def ConstCombatExcelAddShowBufficonGroundPassiveSkillField(builder, showBufficonGroundPassiveSkillField): builder.PrependBoolSlot(7, showBufficonGroundPassiveSkillField, 0)
+    ConstCombatExcelAddShowBufficonLeaderSkillField(builder, showBufficonLeaderSkillField)
+
+def ConstCombatExcelAddShowBufficonGroundPassiveSkillField(builder, showBufficonGroundPassiveSkillField):
+    builder.PrependBoolSlot(7, showBufficonGroundPassiveSkillField, 0)
+
 def AddShowBufficonGroundPassiveSkillField(builder, showBufficonGroundPassiveSkillField):
-    return ConstCombatExcelAddShowBufficonGroundPassiveSkillField(builder, showBufficonGroundPassiveSkillField)
-def ConstCombatExcelAddShowBufficonApcSynergyPassiveSkillField(builder, showBufficonApcSynergyPassiveSkillField): builder.PrependBoolSlot(8, showBufficonApcSynergyPassiveSkillField, 0)
+    ConstCombatExcelAddShowBufficonGroundPassiveSkillField(builder, showBufficonGroundPassiveSkillField)
+
+def ConstCombatExcelAddShowBufficonApcSynergyPassiveSkillField(builder, showBufficonApcSynergyPassiveSkillField):
+    builder.PrependBoolSlot(8, showBufficonApcSynergyPassiveSkillField, 0)
+
 def AddShowBufficonApcSynergyPassiveSkillField(builder, showBufficonApcSynergyPassiveSkillField):
-    return ConstCombatExcelAddShowBufficonApcSynergyPassiveSkillField(builder, showBufficonApcSynergyPassiveSkillField)
-def ConstCombatExcelAddSuppliesConditionStringIdField(builder, suppliesConditionStringIdField): builder.PrependUOffsetTRelativeSlot(9, flatbuffers.number_types.UOffsetTFlags.py_type(suppliesConditionStringIdField), 0)
+    ConstCombatExcelAddShowBufficonApcSynergyPassiveSkillField(builder, showBufficonApcSynergyPassiveSkillField)
+
+def ConstCombatExcelAddSuppliesConditionStringIdField(builder, suppliesConditionStringIdField):
+    builder.PrependUOffsetTRelativeSlot(9, flatbuffers.number_types.UOffsetTFlags.py_type(suppliesConditionStringIdField), 0)
+
 def AddSuppliesConditionStringIdField(builder, suppliesConditionStringIdField):
-    return ConstCombatExcelAddSuppliesConditionStringIdField(builder, suppliesConditionStringIdField)
-def ConstCombatExcelAddPublicSpeechBubbleOffsetXField(builder, publicSpeechBubbleOffsetXField): builder.PrependFloat32Slot(10, publicSpeechBubbleOffsetXField, 0.0)
+    ConstCombatExcelAddSuppliesConditionStringIdField(builder, suppliesConditionStringIdField)
+
+def ConstCombatExcelAddPublicSpeechBubbleOffsetXField(builder, publicSpeechBubbleOffsetXField):
+    builder.PrependFloat32Slot(10, publicSpeechBubbleOffsetXField, 0.0)
+
 def AddPublicSpeechBubbleOffsetXField(builder, publicSpeechBubbleOffsetXField):
-    return ConstCombatExcelAddPublicSpeechBubbleOffsetXField(builder, publicSpeechBubbleOffsetXField)
-def ConstCombatExcelAddPublicSpeechBubbleOffsetYField(builder, publicSpeechBubbleOffsetYField): builder.PrependFloat32Slot(11, publicSpeechBubbleOffsetYField, 0.0)
+    ConstCombatExcelAddPublicSpeechBubbleOffsetXField(builder, publicSpeechBubbleOffsetXField)
+
+def ConstCombatExcelAddPublicSpeechBubbleOffsetYField(builder, publicSpeechBubbleOffsetYField):
+    builder.PrependFloat32Slot(11, publicSpeechBubbleOffsetYField, 0.0)
+
 def AddPublicSpeechBubbleOffsetYField(builder, publicSpeechBubbleOffsetYField):
-    return ConstCombatExcelAddPublicSpeechBubbleOffsetYField(builder, publicSpeechBubbleOffsetYField)
-def ConstCombatExcelAddPublicSpeechBubbleOffsetZField(builder, publicSpeechBubbleOffsetZField): builder.PrependFloat32Slot(12, publicSpeechBubbleOffsetZField, 0.0)
+    ConstCombatExcelAddPublicSpeechBubbleOffsetYField(builder, publicSpeechBubbleOffsetYField)
+
+def ConstCombatExcelAddPublicSpeechBubbleOffsetZField(builder, publicSpeechBubbleOffsetZField):
+    builder.PrependFloat32Slot(12, publicSpeechBubbleOffsetZField, 0.0)
+
 def AddPublicSpeechBubbleOffsetZField(builder, publicSpeechBubbleOffsetZField):
-    return ConstCombatExcelAddPublicSpeechBubbleOffsetZField(builder, publicSpeechBubbleOffsetZField)
-def ConstCombatExcelAddShowRaidListCountField(builder, showRaidListCountField): builder.PrependInt32Slot(13, showRaidListCountField, 0)
+    ConstCombatExcelAddPublicSpeechBubbleOffsetZField(builder, publicSpeechBubbleOffsetZField)
+
+def ConstCombatExcelAddShowRaidListCountField(builder, showRaidListCountField):
+    builder.PrependInt32Slot(13, showRaidListCountField, 0)
+
 def AddShowRaidListCountField(builder, showRaidListCountField):
-    return ConstCombatExcelAddShowRaidListCountField(builder, showRaidListCountField)
-def ConstCombatExcelAddMaxRaidTicketCountField(builder, maxRaidTicketCountField): builder.PrependInt32Slot(14, maxRaidTicketCountField, 0)
+    ConstCombatExcelAddShowRaidListCountField(builder, showRaidListCountField)
+
+def ConstCombatExcelAddMaxRaidTicketCountField(builder, maxRaidTicketCountField):
+    builder.PrependInt32Slot(14, maxRaidTicketCountField, 0)
+
 def AddMaxRaidTicketCountField(builder, maxRaidTicketCountField):
-    return ConstCombatExcelAddMaxRaidTicketCountField(builder, maxRaidTicketCountField)
-def ConstCombatExcelAddMaxRaidBossSkillSlotField(builder, maxRaidBossSkillSlotField): builder.PrependInt32Slot(15, maxRaidBossSkillSlotField, 0)
+    ConstCombatExcelAddMaxRaidTicketCountField(builder, maxRaidTicketCountField)
+
+def ConstCombatExcelAddMaxRaidBossSkillSlotField(builder, maxRaidBossSkillSlotField):
+    builder.PrependInt32Slot(15, maxRaidBossSkillSlotField, 0)
+
 def AddMaxRaidBossSkillSlotField(builder, maxRaidBossSkillSlotField):
-    return ConstCombatExcelAddMaxRaidBossSkillSlotField(builder, maxRaidBossSkillSlotField)
-def ConstCombatExcelAddEngageTimelinePathField(builder, engageTimelinePathField): builder.PrependUOffsetTRelativeSlot(16, flatbuffers.number_types.UOffsetTFlags.py_type(engageTimelinePathField), 0)
+    ConstCombatExcelAddMaxRaidBossSkillSlotField(builder, maxRaidBossSkillSlotField)
+
+def ConstCombatExcelAddEngageTimelinePathField(builder, engageTimelinePathField):
+    builder.PrependUOffsetTRelativeSlot(16, flatbuffers.number_types.UOffsetTFlags.py_type(engageTimelinePathField), 0)
+
 def AddEngageTimelinePathField(builder, engageTimelinePathField):
-    return ConstCombatExcelAddEngageTimelinePathField(builder, engageTimelinePathField)
-def ConstCombatExcelAddEngageWithSupporterTimelinePathField(builder, engageWithSupporterTimelinePathField): builder.PrependUOffsetTRelativeSlot(17, flatbuffers.number_types.UOffsetTFlags.py_type(engageWithSupporterTimelinePathField), 0)
+    ConstCombatExcelAddEngageTimelinePathField(builder, engageTimelinePathField)
+
+def ConstCombatExcelAddEngageWithSupporterTimelinePathField(builder, engageWithSupporterTimelinePathField):
+    builder.PrependUOffsetTRelativeSlot(17, flatbuffers.number_types.UOffsetTFlags.py_type(engageWithSupporterTimelinePathField), 0)
+
 def AddEngageWithSupporterTimelinePathField(builder, engageWithSupporterTimelinePathField):
-    return ConstCombatExcelAddEngageWithSupporterTimelinePathField(builder, engageWithSupporterTimelinePathField)
-def ConstCombatExcelAddVictoryTimelinePathField(builder, victoryTimelinePathField): builder.PrependUOffsetTRelativeSlot(18, flatbuffers.number_types.UOffsetTFlags.py_type(victoryTimelinePathField), 0)
+    ConstCombatExcelAddEngageWithSupporterTimelinePathField(builder, engageWithSupporterTimelinePathField)
+
+def ConstCombatExcelAddVictoryTimelinePathField(builder, victoryTimelinePathField):
+    builder.PrependUOffsetTRelativeSlot(18, flatbuffers.number_types.UOffsetTFlags.py_type(victoryTimelinePathField), 0)
+
 def AddVictoryTimelinePathField(builder, victoryTimelinePathField):
-    return ConstCombatExcelAddVictoryTimelinePathField(builder, victoryTimelinePathField)
-def ConstCombatExcelAddTimeLimitAlarmField(builder, timeLimitAlarmField): builder.PrependInt32Slot(19, timeLimitAlarmField, 0)
+    ConstCombatExcelAddVictoryTimelinePathField(builder, victoryTimelinePathField)
+
+def ConstCombatExcelAddTimeLimitAlarmField(builder, timeLimitAlarmField):
+    builder.PrependInt32Slot(19, timeLimitAlarmField, 0)
+
 def AddTimeLimitAlarmField(builder, timeLimitAlarmField):
-    return ConstCombatExcelAddTimeLimitAlarmField(builder, timeLimitAlarmField)
-def ConstCombatExcelAddEchelonMaxCommonCostField(builder, echelonMaxCommonCostField): builder.PrependInt32Slot(20, echelonMaxCommonCostField, 0)
+    ConstCombatExcelAddTimeLimitAlarmField(builder, timeLimitAlarmField)
+
+def ConstCombatExcelAddEchelonMaxCommonCostField(builder, echelonMaxCommonCostField):
+    builder.PrependInt32Slot(20, echelonMaxCommonCostField, 0)
+
 def AddEchelonMaxCommonCostField(builder, echelonMaxCommonCostField):
-    return ConstCombatExcelAddEchelonMaxCommonCostField(builder, echelonMaxCommonCostField)
-def ConstCombatExcelAddEchelonInitCommonCostField(builder, echelonInitCommonCostField): builder.PrependInt32Slot(21, echelonInitCommonCostField, 0)
+    ConstCombatExcelAddEchelonMaxCommonCostField(builder, echelonMaxCommonCostField)
+
+def ConstCombatExcelAddEchelonInitCommonCostField(builder, echelonInitCommonCostField):
+    builder.PrependInt32Slot(21, echelonInitCommonCostField, 0)
+
 def AddEchelonInitCommonCostField(builder, echelonInitCommonCostField):
-    return ConstCombatExcelAddEchelonInitCommonCostField(builder, echelonInitCommonCostField)
-def ConstCombatExcelAddSkillSlotCoolTimeField(builder, skillSlotCoolTimeField): builder.PrependInt32Slot(22, skillSlotCoolTimeField, 0)
+    ConstCombatExcelAddEchelonInitCommonCostField(builder, echelonInitCommonCostField)
+
+def ConstCombatExcelAddSkillSlotCoolTimeField(builder, skillSlotCoolTimeField):
+    builder.PrependInt32Slot(22, skillSlotCoolTimeField, 0)
+
 def AddSkillSlotCoolTimeField(builder, skillSlotCoolTimeField):
-    return ConstCombatExcelAddSkillSlotCoolTimeField(builder, skillSlotCoolTimeField)
-def ConstCombatExcelAddEnemyRegenCostField(builder, enemyRegenCostField): builder.PrependInt32Slot(23, enemyRegenCostField, 0)
+    ConstCombatExcelAddSkillSlotCoolTimeField(builder, skillSlotCoolTimeField)
+
+def ConstCombatExcelAddEnemyRegenCostField(builder, enemyRegenCostField):
+    builder.PrependInt32Slot(23, enemyRegenCostField, 0)
+
 def AddEnemyRegenCostField(builder, enemyRegenCostField):
-    return ConstCombatExcelAddEnemyRegenCostField(builder, enemyRegenCostField)
-def ConstCombatExcelAddChampionRegenCostField(builder, championRegenCostField): builder.PrependInt32Slot(24, championRegenCostField, 0)
+    ConstCombatExcelAddEnemyRegenCostField(builder, enemyRegenCostField)
+
+def ConstCombatExcelAddChampionRegenCostField(builder, championRegenCostField):
+    builder.PrependInt32Slot(24, championRegenCostField, 0)
+
 def AddChampionRegenCostField(builder, championRegenCostField):
-    return ConstCombatExcelAddChampionRegenCostField(builder, championRegenCostField)
-def ConstCombatExcelAddPlayerRegenCostDelayField(builder, playerRegenCostDelayField): builder.PrependInt32Slot(25, playerRegenCostDelayField, 0)
+    ConstCombatExcelAddChampionRegenCostField(builder, championRegenCostField)
+
+def ConstCombatExcelAddPlayerRegenCostDelayField(builder, playerRegenCostDelayField):
+    builder.PrependInt32Slot(25, playerRegenCostDelayField, 0)
+
 def AddPlayerRegenCostDelayField(builder, playerRegenCostDelayField):
-    return ConstCombatExcelAddPlayerRegenCostDelayField(builder, playerRegenCostDelayField)
-def ConstCombatExcelAddPlayerAutoUseStartDelayField(builder, playerAutoUseStartDelayField): builder.PrependInt32Slot(26, playerAutoUseStartDelayField, 0)
+    ConstCombatExcelAddPlayerRegenCostDelayField(builder, playerRegenCostDelayField)
+
+def ConstCombatExcelAddPlayerAutoUseStartDelayField(builder, playerAutoUseStartDelayField):
+    builder.PrependInt32Slot(26, playerAutoUseStartDelayField, 0)
+
 def AddPlayerAutoUseStartDelayField(builder, playerAutoUseStartDelayField):
-    return ConstCombatExcelAddPlayerAutoUseStartDelayField(builder, playerAutoUseStartDelayField)
-def ConstCombatExcelAddCrowdControlFactorField(builder, crowdControlFactorField): builder.PrependInt32Slot(27, crowdControlFactorField, 0)
+    ConstCombatExcelAddPlayerAutoUseStartDelayField(builder, playerAutoUseStartDelayField)
+
+def ConstCombatExcelAddCrowdControlFactorField(builder, crowdControlFactorField):
+    builder.PrependInt32Slot(27, crowdControlFactorField, 0)
+
 def AddCrowdControlFactorField(builder, crowdControlFactorField):
-    return ConstCombatExcelAddCrowdControlFactorField(builder, crowdControlFactorField)
-def ConstCombatExcelAddRaidOpenScenarioIdField(builder, raidOpenScenarioIdField): builder.PrependUOffsetTRelativeSlot(28, flatbuffers.number_types.UOffsetTFlags.py_type(raidOpenScenarioIdField), 0)
+    ConstCombatExcelAddCrowdControlFactorField(builder, crowdControlFactorField)
+
+def ConstCombatExcelAddRaidOpenScenarioIdField(builder, raidOpenScenarioIdField):
+    builder.PrependUOffsetTRelativeSlot(28, flatbuffers.number_types.UOffsetTFlags.py_type(raidOpenScenarioIdField), 0)
+
 def AddRaidOpenScenarioIdField(builder, raidOpenScenarioIdField):
-    return ConstCombatExcelAddRaidOpenScenarioIdField(builder, raidOpenScenarioIdField)
-def ConstCombatExcelAddEliminateRaidOpenScenarioIdField(builder, eliminateRaidOpenScenarioIdField): builder.PrependUOffsetTRelativeSlot(29, flatbuffers.number_types.UOffsetTFlags.py_type(eliminateRaidOpenScenarioIdField), 0)
+    ConstCombatExcelAddRaidOpenScenarioIdField(builder, raidOpenScenarioIdField)
+
+def ConstCombatExcelAddEliminateRaidOpenScenarioIdField(builder, eliminateRaidOpenScenarioIdField):
+    builder.PrependUOffsetTRelativeSlot(29, flatbuffers.number_types.UOffsetTFlags.py_type(eliminateRaidOpenScenarioIdField), 0)
+
 def AddEliminateRaidOpenScenarioIdField(builder, eliminateRaidOpenScenarioIdField):
-    return ConstCombatExcelAddEliminateRaidOpenScenarioIdField(builder, eliminateRaidOpenScenarioIdField)
-def ConstCombatExcelAddDefenceConstAField(builder, defenceConstAField): builder.PrependInt32Slot(30, defenceConstAField, 0)
+    ConstCombatExcelAddEliminateRaidOpenScenarioIdField(builder, eliminateRaidOpenScenarioIdField)
+
+def ConstCombatExcelAddDefenceConstAField(builder, defenceConstAField):
+    builder.PrependInt32Slot(30, defenceConstAField, 0)
+
 def AddDefenceConstAField(builder, defenceConstAField):
-    return ConstCombatExcelAddDefenceConstAField(builder, defenceConstAField)
-def ConstCombatExcelAddDefenceConstBField(builder, defenceConstBField): builder.PrependInt32Slot(31, defenceConstBField, 0)
+    ConstCombatExcelAddDefenceConstAField(builder, defenceConstAField)
+
+def ConstCombatExcelAddDefenceConstBField(builder, defenceConstBField):
+    builder.PrependInt32Slot(31, defenceConstBField, 0)
+
 def AddDefenceConstBField(builder, defenceConstBField):
-    return ConstCombatExcelAddDefenceConstBField(builder, defenceConstBField)
-def ConstCombatExcelAddDefenceConstCField(builder, defenceConstCField): builder.PrependInt32Slot(32, defenceConstCField, 0)
+    ConstCombatExcelAddDefenceConstBField(builder, defenceConstBField)
+
+def ConstCombatExcelAddDefenceConstCField(builder, defenceConstCField):
+    builder.PrependInt32Slot(32, defenceConstCField, 0)
+
 def AddDefenceConstCField(builder, defenceConstCField):
-    return ConstCombatExcelAddDefenceConstCField(builder, defenceConstCField)
-def ConstCombatExcelAddDefenceConstDField(builder, defenceConstDField): builder.PrependInt32Slot(33, defenceConstDField, 0)
+    ConstCombatExcelAddDefenceConstCField(builder, defenceConstCField)
+
+def ConstCombatExcelAddDefenceConstDField(builder, defenceConstDField):
+    builder.PrependInt32Slot(33, defenceConstDField, 0)
+
 def AddDefenceConstDField(builder, defenceConstDField):
-    return ConstCombatExcelAddDefenceConstDField(builder, defenceConstDField)
-def ConstCombatExcelAddAccuracyConstAField(builder, accuracyConstAField): builder.PrependInt32Slot(34, accuracyConstAField, 0)
+    ConstCombatExcelAddDefenceConstDField(builder, defenceConstDField)
+
+def ConstCombatExcelAddAccuracyConstAField(builder, accuracyConstAField):
+    builder.PrependInt32Slot(34, accuracyConstAField, 0)
+
 def AddAccuracyConstAField(builder, accuracyConstAField):
-    return ConstCombatExcelAddAccuracyConstAField(builder, accuracyConstAField)
-def ConstCombatExcelAddAccuracyConstBField(builder, accuracyConstBField): builder.PrependInt32Slot(35, accuracyConstBField, 0)
+    ConstCombatExcelAddAccuracyConstAField(builder, accuracyConstAField)
+
+def ConstCombatExcelAddAccuracyConstBField(builder, accuracyConstBField):
+    builder.PrependInt32Slot(35, accuracyConstBField, 0)
+
 def AddAccuracyConstBField(builder, accuracyConstBField):
-    return ConstCombatExcelAddAccuracyConstBField(builder, accuracyConstBField)
-def ConstCombatExcelAddAccuracyConstCField(builder, accuracyConstCField): builder.PrependInt32Slot(36, accuracyConstCField, 0)
+    ConstCombatExcelAddAccuracyConstBField(builder, accuracyConstBField)
+
+def ConstCombatExcelAddAccuracyConstCField(builder, accuracyConstCField):
+    builder.PrependInt32Slot(36, accuracyConstCField, 0)
+
 def AddAccuracyConstCField(builder, accuracyConstCField):
-    return ConstCombatExcelAddAccuracyConstCField(builder, accuracyConstCField)
-def ConstCombatExcelAddAccuracyConstDField(builder, accuracyConstDField): builder.PrependInt32Slot(37, accuracyConstDField, 0)
+    ConstCombatExcelAddAccuracyConstCField(builder, accuracyConstCField)
+
+def ConstCombatExcelAddAccuracyConstDField(builder, accuracyConstDField):
+    builder.PrependInt32Slot(37, accuracyConstDField, 0)
+
 def AddAccuracyConstDField(builder, accuracyConstDField):
-    return ConstCombatExcelAddAccuracyConstDField(builder, accuracyConstDField)
-def ConstCombatExcelAddCriticalConstAField(builder, criticalConstAField): builder.PrependInt32Slot(38, criticalConstAField, 0)
+    ConstCombatExcelAddAccuracyConstDField(builder, accuracyConstDField)
+
+def ConstCombatExcelAddCriticalConstAField(builder, criticalConstAField):
+    builder.PrependInt32Slot(38, criticalConstAField, 0)
+
 def AddCriticalConstAField(builder, criticalConstAField):
-    return ConstCombatExcelAddCriticalConstAField(builder, criticalConstAField)
-def ConstCombatExcelAddCriticalConstBField(builder, criticalConstBField): builder.PrependInt32Slot(39, criticalConstBField, 0)
+    ConstCombatExcelAddCriticalConstAField(builder, criticalConstAField)
+
+def ConstCombatExcelAddCriticalConstBField(builder, criticalConstBField):
+    builder.PrependInt32Slot(39, criticalConstBField, 0)
+
 def AddCriticalConstBField(builder, criticalConstBField):
-    return ConstCombatExcelAddCriticalConstBField(builder, criticalConstBField)
-def ConstCombatExcelAddCriticalConstCField(builder, criticalConstCField): builder.PrependInt32Slot(40, criticalConstCField, 0)
+    ConstCombatExcelAddCriticalConstBField(builder, criticalConstBField)
+
+def ConstCombatExcelAddCriticalConstCField(builder, criticalConstCField):
+    builder.PrependInt32Slot(40, criticalConstCField, 0)
+
 def AddCriticalConstCField(builder, criticalConstCField):
-    return ConstCombatExcelAddCriticalConstCField(builder, criticalConstCField)
-def ConstCombatExcelAddCriticalConstDField(builder, criticalConstDField): builder.PrependInt32Slot(41, criticalConstDField, 0)
+    ConstCombatExcelAddCriticalConstCField(builder, criticalConstCField)
+
+def ConstCombatExcelAddCriticalConstDField(builder, criticalConstDField):
+    builder.PrependInt32Slot(41, criticalConstDField, 0)
+
 def AddCriticalConstDField(builder, criticalConstDField):
-    return ConstCombatExcelAddCriticalConstDField(builder, criticalConstDField)
-def ConstCombatExcelAddMaxGroupBuffLevelField(builder, maxGroupBuffLevelField): builder.PrependInt32Slot(42, maxGroupBuffLevelField, 0)
+    ConstCombatExcelAddCriticalConstDField(builder, criticalConstDField)
+
+def ConstCombatExcelAddMaxGroupBuffLevelField(builder, maxGroupBuffLevelField):
+    builder.PrependInt32Slot(42, maxGroupBuffLevelField, 0)
+
 def AddMaxGroupBuffLevelField(builder, maxGroupBuffLevelField):
-    return ConstCombatExcelAddMaxGroupBuffLevelField(builder, maxGroupBuffLevelField)
-def ConstCombatExcelAddEmojiDefaultTimeField(builder, emojiDefaultTimeField): builder.PrependInt32Slot(43, emojiDefaultTimeField, 0)
+    ConstCombatExcelAddMaxGroupBuffLevelField(builder, maxGroupBuffLevelField)
+
+def ConstCombatExcelAddEmojiDefaultTimeField(builder, emojiDefaultTimeField):
+    builder.PrependInt32Slot(43, emojiDefaultTimeField, 0)
+
 def AddEmojiDefaultTimeField(builder, emojiDefaultTimeField):
-    return ConstCombatExcelAddEmojiDefaultTimeField(builder, emojiDefaultTimeField)
-def ConstCombatExcelAddTimeLineActionRotateSpeedField(builder, timeLineActionRotateSpeedField): builder.PrependInt32Slot(44, timeLineActionRotateSpeedField, 0)
+    ConstCombatExcelAddEmojiDefaultTimeField(builder, emojiDefaultTimeField)
+
+def ConstCombatExcelAddTimeLineActionRotateSpeedField(builder, timeLineActionRotateSpeedField):
+    builder.PrependInt32Slot(44, timeLineActionRotateSpeedField, 0)
+
 def AddTimeLineActionRotateSpeedField(builder, timeLineActionRotateSpeedField):
-    return ConstCombatExcelAddTimeLineActionRotateSpeedField(builder, timeLineActionRotateSpeedField)
-def ConstCombatExcelAddBodyRotateSpeedField(builder, bodyRotateSpeedField): builder.PrependInt32Slot(45, bodyRotateSpeedField, 0)
+    ConstCombatExcelAddTimeLineActionRotateSpeedField(builder, timeLineActionRotateSpeedField)
+
+def ConstCombatExcelAddBodyRotateSpeedField(builder, bodyRotateSpeedField):
+    builder.PrependInt32Slot(45, bodyRotateSpeedField, 0)
+
 def AddBodyRotateSpeedField(builder, bodyRotateSpeedField):
-    return ConstCombatExcelAddBodyRotateSpeedField(builder, bodyRotateSpeedField)
-def ConstCombatExcelAddNormalTimeScaleField(builder, normalTimeScaleField): builder.PrependInt32Slot(46, normalTimeScaleField, 0)
+    ConstCombatExcelAddBodyRotateSpeedField(builder, bodyRotateSpeedField)
+
+def ConstCombatExcelAddNormalTimeScaleField(builder, normalTimeScaleField):
+    builder.PrependInt32Slot(46, normalTimeScaleField, 0)
+
 def AddNormalTimeScaleField(builder, normalTimeScaleField):
-    return ConstCombatExcelAddNormalTimeScaleField(builder, normalTimeScaleField)
-def ConstCombatExcelAddFastTimeScaleField(builder, fastTimeScaleField): builder.PrependInt32Slot(47, fastTimeScaleField, 0)
+    ConstCombatExcelAddNormalTimeScaleField(builder, normalTimeScaleField)
+
+def ConstCombatExcelAddFastTimeScaleField(builder, fastTimeScaleField):
+    builder.PrependInt32Slot(47, fastTimeScaleField, 0)
+
 def AddFastTimeScaleField(builder, fastTimeScaleField):
-    return ConstCombatExcelAddFastTimeScaleField(builder, fastTimeScaleField)
-def ConstCombatExcelAddBulletTimeScaleField(builder, bulletTimeScaleField): builder.PrependInt32Slot(48, bulletTimeScaleField, 0)
+    ConstCombatExcelAddFastTimeScaleField(builder, fastTimeScaleField)
+
+def ConstCombatExcelAddBulletTimeScaleField(builder, bulletTimeScaleField):
+    builder.PrependInt32Slot(48, bulletTimeScaleField, 0)
+
 def AddBulletTimeScaleField(builder, bulletTimeScaleField):
-    return ConstCombatExcelAddBulletTimeScaleField(builder, bulletTimeScaleField)
-def ConstCombatExcelAddUIDisplayDelayAfterSkillCutInField(builder, uIDisplayDelayAfterSkillCutInField): builder.PrependInt32Slot(49, uIDisplayDelayAfterSkillCutInField, 0)
+    ConstCombatExcelAddBulletTimeScaleField(builder, bulletTimeScaleField)
+
+def ConstCombatExcelAddUIDisplayDelayAfterSkillCutInField(builder, uIDisplayDelayAfterSkillCutInField):
+    builder.PrependInt32Slot(49, uIDisplayDelayAfterSkillCutInField, 0)
+
 def AddUIDisplayDelayAfterSkillCutInField(builder, uIDisplayDelayAfterSkillCutInField):
-    return ConstCombatExcelAddUIDisplayDelayAfterSkillCutInField(builder, uIDisplayDelayAfterSkillCutInField)
-def ConstCombatExcelAddUseInitialRangeForCoverMoveField(builder, useInitialRangeForCoverMoveField): builder.PrependBoolSlot(50, useInitialRangeForCoverMoveField, 0)
+    ConstCombatExcelAddUIDisplayDelayAfterSkillCutInField(builder, uIDisplayDelayAfterSkillCutInField)
+
+def ConstCombatExcelAddUseInitialRangeForCoverMoveField(builder, useInitialRangeForCoverMoveField):
+    builder.PrependBoolSlot(50, useInitialRangeForCoverMoveField, 0)
+
 def AddUseInitialRangeForCoverMoveField(builder, useInitialRangeForCoverMoveField):
-    return ConstCombatExcelAddUseInitialRangeForCoverMoveField(builder, useInitialRangeForCoverMoveField)
-def ConstCombatExcelAddSlowTimeScaleField(builder, slowTimeScaleField): builder.PrependInt32Slot(51, slowTimeScaleField, 0)
+    ConstCombatExcelAddUseInitialRangeForCoverMoveField(builder, useInitialRangeForCoverMoveField)
+
+def ConstCombatExcelAddSlowTimeScaleField(builder, slowTimeScaleField):
+    builder.PrependInt32Slot(51, slowTimeScaleField, 0)
+
 def AddSlowTimeScaleField(builder, slowTimeScaleField):
-    return ConstCombatExcelAddSlowTimeScaleField(builder, slowTimeScaleField)
-def ConstCombatExcelAddAimIKMinDegreeField(builder, aimIKMinDegreeField): builder.PrependFloat32Slot(52, aimIKMinDegreeField, 0.0)
+    ConstCombatExcelAddSlowTimeScaleField(builder, slowTimeScaleField)
+
+def ConstCombatExcelAddAimIKMinDegreeField(builder, aimIKMinDegreeField):
+    builder.PrependFloat32Slot(52, aimIKMinDegreeField, 0.0)
+
 def AddAimIKMinDegreeField(builder, aimIKMinDegreeField):
-    return ConstCombatExcelAddAimIKMinDegreeField(builder, aimIKMinDegreeField)
-def ConstCombatExcelAddAimIKMaxDegreeField(builder, aimIKMaxDegreeField): builder.PrependFloat32Slot(53, aimIKMaxDegreeField, 0.0)
+    ConstCombatExcelAddAimIKMinDegreeField(builder, aimIKMinDegreeField)
+
+def ConstCombatExcelAddAimIKMaxDegreeField(builder, aimIKMaxDegreeField):
+    builder.PrependFloat32Slot(53, aimIKMaxDegreeField, 0.0)
+
 def AddAimIKMaxDegreeField(builder, aimIKMaxDegreeField):
-    return ConstCombatExcelAddAimIKMaxDegreeField(builder, aimIKMaxDegreeField)
-def ConstCombatExcelAddMinimumClearTimeField(builder, minimumClearTimeField): builder.PrependInt32Slot(54, minimumClearTimeField, 0)
+    ConstCombatExcelAddAimIKMaxDegreeField(builder, aimIKMaxDegreeField)
+
+def ConstCombatExcelAddMinimumClearTimeField(builder, minimumClearTimeField):
+    builder.PrependInt32Slot(54, minimumClearTimeField, 0)
+
 def AddMinimumClearTimeField(builder, minimumClearTimeField):
-    return ConstCombatExcelAddMinimumClearTimeField(builder, minimumClearTimeField)
-def ConstCombatExcelAddMinimumClearLevelGapField(builder, minimumClearLevelGapField): builder.PrependInt32Slot(55, minimumClearLevelGapField, 0)
+    ConstCombatExcelAddMinimumClearTimeField(builder, minimumClearTimeField)
+
+def ConstCombatExcelAddMinimumClearLevelGapField(builder, minimumClearLevelGapField):
+    builder.PrependInt32Slot(55, minimumClearLevelGapField, 0)
+
 def AddMinimumClearLevelGapField(builder, minimumClearLevelGapField):
-    return ConstCombatExcelAddMinimumClearLevelGapField(builder, minimumClearLevelGapField)
-def ConstCombatExcelAddCheckCheaterMaxUseCostNonArenaField(builder, checkCheaterMaxUseCostNonArenaField): builder.PrependInt32Slot(56, checkCheaterMaxUseCostNonArenaField, 0)
+    ConstCombatExcelAddMinimumClearLevelGapField(builder, minimumClearLevelGapField)
+
+def ConstCombatExcelAddCheckCheaterMaxUseCostNonArenaField(builder, checkCheaterMaxUseCostNonArenaField):
+    builder.PrependInt32Slot(56, checkCheaterMaxUseCostNonArenaField, 0)
+
 def AddCheckCheaterMaxUseCostNonArenaField(builder, checkCheaterMaxUseCostNonArenaField):
-    return ConstCombatExcelAddCheckCheaterMaxUseCostNonArenaField(builder, checkCheaterMaxUseCostNonArenaField)
-def ConstCombatExcelAddCheckCheaterMaxUseCostArenaField(builder, checkCheaterMaxUseCostArenaField): builder.PrependInt32Slot(57, checkCheaterMaxUseCostArenaField, 0)
+    ConstCombatExcelAddCheckCheaterMaxUseCostNonArenaField(builder, checkCheaterMaxUseCostNonArenaField)
+
+def ConstCombatExcelAddCheckCheaterMaxUseCostArenaField(builder, checkCheaterMaxUseCostArenaField):
+    builder.PrependInt32Slot(57, checkCheaterMaxUseCostArenaField, 0)
+
 def AddCheckCheaterMaxUseCostArenaField(builder, checkCheaterMaxUseCostArenaField):
-    return ConstCombatExcelAddCheckCheaterMaxUseCostArenaField(builder, checkCheaterMaxUseCostArenaField)
-def ConstCombatExcelAddAllowedMaxTimeScaleField(builder, allowedMaxTimeScaleField): builder.PrependInt32Slot(58, allowedMaxTimeScaleField, 0)
+    ConstCombatExcelAddCheckCheaterMaxUseCostArenaField(builder, checkCheaterMaxUseCostArenaField)
+
+def ConstCombatExcelAddAllowedMaxTimeScaleField(builder, allowedMaxTimeScaleField):
+    builder.PrependInt32Slot(58, allowedMaxTimeScaleField, 0)
+
 def AddAllowedMaxTimeScaleField(builder, allowedMaxTimeScaleField):
-    return ConstCombatExcelAddAllowedMaxTimeScaleField(builder, allowedMaxTimeScaleField)
-def ConstCombatExcelAddRandomAnimationOutputField(builder, randomAnimationOutputField): builder.PrependInt32Slot(59, randomAnimationOutputField, 0)
+    ConstCombatExcelAddAllowedMaxTimeScaleField(builder, allowedMaxTimeScaleField)
+
+def ConstCombatExcelAddRandomAnimationOutputField(builder, randomAnimationOutputField):
+    builder.PrependInt32Slot(59, randomAnimationOutputField, 0)
+
 def AddRandomAnimationOutputField(builder, randomAnimationOutputField):
-    return ConstCombatExcelAddRandomAnimationOutputField(builder, randomAnimationOutputField)
-def ConstCombatExcelAddSummonedTeleportDistanceField(builder, summonedTeleportDistanceField): builder.PrependInt32Slot(60, summonedTeleportDistanceField, 0)
+    ConstCombatExcelAddRandomAnimationOutputField(builder, randomAnimationOutputField)
+
+def ConstCombatExcelAddSummonedTeleportDistanceField(builder, summonedTeleportDistanceField):
+    builder.PrependInt32Slot(60, summonedTeleportDistanceField, 0)
+
 def AddSummonedTeleportDistanceField(builder, summonedTeleportDistanceField):
-    return ConstCombatExcelAddSummonedTeleportDistanceField(builder, summonedTeleportDistanceField)
-def ConstCombatExcelAddArenaMinimumClearTimeField(builder, arenaMinimumClearTimeField): builder.PrependInt32Slot(61, arenaMinimumClearTimeField, 0)
+    ConstCombatExcelAddSummonedTeleportDistanceField(builder, summonedTeleportDistanceField)
+
+def ConstCombatExcelAddArenaMinimumClearTimeField(builder, arenaMinimumClearTimeField):
+    builder.PrependInt32Slot(61, arenaMinimumClearTimeField, 0)
+
 def AddArenaMinimumClearTimeField(builder, arenaMinimumClearTimeField):
-    return ConstCombatExcelAddArenaMinimumClearTimeField(builder, arenaMinimumClearTimeField)
-def ConstCombatExcelAddWORLDBOSSBATTLELITTLEField(builder, wORLDBOSSBATTLELITTLEField): builder.PrependInt32Slot(62, wORLDBOSSBATTLELITTLEField, 0)
+    ConstCombatExcelAddArenaMinimumClearTimeField(builder, arenaMinimumClearTimeField)
+
+def ConstCombatExcelAddWORLDBOSSBATTLELITTLEField(builder, wORLDBOSSBATTLELITTLEField):
+    builder.PrependInt32Slot(62, wORLDBOSSBATTLELITTLEField, 0)
+
 def AddWORLDBOSSBATTLELITTLEField(builder, wORLDBOSSBATTLELITTLEField):
-    return ConstCombatExcelAddWORLDBOSSBATTLELITTLEField(builder, wORLDBOSSBATTLELITTLEField)
-def ConstCombatExcelAddWORLDBOSSBATTLEMIDDLEField(builder, wORLDBOSSBATTLEMIDDLEField): builder.PrependInt32Slot(63, wORLDBOSSBATTLEMIDDLEField, 0)
+    ConstCombatExcelAddWORLDBOSSBATTLELITTLEField(builder, wORLDBOSSBATTLELITTLEField)
+
+def ConstCombatExcelAddWORLDBOSSBATTLEMIDDLEField(builder, wORLDBOSSBATTLEMIDDLEField):
+    builder.PrependInt32Slot(63, wORLDBOSSBATTLEMIDDLEField, 0)
+
 def AddWORLDBOSSBATTLEMIDDLEField(builder, wORLDBOSSBATTLEMIDDLEField):
-    return ConstCombatExcelAddWORLDBOSSBATTLEMIDDLEField(builder, wORLDBOSSBATTLEMIDDLEField)
-def ConstCombatExcelAddWORLDBOSSBATTLEHIGHField(builder, wORLDBOSSBATTLEHIGHField): builder.PrependInt32Slot(64, wORLDBOSSBATTLEHIGHField, 0)
+    ConstCombatExcelAddWORLDBOSSBATTLEMIDDLEField(builder, wORLDBOSSBATTLEMIDDLEField)
+
+def ConstCombatExcelAddWORLDBOSSBATTLEHIGHField(builder, wORLDBOSSBATTLEHIGHField):
+    builder.PrependInt32Slot(64, wORLDBOSSBATTLEHIGHField, 0)
+
 def AddWORLDBOSSBATTLEHIGHField(builder, wORLDBOSSBATTLEHIGHField):
-    return ConstCombatExcelAddWORLDBOSSBATTLEHIGHField(builder, wORLDBOSSBATTLEHIGHField)
-def ConstCombatExcelAddWORLDBOSSBATTLEVERYHIGHField(builder, wORLDBOSSBATTLEVERYHIGHField): builder.PrependInt32Slot(65, wORLDBOSSBATTLEVERYHIGHField, 0)
+    ConstCombatExcelAddWORLDBOSSBATTLEHIGHField(builder, wORLDBOSSBATTLEHIGHField)
+
+def ConstCombatExcelAddWORLDBOSSBATTLEVERYHIGHField(builder, wORLDBOSSBATTLEVERYHIGHField):
+    builder.PrependInt32Slot(65, wORLDBOSSBATTLEVERYHIGHField, 0)
+
 def AddWORLDBOSSBATTLEVERYHIGHField(builder, wORLDBOSSBATTLEVERYHIGHField):
-    return ConstCombatExcelAddWORLDBOSSBATTLEVERYHIGHField(builder, wORLDBOSSBATTLEVERYHIGHField)
-def ConstCombatExcelAddWorldRaidAutoSyncTermSecondField(builder, worldRaidAutoSyncTermSecondField): builder.PrependInt32Slot(66, worldRaidAutoSyncTermSecondField, 0)
+    ConstCombatExcelAddWORLDBOSSBATTLEVERYHIGHField(builder, wORLDBOSSBATTLEVERYHIGHField)
+
+def ConstCombatExcelAddWorldRaidAutoSyncTermSecondField(builder, worldRaidAutoSyncTermSecondField):
+    builder.PrependInt32Slot(66, worldRaidAutoSyncTermSecondField, 0)
+
 def AddWorldRaidAutoSyncTermSecondField(builder, worldRaidAutoSyncTermSecondField):
-    return ConstCombatExcelAddWorldRaidAutoSyncTermSecondField(builder, worldRaidAutoSyncTermSecondField)
-def ConstCombatExcelAddWorldRaidBossHpDecreaseTermField(builder, worldRaidBossHpDecreaseTermField): builder.PrependInt32Slot(67, worldRaidBossHpDecreaseTermField, 0)
+    ConstCombatExcelAddWorldRaidAutoSyncTermSecondField(builder, worldRaidAutoSyncTermSecondField)
+
+def ConstCombatExcelAddWorldRaidBossHpDecreaseTermField(builder, worldRaidBossHpDecreaseTermField):
+    builder.PrependInt32Slot(67, worldRaidBossHpDecreaseTermField, 0)
+
 def AddWorldRaidBossHpDecreaseTermField(builder, worldRaidBossHpDecreaseTermField):
-    return ConstCombatExcelAddWorldRaidBossHpDecreaseTermField(builder, worldRaidBossHpDecreaseTermField)
-def ConstCombatExcelAddWorldRaidBossParcelReactionDelayField(builder, worldRaidBossParcelReactionDelayField): builder.PrependInt32Slot(68, worldRaidBossParcelReactionDelayField, 0)
+    ConstCombatExcelAddWorldRaidBossHpDecreaseTermField(builder, worldRaidBossHpDecreaseTermField)
+
+def ConstCombatExcelAddWorldRaidBossParcelReactionDelayField(builder, worldRaidBossParcelReactionDelayField):
+    builder.PrependInt32Slot(68, worldRaidBossParcelReactionDelayField, 0)
+
 def AddWorldRaidBossParcelReactionDelayField(builder, worldRaidBossParcelReactionDelayField):
-    return ConstCombatExcelAddWorldRaidBossParcelReactionDelayField(builder, worldRaidBossParcelReactionDelayField)
-def ConstCombatExcelAddRaidRankingJumpMinimumWaitingTimeField(builder, raidRankingJumpMinimumWaitingTimeField): builder.PrependInt32Slot(69, raidRankingJumpMinimumWaitingTimeField, 0)
+    ConstCombatExcelAddWorldRaidBossParcelReactionDelayField(builder, worldRaidBossParcelReactionDelayField)
+
+def ConstCombatExcelAddRaidRankingJumpMinimumWaitingTimeField(builder, raidRankingJumpMinimumWaitingTimeField):
+    builder.PrependInt32Slot(69, raidRankingJumpMinimumWaitingTimeField, 0)
+
 def AddRaidRankingJumpMinimumWaitingTimeField(builder, raidRankingJumpMinimumWaitingTimeField):
-    return ConstCombatExcelAddRaidRankingJumpMinimumWaitingTimeField(builder, raidRankingJumpMinimumWaitingTimeField)
-def ConstCombatExcelAddEffectTeleportDistanceField(builder, effectTeleportDistanceField): builder.PrependFloat32Slot(70, effectTeleportDistanceField, 0.0)
+    ConstCombatExcelAddRaidRankingJumpMinimumWaitingTimeField(builder, raidRankingJumpMinimumWaitingTimeField)
+
+def ConstCombatExcelAddEffectTeleportDistanceField(builder, effectTeleportDistanceField):
+    builder.PrependFloat32Slot(70, effectTeleportDistanceField, 0.0)
+
 def AddEffectTeleportDistanceField(builder, effectTeleportDistanceField):
-    return ConstCombatExcelAddEffectTeleportDistanceField(builder, effectTeleportDistanceField)
-def ConstCombatExcelAddAuraExitThresholdMarginField(builder, auraExitThresholdMarginField): builder.PrependInt32Slot(71, auraExitThresholdMarginField, 0)
+    ConstCombatExcelAddEffectTeleportDistanceField(builder, effectTeleportDistanceField)
+
+def ConstCombatExcelAddAuraExitThresholdMarginField(builder, auraExitThresholdMarginField):
+    builder.PrependInt32Slot(71, auraExitThresholdMarginField, 0)
+
 def AddAuraExitThresholdMarginField(builder, auraExitThresholdMarginField):
-    return ConstCombatExcelAddAuraExitThresholdMarginField(builder, auraExitThresholdMarginField)
-def ConstCombatExcelAddTSAInteractionDamageFactorField(builder, tSAInteractionDamageFactorField): builder.PrependInt32Slot(72, tSAInteractionDamageFactorField, 0)
+    ConstCombatExcelAddAuraExitThresholdMarginField(builder, auraExitThresholdMarginField)
+
+def ConstCombatExcelAddTSAInteractionDamageFactorField(builder, tSAInteractionDamageFactorField):
+    builder.PrependInt32Slot(72, tSAInteractionDamageFactorField, 0)
+
 def AddTSAInteractionDamageFactorField(builder, tSAInteractionDamageFactorField):
-    return ConstCombatExcelAddTSAInteractionDamageFactorField(builder, tSAInteractionDamageFactorField)
-def ConstCombatExcelAddVictoryInteractionRateField(builder, victoryInteractionRateField): builder.PrependInt32Slot(73, victoryInteractionRateField, 0)
+    ConstCombatExcelAddTSAInteractionDamageFactorField(builder, tSAInteractionDamageFactorField)
+
+def ConstCombatExcelAddVictoryInteractionRateField(builder, victoryInteractionRateField):
+    builder.PrependInt32Slot(73, victoryInteractionRateField, 0)
+
 def AddVictoryInteractionRateField(builder, victoryInteractionRateField):
-    return ConstCombatExcelAddVictoryInteractionRateField(builder, victoryInteractionRateField)
-def ConstCombatExcelAddEchelonExtensionEngageTimelinePathField(builder, echelonExtensionEngageTimelinePathField): builder.PrependUOffsetTRelativeSlot(74, flatbuffers.number_types.UOffsetTFlags.py_type(echelonExtensionEngageTimelinePathField), 0)
+    ConstCombatExcelAddVictoryInteractionRateField(builder, victoryInteractionRateField)
+
+def ConstCombatExcelAddEchelonExtensionEngageTimelinePathField(builder, echelonExtensionEngageTimelinePathField):
+    builder.PrependUOffsetTRelativeSlot(74, flatbuffers.number_types.UOffsetTFlags.py_type(echelonExtensionEngageTimelinePathField), 0)
+
 def AddEchelonExtensionEngageTimelinePathField(builder, echelonExtensionEngageTimelinePathField):
-    return ConstCombatExcelAddEchelonExtensionEngageTimelinePathField(builder, echelonExtensionEngageTimelinePathField)
-def ConstCombatExcelAddEchelonExtensionEngageWithSupporterTimelinePathField(builder, echelonExtensionEngageWithSupporterTimelinePathField): builder.PrependUOffsetTRelativeSlot(75, flatbuffers.number_types.UOffsetTFlags.py_type(echelonExtensionEngageWithSupporterTimelinePathField), 0)
+    ConstCombatExcelAddEchelonExtensionEngageTimelinePathField(builder, echelonExtensionEngageTimelinePathField)
+
+def ConstCombatExcelAddEchelonExtensionEngageWithSupporterTimelinePathField(builder, echelonExtensionEngageWithSupporterTimelinePathField):
+    builder.PrependUOffsetTRelativeSlot(75, flatbuffers.number_types.UOffsetTFlags.py_type(echelonExtensionEngageWithSupporterTimelinePathField), 0)
+
 def AddEchelonExtensionEngageWithSupporterTimelinePathField(builder, echelonExtensionEngageWithSupporterTimelinePathField):
-    return ConstCombatExcelAddEchelonExtensionEngageWithSupporterTimelinePathField(builder, echelonExtensionEngageWithSupporterTimelinePathField)
-def ConstCombatExcelAddEchelonExtensionVictoryTimelinePathField(builder, echelonExtensionVictoryTimelinePathField): builder.PrependUOffsetTRelativeSlot(76, flatbuffers.number_types.UOffsetTFlags.py_type(echelonExtensionVictoryTimelinePathField), 0)
+    ConstCombatExcelAddEchelonExtensionEngageWithSupporterTimelinePathField(builder, echelonExtensionEngageWithSupporterTimelinePathField)
+
+def ConstCombatExcelAddEchelonExtensionVictoryTimelinePathField(builder, echelonExtensionVictoryTimelinePathField):
+    builder.PrependUOffsetTRelativeSlot(76, flatbuffers.number_types.UOffsetTFlags.py_type(echelonExtensionVictoryTimelinePathField), 0)
+
 def AddEchelonExtensionVictoryTimelinePathField(builder, echelonExtensionVictoryTimelinePathField):
-    return ConstCombatExcelAddEchelonExtensionVictoryTimelinePathField(builder, echelonExtensionVictoryTimelinePathField)
-def ConstCombatExcelAddEchelonExtensionEchelonMaxCommonCostField(builder, echelonExtensionEchelonMaxCommonCostField): builder.PrependInt32Slot(77, echelonExtensionEchelonMaxCommonCostField, 0)
+    ConstCombatExcelAddEchelonExtensionVictoryTimelinePathField(builder, echelonExtensionVictoryTimelinePathField)
+
+def ConstCombatExcelAddEchelonExtensionEchelonMaxCommonCostField(builder, echelonExtensionEchelonMaxCommonCostField):
+    builder.PrependInt32Slot(77, echelonExtensionEchelonMaxCommonCostField, 0)
+
 def AddEchelonExtensionEchelonMaxCommonCostField(builder, echelonExtensionEchelonMaxCommonCostField):
-    return ConstCombatExcelAddEchelonExtensionEchelonMaxCommonCostField(builder, echelonExtensionEchelonMaxCommonCostField)
-def ConstCombatExcelAddEchelonMaxOverloadCostField(builder, echelonMaxOverloadCostField): builder.PrependInt32Slot(78, echelonMaxOverloadCostField, 0)
+    ConstCombatExcelAddEchelonExtensionEchelonMaxCommonCostField(builder, echelonExtensionEchelonMaxCommonCostField)
+
+def ConstCombatExcelAddEchelonMaxOverloadCostField(builder, echelonMaxOverloadCostField):
+    builder.PrependInt32Slot(78, echelonMaxOverloadCostField, 0)
+
 def AddEchelonMaxOverloadCostField(builder, echelonMaxOverloadCostField):
-    return ConstCombatExcelAddEchelonMaxOverloadCostField(builder, echelonMaxOverloadCostField)
-def ConstCombatExcelAddEchelonExtensionMaxOverloadCostField(builder, echelonExtensionMaxOverloadCostField): builder.PrependInt32Slot(79, echelonExtensionMaxOverloadCostField, 0)
+    ConstCombatExcelAddEchelonMaxOverloadCostField(builder, echelonMaxOverloadCostField)
+
+def ConstCombatExcelAddEchelonExtensionMaxOverloadCostField(builder, echelonExtensionMaxOverloadCostField):
+    builder.PrependInt32Slot(79, echelonExtensionMaxOverloadCostField, 0)
+
 def AddEchelonExtensionMaxOverloadCostField(builder, echelonExtensionMaxOverloadCostField):
-    return ConstCombatExcelAddEchelonExtensionMaxOverloadCostField(builder, echelonExtensionMaxOverloadCostField)
-def ConstCombatExcelAddEchelonExtensionEchelonInitCommonCostField(builder, echelonExtensionEchelonInitCommonCostField): builder.PrependInt32Slot(80, echelonExtensionEchelonInitCommonCostField, 0)
+    ConstCombatExcelAddEchelonExtensionMaxOverloadCostField(builder, echelonExtensionMaxOverloadCostField)
+
+def ConstCombatExcelAddEchelonExtensionEchelonInitCommonCostField(builder, echelonExtensionEchelonInitCommonCostField):
+    builder.PrependInt32Slot(80, echelonExtensionEchelonInitCommonCostField, 0)
+
 def AddEchelonExtensionEchelonInitCommonCostField(builder, echelonExtensionEchelonInitCommonCostField):
-    return ConstCombatExcelAddEchelonExtensionEchelonInitCommonCostField(builder, echelonExtensionEchelonInitCommonCostField)
-def ConstCombatExcelAddEchelonExtensionCostRegenRatioField(builder, echelonExtensionCostRegenRatioField): builder.PrependInt32Slot(81, echelonExtensionCostRegenRatioField, 0)
+    ConstCombatExcelAddEchelonExtensionEchelonInitCommonCostField(builder, echelonExtensionEchelonInitCommonCostField)
+
+def ConstCombatExcelAddEchelonExtensionCostRegenRatioField(builder, echelonExtensionCostRegenRatioField):
+    builder.PrependInt32Slot(81, echelonExtensionCostRegenRatioField, 0)
+
 def AddEchelonExtensionCostRegenRatioField(builder, echelonExtensionCostRegenRatioField):
-    return ConstCombatExcelAddEchelonExtensionCostRegenRatioField(builder, echelonExtensionCostRegenRatioField)
-def ConstCombatExcelAddEchelonOverloadCostRegenRatioField(builder, echelonOverloadCostRegenRatioField): builder.PrependInt32Slot(82, echelonOverloadCostRegenRatioField, 0)
+    ConstCombatExcelAddEchelonExtensionCostRegenRatioField(builder, echelonExtensionCostRegenRatioField)
+
+def ConstCombatExcelAddEchelonOverloadCostRegenRatioField(builder, echelonOverloadCostRegenRatioField):
+    builder.PrependInt32Slot(82, echelonOverloadCostRegenRatioField, 0)
+
 def AddEchelonOverloadCostRegenRatioField(builder, echelonOverloadCostRegenRatioField):
-    return ConstCombatExcelAddEchelonOverloadCostRegenRatioField(builder, echelonOverloadCostRegenRatioField)
-def ConstCombatExcelAddEchelonExtensionOverloadCostRegenRatioField(builder, echelonExtensionOverloadCostRegenRatioField): builder.PrependInt32Slot(83, echelonExtensionOverloadCostRegenRatioField, 0)
+    ConstCombatExcelAddEchelonOverloadCostRegenRatioField(builder, echelonOverloadCostRegenRatioField)
+
+def ConstCombatExcelAddEchelonExtensionOverloadCostRegenRatioField(builder, echelonExtensionOverloadCostRegenRatioField):
+    builder.PrependInt32Slot(83, echelonExtensionOverloadCostRegenRatioField, 0)
+
 def AddEchelonExtensionOverloadCostRegenRatioField(builder, echelonExtensionOverloadCostRegenRatioField):
-    return ConstCombatExcelAddEchelonExtensionOverloadCostRegenRatioField(builder, echelonExtensionOverloadCostRegenRatioField)
-def ConstCombatExcelAddCheckCheaterMaxUseCostMultiFloorRaidField(builder, checkCheaterMaxUseCostMultiFloorRaidField): builder.PrependInt32Slot(84, checkCheaterMaxUseCostMultiFloorRaidField, 0)
+    ConstCombatExcelAddEchelonExtensionOverloadCostRegenRatioField(builder, echelonExtensionOverloadCostRegenRatioField)
+
+def ConstCombatExcelAddCheckCheaterMaxUseCostMultiFloorRaidField(builder, checkCheaterMaxUseCostMultiFloorRaidField):
+    builder.PrependInt32Slot(84, checkCheaterMaxUseCostMultiFloorRaidField, 0)
+
 def AddCheckCheaterMaxUseCostMultiFloorRaidField(builder, checkCheaterMaxUseCostMultiFloorRaidField):
-    return ConstCombatExcelAddCheckCheaterMaxUseCostMultiFloorRaidField(builder, checkCheaterMaxUseCostMultiFloorRaidField)
-def ConstCombatExcelAddExcessiveTouchCheckTimeField(builder, excessiveTouchCheckTimeField): builder.PrependFloat32Slot(85, excessiveTouchCheckTimeField, 0.0)
+    ConstCombatExcelAddCheckCheaterMaxUseCostMultiFloorRaidField(builder, checkCheaterMaxUseCostMultiFloorRaidField)
+
+def ConstCombatExcelAddExcessiveTouchCheckTimeField(builder, excessiveTouchCheckTimeField):
+    builder.PrependFloat32Slot(85, excessiveTouchCheckTimeField, 0.0)
+
 def AddExcessiveTouchCheckTimeField(builder, excessiveTouchCheckTimeField):
-    return ConstCombatExcelAddExcessiveTouchCheckTimeField(builder, excessiveTouchCheckTimeField)
-def ConstCombatExcelAddExcessiveTouchCheckCountField(builder, excessiveTouchCheckCountField): builder.PrependInt32Slot(86, excessiveTouchCheckCountField, 0)
+    ConstCombatExcelAddExcessiveTouchCheckTimeField(builder, excessiveTouchCheckTimeField)
+
+def ConstCombatExcelAddExcessiveTouchCheckCountField(builder, excessiveTouchCheckCountField):
+    builder.PrependInt32Slot(86, excessiveTouchCheckCountField, 0)
+
 def AddExcessiveTouchCheckCountField(builder, excessiveTouchCheckCountField):
-    return ConstCombatExcelAddExcessiveTouchCheckCountField(builder, excessiveTouchCheckCountField)
-def ConstCombatExcelAddCampaignAlertPopupLevelGapField(builder, campaignAlertPopupLevelGapField): builder.PrependInt32Slot(87, campaignAlertPopupLevelGapField, 0)
+    ConstCombatExcelAddExcessiveTouchCheckCountField(builder, excessiveTouchCheckCountField)
+
+def ConstCombatExcelAddCampaignAlertPopupLevelGapField(builder, campaignAlertPopupLevelGapField):
+    builder.PrependInt32Slot(87, campaignAlertPopupLevelGapField, 0)
+
 def AddCampaignAlertPopupLevelGapField(builder, campaignAlertPopupLevelGapField):
-    return ConstCombatExcelAddCampaignAlertPopupLevelGapField(builder, campaignAlertPopupLevelGapField)
-def ConstCombatExcelAddMoveCorrectionSkipRatioField(builder, moveCorrectionSkipRatioField): builder.PrependInt32Slot(88, moveCorrectionSkipRatioField, 0)
+    ConstCombatExcelAddCampaignAlertPopupLevelGapField(builder, campaignAlertPopupLevelGapField)
+
+def ConstCombatExcelAddMoveCorrectionSkipRatioField(builder, moveCorrectionSkipRatioField):
+    builder.PrependInt32Slot(88, moveCorrectionSkipRatioField, 0)
+
 def AddMoveCorrectionSkipRatioField(builder, moveCorrectionSkipRatioField):
-    return ConstCombatExcelAddMoveCorrectionSkipRatioField(builder, moveCorrectionSkipRatioField)
-def ConstCombatExcelAddObstacleColliderHeightJumpableField(builder, obstacleColliderHeightJumpableField): builder.PrependFloat32Slot(89, obstacleColliderHeightJumpableField, 0.0)
+    ConstCombatExcelAddMoveCorrectionSkipRatioField(builder, moveCorrectionSkipRatioField)
+
+def ConstCombatExcelAddObstacleColliderHeightJumpableField(builder, obstacleColliderHeightJumpableField):
+    builder.PrependFloat32Slot(89, obstacleColliderHeightJumpableField, 0.0)
+
 def AddObstacleColliderHeightJumpableField(builder, obstacleColliderHeightJumpableField):
-    return ConstCombatExcelAddObstacleColliderHeightJumpableField(builder, obstacleColliderHeightJumpableField)
-def ConstCombatExcelAddObstacleColliderHeightNotJumpableField(builder, obstacleColliderHeightNotJumpableField): builder.PrependFloat32Slot(90, obstacleColliderHeightNotJumpableField, 0.0)
+    ConstCombatExcelAddObstacleColliderHeightJumpableField(builder, obstacleColliderHeightJumpableField)
+
+def ConstCombatExcelAddObstacleColliderHeightNotJumpableField(builder, obstacleColliderHeightNotJumpableField):
+    builder.PrependFloat32Slot(90, obstacleColliderHeightNotJumpableField, 0.0)
+
 def AddObstacleColliderHeightNotJumpableField(builder, obstacleColliderHeightNotJumpableField):
-    return ConstCombatExcelAddObstacleColliderHeightNotJumpableField(builder, obstacleColliderHeightNotJumpableField)
-def ConstCombatExcelAddCheckCheaterMaxUseCostTacticalRelayField(builder, checkCheaterMaxUseCostTacticalRelayField): builder.PrependInt32Slot(91, checkCheaterMaxUseCostTacticalRelayField, 0)
+    ConstCombatExcelAddObstacleColliderHeightNotJumpableField(builder, obstacleColliderHeightNotJumpableField)
+
+def ConstCombatExcelAddCheckCheaterMaxUseCostTacticalRelayField(builder, checkCheaterMaxUseCostTacticalRelayField):
+    builder.PrependInt32Slot(91, checkCheaterMaxUseCostTacticalRelayField, 0)
+
 def AddCheckCheaterMaxUseCostTacticalRelayField(builder, checkCheaterMaxUseCostTacticalRelayField):
-    return ConstCombatExcelAddCheckCheaterMaxUseCostTacticalRelayField(builder, checkCheaterMaxUseCostTacticalRelayField)
-def ConstCombatExcelEnd(builder): return builder.EndObject()
+    ConstCombatExcelAddCheckCheaterMaxUseCostTacticalRelayField(builder, checkCheaterMaxUseCostTacticalRelayField)
+
+def ConstCombatExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return ConstCombatExcelEnd(builder)

@@ -49,15 +49,26 @@ class MinigameJankenFixedEchelonSetExcelTable(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         return o == 0
 
-def MinigameJankenFixedEchelonSetExcelTableStart(builder): builder.StartObject(1)
+def MinigameJankenFixedEchelonSetExcelTableStart(builder):
+    builder.StartObject(1)
+
 def Start(builder):
-    return MinigameJankenFixedEchelonSetExcelTableStart(builder)
-def MinigameJankenFixedEchelonSetExcelTableAddDataList(builder, dataList): builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+    MinigameJankenFixedEchelonSetExcelTableStart(builder)
+
+def MinigameJankenFixedEchelonSetExcelTableAddDataList(builder, dataList):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+
 def AddDataList(builder, dataList):
-    return MinigameJankenFixedEchelonSetExcelTableAddDataList(builder, dataList)
-def MinigameJankenFixedEchelonSetExcelTableStartDataListVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartDataListVector(builder, numElems):
+    MinigameJankenFixedEchelonSetExcelTableAddDataList(builder, dataList)
+
+def MinigameJankenFixedEchelonSetExcelTableStartDataListVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartDataListVector(builder, numElems: int) -> int:
     return MinigameJankenFixedEchelonSetExcelTableStartDataListVector(builder, numElems)
-def MinigameJankenFixedEchelonSetExcelTableEnd(builder): return builder.EndObject()
+
+def MinigameJankenFixedEchelonSetExcelTableEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return MinigameJankenFixedEchelonSetExcelTableEnd(builder)

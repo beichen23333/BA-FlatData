@@ -49,15 +49,26 @@ class EngraveTreeExcelTable(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         return o == 0
 
-def EngraveTreeExcelTableStart(builder): builder.StartObject(1)
+def EngraveTreeExcelTableStart(builder):
+    builder.StartObject(1)
+
 def Start(builder):
-    return EngraveTreeExcelTableStart(builder)
-def EngraveTreeExcelTableAddDataList(builder, dataList): builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+    EngraveTreeExcelTableStart(builder)
+
+def EngraveTreeExcelTableAddDataList(builder, dataList):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+
 def AddDataList(builder, dataList):
-    return EngraveTreeExcelTableAddDataList(builder, dataList)
-def EngraveTreeExcelTableStartDataListVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartDataListVector(builder, numElems):
+    EngraveTreeExcelTableAddDataList(builder, dataList)
+
+def EngraveTreeExcelTableStartDataListVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartDataListVector(builder, numElems: int) -> int:
     return EngraveTreeExcelTableStartDataListVector(builder, numElems)
-def EngraveTreeExcelTableEnd(builder): return builder.EndObject()
+
+def EngraveTreeExcelTableEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return EngraveTreeExcelTableEnd(builder)

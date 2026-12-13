@@ -108,45 +108,86 @@ class EventContentLocationExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
-def EventContentLocationExcelStart(builder): builder.StartObject(12)
+def EventContentLocationExcelStart(builder):
+    builder.StartObject(12)
+
 def Start(builder):
-    return EventContentLocationExcelStart(builder)
-def EventContentLocationExcelAddEventContentIdField(builder, eventContentIdField): builder.PrependInt32Slot(0, eventContentIdField, 0)
+    EventContentLocationExcelStart(builder)
+
+def EventContentLocationExcelAddEventContentIdField(builder, eventContentIdField):
+    builder.PrependInt32Slot(0, eventContentIdField, 0)
+
 def AddEventContentIdField(builder, eventContentIdField):
-    return EventContentLocationExcelAddEventContentIdField(builder, eventContentIdField)
-def EventContentLocationExcelAddIdField(builder, idField): builder.PrependInt32Slot(1, idField, 0)
+    EventContentLocationExcelAddEventContentIdField(builder, eventContentIdField)
+
+def EventContentLocationExcelAddIdField(builder, idField):
+    builder.PrependInt32Slot(1, idField, 0)
+
 def AddIdField(builder, idField):
-    return EventContentLocationExcelAddIdField(builder, idField)
-def EventContentLocationExcelAddLocalizeEtcIdField(builder, localizeEtcIdField): builder.PrependUint32Slot(2, localizeEtcIdField, 0)
+    EventContentLocationExcelAddIdField(builder, idField)
+
+def EventContentLocationExcelAddLocalizeEtcIdField(builder, localizeEtcIdField):
+    builder.PrependUint32Slot(2, localizeEtcIdField, 0)
+
 def AddLocalizeEtcIdField(builder, localizeEtcIdField):
-    return EventContentLocationExcelAddLocalizeEtcIdField(builder, localizeEtcIdField)
-def EventContentLocationExcelAddPrefabPathField(builder, prefabPathField): builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(prefabPathField), 0)
+    EventContentLocationExcelAddLocalizeEtcIdField(builder, localizeEtcIdField)
+
+def EventContentLocationExcelAddPrefabPathField(builder, prefabPathField):
+    builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(prefabPathField), 0)
+
 def AddPrefabPathField(builder, prefabPathField):
-    return EventContentLocationExcelAddPrefabPathField(builder, prefabPathField)
-def EventContentLocationExcelAddBGPathField(builder, bGPathField): builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(bGPathField), 0)
+    EventContentLocationExcelAddPrefabPathField(builder, prefabPathField)
+
+def EventContentLocationExcelAddBGPathField(builder, bGPathField):
+    builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(bGPathField), 0)
+
 def AddBGPathField(builder, bGPathField):
-    return EventContentLocationExcelAddBGPathField(builder, bGPathField)
-def EventContentLocationExcelAddLocationResetScheduleCountField(builder, locationResetScheduleCountField): builder.PrependInt32Slot(5, locationResetScheduleCountField, 0)
+    EventContentLocationExcelAddBGPathField(builder, bGPathField)
+
+def EventContentLocationExcelAddLocationResetScheduleCountField(builder, locationResetScheduleCountField):
+    builder.PrependInt32Slot(5, locationResetScheduleCountField, 0)
+
 def AddLocationResetScheduleCountField(builder, locationResetScheduleCountField):
-    return EventContentLocationExcelAddLocationResetScheduleCountField(builder, locationResetScheduleCountField)
-def EventContentLocationExcelAddScheduleEventPointCostParcelTypeField(builder, scheduleEventPointCostParcelTypeField): builder.PrependInt32Slot(6, scheduleEventPointCostParcelTypeField, 0)
+    EventContentLocationExcelAddLocationResetScheduleCountField(builder, locationResetScheduleCountField)
+
+def EventContentLocationExcelAddScheduleEventPointCostParcelTypeField(builder, scheduleEventPointCostParcelTypeField):
+    builder.PrependInt32Slot(6, scheduleEventPointCostParcelTypeField, 0)
+
 def AddScheduleEventPointCostParcelTypeField(builder, scheduleEventPointCostParcelTypeField):
-    return EventContentLocationExcelAddScheduleEventPointCostParcelTypeField(builder, scheduleEventPointCostParcelTypeField)
-def EventContentLocationExcelAddScheduleEventPointCostParcelIdField(builder, scheduleEventPointCostParcelIdField): builder.PrependInt32Slot(7, scheduleEventPointCostParcelIdField, 0)
+    EventContentLocationExcelAddScheduleEventPointCostParcelTypeField(builder, scheduleEventPointCostParcelTypeField)
+
+def EventContentLocationExcelAddScheduleEventPointCostParcelIdField(builder, scheduleEventPointCostParcelIdField):
+    builder.PrependInt32Slot(7, scheduleEventPointCostParcelIdField, 0)
+
 def AddScheduleEventPointCostParcelIdField(builder, scheduleEventPointCostParcelIdField):
-    return EventContentLocationExcelAddScheduleEventPointCostParcelIdField(builder, scheduleEventPointCostParcelIdField)
-def EventContentLocationExcelAddScheduleEventPointCostParcelAmountField(builder, scheduleEventPointCostParcelAmountField): builder.PrependInt32Slot(8, scheduleEventPointCostParcelAmountField, 0)
+    EventContentLocationExcelAddScheduleEventPointCostParcelIdField(builder, scheduleEventPointCostParcelIdField)
+
+def EventContentLocationExcelAddScheduleEventPointCostParcelAmountField(builder, scheduleEventPointCostParcelAmountField):
+    builder.PrependInt32Slot(8, scheduleEventPointCostParcelAmountField, 0)
+
 def AddScheduleEventPointCostParcelAmountField(builder, scheduleEventPointCostParcelAmountField):
-    return EventContentLocationExcelAddScheduleEventPointCostParcelAmountField(builder, scheduleEventPointCostParcelAmountField)
-def EventContentLocationExcelAddRewardParcelTypeField(builder, rewardParcelTypeField): builder.PrependInt32Slot(9, rewardParcelTypeField, 0)
+    EventContentLocationExcelAddScheduleEventPointCostParcelAmountField(builder, scheduleEventPointCostParcelAmountField)
+
+def EventContentLocationExcelAddRewardParcelTypeField(builder, rewardParcelTypeField):
+    builder.PrependInt32Slot(9, rewardParcelTypeField, 0)
+
 def AddRewardParcelTypeField(builder, rewardParcelTypeField):
-    return EventContentLocationExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
-def EventContentLocationExcelAddRewardParcelIdField(builder, rewardParcelIdField): builder.PrependInt32Slot(10, rewardParcelIdField, 0)
+    EventContentLocationExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
+
+def EventContentLocationExcelAddRewardParcelIdField(builder, rewardParcelIdField):
+    builder.PrependInt32Slot(10, rewardParcelIdField, 0)
+
 def AddRewardParcelIdField(builder, rewardParcelIdField):
-    return EventContentLocationExcelAddRewardParcelIdField(builder, rewardParcelIdField)
-def EventContentLocationExcelAddInformationGroupIdField(builder, informationGroupIdField): builder.PrependInt32Slot(11, informationGroupIdField, 0)
+    EventContentLocationExcelAddRewardParcelIdField(builder, rewardParcelIdField)
+
+def EventContentLocationExcelAddInformationGroupIdField(builder, informationGroupIdField):
+    builder.PrependInt32Slot(11, informationGroupIdField, 0)
+
 def AddInformationGroupIdField(builder, informationGroupIdField):
-    return EventContentLocationExcelAddInformationGroupIdField(builder, informationGroupIdField)
-def EventContentLocationExcelEnd(builder): return builder.EndObject()
+    EventContentLocationExcelAddInformationGroupIdField(builder, informationGroupIdField)
+
+def EventContentLocationExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return EventContentLocationExcelEnd(builder)

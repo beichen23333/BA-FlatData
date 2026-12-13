@@ -49,15 +49,26 @@ class EquipmentStatsDetailExcelTable(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         return o == 0
 
-def EquipmentStatsDetailExcelTableStart(builder): builder.StartObject(1)
+def EquipmentStatsDetailExcelTableStart(builder):
+    builder.StartObject(1)
+
 def Start(builder):
-    return EquipmentStatsDetailExcelTableStart(builder)
-def EquipmentStatsDetailExcelTableAddDataList(builder, dataList): builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+    EquipmentStatsDetailExcelTableStart(builder)
+
+def EquipmentStatsDetailExcelTableAddDataList(builder, dataList):
+    builder.PrependUOffsetTRelativeSlot(0, flatbuffers.number_types.UOffsetTFlags.py_type(dataList), 0)
+
 def AddDataList(builder, dataList):
-    return EquipmentStatsDetailExcelTableAddDataList(builder, dataList)
-def EquipmentStatsDetailExcelTableStartDataListVector(builder, numElems): return builder.StartVector(4, numElems, 4)
-def StartDataListVector(builder, numElems):
+    EquipmentStatsDetailExcelTableAddDataList(builder, dataList)
+
+def EquipmentStatsDetailExcelTableStartDataListVector(builder, numElems):
+    return builder.StartVector(4, numElems, 4)
+
+def StartDataListVector(builder, numElems: int) -> int:
     return EquipmentStatsDetailExcelTableStartDataListVector(builder, numElems)
-def EquipmentStatsDetailExcelTableEnd(builder): return builder.EndObject()
+
+def EquipmentStatsDetailExcelTableEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return EquipmentStatsDetailExcelTableEnd(builder)

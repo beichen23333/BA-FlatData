@@ -87,36 +87,68 @@ class MiniGameTankVoiceExcel(object):
             return self._tab.String(o + self._tab.Pos)
         return None
 
-def MiniGameTankVoiceExcelStart(builder): builder.StartObject(9)
+def MiniGameTankVoiceExcelStart(builder):
+    builder.StartObject(9)
+
 def Start(builder):
-    return MiniGameTankVoiceExcelStart(builder)
-def MiniGameTankVoiceExcelAddEventContentIdField(builder, eventContentIdField): builder.PrependInt32Slot(0, eventContentIdField, 0)
+    MiniGameTankVoiceExcelStart(builder)
+
+def MiniGameTankVoiceExcelAddEventContentIdField(builder, eventContentIdField):
+    builder.PrependInt32Slot(0, eventContentIdField, 0)
+
 def AddEventContentIdField(builder, eventContentIdField):
-    return MiniGameTankVoiceExcelAddEventContentIdField(builder, eventContentIdField)
-def MiniGameTankVoiceExcelAddCharacterGroupIdField(builder, characterGroupIdField): builder.PrependInt32Slot(1, characterGroupIdField, 0)
+    MiniGameTankVoiceExcelAddEventContentIdField(builder, eventContentIdField)
+
+def MiniGameTankVoiceExcelAddCharacterGroupIdField(builder, characterGroupIdField):
+    builder.PrependInt32Slot(1, characterGroupIdField, 0)
+
 def AddCharacterGroupIdField(builder, characterGroupIdField):
-    return MiniGameTankVoiceExcelAddCharacterGroupIdField(builder, characterGroupIdField)
-def MiniGameTankVoiceExcelAddUniqueIdField(builder, uniqueIdField): builder.PrependInt32Slot(2, uniqueIdField, 0)
+    MiniGameTankVoiceExcelAddCharacterGroupIdField(builder, characterGroupIdField)
+
+def MiniGameTankVoiceExcelAddUniqueIdField(builder, uniqueIdField):
+    builder.PrependInt32Slot(2, uniqueIdField, 0)
+
 def AddUniqueIdField(builder, uniqueIdField):
-    return MiniGameTankVoiceExcelAddUniqueIdField(builder, uniqueIdField)
-def MiniGameTankVoiceExcelAddVoiceConditionField(builder, voiceConditionField): builder.PrependInt32Slot(3, voiceConditionField, 0)
+    MiniGameTankVoiceExcelAddUniqueIdField(builder, uniqueIdField)
+
+def MiniGameTankVoiceExcelAddVoiceConditionField(builder, voiceConditionField):
+    builder.PrependInt32Slot(3, voiceConditionField, 0)
+
 def AddVoiceConditionField(builder, voiceConditionField):
-    return MiniGameTankVoiceExcelAddVoiceConditionField(builder, voiceConditionField)
-def MiniGameTankVoiceExcelAddChatBubbleTypeField(builder, chatBubbleTypeField): builder.PrependInt32Slot(4, chatBubbleTypeField, 0)
+    MiniGameTankVoiceExcelAddVoiceConditionField(builder, voiceConditionField)
+
+def MiniGameTankVoiceExcelAddChatBubbleTypeField(builder, chatBubbleTypeField):
+    builder.PrependInt32Slot(4, chatBubbleTypeField, 0)
+
 def AddChatBubbleTypeField(builder, chatBubbleTypeField):
-    return MiniGameTankVoiceExcelAddChatBubbleTypeField(builder, chatBubbleTypeField)
-def MiniGameTankVoiceExcelAddVoiceClipField(builder, voiceClipField): builder.PrependUint32Slot(5, voiceClipField, 0)
+    MiniGameTankVoiceExcelAddChatBubbleTypeField(builder, chatBubbleTypeField)
+
+def MiniGameTankVoiceExcelAddVoiceClipField(builder, voiceClipField):
+    builder.PrependUint32Slot(5, voiceClipField, 0)
+
 def AddVoiceClipField(builder, voiceClipField):
-    return MiniGameTankVoiceExcelAddVoiceClipField(builder, voiceClipField)
-def MiniGameTankVoiceExcelAddSubtitleLocalizeKRField(builder, subtitleLocalizeKRField): builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(subtitleLocalizeKRField), 0)
+    MiniGameTankVoiceExcelAddVoiceClipField(builder, voiceClipField)
+
+def MiniGameTankVoiceExcelAddSubtitleLocalizeKRField(builder, subtitleLocalizeKRField):
+    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(subtitleLocalizeKRField), 0)
+
 def AddSubtitleLocalizeKRField(builder, subtitleLocalizeKRField):
-    return MiniGameTankVoiceExcelAddSubtitleLocalizeKRField(builder, subtitleLocalizeKRField)
-def MiniGameTankVoiceExcelAddSubtitleLocalizeJPField(builder, subtitleLocalizeJPField): builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(subtitleLocalizeJPField), 0)
+    MiniGameTankVoiceExcelAddSubtitleLocalizeKRField(builder, subtitleLocalizeKRField)
+
+def MiniGameTankVoiceExcelAddSubtitleLocalizeJPField(builder, subtitleLocalizeJPField):
+    builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(subtitleLocalizeJPField), 0)
+
 def AddSubtitleLocalizeJPField(builder, subtitleLocalizeJPField):
-    return MiniGameTankVoiceExcelAddSubtitleLocalizeJPField(builder, subtitleLocalizeJPField)
-def MiniGameTankVoiceExcelAddSubtitlePortraitField(builder, subtitlePortraitField): builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(subtitlePortraitField), 0)
+    MiniGameTankVoiceExcelAddSubtitleLocalizeJPField(builder, subtitleLocalizeJPField)
+
+def MiniGameTankVoiceExcelAddSubtitlePortraitField(builder, subtitlePortraitField):
+    builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(subtitlePortraitField), 0)
+
 def AddSubtitlePortraitField(builder, subtitlePortraitField):
-    return MiniGameTankVoiceExcelAddSubtitlePortraitField(builder, subtitlePortraitField)
-def MiniGameTankVoiceExcelEnd(builder): return builder.EndObject()
+    MiniGameTankVoiceExcelAddSubtitlePortraitField(builder, subtitlePortraitField)
+
+def MiniGameTankVoiceExcelEnd(builder):
+    return builder.EndObject()
+
 def End(builder):
     return MiniGameTankVoiceExcelEnd(builder)
