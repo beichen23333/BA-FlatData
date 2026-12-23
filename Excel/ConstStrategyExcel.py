@@ -71,14 +71,14 @@ class ConstStrategyExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ConstStrategyExcel
     def HealCostAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ConstStrategyExcel
@@ -104,7 +104,7 @@ class ConstStrategyExcel(object):
     def PlayTimeLimitInSecondsField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstStrategyExcel
@@ -268,7 +268,7 @@ def AddHealCostAmountField(builder, healCostAmountField):
     ConstStrategyExcelAddHealCostAmountField(builder, healCostAmountField)
 
 def ConstStrategyExcelStartHealCostAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartHealCostAmountFieldVector(builder, numElems: int) -> int:
     return ConstStrategyExcelStartHealCostAmountFieldVector(builder, numElems)
@@ -280,7 +280,7 @@ def AddCanHealHpRateField(builder, canHealHpRateField):
     ConstStrategyExcelAddCanHealHpRateField(builder, canHealHpRateField)
 
 def ConstStrategyExcelAddPlayTimeLimitInSecondsField(builder, playTimeLimitInSecondsField):
-    builder.PrependInt32Slot(8, playTimeLimitInSecondsField, 0)
+    builder.PrependInt64Slot(8, playTimeLimitInSecondsField, 0)
 
 def AddPlayTimeLimitInSecondsField(builder, playTimeLimitInSecondsField):
     ConstStrategyExcelAddPlayTimeLimitInSecondsField(builder, playTimeLimitInSecondsField)

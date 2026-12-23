@@ -28,14 +28,14 @@ class MiniGameDreamScheduleResultExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamScheduleResultExcel
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamScheduleResultExcel
@@ -49,7 +49,7 @@ class MiniGameDreamScheduleResultExcel(object):
     def DreamMakerScheduleGroupField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamScheduleResultExcel
@@ -118,14 +118,14 @@ class MiniGameDreamScheduleResultExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MiniGameDreamScheduleResultExcel
     def RewardParameterAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MiniGameDreamScheduleResultExcel
@@ -151,14 +151,14 @@ class MiniGameDreamScheduleResultExcel(object):
     def RewardParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamScheduleResultExcel
     def RewardParcelAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def MiniGameDreamScheduleResultExcelStart(builder):
@@ -168,13 +168,13 @@ def Start(builder):
     MiniGameDreamScheduleResultExcelStart(builder)
 
 def MiniGameDreamScheduleResultExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     MiniGameDreamScheduleResultExcelAddIdField(builder, idField)
 
 def MiniGameDreamScheduleResultExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(1, eventContentIdField, 0)
+    builder.PrependInt64Slot(1, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MiniGameDreamScheduleResultExcelAddEventContentIdField(builder, eventContentIdField)
@@ -186,7 +186,7 @@ def AddDreamMakerResultField(builder, dreamMakerResultField):
     MiniGameDreamScheduleResultExcelAddDreamMakerResultField(builder, dreamMakerResultField)
 
 def MiniGameDreamScheduleResultExcelAddDreamMakerScheduleGroupField(builder, dreamMakerScheduleGroupField):
-    builder.PrependInt32Slot(3, dreamMakerScheduleGroupField, 0)
+    builder.PrependInt64Slot(3, dreamMakerScheduleGroupField, 0)
 
 def AddDreamMakerScheduleGroupField(builder, dreamMakerScheduleGroupField):
     MiniGameDreamScheduleResultExcelAddDreamMakerScheduleGroupField(builder, dreamMakerScheduleGroupField)
@@ -228,7 +228,7 @@ def AddRewardParameterAmountField(builder, rewardParameterAmountField):
     MiniGameDreamScheduleResultExcelAddRewardParameterAmountField(builder, rewardParameterAmountField)
 
 def MiniGameDreamScheduleResultExcelStartRewardParameterAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParameterAmountFieldVector(builder, numElems: int) -> int:
     return MiniGameDreamScheduleResultExcelStartRewardParameterAmountFieldVector(builder, numElems)
@@ -240,13 +240,13 @@ def AddRewardParcelTypeField(builder, rewardParcelTypeField):
     MiniGameDreamScheduleResultExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
 
 def MiniGameDreamScheduleResultExcelAddRewardParcelIdField(builder, rewardParcelIdField):
-    builder.PrependInt32Slot(9, rewardParcelIdField, 0)
+    builder.PrependInt64Slot(9, rewardParcelIdField, 0)
 
 def AddRewardParcelIdField(builder, rewardParcelIdField):
     MiniGameDreamScheduleResultExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def MiniGameDreamScheduleResultExcelAddRewardParcelAmountField(builder, rewardParcelAmountField):
-    builder.PrependInt32Slot(10, rewardParcelAmountField, 0)
+    builder.PrependInt64Slot(10, rewardParcelAmountField, 0)
 
 def AddRewardParcelAmountField(builder, rewardParcelAmountField):
     MiniGameDreamScheduleResultExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)

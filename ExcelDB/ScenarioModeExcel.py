@@ -28,7 +28,7 @@ class ScenarioModeExcel(object):
     def ModeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioModeExcel
@@ -56,21 +56,21 @@ class ScenarioModeExcel(object):
     def VolumeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioModeExcel
     def ChapterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioModeExcel
     def EpisodeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioModeExcel
@@ -105,7 +105,7 @@ class ScenarioModeExcel(object):
     def EpisodeContinueModeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioModeExcel
@@ -113,14 +113,14 @@ class ScenarioModeExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ScenarioModeExcel
     def FrontScenarioGroupIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ScenarioModeExcel
@@ -139,14 +139,14 @@ class ScenarioModeExcel(object):
     def StrategyIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioModeExcel
     def GroundIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioModeExcel
@@ -167,14 +167,14 @@ class ScenarioModeExcel(object):
     def BattleDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioModeExcel
     def FieldDateIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioModeExcel
@@ -182,14 +182,14 @@ class ScenarioModeExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(42))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ScenarioModeExcel
     def BackScenarioGroupIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(42))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ScenarioModeExcel
@@ -209,14 +209,14 @@ class ScenarioModeExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ScenarioModeExcel
     def ClearedModeIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ScenarioModeExcel
@@ -235,7 +235,7 @@ class ScenarioModeExcel(object):
     def ScenarioModeRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(46))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioModeExcel
@@ -263,14 +263,14 @@ class ScenarioModeExcel(object):
     def AccountLevelLimitField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(54))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioModeExcel
     def ClearedStageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(56))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioModeExcel
@@ -291,7 +291,7 @@ class ScenarioModeExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(62))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioModeExcel
@@ -305,14 +305,14 @@ class ScenarioModeExcel(object):
     def EventContentConditionField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(66))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioModeExcel
     def EventContentConditionGroupField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(68))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioModeExcel
@@ -368,7 +368,7 @@ class ScenarioModeExcel(object):
     def FixedEchelonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(84))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioModeExcel
@@ -389,7 +389,7 @@ class ScenarioModeExcel(object):
     def CollectionGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(90))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def ScenarioModeExcelStart(builder):
@@ -399,7 +399,7 @@ def Start(builder):
     ScenarioModeExcelStart(builder)
 
 def ScenarioModeExcelAddModeIdField(builder, modeIdField):
-    builder.PrependInt32Slot(0, modeIdField, 0)
+    builder.PrependInt64Slot(0, modeIdField, 0)
 
 def AddModeIdField(builder, modeIdField):
     ScenarioModeExcelAddModeIdField(builder, modeIdField)
@@ -423,19 +423,19 @@ def AddDisplayVolumeIdField(builder, displayVolumeIdField):
     ScenarioModeExcelAddDisplayVolumeIdField(builder, displayVolumeIdField)
 
 def ScenarioModeExcelAddVolumeIdField(builder, volumeIdField):
-    builder.PrependInt32Slot(4, volumeIdField, 0)
+    builder.PrependInt64Slot(4, volumeIdField, 0)
 
 def AddVolumeIdField(builder, volumeIdField):
     ScenarioModeExcelAddVolumeIdField(builder, volumeIdField)
 
 def ScenarioModeExcelAddChapterIdField(builder, chapterIdField):
-    builder.PrependInt32Slot(5, chapterIdField, 0)
+    builder.PrependInt64Slot(5, chapterIdField, 0)
 
 def AddChapterIdField(builder, chapterIdField):
     ScenarioModeExcelAddChapterIdField(builder, chapterIdField)
 
 def ScenarioModeExcelAddEpisodeIdField(builder, episodeIdField):
-    builder.PrependInt32Slot(6, episodeIdField, 0)
+    builder.PrependInt64Slot(6, episodeIdField, 0)
 
 def AddEpisodeIdField(builder, episodeIdField):
     ScenarioModeExcelAddEpisodeIdField(builder, episodeIdField)
@@ -465,7 +465,7 @@ def AddIsContinueField(builder, isContinueField):
     ScenarioModeExcelAddIsContinueField(builder, isContinueField)
 
 def ScenarioModeExcelAddEpisodeContinueModeIdField(builder, episodeContinueModeIdField):
-    builder.PrependInt32Slot(11, episodeContinueModeIdField, 0)
+    builder.PrependInt64Slot(11, episodeContinueModeIdField, 0)
 
 def AddEpisodeContinueModeIdField(builder, episodeContinueModeIdField):
     ScenarioModeExcelAddEpisodeContinueModeIdField(builder, episodeContinueModeIdField)
@@ -477,19 +477,19 @@ def AddFrontScenarioGroupIdField(builder, frontScenarioGroupIdField):
     ScenarioModeExcelAddFrontScenarioGroupIdField(builder, frontScenarioGroupIdField)
 
 def ScenarioModeExcelStartFrontScenarioGroupIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartFrontScenarioGroupIdFieldVector(builder, numElems: int) -> int:
     return ScenarioModeExcelStartFrontScenarioGroupIdFieldVector(builder, numElems)
 
 def ScenarioModeExcelAddStrategyIdField(builder, strategyIdField):
-    builder.PrependInt32Slot(13, strategyIdField, 0)
+    builder.PrependInt64Slot(13, strategyIdField, 0)
 
 def AddStrategyIdField(builder, strategyIdField):
     ScenarioModeExcelAddStrategyIdField(builder, strategyIdField)
 
 def ScenarioModeExcelAddGroundIdField(builder, groundIdField):
-    builder.PrependInt32Slot(14, groundIdField, 0)
+    builder.PrependInt64Slot(14, groundIdField, 0)
 
 def AddGroundIdField(builder, groundIdField):
     ScenarioModeExcelAddGroundIdField(builder, groundIdField)
@@ -507,13 +507,13 @@ def AddIsDefeatBattleField(builder, isDefeatBattleField):
     ScenarioModeExcelAddIsDefeatBattleField(builder, isDefeatBattleField)
 
 def ScenarioModeExcelAddBattleDurationField(builder, battleDurationField):
-    builder.PrependInt32Slot(17, battleDurationField, 0)
+    builder.PrependInt64Slot(17, battleDurationField, 0)
 
 def AddBattleDurationField(builder, battleDurationField):
     ScenarioModeExcelAddBattleDurationField(builder, battleDurationField)
 
 def ScenarioModeExcelAddFieldDateIdField(builder, fieldDateIdField):
-    builder.PrependInt32Slot(18, fieldDateIdField, 0)
+    builder.PrependInt64Slot(18, fieldDateIdField, 0)
 
 def AddFieldDateIdField(builder, fieldDateIdField):
     ScenarioModeExcelAddFieldDateIdField(builder, fieldDateIdField)
@@ -525,7 +525,7 @@ def AddBackScenarioGroupIdField(builder, backScenarioGroupIdField):
     ScenarioModeExcelAddBackScenarioGroupIdField(builder, backScenarioGroupIdField)
 
 def ScenarioModeExcelStartBackScenarioGroupIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartBackScenarioGroupIdFieldVector(builder, numElems: int) -> int:
     return ScenarioModeExcelStartBackScenarioGroupIdFieldVector(builder, numElems)
@@ -537,13 +537,13 @@ def AddClearedModeIdField(builder, clearedModeIdField):
     ScenarioModeExcelAddClearedModeIdField(builder, clearedModeIdField)
 
 def ScenarioModeExcelStartClearedModeIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartClearedModeIdFieldVector(builder, numElems: int) -> int:
     return ScenarioModeExcelStartClearedModeIdFieldVector(builder, numElems)
 
 def ScenarioModeExcelAddScenarioModeRewardIdField(builder, scenarioModeRewardIdField):
-    builder.PrependInt32Slot(21, scenarioModeRewardIdField, 0)
+    builder.PrependInt64Slot(21, scenarioModeRewardIdField, 0)
 
 def AddScenarioModeRewardIdField(builder, scenarioModeRewardIdField):
     ScenarioModeExcelAddScenarioModeRewardIdField(builder, scenarioModeRewardIdField)
@@ -567,13 +567,13 @@ def AddSpecialRewardLogOutField(builder, specialRewardLogOutField):
     ScenarioModeExcelAddSpecialRewardLogOutField(builder, specialRewardLogOutField)
 
 def ScenarioModeExcelAddAccountLevelLimitField(builder, accountLevelLimitField):
-    builder.PrependInt32Slot(25, accountLevelLimitField, 0)
+    builder.PrependInt64Slot(25, accountLevelLimitField, 0)
 
 def AddAccountLevelLimitField(builder, accountLevelLimitField):
     ScenarioModeExcelAddAccountLevelLimitField(builder, accountLevelLimitField)
 
 def ScenarioModeExcelAddClearedStageIdField(builder, clearedStageIdField):
-    builder.PrependInt32Slot(26, clearedStageIdField, 0)
+    builder.PrependInt64Slot(26, clearedStageIdField, 0)
 
 def AddClearedStageIdField(builder, clearedStageIdField):
     ScenarioModeExcelAddClearedStageIdField(builder, clearedStageIdField)
@@ -591,7 +591,7 @@ def AddNeedClubStudentCountField(builder, needClubStudentCountField):
     ScenarioModeExcelAddNeedClubStudentCountField(builder, needClubStudentCountField)
 
 def ScenarioModeExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(29, eventContentIdField, 0)
+    builder.PrependInt64Slot(29, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     ScenarioModeExcelAddEventContentIdField(builder, eventContentIdField)
@@ -603,13 +603,13 @@ def AddEventContentTypeField(builder, eventContentTypeField):
     ScenarioModeExcelAddEventContentTypeField(builder, eventContentTypeField)
 
 def ScenarioModeExcelAddEventContentConditionField(builder, eventContentConditionField):
-    builder.PrependInt32Slot(31, eventContentConditionField, 0)
+    builder.PrependInt64Slot(31, eventContentConditionField, 0)
 
 def AddEventContentConditionField(builder, eventContentConditionField):
     ScenarioModeExcelAddEventContentConditionField(builder, eventContentConditionField)
 
 def ScenarioModeExcelAddEventContentConditionGroupField(builder, eventContentConditionGroupField):
-    builder.PrependInt32Slot(32, eventContentConditionGroupField, 0)
+    builder.PrependInt64Slot(32, eventContentConditionGroupField, 0)
 
 def AddEventContentConditionGroupField(builder, eventContentConditionGroupField):
     ScenarioModeExcelAddEventContentConditionGroupField(builder, eventContentConditionGroupField)
@@ -657,7 +657,7 @@ def AddStageTopographyField(builder, stageTopographyField):
     ScenarioModeExcelAddStageTopographyField(builder, stageTopographyField)
 
 def ScenarioModeExcelAddFixedEchelonIdField(builder, fixedEchelonIdField):
-    builder.PrependInt32Slot(40, fixedEchelonIdField, 0)
+    builder.PrependInt64Slot(40, fixedEchelonIdField, 0)
 
 def AddFixedEchelonIdField(builder, fixedEchelonIdField):
     ScenarioModeExcelAddFixedEchelonIdField(builder, fixedEchelonIdField)
@@ -675,7 +675,7 @@ def AddEchelonExtensionTypeField(builder, echelonExtensionTypeField):
     ScenarioModeExcelAddEchelonExtensionTypeField(builder, echelonExtensionTypeField)
 
 def ScenarioModeExcelAddCollectionGroupIdField(builder, collectionGroupIdField):
-    builder.PrependInt32Slot(43, collectionGroupIdField, 0)
+    builder.PrependInt64Slot(43, collectionGroupIdField, 0)
 
 def AddCollectionGroupIdField(builder, collectionGroupIdField):
     ScenarioModeExcelAddCollectionGroupIdField(builder, collectionGroupIdField)

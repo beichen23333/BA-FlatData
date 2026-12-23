@@ -28,21 +28,21 @@ class EventContentBoxGachaManageExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentBoxGachaManageExcel
     def RoundField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentBoxGachaManageExcel
     def GoodsIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentBoxGachaManageExcel
@@ -59,19 +59,19 @@ def Start(builder):
     EventContentBoxGachaManageExcelStart(builder)
 
 def EventContentBoxGachaManageExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentBoxGachaManageExcelAddEventContentIdField(builder, eventContentIdField)
 
 def EventContentBoxGachaManageExcelAddRoundField(builder, roundField):
-    builder.PrependInt32Slot(1, roundField, 0)
+    builder.PrependInt64Slot(1, roundField, 0)
 
 def AddRoundField(builder, roundField):
     EventContentBoxGachaManageExcelAddRoundField(builder, roundField)
 
 def EventContentBoxGachaManageExcelAddGoodsIdField(builder, goodsIdField):
-    builder.PrependInt32Slot(2, goodsIdField, 0)
+    builder.PrependInt64Slot(2, goodsIdField, 0)
 
 def AddGoodsIdField(builder, goodsIdField):
     EventContentBoxGachaManageExcelAddGoodsIdField(builder, goodsIdField)

@@ -28,14 +28,14 @@ class BossExternalBTExcel(object):
     def ExternalBTIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BossExternalBTExcel
     def AIPhaseField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BossExternalBTExcel
@@ -63,7 +63,7 @@ class BossExternalBTExcel(object):
     def BehaviorRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BossExternalBTExcel
@@ -87,13 +87,13 @@ def Start(builder):
     BossExternalBTExcelStart(builder)
 
 def BossExternalBTExcelAddExternalBTIdField(builder, externalBTIdField):
-    builder.PrependInt32Slot(0, externalBTIdField, 0)
+    builder.PrependInt64Slot(0, externalBTIdField, 0)
 
 def AddExternalBTIdField(builder, externalBTIdField):
     BossExternalBTExcelAddExternalBTIdField(builder, externalBTIdField)
 
 def BossExternalBTExcelAddAIPhaseField(builder, aIPhaseField):
-    builder.PrependInt32Slot(1, aIPhaseField, 0)
+    builder.PrependInt64Slot(1, aIPhaseField, 0)
 
 def AddAIPhaseField(builder, aIPhaseField):
     BossExternalBTExcelAddAIPhaseField(builder, aIPhaseField)
@@ -117,7 +117,7 @@ def AddTriggerArgumentField(builder, triggerArgumentField):
     BossExternalBTExcelAddTriggerArgumentField(builder, triggerArgumentField)
 
 def BossExternalBTExcelAddBehaviorRateField(builder, behaviorRateField):
-    builder.PrependInt32Slot(5, behaviorRateField, 0)
+    builder.PrependInt64Slot(5, behaviorRateField, 0)
 
 def AddBehaviorRateField(builder, behaviorRateField):
     BossExternalBTExcelAddBehaviorRateField(builder, behaviorRateField)

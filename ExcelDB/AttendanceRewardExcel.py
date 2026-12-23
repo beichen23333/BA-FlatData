@@ -28,14 +28,14 @@ class AttendanceRewardExcel(object):
     def AttendanceIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AttendanceRewardExcel
     def DayField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AttendanceRewardExcel
@@ -77,14 +77,14 @@ class AttendanceRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # AttendanceRewardExcel
     def RewardIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # AttendanceRewardExcel
@@ -104,14 +104,14 @@ class AttendanceRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # AttendanceRewardExcel
     def RewardAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # AttendanceRewardExcel
@@ -133,13 +133,13 @@ def Start(builder):
     AttendanceRewardExcelStart(builder)
 
 def AttendanceRewardExcelAddAttendanceIdField(builder, attendanceIdField):
-    builder.PrependInt32Slot(0, attendanceIdField, 0)
+    builder.PrependInt64Slot(0, attendanceIdField, 0)
 
 def AddAttendanceIdField(builder, attendanceIdField):
     AttendanceRewardExcelAddAttendanceIdField(builder, attendanceIdField)
 
 def AttendanceRewardExcelAddDayField(builder, dayField):
-    builder.PrependInt32Slot(1, dayField, 0)
+    builder.PrependInt64Slot(1, dayField, 0)
 
 def AddDayField(builder, dayField):
     AttendanceRewardExcelAddDayField(builder, dayField)
@@ -169,7 +169,7 @@ def AddRewardIdField(builder, rewardIdField):
     AttendanceRewardExcelAddRewardIdField(builder, rewardIdField)
 
 def AttendanceRewardExcelStartRewardIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardIdFieldVector(builder, numElems: int) -> int:
     return AttendanceRewardExcelStartRewardIdFieldVector(builder, numElems)
@@ -181,7 +181,7 @@ def AddRewardAmountField(builder, rewardAmountField):
     AttendanceRewardExcelAddRewardAmountField(builder, rewardAmountField)
 
 def AttendanceRewardExcelStartRewardAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardAmountFieldVector(builder, numElems: int) -> int:
     return AttendanceRewardExcelStartRewardAmountFieldVector(builder, numElems)

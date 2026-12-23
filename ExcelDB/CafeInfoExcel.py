@@ -28,7 +28,7 @@ class CafeInfoExcel(object):
     def CafeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CafeInfoExcel
@@ -63,14 +63,14 @@ class CafeInfoExcel(object):
     def SummonParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CafeInfoExcel
     def SummonParcelAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CafeInfoExcel
@@ -94,7 +94,7 @@ def Start(builder):
     CafeInfoExcelStart(builder)
 
 def CafeInfoExcelAddCafeIdField(builder, cafeIdField):
-    builder.PrependInt32Slot(0, cafeIdField, 0)
+    builder.PrependInt64Slot(0, cafeIdField, 0)
 
 def AddCafeIdField(builder, cafeIdField):
     CafeInfoExcelAddCafeIdField(builder, cafeIdField)
@@ -124,13 +124,13 @@ def AddSummonParcelTypeField(builder, summonParcelTypeField):
     CafeInfoExcelAddSummonParcelTypeField(builder, summonParcelTypeField)
 
 def CafeInfoExcelAddSummonParcelIdField(builder, summonParcelIdField):
-    builder.PrependInt32Slot(5, summonParcelIdField, 0)
+    builder.PrependInt64Slot(5, summonParcelIdField, 0)
 
 def AddSummonParcelIdField(builder, summonParcelIdField):
     CafeInfoExcelAddSummonParcelIdField(builder, summonParcelIdField)
 
 def CafeInfoExcelAddSummonParcelAmountField(builder, summonParcelAmountField):
-    builder.PrependInt32Slot(6, summonParcelAmountField, 0)
+    builder.PrependInt64Slot(6, summonParcelAmountField, 0)
 
 def AddSummonParcelAmountField(builder, summonParcelAmountField):
     CafeInfoExcelAddSummonParcelAmountField(builder, summonParcelAmountField)

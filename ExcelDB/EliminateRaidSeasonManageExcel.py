@@ -28,14 +28,14 @@ class EliminateRaidSeasonManageExcel(object):
     def SeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidSeasonManageExcel
     def SeasonDisplayField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidSeasonManageExcel
@@ -105,7 +105,7 @@ class EliminateRaidSeasonManageExcel(object):
     def RankingRewardGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidSeasonManageExcel
@@ -120,14 +120,14 @@ class EliminateRaidSeasonManageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EliminateRaidSeasonManageExcel
     def StackedSeasonRewardGaugeFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EliminateRaidSeasonManageExcel
@@ -147,14 +147,14 @@ class EliminateRaidSeasonManageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EliminateRaidSeasonManageExcel
     def SeasonRewardIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EliminateRaidSeasonManageExcel
@@ -173,49 +173,49 @@ class EliminateRaidSeasonManageExcel(object):
     def LimitedRewardIdNormalField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidSeasonManageExcel
     def LimitedRewardIdHardField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidSeasonManageExcel
     def LimitedRewardIdVeryhardField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidSeasonManageExcel
     def LimitedRewardIdHardcoreField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidSeasonManageExcel
     def LimitedRewardIdExtremeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(42))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidSeasonManageExcel
     def LimitedRewardIdInsaneField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidSeasonManageExcel
     def LimitedRewardIdTormentField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(46))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def EliminateRaidSeasonManageExcelStart(builder):
@@ -225,13 +225,13 @@ def Start(builder):
     EliminateRaidSeasonManageExcelStart(builder)
 
 def EliminateRaidSeasonManageExcelAddSeasonIdField(builder, seasonIdField):
-    builder.PrependInt32Slot(0, seasonIdField, 0)
+    builder.PrependInt64Slot(0, seasonIdField, 0)
 
 def AddSeasonIdField(builder, seasonIdField):
     EliminateRaidSeasonManageExcelAddSeasonIdField(builder, seasonIdField)
 
 def EliminateRaidSeasonManageExcelAddSeasonDisplayField(builder, seasonDisplayField):
-    builder.PrependInt32Slot(1, seasonDisplayField, 0)
+    builder.PrependInt64Slot(1, seasonDisplayField, 0)
 
 def AddSeasonDisplayField(builder, seasonDisplayField):
     EliminateRaidSeasonManageExcelAddSeasonDisplayField(builder, seasonDisplayField)
@@ -291,7 +291,7 @@ def AddOpenRaidBossGroup03Field(builder, openRaidBossGroup03Field):
     EliminateRaidSeasonManageExcelAddOpenRaidBossGroup03Field(builder, openRaidBossGroup03Field)
 
 def EliminateRaidSeasonManageExcelAddRankingRewardGroupIdField(builder, rankingRewardGroupIdField):
-    builder.PrependInt32Slot(11, rankingRewardGroupIdField, 0)
+    builder.PrependInt64Slot(11, rankingRewardGroupIdField, 0)
 
 def AddRankingRewardGroupIdField(builder, rankingRewardGroupIdField):
     EliminateRaidSeasonManageExcelAddRankingRewardGroupIdField(builder, rankingRewardGroupIdField)
@@ -309,7 +309,7 @@ def AddStackedSeasonRewardGaugeField(builder, stackedSeasonRewardGaugeField):
     EliminateRaidSeasonManageExcelAddStackedSeasonRewardGaugeField(builder, stackedSeasonRewardGaugeField)
 
 def EliminateRaidSeasonManageExcelStartStackedSeasonRewardGaugeFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartStackedSeasonRewardGaugeFieldVector(builder, numElems: int) -> int:
     return EliminateRaidSeasonManageExcelStartStackedSeasonRewardGaugeFieldVector(builder, numElems)
@@ -321,49 +321,49 @@ def AddSeasonRewardIdField(builder, seasonRewardIdField):
     EliminateRaidSeasonManageExcelAddSeasonRewardIdField(builder, seasonRewardIdField)
 
 def EliminateRaidSeasonManageExcelStartSeasonRewardIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartSeasonRewardIdFieldVector(builder, numElems: int) -> int:
     return EliminateRaidSeasonManageExcelStartSeasonRewardIdFieldVector(builder, numElems)
 
 def EliminateRaidSeasonManageExcelAddLimitedRewardIdNormalField(builder, limitedRewardIdNormalField):
-    builder.PrependInt32Slot(15, limitedRewardIdNormalField, 0)
+    builder.PrependInt64Slot(15, limitedRewardIdNormalField, 0)
 
 def AddLimitedRewardIdNormalField(builder, limitedRewardIdNormalField):
     EliminateRaidSeasonManageExcelAddLimitedRewardIdNormalField(builder, limitedRewardIdNormalField)
 
 def EliminateRaidSeasonManageExcelAddLimitedRewardIdHardField(builder, limitedRewardIdHardField):
-    builder.PrependInt32Slot(16, limitedRewardIdHardField, 0)
+    builder.PrependInt64Slot(16, limitedRewardIdHardField, 0)
 
 def AddLimitedRewardIdHardField(builder, limitedRewardIdHardField):
     EliminateRaidSeasonManageExcelAddLimitedRewardIdHardField(builder, limitedRewardIdHardField)
 
 def EliminateRaidSeasonManageExcelAddLimitedRewardIdVeryhardField(builder, limitedRewardIdVeryhardField):
-    builder.PrependInt32Slot(17, limitedRewardIdVeryhardField, 0)
+    builder.PrependInt64Slot(17, limitedRewardIdVeryhardField, 0)
 
 def AddLimitedRewardIdVeryhardField(builder, limitedRewardIdVeryhardField):
     EliminateRaidSeasonManageExcelAddLimitedRewardIdVeryhardField(builder, limitedRewardIdVeryhardField)
 
 def EliminateRaidSeasonManageExcelAddLimitedRewardIdHardcoreField(builder, limitedRewardIdHardcoreField):
-    builder.PrependInt32Slot(18, limitedRewardIdHardcoreField, 0)
+    builder.PrependInt64Slot(18, limitedRewardIdHardcoreField, 0)
 
 def AddLimitedRewardIdHardcoreField(builder, limitedRewardIdHardcoreField):
     EliminateRaidSeasonManageExcelAddLimitedRewardIdHardcoreField(builder, limitedRewardIdHardcoreField)
 
 def EliminateRaidSeasonManageExcelAddLimitedRewardIdExtremeField(builder, limitedRewardIdExtremeField):
-    builder.PrependInt32Slot(19, limitedRewardIdExtremeField, 0)
+    builder.PrependInt64Slot(19, limitedRewardIdExtremeField, 0)
 
 def AddLimitedRewardIdExtremeField(builder, limitedRewardIdExtremeField):
     EliminateRaidSeasonManageExcelAddLimitedRewardIdExtremeField(builder, limitedRewardIdExtremeField)
 
 def EliminateRaidSeasonManageExcelAddLimitedRewardIdInsaneField(builder, limitedRewardIdInsaneField):
-    builder.PrependInt32Slot(20, limitedRewardIdInsaneField, 0)
+    builder.PrependInt64Slot(20, limitedRewardIdInsaneField, 0)
 
 def AddLimitedRewardIdInsaneField(builder, limitedRewardIdInsaneField):
     EliminateRaidSeasonManageExcelAddLimitedRewardIdInsaneField(builder, limitedRewardIdInsaneField)
 
 def EliminateRaidSeasonManageExcelAddLimitedRewardIdTormentField(builder, limitedRewardIdTormentField):
-    builder.PrependInt32Slot(21, limitedRewardIdTormentField, 0)
+    builder.PrependInt64Slot(21, limitedRewardIdTormentField, 0)
 
 def AddLimitedRewardIdTormentField(builder, limitedRewardIdTormentField):
     EliminateRaidSeasonManageExcelAddLimitedRewardIdTormentField(builder, limitedRewardIdTormentField)

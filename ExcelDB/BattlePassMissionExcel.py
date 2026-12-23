@@ -28,14 +28,14 @@ class BattlePassMissionExcel(object):
     def BattlePassIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassMissionExcel
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassMissionExcel
@@ -50,14 +50,14 @@ class BattlePassMissionExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # BattlePassMissionExcel
     def PreMissionIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # BattlePassMissionExcel
@@ -111,7 +111,7 @@ class BattlePassMissionExcel(object):
     def DisplayOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassMissionExcel
@@ -138,7 +138,7 @@ class BattlePassMissionExcel(object):
     def ChallengeStageShortcutField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassMissionExcel
@@ -152,7 +152,7 @@ class BattlePassMissionExcel(object):
     def CompleteConditionCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassMissionExcel
@@ -160,14 +160,14 @@ class BattlePassMissionExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # BattlePassMissionExcel
     def CompleteConditionParameterFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # BattlePassMissionExcel
@@ -223,13 +223,13 @@ def Start(builder):
     BattlePassMissionExcelStart(builder)
 
 def BattlePassMissionExcelAddBattlePassIdField(builder, battlePassIdField):
-    builder.PrependInt32Slot(0, battlePassIdField, 0)
+    builder.PrependInt64Slot(0, battlePassIdField, 0)
 
 def AddBattlePassIdField(builder, battlePassIdField):
     BattlePassMissionExcelAddBattlePassIdField(builder, battlePassIdField)
 
 def BattlePassMissionExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(1, idField, 0)
+    builder.PrependInt64Slot(1, idField, 0)
 
 def AddIdField(builder, idField):
     BattlePassMissionExcelAddIdField(builder, idField)
@@ -247,7 +247,7 @@ def AddPreMissionIdField(builder, preMissionIdField):
     BattlePassMissionExcelAddPreMissionIdField(builder, preMissionIdField)
 
 def BattlePassMissionExcelStartPreMissionIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartPreMissionIdFieldVector(builder, numElems: int) -> int:
     return BattlePassMissionExcelStartPreMissionIdFieldVector(builder, numElems)
@@ -283,7 +283,7 @@ def AddViewFlagField(builder, viewFlagField):
     BattlePassMissionExcelAddViewFlagField(builder, viewFlagField)
 
 def BattlePassMissionExcelAddDisplayOrderField(builder, displayOrderField):
-    builder.PrependInt32Slot(9, displayOrderField, 0)
+    builder.PrependInt64Slot(9, displayOrderField, 0)
 
 def AddDisplayOrderField(builder, displayOrderField):
     BattlePassMissionExcelAddDisplayOrderField(builder, displayOrderField)
@@ -301,7 +301,7 @@ def StartShortcutUIFieldVector(builder, numElems: int) -> int:
     return BattlePassMissionExcelStartShortcutUIFieldVector(builder, numElems)
 
 def BattlePassMissionExcelAddChallengeStageShortcutField(builder, challengeStageShortcutField):
-    builder.PrependInt32Slot(11, challengeStageShortcutField, 0)
+    builder.PrependInt64Slot(11, challengeStageShortcutField, 0)
 
 def AddChallengeStageShortcutField(builder, challengeStageShortcutField):
     BattlePassMissionExcelAddChallengeStageShortcutField(builder, challengeStageShortcutField)
@@ -313,7 +313,7 @@ def AddCompleteConditionTypeField(builder, completeConditionTypeField):
     BattlePassMissionExcelAddCompleteConditionTypeField(builder, completeConditionTypeField)
 
 def BattlePassMissionExcelAddCompleteConditionCountField(builder, completeConditionCountField):
-    builder.PrependInt32Slot(13, completeConditionCountField, 0)
+    builder.PrependInt64Slot(13, completeConditionCountField, 0)
 
 def AddCompleteConditionCountField(builder, completeConditionCountField):
     BattlePassMissionExcelAddCompleteConditionCountField(builder, completeConditionCountField)
@@ -325,7 +325,7 @@ def AddCompleteConditionParameterField(builder, completeConditionParameterField)
     BattlePassMissionExcelAddCompleteConditionParameterField(builder, completeConditionParameterField)
 
 def BattlePassMissionExcelStartCompleteConditionParameterFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartCompleteConditionParameterFieldVector(builder, numElems: int) -> int:
     return BattlePassMissionExcelStartCompleteConditionParameterFieldVector(builder, numElems)

@@ -28,14 +28,14 @@ class CharacterAdaptationExcel(object):
     def SeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterAdaptationExcel
     def AdaptationCharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterAdaptationExcel
@@ -49,21 +49,21 @@ class CharacterAdaptationExcel(object):
     def ProgressOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterAdaptationExcel
     def AdaptationMissionStepCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterAdaptationExcel
     def CharacterStepGrowthGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def CharacterAdaptationExcelStart(builder):
@@ -73,13 +73,13 @@ def Start(builder):
     CharacterAdaptationExcelStart(builder)
 
 def CharacterAdaptationExcelAddSeasonIdField(builder, seasonIdField):
-    builder.PrependInt32Slot(0, seasonIdField, 0)
+    builder.PrependInt64Slot(0, seasonIdField, 0)
 
 def AddSeasonIdField(builder, seasonIdField):
     CharacterAdaptationExcelAddSeasonIdField(builder, seasonIdField)
 
 def CharacterAdaptationExcelAddAdaptationCharacterIdField(builder, adaptationCharacterIdField):
-    builder.PrependInt32Slot(1, adaptationCharacterIdField, 0)
+    builder.PrependInt64Slot(1, adaptationCharacterIdField, 0)
 
 def AddAdaptationCharacterIdField(builder, adaptationCharacterIdField):
     CharacterAdaptationExcelAddAdaptationCharacterIdField(builder, adaptationCharacterIdField)
@@ -91,19 +91,19 @@ def AddChooseBtnPathField(builder, chooseBtnPathField):
     CharacterAdaptationExcelAddChooseBtnPathField(builder, chooseBtnPathField)
 
 def CharacterAdaptationExcelAddProgressOrderField(builder, progressOrderField):
-    builder.PrependInt32Slot(3, progressOrderField, 0)
+    builder.PrependInt64Slot(3, progressOrderField, 0)
 
 def AddProgressOrderField(builder, progressOrderField):
     CharacterAdaptationExcelAddProgressOrderField(builder, progressOrderField)
 
 def CharacterAdaptationExcelAddAdaptationMissionStepCountField(builder, adaptationMissionStepCountField):
-    builder.PrependInt32Slot(4, adaptationMissionStepCountField, 0)
+    builder.PrependInt64Slot(4, adaptationMissionStepCountField, 0)
 
 def AddAdaptationMissionStepCountField(builder, adaptationMissionStepCountField):
     CharacterAdaptationExcelAddAdaptationMissionStepCountField(builder, adaptationMissionStepCountField)
 
 def CharacterAdaptationExcelAddCharacterStepGrowthGroupIdField(builder, characterStepGrowthGroupIdField):
-    builder.PrependInt32Slot(5, characterStepGrowthGroupIdField, 0)
+    builder.PrependInt64Slot(5, characterStepGrowthGroupIdField, 0)
 
 def AddCharacterStepGrowthGroupIdField(builder, characterStepGrowthGroupIdField):
     CharacterAdaptationExcelAddCharacterStepGrowthGroupIdField(builder, characterStepGrowthGroupIdField)

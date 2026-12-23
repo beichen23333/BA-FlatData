@@ -49,14 +49,14 @@ class ClanRewardExcel(object):
     def RewardParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ClanRewardExcel
     def RewardParcelAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def ClanRewardExcelStart(builder):
@@ -84,13 +84,13 @@ def AddRewardParcelTypeField(builder, rewardParcelTypeField):
     ClanRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
 
 def ClanRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField):
-    builder.PrependInt32Slot(3, rewardParcelIdField, 0)
+    builder.PrependInt64Slot(3, rewardParcelIdField, 0)
 
 def AddRewardParcelIdField(builder, rewardParcelIdField):
     ClanRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def ClanRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField):
-    builder.PrependInt32Slot(4, rewardParcelAmountField, 0)
+    builder.PrependInt64Slot(4, rewardParcelAmountField, 0)
 
 def AddRewardParcelAmountField(builder, rewardParcelAmountField):
     ClanRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)

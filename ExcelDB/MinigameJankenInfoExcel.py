@@ -28,7 +28,7 @@ class MinigameJankenInfoExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenInfoExcel
@@ -42,14 +42,14 @@ class MinigameJankenInfoExcel(object):
     def CostParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenInfoExcel
     def MultipleMaxField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenInfoExcel
@@ -63,42 +63,42 @@ class MinigameJankenInfoExcel(object):
     def CostParcelEquipUpgradeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenInfoExcel
     def ChallengeMultipleUnlockScoreField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenInfoExcel
     def NeedItemAmountT2Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenInfoExcel
     def NeedItemAmountT3Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenInfoExcel
     def NeedItemAmountT4Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenInfoExcel
     def NeedItemAmountT5Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenInfoExcel
@@ -112,14 +112,14 @@ class MinigameJankenInfoExcel(object):
     def BGMIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenInfoExcel
     def ScoreMaxStackField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def MinigameJankenInfoExcelStart(builder):
@@ -129,7 +129,7 @@ def Start(builder):
     MinigameJankenInfoExcelStart(builder)
 
 def MinigameJankenInfoExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MinigameJankenInfoExcelAddEventContentIdField(builder, eventContentIdField)
@@ -141,13 +141,13 @@ def AddCostParcelTypeField(builder, costParcelTypeField):
     MinigameJankenInfoExcelAddCostParcelTypeField(builder, costParcelTypeField)
 
 def MinigameJankenInfoExcelAddCostParcelIdField(builder, costParcelIdField):
-    builder.PrependInt32Slot(2, costParcelIdField, 0)
+    builder.PrependInt64Slot(2, costParcelIdField, 0)
 
 def AddCostParcelIdField(builder, costParcelIdField):
     MinigameJankenInfoExcelAddCostParcelIdField(builder, costParcelIdField)
 
 def MinigameJankenInfoExcelAddMultipleMaxField(builder, multipleMaxField):
-    builder.PrependInt32Slot(3, multipleMaxField, 0)
+    builder.PrependInt64Slot(3, multipleMaxField, 0)
 
 def AddMultipleMaxField(builder, multipleMaxField):
     MinigameJankenInfoExcelAddMultipleMaxField(builder, multipleMaxField)
@@ -159,37 +159,37 @@ def AddCostParcelEquipUpgradeTypeField(builder, costParcelEquipUpgradeTypeField)
     MinigameJankenInfoExcelAddCostParcelEquipUpgradeTypeField(builder, costParcelEquipUpgradeTypeField)
 
 def MinigameJankenInfoExcelAddCostParcelEquipUpgradeIdField(builder, costParcelEquipUpgradeIdField):
-    builder.PrependInt32Slot(5, costParcelEquipUpgradeIdField, 0)
+    builder.PrependInt64Slot(5, costParcelEquipUpgradeIdField, 0)
 
 def AddCostParcelEquipUpgradeIdField(builder, costParcelEquipUpgradeIdField):
     MinigameJankenInfoExcelAddCostParcelEquipUpgradeIdField(builder, costParcelEquipUpgradeIdField)
 
 def MinigameJankenInfoExcelAddChallengeMultipleUnlockScoreField(builder, challengeMultipleUnlockScoreField):
-    builder.PrependInt32Slot(6, challengeMultipleUnlockScoreField, 0)
+    builder.PrependInt64Slot(6, challengeMultipleUnlockScoreField, 0)
 
 def AddChallengeMultipleUnlockScoreField(builder, challengeMultipleUnlockScoreField):
     MinigameJankenInfoExcelAddChallengeMultipleUnlockScoreField(builder, challengeMultipleUnlockScoreField)
 
 def MinigameJankenInfoExcelAddNeedItemAmountT2Field(builder, needItemAmountT2Field):
-    builder.PrependInt32Slot(7, needItemAmountT2Field, 0)
+    builder.PrependInt64Slot(7, needItemAmountT2Field, 0)
 
 def AddNeedItemAmountT2Field(builder, needItemAmountT2Field):
     MinigameJankenInfoExcelAddNeedItemAmountT2Field(builder, needItemAmountT2Field)
 
 def MinigameJankenInfoExcelAddNeedItemAmountT3Field(builder, needItemAmountT3Field):
-    builder.PrependInt32Slot(8, needItemAmountT3Field, 0)
+    builder.PrependInt64Slot(8, needItemAmountT3Field, 0)
 
 def AddNeedItemAmountT3Field(builder, needItemAmountT3Field):
     MinigameJankenInfoExcelAddNeedItemAmountT3Field(builder, needItemAmountT3Field)
 
 def MinigameJankenInfoExcelAddNeedItemAmountT4Field(builder, needItemAmountT4Field):
-    builder.PrependInt32Slot(9, needItemAmountT4Field, 0)
+    builder.PrependInt64Slot(9, needItemAmountT4Field, 0)
 
 def AddNeedItemAmountT4Field(builder, needItemAmountT4Field):
     MinigameJankenInfoExcelAddNeedItemAmountT4Field(builder, needItemAmountT4Field)
 
 def MinigameJankenInfoExcelAddNeedItemAmountT5Field(builder, needItemAmountT5Field):
-    builder.PrependInt32Slot(10, needItemAmountT5Field, 0)
+    builder.PrependInt64Slot(10, needItemAmountT5Field, 0)
 
 def AddNeedItemAmountT5Field(builder, needItemAmountT5Field):
     MinigameJankenInfoExcelAddNeedItemAmountT5Field(builder, needItemAmountT5Field)
@@ -201,13 +201,13 @@ def AddEquipmentMaxTierField(builder, equipmentMaxTierField):
     MinigameJankenInfoExcelAddEquipmentMaxTierField(builder, equipmentMaxTierField)
 
 def MinigameJankenInfoExcelAddBGMIdField(builder, bGMIdField):
-    builder.PrependInt32Slot(12, bGMIdField, 0)
+    builder.PrependInt64Slot(12, bGMIdField, 0)
 
 def AddBGMIdField(builder, bGMIdField):
     MinigameJankenInfoExcelAddBGMIdField(builder, bGMIdField)
 
 def MinigameJankenInfoExcelAddScoreMaxStackField(builder, scoreMaxStackField):
-    builder.PrependInt32Slot(13, scoreMaxStackField, 0)
+    builder.PrependInt64Slot(13, scoreMaxStackField, 0)
 
 def AddScoreMaxStackField(builder, scoreMaxStackField):
     MinigameJankenInfoExcelAddScoreMaxStackField(builder, scoreMaxStackField)

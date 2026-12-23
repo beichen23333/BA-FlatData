@@ -28,7 +28,7 @@ class EventContentSpineDialogOffsetExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentSpineDialogOffsetExcel
@@ -42,7 +42,7 @@ class EventContentSpineDialogOffsetExcel(object):
     def CostumeUniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentSpineDialogOffsetExcel
@@ -80,7 +80,7 @@ def Start(builder):
     EventContentSpineDialogOffsetExcelStart(builder)
 
 def EventContentSpineDialogOffsetExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentSpineDialogOffsetExcelAddEventContentIdField(builder, eventContentIdField)
@@ -92,7 +92,7 @@ def AddEventContentTypeField(builder, eventContentTypeField):
     EventContentSpineDialogOffsetExcelAddEventContentTypeField(builder, eventContentTypeField)
 
 def EventContentSpineDialogOffsetExcelAddCostumeUniqueIdField(builder, costumeUniqueIdField):
-    builder.PrependInt32Slot(2, costumeUniqueIdField, 0)
+    builder.PrependInt64Slot(2, costumeUniqueIdField, 0)
 
 def AddCostumeUniqueIdField(builder, costumeUniqueIdField):
     EventContentSpineDialogOffsetExcelAddCostumeUniqueIdField(builder, costumeUniqueIdField)

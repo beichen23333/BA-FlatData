@@ -28,7 +28,7 @@ class EventContentTreasureCellRewardExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentTreasureCellRewardExcel
@@ -70,14 +70,14 @@ class EventContentTreasureCellRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EventContentTreasureCellRewardExcel
     def RewardParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EventContentTreasureCellRewardExcel
@@ -97,14 +97,14 @@ class EventContentTreasureCellRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EventContentTreasureCellRewardExcel
     def RewardParcelAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EventContentTreasureCellRewardExcel
@@ -126,7 +126,7 @@ def Start(builder):
     EventContentTreasureCellRewardExcelStart(builder)
 
 def EventContentTreasureCellRewardExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     EventContentTreasureCellRewardExcelAddIdField(builder, idField)
@@ -156,7 +156,7 @@ def AddRewardParcelIdField(builder, rewardParcelIdField):
     EventContentTreasureCellRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def EventContentTreasureCellRewardExcelStartRewardParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelIdFieldVector(builder, numElems: int) -> int:
     return EventContentTreasureCellRewardExcelStartRewardParcelIdFieldVector(builder, numElems)
@@ -168,7 +168,7 @@ def AddRewardParcelAmountField(builder, rewardParcelAmountField):
     EventContentTreasureCellRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)
 
 def EventContentTreasureCellRewardExcelStartRewardParcelAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelAmountFieldVector(builder, numElems: int) -> int:
     return EventContentTreasureCellRewardExcelStartRewardParcelAmountFieldVector(builder, numElems)

@@ -28,7 +28,7 @@ class EventContentCurrencyItemExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentCurrencyItemExcel
@@ -42,7 +42,7 @@ class EventContentCurrencyItemExcel(object):
     def ItemUniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentCurrencyItemExcel
@@ -59,7 +59,7 @@ def Start(builder):
     EventContentCurrencyItemExcelStart(builder)
 
 def EventContentCurrencyItemExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentCurrencyItemExcelAddEventContentIdField(builder, eventContentIdField)
@@ -71,7 +71,7 @@ def AddEventContentItemTypeField(builder, eventContentItemTypeField):
     EventContentCurrencyItemExcelAddEventContentItemTypeField(builder, eventContentItemTypeField)
 
 def EventContentCurrencyItemExcelAddItemUniqueIdField(builder, itemUniqueIdField):
-    builder.PrependInt32Slot(2, itemUniqueIdField, 0)
+    builder.PrependInt64Slot(2, itemUniqueIdField, 0)
 
 def AddItemUniqueIdField(builder, itemUniqueIdField):
     EventContentCurrencyItemExcelAddItemUniqueIdField(builder, itemUniqueIdField)

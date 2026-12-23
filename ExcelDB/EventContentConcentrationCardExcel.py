@@ -28,14 +28,14 @@ class EventContentConcentrationCardExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentConcentrationCardExcel
     def CardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentConcentrationCardExcel
@@ -59,13 +59,13 @@ def Start(builder):
     EventContentConcentrationCardExcelStart(builder)
 
 def EventContentConcentrationCardExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentConcentrationCardExcelAddEventContentIdField(builder, eventContentIdField)
 
 def EventContentConcentrationCardExcelAddCardIdField(builder, cardIdField):
-    builder.PrependInt32Slot(1, cardIdField, 0)
+    builder.PrependInt64Slot(1, cardIdField, 0)
 
 def AddCardIdField(builder, cardIdField):
     EventContentConcentrationCardExcelAddCardIdField(builder, cardIdField)

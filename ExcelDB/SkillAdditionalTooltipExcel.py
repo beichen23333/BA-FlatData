@@ -28,7 +28,7 @@ class SkillAdditionalTooltipExcel(object):
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SkillAdditionalTooltipExcel
@@ -59,7 +59,7 @@ def Start(builder):
     SkillAdditionalTooltipExcelStart(builder)
 
 def SkillAdditionalTooltipExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(0, groupIdField, 0)
+    builder.PrependInt64Slot(0, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     SkillAdditionalTooltipExcelAddGroupIdField(builder, groupIdField)

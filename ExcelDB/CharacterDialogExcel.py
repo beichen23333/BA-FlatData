@@ -28,21 +28,21 @@ class CharacterDialogExcel(object):
     def CharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogExcel
     def CostumeUniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogExcel
     def DisplayOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogExcel
@@ -91,7 +91,7 @@ class CharacterDialogExcel(object):
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogExcel
@@ -112,7 +112,7 @@ class CharacterDialogExcel(object):
     def DurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogExcel
@@ -202,7 +202,7 @@ class CharacterDialogExcel(object):
     def UnlockFavorRankField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogExcel
@@ -226,19 +226,19 @@ def Start(builder):
     CharacterDialogExcelStart(builder)
 
 def CharacterDialogExcelAddCharacterIdField(builder, characterIdField):
-    builder.PrependInt32Slot(0, characterIdField, 0)
+    builder.PrependInt64Slot(0, characterIdField, 0)
 
 def AddCharacterIdField(builder, characterIdField):
     CharacterDialogExcelAddCharacterIdField(builder, characterIdField)
 
 def CharacterDialogExcelAddCostumeUniqueIdField(builder, costumeUniqueIdField):
-    builder.PrependInt32Slot(1, costumeUniqueIdField, 0)
+    builder.PrependInt64Slot(1, costumeUniqueIdField, 0)
 
 def AddCostumeUniqueIdField(builder, costumeUniqueIdField):
     CharacterDialogExcelAddCostumeUniqueIdField(builder, costumeUniqueIdField)
 
 def CharacterDialogExcelAddDisplayOrderField(builder, displayOrderField):
-    builder.PrependInt32Slot(2, displayOrderField, 0)
+    builder.PrependInt64Slot(2, displayOrderField, 0)
 
 def AddDisplayOrderField(builder, displayOrderField):
     CharacterDialogExcelAddDisplayOrderField(builder, displayOrderField)
@@ -280,7 +280,7 @@ def AddEndDateField(builder, endDateField):
     CharacterDialogExcelAddEndDateField(builder, endDateField)
 
 def CharacterDialogExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(9, groupIdField, 0)
+    builder.PrependInt64Slot(9, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     CharacterDialogExcelAddGroupIdField(builder, groupIdField)
@@ -298,7 +298,7 @@ def AddActionNameField(builder, actionNameField):
     CharacterDialogExcelAddActionNameField(builder, actionNameField)
 
 def CharacterDialogExcelAddDurationField(builder, durationField):
-    builder.PrependInt32Slot(12, durationField, 0)
+    builder.PrependInt64Slot(12, durationField, 0)
 
 def AddDurationField(builder, durationField):
     CharacterDialogExcelAddDurationField(builder, durationField)
@@ -364,7 +364,7 @@ def AddCVCollectionTypeField(builder, cVCollectionTypeField):
     CharacterDialogExcelAddCVCollectionTypeField(builder, cVCollectionTypeField)
 
 def CharacterDialogExcelAddUnlockFavorRankField(builder, unlockFavorRankField):
-    builder.PrependInt32Slot(22, unlockFavorRankField, 0)
+    builder.PrependInt64Slot(22, unlockFavorRankField, 0)
 
 def AddUnlockFavorRankField(builder, unlockFavorRankField):
     CharacterDialogExcelAddUnlockFavorRankField(builder, unlockFavorRankField)

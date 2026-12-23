@@ -28,7 +28,7 @@ class EliminateRaidStageExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidStageExcel
@@ -63,7 +63,7 @@ class EliminateRaidStageExcel(object):
     def RaidEnterCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidStageExcel
@@ -98,7 +98,7 @@ class EliminateRaidStageExcel(object):
     def RaidCharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidStageExcel
@@ -106,14 +106,14 @@ class EliminateRaidStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EliminateRaidStageExcel
     def BossCharacterIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EliminateRaidStageExcel
@@ -146,7 +146,7 @@ class EliminateRaidStageExcel(object):
     def MaxPlayerCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidStageExcel
@@ -167,14 +167,14 @@ class EliminateRaidStageExcel(object):
     def BattleDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidStageExcel
     def GroundIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidStageExcel
@@ -202,49 +202,49 @@ class EliminateRaidStageExcel(object):
     def DefaultClearScoreField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidStageExcel
     def MaximumScoreField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(50))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidStageExcel
     def PerSecondMinusScoreField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(52))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidStageExcel
     def HPPercentScoreField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(54))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidStageExcel
     def MinimumAcquisitionScoreField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(56))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidStageExcel
     def MaximumAcquisitionScoreField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(58))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidStageExcel
     def RaidRewardGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(60))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidStageExcel
@@ -339,7 +339,7 @@ class EliminateRaidStageExcel(object):
     def TimeLinePhaseField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(72))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidStageExcel
@@ -384,7 +384,7 @@ def Start(builder):
     EliminateRaidStageExcelStart(builder)
 
 def EliminateRaidStageExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     EliminateRaidStageExcelAddIdField(builder, idField)
@@ -414,7 +414,7 @@ def AddRaidEnterCostTypeField(builder, raidEnterCostTypeField):
     EliminateRaidStageExcelAddRaidEnterCostTypeField(builder, raidEnterCostTypeField)
 
 def EliminateRaidStageExcelAddRaidEnterCostIdField(builder, raidEnterCostIdField):
-    builder.PrependInt32Slot(5, raidEnterCostIdField, 0)
+    builder.PrependInt64Slot(5, raidEnterCostIdField, 0)
 
 def AddRaidEnterCostIdField(builder, raidEnterCostIdField):
     EliminateRaidStageExcelAddRaidEnterCostIdField(builder, raidEnterCostIdField)
@@ -444,7 +444,7 @@ def AddBGPathField(builder, bGPathField):
     EliminateRaidStageExcelAddBGPathField(builder, bGPathField)
 
 def EliminateRaidStageExcelAddRaidCharacterIdField(builder, raidCharacterIdField):
-    builder.PrependInt32Slot(10, raidCharacterIdField, 0)
+    builder.PrependInt64Slot(10, raidCharacterIdField, 0)
 
 def AddRaidCharacterIdField(builder, raidCharacterIdField):
     EliminateRaidStageExcelAddRaidCharacterIdField(builder, raidCharacterIdField)
@@ -456,7 +456,7 @@ def AddBossCharacterIdField(builder, bossCharacterIdField):
     EliminateRaidStageExcelAddBossCharacterIdField(builder, bossCharacterIdField)
 
 def EliminateRaidStageExcelStartBossCharacterIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartBossCharacterIdFieldVector(builder, numElems: int) -> int:
     return EliminateRaidStageExcelStartBossCharacterIdFieldVector(builder, numElems)
@@ -474,7 +474,7 @@ def AddIsOpenField(builder, isOpenField):
     EliminateRaidStageExcelAddIsOpenField(builder, isOpenField)
 
 def EliminateRaidStageExcelAddMaxPlayerCountField(builder, maxPlayerCountField):
-    builder.PrependInt32Slot(14, maxPlayerCountField, 0)
+    builder.PrependInt64Slot(14, maxPlayerCountField, 0)
 
 def AddMaxPlayerCountField(builder, maxPlayerCountField):
     EliminateRaidStageExcelAddMaxPlayerCountField(builder, maxPlayerCountField)
@@ -492,13 +492,13 @@ def AddExtraRoomLifeTimeField(builder, extraRoomLifeTimeField):
     EliminateRaidStageExcelAddExtraRoomLifeTimeField(builder, extraRoomLifeTimeField)
 
 def EliminateRaidStageExcelAddBattleDurationField(builder, battleDurationField):
-    builder.PrependInt32Slot(17, battleDurationField, 0)
+    builder.PrependInt64Slot(17, battleDurationField, 0)
 
 def AddBattleDurationField(builder, battleDurationField):
     EliminateRaidStageExcelAddBattleDurationField(builder, battleDurationField)
 
 def EliminateRaidStageExcelAddGroundIdField(builder, groundIdField):
-    builder.PrependInt32Slot(18, groundIdField, 0)
+    builder.PrependInt64Slot(18, groundIdField, 0)
 
 def AddGroundIdField(builder, groundIdField):
     EliminateRaidStageExcelAddGroundIdField(builder, groundIdField)
@@ -522,43 +522,43 @@ def AddTacticEnvironmentField(builder, tacticEnvironmentField):
     EliminateRaidStageExcelAddTacticEnvironmentField(builder, tacticEnvironmentField)
 
 def EliminateRaidStageExcelAddDefaultClearScoreField(builder, defaultClearScoreField):
-    builder.PrependInt32Slot(22, defaultClearScoreField, 0)
+    builder.PrependInt64Slot(22, defaultClearScoreField, 0)
 
 def AddDefaultClearScoreField(builder, defaultClearScoreField):
     EliminateRaidStageExcelAddDefaultClearScoreField(builder, defaultClearScoreField)
 
 def EliminateRaidStageExcelAddMaximumScoreField(builder, maximumScoreField):
-    builder.PrependInt32Slot(23, maximumScoreField, 0)
+    builder.PrependInt64Slot(23, maximumScoreField, 0)
 
 def AddMaximumScoreField(builder, maximumScoreField):
     EliminateRaidStageExcelAddMaximumScoreField(builder, maximumScoreField)
 
 def EliminateRaidStageExcelAddPerSecondMinusScoreField(builder, perSecondMinusScoreField):
-    builder.PrependInt32Slot(24, perSecondMinusScoreField, 0)
+    builder.PrependInt64Slot(24, perSecondMinusScoreField, 0)
 
 def AddPerSecondMinusScoreField(builder, perSecondMinusScoreField):
     EliminateRaidStageExcelAddPerSecondMinusScoreField(builder, perSecondMinusScoreField)
 
 def EliminateRaidStageExcelAddHPPercentScoreField(builder, hPPercentScoreField):
-    builder.PrependInt32Slot(25, hPPercentScoreField, 0)
+    builder.PrependInt64Slot(25, hPPercentScoreField, 0)
 
 def AddHPPercentScoreField(builder, hPPercentScoreField):
     EliminateRaidStageExcelAddHPPercentScoreField(builder, hPPercentScoreField)
 
 def EliminateRaidStageExcelAddMinimumAcquisitionScoreField(builder, minimumAcquisitionScoreField):
-    builder.PrependInt32Slot(26, minimumAcquisitionScoreField, 0)
+    builder.PrependInt64Slot(26, minimumAcquisitionScoreField, 0)
 
 def AddMinimumAcquisitionScoreField(builder, minimumAcquisitionScoreField):
     EliminateRaidStageExcelAddMinimumAcquisitionScoreField(builder, minimumAcquisitionScoreField)
 
 def EliminateRaidStageExcelAddMaximumAcquisitionScoreField(builder, maximumAcquisitionScoreField):
-    builder.PrependInt32Slot(27, maximumAcquisitionScoreField, 0)
+    builder.PrependInt64Slot(27, maximumAcquisitionScoreField, 0)
 
 def AddMaximumAcquisitionScoreField(builder, maximumAcquisitionScoreField):
     EliminateRaidStageExcelAddMaximumAcquisitionScoreField(builder, maximumAcquisitionScoreField)
 
 def EliminateRaidStageExcelAddRaidRewardGroupIdField(builder, raidRewardGroupIdField):
-    builder.PrependInt32Slot(28, raidRewardGroupIdField, 0)
+    builder.PrependInt64Slot(28, raidRewardGroupIdField, 0)
 
 def AddRaidRewardGroupIdField(builder, raidRewardGroupIdField):
     EliminateRaidStageExcelAddRaidRewardGroupIdField(builder, raidRewardGroupIdField)
@@ -612,7 +612,7 @@ def AddPhaseChangeTimelinePathField(builder, phaseChangeTimelinePathField):
     EliminateRaidStageExcelAddPhaseChangeTimelinePathField(builder, phaseChangeTimelinePathField)
 
 def EliminateRaidStageExcelAddTimeLinePhaseField(builder, timeLinePhaseField):
-    builder.PrependInt32Slot(34, timeLinePhaseField, 0)
+    builder.PrependInt64Slot(34, timeLinePhaseField, 0)
 
 def AddTimeLinePhaseField(builder, timeLinePhaseField):
     EliminateRaidStageExcelAddTimeLinePhaseField(builder, timeLinePhaseField)

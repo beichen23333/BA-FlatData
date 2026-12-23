@@ -28,7 +28,7 @@ class ContentEnterCostReduceExcel(object):
     def EnterCostReduceGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ContentEnterCostReduceExcel
@@ -42,7 +42,7 @@ class ContentEnterCostReduceExcel(object):
     def StageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ContentEnterCostReduceExcel
@@ -56,14 +56,14 @@ class ContentEnterCostReduceExcel(object):
     def ReduceEnterCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ContentEnterCostReduceExcel
     def ReduceAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def ContentEnterCostReduceExcelStart(builder):
@@ -73,7 +73,7 @@ def Start(builder):
     ContentEnterCostReduceExcelStart(builder)
 
 def ContentEnterCostReduceExcelAddEnterCostReduceGroupIdField(builder, enterCostReduceGroupIdField):
-    builder.PrependInt32Slot(0, enterCostReduceGroupIdField, 0)
+    builder.PrependInt64Slot(0, enterCostReduceGroupIdField, 0)
 
 def AddEnterCostReduceGroupIdField(builder, enterCostReduceGroupIdField):
     ContentEnterCostReduceExcelAddEnterCostReduceGroupIdField(builder, enterCostReduceGroupIdField)
@@ -85,7 +85,7 @@ def AddContentTypeField(builder, contentTypeField):
     ContentEnterCostReduceExcelAddContentTypeField(builder, contentTypeField)
 
 def ContentEnterCostReduceExcelAddStageIdField(builder, stageIdField):
-    builder.PrependInt32Slot(2, stageIdField, 0)
+    builder.PrependInt64Slot(2, stageIdField, 0)
 
 def AddStageIdField(builder, stageIdField):
     ContentEnterCostReduceExcelAddStageIdField(builder, stageIdField)
@@ -97,13 +97,13 @@ def AddReduceEnterCostTypeField(builder, reduceEnterCostTypeField):
     ContentEnterCostReduceExcelAddReduceEnterCostTypeField(builder, reduceEnterCostTypeField)
 
 def ContentEnterCostReduceExcelAddReduceEnterCostIdField(builder, reduceEnterCostIdField):
-    builder.PrependInt32Slot(4, reduceEnterCostIdField, 0)
+    builder.PrependInt64Slot(4, reduceEnterCostIdField, 0)
 
 def AddReduceEnterCostIdField(builder, reduceEnterCostIdField):
     ContentEnterCostReduceExcelAddReduceEnterCostIdField(builder, reduceEnterCostIdField)
 
 def ContentEnterCostReduceExcelAddReduceAmountField(builder, reduceAmountField):
-    builder.PrependInt32Slot(5, reduceAmountField, 0)
+    builder.PrependInt64Slot(5, reduceAmountField, 0)
 
 def AddReduceAmountField(builder, reduceAmountField):
     ContentEnterCostReduceExcelAddReduceAmountField(builder, reduceAmountField)

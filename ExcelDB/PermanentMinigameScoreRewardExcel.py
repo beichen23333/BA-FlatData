@@ -28,28 +28,28 @@ class PermanentMinigameScoreRewardExcel(object):
     def ScoreRewardGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PermanentMinigameScoreRewardExcel
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PermanentMinigameScoreRewardExcel
     def ScoreStartField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PermanentMinigameScoreRewardExcel
     def ScoreEndField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PermanentMinigameScoreRewardExcel
@@ -71,14 +71,14 @@ class PermanentMinigameScoreRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # PermanentMinigameScoreRewardExcel
     def RewardParcelUniqueIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # PermanentMinigameScoreRewardExcel
@@ -98,14 +98,14 @@ class PermanentMinigameScoreRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # PermanentMinigameScoreRewardExcel
     def RewardParcelAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # PermanentMinigameScoreRewardExcel
@@ -127,25 +127,25 @@ def Start(builder):
     PermanentMinigameScoreRewardExcelStart(builder)
 
 def PermanentMinigameScoreRewardExcelAddScoreRewardGroupIdField(builder, scoreRewardGroupIdField):
-    builder.PrependInt32Slot(0, scoreRewardGroupIdField, 0)
+    builder.PrependInt64Slot(0, scoreRewardGroupIdField, 0)
 
 def AddScoreRewardGroupIdField(builder, scoreRewardGroupIdField):
     PermanentMinigameScoreRewardExcelAddScoreRewardGroupIdField(builder, scoreRewardGroupIdField)
 
 def PermanentMinigameScoreRewardExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(1, idField, 0)
+    builder.PrependInt64Slot(1, idField, 0)
 
 def AddIdField(builder, idField):
     PermanentMinigameScoreRewardExcelAddIdField(builder, idField)
 
 def PermanentMinigameScoreRewardExcelAddScoreStartField(builder, scoreStartField):
-    builder.PrependInt32Slot(2, scoreStartField, 0)
+    builder.PrependInt64Slot(2, scoreStartField, 0)
 
 def AddScoreStartField(builder, scoreStartField):
     PermanentMinigameScoreRewardExcelAddScoreStartField(builder, scoreStartField)
 
 def PermanentMinigameScoreRewardExcelAddScoreEndField(builder, scoreEndField):
-    builder.PrependInt32Slot(3, scoreEndField, 0)
+    builder.PrependInt64Slot(3, scoreEndField, 0)
 
 def AddScoreEndField(builder, scoreEndField):
     PermanentMinigameScoreRewardExcelAddScoreEndField(builder, scoreEndField)
@@ -169,7 +169,7 @@ def AddRewardParcelUniqueIdField(builder, rewardParcelUniqueIdField):
     PermanentMinigameScoreRewardExcelAddRewardParcelUniqueIdField(builder, rewardParcelUniqueIdField)
 
 def PermanentMinigameScoreRewardExcelStartRewardParcelUniqueIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelUniqueIdFieldVector(builder, numElems: int) -> int:
     return PermanentMinigameScoreRewardExcelStartRewardParcelUniqueIdFieldVector(builder, numElems)
@@ -181,7 +181,7 @@ def AddRewardParcelAmountField(builder, rewardParcelAmountField):
     PermanentMinigameScoreRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)
 
 def PermanentMinigameScoreRewardExcelStartRewardParcelAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelAmountFieldVector(builder, numElems: int) -> int:
     return PermanentMinigameScoreRewardExcelStartRewardParcelAmountFieldVector(builder, numElems)

@@ -28,14 +28,14 @@ class EventContentDebuffRewardExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentDebuffRewardExcel
     def EventStageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentDebuffRewardExcel
@@ -49,7 +49,7 @@ class EventContentDebuffRewardExcel(object):
     def RewardPercentageField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def EventContentDebuffRewardExcelStart(builder):
@@ -59,13 +59,13 @@ def Start(builder):
     EventContentDebuffRewardExcelStart(builder)
 
 def EventContentDebuffRewardExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentDebuffRewardExcelAddEventContentIdField(builder, eventContentIdField)
 
 def EventContentDebuffRewardExcelAddEventStageIdField(builder, eventStageIdField):
-    builder.PrependInt32Slot(1, eventStageIdField, 0)
+    builder.PrependInt64Slot(1, eventStageIdField, 0)
 
 def AddEventStageIdField(builder, eventStageIdField):
     EventContentDebuffRewardExcelAddEventStageIdField(builder, eventStageIdField)
@@ -77,7 +77,7 @@ def AddEventContentItemTypeField(builder, eventContentItemTypeField):
     EventContentDebuffRewardExcelAddEventContentItemTypeField(builder, eventContentItemTypeField)
 
 def EventContentDebuffRewardExcelAddRewardPercentageField(builder, rewardPercentageField):
-    builder.PrependInt32Slot(3, rewardPercentageField, 0)
+    builder.PrependInt64Slot(3, rewardPercentageField, 0)
 
 def AddRewardPercentageField(builder, rewardPercentageField):
     EventContentDebuffRewardExcelAddRewardPercentageField(builder, rewardPercentageField)

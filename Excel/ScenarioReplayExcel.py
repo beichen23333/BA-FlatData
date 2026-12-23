@@ -28,14 +28,14 @@ class ScenarioReplayExcel(object):
     def ModeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioReplayExcel
     def VolumeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioReplayExcel
@@ -49,14 +49,14 @@ class ScenarioReplayExcel(object):
     def ChapterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioReplayExcel
     def EpisodeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioReplayExcel
@@ -64,14 +64,14 @@ class ScenarioReplayExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ScenarioReplayExcel
     def FrontScenarioGroupIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ScenarioReplayExcel
@@ -90,14 +90,14 @@ class ScenarioReplayExcel(object):
     def GroundIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioReplayExcel
     def BattleDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioReplayExcel
@@ -105,14 +105,14 @@ class ScenarioReplayExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ScenarioReplayExcel
     def BackScenarioGroupIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ScenarioReplayExcel
@@ -134,13 +134,13 @@ def Start(builder):
     ScenarioReplayExcelStart(builder)
 
 def ScenarioReplayExcelAddModeIdField(builder, modeIdField):
-    builder.PrependInt32Slot(0, modeIdField, 0)
+    builder.PrependInt64Slot(0, modeIdField, 0)
 
 def AddModeIdField(builder, modeIdField):
     ScenarioReplayExcelAddModeIdField(builder, modeIdField)
 
 def ScenarioReplayExcelAddVolumeIdField(builder, volumeIdField):
-    builder.PrependInt32Slot(1, volumeIdField, 0)
+    builder.PrependInt64Slot(1, volumeIdField, 0)
 
 def AddVolumeIdField(builder, volumeIdField):
     ScenarioReplayExcelAddVolumeIdField(builder, volumeIdField)
@@ -152,13 +152,13 @@ def AddReplayTypeField(builder, replayTypeField):
     ScenarioReplayExcelAddReplayTypeField(builder, replayTypeField)
 
 def ScenarioReplayExcelAddChapterIdField(builder, chapterIdField):
-    builder.PrependInt32Slot(3, chapterIdField, 0)
+    builder.PrependInt64Slot(3, chapterIdField, 0)
 
 def AddChapterIdField(builder, chapterIdField):
     ScenarioReplayExcelAddChapterIdField(builder, chapterIdField)
 
 def ScenarioReplayExcelAddEpisodeIdField(builder, episodeIdField):
-    builder.PrependInt32Slot(4, episodeIdField, 0)
+    builder.PrependInt64Slot(4, episodeIdField, 0)
 
 def AddEpisodeIdField(builder, episodeIdField):
     ScenarioReplayExcelAddEpisodeIdField(builder, episodeIdField)
@@ -170,19 +170,19 @@ def AddFrontScenarioGroupIdField(builder, frontScenarioGroupIdField):
     ScenarioReplayExcelAddFrontScenarioGroupIdField(builder, frontScenarioGroupIdField)
 
 def ScenarioReplayExcelStartFrontScenarioGroupIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartFrontScenarioGroupIdFieldVector(builder, numElems: int) -> int:
     return ScenarioReplayExcelStartFrontScenarioGroupIdFieldVector(builder, numElems)
 
 def ScenarioReplayExcelAddGroundIdField(builder, groundIdField):
-    builder.PrependInt32Slot(6, groundIdField, 0)
+    builder.PrependInt64Slot(6, groundIdField, 0)
 
 def AddGroundIdField(builder, groundIdField):
     ScenarioReplayExcelAddGroundIdField(builder, groundIdField)
 
 def ScenarioReplayExcelAddBattleDurationField(builder, battleDurationField):
-    builder.PrependInt32Slot(7, battleDurationField, 0)
+    builder.PrependInt64Slot(7, battleDurationField, 0)
 
 def AddBattleDurationField(builder, battleDurationField):
     ScenarioReplayExcelAddBattleDurationField(builder, battleDurationField)
@@ -194,7 +194,7 @@ def AddBackScenarioGroupIdField(builder, backScenarioGroupIdField):
     ScenarioReplayExcelAddBackScenarioGroupIdField(builder, backScenarioGroupIdField)
 
 def ScenarioReplayExcelStartBackScenarioGroupIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartBackScenarioGroupIdFieldVector(builder, numElems: int) -> int:
     return ScenarioReplayExcelStartBackScenarioGroupIdFieldVector(builder, numElems)

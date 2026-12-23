@@ -28,7 +28,7 @@ class WelcomeCampaignSeasonExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WelcomeCampaignSeasonExcel
@@ -70,7 +70,7 @@ class WelcomeCampaignSeasonExcel(object):
     def ExpiryDateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WelcomeCampaignSeasonExcel
@@ -98,28 +98,28 @@ class WelcomeCampaignSeasonExcel(object):
     def EnterRewardGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WelcomeCampaignSeasonExcel
     def RewardIncreaseIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WelcomeCampaignSeasonExcel
     def MaximumLoginCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WelcomeCampaignSeasonExcel
     def AttendanceBookSizeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WelcomeCampaignSeasonExcel
@@ -136,7 +136,7 @@ def Start(builder):
     WelcomeCampaignSeasonExcelStart(builder)
 
 def WelcomeCampaignSeasonExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     WelcomeCampaignSeasonExcelAddIdField(builder, idField)
@@ -172,7 +172,7 @@ def AddEndDateField(builder, endDateField):
     WelcomeCampaignSeasonExcelAddEndDateField(builder, endDateField)
 
 def WelcomeCampaignSeasonExcelAddExpiryDateField(builder, expiryDateField):
-    builder.PrependInt32Slot(6, expiryDateField, 0)
+    builder.PrependInt64Slot(6, expiryDateField, 0)
 
 def AddExpiryDateField(builder, expiryDateField):
     WelcomeCampaignSeasonExcelAddExpiryDateField(builder, expiryDateField)
@@ -196,25 +196,25 @@ def AddTitleImageField(builder, titleImageField):
     WelcomeCampaignSeasonExcelAddTitleImageField(builder, titleImageField)
 
 def WelcomeCampaignSeasonExcelAddEnterRewardGroupIdField(builder, enterRewardGroupIdField):
-    builder.PrependInt32Slot(10, enterRewardGroupIdField, 0)
+    builder.PrependInt64Slot(10, enterRewardGroupIdField, 0)
 
 def AddEnterRewardGroupIdField(builder, enterRewardGroupIdField):
     WelcomeCampaignSeasonExcelAddEnterRewardGroupIdField(builder, enterRewardGroupIdField)
 
 def WelcomeCampaignSeasonExcelAddRewardIncreaseIdField(builder, rewardIncreaseIdField):
-    builder.PrependInt32Slot(11, rewardIncreaseIdField, 0)
+    builder.PrependInt64Slot(11, rewardIncreaseIdField, 0)
 
 def AddRewardIncreaseIdField(builder, rewardIncreaseIdField):
     WelcomeCampaignSeasonExcelAddRewardIncreaseIdField(builder, rewardIncreaseIdField)
 
 def WelcomeCampaignSeasonExcelAddMaximumLoginCountField(builder, maximumLoginCountField):
-    builder.PrependInt32Slot(12, maximumLoginCountField, 0)
+    builder.PrependInt64Slot(12, maximumLoginCountField, 0)
 
 def AddMaximumLoginCountField(builder, maximumLoginCountField):
     WelcomeCampaignSeasonExcelAddMaximumLoginCountField(builder, maximumLoginCountField)
 
 def WelcomeCampaignSeasonExcelAddAttendanceBookSizeField(builder, attendanceBookSizeField):
-    builder.PrependInt32Slot(13, attendanceBookSizeField, 0)
+    builder.PrependInt64Slot(13, attendanceBookSizeField, 0)
 
 def AddAttendanceBookSizeField(builder, attendanceBookSizeField):
     WelcomeCampaignSeasonExcelAddAttendanceBookSizeField(builder, attendanceBookSizeField)

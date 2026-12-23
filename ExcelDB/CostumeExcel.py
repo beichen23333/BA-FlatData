@@ -28,14 +28,14 @@ class CostumeExcel(object):
     def CostumeGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CostumeExcel
     def CostumeUniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CostumeExcel
@@ -98,7 +98,7 @@ class CostumeExcel(object):
     def CharacterSkillListGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CostumeExcel
@@ -292,7 +292,7 @@ class CostumeExcel(object):
     def CharacterVoiceGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(72))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CostumeExcel
@@ -309,13 +309,13 @@ def Start(builder):
     CostumeExcelStart(builder)
 
 def CostumeExcelAddCostumeGroupIdField(builder, costumeGroupIdField):
-    builder.PrependInt32Slot(0, costumeGroupIdField, 0)
+    builder.PrependInt64Slot(0, costumeGroupIdField, 0)
 
 def AddCostumeGroupIdField(builder, costumeGroupIdField):
     CostumeExcelAddCostumeGroupIdField(builder, costumeGroupIdField)
 
 def CostumeExcelAddCostumeUniqueIdField(builder, costumeUniqueIdField):
-    builder.PrependInt32Slot(1, costumeUniqueIdField, 0)
+    builder.PrependInt64Slot(1, costumeUniqueIdField, 0)
 
 def AddCostumeUniqueIdField(builder, costumeUniqueIdField):
     CostumeExcelAddCostumeUniqueIdField(builder, costumeUniqueIdField)
@@ -369,7 +369,7 @@ def AddRarityField(builder, rarityField):
     CostumeExcelAddRarityField(builder, rarityField)
 
 def CostumeExcelAddCharacterSkillListGroupIdField(builder, characterSkillListGroupIdField):
-    builder.PrependInt32Slot(10, characterSkillListGroupIdField, 0)
+    builder.PrependInt64Slot(10, characterSkillListGroupIdField, 0)
 
 def AddCharacterSkillListGroupIdField(builder, characterSkillListGroupIdField):
     CostumeExcelAddCharacterSkillListGroupIdField(builder, characterSkillListGroupIdField)
@@ -525,7 +525,7 @@ def AddAnimationValidatorField(builder, animationValidatorField):
     CostumeExcelAddAnimationValidatorField(builder, animationValidatorField)
 
 def CostumeExcelAddCharacterVoiceGroupIdField(builder, characterVoiceGroupIdField):
-    builder.PrependInt32Slot(34, characterVoiceGroupIdField, 0)
+    builder.PrependInt64Slot(34, characterVoiceGroupIdField, 0)
 
 def AddCharacterVoiceGroupIdField(builder, characterVoiceGroupIdField):
     CostumeExcelAddCharacterVoiceGroupIdField(builder, characterVoiceGroupIdField)

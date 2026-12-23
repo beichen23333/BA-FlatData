@@ -28,7 +28,7 @@ class InteractiveWorldRaidSkillDescriptionListExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidSkillDescriptionListExcel
@@ -63,14 +63,14 @@ class InteractiveWorldRaidSkillDescriptionListExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # InteractiveWorldRaidSkillDescriptionListExcel
     def GlobalSkillRemoveConditionFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # InteractiveWorldRaidSkillDescriptionListExcel
@@ -220,7 +220,7 @@ def Start(builder):
     InteractiveWorldRaidSkillDescriptionListExcelStart(builder)
 
 def InteractiveWorldRaidSkillDescriptionListExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     InteractiveWorldRaidSkillDescriptionListExcelAddIdField(builder, idField)
@@ -250,7 +250,7 @@ def AddGlobalSkillRemoveConditionField(builder, globalSkillRemoveConditionField)
     InteractiveWorldRaidSkillDescriptionListExcelAddGlobalSkillRemoveConditionField(builder, globalSkillRemoveConditionField)
 
 def InteractiveWorldRaidSkillDescriptionListExcelStartGlobalSkillRemoveConditionFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartGlobalSkillRemoveConditionFieldVector(builder, numElems: int) -> int:
     return InteractiveWorldRaidSkillDescriptionListExcelStartGlobalSkillRemoveConditionFieldVector(builder, numElems)

@@ -28,21 +28,21 @@ class TacticalSupportSystemExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticalSupportSystemExcel
     def SummonedTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticalSupportSystemExcel
     def DefaultPersonalityIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticalSupportSystemExcel
@@ -70,7 +70,7 @@ class TacticalSupportSystemExcel(object):
     def ObstacleCoverRangeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticalSupportSystemExcel
@@ -84,14 +84,14 @@ class TacticalSupportSystemExcel(object):
     def CrashObstacleOBBWidthField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticalSupportSystemExcel
     def CrashObstacleOBBHeightField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticalSupportSystemExcel
@@ -133,14 +133,14 @@ class TacticalSupportSystemExcel(object):
     def InteractionCharField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticalSupportSystemExcel
     def CharacterInteractionStartDelayField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticalSupportSystemExcel
@@ -161,7 +161,7 @@ class TacticalSupportSystemExcel(object):
     def SummonerCharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(42))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticalSupportSystemExcel
@@ -175,7 +175,7 @@ class TacticalSupportSystemExcel(object):
     def TSAInteractionAddDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(46))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticalSupportSystemExcel
@@ -220,19 +220,19 @@ def Start(builder):
     TacticalSupportSystemExcelStart(builder)
 
 def TacticalSupportSystemExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     TacticalSupportSystemExcelAddIdField(builder, idField)
 
 def TacticalSupportSystemExcelAddSummonedTimeField(builder, summonedTimeField):
-    builder.PrependInt32Slot(1, summonedTimeField, 0)
+    builder.PrependInt64Slot(1, summonedTimeField, 0)
 
 def AddSummonedTimeField(builder, summonedTimeField):
     TacticalSupportSystemExcelAddSummonedTimeField(builder, summonedTimeField)
 
 def TacticalSupportSystemExcelAddDefaultPersonalityIdField(builder, defaultPersonalityIdField):
-    builder.PrependInt32Slot(2, defaultPersonalityIdField, 0)
+    builder.PrependInt64Slot(2, defaultPersonalityIdField, 0)
 
 def AddDefaultPersonalityIdField(builder, defaultPersonalityIdField):
     TacticalSupportSystemExcelAddDefaultPersonalityIdField(builder, defaultPersonalityIdField)
@@ -256,7 +256,7 @@ def AddObstacleUniqueNameField(builder, obstacleUniqueNameField):
     TacticalSupportSystemExcelAddObstacleUniqueNameField(builder, obstacleUniqueNameField)
 
 def TacticalSupportSystemExcelAddObstacleCoverRangeField(builder, obstacleCoverRangeField):
-    builder.PrependInt32Slot(6, obstacleCoverRangeField, 0)
+    builder.PrependInt64Slot(6, obstacleCoverRangeField, 0)
 
 def AddObstacleCoverRangeField(builder, obstacleCoverRangeField):
     TacticalSupportSystemExcelAddObstacleCoverRangeField(builder, obstacleCoverRangeField)
@@ -268,13 +268,13 @@ def AddSummonSkilllGroupIdField(builder, summonSkilllGroupIdField):
     TacticalSupportSystemExcelAddSummonSkilllGroupIdField(builder, summonSkilllGroupIdField)
 
 def TacticalSupportSystemExcelAddCrashObstacleOBBWidthField(builder, crashObstacleOBBWidthField):
-    builder.PrependInt32Slot(8, crashObstacleOBBWidthField, 0)
+    builder.PrependInt64Slot(8, crashObstacleOBBWidthField, 0)
 
 def AddCrashObstacleOBBWidthField(builder, crashObstacleOBBWidthField):
     TacticalSupportSystemExcelAddCrashObstacleOBBWidthField(builder, crashObstacleOBBWidthField)
 
 def TacticalSupportSystemExcelAddCrashObstacleOBBHeightField(builder, crashObstacleOBBHeightField):
-    builder.PrependInt32Slot(9, crashObstacleOBBHeightField, 0)
+    builder.PrependInt64Slot(9, crashObstacleOBBHeightField, 0)
 
 def AddCrashObstacleOBBHeightField(builder, crashObstacleOBBHeightField):
     TacticalSupportSystemExcelAddCrashObstacleOBBHeightField(builder, crashObstacleOBBHeightField)
@@ -310,13 +310,13 @@ def AddInventoryOffsetZField(builder, inventoryOffsetZField):
     TacticalSupportSystemExcelAddInventoryOffsetZField(builder, inventoryOffsetZField)
 
 def TacticalSupportSystemExcelAddInteractionCharField(builder, interactionCharField):
-    builder.PrependInt32Slot(15, interactionCharField, 0)
+    builder.PrependInt64Slot(15, interactionCharField, 0)
 
 def AddInteractionCharField(builder, interactionCharField):
     TacticalSupportSystemExcelAddInteractionCharField(builder, interactionCharField)
 
 def TacticalSupportSystemExcelAddCharacterInteractionStartDelayField(builder, characterInteractionStartDelayField):
-    builder.PrependInt32Slot(16, characterInteractionStartDelayField, 0)
+    builder.PrependInt64Slot(16, characterInteractionStartDelayField, 0)
 
 def AddCharacterInteractionStartDelayField(builder, characterInteractionStartDelayField):
     TacticalSupportSystemExcelAddCharacterInteractionStartDelayField(builder, characterInteractionStartDelayField)
@@ -334,7 +334,7 @@ def AddGetOnEndEffectPathField(builder, getOnEndEffectPathField):
     TacticalSupportSystemExcelAddGetOnEndEffectPathField(builder, getOnEndEffectPathField)
 
 def TacticalSupportSystemExcelAddSummonerCharacterIdField(builder, summonerCharacterIdField):
-    builder.PrependInt32Slot(19, summonerCharacterIdField, 0)
+    builder.PrependInt64Slot(19, summonerCharacterIdField, 0)
 
 def AddSummonerCharacterIdField(builder, summonerCharacterIdField):
     TacticalSupportSystemExcelAddSummonerCharacterIdField(builder, summonerCharacterIdField)
@@ -346,7 +346,7 @@ def AddInteractionFrameField(builder, interactionFrameField):
     TacticalSupportSystemExcelAddInteractionFrameField(builder, interactionFrameField)
 
 def TacticalSupportSystemExcelAddTSAInteractionAddDurationField(builder, tSAInteractionAddDurationField):
-    builder.PrependInt32Slot(21, tSAInteractionAddDurationField, 0)
+    builder.PrependInt64Slot(21, tSAInteractionAddDurationField, 0)
 
 def AddTSAInteractionAddDurationField(builder, tSAInteractionAddDurationField):
     TacticalSupportSystemExcelAddTSAInteractionAddDurationField(builder, tSAInteractionAddDurationField)

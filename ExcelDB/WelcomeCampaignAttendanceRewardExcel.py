@@ -28,14 +28,14 @@ class WelcomeCampaignAttendanceRewardExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WelcomeCampaignAttendanceRewardExcel
     def SeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WelcomeCampaignAttendanceRewardExcel
@@ -49,7 +49,7 @@ class WelcomeCampaignAttendanceRewardExcel(object):
     def DayField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WelcomeCampaignAttendanceRewardExcel
@@ -63,14 +63,14 @@ class WelcomeCampaignAttendanceRewardExcel(object):
     def RewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WelcomeCampaignAttendanceRewardExcel
     def RewardAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def WelcomeCampaignAttendanceRewardExcelStart(builder):
@@ -80,13 +80,13 @@ def Start(builder):
     WelcomeCampaignAttendanceRewardExcelStart(builder)
 
 def WelcomeCampaignAttendanceRewardExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     WelcomeCampaignAttendanceRewardExcelAddIdField(builder, idField)
 
 def WelcomeCampaignAttendanceRewardExcelAddSeasonIdField(builder, seasonIdField):
-    builder.PrependInt32Slot(1, seasonIdField, 0)
+    builder.PrependInt64Slot(1, seasonIdField, 0)
 
 def AddSeasonIdField(builder, seasonIdField):
     WelcomeCampaignAttendanceRewardExcelAddSeasonIdField(builder, seasonIdField)
@@ -98,7 +98,7 @@ def AddCountCheckTypeField(builder, countCheckTypeField):
     WelcomeCampaignAttendanceRewardExcelAddCountCheckTypeField(builder, countCheckTypeField)
 
 def WelcomeCampaignAttendanceRewardExcelAddDayField(builder, dayField):
-    builder.PrependInt32Slot(3, dayField, 0)
+    builder.PrependInt64Slot(3, dayField, 0)
 
 def AddDayField(builder, dayField):
     WelcomeCampaignAttendanceRewardExcelAddDayField(builder, dayField)
@@ -110,13 +110,13 @@ def AddRewardParcelTypeField(builder, rewardParcelTypeField):
     WelcomeCampaignAttendanceRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
 
 def WelcomeCampaignAttendanceRewardExcelAddRewardIdField(builder, rewardIdField):
-    builder.PrependInt32Slot(5, rewardIdField, 0)
+    builder.PrependInt64Slot(5, rewardIdField, 0)
 
 def AddRewardIdField(builder, rewardIdField):
     WelcomeCampaignAttendanceRewardExcelAddRewardIdField(builder, rewardIdField)
 
 def WelcomeCampaignAttendanceRewardExcelAddRewardAmountField(builder, rewardAmountField):
-    builder.PrependInt32Slot(6, rewardAmountField, 0)
+    builder.PrependInt64Slot(6, rewardAmountField, 0)
 
 def AddRewardAmountField(builder, rewardAmountField):
     WelcomeCampaignAttendanceRewardExcelAddRewardAmountField(builder, rewardAmountField)

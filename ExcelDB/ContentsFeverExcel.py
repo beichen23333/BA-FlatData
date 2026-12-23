@@ -42,21 +42,21 @@ class ContentsFeverExcel(object):
     def SkillCostFeverField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ContentsFeverExcel
     def FeverStartTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ContentsFeverExcel
     def FeverDurationTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def ContentsFeverExcelStart(builder):
@@ -78,19 +78,19 @@ def AddSkillFeverCheckConditionField(builder, skillFeverCheckConditionField):
     ContentsFeverExcelAddSkillFeverCheckConditionField(builder, skillFeverCheckConditionField)
 
 def ContentsFeverExcelAddSkillCostFeverField(builder, skillCostFeverField):
-    builder.PrependInt32Slot(2, skillCostFeverField, 0)
+    builder.PrependInt64Slot(2, skillCostFeverField, 0)
 
 def AddSkillCostFeverField(builder, skillCostFeverField):
     ContentsFeverExcelAddSkillCostFeverField(builder, skillCostFeverField)
 
 def ContentsFeverExcelAddFeverStartTimeField(builder, feverStartTimeField):
-    builder.PrependInt32Slot(3, feverStartTimeField, 0)
+    builder.PrependInt64Slot(3, feverStartTimeField, 0)
 
 def AddFeverStartTimeField(builder, feverStartTimeField):
     ContentsFeverExcelAddFeverStartTimeField(builder, feverStartTimeField)
 
 def ContentsFeverExcelAddFeverDurationTimeField(builder, feverDurationTimeField):
-    builder.PrependInt32Slot(4, feverDurationTimeField, 0)
+    builder.PrependInt64Slot(4, feverDurationTimeField, 0)
 
 def AddFeverDurationTimeField(builder, feverDurationTimeField):
     ContentsFeverExcelAddFeverDurationTimeField(builder, feverDurationTimeField)

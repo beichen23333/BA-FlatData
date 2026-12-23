@@ -28,7 +28,7 @@ class MinigameCCGOpenDialogExcel(object):
     def DialogIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameCCGOpenDialogExcel
@@ -42,7 +42,7 @@ class MinigameCCGOpenDialogExcel(object):
     def ConditionCardField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameCCGOpenDialogExcel
@@ -56,7 +56,7 @@ class MinigameCCGOpenDialogExcel(object):
     def DurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameCCGOpenDialogExcel
@@ -73,7 +73,7 @@ def Start(builder):
     MinigameCCGOpenDialogExcelStart(builder)
 
 def MinigameCCGOpenDialogExcelAddDialogIdField(builder, dialogIdField):
-    builder.PrependInt32Slot(0, dialogIdField, 0)
+    builder.PrependInt64Slot(0, dialogIdField, 0)
 
 def AddDialogIdField(builder, dialogIdField):
     MinigameCCGOpenDialogExcelAddDialogIdField(builder, dialogIdField)
@@ -85,7 +85,7 @@ def AddPlayOrderField(builder, playOrderField):
     MinigameCCGOpenDialogExcelAddPlayOrderField(builder, playOrderField)
 
 def MinigameCCGOpenDialogExcelAddConditionCardField(builder, conditionCardField):
-    builder.PrependInt32Slot(2, conditionCardField, 0)
+    builder.PrependInt64Slot(2, conditionCardField, 0)
 
 def AddConditionCardField(builder, conditionCardField):
     MinigameCCGOpenDialogExcelAddConditionCardField(builder, conditionCardField)
@@ -97,7 +97,7 @@ def AddDialogField(builder, dialogField):
     MinigameCCGOpenDialogExcelAddDialogField(builder, dialogField)
 
 def MinigameCCGOpenDialogExcelAddDurationField(builder, durationField):
-    builder.PrependInt32Slot(4, durationField, 0)
+    builder.PrependInt64Slot(4, durationField, 0)
 
 def AddDurationField(builder, durationField):
     MinigameCCGOpenDialogExcelAddDurationField(builder, durationField)

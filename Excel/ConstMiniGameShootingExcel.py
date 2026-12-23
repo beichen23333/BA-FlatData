@@ -28,7 +28,7 @@ class ConstMiniGameShootingExcel(object):
     def NormalStageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstMiniGameShootingExcel
@@ -42,7 +42,7 @@ class ConstMiniGameShootingExcel(object):
     def HardStageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstMiniGameShootingExcel
@@ -56,7 +56,7 @@ class ConstMiniGameShootingExcel(object):
     def FreeStageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstMiniGameShootingExcel
@@ -71,14 +71,14 @@ class ConstMiniGameShootingExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ConstMiniGameShootingExcel
     def PlayerCharacterIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ConstMiniGameShootingExcel
@@ -97,7 +97,7 @@ class ConstMiniGameShootingExcel(object):
     def HiddenPlayerCharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstMiniGameShootingExcel
@@ -135,7 +135,7 @@ def Start(builder):
     ConstMiniGameShootingExcelStart(builder)
 
 def ConstMiniGameShootingExcelAddNormalStageIdField(builder, normalStageIdField):
-    builder.PrependInt32Slot(0, normalStageIdField, 0)
+    builder.PrependInt64Slot(0, normalStageIdField, 0)
 
 def AddNormalStageIdField(builder, normalStageIdField):
     ConstMiniGameShootingExcelAddNormalStageIdField(builder, normalStageIdField)
@@ -147,7 +147,7 @@ def AddNormalSectionCountField(builder, normalSectionCountField):
     ConstMiniGameShootingExcelAddNormalSectionCountField(builder, normalSectionCountField)
 
 def ConstMiniGameShootingExcelAddHardStageIdField(builder, hardStageIdField):
-    builder.PrependInt32Slot(2, hardStageIdField, 0)
+    builder.PrependInt64Slot(2, hardStageIdField, 0)
 
 def AddHardStageIdField(builder, hardStageIdField):
     ConstMiniGameShootingExcelAddHardStageIdField(builder, hardStageIdField)
@@ -159,7 +159,7 @@ def AddHardSectionCountField(builder, hardSectionCountField):
     ConstMiniGameShootingExcelAddHardSectionCountField(builder, hardSectionCountField)
 
 def ConstMiniGameShootingExcelAddFreeStageIdField(builder, freeStageIdField):
-    builder.PrependInt32Slot(4, freeStageIdField, 0)
+    builder.PrependInt64Slot(4, freeStageIdField, 0)
 
 def AddFreeStageIdField(builder, freeStageIdField):
     ConstMiniGameShootingExcelAddFreeStageIdField(builder, freeStageIdField)
@@ -177,13 +177,13 @@ def AddPlayerCharacterIdField(builder, playerCharacterIdField):
     ConstMiniGameShootingExcelAddPlayerCharacterIdField(builder, playerCharacterIdField)
 
 def ConstMiniGameShootingExcelStartPlayerCharacterIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartPlayerCharacterIdFieldVector(builder, numElems: int) -> int:
     return ConstMiniGameShootingExcelStartPlayerCharacterIdFieldVector(builder, numElems)
 
 def ConstMiniGameShootingExcelAddHiddenPlayerCharacterIdField(builder, hiddenPlayerCharacterIdField):
-    builder.PrependInt32Slot(7, hiddenPlayerCharacterIdField, 0)
+    builder.PrependInt64Slot(7, hiddenPlayerCharacterIdField, 0)
 
 def AddHiddenPlayerCharacterIdField(builder, hiddenPlayerCharacterIdField):
     ConstMiniGameShootingExcelAddHiddenPlayerCharacterIdField(builder, hiddenPlayerCharacterIdField)

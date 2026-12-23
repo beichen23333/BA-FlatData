@@ -28,7 +28,7 @@ class MinigameJankenCharacterExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenCharacterExcel
@@ -42,7 +42,7 @@ class MinigameJankenCharacterExcel(object):
     def DisplayOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenCharacterExcel
@@ -105,28 +105,28 @@ class MinigameJankenCharacterExcel(object):
     def AttackPowerField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenCharacterExcel
     def HitPointField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenCharacterExcel
     def BlockPowerField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenCharacterExcel
     def JankenSkillField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenCharacterExcel
@@ -147,7 +147,7 @@ class MinigameJankenCharacterExcel(object):
     def ATGGaugeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenCharacterExcel
@@ -168,7 +168,7 @@ class MinigameJankenCharacterExcel(object):
     def ATGLogicEffectField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenCharacterExcel
@@ -182,7 +182,7 @@ class MinigameJankenCharacterExcel(object):
     def AiProfileField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def MinigameJankenCharacterExcelStart(builder):
@@ -192,7 +192,7 @@ def Start(builder):
     MinigameJankenCharacterExcelStart(builder)
 
 def MinigameJankenCharacterExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     MinigameJankenCharacterExcelAddIdField(builder, idField)
@@ -204,7 +204,7 @@ def AddIsPlayableField(builder, isPlayableField):
     MinigameJankenCharacterExcelAddIsPlayableField(builder, isPlayableField)
 
 def MinigameJankenCharacterExcelAddDisplayOrderField(builder, displayOrderField):
-    builder.PrependInt32Slot(2, displayOrderField, 0)
+    builder.PrependInt64Slot(2, displayOrderField, 0)
 
 def AddDisplayOrderField(builder, displayOrderField):
     MinigameJankenCharacterExcelAddDisplayOrderField(builder, displayOrderField)
@@ -258,25 +258,25 @@ def AddCharacterNameLocalizeIdField(builder, characterNameLocalizeIdField):
     MinigameJankenCharacterExcelAddCharacterNameLocalizeIdField(builder, characterNameLocalizeIdField)
 
 def MinigameJankenCharacterExcelAddAttackPowerField(builder, attackPowerField):
-    builder.PrependInt32Slot(11, attackPowerField, 0)
+    builder.PrependInt64Slot(11, attackPowerField, 0)
 
 def AddAttackPowerField(builder, attackPowerField):
     MinigameJankenCharacterExcelAddAttackPowerField(builder, attackPowerField)
 
 def MinigameJankenCharacterExcelAddHitPointField(builder, hitPointField):
-    builder.PrependInt32Slot(12, hitPointField, 0)
+    builder.PrependInt64Slot(12, hitPointField, 0)
 
 def AddHitPointField(builder, hitPointField):
     MinigameJankenCharacterExcelAddHitPointField(builder, hitPointField)
 
 def MinigameJankenCharacterExcelAddBlockPowerField(builder, blockPowerField):
-    builder.PrependInt32Slot(13, blockPowerField, 0)
+    builder.PrependInt64Slot(13, blockPowerField, 0)
 
 def AddBlockPowerField(builder, blockPowerField):
     MinigameJankenCharacterExcelAddBlockPowerField(builder, blockPowerField)
 
 def MinigameJankenCharacterExcelAddJankenSkillField(builder, jankenSkillField):
-    builder.PrependInt32Slot(14, jankenSkillField, 0)
+    builder.PrependInt64Slot(14, jankenSkillField, 0)
 
 def AddJankenSkillField(builder, jankenSkillField):
     MinigameJankenCharacterExcelAddJankenSkillField(builder, jankenSkillField)
@@ -294,7 +294,7 @@ def AddIsBossUnitField(builder, isBossUnitField):
     MinigameJankenCharacterExcelAddIsBossUnitField(builder, isBossUnitField)
 
 def MinigameJankenCharacterExcelAddATGGaugeField(builder, aTGGaugeField):
-    builder.PrependInt32Slot(17, aTGGaugeField, 0)
+    builder.PrependInt64Slot(17, aTGGaugeField, 0)
 
 def AddATGGaugeField(builder, aTGGaugeField):
     MinigameJankenCharacterExcelAddATGGaugeField(builder, aTGGaugeField)
@@ -312,7 +312,7 @@ def AddATGDmgHitField(builder, aTGDmgHitField):
     MinigameJankenCharacterExcelAddATGDmgHitField(builder, aTGDmgHitField)
 
 def MinigameJankenCharacterExcelAddATGLogicEffectField(builder, aTGLogicEffectField):
-    builder.PrependInt32Slot(20, aTGLogicEffectField, 0)
+    builder.PrependInt64Slot(20, aTGLogicEffectField, 0)
 
 def AddATGLogicEffectField(builder, aTGLogicEffectField):
     MinigameJankenCharacterExcelAddATGLogicEffectField(builder, aTGLogicEffectField)
@@ -324,7 +324,7 @@ def AddModelPrefabNameField(builder, modelPrefabNameField):
     MinigameJankenCharacterExcelAddModelPrefabNameField(builder, modelPrefabNameField)
 
 def MinigameJankenCharacterExcelAddAiProfileField(builder, aiProfileField):
-    builder.PrependInt32Slot(22, aiProfileField, 0)
+    builder.PrependInt64Slot(22, aiProfileField, 0)
 
 def AddAiProfileField(builder, aiProfileField):
     MinigameJankenCharacterExcelAddAiProfileField(builder, aiProfileField)

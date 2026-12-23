@@ -28,21 +28,21 @@ class FieldDateExcel(object):
     def SeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldDateExcel
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldDateExcel
     def OpenDateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldDateExcel
@@ -56,7 +56,7 @@ class FieldDateExcel(object):
     def EntrySceneIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldDateExcel
@@ -70,7 +70,7 @@ class FieldDateExcel(object):
     def StartConditionIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldDateExcel
@@ -84,7 +84,7 @@ class FieldDateExcel(object):
     def EndConditionIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldDateExcel
@@ -98,14 +98,14 @@ class FieldDateExcel(object):
     def EndReadyConditionIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldDateExcel
     def OpenConditionStageField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldDateExcel
@@ -143,19 +143,19 @@ def Start(builder):
     FieldDateExcelStart(builder)
 
 def FieldDateExcelAddSeasonIdField(builder, seasonIdField):
-    builder.PrependInt32Slot(0, seasonIdField, 0)
+    builder.PrependInt64Slot(0, seasonIdField, 0)
 
 def AddSeasonIdField(builder, seasonIdField):
     FieldDateExcelAddSeasonIdField(builder, seasonIdField)
 
 def FieldDateExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(1, uniqueIdField, 0)
+    builder.PrependInt64Slot(1, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     FieldDateExcelAddUniqueIdField(builder, uniqueIdField)
 
 def FieldDateExcelAddOpenDateField(builder, openDateField):
-    builder.PrependInt32Slot(2, openDateField, 0)
+    builder.PrependInt64Slot(2, openDateField, 0)
 
 def AddOpenDateField(builder, openDateField):
     FieldDateExcelAddOpenDateField(builder, openDateField)
@@ -167,7 +167,7 @@ def AddDateLocalizeKeyField(builder, dateLocalizeKeyField):
     FieldDateExcelAddDateLocalizeKeyField(builder, dateLocalizeKeyField)
 
 def FieldDateExcelAddEntrySceneIdField(builder, entrySceneIdField):
-    builder.PrependInt32Slot(4, entrySceneIdField, 0)
+    builder.PrependInt64Slot(4, entrySceneIdField, 0)
 
 def AddEntrySceneIdField(builder, entrySceneIdField):
     FieldDateExcelAddEntrySceneIdField(builder, entrySceneIdField)
@@ -179,7 +179,7 @@ def AddStartConditionTypeField(builder, startConditionTypeField):
     FieldDateExcelAddStartConditionTypeField(builder, startConditionTypeField)
 
 def FieldDateExcelAddStartConditionIdField(builder, startConditionIdField):
-    builder.PrependInt32Slot(6, startConditionIdField, 0)
+    builder.PrependInt64Slot(6, startConditionIdField, 0)
 
 def AddStartConditionIdField(builder, startConditionIdField):
     FieldDateExcelAddStartConditionIdField(builder, startConditionIdField)
@@ -191,7 +191,7 @@ def AddEndConditionTypeField(builder, endConditionTypeField):
     FieldDateExcelAddEndConditionTypeField(builder, endConditionTypeField)
 
 def FieldDateExcelAddEndConditionIdField(builder, endConditionIdField):
-    builder.PrependInt32Slot(8, endConditionIdField, 0)
+    builder.PrependInt64Slot(8, endConditionIdField, 0)
 
 def AddEndConditionIdField(builder, endConditionIdField):
     FieldDateExcelAddEndConditionIdField(builder, endConditionIdField)
@@ -203,13 +203,13 @@ def AddEndReadyConditionTypeField(builder, endReadyConditionTypeField):
     FieldDateExcelAddEndReadyConditionTypeField(builder, endReadyConditionTypeField)
 
 def FieldDateExcelAddEndReadyConditionIdField(builder, endReadyConditionIdField):
-    builder.PrependInt32Slot(10, endReadyConditionIdField, 0)
+    builder.PrependInt64Slot(10, endReadyConditionIdField, 0)
 
 def AddEndReadyConditionIdField(builder, endReadyConditionIdField):
     FieldDateExcelAddEndReadyConditionIdField(builder, endReadyConditionIdField)
 
 def FieldDateExcelAddOpenConditionStageField(builder, openConditionStageField):
-    builder.PrependInt32Slot(11, openConditionStageField, 0)
+    builder.PrependInt64Slot(11, openConditionStageField, 0)
 
 def AddOpenConditionStageField(builder, openConditionStageField):
     FieldDateExcelAddOpenConditionStageField(builder, openConditionStageField)

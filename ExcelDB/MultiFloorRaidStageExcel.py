@@ -28,7 +28,7 @@ class MultiFloorRaidStageExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MultiFloorRaidStageExcel
@@ -56,7 +56,7 @@ class MultiFloorRaidStageExcel(object):
     def StageOpenConditionField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MultiFloorRaidStageExcel
@@ -70,7 +70,7 @@ class MultiFloorRaidStageExcel(object):
     def FloorListSectionOpenConditionField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MultiFloorRaidStageExcel
@@ -119,7 +119,7 @@ class MultiFloorRaidStageExcel(object):
     def RaidCharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MultiFloorRaidStageExcel
@@ -127,14 +127,14 @@ class MultiFloorRaidStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MultiFloorRaidStageExcel
     def BossCharacterIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MultiFloorRaidStageExcel
@@ -154,14 +154,14 @@ class MultiFloorRaidStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MultiFloorRaidStageExcel
     def StatChangeIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MultiFloorRaidStageExcel
@@ -180,28 +180,28 @@ class MultiFloorRaidStageExcel(object):
     def BattleDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MultiFloorRaidStageExcel
     def GroundIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MultiFloorRaidStageExcel
     def RecommendLevelField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MultiFloorRaidStageExcel
     def RewardGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(42))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MultiFloorRaidStageExcel
@@ -299,7 +299,7 @@ def Start(builder):
     MultiFloorRaidStageExcelStart(builder)
 
 def MultiFloorRaidStageExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     MultiFloorRaidStageExcelAddIdField(builder, idField)
@@ -323,7 +323,7 @@ def AddAssistSlotField(builder, assistSlotField):
     MultiFloorRaidStageExcelAddAssistSlotField(builder, assistSlotField)
 
 def MultiFloorRaidStageExcelAddStageOpenConditionField(builder, stageOpenConditionField):
-    builder.PrependInt32Slot(4, stageOpenConditionField, 0)
+    builder.PrependInt64Slot(4, stageOpenConditionField, 0)
 
 def AddStageOpenConditionField(builder, stageOpenConditionField):
     MultiFloorRaidStageExcelAddStageOpenConditionField(builder, stageOpenConditionField)
@@ -335,7 +335,7 @@ def AddFloorListSectionField(builder, floorListSectionField):
     MultiFloorRaidStageExcelAddFloorListSectionField(builder, floorListSectionField)
 
 def MultiFloorRaidStageExcelAddFloorListSectionOpenConditionField(builder, floorListSectionOpenConditionField):
-    builder.PrependInt32Slot(6, floorListSectionOpenConditionField, 0)
+    builder.PrependInt64Slot(6, floorListSectionOpenConditionField, 0)
 
 def AddFloorListSectionOpenConditionField(builder, floorListSectionOpenConditionField):
     MultiFloorRaidStageExcelAddFloorListSectionOpenConditionField(builder, floorListSectionOpenConditionField)
@@ -377,7 +377,7 @@ def AddFloorImgPathField(builder, floorImgPathField):
     MultiFloorRaidStageExcelAddFloorImgPathField(builder, floorImgPathField)
 
 def MultiFloorRaidStageExcelAddRaidCharacterIdField(builder, raidCharacterIdField):
-    builder.PrependInt32Slot(13, raidCharacterIdField, 0)
+    builder.PrependInt64Slot(13, raidCharacterIdField, 0)
 
 def AddRaidCharacterIdField(builder, raidCharacterIdField):
     MultiFloorRaidStageExcelAddRaidCharacterIdField(builder, raidCharacterIdField)
@@ -389,7 +389,7 @@ def AddBossCharacterIdField(builder, bossCharacterIdField):
     MultiFloorRaidStageExcelAddBossCharacterIdField(builder, bossCharacterIdField)
 
 def MultiFloorRaidStageExcelStartBossCharacterIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartBossCharacterIdFieldVector(builder, numElems: int) -> int:
     return MultiFloorRaidStageExcelStartBossCharacterIdFieldVector(builder, numElems)
@@ -401,31 +401,31 @@ def AddStatChangeIdField(builder, statChangeIdField):
     MultiFloorRaidStageExcelAddStatChangeIdField(builder, statChangeIdField)
 
 def MultiFloorRaidStageExcelStartStatChangeIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartStatChangeIdFieldVector(builder, numElems: int) -> int:
     return MultiFloorRaidStageExcelStartStatChangeIdFieldVector(builder, numElems)
 
 def MultiFloorRaidStageExcelAddBattleDurationField(builder, battleDurationField):
-    builder.PrependInt32Slot(16, battleDurationField, 0)
+    builder.PrependInt64Slot(16, battleDurationField, 0)
 
 def AddBattleDurationField(builder, battleDurationField):
     MultiFloorRaidStageExcelAddBattleDurationField(builder, battleDurationField)
 
 def MultiFloorRaidStageExcelAddGroundIdField(builder, groundIdField):
-    builder.PrependInt32Slot(17, groundIdField, 0)
+    builder.PrependInt64Slot(17, groundIdField, 0)
 
 def AddGroundIdField(builder, groundIdField):
     MultiFloorRaidStageExcelAddGroundIdField(builder, groundIdField)
 
 def MultiFloorRaidStageExcelAddRecommendLevelField(builder, recommendLevelField):
-    builder.PrependInt32Slot(18, recommendLevelField, 0)
+    builder.PrependInt64Slot(18, recommendLevelField, 0)
 
 def AddRecommendLevelField(builder, recommendLevelField):
     MultiFloorRaidStageExcelAddRecommendLevelField(builder, recommendLevelField)
 
 def MultiFloorRaidStageExcelAddRewardGroupIdField(builder, rewardGroupIdField):
-    builder.PrependInt32Slot(19, rewardGroupIdField, 0)
+    builder.PrependInt64Slot(19, rewardGroupIdField, 0)
 
 def AddRewardGroupIdField(builder, rewardGroupIdField):
     MultiFloorRaidStageExcelAddRewardGroupIdField(builder, rewardGroupIdField)

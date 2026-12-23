@@ -28,7 +28,7 @@ class CharacterAIExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterAIExcel
@@ -56,35 +56,35 @@ class CharacterAIExcel(object):
     def DistanceReduceRatioObstaclePathField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterAIExcel
     def DistanceReduceObstaclePathField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterAIExcel
     def DistanceReduceRatioFormationPathField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterAIExcel
     def DistanceReduceFormationPathField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterAIExcel
     def MinimumPositionGapField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterAIExcel
@@ -115,7 +115,7 @@ def Start(builder):
     CharacterAIExcelStart(builder)
 
 def CharacterAIExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     CharacterAIExcelAddIdField(builder, idField)
@@ -139,31 +139,31 @@ def AddCheckCanUseAutoSkillField(builder, checkCanUseAutoSkillField):
     CharacterAIExcelAddCheckCanUseAutoSkillField(builder, checkCanUseAutoSkillField)
 
 def CharacterAIExcelAddDistanceReduceRatioObstaclePathField(builder, distanceReduceRatioObstaclePathField):
-    builder.PrependInt32Slot(4, distanceReduceRatioObstaclePathField, 0)
+    builder.PrependInt64Slot(4, distanceReduceRatioObstaclePathField, 0)
 
 def AddDistanceReduceRatioObstaclePathField(builder, distanceReduceRatioObstaclePathField):
     CharacterAIExcelAddDistanceReduceRatioObstaclePathField(builder, distanceReduceRatioObstaclePathField)
 
 def CharacterAIExcelAddDistanceReduceObstaclePathField(builder, distanceReduceObstaclePathField):
-    builder.PrependInt32Slot(5, distanceReduceObstaclePathField, 0)
+    builder.PrependInt64Slot(5, distanceReduceObstaclePathField, 0)
 
 def AddDistanceReduceObstaclePathField(builder, distanceReduceObstaclePathField):
     CharacterAIExcelAddDistanceReduceObstaclePathField(builder, distanceReduceObstaclePathField)
 
 def CharacterAIExcelAddDistanceReduceRatioFormationPathField(builder, distanceReduceRatioFormationPathField):
-    builder.PrependInt32Slot(6, distanceReduceRatioFormationPathField, 0)
+    builder.PrependInt64Slot(6, distanceReduceRatioFormationPathField, 0)
 
 def AddDistanceReduceRatioFormationPathField(builder, distanceReduceRatioFormationPathField):
     CharacterAIExcelAddDistanceReduceRatioFormationPathField(builder, distanceReduceRatioFormationPathField)
 
 def CharacterAIExcelAddDistanceReduceFormationPathField(builder, distanceReduceFormationPathField):
-    builder.PrependInt32Slot(7, distanceReduceFormationPathField, 0)
+    builder.PrependInt64Slot(7, distanceReduceFormationPathField, 0)
 
 def AddDistanceReduceFormationPathField(builder, distanceReduceFormationPathField):
     CharacterAIExcelAddDistanceReduceFormationPathField(builder, distanceReduceFormationPathField)
 
 def CharacterAIExcelAddMinimumPositionGapField(builder, minimumPositionGapField):
-    builder.PrependInt32Slot(8, minimumPositionGapField, 0)
+    builder.PrependInt64Slot(8, minimumPositionGapField, 0)
 
 def AddMinimumPositionGapField(builder, minimumPositionGapField):
     CharacterAIExcelAddMinimumPositionGapField(builder, minimumPositionGapField)

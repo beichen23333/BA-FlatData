@@ -28,14 +28,14 @@ class MinigameTBGThemaExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGThemaExcel
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGThemaExcel
@@ -138,7 +138,7 @@ class MinigameTBGThemaExcel(object):
     def ThemaLeaderIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGThemaExcel
@@ -152,7 +152,7 @@ class MinigameTBGThemaExcel(object):
     def InstantClearCostAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGThemaExcel
@@ -169,13 +169,13 @@ def Start(builder):
     MinigameTBGThemaExcelStart(builder)
 
 def MinigameTBGThemaExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MinigameTBGThemaExcelAddEventContentIdField(builder, eventContentIdField)
 
 def MinigameTBGThemaExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(1, uniqueIdField, 0)
+    builder.PrependInt64Slot(1, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     MinigameTBGThemaExcelAddUniqueIdField(builder, uniqueIdField)
@@ -247,7 +247,7 @@ def AddThemaPlayerPrefabField(builder, themaPlayerPrefabField):
     MinigameTBGThemaExcelAddThemaPlayerPrefabField(builder, themaPlayerPrefabField)
 
 def MinigameTBGThemaExcelAddThemaLeaderIdField(builder, themaLeaderIdField):
-    builder.PrependInt32Slot(11, themaLeaderIdField, 0)
+    builder.PrependInt64Slot(11, themaLeaderIdField, 0)
 
 def AddThemaLeaderIdField(builder, themaLeaderIdField):
     MinigameTBGThemaExcelAddThemaLeaderIdField(builder, themaLeaderIdField)
@@ -259,7 +259,7 @@ def AddThemaGoalLocalizeField(builder, themaGoalLocalizeField):
     MinigameTBGThemaExcelAddThemaGoalLocalizeField(builder, themaGoalLocalizeField)
 
 def MinigameTBGThemaExcelAddInstantClearCostAmountField(builder, instantClearCostAmountField):
-    builder.PrependInt32Slot(13, instantClearCostAmountField, 0)
+    builder.PrependInt64Slot(13, instantClearCostAmountField, 0)
 
 def AddInstantClearCostAmountField(builder, instantClearCostAmountField):
     MinigameTBGThemaExcelAddInstantClearCostAmountField(builder, instantClearCostAmountField)

@@ -28,21 +28,21 @@ class EventContentStageTotalRewardExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentStageTotalRewardExcel
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentStageTotalRewardExcel
     def RequiredEventItemAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentStageTotalRewardExcel
@@ -77,14 +77,14 @@ class EventContentStageTotalRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EventContentStageTotalRewardExcel
     def RewardParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EventContentStageTotalRewardExcel
@@ -104,14 +104,14 @@ class EventContentStageTotalRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EventContentStageTotalRewardExcel
     def RewardParcelAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EventContentStageTotalRewardExcel
@@ -133,19 +133,19 @@ def Start(builder):
     EventContentStageTotalRewardExcelStart(builder)
 
 def EventContentStageTotalRewardExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     EventContentStageTotalRewardExcelAddIdField(builder, idField)
 
 def EventContentStageTotalRewardExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(1, eventContentIdField, 0)
+    builder.PrependInt64Slot(1, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentStageTotalRewardExcelAddEventContentIdField(builder, eventContentIdField)
 
 def EventContentStageTotalRewardExcelAddRequiredEventItemAmountField(builder, requiredEventItemAmountField):
-    builder.PrependInt32Slot(2, requiredEventItemAmountField, 0)
+    builder.PrependInt64Slot(2, requiredEventItemAmountField, 0)
 
 def AddRequiredEventItemAmountField(builder, requiredEventItemAmountField):
     EventContentStageTotalRewardExcelAddRequiredEventItemAmountField(builder, requiredEventItemAmountField)
@@ -169,7 +169,7 @@ def AddRewardParcelIdField(builder, rewardParcelIdField):
     EventContentStageTotalRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def EventContentStageTotalRewardExcelStartRewardParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelIdFieldVector(builder, numElems: int) -> int:
     return EventContentStageTotalRewardExcelStartRewardParcelIdFieldVector(builder, numElems)
@@ -181,7 +181,7 @@ def AddRewardParcelAmountField(builder, rewardParcelAmountField):
     EventContentStageTotalRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)
 
 def EventContentStageTotalRewardExcelStartRewardParcelAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelAmountFieldVector(builder, numElems: int) -> int:
     return EventContentStageTotalRewardExcelStartRewardParcelAmountFieldVector(builder, numElems)

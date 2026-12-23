@@ -28,21 +28,21 @@ class MinigameRoadPuzzleMapExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameRoadPuzzleMapExcel
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameRoadPuzzleMapExcel
     def MapGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameRoadPuzzleMapExcel
@@ -63,117 +63,131 @@ class MinigameRoadPuzzleMapExcel(object):
     def BGMIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
+        return 0
+
+    # MinigameRoadPuzzleMapExcel
+    def SkillOpenRailCountField(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
+        return 0
+
+    # MinigameRoadPuzzleMapExcel
+    def SkillGroupIdField(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameRoadPuzzleMapExcel
     def AvailableRailTileField(self, j):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MinigameRoadPuzzleMapExcel
     def AvailableRailTileFieldAsNumpy(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MinigameRoadPuzzleMapExcel
     def AvailableRailTileFieldLength(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
             return self._tab.VectorLen(o)
         return 0
 
     # MinigameRoadPuzzleMapExcel
     def AvailableRailTileFieldIsNone(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         return o == 0
 
     # MinigameRoadPuzzleMapExcel
     def AvailableRailTileAmountField(self, j):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MinigameRoadPuzzleMapExcel
     def AvailableRailTileAmountFieldAsNumpy(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MinigameRoadPuzzleMapExcel
     def AvailableRailTileAmountFieldLength(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
             return self._tab.VectorLen(o)
         return 0
 
     # MinigameRoadPuzzleMapExcel
     def AvailableRailTileAmountFieldIsNone(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         return o == 0
 
     # MinigameRoadPuzzleMapExcel
     def OriginalTileCountField(self, j):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MinigameRoadPuzzleMapExcel
     def OriginalTileCountFieldAsNumpy(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MinigameRoadPuzzleMapExcel
     def OriginalTileCountFieldLength(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
             return self._tab.VectorLen(o)
         return 0
 
     # MinigameRoadPuzzleMapExcel
     def OriginalTileCountFieldIsNone(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         return o == 0
 
     # MinigameRoadPuzzleMapExcel
     def TrainSpeedField(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Float32Flags, o + self._tab.Pos)
         return 0.0
 
 def MinigameRoadPuzzleMapExcelStart(builder):
-    builder.StartObject(10)
+    builder.StartObject(12)
 
 def Start(builder):
     MinigameRoadPuzzleMapExcelStart(builder)
 
 def MinigameRoadPuzzleMapExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MinigameRoadPuzzleMapExcelAddEventContentIdField(builder, eventContentIdField)
 
 def MinigameRoadPuzzleMapExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(1, uniqueIdField, 0)
+    builder.PrependInt64Slot(1, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     MinigameRoadPuzzleMapExcelAddUniqueIdField(builder, uniqueIdField)
 
 def MinigameRoadPuzzleMapExcelAddMapGroupIdField(builder, mapGroupIdField):
-    builder.PrependInt32Slot(2, mapGroupIdField, 0)
+    builder.PrependInt64Slot(2, mapGroupIdField, 0)
 
 def AddMapGroupIdField(builder, mapGroupIdField):
     MinigameRoadPuzzleMapExcelAddMapGroupIdField(builder, mapGroupIdField)
@@ -191,49 +205,61 @@ def AddMapBGField(builder, mapBGField):
     MinigameRoadPuzzleMapExcelAddMapBGField(builder, mapBGField)
 
 def MinigameRoadPuzzleMapExcelAddBGMIdField(builder, bGMIdField):
-    builder.PrependInt32Slot(5, bGMIdField, 0)
+    builder.PrependInt64Slot(5, bGMIdField, 0)
 
 def AddBGMIdField(builder, bGMIdField):
     MinigameRoadPuzzleMapExcelAddBGMIdField(builder, bGMIdField)
 
+def MinigameRoadPuzzleMapExcelAddSkillOpenRailCountField(builder, skillOpenRailCountField):
+    builder.PrependInt64Slot(6, skillOpenRailCountField, 0)
+
+def AddSkillOpenRailCountField(builder, skillOpenRailCountField):
+    MinigameRoadPuzzleMapExcelAddSkillOpenRailCountField(builder, skillOpenRailCountField)
+
+def MinigameRoadPuzzleMapExcelAddSkillGroupIdField(builder, skillGroupIdField):
+    builder.PrependInt64Slot(7, skillGroupIdField, 0)
+
+def AddSkillGroupIdField(builder, skillGroupIdField):
+    MinigameRoadPuzzleMapExcelAddSkillGroupIdField(builder, skillGroupIdField)
+
 def MinigameRoadPuzzleMapExcelAddAvailableRailTileField(builder, availableRailTileField):
-    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(availableRailTileField), 0)
+    builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(availableRailTileField), 0)
 
 def AddAvailableRailTileField(builder, availableRailTileField):
     MinigameRoadPuzzleMapExcelAddAvailableRailTileField(builder, availableRailTileField)
 
 def MinigameRoadPuzzleMapExcelStartAvailableRailTileFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartAvailableRailTileFieldVector(builder, numElems: int) -> int:
     return MinigameRoadPuzzleMapExcelStartAvailableRailTileFieldVector(builder, numElems)
 
 def MinigameRoadPuzzleMapExcelAddAvailableRailTileAmountField(builder, availableRailTileAmountField):
-    builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(availableRailTileAmountField), 0)
+    builder.PrependUOffsetTRelativeSlot(9, flatbuffers.number_types.UOffsetTFlags.py_type(availableRailTileAmountField), 0)
 
 def AddAvailableRailTileAmountField(builder, availableRailTileAmountField):
     MinigameRoadPuzzleMapExcelAddAvailableRailTileAmountField(builder, availableRailTileAmountField)
 
 def MinigameRoadPuzzleMapExcelStartAvailableRailTileAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartAvailableRailTileAmountFieldVector(builder, numElems: int) -> int:
     return MinigameRoadPuzzleMapExcelStartAvailableRailTileAmountFieldVector(builder, numElems)
 
 def MinigameRoadPuzzleMapExcelAddOriginalTileCountField(builder, originalTileCountField):
-    builder.PrependUOffsetTRelativeSlot(8, flatbuffers.number_types.UOffsetTFlags.py_type(originalTileCountField), 0)
+    builder.PrependUOffsetTRelativeSlot(10, flatbuffers.number_types.UOffsetTFlags.py_type(originalTileCountField), 0)
 
 def AddOriginalTileCountField(builder, originalTileCountField):
     MinigameRoadPuzzleMapExcelAddOriginalTileCountField(builder, originalTileCountField)
 
 def MinigameRoadPuzzleMapExcelStartOriginalTileCountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartOriginalTileCountFieldVector(builder, numElems: int) -> int:
     return MinigameRoadPuzzleMapExcelStartOriginalTileCountFieldVector(builder, numElems)
 
 def MinigameRoadPuzzleMapExcelAddTrainSpeedField(builder, trainSpeedField):
-    builder.PrependFloat32Slot(9, trainSpeedField, 0.0)
+    builder.PrependFloat32Slot(11, trainSpeedField, 0.0)
 
 def AddTrainSpeedField(builder, trainSpeedField):
     MinigameRoadPuzzleMapExcelAddTrainSpeedField(builder, trainSpeedField)

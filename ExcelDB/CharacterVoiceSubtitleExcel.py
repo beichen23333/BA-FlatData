@@ -35,14 +35,14 @@ class CharacterVoiceSubtitleExcel(object):
     def CharacterVoiceGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterVoiceSubtitleExcel
     def DurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterVoiceSubtitleExcel
@@ -79,13 +79,13 @@ def AddLocalizeCVGroupField(builder, localizeCVGroupField):
     CharacterVoiceSubtitleExcelAddLocalizeCVGroupField(builder, localizeCVGroupField)
 
 def CharacterVoiceSubtitleExcelAddCharacterVoiceGroupIdField(builder, characterVoiceGroupIdField):
-    builder.PrependInt32Slot(1, characterVoiceGroupIdField, 0)
+    builder.PrependInt64Slot(1, characterVoiceGroupIdField, 0)
 
 def AddCharacterVoiceGroupIdField(builder, characterVoiceGroupIdField):
     CharacterVoiceSubtitleExcelAddCharacterVoiceGroupIdField(builder, characterVoiceGroupIdField)
 
 def CharacterVoiceSubtitleExcelAddDurationField(builder, durationField):
-    builder.PrependInt32Slot(2, durationField, 0)
+    builder.PrependInt64Slot(2, durationField, 0)
 
 def AddDurationField(builder, durationField):
     CharacterVoiceSubtitleExcelAddDurationField(builder, durationField)

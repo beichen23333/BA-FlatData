@@ -28,7 +28,7 @@ class TacticalRelayStageExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticalRelayStageExcel
@@ -42,7 +42,7 @@ class TacticalRelayStageExcel(object):
     def SeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticalRelayStageExcel
@@ -97,7 +97,7 @@ class TacticalRelayStageExcel(object):
     def BattleDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticalRelayStageExcel
@@ -119,14 +119,14 @@ class TacticalRelayStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # TacticalRelayStageExcel
     def MinEquipmentTierForGuideFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # TacticalRelayStageExcel
@@ -146,14 +146,14 @@ class TacticalRelayStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # TacticalRelayStageExcel
     def MinSkillLevelForGuideFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # TacticalRelayStageExcel
@@ -172,14 +172,14 @@ class TacticalRelayStageExcel(object):
     def PrevStageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticalRelayStageExcel
     def GroundIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticalRelayStageExcel
@@ -214,7 +214,7 @@ class TacticalRelayStageExcel(object):
     def StageEnterCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticalRelayStageExcel
@@ -228,96 +228,68 @@ class TacticalRelayStageExcel(object):
     def TacticRewardExpField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticalRelayStageExcel
-    def StageRewardIdEgoField(self):
+    def StageRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(46))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticalRelayStageExcel
-    def StageRewardIdConsciousField(self):
+    def EchelonCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
     # TacticalRelayStageExcel
-    def StageRewardIdUnconsciousField(self):
+    def ApcSlotDefineIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(50))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
-        return 0
-
-    # TacticalRelayStageExcel
-    def StageRewardLocalizePrefabId01Field(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(52))
-        if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Uint32Flags, o + self._tab.Pos)
-        return 0
-
-    # TacticalRelayStageExcel
-    def StageRewardLocalizePrefabId02Field(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(54))
-        if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Uint32Flags, o + self._tab.Pos)
-        return 0
-
-    # TacticalRelayStageExcel
-    def StageRewardLocalizePrefabId03Field(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(56))
-        if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Uint32Flags, o + self._tab.Pos)
-        return 0
-
-    # TacticalRelayStageExcel
-    def EchelonCountField(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(58))
-        if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
-        return 0
-
-    # TacticalRelayStageExcel
-    def ApcSlotDefineIdField(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(60))
-        if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticalRelayStageExcel
     def FavorCollectionScoreBonusIdField(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(62))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(52))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticalRelayStageExcel
     def EchelonExtensionTypeField(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(64))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(54))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
     # TacticalRelayStageExcel
     def AssistSlotField(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(66))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(56))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
     # TacticalRelayStageExcel
+    def DungeonBgImagePathField(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(58))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
+    # TacticalRelayStageExcel
     def StageHintField(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(68))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(60))
         if o != 0:
             return self._tab.Get(flatbuffers.number_types.Uint32Flags, o + self._tab.Pos)
         return 0
 
     # TacticalRelayStageExcel
     def WaveInfoTipIconPathField(self, j):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(70))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(62))
         if o != 0:
             a = self._tab.Vector(o)
             return self._tab.String(a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
@@ -325,19 +297,19 @@ class TacticalRelayStageExcel(object):
 
     # TacticalRelayStageExcel
     def WaveInfoTipIconPathFieldLength(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(70))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(62))
         if o != 0:
             return self._tab.VectorLen(o)
         return 0
 
     # TacticalRelayStageExcel
     def WaveInfoTipIconPathFieldIsNone(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(70))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(62))
         return o == 0
 
     # TacticalRelayStageExcel
     def WaveInfoTipLocalizeEtcIdField(self, j):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(72))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(64))
         if o != 0:
             a = self._tab.Vector(o)
             return self._tab.Get(flatbuffers.number_types.Uint32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
@@ -345,31 +317,31 @@ class TacticalRelayStageExcel(object):
 
     # TacticalRelayStageExcel
     def WaveInfoTipLocalizeEtcIdFieldAsNumpy(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(72))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(64))
         if o != 0:
             return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Uint32Flags, o)
         return 0
 
     # TacticalRelayStageExcel
     def WaveInfoTipLocalizeEtcIdFieldLength(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(72))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(64))
         if o != 0:
             return self._tab.VectorLen(o)
         return 0
 
     # TacticalRelayStageExcel
     def WaveInfoTipLocalizeEtcIdFieldIsNone(self):
-        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(72))
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(64))
         return o == 0
 
 def TacticalRelayStageExcelStart(builder):
-    builder.StartObject(35)
+    builder.StartObject(31)
 
 def Start(builder):
     TacticalRelayStageExcelStart(builder)
 
 def TacticalRelayStageExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     TacticalRelayStageExcelAddIdField(builder, idField)
@@ -381,7 +353,7 @@ def AddNameField(builder, nameField):
     TacticalRelayStageExcelAddNameField(builder, nameField)
 
 def TacticalRelayStageExcelAddSeasonIdField(builder, seasonIdField):
-    builder.PrependInt32Slot(2, seasonIdField, 0)
+    builder.PrependInt64Slot(2, seasonIdField, 0)
 
 def AddSeasonIdField(builder, seasonIdField):
     TacticalRelayStageExcelAddSeasonIdField(builder, seasonIdField)
@@ -417,7 +389,7 @@ def StartWavesPerSectionsFieldVector(builder, numElems: int) -> int:
     return TacticalRelayStageExcelStartWavesPerSectionsFieldVector(builder, numElems)
 
 def TacticalRelayStageExcelAddBattleDurationField(builder, battleDurationField):
-    builder.PrependInt32Slot(7, battleDurationField, 0)
+    builder.PrependInt64Slot(7, battleDurationField, 0)
 
 def AddBattleDurationField(builder, battleDurationField):
     TacticalRelayStageExcelAddBattleDurationField(builder, battleDurationField)
@@ -441,7 +413,7 @@ def AddMinEquipmentTierForGuideField(builder, minEquipmentTierForGuideField):
     TacticalRelayStageExcelAddMinEquipmentTierForGuideField(builder, minEquipmentTierForGuideField)
 
 def TacticalRelayStageExcelStartMinEquipmentTierForGuideFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartMinEquipmentTierForGuideFieldVector(builder, numElems: int) -> int:
     return TacticalRelayStageExcelStartMinEquipmentTierForGuideFieldVector(builder, numElems)
@@ -453,19 +425,19 @@ def AddMinSkillLevelForGuideField(builder, minSkillLevelForGuideField):
     TacticalRelayStageExcelAddMinSkillLevelForGuideField(builder, minSkillLevelForGuideField)
 
 def TacticalRelayStageExcelStartMinSkillLevelForGuideFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartMinSkillLevelForGuideFieldVector(builder, numElems: int) -> int:
     return TacticalRelayStageExcelStartMinSkillLevelForGuideFieldVector(builder, numElems)
 
 def TacticalRelayStageExcelAddPrevStageIdField(builder, prevStageIdField):
-    builder.PrependInt32Slot(12, prevStageIdField, 0)
+    builder.PrependInt64Slot(12, prevStageIdField, 0)
 
 def AddPrevStageIdField(builder, prevStageIdField):
     TacticalRelayStageExcelAddPrevStageIdField(builder, prevStageIdField)
 
 def TacticalRelayStageExcelAddGroundIDField(builder, groundIDField):
-    builder.PrependInt32Slot(13, groundIDField, 0)
+    builder.PrependInt64Slot(13, groundIDField, 0)
 
 def AddGroundIDField(builder, groundIDField):
     TacticalRelayStageExcelAddGroundIDField(builder, groundIDField)
@@ -495,7 +467,7 @@ def AddStageEnterCostTypeField(builder, stageEnterCostTypeField):
     TacticalRelayStageExcelAddStageEnterCostTypeField(builder, stageEnterCostTypeField)
 
 def TacticalRelayStageExcelAddStageEnterCostIdField(builder, stageEnterCostIdField):
-    builder.PrependInt32Slot(18, stageEnterCostIdField, 0)
+    builder.PrependInt64Slot(18, stageEnterCostIdField, 0)
 
 def AddStageEnterCostIdField(builder, stageEnterCostIdField):
     TacticalRelayStageExcelAddStageEnterCostIdField(builder, stageEnterCostIdField)
@@ -507,85 +479,61 @@ def AddStageEnterCostAmountField(builder, stageEnterCostAmountField):
     TacticalRelayStageExcelAddStageEnterCostAmountField(builder, stageEnterCostAmountField)
 
 def TacticalRelayStageExcelAddTacticRewardExpField(builder, tacticRewardExpField):
-    builder.PrependInt32Slot(20, tacticRewardExpField, 0)
+    builder.PrependInt64Slot(20, tacticRewardExpField, 0)
 
 def AddTacticRewardExpField(builder, tacticRewardExpField):
     TacticalRelayStageExcelAddTacticRewardExpField(builder, tacticRewardExpField)
 
-def TacticalRelayStageExcelAddStageRewardIdEgoField(builder, stageRewardIdEgoField):
-    builder.PrependInt32Slot(21, stageRewardIdEgoField, 0)
+def TacticalRelayStageExcelAddStageRewardIdField(builder, stageRewardIdField):
+    builder.PrependInt64Slot(21, stageRewardIdField, 0)
 
-def AddStageRewardIdEgoField(builder, stageRewardIdEgoField):
-    TacticalRelayStageExcelAddStageRewardIdEgoField(builder, stageRewardIdEgoField)
-
-def TacticalRelayStageExcelAddStageRewardIdConsciousField(builder, stageRewardIdConsciousField):
-    builder.PrependInt32Slot(22, stageRewardIdConsciousField, 0)
-
-def AddStageRewardIdConsciousField(builder, stageRewardIdConsciousField):
-    TacticalRelayStageExcelAddStageRewardIdConsciousField(builder, stageRewardIdConsciousField)
-
-def TacticalRelayStageExcelAddStageRewardIdUnconsciousField(builder, stageRewardIdUnconsciousField):
-    builder.PrependInt32Slot(23, stageRewardIdUnconsciousField, 0)
-
-def AddStageRewardIdUnconsciousField(builder, stageRewardIdUnconsciousField):
-    TacticalRelayStageExcelAddStageRewardIdUnconsciousField(builder, stageRewardIdUnconsciousField)
-
-def TacticalRelayStageExcelAddStageRewardLocalizePrefabId01Field(builder, stageRewardLocalizePrefabId01Field):
-    builder.PrependUint32Slot(24, stageRewardLocalizePrefabId01Field, 0)
-
-def AddStageRewardLocalizePrefabId01Field(builder, stageRewardLocalizePrefabId01Field):
-    TacticalRelayStageExcelAddStageRewardLocalizePrefabId01Field(builder, stageRewardLocalizePrefabId01Field)
-
-def TacticalRelayStageExcelAddStageRewardLocalizePrefabId02Field(builder, stageRewardLocalizePrefabId02Field):
-    builder.PrependUint32Slot(25, stageRewardLocalizePrefabId02Field, 0)
-
-def AddStageRewardLocalizePrefabId02Field(builder, stageRewardLocalizePrefabId02Field):
-    TacticalRelayStageExcelAddStageRewardLocalizePrefabId02Field(builder, stageRewardLocalizePrefabId02Field)
-
-def TacticalRelayStageExcelAddStageRewardLocalizePrefabId03Field(builder, stageRewardLocalizePrefabId03Field):
-    builder.PrependUint32Slot(26, stageRewardLocalizePrefabId03Field, 0)
-
-def AddStageRewardLocalizePrefabId03Field(builder, stageRewardLocalizePrefabId03Field):
-    TacticalRelayStageExcelAddStageRewardLocalizePrefabId03Field(builder, stageRewardLocalizePrefabId03Field)
+def AddStageRewardIdField(builder, stageRewardIdField):
+    TacticalRelayStageExcelAddStageRewardIdField(builder, stageRewardIdField)
 
 def TacticalRelayStageExcelAddEchelonCountField(builder, echelonCountField):
-    builder.PrependInt32Slot(27, echelonCountField, 0)
+    builder.PrependInt32Slot(22, echelonCountField, 0)
 
 def AddEchelonCountField(builder, echelonCountField):
     TacticalRelayStageExcelAddEchelonCountField(builder, echelonCountField)
 
 def TacticalRelayStageExcelAddApcSlotDefineIdField(builder, apcSlotDefineIdField):
-    builder.PrependInt32Slot(28, apcSlotDefineIdField, 0)
+    builder.PrependInt64Slot(23, apcSlotDefineIdField, 0)
 
 def AddApcSlotDefineIdField(builder, apcSlotDefineIdField):
     TacticalRelayStageExcelAddApcSlotDefineIdField(builder, apcSlotDefineIdField)
 
 def TacticalRelayStageExcelAddFavorCollectionScoreBonusIdField(builder, favorCollectionScoreBonusIdField):
-    builder.PrependInt32Slot(29, favorCollectionScoreBonusIdField, 0)
+    builder.PrependInt64Slot(24, favorCollectionScoreBonusIdField, 0)
 
 def AddFavorCollectionScoreBonusIdField(builder, favorCollectionScoreBonusIdField):
     TacticalRelayStageExcelAddFavorCollectionScoreBonusIdField(builder, favorCollectionScoreBonusIdField)
 
 def TacticalRelayStageExcelAddEchelonExtensionTypeField(builder, echelonExtensionTypeField):
-    builder.PrependInt32Slot(30, echelonExtensionTypeField, 0)
+    builder.PrependInt32Slot(25, echelonExtensionTypeField, 0)
 
 def AddEchelonExtensionTypeField(builder, echelonExtensionTypeField):
     TacticalRelayStageExcelAddEchelonExtensionTypeField(builder, echelonExtensionTypeField)
 
 def TacticalRelayStageExcelAddAssistSlotField(builder, assistSlotField):
-    builder.PrependInt32Slot(31, assistSlotField, 0)
+    builder.PrependInt32Slot(26, assistSlotField, 0)
 
 def AddAssistSlotField(builder, assistSlotField):
     TacticalRelayStageExcelAddAssistSlotField(builder, assistSlotField)
 
+def TacticalRelayStageExcelAddDungeonBgImagePathField(builder, dungeonBgImagePathField):
+    builder.PrependUOffsetTRelativeSlot(27, flatbuffers.number_types.UOffsetTFlags.py_type(dungeonBgImagePathField), 0)
+
+def AddDungeonBgImagePathField(builder, dungeonBgImagePathField):
+    TacticalRelayStageExcelAddDungeonBgImagePathField(builder, dungeonBgImagePathField)
+
 def TacticalRelayStageExcelAddStageHintField(builder, stageHintField):
-    builder.PrependUint32Slot(32, stageHintField, 0)
+    builder.PrependUint32Slot(28, stageHintField, 0)
 
 def AddStageHintField(builder, stageHintField):
     TacticalRelayStageExcelAddStageHintField(builder, stageHintField)
 
 def TacticalRelayStageExcelAddWaveInfoTipIconPathField(builder, waveInfoTipIconPathField):
-    builder.PrependUOffsetTRelativeSlot(33, flatbuffers.number_types.UOffsetTFlags.py_type(waveInfoTipIconPathField), 0)
+    builder.PrependUOffsetTRelativeSlot(29, flatbuffers.number_types.UOffsetTFlags.py_type(waveInfoTipIconPathField), 0)
 
 def AddWaveInfoTipIconPathField(builder, waveInfoTipIconPathField):
     TacticalRelayStageExcelAddWaveInfoTipIconPathField(builder, waveInfoTipIconPathField)
@@ -597,7 +545,7 @@ def StartWaveInfoTipIconPathFieldVector(builder, numElems: int) -> int:
     return TacticalRelayStageExcelStartWaveInfoTipIconPathFieldVector(builder, numElems)
 
 def TacticalRelayStageExcelAddWaveInfoTipLocalizeEtcIdField(builder, waveInfoTipLocalizeEtcIdField):
-    builder.PrependUOffsetTRelativeSlot(34, flatbuffers.number_types.UOffsetTFlags.py_type(waveInfoTipLocalizeEtcIdField), 0)
+    builder.PrependUOffsetTRelativeSlot(30, flatbuffers.number_types.UOffsetTFlags.py_type(waveInfoTipLocalizeEtcIdField), 0)
 
 def AddWaveInfoTipLocalizeEtcIdField(builder, waveInfoTipLocalizeEtcIdField):
     TacticalRelayStageExcelAddWaveInfoTipLocalizeEtcIdField(builder, waveInfoTipLocalizeEtcIdField)

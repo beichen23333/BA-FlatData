@@ -28,7 +28,7 @@ class MiniGameShootingStageExcel(object):
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameShootingStageExcel
@@ -36,14 +36,14 @@ class MiniGameShootingStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MiniGameShootingStageExcel
     def BgmIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MiniGameShootingStageExcel
@@ -62,7 +62,7 @@ class MiniGameShootingStageExcel(object):
     def CostGoodsIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameShootingStageExcel
@@ -90,14 +90,14 @@ class MiniGameShootingStageExcel(object):
     def StartBattleDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameShootingStageExcel
     def DefaultBattleDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameShootingStageExcel
@@ -118,7 +118,7 @@ class MiniGameShootingStageExcel(object):
     def EventContentStageRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def MiniGameShootingStageExcelStart(builder):
@@ -128,7 +128,7 @@ def Start(builder):
     MiniGameShootingStageExcelStart(builder)
 
 def MiniGameShootingStageExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(0, uniqueIdField, 0)
+    builder.PrependInt64Slot(0, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     MiniGameShootingStageExcelAddUniqueIdField(builder, uniqueIdField)
@@ -140,13 +140,13 @@ def AddBgmIdField(builder, bgmIdField):
     MiniGameShootingStageExcelAddBgmIdField(builder, bgmIdField)
 
 def MiniGameShootingStageExcelStartBgmIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartBgmIdFieldVector(builder, numElems: int) -> int:
     return MiniGameShootingStageExcelStartBgmIdFieldVector(builder, numElems)
 
 def MiniGameShootingStageExcelAddCostGoodsIdField(builder, costGoodsIdField):
-    builder.PrependInt32Slot(2, costGoodsIdField, 0)
+    builder.PrependInt64Slot(2, costGoodsIdField, 0)
 
 def AddCostGoodsIdField(builder, costGoodsIdField):
     MiniGameShootingStageExcelAddCostGoodsIdField(builder, costGoodsIdField)
@@ -170,13 +170,13 @@ def AddArtLevelField(builder, artLevelField):
     MiniGameShootingStageExcelAddArtLevelField(builder, artLevelField)
 
 def MiniGameShootingStageExcelAddStartBattleDurationField(builder, startBattleDurationField):
-    builder.PrependInt32Slot(6, startBattleDurationField, 0)
+    builder.PrependInt64Slot(6, startBattleDurationField, 0)
 
 def AddStartBattleDurationField(builder, startBattleDurationField):
     MiniGameShootingStageExcelAddStartBattleDurationField(builder, startBattleDurationField)
 
 def MiniGameShootingStageExcelAddDefaultBattleDurationField(builder, defaultBattleDurationField):
-    builder.PrependInt32Slot(7, defaultBattleDurationField, 0)
+    builder.PrependInt64Slot(7, defaultBattleDurationField, 0)
 
 def AddDefaultBattleDurationField(builder, defaultBattleDurationField):
     MiniGameShootingStageExcelAddDefaultBattleDurationField(builder, defaultBattleDurationField)
@@ -194,7 +194,7 @@ def AddCameraSizeRateField(builder, cameraSizeRateField):
     MiniGameShootingStageExcelAddCameraSizeRateField(builder, cameraSizeRateField)
 
 def MiniGameShootingStageExcelAddEventContentStageRewardIdField(builder, eventContentStageRewardIdField):
-    builder.PrependInt32Slot(10, eventContentStageRewardIdField, 0)
+    builder.PrependInt64Slot(10, eventContentStageRewardIdField, 0)
 
 def AddEventContentStageRewardIdField(builder, eventContentStageRewardIdField):
     MiniGameShootingStageExcelAddEventContentStageRewardIdField(builder, eventContentStageRewardIdField)

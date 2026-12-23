@@ -28,7 +28,7 @@ class EventContentClueSearchExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentClueSearchExcel
@@ -42,28 +42,28 @@ class EventContentClueSearchExcel(object):
     def SearchCostGoodsIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentClueSearchExcel
     def DeductionPointItemIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentClueSearchExcel
     def InspirationConvertCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentClueSearchExcel
     def MaxSearchCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentClueSearchExcel
@@ -87,7 +87,7 @@ def Start(builder):
     EventContentClueSearchExcelStart(builder)
 
 def EventContentClueSearchExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentClueSearchExcelAddEventContentIdField(builder, eventContentIdField)
@@ -99,25 +99,25 @@ def AddTitleLocalizeField(builder, titleLocalizeField):
     EventContentClueSearchExcelAddTitleLocalizeField(builder, titleLocalizeField)
 
 def EventContentClueSearchExcelAddSearchCostGoodsIdField(builder, searchCostGoodsIdField):
-    builder.PrependInt32Slot(2, searchCostGoodsIdField, 0)
+    builder.PrependInt64Slot(2, searchCostGoodsIdField, 0)
 
 def AddSearchCostGoodsIdField(builder, searchCostGoodsIdField):
     EventContentClueSearchExcelAddSearchCostGoodsIdField(builder, searchCostGoodsIdField)
 
 def EventContentClueSearchExcelAddDeductionPointItemIdField(builder, deductionPointItemIdField):
-    builder.PrependInt32Slot(3, deductionPointItemIdField, 0)
+    builder.PrependInt64Slot(3, deductionPointItemIdField, 0)
 
 def AddDeductionPointItemIdField(builder, deductionPointItemIdField):
     EventContentClueSearchExcelAddDeductionPointItemIdField(builder, deductionPointItemIdField)
 
 def EventContentClueSearchExcelAddInspirationConvertCountField(builder, inspirationConvertCountField):
-    builder.PrependInt32Slot(4, inspirationConvertCountField, 0)
+    builder.PrependInt64Slot(4, inspirationConvertCountField, 0)
 
 def AddInspirationConvertCountField(builder, inspirationConvertCountField):
     EventContentClueSearchExcelAddInspirationConvertCountField(builder, inspirationConvertCountField)
 
 def EventContentClueSearchExcelAddMaxSearchCountField(builder, maxSearchCountField):
-    builder.PrependInt32Slot(5, maxSearchCountField, 0)
+    builder.PrependInt64Slot(5, maxSearchCountField, 0)
 
 def AddMaxSearchCountField(builder, maxSearchCountField):
     EventContentClueSearchExcelAddMaxSearchCountField(builder, maxSearchCountField)

@@ -28,7 +28,7 @@ class CharacterVictoryInteractionExcel(object):
     def InteractionIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterVictoryInteractionExcel
@@ -42,7 +42,7 @@ class CharacterVictoryInteractionExcel(object):
     def CostumeId01Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterVictoryInteractionExcel
@@ -77,7 +77,7 @@ class CharacterVictoryInteractionExcel(object):
     def CostumeId02Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterVictoryInteractionExcel
@@ -112,7 +112,7 @@ class CharacterVictoryInteractionExcel(object):
     def CostumeId03Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterVictoryInteractionExcel
@@ -147,7 +147,7 @@ class CharacterVictoryInteractionExcel(object):
     def CostumeId04Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterVictoryInteractionExcel
@@ -182,7 +182,7 @@ class CharacterVictoryInteractionExcel(object):
     def CostumeId05Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterVictoryInteractionExcel
@@ -217,7 +217,7 @@ class CharacterVictoryInteractionExcel(object):
     def CostumeId06Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(58))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterVictoryInteractionExcel
@@ -255,7 +255,7 @@ def Start(builder):
     CharacterVictoryInteractionExcelStart(builder)
 
 def CharacterVictoryInteractionExcelAddInteractionIdField(builder, interactionIdField):
-    builder.PrependInt32Slot(0, interactionIdField, 0)
+    builder.PrependInt64Slot(0, interactionIdField, 0)
 
 def AddInteractionIdField(builder, interactionIdField):
     CharacterVictoryInteractionExcelAddInteractionIdField(builder, interactionIdField)
@@ -267,7 +267,7 @@ def AddOverrideIfEchelonExtensionField(builder, overrideIfEchelonExtensionField)
     CharacterVictoryInteractionExcelAddOverrideIfEchelonExtensionField(builder, overrideIfEchelonExtensionField)
 
 def CharacterVictoryInteractionExcelAddCostumeId01Field(builder, costumeId01Field):
-    builder.PrependInt32Slot(2, costumeId01Field, 0)
+    builder.PrependInt64Slot(2, costumeId01Field, 0)
 
 def AddCostumeId01Field(builder, costumeId01Field):
     CharacterVictoryInteractionExcelAddCostumeId01Field(builder, costumeId01Field)
@@ -297,7 +297,7 @@ def AddVoiceEvent01Field(builder, voiceEvent01Field):
     CharacterVictoryInteractionExcelAddVoiceEvent01Field(builder, voiceEvent01Field)
 
 def CharacterVictoryInteractionExcelAddCostumeId02Field(builder, costumeId02Field):
-    builder.PrependInt32Slot(7, costumeId02Field, 0)
+    builder.PrependInt64Slot(7, costumeId02Field, 0)
 
 def AddCostumeId02Field(builder, costumeId02Field):
     CharacterVictoryInteractionExcelAddCostumeId02Field(builder, costumeId02Field)
@@ -327,7 +327,7 @@ def AddVoiceEvent02Field(builder, voiceEvent02Field):
     CharacterVictoryInteractionExcelAddVoiceEvent02Field(builder, voiceEvent02Field)
 
 def CharacterVictoryInteractionExcelAddCostumeId03Field(builder, costumeId03Field):
-    builder.PrependInt32Slot(12, costumeId03Field, 0)
+    builder.PrependInt64Slot(12, costumeId03Field, 0)
 
 def AddCostumeId03Field(builder, costumeId03Field):
     CharacterVictoryInteractionExcelAddCostumeId03Field(builder, costumeId03Field)
@@ -357,7 +357,7 @@ def AddVoiceEvent03Field(builder, voiceEvent03Field):
     CharacterVictoryInteractionExcelAddVoiceEvent03Field(builder, voiceEvent03Field)
 
 def CharacterVictoryInteractionExcelAddCostumeId04Field(builder, costumeId04Field):
-    builder.PrependInt32Slot(17, costumeId04Field, 0)
+    builder.PrependInt64Slot(17, costumeId04Field, 0)
 
 def AddCostumeId04Field(builder, costumeId04Field):
     CharacterVictoryInteractionExcelAddCostumeId04Field(builder, costumeId04Field)
@@ -387,7 +387,7 @@ def AddVoiceEvent04Field(builder, voiceEvent04Field):
     CharacterVictoryInteractionExcelAddVoiceEvent04Field(builder, voiceEvent04Field)
 
 def CharacterVictoryInteractionExcelAddCostumeId05Field(builder, costumeId05Field):
-    builder.PrependInt32Slot(22, costumeId05Field, 0)
+    builder.PrependInt64Slot(22, costumeId05Field, 0)
 
 def AddCostumeId05Field(builder, costumeId05Field):
     CharacterVictoryInteractionExcelAddCostumeId05Field(builder, costumeId05Field)
@@ -417,7 +417,7 @@ def AddVoiceEvent05Field(builder, voiceEvent05Field):
     CharacterVictoryInteractionExcelAddVoiceEvent05Field(builder, voiceEvent05Field)
 
 def CharacterVictoryInteractionExcelAddCostumeId06Field(builder, costumeId06Field):
-    builder.PrependInt32Slot(27, costumeId06Field, 0)
+    builder.PrependInt64Slot(27, costumeId06Field, 0)
 
 def AddCostumeId06Field(builder, costumeId06Field):
     CharacterVictoryInteractionExcelAddCostumeId06Field(builder, costumeId06Field)

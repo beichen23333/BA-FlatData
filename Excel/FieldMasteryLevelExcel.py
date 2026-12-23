@@ -36,14 +36,14 @@ class FieldMasteryLevelExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # FieldMasteryLevelExcel
     def IdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # FieldMasteryLevelExcel
@@ -63,14 +63,14 @@ class FieldMasteryLevelExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # FieldMasteryLevelExcel
     def ExpFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # FieldMasteryLevelExcel
@@ -90,14 +90,14 @@ class FieldMasteryLevelExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # FieldMasteryLevelExcel
     def TotalExpFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # FieldMasteryLevelExcel
@@ -117,14 +117,14 @@ class FieldMasteryLevelExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # FieldMasteryLevelExcel
     def RewardIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # FieldMasteryLevelExcel
@@ -158,7 +158,7 @@ def AddIdField(builder, idField):
     FieldMasteryLevelExcelAddIdField(builder, idField)
 
 def FieldMasteryLevelExcelStartIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartIdFieldVector(builder, numElems: int) -> int:
     return FieldMasteryLevelExcelStartIdFieldVector(builder, numElems)
@@ -170,7 +170,7 @@ def AddExpField(builder, expField):
     FieldMasteryLevelExcelAddExpField(builder, expField)
 
 def FieldMasteryLevelExcelStartExpFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartExpFieldVector(builder, numElems: int) -> int:
     return FieldMasteryLevelExcelStartExpFieldVector(builder, numElems)
@@ -182,7 +182,7 @@ def AddTotalExpField(builder, totalExpField):
     FieldMasteryLevelExcelAddTotalExpField(builder, totalExpField)
 
 def FieldMasteryLevelExcelStartTotalExpFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartTotalExpFieldVector(builder, numElems: int) -> int:
     return FieldMasteryLevelExcelStartTotalExpFieldVector(builder, numElems)
@@ -194,7 +194,7 @@ def AddRewardIdField(builder, rewardIdField):
     FieldMasteryLevelExcelAddRewardIdField(builder, rewardIdField)
 
 def FieldMasteryLevelExcelStartRewardIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardIdFieldVector(builder, numElems: int) -> int:
     return FieldMasteryLevelExcelStartRewardIdFieldVector(builder, numElems)

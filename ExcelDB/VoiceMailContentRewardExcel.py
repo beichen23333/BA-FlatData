@@ -28,7 +28,7 @@ class VoiceMailContentRewardExcel(object):
     def VoiceMailRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # VoiceMailContentRewardExcel
@@ -63,14 +63,14 @@ class VoiceMailContentRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # VoiceMailContentRewardExcel
     def RewardParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # VoiceMailContentRewardExcel
@@ -90,14 +90,14 @@ class VoiceMailContentRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # VoiceMailContentRewardExcel
     def RewardParcelAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # VoiceMailContentRewardExcel
@@ -119,7 +119,7 @@ def Start(builder):
     VoiceMailContentRewardExcelStart(builder)
 
 def VoiceMailContentRewardExcelAddVoiceMailRewardIdField(builder, voiceMailRewardIdField):
-    builder.PrependInt32Slot(0, voiceMailRewardIdField, 0)
+    builder.PrependInt64Slot(0, voiceMailRewardIdField, 0)
 
 def AddVoiceMailRewardIdField(builder, voiceMailRewardIdField):
     VoiceMailContentRewardExcelAddVoiceMailRewardIdField(builder, voiceMailRewardIdField)
@@ -143,7 +143,7 @@ def AddRewardParcelIdField(builder, rewardParcelIdField):
     VoiceMailContentRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def VoiceMailContentRewardExcelStartRewardParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelIdFieldVector(builder, numElems: int) -> int:
     return VoiceMailContentRewardExcelStartRewardParcelIdFieldVector(builder, numElems)
@@ -155,7 +155,7 @@ def AddRewardParcelAmountField(builder, rewardParcelAmountField):
     VoiceMailContentRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)
 
 def VoiceMailContentRewardExcelStartRewardParcelAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelAmountFieldVector(builder, numElems: int) -> int:
     return VoiceMailContentRewardExcelStartRewardParcelAmountFieldVector(builder, numElems)

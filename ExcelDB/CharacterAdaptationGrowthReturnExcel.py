@@ -28,7 +28,7 @@ class CharacterAdaptationGrowthReturnExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterAdaptationGrowthReturnExcel
@@ -42,14 +42,14 @@ class CharacterAdaptationGrowthReturnExcel(object):
     def ReturnStepField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterAdaptationGrowthReturnExcel
     def ReturnDivideUnitField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterAdaptationGrowthReturnExcel
@@ -63,7 +63,7 @@ class CharacterAdaptationGrowthReturnExcel(object):
     def ReturnParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterAdaptationGrowthReturnExcel
@@ -80,7 +80,7 @@ def Start(builder):
     CharacterAdaptationGrowthReturnExcelStart(builder)
 
 def CharacterAdaptationGrowthReturnExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     CharacterAdaptationGrowthReturnExcelAddIdField(builder, idField)
@@ -92,13 +92,13 @@ def AddGrowthReturnTypeField(builder, growthReturnTypeField):
     CharacterAdaptationGrowthReturnExcelAddGrowthReturnTypeField(builder, growthReturnTypeField)
 
 def CharacterAdaptationGrowthReturnExcelAddReturnStepField(builder, returnStepField):
-    builder.PrependInt32Slot(2, returnStepField, 0)
+    builder.PrependInt64Slot(2, returnStepField, 0)
 
 def AddReturnStepField(builder, returnStepField):
     CharacterAdaptationGrowthReturnExcelAddReturnStepField(builder, returnStepField)
 
 def CharacterAdaptationGrowthReturnExcelAddReturnDivideUnitField(builder, returnDivideUnitField):
-    builder.PrependInt32Slot(3, returnDivideUnitField, 0)
+    builder.PrependInt64Slot(3, returnDivideUnitField, 0)
 
 def AddReturnDivideUnitField(builder, returnDivideUnitField):
     CharacterAdaptationGrowthReturnExcelAddReturnDivideUnitField(builder, returnDivideUnitField)
@@ -110,7 +110,7 @@ def AddReturnParcelTypeField(builder, returnParcelTypeField):
     CharacterAdaptationGrowthReturnExcelAddReturnParcelTypeField(builder, returnParcelTypeField)
 
 def CharacterAdaptationGrowthReturnExcelAddReturnParcelIdField(builder, returnParcelIdField):
-    builder.PrependInt32Slot(5, returnParcelIdField, 0)
+    builder.PrependInt64Slot(5, returnParcelIdField, 0)
 
 def AddReturnParcelIdField(builder, returnParcelIdField):
     CharacterAdaptationGrowthReturnExcelAddReturnParcelIdField(builder, returnParcelIdField)

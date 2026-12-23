@@ -28,7 +28,7 @@ class FurnitureTemplateExcel(object):
     def FurnitureTemplateIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FurnitureTemplateExcel
@@ -59,7 +59,7 @@ def Start(builder):
     FurnitureTemplateExcelStart(builder)
 
 def FurnitureTemplateExcelAddFurnitureTemplateIdField(builder, furnitureTemplateIdField):
-    builder.PrependInt32Slot(0, furnitureTemplateIdField, 0)
+    builder.PrependInt64Slot(0, furnitureTemplateIdField, 0)
 
 def AddFurnitureTemplateIdField(builder, furnitureTemplateIdField):
     FurnitureTemplateExcelAddFurnitureTemplateIdField(builder, furnitureTemplateIdField)

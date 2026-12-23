@@ -28,7 +28,7 @@ class GuideMissionSeasonExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GuideMissionSeasonExcel
@@ -105,28 +105,28 @@ class GuideMissionSeasonExcel(object):
     def MaximumLoginCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GuideMissionSeasonExcel
     def ExpiryDateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GuideMissionSeasonExcel
     def IconOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GuideMissionSeasonExcel
     def SpineCharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GuideMissionSeasonExcel
@@ -175,7 +175,7 @@ class GuideMissionSeasonExcel(object):
     def RequirementParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(46))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GuideMissionSeasonExcel
@@ -203,7 +203,7 @@ class GuideMissionSeasonExcel(object):
     def PreSeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(54))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def GuideMissionSeasonExcelStart(builder):
@@ -213,7 +213,7 @@ def Start(builder):
     GuideMissionSeasonExcelStart(builder)
 
 def GuideMissionSeasonExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     GuideMissionSeasonExcelAddIdField(builder, idField)
@@ -279,25 +279,25 @@ def AddCloseBannerAfterCompletionField(builder, closeBannerAfterCompletionField)
     GuideMissionSeasonExcelAddCloseBannerAfterCompletionField(builder, closeBannerAfterCompletionField)
 
 def GuideMissionSeasonExcelAddMaximumLoginCountField(builder, maximumLoginCountField):
-    builder.PrependInt32Slot(11, maximumLoginCountField, 0)
+    builder.PrependInt64Slot(11, maximumLoginCountField, 0)
 
 def AddMaximumLoginCountField(builder, maximumLoginCountField):
     GuideMissionSeasonExcelAddMaximumLoginCountField(builder, maximumLoginCountField)
 
 def GuideMissionSeasonExcelAddExpiryDateField(builder, expiryDateField):
-    builder.PrependInt32Slot(12, expiryDateField, 0)
+    builder.PrependInt64Slot(12, expiryDateField, 0)
 
 def AddExpiryDateField(builder, expiryDateField):
     GuideMissionSeasonExcelAddExpiryDateField(builder, expiryDateField)
 
 def GuideMissionSeasonExcelAddIconOrderField(builder, iconOrderField):
-    builder.PrependInt32Slot(13, iconOrderField, 0)
+    builder.PrependInt64Slot(13, iconOrderField, 0)
 
 def AddIconOrderField(builder, iconOrderField):
     GuideMissionSeasonExcelAddIconOrderField(builder, iconOrderField)
 
 def GuideMissionSeasonExcelAddSpineCharacterIdField(builder, spineCharacterIdField):
-    builder.PrependInt32Slot(14, spineCharacterIdField, 0)
+    builder.PrependInt64Slot(14, spineCharacterIdField, 0)
 
 def AddSpineCharacterIdField(builder, spineCharacterIdField):
     GuideMissionSeasonExcelAddSpineCharacterIdField(builder, spineCharacterIdField)
@@ -339,7 +339,7 @@ def AddRequirementParcelTypeField(builder, requirementParcelTypeField):
     GuideMissionSeasonExcelAddRequirementParcelTypeField(builder, requirementParcelTypeField)
 
 def GuideMissionSeasonExcelAddRequirementParcelIdField(builder, requirementParcelIdField):
-    builder.PrependInt32Slot(21, requirementParcelIdField, 0)
+    builder.PrependInt64Slot(21, requirementParcelIdField, 0)
 
 def AddRequirementParcelIdField(builder, requirementParcelIdField):
     GuideMissionSeasonExcelAddRequirementParcelIdField(builder, requirementParcelIdField)
@@ -363,7 +363,7 @@ def AddIsPermanentField(builder, isPermanentField):
     GuideMissionSeasonExcelAddIsPermanentField(builder, isPermanentField)
 
 def GuideMissionSeasonExcelAddPreSeasonIdField(builder, preSeasonIdField):
-    builder.PrependInt32Slot(25, preSeasonIdField, 0)
+    builder.PrependInt64Slot(25, preSeasonIdField, 0)
 
 def AddPreSeasonIdField(builder, preSeasonIdField):
     GuideMissionSeasonExcelAddPreSeasonIdField(builder, preSeasonIdField)

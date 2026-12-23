@@ -28,7 +28,7 @@ class TacticalRelaySeasonManageExcel(object):
     def SeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticalRelaySeasonManageExcel
@@ -63,7 +63,7 @@ class TacticalRelaySeasonManageExcel(object):
     def PrevSeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticalRelaySeasonManageExcel
@@ -80,7 +80,7 @@ def Start(builder):
     TacticalRelaySeasonManageExcelStart(builder)
 
 def TacticalRelaySeasonManageExcelAddSeasonIdField(builder, seasonIdField):
-    builder.PrependInt32Slot(0, seasonIdField, 0)
+    builder.PrependInt64Slot(0, seasonIdField, 0)
 
 def AddSeasonIdField(builder, seasonIdField):
     TacticalRelaySeasonManageExcelAddSeasonIdField(builder, seasonIdField)
@@ -110,7 +110,7 @@ def AddSeasonEndDateField(builder, seasonEndDateField):
     TacticalRelaySeasonManageExcelAddSeasonEndDateField(builder, seasonEndDateField)
 
 def TacticalRelaySeasonManageExcelAddPrevSeasonIdField(builder, prevSeasonIdField):
-    builder.PrependInt32Slot(5, prevSeasonIdField, 0)
+    builder.PrependInt64Slot(5, prevSeasonIdField, 0)
 
 def AddPrevSeasonIdField(builder, prevSeasonIdField):
     TacticalRelaySeasonManageExcelAddPrevSeasonIdField(builder, prevSeasonIdField)

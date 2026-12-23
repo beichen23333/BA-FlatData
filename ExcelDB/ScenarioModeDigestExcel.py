@@ -28,21 +28,21 @@ class ScenarioModeDigestExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioModeDigestExcel
     def SeriesField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioModeDigestExcel
     def OrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioModeDigestExcel
@@ -56,7 +56,7 @@ class ScenarioModeDigestExcel(object):
     def VideoIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioModeDigestExcel
@@ -73,19 +73,19 @@ def Start(builder):
     ScenarioModeDigestExcelStart(builder)
 
 def ScenarioModeDigestExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     ScenarioModeDigestExcelAddIdField(builder, idField)
 
 def ScenarioModeDigestExcelAddSeriesField(builder, seriesField):
-    builder.PrependInt32Slot(1, seriesField, 0)
+    builder.PrependInt64Slot(1, seriesField, 0)
 
 def AddSeriesField(builder, seriesField):
     ScenarioModeDigestExcelAddSeriesField(builder, seriesField)
 
 def ScenarioModeDigestExcelAddOrderField(builder, orderField):
-    builder.PrependInt32Slot(2, orderField, 0)
+    builder.PrependInt64Slot(2, orderField, 0)
 
 def AddOrderField(builder, orderField):
     ScenarioModeDigestExcelAddOrderField(builder, orderField)
@@ -97,7 +97,7 @@ def AddImagePathField(builder, imagePathField):
     ScenarioModeDigestExcelAddImagePathField(builder, imagePathField)
 
 def ScenarioModeDigestExcelAddVideoIdField(builder, videoIdField):
-    builder.PrependInt32Slot(4, videoIdField, 0)
+    builder.PrependInt64Slot(4, videoIdField, 0)
 
 def AddVideoIdField(builder, videoIdField):
     ScenarioModeDigestExcelAddVideoIdField(builder, videoIdField)

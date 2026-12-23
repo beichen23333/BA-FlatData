@@ -28,7 +28,7 @@ class MultiFloorRaidStatChangeExcel(object):
     def StatChangeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MultiFloorRaidStatChangeExcel
@@ -63,14 +63,14 @@ class MultiFloorRaidStatChangeExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MultiFloorRaidStatChangeExcel
     def StatAddFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MultiFloorRaidStatChangeExcel
@@ -90,14 +90,14 @@ class MultiFloorRaidStatChangeExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MultiFloorRaidStatChangeExcel
     def StatMultiplyFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MultiFloorRaidStatChangeExcel
@@ -117,14 +117,14 @@ class MultiFloorRaidStatChangeExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MultiFloorRaidStatChangeExcel
     def ApplyCharacterIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MultiFloorRaidStatChangeExcel
@@ -146,7 +146,7 @@ def Start(builder):
     MultiFloorRaidStatChangeExcelStart(builder)
 
 def MultiFloorRaidStatChangeExcelAddStatChangeIdField(builder, statChangeIdField):
-    builder.PrependInt32Slot(0, statChangeIdField, 0)
+    builder.PrependInt64Slot(0, statChangeIdField, 0)
 
 def AddStatChangeIdField(builder, statChangeIdField):
     MultiFloorRaidStatChangeExcelAddStatChangeIdField(builder, statChangeIdField)
@@ -170,7 +170,7 @@ def AddStatAddField(builder, statAddField):
     MultiFloorRaidStatChangeExcelAddStatAddField(builder, statAddField)
 
 def MultiFloorRaidStatChangeExcelStartStatAddFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartStatAddFieldVector(builder, numElems: int) -> int:
     return MultiFloorRaidStatChangeExcelStartStatAddFieldVector(builder, numElems)
@@ -182,7 +182,7 @@ def AddStatMultiplyField(builder, statMultiplyField):
     MultiFloorRaidStatChangeExcelAddStatMultiplyField(builder, statMultiplyField)
 
 def MultiFloorRaidStatChangeExcelStartStatMultiplyFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartStatMultiplyFieldVector(builder, numElems: int) -> int:
     return MultiFloorRaidStatChangeExcelStartStatMultiplyFieldVector(builder, numElems)
@@ -194,7 +194,7 @@ def AddApplyCharacterIdField(builder, applyCharacterIdField):
     MultiFloorRaidStatChangeExcelAddApplyCharacterIdField(builder, applyCharacterIdField)
 
 def MultiFloorRaidStatChangeExcelStartApplyCharacterIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartApplyCharacterIdFieldVector(builder, numElems: int) -> int:
     return MultiFloorRaidStatChangeExcelStartApplyCharacterIdFieldVector(builder, numElems)

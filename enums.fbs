@@ -1973,6 +1973,16 @@ enum RoadPuzzleVoiceCondition:int {
     TrainDepart = 1,
     RailConnectSuccess = 2,
     SaveSuccess = 3,
+    SkillBranchOpen = 4,
+    SkillSelect = 5,
+    SkillUse = 6,
+    SkillBranchTouch = 7,
+}
+
+enum RoadPuzzleSkillType:int {
+    None = 0,
+    RailChange = 1,
+    UniversalRail = 2,
 }
 
 enum Geas:int {
@@ -2330,6 +2340,7 @@ enum MissionCompleteConditionType:int {
     Reset_ClearSpecificPermanentRaidCount = 200,
     Reset_CharacterAtSpecificSkillLevelReachCount = 201,
     Achieve_VoiceMailListenCount = 202,
+    Reset_KillEnemyCount = 203,
 }
 
 enum MissionToastDisplayConditionType:int {
@@ -6222,6 +6233,7 @@ enum Club:int {
     DivingClub = 58,
     Class183 = 59,
     AssemblyOfArts = 60,
+    GardeningClub = 61,
 }
 
 enum VoiceMailType:int {

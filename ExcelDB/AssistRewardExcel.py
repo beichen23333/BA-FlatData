@@ -49,14 +49,14 @@ class AssistRewardExcel(object):
     def RewardParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AssistRewardExcel
     def RewardParcelAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def AssistRewardExcelStart(builder):
@@ -84,13 +84,13 @@ def AddRewardParcelTypeField(builder, rewardParcelTypeField):
     AssistRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
 
 def AssistRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField):
-    builder.PrependInt32Slot(3, rewardParcelIdField, 0)
+    builder.PrependInt64Slot(3, rewardParcelIdField, 0)
 
 def AddRewardParcelIdField(builder, rewardParcelIdField):
     AssistRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def AssistRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField):
-    builder.PrependInt32Slot(4, rewardParcelAmountField, 0)
+    builder.PrependInt64Slot(4, rewardParcelAmountField, 0)
 
 def AddRewardParcelAmountField(builder, rewardParcelAmountField):
     AssistRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)

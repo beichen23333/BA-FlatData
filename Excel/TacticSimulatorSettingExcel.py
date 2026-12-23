@@ -28,14 +28,14 @@ class TacticSimulatorSettingExcel(object):
     def GroundIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticSimulatorSettingExcel
     def FixedEchelonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def TacticSimulatorSettingExcelStart(builder):
@@ -45,13 +45,13 @@ def Start(builder):
     TacticSimulatorSettingExcelStart(builder)
 
 def TacticSimulatorSettingExcelAddGroundIdField(builder, groundIdField):
-    builder.PrependInt32Slot(0, groundIdField, 0)
+    builder.PrependInt64Slot(0, groundIdField, 0)
 
 def AddGroundIdField(builder, groundIdField):
     TacticSimulatorSettingExcelAddGroundIdField(builder, groundIdField)
 
 def TacticSimulatorSettingExcelAddFixedEchelonIdField(builder, fixedEchelonIdField):
-    builder.PrependInt32Slot(1, fixedEchelonIdField, 0)
+    builder.PrependInt64Slot(1, fixedEchelonIdField, 0)
 
 def AddFixedEchelonIdField(builder, fixedEchelonIdField):
     TacticSimulatorSettingExcelAddFixedEchelonIdField(builder, fixedEchelonIdField)

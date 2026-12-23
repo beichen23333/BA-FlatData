@@ -28,7 +28,7 @@ class ArenaRewardExcel(object):
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ArenaRewardExcel
@@ -42,14 +42,14 @@ class ArenaRewardExcel(object):
     def RankStartField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ArenaRewardExcel
     def RankEndField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ArenaRewardExcel
@@ -91,14 +91,14 @@ class ArenaRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ArenaRewardExcel
     def RewardParcelUniqueIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ArenaRewardExcel
@@ -118,14 +118,14 @@ class ArenaRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ArenaRewardExcel
     def RewardParcelAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ArenaRewardExcel
@@ -147,7 +147,7 @@ def Start(builder):
     ArenaRewardExcelStart(builder)
 
 def ArenaRewardExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(0, uniqueIdField, 0)
+    builder.PrependInt64Slot(0, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     ArenaRewardExcelAddUniqueIdField(builder, uniqueIdField)
@@ -159,13 +159,13 @@ def AddArenaRewardTypeField(builder, arenaRewardTypeField):
     ArenaRewardExcelAddArenaRewardTypeField(builder, arenaRewardTypeField)
 
 def ArenaRewardExcelAddRankStartField(builder, rankStartField):
-    builder.PrependInt32Slot(2, rankStartField, 0)
+    builder.PrependInt64Slot(2, rankStartField, 0)
 
 def AddRankStartField(builder, rankStartField):
     ArenaRewardExcelAddRankStartField(builder, rankStartField)
 
 def ArenaRewardExcelAddRankEndField(builder, rankEndField):
-    builder.PrependInt32Slot(3, rankEndField, 0)
+    builder.PrependInt64Slot(3, rankEndField, 0)
 
 def AddRankEndField(builder, rankEndField):
     ArenaRewardExcelAddRankEndField(builder, rankEndField)
@@ -195,7 +195,7 @@ def AddRewardParcelUniqueIdField(builder, rewardParcelUniqueIdField):
     ArenaRewardExcelAddRewardParcelUniqueIdField(builder, rewardParcelUniqueIdField)
 
 def ArenaRewardExcelStartRewardParcelUniqueIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelUniqueIdFieldVector(builder, numElems: int) -> int:
     return ArenaRewardExcelStartRewardParcelUniqueIdFieldVector(builder, numElems)
@@ -207,7 +207,7 @@ def AddRewardParcelAmountField(builder, rewardParcelAmountField):
     ArenaRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)
 
 def ArenaRewardExcelStartRewardParcelAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelAmountFieldVector(builder, numElems: int) -> int:
     return ArenaRewardExcelStartRewardParcelAmountFieldVector(builder, numElems)

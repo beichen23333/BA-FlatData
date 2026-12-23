@@ -28,14 +28,14 @@ class MinigameCCGLevelExcel(object):
     def LevelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameCCGLevelExcel
     def CCGIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameCCGLevelExcel
@@ -56,7 +56,7 @@ class MinigameCCGLevelExcel(object):
     def BGMIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def MinigameCCGLevelExcelStart(builder):
@@ -66,13 +66,13 @@ def Start(builder):
     MinigameCCGLevelExcelStart(builder)
 
 def MinigameCCGLevelExcelAddLevelIdField(builder, levelIdField):
-    builder.PrependInt32Slot(0, levelIdField, 0)
+    builder.PrependInt64Slot(0, levelIdField, 0)
 
 def AddLevelIdField(builder, levelIdField):
     MinigameCCGLevelExcelAddLevelIdField(builder, levelIdField)
 
 def MinigameCCGLevelExcelAddCCGIdField(builder, cCGIdField):
-    builder.PrependInt32Slot(1, cCGIdField, 0)
+    builder.PrependInt64Slot(1, cCGIdField, 0)
 
 def AddCCGIdField(builder, cCGIdField):
     MinigameCCGLevelExcelAddCCGIdField(builder, cCGIdField)
@@ -90,7 +90,7 @@ def AddBackgroundPathField(builder, backgroundPathField):
     MinigameCCGLevelExcelAddBackgroundPathField(builder, backgroundPathField)
 
 def MinigameCCGLevelExcelAddBGMIdField(builder, bGMIdField):
-    builder.PrependInt32Slot(4, bGMIdField, 0)
+    builder.PrependInt64Slot(4, bGMIdField, 0)
 
 def AddBGMIdField(builder, bGMIdField):
     MinigameCCGLevelExcelAddBGMIdField(builder, bGMIdField)

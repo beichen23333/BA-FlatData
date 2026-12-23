@@ -28,7 +28,7 @@ class RecipeCraftExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # RecipeCraftExcel
@@ -49,7 +49,7 @@ class RecipeCraftExcel(object):
     def RecipeIngredientIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # RecipeCraftExcel
@@ -91,14 +91,14 @@ class RecipeCraftExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # RecipeCraftExcel
     def ParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # RecipeCraftExcel
@@ -138,14 +138,14 @@ class RecipeCraftExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # RecipeCraftExcel
     def ResultAmountMinFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # RecipeCraftExcel
@@ -165,14 +165,14 @@ class RecipeCraftExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # RecipeCraftExcel
     def ResultAmountMaxFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # RecipeCraftExcel
@@ -194,7 +194,7 @@ def Start(builder):
     RecipeCraftExcelStart(builder)
 
 def RecipeCraftExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     RecipeCraftExcelAddIdField(builder, idField)
@@ -212,7 +212,7 @@ def AddRecipeTypeField(builder, recipeTypeField):
     RecipeCraftExcelAddRecipeTypeField(builder, recipeTypeField)
 
 def RecipeCraftExcelAddRecipeIngredientIdField(builder, recipeIngredientIdField):
-    builder.PrependInt32Slot(3, recipeIngredientIdField, 0)
+    builder.PrependInt64Slot(3, recipeIngredientIdField, 0)
 
 def AddRecipeIngredientIdField(builder, recipeIngredientIdField):
     RecipeCraftExcelAddRecipeIngredientIdField(builder, recipeIngredientIdField)
@@ -242,7 +242,7 @@ def AddParcelIdField(builder, parcelIdField):
     RecipeCraftExcelAddParcelIdField(builder, parcelIdField)
 
 def RecipeCraftExcelStartParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartParcelIdFieldVector(builder, numElems: int) -> int:
     return RecipeCraftExcelStartParcelIdFieldVector(builder, numElems)
@@ -266,7 +266,7 @@ def AddResultAmountMinField(builder, resultAmountMinField):
     RecipeCraftExcelAddResultAmountMinField(builder, resultAmountMinField)
 
 def RecipeCraftExcelStartResultAmountMinFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartResultAmountMinFieldVector(builder, numElems: int) -> int:
     return RecipeCraftExcelStartResultAmountMinFieldVector(builder, numElems)
@@ -278,7 +278,7 @@ def AddResultAmountMaxField(builder, resultAmountMaxField):
     RecipeCraftExcelAddResultAmountMaxField(builder, resultAmountMaxField)
 
 def RecipeCraftExcelStartResultAmountMaxFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartResultAmountMaxFieldVector(builder, numElems: int) -> int:
     return RecipeCraftExcelStartResultAmountMaxFieldVector(builder, numElems)

@@ -28,7 +28,7 @@ class ProductSelectExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ProductSelectExcel
@@ -63,7 +63,7 @@ class ProductSelectExcel(object):
     def PriceField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ProductSelectExcel
@@ -84,7 +84,7 @@ class ProductSelectExcel(object):
     def PurchasePeriodLimitField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ProductSelectExcel
@@ -119,14 +119,14 @@ class ProductSelectExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ProductSelectExcel
     def ParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ProductSelectExcel
@@ -146,14 +146,14 @@ class ProductSelectExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ProductSelectExcel
     def ParcelAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ProductSelectExcel
@@ -173,14 +173,14 @@ class ProductSelectExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ProductSelectExcel
     def ProductSelectionSlotFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ProductSelectExcel
@@ -202,7 +202,7 @@ def Start(builder):
     ProductSelectExcelStart(builder)
 
 def ProductSelectExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     ProductSelectExcelAddIdField(builder, idField)
@@ -232,7 +232,7 @@ def AddStoreTypeField(builder, storeTypeField):
     ProductSelectExcelAddStoreTypeField(builder, storeTypeField)
 
 def ProductSelectExcelAddPriceField(builder, priceField):
-    builder.PrependInt32Slot(5, priceField, 0)
+    builder.PrependInt64Slot(5, priceField, 0)
 
 def AddPriceField(builder, priceField):
     ProductSelectExcelAddPriceField(builder, priceField)
@@ -250,7 +250,7 @@ def AddPurchasePeriodTypeField(builder, purchasePeriodTypeField):
     ProductSelectExcelAddPurchasePeriodTypeField(builder, purchasePeriodTypeField)
 
 def ProductSelectExcelAddPurchasePeriodLimitField(builder, purchasePeriodLimitField):
-    builder.PrependInt32Slot(8, purchasePeriodLimitField, 0)
+    builder.PrependInt64Slot(8, purchasePeriodLimitField, 0)
 
 def AddPurchasePeriodLimitField(builder, purchasePeriodLimitField):
     ProductSelectExcelAddPurchasePeriodLimitField(builder, purchasePeriodLimitField)
@@ -274,7 +274,7 @@ def AddParcelIdField(builder, parcelIdField):
     ProductSelectExcelAddParcelIdField(builder, parcelIdField)
 
 def ProductSelectExcelStartParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartParcelIdFieldVector(builder, numElems: int) -> int:
     return ProductSelectExcelStartParcelIdFieldVector(builder, numElems)
@@ -286,7 +286,7 @@ def AddParcelAmountField(builder, parcelAmountField):
     ProductSelectExcelAddParcelAmountField(builder, parcelAmountField)
 
 def ProductSelectExcelStartParcelAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartParcelAmountFieldVector(builder, numElems: int) -> int:
     return ProductSelectExcelStartParcelAmountFieldVector(builder, numElems)
@@ -298,7 +298,7 @@ def AddProductSelectionSlotField(builder, productSelectionSlotField):
     ProductSelectExcelAddProductSelectionSlotField(builder, productSelectionSlotField)
 
 def ProductSelectExcelStartProductSelectionSlotFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartProductSelectionSlotFieldVector(builder, numElems: int) -> int:
     return ProductSelectExcelStartProductSelectionSlotFieldVector(builder, numElems)

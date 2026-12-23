@@ -28,7 +28,7 @@ class FarmingDungeonLocationManageExcel(object):
     def FarmingDungeonLocationIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FarmingDungeonLocationManageExcel
@@ -56,7 +56,7 @@ class FarmingDungeonLocationManageExcel(object):
     def OrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FarmingDungeonLocationManageExcel
@@ -101,7 +101,7 @@ def Start(builder):
     FarmingDungeonLocationManageExcelStart(builder)
 
 def FarmingDungeonLocationManageExcelAddFarmingDungeonLocationIdField(builder, farmingDungeonLocationIdField):
-    builder.PrependInt32Slot(0, farmingDungeonLocationIdField, 0)
+    builder.PrependInt64Slot(0, farmingDungeonLocationIdField, 0)
 
 def AddFarmingDungeonLocationIdField(builder, farmingDungeonLocationIdField):
     FarmingDungeonLocationManageExcelAddFarmingDungeonLocationIdField(builder, farmingDungeonLocationIdField)
@@ -125,7 +125,7 @@ def AddSchoolDungeonTypeField(builder, schoolDungeonTypeField):
     FarmingDungeonLocationManageExcelAddSchoolDungeonTypeField(builder, schoolDungeonTypeField)
 
 def FarmingDungeonLocationManageExcelAddOrderField(builder, orderField):
-    builder.PrependInt32Slot(4, orderField, 0)
+    builder.PrependInt64Slot(4, orderField, 0)
 
 def AddOrderField(builder, orderField):
     FarmingDungeonLocationManageExcelAddOrderField(builder, orderField)

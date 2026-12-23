@@ -28,21 +28,21 @@ class EventContentBuffGroupExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentBuffGroupExcel
     def BuffContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentBuffGroupExcel
     def BuffGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentBuffGroupExcel
@@ -56,7 +56,7 @@ class EventContentBuffGroupExcel(object):
     def EventContentBuffId1Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentBuffGroupExcel
@@ -77,7 +77,7 @@ class EventContentBuffGroupExcel(object):
     def EventContentBuffId2Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentBuffGroupExcel
@@ -98,7 +98,7 @@ class EventContentBuffGroupExcel(object):
     def EventContentDebuffIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentBuffGroupExcel
@@ -119,7 +119,7 @@ class EventContentBuffGroupExcel(object):
     def BuffGroupProbField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def EventContentBuffGroupExcelStart(builder):
@@ -129,19 +129,19 @@ def Start(builder):
     EventContentBuffGroupExcelStart(builder)
 
 def EventContentBuffGroupExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentBuffGroupExcelAddEventContentIdField(builder, eventContentIdField)
 
 def EventContentBuffGroupExcelAddBuffContentIdField(builder, buffContentIdField):
-    builder.PrependInt32Slot(1, buffContentIdField, 0)
+    builder.PrependInt64Slot(1, buffContentIdField, 0)
 
 def AddBuffContentIdField(builder, buffContentIdField):
     EventContentBuffGroupExcelAddBuffContentIdField(builder, buffContentIdField)
 
 def EventContentBuffGroupExcelAddBuffGroupIdField(builder, buffGroupIdField):
-    builder.PrependInt32Slot(2, buffGroupIdField, 0)
+    builder.PrependInt64Slot(2, buffGroupIdField, 0)
 
 def AddBuffGroupIdField(builder, buffGroupIdField):
     EventContentBuffGroupExcelAddBuffGroupIdField(builder, buffGroupIdField)
@@ -153,7 +153,7 @@ def AddBuffGroupNameLocalizeCodeIdField(builder, buffGroupNameLocalizeCodeIdFiel
     EventContentBuffGroupExcelAddBuffGroupNameLocalizeCodeIdField(builder, buffGroupNameLocalizeCodeIdField)
 
 def EventContentBuffGroupExcelAddEventContentBuffId1Field(builder, eventContentBuffId1Field):
-    builder.PrependInt32Slot(4, eventContentBuffId1Field, 0)
+    builder.PrependInt64Slot(4, eventContentBuffId1Field, 0)
 
 def AddEventContentBuffId1Field(builder, eventContentBuffId1Field):
     EventContentBuffGroupExcelAddEventContentBuffId1Field(builder, eventContentBuffId1Field)
@@ -171,7 +171,7 @@ def AddBuffDescriptionIconPath1Field(builder, buffDescriptionIconPath1Field):
     EventContentBuffGroupExcelAddBuffDescriptionIconPath1Field(builder, buffDescriptionIconPath1Field)
 
 def EventContentBuffGroupExcelAddEventContentBuffId2Field(builder, eventContentBuffId2Field):
-    builder.PrependInt32Slot(7, eventContentBuffId2Field, 0)
+    builder.PrependInt64Slot(7, eventContentBuffId2Field, 0)
 
 def AddEventContentBuffId2Field(builder, eventContentBuffId2Field):
     EventContentBuffGroupExcelAddEventContentBuffId2Field(builder, eventContentBuffId2Field)
@@ -189,7 +189,7 @@ def AddBuffDescriptionIconPath2Field(builder, buffDescriptionIconPath2Field):
     EventContentBuffGroupExcelAddBuffDescriptionIconPath2Field(builder, buffDescriptionIconPath2Field)
 
 def EventContentBuffGroupExcelAddEventContentDebuffIdField(builder, eventContentDebuffIdField):
-    builder.PrependInt32Slot(10, eventContentDebuffIdField, 0)
+    builder.PrependInt64Slot(10, eventContentDebuffIdField, 0)
 
 def AddEventContentDebuffIdField(builder, eventContentDebuffIdField):
     EventContentBuffGroupExcelAddEventContentDebuffIdField(builder, eventContentDebuffIdField)
@@ -207,7 +207,7 @@ def AddDeBuffDescriptionIconPathField(builder, deBuffDescriptionIconPathField):
     EventContentBuffGroupExcelAddDeBuffDescriptionIconPathField(builder, deBuffDescriptionIconPathField)
 
 def EventContentBuffGroupExcelAddBuffGroupProbField(builder, buffGroupProbField):
-    builder.PrependInt32Slot(13, buffGroupProbField, 0)
+    builder.PrependInt64Slot(13, buffGroupProbField, 0)
 
 def AddBuffGroupProbField(builder, buffGroupProbField):
     EventContentBuffGroupExcelAddBuffGroupProbField(builder, buffGroupProbField)

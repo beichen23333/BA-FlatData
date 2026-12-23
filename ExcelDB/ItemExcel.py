@@ -28,14 +28,14 @@ class ItemExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ItemExcel
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ItemExcel
@@ -70,7 +70,7 @@ class ItemExcel(object):
     def QualityField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ItemExcel
@@ -119,14 +119,14 @@ class ItemExcel(object):
     def UsingResultIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ItemExcel
     def UsingResultAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ItemExcel
@@ -147,14 +147,14 @@ class ItemExcel(object):
     def ExpiryChangeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ItemExcel
     def ExpiryChangeAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ItemExcel
@@ -168,7 +168,7 @@ class ItemExcel(object):
     def TierUpgradeRecipeCraftIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ItemExcel
@@ -209,28 +209,28 @@ class ItemExcel(object):
     def CraftQualityTier0Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(50))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ItemExcel
     def CraftQualityTier1Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(52))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ItemExcel
     def CraftQualityTier2Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(54))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ItemExcel
     def ShiftingCraftQualityField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(56))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ItemExcel
@@ -292,7 +292,7 @@ class ItemExcel(object):
     def ShortcutTypeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(68))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ItemExcel
@@ -306,14 +306,14 @@ class ItemExcel(object):
     def AlertPopupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(72))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ItemExcel
     def ShiftingCraftRecipeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(74))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ItemExcel
@@ -330,13 +330,13 @@ def Start(builder):
     ItemExcelStart(builder)
 
 def ItemExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     ItemExcelAddIdField(builder, idField)
 
 def ItemExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(1, groupIdField, 0)
+    builder.PrependInt64Slot(1, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     ItemExcelAddGroupIdField(builder, groupIdField)
@@ -366,7 +366,7 @@ def AddItemCategoryField(builder, itemCategoryField):
     ItemExcelAddItemCategoryField(builder, itemCategoryField)
 
 def ItemExcelAddQualityField(builder, qualityField):
-    builder.PrependInt32Slot(6, qualityField, 0)
+    builder.PrependInt64Slot(6, qualityField, 0)
 
 def AddQualityField(builder, qualityField):
     ItemExcelAddQualityField(builder, qualityField)
@@ -408,13 +408,13 @@ def AddUsingResultParcelTypeField(builder, usingResultParcelTypeField):
     ItemExcelAddUsingResultParcelTypeField(builder, usingResultParcelTypeField)
 
 def ItemExcelAddUsingResultIdField(builder, usingResultIdField):
-    builder.PrependInt32Slot(13, usingResultIdField, 0)
+    builder.PrependInt64Slot(13, usingResultIdField, 0)
 
 def AddUsingResultIdField(builder, usingResultIdField):
     ItemExcelAddUsingResultIdField(builder, usingResultIdField)
 
 def ItemExcelAddUsingResultAmountField(builder, usingResultAmountField):
-    builder.PrependInt32Slot(14, usingResultAmountField, 0)
+    builder.PrependInt64Slot(14, usingResultAmountField, 0)
 
 def AddUsingResultAmountField(builder, usingResultAmountField):
     ItemExcelAddUsingResultAmountField(builder, usingResultAmountField)
@@ -432,13 +432,13 @@ def AddExpiryChangeParcelTypeField(builder, expiryChangeParcelTypeField):
     ItemExcelAddExpiryChangeParcelTypeField(builder, expiryChangeParcelTypeField)
 
 def ItemExcelAddExpiryChangeIdField(builder, expiryChangeIdField):
-    builder.PrependInt32Slot(17, expiryChangeIdField, 0)
+    builder.PrependInt64Slot(17, expiryChangeIdField, 0)
 
 def AddExpiryChangeIdField(builder, expiryChangeIdField):
     ItemExcelAddExpiryChangeIdField(builder, expiryChangeIdField)
 
 def ItemExcelAddExpiryChangeAmountField(builder, expiryChangeAmountField):
-    builder.PrependInt32Slot(18, expiryChangeAmountField, 0)
+    builder.PrependInt64Slot(18, expiryChangeAmountField, 0)
 
 def AddExpiryChangeAmountField(builder, expiryChangeAmountField):
     ItemExcelAddExpiryChangeAmountField(builder, expiryChangeAmountField)
@@ -450,7 +450,7 @@ def AddCanTierUpgradeField(builder, canTierUpgradeField):
     ItemExcelAddCanTierUpgradeField(builder, canTierUpgradeField)
 
 def ItemExcelAddTierUpgradeRecipeCraftIdField(builder, tierUpgradeRecipeCraftIdField):
-    builder.PrependInt32Slot(20, tierUpgradeRecipeCraftIdField, 0)
+    builder.PrependInt64Slot(20, tierUpgradeRecipeCraftIdField, 0)
 
 def AddTierUpgradeRecipeCraftIdField(builder, tierUpgradeRecipeCraftIdField):
     ItemExcelAddTierUpgradeRecipeCraftIdField(builder, tierUpgradeRecipeCraftIdField)
@@ -474,25 +474,25 @@ def AddIsCollaborationField(builder, isCollaborationField):
     ItemExcelAddIsCollaborationField(builder, isCollaborationField)
 
 def ItemExcelAddCraftQualityTier0Field(builder, craftQualityTier0Field):
-    builder.PrependInt32Slot(23, craftQualityTier0Field, 0)
+    builder.PrependInt64Slot(23, craftQualityTier0Field, 0)
 
 def AddCraftQualityTier0Field(builder, craftQualityTier0Field):
     ItemExcelAddCraftQualityTier0Field(builder, craftQualityTier0Field)
 
 def ItemExcelAddCraftQualityTier1Field(builder, craftQualityTier1Field):
-    builder.PrependInt32Slot(24, craftQualityTier1Field, 0)
+    builder.PrependInt64Slot(24, craftQualityTier1Field, 0)
 
 def AddCraftQualityTier1Field(builder, craftQualityTier1Field):
     ItemExcelAddCraftQualityTier1Field(builder, craftQualityTier1Field)
 
 def ItemExcelAddCraftQualityTier2Field(builder, craftQualityTier2Field):
-    builder.PrependInt32Slot(25, craftQualityTier2Field, 0)
+    builder.PrependInt64Slot(25, craftQualityTier2Field, 0)
 
 def AddCraftQualityTier2Field(builder, craftQualityTier2Field):
     ItemExcelAddCraftQualityTier2Field(builder, craftQualityTier2Field)
 
 def ItemExcelAddShiftingCraftQualityField(builder, shiftingCraftQualityField):
-    builder.PrependInt32Slot(26, shiftingCraftQualityField, 0)
+    builder.PrependInt64Slot(26, shiftingCraftQualityField, 0)
 
 def AddShiftingCraftQualityField(builder, shiftingCraftQualityField):
     ItemExcelAddShiftingCraftQualityField(builder, shiftingCraftQualityField)
@@ -534,7 +534,7 @@ def AddIsOverrideExpirationField(builder, isOverrideExpirationField):
     ItemExcelAddIsOverrideExpirationField(builder, isOverrideExpirationField)
 
 def ItemExcelAddShortcutTypeIdField(builder, shortcutTypeIdField):
-    builder.PrependInt32Slot(32, shortcutTypeIdField, 0)
+    builder.PrependInt64Slot(32, shortcutTypeIdField, 0)
 
 def AddShortcutTypeIdField(builder, shortcutTypeIdField):
     ItemExcelAddShortcutTypeIdField(builder, shortcutTypeIdField)
@@ -546,13 +546,13 @@ def AddGachaTicketField(builder, gachaTicketField):
     ItemExcelAddGachaTicketField(builder, gachaTicketField)
 
 def ItemExcelAddAlertPopupIdField(builder, alertPopupIdField):
-    builder.PrependInt32Slot(34, alertPopupIdField, 0)
+    builder.PrependInt64Slot(34, alertPopupIdField, 0)
 
 def AddAlertPopupIdField(builder, alertPopupIdField):
     ItemExcelAddAlertPopupIdField(builder, alertPopupIdField)
 
 def ItemExcelAddShiftingCraftRecipeField(builder, shiftingCraftRecipeField):
-    builder.PrependInt32Slot(35, shiftingCraftRecipeField, 0)
+    builder.PrependInt64Slot(35, shiftingCraftRecipeField, 0)
 
 def AddShiftingCraftRecipeField(builder, shiftingCraftRecipeField):
     ItemExcelAddShiftingCraftRecipeField(builder, shiftingCraftRecipeField)

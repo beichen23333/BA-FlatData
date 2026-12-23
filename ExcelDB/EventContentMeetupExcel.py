@@ -28,28 +28,28 @@ class EventContentMeetupExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentMeetupExcel
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentMeetupExcel
     def CharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentMeetupExcel
     def ConditionScenarioGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentMeetupExcel
@@ -64,14 +64,14 @@ class EventContentMeetupExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EventContentMeetupExcel
     def ConditionParameterFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EventContentMeetupExcel
@@ -100,25 +100,25 @@ def Start(builder):
     EventContentMeetupExcelStart(builder)
 
 def EventContentMeetupExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     EventContentMeetupExcelAddIdField(builder, idField)
 
 def EventContentMeetupExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(1, eventContentIdField, 0)
+    builder.PrependInt64Slot(1, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentMeetupExcelAddEventContentIdField(builder, eventContentIdField)
 
 def EventContentMeetupExcelAddCharacterIdField(builder, characterIdField):
-    builder.PrependInt32Slot(2, characterIdField, 0)
+    builder.PrependInt64Slot(2, characterIdField, 0)
 
 def AddCharacterIdField(builder, characterIdField):
     EventContentMeetupExcelAddCharacterIdField(builder, characterIdField)
 
 def EventContentMeetupExcelAddConditionScenarioGroupIdField(builder, conditionScenarioGroupIdField):
-    builder.PrependInt32Slot(3, conditionScenarioGroupIdField, 0)
+    builder.PrependInt64Slot(3, conditionScenarioGroupIdField, 0)
 
 def AddConditionScenarioGroupIdField(builder, conditionScenarioGroupIdField):
     EventContentMeetupExcelAddConditionScenarioGroupIdField(builder, conditionScenarioGroupIdField)
@@ -136,7 +136,7 @@ def AddConditionParameterField(builder, conditionParameterField):
     EventContentMeetupExcelAddConditionParameterField(builder, conditionParameterField)
 
 def EventContentMeetupExcelStartConditionParameterFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartConditionParameterFieldVector(builder, numElems: int) -> int:
     return EventContentMeetupExcelStartConditionParameterFieldVector(builder, numElems)

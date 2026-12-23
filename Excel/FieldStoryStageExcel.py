@@ -28,14 +28,14 @@ class FieldStoryStageExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldStoryStageExcel
     def SeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldStoryStageExcel
@@ -49,7 +49,7 @@ class FieldStoryStageExcel(object):
     def BattleDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldStoryStageExcel
@@ -70,21 +70,21 @@ class FieldStoryStageExcel(object):
     def GroundIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldStoryStageExcel
     def BGMIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldStoryStageExcel
     def FixedEchelonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldStoryStageExcel
@@ -101,13 +101,13 @@ def Start(builder):
     FieldStoryStageExcelStart(builder)
 
 def FieldStoryStageExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     FieldStoryStageExcelAddIdField(builder, idField)
 
 def FieldStoryStageExcelAddSeasonIdField(builder, seasonIdField):
-    builder.PrependInt32Slot(1, seasonIdField, 0)
+    builder.PrependInt64Slot(1, seasonIdField, 0)
 
 def AddSeasonIdField(builder, seasonIdField):
     FieldStoryStageExcelAddSeasonIdField(builder, seasonIdField)
@@ -119,7 +119,7 @@ def AddNameField(builder, nameField):
     FieldStoryStageExcelAddNameField(builder, nameField)
 
 def FieldStoryStageExcelAddBattleDurationField(builder, battleDurationField):
-    builder.PrependInt32Slot(3, battleDurationField, 0)
+    builder.PrependInt64Slot(3, battleDurationField, 0)
 
 def AddBattleDurationField(builder, battleDurationField):
     FieldStoryStageExcelAddBattleDurationField(builder, battleDurationField)
@@ -137,19 +137,19 @@ def AddRecommandLevelField(builder, recommandLevelField):
     FieldStoryStageExcelAddRecommandLevelField(builder, recommandLevelField)
 
 def FieldStoryStageExcelAddGroundIDField(builder, groundIDField):
-    builder.PrependInt32Slot(6, groundIDField, 0)
+    builder.PrependInt64Slot(6, groundIDField, 0)
 
 def AddGroundIDField(builder, groundIDField):
     FieldStoryStageExcelAddGroundIDField(builder, groundIDField)
 
 def FieldStoryStageExcelAddBGMIdField(builder, bGMIdField):
-    builder.PrependInt32Slot(7, bGMIdField, 0)
+    builder.PrependInt64Slot(7, bGMIdField, 0)
 
 def AddBGMIdField(builder, bGMIdField):
     FieldStoryStageExcelAddBGMIdField(builder, bGMIdField)
 
 def FieldStoryStageExcelAddFixedEchelonIdField(builder, fixedEchelonIdField):
-    builder.PrependInt32Slot(8, fixedEchelonIdField, 0)
+    builder.PrependInt64Slot(8, fixedEchelonIdField, 0)
 
 def AddFixedEchelonIdField(builder, fixedEchelonIdField):
     FieldStoryStageExcelAddFixedEchelonIdField(builder, fixedEchelonIdField)

@@ -28,7 +28,7 @@ class MinigameTBGObjectExcel(object):
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGObjectExcel
@@ -63,7 +63,7 @@ class MinigameTBGObjectExcel(object):
     def ObjectCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGObjectExcel
@@ -77,7 +77,7 @@ class MinigameTBGObjectExcel(object):
     def SessionCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGObjectExcel
@@ -108,7 +108,7 @@ def Start(builder):
     MinigameTBGObjectExcelStart(builder)
 
 def MinigameTBGObjectExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(0, uniqueIdField, 0)
+    builder.PrependInt64Slot(0, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     MinigameTBGObjectExcelAddUniqueIdField(builder, uniqueIdField)
@@ -138,7 +138,7 @@ def AddObjectCostTypeField(builder, objectCostTypeField):
     MinigameTBGObjectExcelAddObjectCostTypeField(builder, objectCostTypeField)
 
 def MinigameTBGObjectExcelAddObjectCostIdField(builder, objectCostIdField):
-    builder.PrependInt32Slot(5, objectCostIdField, 0)
+    builder.PrependInt64Slot(5, objectCostIdField, 0)
 
 def AddObjectCostIdField(builder, objectCostIdField):
     MinigameTBGObjectExcelAddObjectCostIdField(builder, objectCostIdField)
@@ -150,7 +150,7 @@ def AddObjectCostAmountField(builder, objectCostAmountField):
     MinigameTBGObjectExcelAddObjectCostAmountField(builder, objectCostAmountField)
 
 def MinigameTBGObjectExcelAddSessionCostIdField(builder, sessionCostIdField):
-    builder.PrependInt32Slot(7, sessionCostIdField, 0)
+    builder.PrependInt64Slot(7, sessionCostIdField, 0)
 
 def AddSessionCostIdField(builder, sessionCostIdField):
     MinigameTBGObjectExcelAddSessionCostIdField(builder, sessionCostIdField)

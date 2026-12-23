@@ -28,7 +28,7 @@ class ShopFreeRecruitExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopFreeRecruitExcel
@@ -71,14 +71,14 @@ class ShopFreeRecruitExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ShopFreeRecruitExcel
     def ShopRecruitIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ShopFreeRecruitExcel
@@ -100,7 +100,7 @@ def Start(builder):
     ShopFreeRecruitExcelStart(builder)
 
 def ShopFreeRecruitExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     ShopFreeRecruitExcelAddIdField(builder, idField)
@@ -142,7 +142,7 @@ def AddShopRecruitIdField(builder, shopRecruitIdField):
     ShopFreeRecruitExcelAddShopRecruitIdField(builder, shopRecruitIdField)
 
 def ShopFreeRecruitExcelStartShopRecruitIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartShopRecruitIdFieldVector(builder, numElems: int) -> int:
     return ShopFreeRecruitExcelStartShopRecruitIdFieldVector(builder, numElems)

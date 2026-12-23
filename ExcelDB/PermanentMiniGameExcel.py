@@ -28,21 +28,21 @@ class PermanentMiniGameExcel(object):
     def EventContentGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PermanentMiniGameExcel
     def OriginalEventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PermanentMiniGameExcel
     def PermanentEventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PermanentMiniGameExcel
@@ -56,14 +56,14 @@ class PermanentMiniGameExcel(object):
     def DisplayOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PermanentMiniGameExcel
     def ScoreRewardGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PermanentMiniGameExcel
@@ -84,7 +84,7 @@ class PermanentMiniGameExcel(object):
     def SessionCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PermanentMiniGameExcel
@@ -126,7 +126,7 @@ class PermanentMiniGameExcel(object):
     def SpoilerConditionScenarioGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PermanentMiniGameExcel
@@ -154,7 +154,7 @@ class PermanentMiniGameExcel(object):
     def RankScore1Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PermanentMiniGameExcel
@@ -168,7 +168,7 @@ class PermanentMiniGameExcel(object):
     def RankScore2Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PermanentMiniGameExcel
@@ -182,7 +182,7 @@ class PermanentMiniGameExcel(object):
     def RankScore3Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PermanentMiniGameExcel
@@ -196,7 +196,7 @@ class PermanentMiniGameExcel(object):
     def RankScore4Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(52))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PermanentMiniGameExcel
@@ -210,7 +210,7 @@ class PermanentMiniGameExcel(object):
     def RankScore5Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(56))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def PermanentMiniGameExcelStart(builder):
@@ -220,19 +220,19 @@ def Start(builder):
     PermanentMiniGameExcelStart(builder)
 
 def PermanentMiniGameExcelAddEventContentGroupIdField(builder, eventContentGroupIdField):
-    builder.PrependInt32Slot(0, eventContentGroupIdField, 0)
+    builder.PrependInt64Slot(0, eventContentGroupIdField, 0)
 
 def AddEventContentGroupIdField(builder, eventContentGroupIdField):
     PermanentMiniGameExcelAddEventContentGroupIdField(builder, eventContentGroupIdField)
 
 def PermanentMiniGameExcelAddOriginalEventContentIdField(builder, originalEventContentIdField):
-    builder.PrependInt32Slot(1, originalEventContentIdField, 0)
+    builder.PrependInt64Slot(1, originalEventContentIdField, 0)
 
 def AddOriginalEventContentIdField(builder, originalEventContentIdField):
     PermanentMiniGameExcelAddOriginalEventContentIdField(builder, originalEventContentIdField)
 
 def PermanentMiniGameExcelAddPermanentEventContentIdField(builder, permanentEventContentIdField):
-    builder.PrependInt32Slot(2, permanentEventContentIdField, 0)
+    builder.PrependInt64Slot(2, permanentEventContentIdField, 0)
 
 def AddPermanentEventContentIdField(builder, permanentEventContentIdField):
     PermanentMiniGameExcelAddPermanentEventContentIdField(builder, permanentEventContentIdField)
@@ -244,13 +244,13 @@ def AddEventContentTypeField(builder, eventContentTypeField):
     PermanentMiniGameExcelAddEventContentTypeField(builder, eventContentTypeField)
 
 def PermanentMiniGameExcelAddDisplayOrderField(builder, displayOrderField):
-    builder.PrependInt32Slot(4, displayOrderField, 0)
+    builder.PrependInt64Slot(4, displayOrderField, 0)
 
 def AddDisplayOrderField(builder, displayOrderField):
     PermanentMiniGameExcelAddDisplayOrderField(builder, displayOrderField)
 
 def PermanentMiniGameExcelAddScoreRewardGroupIdField(builder, scoreRewardGroupIdField):
-    builder.PrependInt32Slot(5, scoreRewardGroupIdField, 0)
+    builder.PrependInt64Slot(5, scoreRewardGroupIdField, 0)
 
 def AddScoreRewardGroupIdField(builder, scoreRewardGroupIdField):
     PermanentMiniGameExcelAddScoreRewardGroupIdField(builder, scoreRewardGroupIdField)
@@ -268,7 +268,7 @@ def AddSessionCostLocalizeEtcIdField(builder, sessionCostLocalizeEtcIdField):
     PermanentMiniGameExcelAddSessionCostLocalizeEtcIdField(builder, sessionCostLocalizeEtcIdField)
 
 def PermanentMiniGameExcelAddSessionCostIdField(builder, sessionCostIdField):
-    builder.PrependInt32Slot(8, sessionCostIdField, 0)
+    builder.PrependInt64Slot(8, sessionCostIdField, 0)
 
 def AddSessionCostIdField(builder, sessionCostIdField):
     PermanentMiniGameExcelAddSessionCostIdField(builder, sessionCostIdField)
@@ -304,7 +304,7 @@ def AddLocalizeDescField(builder, localizeDescField):
     PermanentMiniGameExcelAddLocalizeDescField(builder, localizeDescField)
 
 def PermanentMiniGameExcelAddSpoilerConditionScenarioGroupIdField(builder, spoilerConditionScenarioGroupIdField):
-    builder.PrependInt32Slot(14, spoilerConditionScenarioGroupIdField, 0)
+    builder.PrependInt64Slot(14, spoilerConditionScenarioGroupIdField, 0)
 
 def AddSpoilerConditionScenarioGroupIdField(builder, spoilerConditionScenarioGroupIdField):
     PermanentMiniGameExcelAddSpoilerConditionScenarioGroupIdField(builder, spoilerConditionScenarioGroupIdField)
@@ -328,7 +328,7 @@ def AddRankName1Field(builder, rankName1Field):
     PermanentMiniGameExcelAddRankName1Field(builder, rankName1Field)
 
 def PermanentMiniGameExcelAddRankScore1Field(builder, rankScore1Field):
-    builder.PrependInt32Slot(18, rankScore1Field, 0)
+    builder.PrependInt64Slot(18, rankScore1Field, 0)
 
 def AddRankScore1Field(builder, rankScore1Field):
     PermanentMiniGameExcelAddRankScore1Field(builder, rankScore1Field)
@@ -340,7 +340,7 @@ def AddRankName2Field(builder, rankName2Field):
     PermanentMiniGameExcelAddRankName2Field(builder, rankName2Field)
 
 def PermanentMiniGameExcelAddRankScore2Field(builder, rankScore2Field):
-    builder.PrependInt32Slot(20, rankScore2Field, 0)
+    builder.PrependInt64Slot(20, rankScore2Field, 0)
 
 def AddRankScore2Field(builder, rankScore2Field):
     PermanentMiniGameExcelAddRankScore2Field(builder, rankScore2Field)
@@ -352,7 +352,7 @@ def AddRankName3Field(builder, rankName3Field):
     PermanentMiniGameExcelAddRankName3Field(builder, rankName3Field)
 
 def PermanentMiniGameExcelAddRankScore3Field(builder, rankScore3Field):
-    builder.PrependInt32Slot(22, rankScore3Field, 0)
+    builder.PrependInt64Slot(22, rankScore3Field, 0)
 
 def AddRankScore3Field(builder, rankScore3Field):
     PermanentMiniGameExcelAddRankScore3Field(builder, rankScore3Field)
@@ -364,7 +364,7 @@ def AddRankName4Field(builder, rankName4Field):
     PermanentMiniGameExcelAddRankName4Field(builder, rankName4Field)
 
 def PermanentMiniGameExcelAddRankScore4Field(builder, rankScore4Field):
-    builder.PrependInt32Slot(24, rankScore4Field, 0)
+    builder.PrependInt64Slot(24, rankScore4Field, 0)
 
 def AddRankScore4Field(builder, rankScore4Field):
     PermanentMiniGameExcelAddRankScore4Field(builder, rankScore4Field)
@@ -376,7 +376,7 @@ def AddRankName5Field(builder, rankName5Field):
     PermanentMiniGameExcelAddRankName5Field(builder, rankName5Field)
 
 def PermanentMiniGameExcelAddRankScore5Field(builder, rankScore5Field):
-    builder.PrependInt32Slot(26, rankScore5Field, 0)
+    builder.PrependInt64Slot(26, rankScore5Field, 0)
 
 def AddRankScore5Field(builder, rankScore5Field):
     PermanentMiniGameExcelAddRankScore5Field(builder, rankScore5Field)

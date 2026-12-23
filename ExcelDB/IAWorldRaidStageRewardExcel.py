@@ -28,7 +28,7 @@ class IAWorldRaidStageRewardExcel(object):
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # IAWorldRaidStageRewardExcel
@@ -42,7 +42,7 @@ class IAWorldRaidStageRewardExcel(object):
     def ClearStageRewardProbField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # IAWorldRaidStageRewardExcel
@@ -56,7 +56,7 @@ class IAWorldRaidStageRewardExcel(object):
     def ClearStageRewardParcelUniqueIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # IAWorldRaidStageRewardExcel
@@ -70,7 +70,7 @@ class IAWorldRaidStageRewardExcel(object):
     def ClearStageRewardAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def IAWorldRaidStageRewardExcelStart(builder):
@@ -80,7 +80,7 @@ def Start(builder):
     IAWorldRaidStageRewardExcelStart(builder)
 
 def IAWorldRaidStageRewardExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(0, groupIdField, 0)
+    builder.PrependInt64Slot(0, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     IAWorldRaidStageRewardExcelAddGroupIdField(builder, groupIdField)
@@ -92,7 +92,7 @@ def AddIsClearStageRewardHideInfoField(builder, isClearStageRewardHideInfoField)
     IAWorldRaidStageRewardExcelAddIsClearStageRewardHideInfoField(builder, isClearStageRewardHideInfoField)
 
 def IAWorldRaidStageRewardExcelAddClearStageRewardProbField(builder, clearStageRewardProbField):
-    builder.PrependInt32Slot(2, clearStageRewardProbField, 0)
+    builder.PrependInt64Slot(2, clearStageRewardProbField, 0)
 
 def AddClearStageRewardProbField(builder, clearStageRewardProbField):
     IAWorldRaidStageRewardExcelAddClearStageRewardProbField(builder, clearStageRewardProbField)
@@ -104,7 +104,7 @@ def AddClearStageRewardParcelTypeField(builder, clearStageRewardParcelTypeField)
     IAWorldRaidStageRewardExcelAddClearStageRewardParcelTypeField(builder, clearStageRewardParcelTypeField)
 
 def IAWorldRaidStageRewardExcelAddClearStageRewardParcelUniqueIDField(builder, clearStageRewardParcelUniqueIDField):
-    builder.PrependInt32Slot(4, clearStageRewardParcelUniqueIDField, 0)
+    builder.PrependInt64Slot(4, clearStageRewardParcelUniqueIDField, 0)
 
 def AddClearStageRewardParcelUniqueIDField(builder, clearStageRewardParcelUniqueIDField):
     IAWorldRaidStageRewardExcelAddClearStageRewardParcelUniqueIDField(builder, clearStageRewardParcelUniqueIDField)
@@ -116,7 +116,7 @@ def AddClearStageRewardParcelUniqueNameField(builder, clearStageRewardParcelUniq
     IAWorldRaidStageRewardExcelAddClearStageRewardParcelUniqueNameField(builder, clearStageRewardParcelUniqueNameField)
 
 def IAWorldRaidStageRewardExcelAddClearStageRewardAmountField(builder, clearStageRewardAmountField):
-    builder.PrependInt32Slot(6, clearStageRewardAmountField, 0)
+    builder.PrependInt64Slot(6, clearStageRewardAmountField, 0)
 
 def AddClearStageRewardAmountField(builder, clearStageRewardAmountField):
     IAWorldRaidStageRewardExcelAddClearStageRewardAmountField(builder, clearStageRewardAmountField)

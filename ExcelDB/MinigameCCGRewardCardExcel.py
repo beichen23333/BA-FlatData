@@ -28,14 +28,14 @@ class MinigameCCGRewardCardExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameCCGRewardCardExcel
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameCCGRewardCardExcel
@@ -49,7 +49,7 @@ class MinigameCCGRewardCardExcel(object):
     def CardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameCCGRewardCardExcel
@@ -66,13 +66,13 @@ def Start(builder):
     MinigameCCGRewardCardExcelStart(builder)
 
 def MinigameCCGRewardCardExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     MinigameCCGRewardCardExcelAddIdField(builder, idField)
 
 def MinigameCCGRewardCardExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(1, groupIdField, 0)
+    builder.PrependInt64Slot(1, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     MinigameCCGRewardCardExcelAddGroupIdField(builder, groupIdField)
@@ -84,7 +84,7 @@ def AddEntityTypeField(builder, entityTypeField):
     MinigameCCGRewardCardExcelAddEntityTypeField(builder, entityTypeField)
 
 def MinigameCCGRewardCardExcelAddCardIdField(builder, cardIdField):
-    builder.PrependInt32Slot(3, cardIdField, 0)
+    builder.PrependInt64Slot(3, cardIdField, 0)
 
 def AddCardIdField(builder, cardIdField):
     MinigameCCGRewardCardExcelAddCardIdField(builder, cardIdField)

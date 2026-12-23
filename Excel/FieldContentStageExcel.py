@@ -28,28 +28,28 @@ class FieldContentStageExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldContentStageExcel
     def SeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldContentStageExcel
     def AreaIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldContentStageExcel
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldContentStageExcel
@@ -63,7 +63,7 @@ class FieldContentStageExcel(object):
     def PrevStageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldContentStageExcel
@@ -77,7 +77,7 @@ class FieldContentStageExcel(object):
     def BattleDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldContentStageExcel
@@ -91,7 +91,7 @@ class FieldContentStageExcel(object):
     def StageEnterCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldContentStageExcel
@@ -119,14 +119,14 @@ class FieldContentStageExcel(object):
     def GroundIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldContentStageExcel
     def BGMIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldContentStageExcel
@@ -140,7 +140,7 @@ class FieldContentStageExcel(object):
     def FixedEchelonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldContentStageExcel
@@ -218,25 +218,25 @@ def Start(builder):
     FieldContentStageExcelStart(builder)
 
 def FieldContentStageExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     FieldContentStageExcelAddIdField(builder, idField)
 
 def FieldContentStageExcelAddSeasonIdField(builder, seasonIdField):
-    builder.PrependInt32Slot(1, seasonIdField, 0)
+    builder.PrependInt64Slot(1, seasonIdField, 0)
 
 def AddSeasonIdField(builder, seasonIdField):
     FieldContentStageExcelAddSeasonIdField(builder, seasonIdField)
 
 def FieldContentStageExcelAddAreaIdField(builder, areaIdField):
-    builder.PrependInt32Slot(2, areaIdField, 0)
+    builder.PrependInt64Slot(2, areaIdField, 0)
 
 def AddAreaIdField(builder, areaIdField):
     FieldContentStageExcelAddAreaIdField(builder, areaIdField)
 
 def FieldContentStageExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(3, groupIdField, 0)
+    builder.PrependInt64Slot(3, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     FieldContentStageExcelAddGroupIdField(builder, groupIdField)
@@ -248,7 +248,7 @@ def AddStageDifficultyField(builder, stageDifficultyField):
     FieldContentStageExcelAddStageDifficultyField(builder, stageDifficultyField)
 
 def FieldContentStageExcelAddPrevStageIdField(builder, prevStageIdField):
-    builder.PrependInt32Slot(5, prevStageIdField, 0)
+    builder.PrependInt64Slot(5, prevStageIdField, 0)
 
 def AddPrevStageIdField(builder, prevStageIdField):
     FieldContentStageExcelAddPrevStageIdField(builder, prevStageIdField)
@@ -260,7 +260,7 @@ def AddNameField(builder, nameField):
     FieldContentStageExcelAddNameField(builder, nameField)
 
 def FieldContentStageExcelAddBattleDurationField(builder, battleDurationField):
-    builder.PrependInt32Slot(7, battleDurationField, 0)
+    builder.PrependInt64Slot(7, battleDurationField, 0)
 
 def AddBattleDurationField(builder, battleDurationField):
     FieldContentStageExcelAddBattleDurationField(builder, battleDurationField)
@@ -272,7 +272,7 @@ def AddStageEnterCostTypeField(builder, stageEnterCostTypeField):
     FieldContentStageExcelAddStageEnterCostTypeField(builder, stageEnterCostTypeField)
 
 def FieldContentStageExcelAddStageEnterCostIdField(builder, stageEnterCostIdField):
-    builder.PrependInt32Slot(9, stageEnterCostIdField, 0)
+    builder.PrependInt64Slot(9, stageEnterCostIdField, 0)
 
 def AddStageEnterCostIdField(builder, stageEnterCostIdField):
     FieldContentStageExcelAddStageEnterCostIdField(builder, stageEnterCostIdField)
@@ -296,13 +296,13 @@ def AddRecommandLevelField(builder, recommandLevelField):
     FieldContentStageExcelAddRecommandLevelField(builder, recommandLevelField)
 
 def FieldContentStageExcelAddGroundIDField(builder, groundIDField):
-    builder.PrependInt32Slot(13, groundIDField, 0)
+    builder.PrependInt64Slot(13, groundIDField, 0)
 
 def AddGroundIDField(builder, groundIDField):
     FieldContentStageExcelAddGroundIDField(builder, groundIDField)
 
 def FieldContentStageExcelAddBGMIdField(builder, bGMIdField):
-    builder.PrependInt32Slot(14, bGMIdField, 0)
+    builder.PrependInt64Slot(14, bGMIdField, 0)
 
 def AddBGMIdField(builder, bGMIdField):
     FieldContentStageExcelAddBGMIdField(builder, bGMIdField)
@@ -314,7 +314,7 @@ def AddInstantClearField(builder, instantClearField):
     FieldContentStageExcelAddInstantClearField(builder, instantClearField)
 
 def FieldContentStageExcelAddFixedEchelonIdField(builder, fixedEchelonIdField):
-    builder.PrependInt32Slot(16, fixedEchelonIdField, 0)
+    builder.PrependInt64Slot(16, fixedEchelonIdField, 0)
 
 def AddFixedEchelonIdField(builder, fixedEchelonIdField):
     FieldContentStageExcelAddFixedEchelonIdField(builder, fixedEchelonIdField)

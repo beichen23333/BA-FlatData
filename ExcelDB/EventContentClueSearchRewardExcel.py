@@ -28,7 +28,7 @@ class EventContentClueSearchRewardExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentClueSearchRewardExcel
@@ -63,14 +63,14 @@ class EventContentClueSearchRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EventContentClueSearchRewardExcel
     def RewardParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EventContentClueSearchRewardExcel
@@ -90,14 +90,14 @@ class EventContentClueSearchRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EventContentClueSearchRewardExcel
     def RewardParcelAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EventContentClueSearchRewardExcel
@@ -119,7 +119,7 @@ def Start(builder):
     EventContentClueSearchRewardExcelStart(builder)
 
 def EventContentClueSearchRewardExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     EventContentClueSearchRewardExcelAddIdField(builder, idField)
@@ -143,7 +143,7 @@ def AddRewardParcelIdField(builder, rewardParcelIdField):
     EventContentClueSearchRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def EventContentClueSearchRewardExcelStartRewardParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelIdFieldVector(builder, numElems: int) -> int:
     return EventContentClueSearchRewardExcelStartRewardParcelIdFieldVector(builder, numElems)
@@ -155,7 +155,7 @@ def AddRewardParcelAmountField(builder, rewardParcelAmountField):
     EventContentClueSearchRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)
 
 def EventContentClueSearchRewardExcelStartRewardParcelAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelAmountFieldVector(builder, numElems: int) -> int:
     return EventContentClueSearchRewardExcelStartRewardParcelAmountFieldVector(builder, numElems)

@@ -28,14 +28,14 @@ class GuideMissionOpenStageConditionExcel(object):
     def SeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GuideMissionOpenStageConditionExcel
     def OrderNumberField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GuideMissionOpenStageConditionExcel
@@ -49,7 +49,7 @@ class GuideMissionOpenStageConditionExcel(object):
     def ClearScenarioModeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GuideMissionOpenStageConditionExcel
@@ -70,7 +70,7 @@ class GuideMissionOpenStageConditionExcel(object):
     def ClearStageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GuideMissionOpenStageConditionExcel
@@ -94,13 +94,13 @@ def Start(builder):
     GuideMissionOpenStageConditionExcelStart(builder)
 
 def GuideMissionOpenStageConditionExcelAddSeasonIdField(builder, seasonIdField):
-    builder.PrependInt32Slot(0, seasonIdField, 0)
+    builder.PrependInt64Slot(0, seasonIdField, 0)
 
 def AddSeasonIdField(builder, seasonIdField):
     GuideMissionOpenStageConditionExcelAddSeasonIdField(builder, seasonIdField)
 
 def GuideMissionOpenStageConditionExcelAddOrderNumberField(builder, orderNumberField):
-    builder.PrependInt32Slot(1, orderNumberField, 0)
+    builder.PrependInt64Slot(1, orderNumberField, 0)
 
 def AddOrderNumberField(builder, orderNumberField):
     GuideMissionOpenStageConditionExcelAddOrderNumberField(builder, orderNumberField)
@@ -112,7 +112,7 @@ def AddTabLocalizeCodeField(builder, tabLocalizeCodeField):
     GuideMissionOpenStageConditionExcelAddTabLocalizeCodeField(builder, tabLocalizeCodeField)
 
 def GuideMissionOpenStageConditionExcelAddClearScenarioModeIdField(builder, clearScenarioModeIdField):
-    builder.PrependInt32Slot(3, clearScenarioModeIdField, 0)
+    builder.PrependInt64Slot(3, clearScenarioModeIdField, 0)
 
 def AddClearScenarioModeIdField(builder, clearScenarioModeIdField):
     GuideMissionOpenStageConditionExcelAddClearScenarioModeIdField(builder, clearScenarioModeIdField)
@@ -130,7 +130,7 @@ def AddShortcutScenarioUIField(builder, shortcutScenarioUIField):
     GuideMissionOpenStageConditionExcelAddShortcutScenarioUIField(builder, shortcutScenarioUIField)
 
 def GuideMissionOpenStageConditionExcelAddClearStageIdField(builder, clearStageIdField):
-    builder.PrependInt32Slot(6, clearStageIdField, 0)
+    builder.PrependInt64Slot(6, clearStageIdField, 0)
 
 def AddClearStageIdField(builder, clearStageIdField):
     GuideMissionOpenStageConditionExcelAddClearStageIdField(builder, clearStageIdField)

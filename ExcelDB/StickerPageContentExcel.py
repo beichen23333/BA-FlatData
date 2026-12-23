@@ -28,28 +28,28 @@ class StickerPageContentExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # StickerPageContentExcel
     def StickerGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # StickerPageContentExcel
     def StickerPageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # StickerPageContentExcel
     def StickerSlotField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # StickerPageContentExcel
@@ -77,7 +77,7 @@ class StickerPageContentExcel(object):
     def StickerGetConditionCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # StickerPageContentExcel
@@ -85,14 +85,14 @@ class StickerPageContentExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # StickerPageContentExcel
     def StickerGetConditionParameterFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # StickerPageContentExcel
@@ -169,25 +169,25 @@ def Start(builder):
     StickerPageContentExcelStart(builder)
 
 def StickerPageContentExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     StickerPageContentExcelAddIdField(builder, idField)
 
 def StickerPageContentExcelAddStickerGroupIdField(builder, stickerGroupIdField):
-    builder.PrependInt32Slot(1, stickerGroupIdField, 0)
+    builder.PrependInt64Slot(1, stickerGroupIdField, 0)
 
 def AddStickerGroupIdField(builder, stickerGroupIdField):
     StickerPageContentExcelAddStickerGroupIdField(builder, stickerGroupIdField)
 
 def StickerPageContentExcelAddStickerPageIdField(builder, stickerPageIdField):
-    builder.PrependInt32Slot(2, stickerPageIdField, 0)
+    builder.PrependInt64Slot(2, stickerPageIdField, 0)
 
 def AddStickerPageIdField(builder, stickerPageIdField):
     StickerPageContentExcelAddStickerPageIdField(builder, stickerPageIdField)
 
 def StickerPageContentExcelAddStickerSlotField(builder, stickerSlotField):
-    builder.PrependInt32Slot(3, stickerSlotField, 0)
+    builder.PrependInt64Slot(3, stickerSlotField, 0)
 
 def AddStickerSlotField(builder, stickerSlotField):
     StickerPageContentExcelAddStickerSlotField(builder, stickerSlotField)
@@ -211,7 +211,7 @@ def AddGetStickerConditionTypeField(builder, getStickerConditionTypeField):
     StickerPageContentExcelAddGetStickerConditionTypeField(builder, getStickerConditionTypeField)
 
 def StickerPageContentExcelAddStickerGetConditionCountField(builder, stickerGetConditionCountField):
-    builder.PrependInt32Slot(7, stickerGetConditionCountField, 0)
+    builder.PrependInt64Slot(7, stickerGetConditionCountField, 0)
 
 def AddStickerGetConditionCountField(builder, stickerGetConditionCountField):
     StickerPageContentExcelAddStickerGetConditionCountField(builder, stickerGetConditionCountField)
@@ -223,7 +223,7 @@ def AddStickerGetConditionParameterField(builder, stickerGetConditionParameterFi
     StickerPageContentExcelAddStickerGetConditionParameterField(builder, stickerGetConditionParameterField)
 
 def StickerPageContentExcelStartStickerGetConditionParameterFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartStickerGetConditionParameterFieldVector(builder, numElems: int) -> int:
     return StickerPageContentExcelStartStickerGetConditionParameterFieldVector(builder, numElems)

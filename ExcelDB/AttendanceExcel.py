@@ -28,7 +28,7 @@ class AttendanceExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AttendanceExcel
@@ -49,7 +49,7 @@ class AttendanceExcel(object):
     def DisplayOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AttendanceExcel
@@ -63,7 +63,7 @@ class AttendanceExcel(object):
     def AccountLevelLimitField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AttendanceExcel
@@ -98,7 +98,7 @@ class AttendanceExcel(object):
     def BookSizeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AttendanceExcel
@@ -126,7 +126,7 @@ class AttendanceExcel(object):
     def ExpiryDateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AttendanceExcel
@@ -171,7 +171,7 @@ def Start(builder):
     AttendanceExcelStart(builder)
 
 def AttendanceExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     AttendanceExcelAddIdField(builder, idField)
@@ -189,7 +189,7 @@ def AddCountdownPrefabField(builder, countdownPrefabField):
     AttendanceExcelAddCountdownPrefabField(builder, countdownPrefabField)
 
 def AttendanceExcelAddDisplayOrderField(builder, displayOrderField):
-    builder.PrependInt32Slot(3, displayOrderField, 0)
+    builder.PrependInt64Slot(3, displayOrderField, 0)
 
 def AddDisplayOrderField(builder, displayOrderField):
     AttendanceExcelAddDisplayOrderField(builder, displayOrderField)
@@ -201,7 +201,7 @@ def AddTargetGroupField(builder, targetGroupField):
     AttendanceExcelAddTargetGroupField(builder, targetGroupField)
 
 def AttendanceExcelAddAccountLevelLimitField(builder, accountLevelLimitField):
-    builder.PrependInt32Slot(5, accountLevelLimitField, 0)
+    builder.PrependInt64Slot(5, accountLevelLimitField, 0)
 
 def AddAccountLevelLimitField(builder, accountLevelLimitField):
     AttendanceExcelAddAccountLevelLimitField(builder, accountLevelLimitField)
@@ -231,7 +231,7 @@ def AddCountResetField(builder, countResetField):
     AttendanceExcelAddCountResetField(builder, countResetField)
 
 def AttendanceExcelAddBookSizeField(builder, bookSizeField):
-    builder.PrependInt32Slot(10, bookSizeField, 0)
+    builder.PrependInt64Slot(10, bookSizeField, 0)
 
 def AddBookSizeField(builder, bookSizeField):
     AttendanceExcelAddBookSizeField(builder, bookSizeField)
@@ -255,7 +255,7 @@ def AddEndDateField(builder, endDateField):
     AttendanceExcelAddEndDateField(builder, endDateField)
 
 def AttendanceExcelAddExpiryDateField(builder, expiryDateField):
-    builder.PrependInt32Slot(14, expiryDateField, 0)
+    builder.PrependInt64Slot(14, expiryDateField, 0)
 
 def AddExpiryDateField(builder, expiryDateField):
     AttendanceExcelAddExpiryDateField(builder, expiryDateField)

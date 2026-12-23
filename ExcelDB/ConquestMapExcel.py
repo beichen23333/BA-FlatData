@@ -28,7 +28,7 @@ class ConquestMapExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestMapExcel
@@ -63,7 +63,7 @@ class ConquestMapExcel(object):
     def StepEnterScenarioGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestMapExcel
@@ -145,7 +145,7 @@ class ConquestMapExcel(object):
     def CameraSettingIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def ConquestMapExcelStart(builder):
@@ -155,7 +155,7 @@ def Start(builder):
     ConquestMapExcelStart(builder)
 
 def ConquestMapExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     ConquestMapExcelAddEventContentIdField(builder, eventContentIdField)
@@ -185,7 +185,7 @@ def AddConquestMapField(builder, conquestMapField):
     ConquestMapExcelAddConquestMapField(builder, conquestMapField)
 
 def ConquestMapExcelAddStepEnterScenarioGroupIdField(builder, stepEnterScenarioGroupIdField):
-    builder.PrependInt32Slot(5, stepEnterScenarioGroupIdField, 0)
+    builder.PrependInt64Slot(5, stepEnterScenarioGroupIdField, 0)
 
 def AddStepEnterScenarioGroupIdField(builder, stepEnterScenarioGroupIdField):
     ConquestMapExcelAddStepEnterScenarioGroupIdField(builder, stepEnterScenarioGroupIdField)
@@ -239,7 +239,7 @@ def AddConquestMapBGField(builder, conquestMapBGField):
     ConquestMapExcelAddConquestMapBGField(builder, conquestMapBGField)
 
 def ConquestMapExcelAddCameraSettingIdField(builder, cameraSettingIdField):
-    builder.PrependInt32Slot(12, cameraSettingIdField, 0)
+    builder.PrependInt64Slot(12, cameraSettingIdField, 0)
 
 def AddCameraSettingIdField(builder, cameraSettingIdField):
     ConquestMapExcelAddCameraSettingIdField(builder, cameraSettingIdField)

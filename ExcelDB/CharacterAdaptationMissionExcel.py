@@ -28,21 +28,21 @@ class CharacterAdaptationMissionExcel(object):
     def SeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterAdaptationMissionExcel
     def CharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterAdaptationMissionExcel
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterAdaptationMissionExcel
@@ -118,7 +118,7 @@ class CharacterAdaptationMissionExcel(object):
     def CompleteConditionCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterAdaptationMissionExcel
@@ -126,14 +126,14 @@ class CharacterAdaptationMissionExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # CharacterAdaptationMissionExcel
     def CompleteConditionParameterFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # CharacterAdaptationMissionExcel
@@ -207,14 +207,14 @@ class CharacterAdaptationMissionExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # CharacterAdaptationMissionExcel
     def MissionRewardParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # CharacterAdaptationMissionExcel
@@ -263,19 +263,19 @@ def Start(builder):
     CharacterAdaptationMissionExcelStart(builder)
 
 def CharacterAdaptationMissionExcelAddSeasonIdField(builder, seasonIdField):
-    builder.PrependInt32Slot(0, seasonIdField, 0)
+    builder.PrependInt64Slot(0, seasonIdField, 0)
 
 def AddSeasonIdField(builder, seasonIdField):
     CharacterAdaptationMissionExcelAddSeasonIdField(builder, seasonIdField)
 
 def CharacterAdaptationMissionExcelAddCharacterIdField(builder, characterIdField):
-    builder.PrependInt32Slot(1, characterIdField, 0)
+    builder.PrependInt64Slot(1, characterIdField, 0)
 
 def AddCharacterIdField(builder, characterIdField):
     CharacterAdaptationMissionExcelAddCharacterIdField(builder, characterIdField)
 
 def CharacterAdaptationMissionExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(2, idField, 0)
+    builder.PrependInt64Slot(2, idField, 0)
 
 def AddIdField(builder, idField):
     CharacterAdaptationMissionExcelAddIdField(builder, idField)
@@ -335,7 +335,7 @@ def AddCompleteConditionTypeField(builder, completeConditionTypeField):
     CharacterAdaptationMissionExcelAddCompleteConditionTypeField(builder, completeConditionTypeField)
 
 def CharacterAdaptationMissionExcelAddCompleteConditionCountField(builder, completeConditionCountField):
-    builder.PrependInt32Slot(11, completeConditionCountField, 0)
+    builder.PrependInt64Slot(11, completeConditionCountField, 0)
 
 def AddCompleteConditionCountField(builder, completeConditionCountField):
     CharacterAdaptationMissionExcelAddCompleteConditionCountField(builder, completeConditionCountField)
@@ -347,7 +347,7 @@ def AddCompleteConditionParameterField(builder, completeConditionParameterField)
     CharacterAdaptationMissionExcelAddCompleteConditionParameterField(builder, completeConditionParameterField)
 
 def CharacterAdaptationMissionExcelStartCompleteConditionParameterFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartCompleteConditionParameterFieldVector(builder, numElems: int) -> int:
     return CharacterAdaptationMissionExcelStartCompleteConditionParameterFieldVector(builder, numElems)
@@ -383,7 +383,7 @@ def AddMissionRewardParcelIdField(builder, missionRewardParcelIdField):
     CharacterAdaptationMissionExcelAddMissionRewardParcelIdField(builder, missionRewardParcelIdField)
 
 def CharacterAdaptationMissionExcelStartMissionRewardParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartMissionRewardParcelIdFieldVector(builder, numElems: int) -> int:
     return CharacterAdaptationMissionExcelStartMissionRewardParcelIdFieldVector(builder, numElems)

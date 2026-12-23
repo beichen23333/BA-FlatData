@@ -1815,6 +1815,15 @@ class RoadPuzzleVoiceCondition(IntEnum):
     TrainDepart = 1
     RailConnectSuccess = 2
     SaveSuccess = 3
+    SkillBranchOpen = 4
+    SkillSelect = 5
+    SkillUse = 6
+    SkillBranchTouch = 7
+
+class RoadPuzzleSkillType(IntEnum):
+    None_ = 0
+    RailChange = 1
+    UniversalRail = 2
 
 class Geas(IntEnum):
     ForwardProjectile = 0
@@ -2154,6 +2163,7 @@ class MissionCompleteConditionType(IntEnum):
     Reset_ClearSpecificPermanentRaidCount = 200
     Reset_CharacterAtSpecificSkillLevelReachCount = 201
     Achieve_VoiceMailListenCount = 202
+    Reset_KillEnemyCount = 203
 
 class MissionToastDisplayConditionType(IntEnum):
     Always = 0
@@ -5981,6 +5991,7 @@ class Club(IntEnum):
     DivingClub = 58
     Class183 = 59
     AssemblyOfArts = 60
+    GardeningClub = 61
 
 class VoiceMailType(IntEnum):
     Normal = 0
@@ -6082,15 +6093,15 @@ def dump_Excel_BattleExcel(excel_instance, password: bytes = b"") -> dict:
 
 def dump_Excel_BossPhaseExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "AIPhase": convert_int(excel_instance.AIPhaseField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "AIPhase": convert_long(excel_instance.AIPhaseField(), password),
         "NormalAttackSkillUniqueName": convert_string(excel_instance.NormalAttackSkillUniqueNameField(), password),
         "UseExSkill": [bool(excel_instance.UseExSkillField(j)) for j in range(excel_instance.UseExSkillFieldLength())],
     }
 
 def dump_Excel_BuffParticleExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "UniqueName": convert_string(excel_instance.UniqueNameField(), password),
         "BuffType": convert_string(excel_instance.BuffTypeField(), password),
         "BuffName": convert_string(excel_instance.BuffNameField(), password),
@@ -6099,10 +6110,10 @@ def dump_Excel_BuffParticleExcel(excel_instance, password: bytes = b"") -> dict:
 
 def dump_Excel_CharacterDialogEmojiExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "TargetIndex": convert_int(excel_instance.TargetIndexField(), password),
         "DialogType": convert_string(excel_instance.DialogTypeField(), password),
-        "Duration": convert_int(excel_instance.DurationField(), password),
+        "Duration": convert_long(excel_instance.DurationField(), password),
         "HideUI": bool(excel_instance.HideUIField()),
         "LocalizeKR": convert_string(excel_instance.LocalizeKRField(), password),
         "LocalizeJP": convert_string(excel_instance.LocalizeJPField(), password),
@@ -6110,11 +6121,11 @@ def dump_Excel_CharacterDialogEmojiExcel(excel_instance, password: bytes = b"") 
 
 def dump_Excel_CharacterDialogFieldExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "Phase": convert_int(excel_instance.PhaseField(), password),
         "TargetIndex": convert_int(excel_instance.TargetIndexField(), password),
         "DialogType": FieldDialogType(convert_int(excel_instance.DialogTypeField(), password)).name,
-        "Duration": convert_int(excel_instance.DurationField(), password),
+        "Duration": convert_long(excel_instance.DurationField(), password),
         "MotionName": convert_string(excel_instance.MotionNameField(), password),
         "IsInteractionDialog": bool(excel_instance.IsInteractionDialogField()),
         "HideUI": bool(excel_instance.HideUIField()),
@@ -6125,59 +6136,59 @@ def dump_Excel_CharacterDialogFieldExcel(excel_instance, password: bytes = b"") 
 def dump_Excel_ClearDeckRuleExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "ContentType": ContentType(convert_int(excel_instance.ContentTypeField(), password)).name,
-        "SizeLimit": convert_int(excel_instance.SizeLimitField(), password),
+        "SizeLimit": convert_long(excel_instance.SizeLimitField(), password),
     }
 
 def dump_Excel_ConquestStepExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "MapDifficulty": StageDifficulty(convert_int(excel_instance.MapDifficultyField(), password)).name,
         "Step": convert_int(excel_instance.StepField(), password),
         "StepGoalLocalize": convert_string(excel_instance.StepGoalLocalizeField(), password),
-        "StepEnterScenarioGroupId": convert_int(excel_instance.StepEnterScenarioGroupIdField(), password),
+        "StepEnterScenarioGroupId": convert_long(excel_instance.StepEnterScenarioGroupIdField(), password),
         "StepEnterItemType": ParcelType(convert_int(excel_instance.StepEnterItemTypeField(), password)).name,
-        "StepEnterItemUniqueId": convert_int(excel_instance.StepEnterItemUniqueIdField(), password),
-        "StepEnterItemAmount": convert_int(excel_instance.StepEnterItemAmountField(), password),
-        "UnexpectedEventUnitId": [convert_int(excel_instance.UnexpectedEventUnitIdField(j), password) for j in range(excel_instance.UnexpectedEventUnitIdFieldLength())],
+        "StepEnterItemUniqueId": convert_long(excel_instance.StepEnterItemUniqueIdField(), password),
+        "StepEnterItemAmount": convert_long(excel_instance.StepEnterItemAmountField(), password),
+        "UnexpectedEventUnitId": [convert_long(excel_instance.UnexpectedEventUnitIdField(j), password) for j in range(excel_instance.UnexpectedEventUnitIdFieldLength())],
         "UnexpectedEventPrefab": convert_string(excel_instance.UnexpectedEventPrefabField(), password),
-        "TreasureBoxObjectId": convert_int(excel_instance.TreasureBoxObjectIdField(), password),
+        "TreasureBoxObjectId": convert_long(excel_instance.TreasureBoxObjectIdField(), password),
         "TreasureBoxCountPerStepOpen": convert_int(excel_instance.TreasureBoxCountPerStepOpenField(), password),
     }
 
 def dump_Excel_ConstArenaExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "AttackCoolTime": convert_int(excel_instance.AttackCoolTimeField(), password),
-        "BattleDuration": convert_int(excel_instance.BattleDurationField(), password),
-        "DefenseCoolTime": convert_int(excel_instance.DefenseCoolTimeField(), password),
-        "TSSStartCoolTime": convert_int(excel_instance.TSSStartCoolTimeField(), password),
-        "EndAlarm": convert_int(excel_instance.EndAlarmField(), password),
-        "TimeRewardMaxAmount": convert_int(excel_instance.TimeRewardMaxAmountField(), password),
+        "AttackCoolTime": convert_long(excel_instance.AttackCoolTimeField(), password),
+        "BattleDuration": convert_long(excel_instance.BattleDurationField(), password),
+        "DefenseCoolTime": convert_long(excel_instance.DefenseCoolTimeField(), password),
+        "TSSStartCoolTime": convert_long(excel_instance.TSSStartCoolTimeField(), password),
+        "EndAlarm": convert_long(excel_instance.EndAlarmField(), password),
+        "TimeRewardMaxAmount": convert_long(excel_instance.TimeRewardMaxAmountField(), password),
         "EnterCostType": ParcelType(convert_int(excel_instance.EnterCostTypeField(), password)).name,
-        "EnterCostId": convert_int(excel_instance.EnterCostIdField(), password),
-        "TicketCost": convert_int(excel_instance.TicketCostField(), password),
+        "EnterCostId": convert_long(excel_instance.EnterCostIdField(), password),
+        "TicketCost": convert_long(excel_instance.TicketCostField(), password),
         "DailyRewardResetTime": convert_string(excel_instance.DailyRewardResetTimeField(), password),
         "OpenScenarioId": convert_string(excel_instance.OpenScenarioIdField(), password),
-        "CharacterSlotHideRank": [convert_int(excel_instance.CharacterSlotHideRankField(j), password) for j in range(excel_instance.CharacterSlotHideRankFieldLength())],
-        "MapSlotHideRank": convert_int(excel_instance.MapSlotHideRankField(), password),
-        "RelativeOpponentRankStart": [convert_int(excel_instance.RelativeOpponentRankStartField(j), password) for j in range(excel_instance.RelativeOpponentRankStartFieldLength())],
-        "RelativeOpponentRankEnd": [convert_int(excel_instance.RelativeOpponentRankEndField(j), password) for j in range(excel_instance.RelativeOpponentRankEndFieldLength())],
+        "CharacterSlotHideRank": [convert_long(excel_instance.CharacterSlotHideRankField(j), password) for j in range(excel_instance.CharacterSlotHideRankFieldLength())],
+        "MapSlotHideRank": convert_long(excel_instance.MapSlotHideRankField(), password),
+        "RelativeOpponentRankStart": [convert_long(excel_instance.RelativeOpponentRankStartField(j), password) for j in range(excel_instance.RelativeOpponentRankStartFieldLength())],
+        "RelativeOpponentRankEnd": [convert_long(excel_instance.RelativeOpponentRankEndField(j), password) for j in range(excel_instance.RelativeOpponentRankEndFieldLength())],
         "ModifiedStatType": [StatType(convert_int(excel_instance.ModifiedStatTypeField(j), password)).name for j in range(excel_instance.ModifiedStatTypeFieldLength())],
-        "StatMulFactor": [convert_int(excel_instance.StatMulFactorField(j), password) for j in range(excel_instance.StatMulFactorFieldLength())],
-        "StatSumFactor": [convert_int(excel_instance.StatSumFactorField(j), password) for j in range(excel_instance.StatSumFactorFieldLength())],
+        "StatMulFactor": [convert_long(excel_instance.StatMulFactorField(j), password) for j in range(excel_instance.StatMulFactorFieldLength())],
+        "StatSumFactor": [convert_long(excel_instance.StatSumFactorField(j), password) for j in range(excel_instance.StatSumFactorFieldLength())],
         "NPCName": [convert_string(excel_instance.NPCNameField(j), password) for j in range(excel_instance.NPCNameFieldLength())],
-        "NPCMainCharacterCount": convert_int(excel_instance.NPCMainCharacterCountField(), password),
-        "NPCSupportCharacterCount": convert_int(excel_instance.NPCSupportCharacterCountField(), password),
-        "NPCCharacterSkillLevel": convert_int(excel_instance.NPCCharacterSkillLevelField(), password),
-        "TimeSpanInDaysForBattleHistory": convert_int(excel_instance.TimeSpanInDaysForBattleHistoryField(), password),
+        "NPCMainCharacterCount": convert_long(excel_instance.NPCMainCharacterCountField(), password),
+        "NPCSupportCharacterCount": convert_long(excel_instance.NPCSupportCharacterCountField(), password),
+        "NPCCharacterSkillLevel": convert_long(excel_instance.NPCCharacterSkillLevelField(), password),
+        "TimeSpanInDaysForBattleHistory": convert_long(excel_instance.TimeSpanInDaysForBattleHistoryField(), password),
         "HiddenCharacterImagePath": convert_string(excel_instance.HiddenCharacterImagePathField(), password),
-        "DefenseVictoryRewardMaxCount": convert_int(excel_instance.DefenseVictoryRewardMaxCountField(), password),
-        "TopRankerCountLimit": convert_int(excel_instance.TopRankerCountLimitField(), password),
-        "AutoRefreshIntervalMilliSeconds": convert_int(excel_instance.AutoRefreshIntervalMilliSecondsField(), password),
-        "EchelonSettingIntervalMilliSeconds": convert_int(excel_instance.EchelonSettingIntervalMilliSecondsField(), password),
-        "SkipAllowedTimeMilliSeconds": convert_int(excel_instance.SkipAllowedTimeMilliSecondsField(), password),
+        "DefenseVictoryRewardMaxCount": convert_long(excel_instance.DefenseVictoryRewardMaxCountField(), password),
+        "TopRankerCountLimit": convert_long(excel_instance.TopRankerCountLimitField(), password),
+        "AutoRefreshIntervalMilliSeconds": convert_long(excel_instance.AutoRefreshIntervalMilliSecondsField(), password),
+        "EchelonSettingIntervalMilliSeconds": convert_long(excel_instance.EchelonSettingIntervalMilliSecondsField(), password),
+        "SkipAllowedTimeMilliSeconds": convert_long(excel_instance.SkipAllowedTimeMilliSecondsField(), password),
         "ShowSeasonChangeInfoStartTime": convert_string(excel_instance.ShowSeasonChangeInfoStartTimeField(), password),
         "ShowSeasonChangeInfoEndTime": convert_string(excel_instance.ShowSeasonChangeInfoEndTimeField(), password),
-        "ShowSeasonId": convert_int(excel_instance.ShowSeasonIdField(), password),
+        "ShowSeasonId": convert_long(excel_instance.ShowSeasonIdField(), password),
         "ArenaHistoryQueryLimitDays": convert_int(excel_instance.ArenaHistoryQueryLimitDaysField(), password),
     }
 
@@ -6205,76 +6216,76 @@ def dump_Excel_ConstCombatExcel(excel_instance, password: bytes = b"") -> dict:
         "PublicSpeechBubbleOffsetY": convert_float(excel_instance.PublicSpeechBubbleOffsetYField(), password),
         "PublicSpeechBubbleOffsetZ": convert_float(excel_instance.PublicSpeechBubbleOffsetZField(), password),
         "ShowRaidListCount": convert_int(excel_instance.ShowRaidListCountField(), password),
-        "MaxRaidTicketCount": convert_int(excel_instance.MaxRaidTicketCountField(), password),
-        "MaxRaidBossSkillSlot": convert_int(excel_instance.MaxRaidBossSkillSlotField(), password),
+        "MaxRaidTicketCount": convert_long(excel_instance.MaxRaidTicketCountField(), password),
+        "MaxRaidBossSkillSlot": convert_long(excel_instance.MaxRaidBossSkillSlotField(), password),
         "EngageTimelinePath": convert_string(excel_instance.EngageTimelinePathField(), password),
         "EngageWithSupporterTimelinePath": convert_string(excel_instance.EngageWithSupporterTimelinePathField(), password),
         "VictoryTimelinePath": convert_string(excel_instance.VictoryTimelinePathField(), password),
-        "TimeLimitAlarm": convert_int(excel_instance.TimeLimitAlarmField(), password),
+        "TimeLimitAlarm": convert_long(excel_instance.TimeLimitAlarmField(), password),
         "EchelonMaxCommonCost": convert_int(excel_instance.EchelonMaxCommonCostField(), password),
         "EchelonInitCommonCost": convert_int(excel_instance.EchelonInitCommonCostField(), password),
-        "SkillSlotCoolTime": convert_int(excel_instance.SkillSlotCoolTimeField(), password),
-        "EnemyRegenCost": convert_int(excel_instance.EnemyRegenCostField(), password),
-        "ChampionRegenCost": convert_int(excel_instance.ChampionRegenCostField(), password),
-        "PlayerRegenCostDelay": convert_int(excel_instance.PlayerRegenCostDelayField(), password),
-        "PlayerAutoUseStartDelay": convert_int(excel_instance.PlayerAutoUseStartDelayField(), password),
-        "CrowdControlFactor": convert_int(excel_instance.CrowdControlFactorField(), password),
+        "SkillSlotCoolTime": convert_long(excel_instance.SkillSlotCoolTimeField(), password),
+        "EnemyRegenCost": convert_long(excel_instance.EnemyRegenCostField(), password),
+        "ChampionRegenCost": convert_long(excel_instance.ChampionRegenCostField(), password),
+        "PlayerRegenCostDelay": convert_long(excel_instance.PlayerRegenCostDelayField(), password),
+        "PlayerAutoUseStartDelay": convert_long(excel_instance.PlayerAutoUseStartDelayField(), password),
+        "CrowdControlFactor": convert_long(excel_instance.CrowdControlFactorField(), password),
         "RaidOpenScenarioId": convert_string(excel_instance.RaidOpenScenarioIdField(), password),
         "EliminateRaidOpenScenarioId": convert_string(excel_instance.EliminateRaidOpenScenarioIdField(), password),
-        "DefenceConstA": convert_int(excel_instance.DefenceConstAField(), password),
-        "DefenceConstB": convert_int(excel_instance.DefenceConstBField(), password),
-        "DefenceConstC": convert_int(excel_instance.DefenceConstCField(), password),
-        "DefenceConstD": convert_int(excel_instance.DefenceConstDField(), password),
-        "AccuracyConstA": convert_int(excel_instance.AccuracyConstAField(), password),
-        "AccuracyConstB": convert_int(excel_instance.AccuracyConstBField(), password),
-        "AccuracyConstC": convert_int(excel_instance.AccuracyConstCField(), password),
-        "AccuracyConstD": convert_int(excel_instance.AccuracyConstDField(), password),
-        "CriticalConstA": convert_int(excel_instance.CriticalConstAField(), password),
-        "CriticalConstB": convert_int(excel_instance.CriticalConstBField(), password),
-        "CriticalConstC": convert_int(excel_instance.CriticalConstCField(), password),
-        "CriticalConstD": convert_int(excel_instance.CriticalConstDField(), password),
+        "DefenceConstA": convert_long(excel_instance.DefenceConstAField(), password),
+        "DefenceConstB": convert_long(excel_instance.DefenceConstBField(), password),
+        "DefenceConstC": convert_long(excel_instance.DefenceConstCField(), password),
+        "DefenceConstD": convert_long(excel_instance.DefenceConstDField(), password),
+        "AccuracyConstA": convert_long(excel_instance.AccuracyConstAField(), password),
+        "AccuracyConstB": convert_long(excel_instance.AccuracyConstBField(), password),
+        "AccuracyConstC": convert_long(excel_instance.AccuracyConstCField(), password),
+        "AccuracyConstD": convert_long(excel_instance.AccuracyConstDField(), password),
+        "CriticalConstA": convert_long(excel_instance.CriticalConstAField(), password),
+        "CriticalConstB": convert_long(excel_instance.CriticalConstBField(), password),
+        "CriticalConstC": convert_long(excel_instance.CriticalConstCField(), password),
+        "CriticalConstD": convert_long(excel_instance.CriticalConstDField(), password),
         "MaxGroupBuffLevel": convert_int(excel_instance.MaxGroupBuffLevelField(), password),
         "EmojiDefaultTime": convert_int(excel_instance.EmojiDefaultTimeField(), password),
-        "TimeLineActionRotateSpeed": convert_int(excel_instance.TimeLineActionRotateSpeedField(), password),
-        "BodyRotateSpeed": convert_int(excel_instance.BodyRotateSpeedField(), password),
-        "NormalTimeScale": convert_int(excel_instance.NormalTimeScaleField(), password),
-        "FastTimeScale": convert_int(excel_instance.FastTimeScaleField(), password),
-        "BulletTimeScale": convert_int(excel_instance.BulletTimeScaleField(), password),
-        "UIDisplayDelayAfterSkillCutIn": convert_int(excel_instance.UIDisplayDelayAfterSkillCutInField(), password),
+        "TimeLineActionRotateSpeed": convert_long(excel_instance.TimeLineActionRotateSpeedField(), password),
+        "BodyRotateSpeed": convert_long(excel_instance.BodyRotateSpeedField(), password),
+        "NormalTimeScale": convert_long(excel_instance.NormalTimeScaleField(), password),
+        "FastTimeScale": convert_long(excel_instance.FastTimeScaleField(), password),
+        "BulletTimeScale": convert_long(excel_instance.BulletTimeScaleField(), password),
+        "UIDisplayDelayAfterSkillCutIn": convert_long(excel_instance.UIDisplayDelayAfterSkillCutInField(), password),
         "UseInitialRangeForCoverMove": bool(excel_instance.UseInitialRangeForCoverMoveField()),
-        "SlowTimeScale": convert_int(excel_instance.SlowTimeScaleField(), password),
+        "SlowTimeScale": convert_long(excel_instance.SlowTimeScaleField(), password),
         "AimIKMinDegree": convert_float(excel_instance.AimIKMinDegreeField(), password),
         "AimIKMaxDegree": convert_float(excel_instance.AimIKMaxDegreeField(), password),
         "MinimumClearTime": convert_int(excel_instance.MinimumClearTimeField(), password),
         "MinimumClearLevelGap": convert_int(excel_instance.MinimumClearLevelGapField(), password),
         "CheckCheaterMaxUseCostNonArena": convert_int(excel_instance.CheckCheaterMaxUseCostNonArenaField(), password),
         "CheckCheaterMaxUseCostArena": convert_int(excel_instance.CheckCheaterMaxUseCostArenaField(), password),
-        "AllowedMaxTimeScale": convert_int(excel_instance.AllowedMaxTimeScaleField(), password),
-        "RandomAnimationOutput": convert_int(excel_instance.RandomAnimationOutputField(), password),
-        "SummonedTeleportDistance": convert_int(excel_instance.SummonedTeleportDistanceField(), password),
+        "AllowedMaxTimeScale": convert_long(excel_instance.AllowedMaxTimeScaleField(), password),
+        "RandomAnimationOutput": convert_long(excel_instance.RandomAnimationOutputField(), password),
+        "SummonedTeleportDistance": convert_long(excel_instance.SummonedTeleportDistanceField(), password),
         "ArenaMinimumClearTime": convert_int(excel_instance.ArenaMinimumClearTimeField(), password),
-        "WORLDBOSSBATTLELITTLE": convert_int(excel_instance.WORLDBOSSBATTLELITTLEField(), password),
-        "WORLDBOSSBATTLEMIDDLE": convert_int(excel_instance.WORLDBOSSBATTLEMIDDLEField(), password),
-        "WORLDBOSSBATTLEHIGH": convert_int(excel_instance.WORLDBOSSBATTLEHIGHField(), password),
-        "WORLDBOSSBATTLEVERYHIGH": convert_int(excel_instance.WORLDBOSSBATTLEVERYHIGHField(), password),
-        "WorldRaidAutoSyncTermSecond": convert_int(excel_instance.WorldRaidAutoSyncTermSecondField(), password),
-        "WorldRaidBossHpDecreaseTerm": convert_int(excel_instance.WorldRaidBossHpDecreaseTermField(), password),
-        "WorldRaidBossParcelReactionDelay": convert_int(excel_instance.WorldRaidBossParcelReactionDelayField(), password),
-        "RaidRankingJumpMinimumWaitingTime": convert_int(excel_instance.RaidRankingJumpMinimumWaitingTimeField(), password),
+        "WORLDBOSSBATTLELITTLE": convert_long(excel_instance.WORLDBOSSBATTLELITTLEField(), password),
+        "WORLDBOSSBATTLEMIDDLE": convert_long(excel_instance.WORLDBOSSBATTLEMIDDLEField(), password),
+        "WORLDBOSSBATTLEHIGH": convert_long(excel_instance.WORLDBOSSBATTLEHIGHField(), password),
+        "WORLDBOSSBATTLEVERYHIGH": convert_long(excel_instance.WORLDBOSSBATTLEVERYHIGHField(), password),
+        "WorldRaidAutoSyncTermSecond": convert_long(excel_instance.WorldRaidAutoSyncTermSecondField(), password),
+        "WorldRaidBossHpDecreaseTerm": convert_long(excel_instance.WorldRaidBossHpDecreaseTermField(), password),
+        "WorldRaidBossParcelReactionDelay": convert_long(excel_instance.WorldRaidBossParcelReactionDelayField(), password),
+        "RaidRankingJumpMinimumWaitingTime": convert_long(excel_instance.RaidRankingJumpMinimumWaitingTimeField(), password),
         "EffectTeleportDistance": convert_float(excel_instance.EffectTeleportDistanceField(), password),
-        "AuraExitThresholdMargin": convert_int(excel_instance.AuraExitThresholdMarginField(), password),
-        "TSAInteractionDamageFactor": convert_int(excel_instance.TSAInteractionDamageFactorField(), password),
-        "VictoryInteractionRate": convert_int(excel_instance.VictoryInteractionRateField(), password),
+        "AuraExitThresholdMargin": convert_long(excel_instance.AuraExitThresholdMarginField(), password),
+        "TSAInteractionDamageFactor": convert_long(excel_instance.TSAInteractionDamageFactorField(), password),
+        "VictoryInteractionRate": convert_long(excel_instance.VictoryInteractionRateField(), password),
         "EchelonExtensionEngageTimelinePath": convert_string(excel_instance.EchelonExtensionEngageTimelinePathField(), password),
         "EchelonExtensionEngageWithSupporterTimelinePath": convert_string(excel_instance.EchelonExtensionEngageWithSupporterTimelinePathField(), password),
         "EchelonExtensionVictoryTimelinePath": convert_string(excel_instance.EchelonExtensionVictoryTimelinePathField(), password),
         "EchelonExtensionEchelonMaxCommonCost": convert_int(excel_instance.EchelonExtensionEchelonMaxCommonCostField(), password),
-        "EchelonMaxOverloadCost": convert_int(excel_instance.EchelonMaxOverloadCostField(), password),
-        "EchelonExtensionMaxOverloadCost": convert_int(excel_instance.EchelonExtensionMaxOverloadCostField(), password),
+        "EchelonMaxOverloadCost": convert_long(excel_instance.EchelonMaxOverloadCostField(), password),
+        "EchelonExtensionMaxOverloadCost": convert_long(excel_instance.EchelonExtensionMaxOverloadCostField(), password),
         "EchelonExtensionEchelonInitCommonCost": convert_int(excel_instance.EchelonExtensionEchelonInitCommonCostField(), password),
-        "EchelonExtensionCostRegenRatio": convert_int(excel_instance.EchelonExtensionCostRegenRatioField(), password),
-        "EchelonOverloadCostRegenRatio": convert_int(excel_instance.EchelonOverloadCostRegenRatioField(), password),
-        "EchelonExtensionOverloadCostRegenRatio": convert_int(excel_instance.EchelonExtensionOverloadCostRegenRatioField(), password),
+        "EchelonExtensionCostRegenRatio": convert_long(excel_instance.EchelonExtensionCostRegenRatioField(), password),
+        "EchelonOverloadCostRegenRatio": convert_long(excel_instance.EchelonOverloadCostRegenRatioField(), password),
+        "EchelonExtensionOverloadCostRegenRatio": convert_long(excel_instance.EchelonExtensionOverloadCostRegenRatioField(), password),
         "CheckCheaterMaxUseCostMultiFloorRaid": convert_int(excel_instance.CheckCheaterMaxUseCostMultiFloorRaidField(), password),
         "ExcessiveTouchCheckTime": convert_float(excel_instance.ExcessiveTouchCheckTimeField(), password),
         "ExcessiveTouchCheckCount": convert_int(excel_instance.ExcessiveTouchCheckCountField(), password),
@@ -6292,12 +6303,12 @@ def dump_Excel_ConstCommonExcel(excel_instance, password: bytes = b"") -> dict:
         "HardAdventurePlayCountRecoverDailyNumber": convert_int(excel_instance.HardAdventurePlayCountRecoverDailyNumberField(), password),
         "HardStageCount": convert_int(excel_instance.HardStageCountField(), password),
         "TacticRankClearTime": convert_int(excel_instance.TacticRankClearTimeField(), password),
-        "BaseTimeScale": convert_int(excel_instance.BaseTimeScaleField(), password),
-        "AcademyFavorZoneId": convert_int(excel_instance.AcademyFavorZoneIdField(), password),
+        "BaseTimeScale": convert_long(excel_instance.BaseTimeScaleField(), password),
+        "AcademyFavorZoneId": convert_long(excel_instance.AcademyFavorZoneIdField(), password),
         "CafePresetSlotCount": convert_int(excel_instance.CafePresetSlotCountField(), password),
-        "CafeMonologueIntervalMillisec": convert_int(excel_instance.CafeMonologueIntervalMillisecField(), password),
-        "CafeMonologueDefaultDuration": convert_int(excel_instance.CafeMonologueDefaultDurationField(), password),
-        "CafeBubbleIdleDurationMilliSec": convert_int(excel_instance.CafeBubbleIdleDurationMilliSecField(), password),
+        "CafeMonologueIntervalMillisec": convert_long(excel_instance.CafeMonologueIntervalMillisecField(), password),
+        "CafeMonologueDefaultDuration": convert_long(excel_instance.CafeMonologueDefaultDurationField(), password),
+        "CafeBubbleIdleDurationMilliSec": convert_long(excel_instance.CafeBubbleIdleDurationMilliSecField(), password),
         "FindGiftTimeLimit": convert_int(excel_instance.FindGiftTimeLimitField(), password),
         "CafeAutoChargePeriodInMsc": convert_int(excel_instance.CafeAutoChargePeriodInMscField(), password),
         "CafeProductionDecimalPosition": convert_int(excel_instance.CafeProductionDecimalPositionField(), password),
@@ -6325,7 +6336,7 @@ def dump_Excel_ConstCommonExcel(excel_instance, password: bytes = b"") -> dict:
         "CraftTicketItemUniqueId": convert_int(excel_instance.CraftTicketItemUniqueIdField(), password),
         "CraftTicketConsumeAmount": convert_int(excel_instance.CraftTicketConsumeAmountField(), password),
         "AcademyEnterCostType": ParcelType(convert_int(excel_instance.AcademyEnterCostTypeField(), password)).name,
-        "AcademyEnterCostId": convert_int(excel_instance.AcademyEnterCostIdField(), password),
+        "AcademyEnterCostId": convert_long(excel_instance.AcademyEnterCostIdField(), password),
         "AcademyTicketCost": convert_int(excel_instance.AcademyTicketCostField(), password),
         "MassangerMessageExpireDay": convert_int(excel_instance.MassangerMessageExpireDayField(), password),
         "CraftLeafNodeGenerateLv1Count": convert_int(excel_instance.CraftLeafNodeGenerateLv1CountField(), password),
@@ -6334,29 +6345,29 @@ def dump_Excel_ConstCommonExcel(excel_instance, password: bytes = b"") -> dict:
         "BeforehandGachaShopId": convert_int(excel_instance.BeforehandGachaShopIdField(), password),
         "TutorialGachaGoodsId": convert_int(excel_instance.TutorialGachaGoodsIdField(), password),
         "EquipmentSlotOpenLevel": [convert_int(excel_instance.EquipmentSlotOpenLevelField(j), password) for j in range(excel_instance.EquipmentSlotOpenLevelFieldLength())],
-        "JoinOrCreateClanCoolTimeFromHour": convert_int(excel_instance.JoinOrCreateClanCoolTimeFromHourField(), password),
-        "ClanMaxMember": convert_int(excel_instance.ClanMaxMemberField(), password),
-        "ClanSearchResultCount": convert_int(excel_instance.ClanSearchResultCountField(), password),
-        "ClanMaxApplicant": convert_int(excel_instance.ClanMaxApplicantField(), password),
+        "JoinOrCreateClanCoolTimeFromHour": convert_long(excel_instance.JoinOrCreateClanCoolTimeFromHourField(), password),
+        "ClanMaxMember": convert_long(excel_instance.ClanMaxMemberField(), password),
+        "ClanSearchResultCount": convert_long(excel_instance.ClanSearchResultCountField(), password),
+        "ClanMaxApplicant": convert_long(excel_instance.ClanMaxApplicantField(), password),
         "ClanKickHistoryMax": convert_int(excel_instance.ClanKickHistoryMaxField(), password),
-        "ClanRejoinCoolTimeFromSecond": convert_int(excel_instance.ClanRejoinCoolTimeFromSecondField(), password),
+        "ClanRejoinCoolTimeFromSecond": convert_long(excel_instance.ClanRejoinCoolTimeFromSecondField(), password),
         "ClanWordBalloonMaxCharacter": convert_int(excel_instance.ClanWordBalloonMaxCharacterField(), password),
-        "CallNameRenameCoolTimeFromHour": convert_int(excel_instance.CallNameRenameCoolTimeFromHourField(), password),
-        "CallNameMinimumLength": convert_int(excel_instance.CallNameMinimumLengthField(), password),
-        "CallNameMaximumLength": convert_int(excel_instance.CallNameMaximumLengthField(), password),
-        "LobbyToScreenModeWaitTime": convert_int(excel_instance.LobbyToScreenModeWaitTimeField(), password),
-        "ScreenshotToLobbyButtonHideDelay": convert_int(excel_instance.ScreenshotToLobbyButtonHideDelayField(), password),
-        "PrologueScenarioID01": convert_int(excel_instance.PrologueScenarioID01Field(), password),
-        "PrologueScenarioID02": convert_int(excel_instance.PrologueScenarioID02Field(), password),
-        "TutorialHardStage11": convert_int(excel_instance.TutorialHardStage11Field(), password),
-        "TutorialSpeedButtonStage": convert_int(excel_instance.TutorialSpeedButtonStageField(), password),
-        "TutorialCharacterDefaultCount": convert_int(excel_instance.TutorialCharacterDefaultCountField(), password),
+        "CallNameRenameCoolTimeFromHour": convert_long(excel_instance.CallNameRenameCoolTimeFromHourField(), password),
+        "CallNameMinimumLength": convert_long(excel_instance.CallNameMinimumLengthField(), password),
+        "CallNameMaximumLength": convert_long(excel_instance.CallNameMaximumLengthField(), password),
+        "LobbyToScreenModeWaitTime": convert_long(excel_instance.LobbyToScreenModeWaitTimeField(), password),
+        "ScreenshotToLobbyButtonHideDelay": convert_long(excel_instance.ScreenshotToLobbyButtonHideDelayField(), password),
+        "PrologueScenarioID01": convert_long(excel_instance.PrologueScenarioID01Field(), password),
+        "PrologueScenarioID02": convert_long(excel_instance.PrologueScenarioID02Field(), password),
+        "TutorialHardStage11": convert_long(excel_instance.TutorialHardStage11Field(), password),
+        "TutorialSpeedButtonStage": convert_long(excel_instance.TutorialSpeedButtonStageField(), password),
+        "TutorialCharacterDefaultCount": convert_long(excel_instance.TutorialCharacterDefaultCountField(), password),
         "TutorialShopCategoryType": convert_float(excel_instance.TutorialShopCategoryTypeField(), password),
-        "AdventureStrategyPlayTimeLimitInSeconds": convert_int(excel_instance.AdventureStrategyPlayTimeLimitInSecondsField(), password),
-        "WeekDungoenTacticPlayTimeLimitInSeconds": convert_int(excel_instance.WeekDungoenTacticPlayTimeLimitInSecondsField(), password),
-        "RaidTacticPlayTimeLimitInSeconds": convert_int(excel_instance.RaidTacticPlayTimeLimitInSecondsField(), password),
-        "RaidOpponentListAmount": convert_int(excel_instance.RaidOpponentListAmountField(), password),
-        "CraftBaseGoldRequired": [convert_int(excel_instance.CraftBaseGoldRequiredField(j), password) for j in range(excel_instance.CraftBaseGoldRequiredFieldLength())],
+        "AdventureStrategyPlayTimeLimitInSeconds": convert_long(excel_instance.AdventureStrategyPlayTimeLimitInSecondsField(), password),
+        "WeekDungoenTacticPlayTimeLimitInSeconds": convert_long(excel_instance.WeekDungoenTacticPlayTimeLimitInSecondsField(), password),
+        "RaidTacticPlayTimeLimitInSeconds": convert_long(excel_instance.RaidTacticPlayTimeLimitInSecondsField(), password),
+        "RaidOpponentListAmount": convert_long(excel_instance.RaidOpponentListAmountField(), password),
+        "CraftBaseGoldRequired": [convert_long(excel_instance.CraftBaseGoldRequiredField(j), password) for j in range(excel_instance.CraftBaseGoldRequiredFieldLength())],
         "PostExpiredDayAttendance": convert_int(excel_instance.PostExpiredDayAttendanceField(), password),
         "PostExpiredDayInventoryOverflow": convert_int(excel_instance.PostExpiredDayInventoryOverflowField(), password),
         "PostExpiredDayGameManager": convert_int(excel_instance.PostExpiredDayGameManagerField(), password),
@@ -6374,36 +6385,36 @@ def dump_Excel_ConstCommonExcel(excel_instance, password: bytes = b"") -> dict:
         "ExtraPassiveSkillLevelMax": convert_int(excel_instance.ExtraPassiveSkillLevelMaxField(), password),
         "AccountCommentMaxLength": convert_int(excel_instance.AccountCommentMaxLengthField(), password),
         "CafeSummonCoolTimeFromHour": convert_int(excel_instance.CafeSummonCoolTimeFromHourField(), password),
-        "LimitedStageDailyClearCount": convert_int(excel_instance.LimitedStageDailyClearCountField(), password),
-        "LimitedStageEntryTimeLimit": convert_int(excel_instance.LimitedStageEntryTimeLimitField(), password),
-        "LimitedStageEntryTimeBuffer": convert_int(excel_instance.LimitedStageEntryTimeBufferField(), password),
-        "LimitedStagePointAmount": convert_int(excel_instance.LimitedStagePointAmountField(), password),
-        "LimitedStagePointPerApMin": convert_int(excel_instance.LimitedStagePointPerApMinField(), password),
-        "LimitedStagePointPerApMax": convert_int(excel_instance.LimitedStagePointPerApMaxField(), password),
+        "LimitedStageDailyClearCount": convert_long(excel_instance.LimitedStageDailyClearCountField(), password),
+        "LimitedStageEntryTimeLimit": convert_long(excel_instance.LimitedStageEntryTimeLimitField(), password),
+        "LimitedStageEntryTimeBuffer": convert_long(excel_instance.LimitedStageEntryTimeBufferField(), password),
+        "LimitedStagePointAmount": convert_long(excel_instance.LimitedStagePointAmountField(), password),
+        "LimitedStagePointPerApMin": convert_long(excel_instance.LimitedStagePointPerApMinField(), password),
+        "LimitedStagePointPerApMax": convert_long(excel_instance.LimitedStagePointPerApMaxField(), password),
         "AccountLinkReward": convert_int(excel_instance.AccountLinkRewardField(), password),
         "MonthlyProductCheckDays": convert_int(excel_instance.MonthlyProductCheckDaysField(), password),
         "WeaponLvUpCoefficient": convert_int(excel_instance.WeaponLvUpCoefficientField(), password),
         "ShowRaidMyListCount": convert_int(excel_instance.ShowRaidMyListCountField(), password),
         "RaidEnterCostType": ParcelType(convert_int(excel_instance.RaidEnterCostTypeField(), password)).name,
-        "RaidEnterCostId": convert_int(excel_instance.RaidEnterCostIdField(), password),
-        "RaidTicketCost": convert_int(excel_instance.RaidTicketCostField(), password),
+        "RaidEnterCostId": convert_long(excel_instance.RaidEnterCostIdField(), password),
+        "RaidTicketCost": convert_long(excel_instance.RaidTicketCostField(), password),
         "TimeAttackDungeonScenarioId": convert_string(excel_instance.TimeAttackDungeonScenarioIdField(), password),
         "TimeAttackDungoenPlayCountPerTicket": convert_int(excel_instance.TimeAttackDungoenPlayCountPerTicketField(), password),
         "TimeAttackDungeonEnterCostType": ParcelType(convert_int(excel_instance.TimeAttackDungeonEnterCostTypeField(), password)).name,
-        "TimeAttackDungeonEnterCostId": convert_int(excel_instance.TimeAttackDungeonEnterCostIdField(), password),
-        "TimeAttackDungeonEnterCost": convert_int(excel_instance.TimeAttackDungeonEnterCostField(), password),
-        "ClanLeaderTransferLastLoginLimit": convert_int(excel_instance.ClanLeaderTransferLastLoginLimitField(), password),
+        "TimeAttackDungeonEnterCostId": convert_long(excel_instance.TimeAttackDungeonEnterCostIdField(), password),
+        "TimeAttackDungeonEnterCost": convert_long(excel_instance.TimeAttackDungeonEnterCostField(), password),
+        "ClanLeaderTransferLastLoginLimit": convert_long(excel_instance.ClanLeaderTransferLastLoginLimitField(), password),
         "MonthlyProductRepurchasePopupLimit": convert_int(excel_instance.MonthlyProductRepurchasePopupLimitField(), password),
         "CommonFavorItemTags": [Tag(convert_int(excel_instance.CommonFavorItemTagsField(j), password)).name for j in range(excel_instance.CommonFavorItemTagsFieldLength())],
-        "MaxApMasterCoinPerWeek": convert_int(excel_instance.MaxApMasterCoinPerWeekField(), password),
-        "PlusMaxApMasterCoinPerWeekProductMonthlyId1": [convert_int(excel_instance.PlusMaxApMasterCoinPerWeekProductMonthlyId1Field(j), password) for j in range(excel_instance.PlusMaxApMasterCoinPerWeekProductMonthlyId1FieldLength())],
-        "PlusMaxApMasterCoinPerWeek1": convert_int(excel_instance.PlusMaxApMasterCoinPerWeek1Field(), password),
-        "PlusMaxApMasterCoinPerWeekProductMonthlyId2": [convert_int(excel_instance.PlusMaxApMasterCoinPerWeekProductMonthlyId2Field(j), password) for j in range(excel_instance.PlusMaxApMasterCoinPerWeekProductMonthlyId2FieldLength())],
-        "PlusMaxApMasterCoinPerWeek2": convert_int(excel_instance.PlusMaxApMasterCoinPerWeek2Field(), password),
-        "CraftOpenExpTier1": convert_int(excel_instance.CraftOpenExpTier1Field(), password),
-        "CraftOpenExpTier2": convert_int(excel_instance.CraftOpenExpTier2Field(), password),
-        "CraftOpenExpTier3": convert_int(excel_instance.CraftOpenExpTier3Field(), password),
-        "CharacterEquipmentGearSlot": convert_int(excel_instance.CharacterEquipmentGearSlotField(), password),
+        "MaxApMasterCoinPerWeek": convert_long(excel_instance.MaxApMasterCoinPerWeekField(), password),
+        "PlusMaxApMasterCoinPerWeekProductMonthlyId1": [convert_long(excel_instance.PlusMaxApMasterCoinPerWeekProductMonthlyId1Field(j), password) for j in range(excel_instance.PlusMaxApMasterCoinPerWeekProductMonthlyId1FieldLength())],
+        "PlusMaxApMasterCoinPerWeek1": convert_long(excel_instance.PlusMaxApMasterCoinPerWeek1Field(), password),
+        "PlusMaxApMasterCoinPerWeekProductMonthlyId2": [convert_long(excel_instance.PlusMaxApMasterCoinPerWeekProductMonthlyId2Field(j), password) for j in range(excel_instance.PlusMaxApMasterCoinPerWeekProductMonthlyId2FieldLength())],
+        "PlusMaxApMasterCoinPerWeek2": convert_long(excel_instance.PlusMaxApMasterCoinPerWeek2Field(), password),
+        "CraftOpenExpTier1": convert_long(excel_instance.CraftOpenExpTier1Field(), password),
+        "CraftOpenExpTier2": convert_long(excel_instance.CraftOpenExpTier2Field(), password),
+        "CraftOpenExpTier3": convert_long(excel_instance.CraftOpenExpTier3Field(), password),
+        "CharacterEquipmentGearSlot": convert_long(excel_instance.CharacterEquipmentGearSlotField(), password),
         "BirthDayDDay": convert_int(excel_instance.BirthDayDDayField(), password),
         "RecommendedFriendsLvDifferenceLimit": convert_int(excel_instance.RecommendedFriendsLvDifferenceLimitField(), password),
         "DDosDetectCount": convert_int(excel_instance.DDosDetectCountField(), password),
@@ -6412,11 +6423,11 @@ def dump_Excel_ConstCommonExcel(excel_instance, password: bytes = b"") -> dict:
         "MaxFriendsRequest": convert_int(excel_instance.MaxFriendsRequestField(), password),
         "FriendsSearchRequestCount": convert_int(excel_instance.FriendsSearchRequestCountField(), password),
         "FriendsMaxApplicant": convert_int(excel_instance.FriendsMaxApplicantField(), password),
-        "IdCardDefaultCharacterId": convert_int(excel_instance.IdCardDefaultCharacterIdField(), password),
-        "IdCardDefaultBgId": convert_int(excel_instance.IdCardDefaultBgIdField(), password),
-        "WorldRaidGemEnterCost": convert_int(excel_instance.WorldRaidGemEnterCostField(), password),
-        "WorldRaidGemEnterAmout": convert_int(excel_instance.WorldRaidGemEnterAmoutField(), password),
-        "FriendIdCardCommentMaxLength": convert_int(excel_instance.FriendIdCardCommentMaxLengthField(), password),
+        "IdCardDefaultCharacterId": convert_long(excel_instance.IdCardDefaultCharacterIdField(), password),
+        "IdCardDefaultBgId": convert_long(excel_instance.IdCardDefaultBgIdField(), password),
+        "WorldRaidGemEnterCost": convert_long(excel_instance.WorldRaidGemEnterCostField(), password),
+        "WorldRaidGemEnterAmout": convert_long(excel_instance.WorldRaidGemEnterAmoutField(), password),
+        "FriendIdCardCommentMaxLength": convert_long(excel_instance.FriendIdCardCommentMaxLengthField(), password),
         "FormationPresetNumberOfEchelonTab": convert_int(excel_instance.FormationPresetNumberOfEchelonTabField(), password),
         "FormationPresetNumberOfEchelon": convert_int(excel_instance.FormationPresetNumberOfEchelonField(), password),
         "FormationPresetRecentNumberOfEchelon": convert_int(excel_instance.FormationPresetRecentNumberOfEchelonField(), password),
@@ -6429,12 +6440,12 @@ def dump_Excel_ConstCommonExcel(excel_instance, password: bytes = b"") -> dict:
         "BeforehandGachaCount": convert_int(excel_instance.BeforehandGachaCountField(), password),
         "BeforehandGachaGroupId": convert_int(excel_instance.BeforehandGachaGroupIdField(), password),
         "RenewalDisplayOrderDay": convert_int(excel_instance.RenewalDisplayOrderDayField(), password),
-        "EmblemDefaultId": convert_int(excel_instance.EmblemDefaultIdField(), password),
-        "StudentFrameDefaultId": convert_int(excel_instance.StudentFrameDefaultIdField(), password),
+        "EmblemDefaultId": convert_long(excel_instance.EmblemDefaultIdField(), password),
+        "StudentFrameDefaultId": convert_long(excel_instance.StudentFrameDefaultIdField(), password),
         "BirthdayMailStartDate": convert_string(excel_instance.BirthdayMailStartDateField(), password),
         "BirthdayMailRemainDate": convert_int(excel_instance.BirthdayMailRemainDateField(), password),
         "BirthdayMailParcelType": ParcelType(convert_int(excel_instance.BirthdayMailParcelTypeField(), password)).name,
-        "BirthdayMailParcelId": convert_int(excel_instance.BirthdayMailParcelIdField(), password),
+        "BirthdayMailParcelId": convert_long(excel_instance.BirthdayMailParcelIdField(), password),
         "BirthdayMailParcelAmount": convert_int(excel_instance.BirthdayMailParcelAmountField(), password),
         "ClearDeckAverageDeckCount": convert_int(excel_instance.ClearDeckAverageDeckCountField(), password),
         "ClearDeckWorldRaidSaveConditionCoefficient": convert_int(excel_instance.ClearDeckWorldRaidSaveConditionCoefficientField(), password),
@@ -6447,7 +6458,7 @@ def dump_Excel_ConstCommonExcel(excel_instance, password: bytes = b"") -> dict:
         "AssistStrangerMinLevel": convert_int(excel_instance.AssistStrangerMinLevelField(), password),
         "AssistStrangerMaxLevel": convert_int(excel_instance.AssistStrangerMaxLevelField(), password),
         "MaxBlockedUserCount": convert_int(excel_instance.MaxBlockedUserCountField(), password),
-        "CafeRandomVisitMinComfortBonus": convert_int(excel_instance.CafeRandomVisitMinComfortBonusField(), password),
+        "CafeRandomVisitMinComfortBonus": convert_long(excel_instance.CafeRandomVisitMinComfortBonusField(), password),
         "CafeRandomVisitMinLastLogin": convert_int(excel_instance.CafeRandomVisitMinLastLoginField(), password),
         "CafeTravelSyncIntervalByMillisec": convert_int(excel_instance.CafeTravelSyncIntervalByMillisecField(), password),
         "RankBracketPercentage1": convert_int(excel_instance.RankBracketPercentage1Field(), password),
@@ -6458,7 +6469,7 @@ def dump_Excel_ConstCommonExcel(excel_instance, password: bytes = b"") -> dict:
         "RankBracketPercentage6": convert_int(excel_instance.RankBracketPercentage6Field(), password),
         "RankBracketPercentage7": convert_int(excel_instance.RankBracketPercentage7Field(), password),
         "ExpiryBattlePassItemReceiveDay": convert_int(excel_instance.ExpiryBattlePassItemReceiveDayField(), password),
-        "BattlePassFlavorTextIdleDurationMilliSec": convert_int(excel_instance.BattlePassFlavorTextIdleDurationMilliSecField(), password),
+        "BattlePassFlavorTextIdleDurationMilliSec": convert_long(excel_instance.BattlePassFlavorTextIdleDurationMilliSecField(), password),
         "BattlePassEndImminentDay": convert_int(excel_instance.BattlePassEndImminentDayField(), password),
         "BattlePassExpIconPath": convert_string(excel_instance.BattlePassExpIconPathField(), password),
         "CafeCameraDragThreshold": convert_float(excel_instance.CafeCameraDragThresholdField(), password),
@@ -6466,9 +6477,9 @@ def dump_Excel_ConstCommonExcel(excel_instance, password: bytes = b"") -> dict:
         "AutoCraftPresetCountLimit": convert_int(excel_instance.AutoCraftPresetCountLimitField(), password),
         "AutoCraftNodeSelectCount": convert_int(excel_instance.AutoCraftNodeSelectCountField(), password),
         "CraftPresetNameMaxLength": convert_int(excel_instance.CraftPresetNameMaxLengthField(), password),
-        "SelectionWaitTime": convert_int(excel_instance.SelectionWaitTimeField(), password),
-        "RewardWaitTime": convert_int(excel_instance.RewardWaitTimeField(), password),
-        "EpisodeContinueWaitTime": convert_int(excel_instance.EpisodeContinueWaitTimeField(), password),
+        "SelectionWaitTime": convert_long(excel_instance.SelectionWaitTimeField(), password),
+        "RewardWaitTime": convert_long(excel_instance.RewardWaitTimeField(), password),
+        "EpisodeContinueWaitTime": convert_long(excel_instance.EpisodeContinueWaitTimeField(), password),
         "ScenarioAutoDelayMillisecLong": convert_float(excel_instance.ScenarioAutoDelayMillisecLongField(), password),
         "ScenarioAutoDelayMillisec": convert_float(excel_instance.ScenarioAutoDelayMillisecField(), password),
         "ScenarioAutoDelayMillisecShort": convert_float(excel_instance.ScenarioAutoDelayMillisecShortField(), password),
@@ -6516,21 +6527,24 @@ def dump_Excel_ConstContentsExcel(excel_instance, password: bytes = b"") -> dict
         "CharacterUsageMinAccountSampleCount": convert_int(excel_instance.CharacterUsageMinAccountSampleCountField(), password),
         "CharacterUsageRawDataRetentionInDays": convert_int(excel_instance.CharacterUsageRawDataRetentionInDaysField(), password),
         "CharacterUsageAggregateCycleInHours": convert_int(excel_instance.CharacterUsageAggregateCycleInHoursField(), password),
-        "VoiceMailCharacterCoolTimeDay": convert_int(excel_instance.VoiceMailCharacterCoolTimeDayField(), password),
+        "VoiceMailCharacterCoolTimeDay": convert_long(excel_instance.VoiceMailCharacterCoolTimeDayField(), password),
         "PermanentMiniGameInitials": convert_string(excel_instance.PermanentMiniGameInitialsField(), password),
+        "VoiceMailBgmVolumePercent": convert_int(excel_instance.VoiceMailBgmVolumePercentField(), password),
+        "VoiceMailVoiceVolumePercent": convert_int(excel_instance.VoiceMailVoiceVolumePercentField(), password),
+        "VoiceMailSFXVolumePercent": convert_int(excel_instance.VoiceMailSFXVolumePercentField(), password),
     }
 
 def dump_Excel_ConstEventCommonExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "EventContentHardStageCount": convert_int(excel_instance.EventContentHardStageCountField(), password),
-        "EventStrategyPlayTimeLimitInSeconds": convert_int(excel_instance.EventStrategyPlayTimeLimitInSecondsField(), password),
-        "SubEventChangeLimitSeconds": convert_int(excel_instance.SubEventChangeLimitSecondsField(), password),
+        "EventStrategyPlayTimeLimitInSeconds": convert_long(excel_instance.EventStrategyPlayTimeLimitInSecondsField(), password),
+        "SubEventChangeLimitSeconds": convert_long(excel_instance.SubEventChangeLimitSecondsField(), password),
         "SubEventInstantClear": bool(excel_instance.SubEventInstantClearField()),
-        "CardShopProbWeightCount": convert_int(excel_instance.CardShopProbWeightCountField(), password),
+        "CardShopProbWeightCount": convert_long(excel_instance.CardShopProbWeightCountField(), password),
         "CardShopProbWeightRarity": Rarity(convert_int(excel_instance.CardShopProbWeightRarityField(), password)).name,
         "MeetupScenarioReplayResource": convert_string(excel_instance.MeetupScenarioReplayResourceField(), password),
         "MeetupScenarioReplayTitleLocalize": convert_string(excel_instance.MeetupScenarioReplayTitleLocalizeField(), password),
-        "SpecialOperactionCollectionGroupId": convert_int(excel_instance.SpecialOperactionCollectionGroupIdField(), password),
+        "SpecialOperactionCollectionGroupId": convert_long(excel_instance.SpecialOperactionCollectionGroupIdField(), password),
         "TreasureNormalVariationAmount": convert_int(excel_instance.TreasureNormalVariationAmountField(), password),
         "TreasureLoopVariationAmount": convert_int(excel_instance.TreasureLoopVariationAmountField(), password),
         "TreasureLimitVariationLoopCount": convert_int(excel_instance.TreasureLimitVariationLoopCountField(), password),
@@ -6553,8 +6567,8 @@ def dump_Excel_ConstKeyMappingExcel(excel_instance, password: bytes = b"") -> di
         "ScrollWheelFactor": convert_float(excel_instance.ScrollWheelFactorField(), password),
         "RemoveKeycodeWord": convert_string(excel_instance.RemoveKeycodeWordField(), password),
         "TutorialDialogTouchKey": convert_string(excel_instance.TutorialDialogTouchKeyField(), password),
-        "PcInformationGroupID": convert_int(excel_instance.PcInformationGroupIDField(), password),
-        "PcControllerInformationGroupID": convert_int(excel_instance.PcControllerInformationGroupIDField(), password),
+        "PcInformationGroupID": convert_long(excel_instance.PcInformationGroupIDField(), password),
+        "PcControllerInformationGroupID": convert_long(excel_instance.PcControllerInformationGroupIDField(), password),
         "ControllerCursorFactorSlow": convert_int(excel_instance.ControllerCursorFactorSlowField(), password),
         "ControllerCursorFactor": convert_int(excel_instance.ControllerCursorFactorField(), password),
         "ControllerCursorFactorFast": convert_int(excel_instance.ControllerCursorFactorFastField(), password),
@@ -6570,14 +6584,14 @@ def dump_Excel_ConstKeyMappingExcel(excel_instance, password: bytes = b"") -> di
 
 def dump_Excel_ConstMiniGameShootingExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "NormalStageId": convert_int(excel_instance.NormalStageIdField(), password),
+        "NormalStageId": convert_long(excel_instance.NormalStageIdField(), password),
         "NormalSectionCount": convert_int(excel_instance.NormalSectionCountField(), password),
-        "HardStageId": convert_int(excel_instance.HardStageIdField(), password),
+        "HardStageId": convert_long(excel_instance.HardStageIdField(), password),
         "HardSectionCount": convert_int(excel_instance.HardSectionCountField(), password),
-        "FreeStageId": convert_int(excel_instance.FreeStageIdField(), password),
+        "FreeStageId": convert_long(excel_instance.FreeStageIdField(), password),
         "FreeSectionCount": convert_int(excel_instance.FreeSectionCountField(), password),
-        "PlayerCharacterId": [convert_int(excel_instance.PlayerCharacterIdField(j), password) for j in range(excel_instance.PlayerCharacterIdFieldLength())],
-        "HiddenPlayerCharacterId": convert_int(excel_instance.HiddenPlayerCharacterIdField(), password),
+        "PlayerCharacterId": [convert_long(excel_instance.PlayerCharacterIdField(j), password) for j in range(excel_instance.PlayerCharacterIdFieldLength())],
+        "HiddenPlayerCharacterId": convert_long(excel_instance.HiddenPlayerCharacterIdField(), password),
         "CameraSmoothTime": convert_float(excel_instance.CameraSmoothTimeField(), password),
         "SpawnEffectPath": convert_string(excel_instance.SpawnEffectPathField(), password),
         "WaitTimeAfterSpawn": convert_float(excel_instance.WaitTimeAfterSpawnField(), password),
@@ -6586,23 +6600,23 @@ def dump_Excel_ConstMiniGameShootingExcel(excel_instance, password: bytes = b"")
 
 def dump_Excel_ConstMiniGameTankExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "StartCountDuration": convert_int(excel_instance.StartCountDurationField(), password),
-        "PerfectStartDuration": convert_int(excel_instance.PerfectStartDurationField(), password),
-        "FirstPatternTriggerOffset": convert_int(excel_instance.FirstPatternTriggerOffsetField(), password),
-        "RivalSpawnOffset": convert_int(excel_instance.RivalSpawnOffsetField(), password),
-        "BossSpawnOffset": convert_int(excel_instance.BossSpawnOffsetField(), password),
-        "AppearSurplusSpeed": convert_int(excel_instance.AppearSurplusSpeedField(), password),
-        "DistanceToPlayer": convert_int(excel_instance.DistanceToPlayerField(), password),
-        "DisappearAccelerateValue": convert_int(excel_instance.DisappearAccelerateValueField(), password),
-        "DisappearDuration": convert_int(excel_instance.DisappearDurationField(), password),
-        "AdjustAccelerateTime": convert_int(excel_instance.AdjustAccelerateTimeField(), password),
-        "ObstacleCheckInterval": convert_int(excel_instance.ObstacleCheckIntervalField(), password),
-        "ProjectileSpeed": convert_int(excel_instance.ProjectileSpeedField(), password),
-        "ProjectileExtinctTime": convert_int(excel_instance.ProjectileExtinctTimeField(), password),
-        "BossStageSpeed": convert_int(excel_instance.BossStageSpeedField(), password),
+        "StartCountDuration": convert_long(excel_instance.StartCountDurationField(), password),
+        "PerfectStartDuration": convert_long(excel_instance.PerfectStartDurationField(), password),
+        "FirstPatternTriggerOffset": convert_long(excel_instance.FirstPatternTriggerOffsetField(), password),
+        "RivalSpawnOffset": convert_long(excel_instance.RivalSpawnOffsetField(), password),
+        "BossSpawnOffset": convert_long(excel_instance.BossSpawnOffsetField(), password),
+        "AppearSurplusSpeed": convert_long(excel_instance.AppearSurplusSpeedField(), password),
+        "DistanceToPlayer": convert_long(excel_instance.DistanceToPlayerField(), password),
+        "DisappearAccelerateValue": convert_long(excel_instance.DisappearAccelerateValueField(), password),
+        "DisappearDuration": convert_long(excel_instance.DisappearDurationField(), password),
+        "AdjustAccelerateTime": convert_long(excel_instance.AdjustAccelerateTimeField(), password),
+        "ObstacleCheckInterval": convert_long(excel_instance.ObstacleCheckIntervalField(), password),
+        "ProjectileSpeed": convert_long(excel_instance.ProjectileSpeedField(), password),
+        "ProjectileExtinctTime": convert_long(excel_instance.ProjectileExtinctTimeField(), password),
+        "BossStageSpeed": convert_long(excel_instance.BossStageSpeedField(), password),
         "ComboVoicePlayInterval": convert_int(excel_instance.ComboVoicePlayIntervalField(), password),
-        "SpeedEffectThreshold1": convert_int(excel_instance.SpeedEffectThreshold1Field(), password),
-        "SpeedEffectThreshold2": convert_int(excel_instance.SpeedEffectThreshold2Field(), password),
+        "SpeedEffectThreshold1": convert_long(excel_instance.SpeedEffectThreshold1Field(), password),
+        "SpeedEffectThreshold2": convert_long(excel_instance.SpeedEffectThreshold2Field(), password),
         "SpeedVisualMultiplier": convert_float(excel_instance.SpeedVisualMultiplierField(), password),
     }
 
@@ -6714,9 +6728,9 @@ def dump_Excel_ConstStrategyExcel(excel_instance, password: bytes = b"") -> dict
         "CameraZoomMin": convert_float(excel_instance.CameraZoomMinField(), password),
         "CameraZoomDefault": convert_float(excel_instance.CameraZoomDefaultField(), password),
         "HealCostType": CurrencyTypes(convert_int(excel_instance.HealCostTypeField(), password)).name,
-        "HealCostAmount": [convert_int(excel_instance.HealCostAmountField(j), password) for j in range(excel_instance.HealCostAmountFieldLength())],
+        "HealCostAmount": [convert_long(excel_instance.HealCostAmountField(j), password) for j in range(excel_instance.HealCostAmountFieldLength())],
         "CanHealHpRate": convert_int(excel_instance.CanHealHpRateField(), password),
-        "PlayTimeLimitInSeconds": convert_int(excel_instance.PlayTimeLimitInSecondsField(), password),
+        "PlayTimeLimitInSeconds": convert_long(excel_instance.PlayTimeLimitInSecondsField(), password),
         "AdventureEchelonCount": convert_int(excel_instance.AdventureEchelonCountField(), password),
         "RaidEchelonCount": convert_int(excel_instance.RaidEchelonCountField(), password),
         "DefaultEchelonCount": convert_int(excel_instance.DefaultEchelonCountField(), password),
@@ -6737,16 +6751,16 @@ def dump_Excel_ConstStrategyExcel(excel_instance, password: bytes = b"") -> dict
 
 def dump_Excel_CouponStuffExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "StuffId": convert_int(excel_instance.StuffIdField(), password),
+        "StuffId": convert_long(excel_instance.StuffIdField(), password),
         "ParcelType": ParcelType(convert_int(excel_instance.ParcelTypeField(), password)).name,
-        "ParcelId": convert_int(excel_instance.ParcelIdField(), password),
+        "ParcelId": convert_long(excel_instance.ParcelIdField(), password),
         "LimitAmount": convert_int(excel_instance.LimitAmountField(), password),
         "CouponStuffNameLocalizeKey": convert_string(excel_instance.CouponStuffNameLocalizeKeyField(), password),
     }
 
 def dump_Excel_DefaultCharacterExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
         "FavoriteCharacter": bool(excel_instance.FavoriteCharacterField()),
         "Level": convert_int(excel_instance.LevelField(), password),
         "Exp": convert_int(excel_instance.ExpField(), password),
@@ -6763,15 +6777,15 @@ def dump_Excel_DefaultCharacterExcel(excel_instance, password: bytes = b"") -> d
 def dump_Excel_DefaultEchelonExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "EchlonId": convert_int(excel_instance.EchlonIdField(), password),
-        "LeaderId": convert_int(excel_instance.LeaderIdField(), password),
-        "MainId": [convert_int(excel_instance.MainIdField(j), password) for j in range(excel_instance.MainIdFieldLength())],
-        "SupportId": [convert_int(excel_instance.SupportIdField(j), password) for j in range(excel_instance.SupportIdFieldLength())],
-        "TssId": convert_int(excel_instance.TssIdField(), password),
+        "LeaderId": convert_long(excel_instance.LeaderIdField(), password),
+        "MainId": [convert_long(excel_instance.MainIdField(j), password) for j in range(excel_instance.MainIdFieldLength())],
+        "SupportId": [convert_long(excel_instance.SupportIdField(j), password) for j in range(excel_instance.SupportIdFieldLength())],
+        "TssId": convert_long(excel_instance.TssIdField(), password),
     }
 
 def dump_Excel_DefaultFurnitureExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Location": FurnitureLocation(convert_int(excel_instance.LocationField(), password)).name,
         "PositionX": convert_float(excel_instance.PositionXField(), password),
         "PositionY": convert_float(excel_instance.PositionYField(), password),
@@ -6780,65 +6794,65 @@ def dump_Excel_DefaultFurnitureExcel(excel_instance, password: bytes = b"") -> d
 
 def dump_Excel_DefaultMailExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "LocalizeCodeId": convert_uint(excel_instance.LocalizeCodeIdField(), password),
         "MailType": MailType(convert_int(excel_instance.MailTypeField(), password)).name,
         "MailSendPeriodFrom": convert_string(excel_instance.MailSendPeriodFromField(), password),
         "MailSendPeriodTo": convert_string(excel_instance.MailSendPeriodToField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
-        "RewardParcelAmount": [convert_int(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardParcelAmount": [convert_long(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
     }
 
 def dump_Excel_DefaultParcelExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "ParcelType": ParcelType(convert_int(excel_instance.ParcelTypeField(), password)).name,
-        "ParcelId": convert_int(excel_instance.ParcelIdField(), password),
-        "ParcelAmount": convert_int(excel_instance.ParcelAmountField(), password),
+        "ParcelId": convert_long(excel_instance.ParcelIdField(), password),
+        "ParcelAmount": convert_long(excel_instance.ParcelAmountField(), password),
     }
 
 def dump_Excel_EmoticonSpecialExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
-        "CharacterUniqueId": convert_int(excel_instance.CharacterUniqueIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
+        "CharacterUniqueId": convert_long(excel_instance.CharacterUniqueIdField(), password),
         "Random": convert_string(excel_instance.RandomField(), password),
     }
 
 def dump_Excel_EventContentBoxGachaElementExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "Id": convert_int(excel_instance.IdField(), password),
-        "Round": convert_int(excel_instance.RoundField(), password),
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "Round": convert_long(excel_instance.RoundField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
     }
 
 def dump_Excel_EventContentExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "DevName": convert_string(excel_instance.DevNameField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "BgImagePath": convert_string(excel_instance.BgImagePathField(), password),
     }
 
 def dump_Excel_FieldContentStageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "SeasonId": convert_int(excel_instance.SeasonIdField(), password),
-        "AreaId": convert_int(excel_instance.AreaIdField(), password),
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "SeasonId": convert_long(excel_instance.SeasonIdField(), password),
+        "AreaId": convert_long(excel_instance.AreaIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "StageDifficulty": StageDifficulty(convert_int(excel_instance.StageDifficultyField(), password)).name,
-        "PrevStageId": convert_int(excel_instance.PrevStageIdField(), password),
+        "PrevStageId": convert_long(excel_instance.PrevStageIdField(), password),
         "Name": convert_string(excel_instance.NameField(), password),
-        "BattleDuration": convert_int(excel_instance.BattleDurationField(), password),
+        "BattleDuration": convert_long(excel_instance.BattleDurationField(), password),
         "StageEnterCostType": ParcelType(convert_int(excel_instance.StageEnterCostTypeField(), password)).name,
-        "StageEnterCostId": convert_int(excel_instance.StageEnterCostIdField(), password),
+        "StageEnterCostId": convert_long(excel_instance.StageEnterCostIdField(), password),
         "StageEnterCostAmount": convert_int(excel_instance.StageEnterCostAmountField(), password),
         "StageTopography": StageTopography(convert_int(excel_instance.StageTopographyField(), password)).name,
         "RecommandLevel": convert_int(excel_instance.RecommandLevelField(), password),
-        "GroundID": convert_int(excel_instance.GroundIDField(), password),
-        "BGMId": convert_int(excel_instance.BGMIdField(), password),
+        "GroundID": convert_long(excel_instance.GroundIDField(), password),
+        "BGMId": convert_long(excel_instance.BGMIdField(), password),
         "InstantClear": bool(excel_instance.InstantClearField()),
-        "FixedEchelonId": convert_int(excel_instance.FixedEchelonIdField(), password),
+        "FixedEchelonId": convert_long(excel_instance.FixedEchelonIdField(), password),
         "SkipFormationSettings": bool(excel_instance.SkipFormationSettingsField()),
         "DailyLastPlay": bool(excel_instance.DailyLastPlayField()),
         "StarGoal": [StarGoalType(convert_int(excel_instance.StarGoalField(j), password)).name for j in range(excel_instance.StarGoalFieldLength())],
@@ -6847,37 +6861,37 @@ def dump_Excel_FieldContentStageExcel(excel_instance, password: bytes = b"") -> 
 
 def dump_Excel_FieldContentStageRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "RewardTag": convert_float(excel_instance.RewardTagField(), password),
         "RewardProb": convert_int(excel_instance.RewardProbField(), password),
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardId": convert_int(excel_instance.RewardIdField(), password),
+        "RewardId": convert_long(excel_instance.RewardIdField(), password),
         "RewardAmount": convert_int(excel_instance.RewardAmountField(), password),
         "IsDisplayed": bool(excel_instance.IsDisplayedField()),
     }
 
 def dump_Excel_FieldCurtainCallFreeModeExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
-        "OpenDate": convert_int(excel_instance.OpenDateField(), password),
-        "SetFieldDateID": convert_int(excel_instance.SetFieldDateIDField(), password),
-        "SetFieldQuestOpenDate": convert_int(excel_instance.SetFieldQuestOpenDateField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
+        "OpenDate": convert_long(excel_instance.OpenDateField(), password),
+        "SetFieldDateID": convert_long(excel_instance.SetFieldDateIDField(), password),
+        "SetFieldQuestOpenDate": convert_long(excel_instance.SetFieldQuestOpenDateField(), password),
     }
 
 def dump_Excel_FieldDateExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "SeasonId": convert_int(excel_instance.SeasonIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
-        "OpenDate": convert_int(excel_instance.OpenDateField(), password),
+        "SeasonId": convert_long(excel_instance.SeasonIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
+        "OpenDate": convert_long(excel_instance.OpenDateField(), password),
         "DateLocalizeKey": convert_string(excel_instance.DateLocalizeKeyField(), password),
-        "EntrySceneId": convert_int(excel_instance.EntrySceneIdField(), password),
+        "EntrySceneId": convert_long(excel_instance.EntrySceneIdField(), password),
         "StartConditionType": FieldConditionType(convert_int(excel_instance.StartConditionTypeField(), password)).name,
-        "StartConditionId": convert_int(excel_instance.StartConditionIdField(), password),
+        "StartConditionId": convert_long(excel_instance.StartConditionIdField(), password),
         "EndConditionType": FieldConditionType(convert_int(excel_instance.EndConditionTypeField(), password)).name,
-        "EndConditionId": convert_int(excel_instance.EndConditionIdField(), password),
+        "EndConditionId": convert_long(excel_instance.EndConditionIdField(), password),
         "EndReadyConditionType": FieldConditionType(convert_int(excel_instance.EndReadyConditionTypeField(), password)).name,
-        "EndReadyConditionId": convert_int(excel_instance.EndReadyConditionIdField(), password),
-        "OpenConditionStage": convert_int(excel_instance.OpenConditionStageField(), password),
+        "EndReadyConditionId": convert_long(excel_instance.EndReadyConditionIdField(), password),
+        "OpenConditionStage": convert_long(excel_instance.OpenConditionStageField(), password),
         "CharacterIconPath": convert_string(excel_instance.CharacterIconPathField(), password),
         "DateResultBGPath": convert_string(excel_instance.DateResultBGPathField(), password),
         "DateResultSpinePath": convert_string(excel_instance.DateResultSpinePathField(), password),
@@ -6886,8 +6900,8 @@ def dump_Excel_FieldDateExcel(excel_instance, password: bytes = b"") -> dict:
 
 def dump_Excel_FieldEvidenceExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
-        "SeasonId": convert_int(excel_instance.SeasonIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
+        "SeasonId": convert_long(excel_instance.SeasonIdField(), password),
         "NameLocalizeKey": convert_string(excel_instance.NameLocalizeKeyField(), password),
         "DescriptionLocalizeKey": convert_string(excel_instance.DescriptionLocalizeKeyField(), password),
         "DetailLocalizeKey": convert_string(excel_instance.DetailLocalizeKeyField(), password),
@@ -6914,8 +6928,8 @@ def dump_Excel_FieldInteractionExcel(excel_instance, password: bytes = b"") -> d
 
 def dump_Excel_FieldKeywordExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
-        "SeasonId": convert_int(excel_instance.SeasonIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
+        "SeasonId": convert_long(excel_instance.SeasonIdField(), password),
         "NameLocalizeKey": convert_string(excel_instance.NameLocalizeKeyField(), password),
         "DescriptionLocalizeKey": convert_string(excel_instance.DescriptionLocalizeKeyField(), password),
         "ImagePath": convert_string(excel_instance.ImagePathField(), password),
@@ -6923,44 +6937,44 @@ def dump_Excel_FieldKeywordExcel(excel_instance, password: bytes = b"") -> dict:
 
 def dump_Excel_FieldMasteryExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
-        "SeasonId": convert_int(excel_instance.SeasonIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
+        "SeasonId": convert_long(excel_instance.SeasonIdField(), password),
         "Order": convert_int(excel_instance.OrderField(), password),
-        "ExpAmount": convert_int(excel_instance.ExpAmountField(), password),
+        "ExpAmount": convert_long(excel_instance.ExpAmountField(), password),
         "TokenType": ParcelType(convert_int(excel_instance.TokenTypeField(), password)).name,
-        "TokenId": convert_int(excel_instance.TokenIdField(), password),
-        "TokenRequirement": convert_int(excel_instance.TokenRequirementField(), password),
+        "TokenId": convert_long(excel_instance.TokenIdField(), password),
+        "TokenRequirement": convert_long(excel_instance.TokenRequirementField(), password),
         "AccomplishmentConditionType": FieldConditionType(convert_int(excel_instance.AccomplishmentConditionTypeField(), password)).name,
-        "AccomplishmentConditionId": convert_int(excel_instance.AccomplishmentConditionIdField(), password),
+        "AccomplishmentConditionId": convert_long(excel_instance.AccomplishmentConditionIdField(), password),
     }
 
 def dump_Excel_FieldMasteryLevelExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "Level": convert_int(excel_instance.LevelField(), password),
-        "Id": [convert_int(excel_instance.IdField(j), password) for j in range(excel_instance.IdFieldLength())],
-        "Exp": [convert_int(excel_instance.ExpField(j), password) for j in range(excel_instance.ExpFieldLength())],
-        "TotalExp": [convert_int(excel_instance.TotalExpField(j), password) for j in range(excel_instance.TotalExpFieldLength())],
-        "RewardId": [convert_int(excel_instance.RewardIdField(j), password) for j in range(excel_instance.RewardIdFieldLength())],
+        "Id": [convert_long(excel_instance.IdField(j), password) for j in range(excel_instance.IdFieldLength())],
+        "Exp": [convert_long(excel_instance.ExpField(j), password) for j in range(excel_instance.ExpFieldLength())],
+        "TotalExp": [convert_long(excel_instance.TotalExpField(j), password) for j in range(excel_instance.TotalExpFieldLength())],
+        "RewardId": [convert_long(excel_instance.RewardIdField(j), password) for j in range(excel_instance.RewardIdFieldLength())],
     }
 
 def dump_Excel_FieldMasteryManageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "FieldSeason": convert_int(excel_instance.FieldSeasonField(), password),
+        "FieldSeason": convert_long(excel_instance.FieldSeasonField(), password),
         "LocalizeEtc": convert_uint(excel_instance.LocalizeEtcField(), password),
         "ImagePath": convert_string(excel_instance.ImagePathField(), password),
-        "LevelId": convert_int(excel_instance.LevelIdField(), password),
+        "LevelId": convert_long(excel_instance.LevelIdField(), password),
     }
 
 def dump_Excel_FieldQuestExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "FieldSeasonId": convert_int(excel_instance.FieldSeasonIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "FieldSeasonId": convert_long(excel_instance.FieldSeasonIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "IsDaily": bool(excel_instance.IsDailyField()),
-        "FieldDateId": convert_int(excel_instance.FieldDateIdField(), password),
-        "Opendate": convert_int(excel_instance.OpendateField(), password),
-        "QuestGroupId": convert_int(excel_instance.QuestGroupIdField(), password),
+        "FieldDateId": convert_long(excel_instance.FieldDateIdField(), password),
+        "Opendate": convert_long(excel_instance.OpendateField(), password),
+        "QuestGroupId": convert_long(excel_instance.QuestGroupIdField(), password),
         "AssetPath": convert_string(excel_instance.AssetPathField(), password),
-        "RewardId": convert_int(excel_instance.RewardIdField(), password),
+        "RewardId": convert_long(excel_instance.RewardIdField(), password),
         "Prob": convert_int(excel_instance.ProbField(), password),
         "QuestNamKey": convert_uint(excel_instance.QuestNamKeyField(), password),
         "QuestDescKey": convert_uint(excel_instance.QuestDescKeyField(), password),
@@ -6993,15 +7007,15 @@ def dump_Excel_FieldSceneExcel(excel_instance, password: bytes = b"") -> dict:
 
 def dump_Excel_FieldSeasonExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "FieldContentType": FieldContentType(convert_int(excel_instance.FieldContentTypeField(), password)).name,
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "EntryDateId": convert_int(excel_instance.EntryDateIdField(), password),
-        "InstantEntryDateId": convert_int(excel_instance.InstantEntryDateIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "EntryDateId": convert_long(excel_instance.EntryDateIdField(), password),
+        "InstantEntryDateId": convert_long(excel_instance.InstantEntryDateIdField(), password),
         "StartDate": convert_string(excel_instance.StartDateField(), password),
         "EndDate": convert_string(excel_instance.EndDateField(), password),
-        "LobbyBGMChangeStageId": convert_int(excel_instance.LobbyBGMChangeStageIdField(), password),
-        "FieldPrefabControlID": convert_int(excel_instance.FieldPrefabControlIDField(), password),
+        "LobbyBGMChangeStageId": convert_long(excel_instance.LobbyBGMChangeStageIdField(), password),
+        "FieldPrefabControlID": convert_long(excel_instance.FieldPrefabControlIDField(), password),
         "FieldGetKeywordCallDialogEnum": FieldDialogType(convert_int(excel_instance.FieldGetKeywordCallDialogEnumField(), password)).name,
         "MasteryImagePath": convert_string(excel_instance.MasteryImagePathField(), password),
         "FieldLobbyTitleImagePath": convert_string(excel_instance.FieldLobbyTitleImagePathField(), password),
@@ -7010,37 +7024,37 @@ def dump_Excel_FieldSeasonExcel(excel_instance, password: bytes = b"") -> dict:
 
 def dump_Excel_FieldStoryStageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "SeasonId": convert_int(excel_instance.SeasonIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "SeasonId": convert_long(excel_instance.SeasonIdField(), password),
         "Name": convert_string(excel_instance.NameField(), password),
-        "BattleDuration": convert_int(excel_instance.BattleDurationField(), password),
+        "BattleDuration": convert_long(excel_instance.BattleDurationField(), password),
         "StageTopography": StageTopography(convert_int(excel_instance.StageTopographyField(), password)).name,
         "RecommandLevel": convert_int(excel_instance.RecommandLevelField(), password),
-        "GroundID": convert_int(excel_instance.GroundIDField(), password),
-        "BGMId": convert_int(excel_instance.BGMIdField(), password),
-        "FixedEchelonId": convert_int(excel_instance.FixedEchelonIdField(), password),
+        "GroundID": convert_long(excel_instance.GroundIDField(), password),
+        "BGMId": convert_long(excel_instance.BGMIdField(), password),
+        "FixedEchelonId": convert_long(excel_instance.FixedEchelonIdField(), password),
         "SkipFormationSettings": bool(excel_instance.SkipFormationSettingsField()),
     }
 
 def dump_Excel_FieldTutorialExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "SeasonId": convert_int(excel_instance.SeasonIdField(), password),
+        "SeasonId": convert_long(excel_instance.SeasonIdField(), password),
         "TutorialType": [FieldTutorialType(convert_int(excel_instance.TutorialTypeField(j), password)).name for j in range(excel_instance.TutorialTypeFieldLength())],
         "ConditionType": [FieldConditionType(convert_int(excel_instance.ConditionTypeField(j), password)).name for j in range(excel_instance.ConditionTypeFieldLength())],
-        "ConditionId": [convert_int(excel_instance.ConditionIdField(j), password) for j in range(excel_instance.ConditionIdFieldLength())],
+        "ConditionId": [convert_long(excel_instance.ConditionIdField(j), password) for j in range(excel_instance.ConditionIdFieldLength())],
     }
 
 def dump_Excel_FieldWorldMapZoneExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "GroupId": convert_int(excel_instance.GroupIdField(), password),
         "Date": convert_int(excel_instance.DateField(), password),
         "OpenConditionType": FieldConditionType(convert_int(excel_instance.OpenConditionTypeField(), password)).name,
-        "OpenConditionId": convert_int(excel_instance.OpenConditionIdField(), password),
+        "OpenConditionId": convert_long(excel_instance.OpenConditionIdField(), password),
         "CloseConditionType": FieldConditionType(convert_int(excel_instance.CloseConditionTypeField(), password)).name,
-        "CloseConditionId": convert_int(excel_instance.CloseConditionIdField(), password),
-        "ResultFieldScene": convert_int(excel_instance.ResultFieldSceneField(), password),
-        "FieldStageInteractionId": convert_int(excel_instance.FieldStageInteractionIdField(), password),
+        "CloseConditionId": convert_long(excel_instance.CloseConditionIdField(), password),
+        "ResultFieldScene": convert_long(excel_instance.ResultFieldSceneField(), password),
+        "FieldStageInteractionId": convert_long(excel_instance.FieldStageInteractionIdField(), password),
         "WorldMapButtonType": FieldWorldMapButtonType(convert_int(excel_instance.WorldMapButtonTypeField(), password)).name,
         "LocalizeCode": convert_uint(excel_instance.LocalizeCodeField(), password),
         "NewTagDisplay": bool(excel_instance.NewTagDisplayField()),
@@ -7048,10 +7062,10 @@ def dump_Excel_FieldWorldMapZoneExcel(excel_instance, password: bytes = b"") -> 
 
 def dump_Excel_GachaSelectPickupGroupExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "NameKr": convert_string(excel_instance.NameKrField(), password),
-        "GachaGroupID": convert_int(excel_instance.GachaGroupIDField(), password),
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
+        "GachaGroupID": convert_long(excel_instance.GachaGroupIDField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
     }
 
 def dump_Excel_GroundGridFlat(excel_instance, password: bytes = b"") -> dict:
@@ -7082,9 +7096,9 @@ def dump_Excel_GroundNodeLayerFlat(excel_instance, password: bytes = b"") -> dic
 
 def dump_Excel_IAWorldRaidSkillDescriptionListExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "GlobalSkillGroupId": [convert_string(excel_instance.GlobalSkillGroupIdField(j), password) for j in range(excel_instance.GlobalSkillGroupIdFieldLength())],
-        "GlobalSkillRemoveCondition": [convert_int(excel_instance.GlobalSkillRemoveConditionField(j), password) for j in range(excel_instance.GlobalSkillRemoveConditionFieldLength())],
+        "GlobalSkillRemoveCondition": [convert_long(excel_instance.GlobalSkillRemoveConditionField(j), password) for j in range(excel_instance.GlobalSkillRemoveConditionFieldLength())],
         "GlobalSkillHighlightResource": [SkillSlotHighLightType(convert_int(excel_instance.GlobalSkillHighlightResourceField(j), password)).name for j in range(excel_instance.GlobalSkillHighlightResourceFieldLength())],
         "SkillGroupId": [convert_string(excel_instance.SkillGroupIdField(j), password) for j in range(excel_instance.SkillGroupIdFieldLength())],
         "HighlightResource": [SkillSlotHighLightType(convert_int(excel_instance.HighlightResourceField(j), password)).name for j in range(excel_instance.HighlightResourceFieldLength())],
@@ -7092,66 +7106,66 @@ def dump_Excel_IAWorldRaidSkillDescriptionListExcel(excel_instance, password: by
 
 def dump_Excel_KnockBackExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Index": convert_int(excel_instance.IndexField(), password),
+        "Index": convert_long(excel_instance.IndexField(), password),
         "Dist": convert_float(excel_instance.DistField(), password),
         "Speed": convert_float(excel_instance.SpeedField(), password),
     }
 
 def dump_Excel_LimitedStageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Name": convert_string(excel_instance.NameField(), password),
-        "SeasonId": convert_int(excel_instance.SeasonIdField(), password),
+        "SeasonId": convert_long(excel_instance.SeasonIdField(), password),
         "StageDifficulty": StageDifficulty(convert_int(excel_instance.StageDifficultyField(), password)).name,
         "StageNumber": convert_string(excel_instance.StageNumberField(), password),
         "StageDisplay": convert_int(excel_instance.StageDisplayField(), password),
-        "PrevStageId": convert_int(excel_instance.PrevStageIdField(), password),
-        "OpenDate": convert_int(excel_instance.OpenDateField(), password),
-        "OpenEventPoint": convert_int(excel_instance.OpenEventPointField(), password),
-        "BattleDuration": convert_int(excel_instance.BattleDurationField(), password),
+        "PrevStageId": convert_long(excel_instance.PrevStageIdField(), password),
+        "OpenDate": convert_long(excel_instance.OpenDateField(), password),
+        "OpenEventPoint": convert_long(excel_instance.OpenEventPointField(), password),
+        "BattleDuration": convert_long(excel_instance.BattleDurationField(), password),
         "StageEnterCostType": ParcelType(convert_int(excel_instance.StageEnterCostTypeField(), password)).name,
-        "StageEnterCostId": convert_int(excel_instance.StageEnterCostIdField(), password),
+        "StageEnterCostId": convert_long(excel_instance.StageEnterCostIdField(), password),
         "StageEnterCostAmount": convert_int(excel_instance.StageEnterCostAmountField(), password),
         "StageEnterEchelonCount": convert_int(excel_instance.StageEnterEchelonCountField(), password),
-        "StarConditionTacticRankSCount": convert_int(excel_instance.StarConditionTacticRankSCountField(), password),
-        "StarConditionTurnCount": convert_int(excel_instance.StarConditionTurnCountField(), password),
-        "EnterScenarioGroupId": [convert_int(excel_instance.EnterScenarioGroupIdField(j), password) for j in range(excel_instance.EnterScenarioGroupIdFieldLength())],
-        "ClearScenarioGroupId": [convert_int(excel_instance.ClearScenarioGroupIdField(j), password) for j in range(excel_instance.ClearScenarioGroupIdFieldLength())],
+        "StarConditionTacticRankSCount": convert_long(excel_instance.StarConditionTacticRankSCountField(), password),
+        "StarConditionTurnCount": convert_long(excel_instance.StarConditionTurnCountField(), password),
+        "EnterScenarioGroupId": [convert_long(excel_instance.EnterScenarioGroupIdField(j), password) for j in range(excel_instance.EnterScenarioGroupIdFieldLength())],
+        "ClearScenarioGroupId": [convert_long(excel_instance.ClearScenarioGroupIdField(j), password) for j in range(excel_instance.ClearScenarioGroupIdFieldLength())],
         "StrategyMap": convert_string(excel_instance.StrategyMapField(), password),
         "StrategyMapBG": convert_string(excel_instance.StrategyMapBGField(), password),
-        "StageRewardId": convert_int(excel_instance.StageRewardIdField(), password),
+        "StageRewardId": convert_long(excel_instance.StageRewardIdField(), password),
         "MaxTurn": convert_int(excel_instance.MaxTurnField(), password),
         "StageTopography": StageTopography(convert_int(excel_instance.StageTopographyField(), password)).name,
         "RecommandLevel": convert_int(excel_instance.RecommandLevelField(), password),
-        "BgmId": convert_int(excel_instance.BgmIdField(), password),
+        "BgmId": convert_long(excel_instance.BgmIdField(), password),
         "StrategyEnvironment": StrategyEnvironment(convert_int(excel_instance.StrategyEnvironmentField(), password)).name,
-        "GroundID": convert_int(excel_instance.GroundIDField(), password),
+        "GroundID": convert_long(excel_instance.GroundIDField(), password),
         "ContentType": ContentType(convert_int(excel_instance.ContentTypeField(), password)).name,
-        "BGMId": convert_int(excel_instance.BGMIdField(), password),
+        "BGMId": convert_long(excel_instance.BGMIdField(), password),
         "InstantClear": bool(excel_instance.InstantClearField()),
-        "BuffContentId": convert_int(excel_instance.BuffContentIdField(), password),
+        "BuffContentId": convert_long(excel_instance.BuffContentIdField(), password),
         "ChallengeDisplay": bool(excel_instance.ChallengeDisplayField()),
     }
 
 def dump_Excel_LimitedStageRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "RewardTag": convert_float(excel_instance.RewardTagField(), password),
         "RewardProb": convert_int(excel_instance.RewardProbField(), password),
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardId": convert_int(excel_instance.RewardIdField(), password),
+        "RewardId": convert_long(excel_instance.RewardIdField(), password),
         "RewardAmount": convert_int(excel_instance.RewardAmountField(), password),
         "IsDisplayed": bool(excel_instance.IsDisplayedField()),
     }
 
 def dump_Excel_LimitedStageSeasonExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "StartDate": convert_string(excel_instance.StartDateField(), password),
         "EndDate": convert_string(excel_instance.EndDateField(), password),
-        "TypeACount": convert_int(excel_instance.TypeACountField(), password),
-        "TypeBCount": convert_int(excel_instance.TypeBCountField(), password),
-        "TypeCCount": convert_int(excel_instance.TypeCCountField(), password),
+        "TypeACount": convert_long(excel_instance.TypeACountField(), password),
+        "TypeBCount": convert_long(excel_instance.TypeBCountField(), password),
+        "TypeCCount": convert_long(excel_instance.TypeCCountField(), password),
     }
 
 def dump_Excel_LocalizeFieldExcel(excel_instance, password: bytes = b"") -> dict:
@@ -7187,7 +7201,7 @@ def dump_Excel_MinigameRoadExcel(excel_instance, password: bytes = b"") -> dict:
 
 def dump_Excel_NormalSkillTemplateExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Index": convert_int(excel_instance.IndexField(), password),
+        "Index": convert_long(excel_instance.IndexField(), password),
         "FirstCoolTime": convert_float(excel_instance.FirstCoolTimeField(), password),
         "CoolTime": convert_float(excel_instance.CoolTimeField(), password),
         "MultiAni": bool(excel_instance.MultiAniField()),
@@ -7195,14 +7209,14 @@ def dump_Excel_NormalSkillTemplateExcel(excel_instance, password: bytes = b"") -
 
 def dump_Excel_ObstacleExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Index": convert_int(excel_instance.IndexField(), password),
+        "Index": convert_long(excel_instance.IndexField(), password),
         "PrefabName": convert_string(excel_instance.PrefabNameField(), password),
         "JumpAble": bool(excel_instance.JumpAbleField()),
         "SubOffset": [convert_float(excel_instance.SubOffsetField(j), password) for j in range(excel_instance.SubOffsetFieldLength())],
         "X": convert_float(excel_instance.XField(), password),
         "Z": convert_float(excel_instance.ZField(), password),
-        "Hp": convert_int(excel_instance.HpField(), password),
-        "MaxHp": convert_int(excel_instance.MaxHpField(), password),
+        "Hp": convert_long(excel_instance.HpField(), password),
+        "MaxHp": convert_long(excel_instance.MaxHpField(), password),
         "BlockRate": convert_int(excel_instance.BlockRateField(), password),
         "EvasionRate": convert_int(excel_instance.EvasionRateField(), password),
         "DestroyType": ObstacleDestroyType(convert_int(excel_instance.DestroyTypeField(), password)).name,
@@ -7210,7 +7224,7 @@ def dump_Excel_ObstacleExcel(excel_instance, password: bytes = b"") -> dict:
         "EnemyPoint1Osset": [convert_float(excel_instance.EnemyPoint1OssetField(j), password) for j in range(excel_instance.EnemyPoint1OssetFieldLength())],
         "Point2Offeset": [convert_float(excel_instance.Point2OffesetField(j), password) for j in range(excel_instance.Point2OffesetFieldLength())],
         "EnemyPoint2Osset": [convert_float(excel_instance.EnemyPoint2OssetField(j), password) for j in range(excel_instance.EnemyPoint2OssetFieldLength())],
-        "SubObstacleID": [convert_int(excel_instance.SubObstacleIDField(j), password) for j in range(excel_instance.SubObstacleIDFieldLength())],
+        "SubObstacleID": [convert_long(excel_instance.SubObstacleIDField(j), password) for j in range(excel_instance.SubObstacleIDFieldLength())],
     }
 
 def dump_Excel_PropVector3(excel_instance, password: bytes = b"") -> dict:
@@ -7243,16 +7257,16 @@ def dump_Excel_ProtocolSettingExcel(excel_instance, password: bytes = b"") -> di
 
 def dump_Excel_RecipeCraftExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "DevName": convert_string(excel_instance.DevNameField(), password),
         "RecipeType": RecipeType(convert_int(excel_instance.RecipeTypeField(), password)).name,
-        "RecipeIngredientId": convert_int(excel_instance.RecipeIngredientIdField(), password),
+        "RecipeIngredientId": convert_long(excel_instance.RecipeIngredientIdField(), password),
         "RecipeIngredientDevName": convert_string(excel_instance.RecipeIngredientDevNameField(), password),
         "ParcelType": [ParcelType(convert_int(excel_instance.ParcelTypeField(j), password)).name for j in range(excel_instance.ParcelTypeFieldLength())],
-        "ParcelId": [convert_int(excel_instance.ParcelIdField(j), password) for j in range(excel_instance.ParcelIdFieldLength())],
+        "ParcelId": [convert_long(excel_instance.ParcelIdField(j), password) for j in range(excel_instance.ParcelIdFieldLength())],
         "ParcelDevName": [convert_string(excel_instance.ParcelDevNameField(j), password) for j in range(excel_instance.ParcelDevNameFieldLength())],
-        "ResultAmountMin": [convert_int(excel_instance.ResultAmountMinField(j), password) for j in range(excel_instance.ResultAmountMinFieldLength())],
-        "ResultAmountMax": [convert_int(excel_instance.ResultAmountMaxField(j), password) for j in range(excel_instance.ResultAmountMaxFieldLength())],
+        "ResultAmountMin": [convert_long(excel_instance.ResultAmountMinField(j), password) for j in range(excel_instance.ResultAmountMinFieldLength())],
+        "ResultAmountMax": [convert_long(excel_instance.ResultAmountMaxField(j), password) for j in range(excel_instance.ResultAmountMaxFieldLength())],
     }
 
 def dump_Excel_Position(excel_instance, password: bytes = b"") -> dict:
@@ -7303,22 +7317,22 @@ def dump_Excel_ScenarioExcel(excel_instance, password: bytes = b"") -> dict:
 
 def dump_Excel_ScenarioReplayExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "ModeId": convert_int(excel_instance.ModeIdField(), password),
-        "VolumeId": convert_int(excel_instance.VolumeIdField(), password),
+        "ModeId": convert_long(excel_instance.ModeIdField(), password),
+        "VolumeId": convert_long(excel_instance.VolumeIdField(), password),
         "ReplayType": ScenarioModeReplayTypes(convert_int(excel_instance.ReplayTypeField(), password)).name,
-        "ChapterId": convert_int(excel_instance.ChapterIdField(), password),
-        "EpisodeId": convert_int(excel_instance.EpisodeIdField(), password),
-        "FrontScenarioGroupId": [convert_int(excel_instance.FrontScenarioGroupIdField(j), password) for j in range(excel_instance.FrontScenarioGroupIdFieldLength())],
-        "GroundId": convert_int(excel_instance.GroundIdField(), password),
-        "BattleDuration": convert_int(excel_instance.BattleDurationField(), password),
-        "BackScenarioGroupId": [convert_int(excel_instance.BackScenarioGroupIdField(j), password) for j in range(excel_instance.BackScenarioGroupIdFieldLength())],
+        "ChapterId": convert_long(excel_instance.ChapterIdField(), password),
+        "EpisodeId": convert_long(excel_instance.EpisodeIdField(), password),
+        "FrontScenarioGroupId": [convert_long(excel_instance.FrontScenarioGroupIdField(j), password) for j in range(excel_instance.FrontScenarioGroupIdFieldLength())],
+        "GroundId": convert_long(excel_instance.GroundIdField(), password),
+        "BattleDuration": convert_long(excel_instance.BattleDurationField(), password),
+        "BackScenarioGroupId": [convert_long(excel_instance.BackScenarioGroupIdField(j), password) for j in range(excel_instance.BackScenarioGroupIdFieldLength())],
     }
 
 def dump_Excel_ScenarioScriptField1Excel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
-        "SelectionGroup": convert_int(excel_instance.SelectionGroupField(), password),
-        "BGMId": convert_int(excel_instance.BGMIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
+        "SelectionGroup": convert_long(excel_instance.SelectionGroupField(), password),
+        "BGMId": convert_long(excel_instance.BGMIdField(), password),
         "Sound": convert_string(excel_instance.SoundField(), password),
         "Transition": convert_uint(excel_instance.TransitionField(), password),
         "BGName": convert_uint(excel_instance.BGNameField(), password),
@@ -7331,9 +7345,9 @@ def dump_Excel_ScenarioScriptField1Excel(excel_instance, password: bytes = b"") 
 
 def dump_Excel_SpecialLobbyIllustExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "DevName": convert_string(excel_instance.DevNameField(), password),
-        "CharacterCostumeUniqueId": convert_int(excel_instance.CharacterCostumeUniqueIdField(), password),
+        "CharacterCostumeUniqueId": convert_long(excel_instance.CharacterCostumeUniqueIdField(), password),
         "PrefabName": convert_string(excel_instance.PrefabNameField(), password),
         "SlotTextureName": convert_string(excel_instance.SlotTextureNameField(), password),
         "RewardTextureName": convert_string(excel_instance.RewardTextureNameField(), password),
@@ -7351,38 +7365,38 @@ def dump_Excel_SystemMailExcel(excel_instance, password: bytes = b"") -> dict:
         "MailType": MailType(convert_int(excel_instance.MailTypeField(), password)).name,
         "IsProductMail": bool(excel_instance.IsProductMailField()),
         "IsVariableExpiredDay": bool(excel_instance.IsVariableExpiredDayField()),
-        "ExpiredDay": convert_int(excel_instance.ExpiredDayField(), password),
+        "ExpiredDay": convert_long(excel_instance.ExpiredDayField(), password),
         "Sender": convert_string(excel_instance.SenderField(), password),
         "Comment": convert_string(excel_instance.CommentField(), password),
     }
 
 def dump_Excel_TacticArenaSimulatorSettingExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Order": convert_int(excel_instance.OrderField(), password),
-        "Repeat": convert_int(excel_instance.RepeatField(), password),
+        "Order": convert_long(excel_instance.OrderField(), password),
+        "Repeat": convert_long(excel_instance.RepeatField(), password),
         "AttackerFrom": ArenaSimulatorServer(convert_int(excel_instance.AttackerFromField(), password)).name,
-        "AttackerUserArenaGroup": convert_int(excel_instance.AttackerUserArenaGroupField(), password),
-        "AttackerUserArenaRank": convert_int(excel_instance.AttackerUserArenaRankField(), password),
-        "AttackerPresetGroupId": convert_int(excel_instance.AttackerPresetGroupIdField(), password),
-        "AttackerStrikerNum": convert_int(excel_instance.AttackerStrikerNumField(), password),
-        "AttackerSpecialNum": convert_int(excel_instance.AttackerSpecialNumField(), password),
+        "AttackerUserArenaGroup": convert_long(excel_instance.AttackerUserArenaGroupField(), password),
+        "AttackerUserArenaRank": convert_long(excel_instance.AttackerUserArenaRankField(), password),
+        "AttackerPresetGroupId": convert_long(excel_instance.AttackerPresetGroupIdField(), password),
+        "AttackerStrikerNum": convert_long(excel_instance.AttackerStrikerNumField(), password),
+        "AttackerSpecialNum": convert_long(excel_instance.AttackerSpecialNumField(), password),
         "DefenderFrom": ArenaSimulatorServer(convert_int(excel_instance.DefenderFromField(), password)).name,
-        "DefenderUserArenaGroup": convert_int(excel_instance.DefenderUserArenaGroupField(), password),
-        "DefenderUserArenaRank": convert_int(excel_instance.DefenderUserArenaRankField(), password),
-        "DefenderPresetGroupId": convert_int(excel_instance.DefenderPresetGroupIdField(), password),
-        "DefenderStrikerNum": convert_int(excel_instance.DefenderStrikerNumField(), password),
-        "DefenderSpecialNum": convert_int(excel_instance.DefenderSpecialNumField(), password),
-        "GroundId": convert_int(excel_instance.GroundIdField(), password),
+        "DefenderUserArenaGroup": convert_long(excel_instance.DefenderUserArenaGroupField(), password),
+        "DefenderUserArenaRank": convert_long(excel_instance.DefenderUserArenaRankField(), password),
+        "DefenderPresetGroupId": convert_long(excel_instance.DefenderPresetGroupIdField(), password),
+        "DefenderStrikerNum": convert_long(excel_instance.DefenderStrikerNumField(), password),
+        "DefenderSpecialNum": convert_long(excel_instance.DefenderSpecialNumField(), password),
+        "GroundId": convert_long(excel_instance.GroundIdField(), password),
     }
 
 def dump_Excel_TacticDamageSimulatorSettingExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "Order": convert_int(excel_instance.OrderField(), password),
         "Repeat": convert_int(excel_instance.RepeatField(), password),
-        "TestPreset": convert_int(excel_instance.TestPresetField(), password),
-        "TestBattleTime": convert_int(excel_instance.TestBattleTimeField(), password),
-        "StrikerSquard": convert_int(excel_instance.StrikerSquardField(), password),
-        "SpecialSquard": convert_int(excel_instance.SpecialSquardField(), password),
+        "TestPreset": convert_long(excel_instance.TestPresetField(), password),
+        "TestBattleTime": convert_long(excel_instance.TestBattleTimeField(), password),
+        "StrikerSquard": convert_long(excel_instance.StrikerSquardField(), password),
+        "SpecialSquard": convert_long(excel_instance.SpecialSquardField(), password),
         "ReplaceCharacterCostRegen": bool(excel_instance.ReplaceCharacterCostRegenField()),
         "ReplaceCostRegenValue": convert_int(excel_instance.ReplaceCostRegenValueField(), password),
         "UseAutoSkill": bool(excel_instance.UseAutoSkillField()),
@@ -7392,24 +7406,35 @@ def dump_Excel_TacticDamageSimulatorSettingExcel(excel_instance, password: bytes
         "ApplyOverrideAdaptation": bool(excel_instance.ApplyOverrideAdaptationField()),
         "OverrideFavorLevel": convert_int(excel_instance.OverrideFavorLevelField(), password),
         "ApplyOverrideFavorLevel": bool(excel_instance.ApplyOverrideFavorLevelField()),
-        "GroundId": convert_int(excel_instance.GroundIdField(), password),
-        "FixedCharacter": [convert_int(excel_instance.FixedCharacterField(j), password) for j in range(excel_instance.FixedCharacterFieldLength())],
+        "GroundId": convert_long(excel_instance.GroundIdField(), password),
+        "FixedCharacter": [convert_long(excel_instance.FixedCharacterField(j), password) for j in range(excel_instance.FixedCharacterFieldLength())],
     }
 
 def dump_Excel_TacticSimulatorSettingExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroundId": convert_int(excel_instance.GroundIdField(), password),
-        "FixedEchelonId": convert_int(excel_instance.FixedEchelonIdField(), password),
+        "GroundId": convert_long(excel_instance.GroundIdField(), password),
+        "FixedEchelonId": convert_long(excel_instance.FixedEchelonIdField(), password),
     }
 
 def dump_Excel_TacticTimeAttackSimulatorConfigExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Order": convert_int(excel_instance.OrderField(), password),
-        "Repeat": convert_int(excel_instance.RepeatField(), password),
-        "PresetGroupId": convert_int(excel_instance.PresetGroupIdField(), password),
-        "AttackStrikerNum": convert_int(excel_instance.AttackStrikerNumField(), password),
-        "AttackSpecialNum": convert_int(excel_instance.AttackSpecialNumField(), password),
-        "GeasId": convert_int(excel_instance.GeasIdField(), password),
+        "Order": convert_long(excel_instance.OrderField(), password),
+        "Repeat": convert_long(excel_instance.RepeatField(), password),
+        "PresetGroupId": convert_long(excel_instance.PresetGroupIdField(), password),
+        "AttackStrikerNum": convert_long(excel_instance.AttackStrikerNumField(), password),
+        "AttackSpecialNum": convert_long(excel_instance.AttackSpecialNumField(), password),
+        "GeasId": convert_long(excel_instance.GeasIdField(), password),
+    }
+
+def dump_Excel_TacticalRelayEchelonBuffExcel(excel_instance, password: bytes = b"") -> dict:
+    return {
+        "CostRegenRatePerFavorRank": convert_long(excel_instance.CostRegenRatePerFavorRankField(), password),
+        "BulletTypeSynergyRequiredCount01": convert_int(excel_instance.BulletTypeSynergyRequiredCount01Field(), password),
+        "BulletTypeSynergyRate01": convert_long(excel_instance.BulletTypeSynergyRate01Field(), password),
+        "BulletTypeSynergyRequiredCount02": convert_int(excel_instance.BulletTypeSynergyRequiredCount02Field(), password),
+        "BulletTypeSynergyRate02": convert_long(excel_instance.BulletTypeSynergyRate02Field(), password),
+        "BulletTypeSynergyRequiredCount03": convert_int(excel_instance.BulletTypeSynergyRequiredCount03Field(), password),
+        "BulletTypeSynergyRate03": convert_long(excel_instance.BulletTypeSynergyRate03Field(), password),
     }
 
 def dump_Excel_TagExcel(excel_instance, password: bytes = b"") -> dict:
@@ -7420,23 +7445,23 @@ def dump_Excel_TagExcel(excel_instance, password: bytes = b"") -> dict:
 
 def dump_Excel_TranscendenceRecipeExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "DevName": convert_string(excel_instance.DevNameField(), password),
         "CostCurrencyType": CurrencyTypes(convert_int(excel_instance.CostCurrencyTypeField(), password)).name,
-        "CostCurrencyAmount": convert_int(excel_instance.CostCurrencyAmountField(), password),
+        "CostCurrencyAmount": convert_long(excel_instance.CostCurrencyAmountField(), password),
         "ParcelType": [ParcelType(convert_int(excel_instance.ParcelTypeField(j), password)).name for j in range(excel_instance.ParcelTypeFieldLength())],
-        "ParcelId": [convert_int(excel_instance.ParcelIdField(j), password) for j in range(excel_instance.ParcelIdFieldLength())],
+        "ParcelId": [convert_long(excel_instance.ParcelIdField(j), password) for j in range(excel_instance.ParcelIdFieldLength())],
         "ParcelAmount": [convert_int(excel_instance.ParcelAmountField(j), password) for j in range(excel_instance.ParcelAmountFieldLength())],
     }
 
 def dump_Excel_WeekDungeonFindGiftRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "StageRewardId": convert_int(excel_instance.StageRewardIdField(), password),
+        "StageRewardId": convert_long(excel_instance.StageRewardIdField(), password),
         "DevName": convert_string(excel_instance.DevNameField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
-        "RewardParcelAmount": [convert_int(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
-        "RewardParcelProbability": [convert_int(excel_instance.RewardParcelProbabilityField(j), password) for j in range(excel_instance.RewardParcelProbabilityFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardParcelAmount": [convert_long(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
+        "RewardParcelProbability": [convert_long(excel_instance.RewardParcelProbabilityField(j), password) for j in range(excel_instance.RewardParcelProbabilityFieldLength())],
         "DropItemModelPrefabPath": [convert_string(excel_instance.DropItemModelPrefabPathField(j), password) for j in range(excel_instance.DropItemModelPrefabPathFieldLength())],
     }
 
@@ -7449,52 +7474,52 @@ def dump_Excel_LocalizeCCGExcel(excel_instance, password: bytes = b"") -> dict:
 
 def dump_ExcelDB_AcademyFavorScheduleExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
-        "ScheduleGroupId": convert_int(excel_instance.ScheduleGroupIdField(), password),
-        "OrderInGroup": convert_int(excel_instance.OrderInGroupField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
+        "ScheduleGroupId": convert_long(excel_instance.ScheduleGroupIdField(), password),
+        "OrderInGroup": convert_long(excel_instance.OrderInGroupField(), password),
         "Location": convert_string(excel_instance.LocationField(), password),
         "LocalizeScenarioId": convert_uint(excel_instance.LocalizeScenarioIdField(), password),
-        "FavorRank": convert_int(excel_instance.FavorRankField(), password),
-        "SecretStoneAmount": convert_int(excel_instance.SecretStoneAmountField(), password),
-        "ScenarioSriptGroupId": convert_int(excel_instance.ScenarioSriptGroupIdField(), password),
+        "FavorRank": convert_long(excel_instance.FavorRankField(), password),
+        "SecretStoneAmount": convert_long(excel_instance.SecretStoneAmountField(), password),
+        "ScenarioSriptGroupId": convert_long(excel_instance.ScenarioSriptGroupIdField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
-        "RewardAmount": [convert_int(excel_instance.RewardAmountField(j), password) for j in range(excel_instance.RewardAmountFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardAmount": [convert_long(excel_instance.RewardAmountField(j), password) for j in range(excel_instance.RewardAmountFieldLength())],
     }
 
 def dump_ExcelDB_AcademyLocationExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
         "PrefabPath": convert_string(excel_instance.PrefabPathField(), password),
         "IconImagePath": convert_string(excel_instance.IconImagePathField(), password),
         "OpenCondition": [School(convert_int(excel_instance.OpenConditionField(j), password)).name for j in range(excel_instance.OpenConditionFieldLength())],
-        "OpenConditionCount": [convert_int(excel_instance.OpenConditionCountField(j), password) for j in range(excel_instance.OpenConditionCountFieldLength())],
+        "OpenConditionCount": [convert_long(excel_instance.OpenConditionCountField(j), password) for j in range(excel_instance.OpenConditionCountFieldLength())],
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardParcelId": convert_int(excel_instance.RewardParcelIdField(), password),
-        "OpenTeacherRank": convert_int(excel_instance.OpenTeacherRankField(), password),
+        "RewardParcelId": convert_long(excel_instance.RewardParcelIdField(), password),
+        "OpenTeacherRank": convert_long(excel_instance.OpenTeacherRankField(), password),
     }
 
 def dump_ExcelDB_AcademyLocationRankExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Rank": convert_int(excel_instance.RankField(), password),
-        "RankExp": convert_int(excel_instance.RankExpField(), password),
-        "TotalExp": convert_int(excel_instance.TotalExpField(), password),
+        "Rank": convert_long(excel_instance.RankField(), password),
+        "RankExp": convert_long(excel_instance.RankExpField(), password),
+        "TotalExp": convert_long(excel_instance.TotalExpField(), password),
     }
 
 def dump_ExcelDB_AcademyMessangerExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "MessageGroupId": convert_int(excel_instance.MessageGroupIdField(), password),
-        "Id": convert_int(excel_instance.IdField(), password),
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
+        "MessageGroupId": convert_long(excel_instance.MessageGroupIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
         "MessageCondition": AcademyMessageConditions(convert_int(excel_instance.MessageConditionField(), password)).name,
-        "ConditionValue": convert_int(excel_instance.ConditionValueField(), password),
-        "PreConditionGroupId": convert_int(excel_instance.PreConditionGroupIdField(), password),
-        "PreConditionFavorScheduleId": convert_int(excel_instance.PreConditionFavorScheduleIdField(), password),
-        "FavorScheduleId": convert_int(excel_instance.FavorScheduleIdField(), password),
-        "NextGroupId": convert_int(excel_instance.NextGroupIdField(), password),
-        "FeedbackTimeMillisec": convert_int(excel_instance.FeedbackTimeMillisecField(), password),
+        "ConditionValue": convert_long(excel_instance.ConditionValueField(), password),
+        "PreConditionGroupId": convert_long(excel_instance.PreConditionGroupIdField(), password),
+        "PreConditionFavorScheduleId": convert_long(excel_instance.PreConditionFavorScheduleIdField(), password),
+        "FavorScheduleId": convert_long(excel_instance.FavorScheduleIdField(), password),
+        "NextGroupId": convert_long(excel_instance.NextGroupIdField(), password),
+        "FeedbackTimeMillisec": convert_long(excel_instance.FeedbackTimeMillisecField(), password),
         "MessageType": AcademyMessageTypes(convert_int(excel_instance.MessageTypeField(), password)).name,
         "ImagePath": convert_string(excel_instance.ImagePathField(), password),
         "MessageKR": convert_string(excel_instance.MessageKRField(), password),
@@ -7504,74 +7529,74 @@ def dump_ExcelDB_AcademyMessangerExcel(excel_instance, password: bytes = b"") ->
 def dump_ExcelDB_AcademyRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "Location": convert_string(excel_instance.LocationField(), password),
-        "ScheduleGroupId": convert_int(excel_instance.ScheduleGroupIdField(), password),
-        "OrderInGroup": convert_int(excel_instance.OrderInGroupField(), password),
-        "Id": convert_int(excel_instance.IdField(), password),
+        "ScheduleGroupId": convert_long(excel_instance.ScheduleGroupIdField(), password),
+        "OrderInGroup": convert_long(excel_instance.OrderInGroupField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "ProgressTexture": convert_string(excel_instance.ProgressTextureField(), password),
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
-        "LocationRank": convert_int(excel_instance.LocationRankField(), password),
-        "FavorExp": convert_int(excel_instance.FavorExpField(), password),
-        "SecretStoneAmount": convert_int(excel_instance.SecretStoneAmountField(), password),
-        "SecretStoneProb": convert_int(excel_instance.SecretStoneProbField(), password),
-        "ExtraFavorExp": convert_int(excel_instance.ExtraFavorExpField(), password),
-        "ExtraFavorExpProb": convert_int(excel_instance.ExtraFavorExpProbField(), password),
+        "LocationRank": convert_long(excel_instance.LocationRankField(), password),
+        "FavorExp": convert_long(excel_instance.FavorExpField(), password),
+        "SecretStoneAmount": convert_long(excel_instance.SecretStoneAmountField(), password),
+        "SecretStoneProb": convert_long(excel_instance.SecretStoneProbField(), password),
+        "ExtraFavorExp": convert_long(excel_instance.ExtraFavorExpField(), password),
+        "ExtraFavorExpProb": convert_long(excel_instance.ExtraFavorExpProbField(), password),
         "ExtraRewardParcelType": [ParcelType(convert_int(excel_instance.ExtraRewardParcelTypeField(j), password)).name for j in range(excel_instance.ExtraRewardParcelTypeFieldLength())],
-        "ExtraRewardParcelId": [convert_int(excel_instance.ExtraRewardParcelIdField(j), password) for j in range(excel_instance.ExtraRewardParcelIdFieldLength())],
-        "ExtraRewardAmount": [convert_int(excel_instance.ExtraRewardAmountField(j), password) for j in range(excel_instance.ExtraRewardAmountFieldLength())],
-        "ExtraRewardProb": [convert_int(excel_instance.ExtraRewardProbField(j), password) for j in range(excel_instance.ExtraRewardProbFieldLength())],
+        "ExtraRewardParcelId": [convert_long(excel_instance.ExtraRewardParcelIdField(j), password) for j in range(excel_instance.ExtraRewardParcelIdFieldLength())],
+        "ExtraRewardAmount": [convert_long(excel_instance.ExtraRewardAmountField(j), password) for j in range(excel_instance.ExtraRewardAmountFieldLength())],
+        "ExtraRewardProb": [convert_long(excel_instance.ExtraRewardProbField(j), password) for j in range(excel_instance.ExtraRewardProbFieldLength())],
         "IsExtraRewardDisplayed": [bool(excel_instance.IsExtraRewardDisplayedField(j)) for j in range(excel_instance.IsExtraRewardDisplayedFieldLength())],
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
-        "RewardAmount": [convert_int(excel_instance.RewardAmountField(j), password) for j in range(excel_instance.RewardAmountFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardAmount": [convert_long(excel_instance.RewardAmountField(j), password) for j in range(excel_instance.RewardAmountFieldLength())],
     }
 
 def dump_ExcelDB_AcademyTicketExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "LocationRankSum": convert_int(excel_instance.LocationRankSumField(), password),
-        "ScheduleTicktetMax": convert_int(excel_instance.ScheduleTicktetMaxField(), password),
+        "LocationRankSum": convert_long(excel_instance.LocationRankSumField(), password),
+        "ScheduleTicktetMax": convert_long(excel_instance.ScheduleTicktetMaxField(), password),
     }
 
 def dump_ExcelDB_AcademyZoneExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "LocationId": convert_int(excel_instance.LocationIdField(), password),
-        "LocationRankForUnlock": convert_int(excel_instance.LocationRankForUnlockField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "LocationId": convert_long(excel_instance.LocationIdField(), password),
+        "LocationRankForUnlock": convert_long(excel_instance.LocationRankForUnlockField(), password),
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
-        "StudentVisitProb": [convert_int(excel_instance.StudentVisitProbField(j), password) for j in range(excel_instance.StudentVisitProbFieldLength())],
-        "RewardGroupId": convert_int(excel_instance.RewardGroupIdField(), password),
+        "StudentVisitProb": [convert_long(excel_instance.StudentVisitProbField(j), password) for j in range(excel_instance.StudentVisitProbFieldLength())],
+        "RewardGroupId": convert_long(excel_instance.RewardGroupIdField(), password),
         "Tags": [Tag(convert_int(excel_instance.TagsField(j), password)).name for j in range(excel_instance.TagsFieldLength())],
     }
 
 def dump_ExcelDB_AccountLevelExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "Level": convert_int(excel_instance.LevelField(), password),
-        "Exp": convert_int(excel_instance.ExpField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "Level": convert_long(excel_instance.LevelField(), password),
+        "Exp": convert_long(excel_instance.ExpField(), password),
         "NewbieExpRatio": convert_int(excel_instance.NewbieExpRatioField(), password),
         "CloseInterval": convert_int(excel_instance.CloseIntervalField(), password),
-        "APAutoChargeMax": convert_int(excel_instance.APAutoChargeMaxField(), password),
+        "APAutoChargeMax": convert_long(excel_instance.APAutoChargeMaxField(), password),
         "NeedReportEvent": bool(excel_instance.NeedReportEventField()),
-        "PlusExpProductMonthlyId1": [convert_int(excel_instance.PlusExpProductMonthlyId1Field(j), password) for j in range(excel_instance.PlusExpProductMonthlyId1FieldLength())],
-        "PlusExpRatio1": convert_int(excel_instance.PlusExpRatio1Field(), password),
+        "PlusExpProductMonthlyId1": [convert_long(excel_instance.PlusExpProductMonthlyId1Field(j), password) for j in range(excel_instance.PlusExpProductMonthlyId1FieldLength())],
+        "PlusExpRatio1": convert_long(excel_instance.PlusExpRatio1Field(), password),
         "PlusExpIconName1": convert_string(excel_instance.PlusExpIconName1Field(), password),
-        "PlusExpProductMonthlyId2": [convert_int(excel_instance.PlusExpProductMonthlyId2Field(j), password) for j in range(excel_instance.PlusExpProductMonthlyId2FieldLength())],
-        "PlusExpRatio2": convert_int(excel_instance.PlusExpRatio2Field(), password),
+        "PlusExpProductMonthlyId2": [convert_long(excel_instance.PlusExpProductMonthlyId2Field(j), password) for j in range(excel_instance.PlusExpProductMonthlyId2FieldLength())],
+        "PlusExpRatio2": convert_long(excel_instance.PlusExpRatio2Field(), password),
         "PlusExpIconName2": convert_string(excel_instance.PlusExpIconName2Field(), password),
         "PlusExpIconName3": convert_string(excel_instance.PlusExpIconName3Field(), password),
     }
 
 def dump_ExcelDB_AccountLevelRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "Level": convert_int(excel_instance.LevelField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "Level": convert_long(excel_instance.LevelField(), password),
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardParcelId": convert_int(excel_instance.RewardParcelIdField(), password),
-        "RewardParcelAmount": convert_int(excel_instance.RewardParcelAmountField(), password),
+        "RewardParcelId": convert_long(excel_instance.RewardParcelIdField(), password),
+        "RewardParcelAmount": convert_long(excel_instance.RewardParcelAmountField(), password),
     }
 
 def dump_ExcelDB_AlertPopupExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "CheckConfirmAble": bool(excel_instance.CheckConfirmAbleField()),
         "SystemPopupTitle": convert_uint(excel_instance.SystemPopupTitleField(), password),
         "SystemPopupDescription": convert_uint(excel_instance.SystemPopupDescriptionField(), password),
@@ -7582,7 +7607,7 @@ def dump_ExcelDB_AlertPopupExcel(excel_instance, password: bytes = b"") -> dict:
 
 def dump_ExcelDB_ApcSlotDefineExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "ApcSlotDefineId": convert_int(excel_instance.ApcSlotDefineIdField(), password),
+        "ApcSlotDefineId": convert_long(excel_instance.ApcSlotDefineIdField(), password),
         "ApcSlotAmount": convert_int(excel_instance.ApcSlotAmountField(), password),
         "ApcSlotSquadType01": [SquadType(convert_int(excel_instance.ApcSlotSquadType01Field(j), password)).name for j in range(excel_instance.ApcSlotSquadType01FieldLength())],
         "ApcSlotStartCooltime01": convert_int(excel_instance.ApcSlotStartCooltime01Field(), password),
@@ -7596,96 +7621,96 @@ def dump_ExcelDB_ApcSlotDefineExcel(excel_instance, password: bytes = b"") -> di
         "ApcSlotSquadType04": [SquadType(convert_int(excel_instance.ApcSlotSquadType04Field(j), password)).name for j in range(excel_instance.ApcSlotSquadType04FieldLength())],
         "ApcSlotStartCooltime04": convert_int(excel_instance.ApcSlotStartCooltime04Field(), password),
         "ApcSlotCooltime04": convert_int(excel_instance.ApcSlotCooltime04Field(), password),
-        "ApcSynergyId": convert_int(excel_instance.ApcSynergyIdField(), password),
+        "ApcSynergyId": convert_long(excel_instance.ApcSynergyIdField(), password),
         "AddCostRule": convert_string(excel_instance.AddCostRuleField(), password),
         "StatType01": StatType(convert_int(excel_instance.StatType01Field(), password)).name,
-        "StatAdd01": convert_int(excel_instance.StatAdd01Field(), password),
-        "StatMultiply01": convert_int(excel_instance.StatMultiply01Field(), password),
+        "StatAdd01": convert_long(excel_instance.StatAdd01Field(), password),
+        "StatMultiply01": convert_long(excel_instance.StatMultiply01Field(), password),
         "StatType02": StatType(convert_int(excel_instance.StatType02Field(), password)).name,
-        "StatAdd02": convert_int(excel_instance.StatAdd02Field(), password),
-        "StatMultiply02": convert_int(excel_instance.StatMultiply02Field(), password),
+        "StatAdd02": convert_long(excel_instance.StatAdd02Field(), password),
+        "StatMultiply02": convert_long(excel_instance.StatMultiply02Field(), password),
         "StatType03": StatType(convert_int(excel_instance.StatType03Field(), password)).name,
-        "StatAdd03": convert_int(excel_instance.StatAdd03Field(), password),
-        "StatMultiply03": convert_int(excel_instance.StatMultiply03Field(), password),
+        "StatAdd03": convert_long(excel_instance.StatAdd03Field(), password),
+        "StatMultiply03": convert_long(excel_instance.StatMultiply03Field(), password),
     }
 
 def dump_ExcelDB_ApcSynergySettingExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "ApcSynergyGroupId": convert_int(excel_instance.ApcSynergyGroupIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "ApcSynergyGroupId": convert_long(excel_instance.ApcSynergyGroupIdField(), password),
         "TriggerType": ApcSynergyTriggerType(convert_int(excel_instance.TriggerTypeField(), password)).name,
         "TriggerValue": [convert_string(excel_instance.TriggerValueField(j), password) for j in range(excel_instance.TriggerValueFieldLength())],
-        "TriggerValueCount": [convert_int(excel_instance.TriggerValueCountField(j), password) for j in range(excel_instance.TriggerValueCountFieldLength())],
+        "TriggerValueCount": [convert_long(excel_instance.TriggerValueCountField(j), password) for j in range(excel_instance.TriggerValueCountFieldLength())],
         "PassiveSkillGroupId": [convert_string(excel_instance.PassiveSkillGroupIdField(j), password) for j in range(excel_instance.PassiveSkillGroupIdFieldLength())],
-        "PassiveSkillLevel": [convert_int(excel_instance.PassiveSkillLevelField(j), password) for j in range(excel_instance.PassiveSkillLevelFieldLength())],
+        "PassiveSkillLevel": [convert_long(excel_instance.PassiveSkillLevelField(j), password) for j in range(excel_instance.PassiveSkillLevelFieldLength())],
     }
 
 def dump_ExcelDB_ArenaLevelSectionExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "ArenaSeasonId": convert_int(excel_instance.ArenaSeasonIdField(), password),
-        "StartLevel": convert_int(excel_instance.StartLevelField(), password),
-        "LastLevel": convert_int(excel_instance.LastLevelField(), password),
-        "UserCount": convert_int(excel_instance.UserCountField(), password),
+        "ArenaSeasonId": convert_long(excel_instance.ArenaSeasonIdField(), password),
+        "StartLevel": convert_long(excel_instance.StartLevelField(), password),
+        "LastLevel": convert_long(excel_instance.LastLevelField(), password),
+        "UserCount": convert_long(excel_instance.UserCountField(), password),
     }
 
 def dump_ExcelDB_ArenaMapExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "ArenaSeasonId": convert_int(excel_instance.ArenaSeasonIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
-        "TerrainType": convert_int(excel_instance.TerrainTypeField(), password),
+        "ArenaSeasonId": convert_long(excel_instance.ArenaSeasonIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
+        "TerrainType": convert_long(excel_instance.TerrainTypeField(), password),
         "TerrainTypeLocalizeKey": convert_string(excel_instance.TerrainTypeLocalizeKeyField(), password),
         "ImagePath": convert_string(excel_instance.ImagePathField(), password),
-        "GroundGroupId": convert_int(excel_instance.GroundGroupIdField(), password),
+        "GroundGroupId": convert_long(excel_instance.GroundGroupIdField(), password),
         "GroundGroupNameLocalizeKey": convert_string(excel_instance.GroundGroupNameLocalizeKeyField(), password),
-        "StartRank": convert_int(excel_instance.StartRankField(), password),
-        "EndRank": convert_int(excel_instance.EndRankField(), password),
-        "GroundId": convert_int(excel_instance.GroundIdField(), password),
+        "StartRank": convert_long(excel_instance.StartRankField(), password),
+        "EndRank": convert_long(excel_instance.EndRankField(), password),
+        "GroundId": convert_long(excel_instance.GroundIdField(), password),
     }
 
 def dump_ExcelDB_ArenaNPCExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
-        "Rank": convert_int(excel_instance.RankField(), password),
-        "NPCAccountLevel": convert_int(excel_instance.NPCAccountLevelField(), password),
-        "NPCLevel": convert_int(excel_instance.NPCLevelField(), password),
-        "NPCLevelDeviation": convert_int(excel_instance.NPCLevelDeviationField(), password),
-        "NPCStarGrade": convert_int(excel_instance.NPCStarGradeField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
+        "Rank": convert_long(excel_instance.RankField(), password),
+        "NPCAccountLevel": convert_long(excel_instance.NPCAccountLevelField(), password),
+        "NPCLevel": convert_long(excel_instance.NPCLevelField(), password),
+        "NPCLevelDeviation": convert_long(excel_instance.NPCLevelDeviationField(), password),
+        "NPCStarGrade": convert_long(excel_instance.NPCStarGradeField(), password),
         "ExceptionCharacterRarities": [Rarity(convert_int(excel_instance.ExceptionCharacterRaritiesField(j), password)).name for j in range(excel_instance.ExceptionCharacterRaritiesFieldLength())],
-        "ExceptionMainCharacterIds": [convert_int(excel_instance.ExceptionMainCharacterIdsField(j), password) for j in range(excel_instance.ExceptionMainCharacterIdsFieldLength())],
-        "ExceptionSupportCharacterIds": [convert_int(excel_instance.ExceptionSupportCharacterIdsField(j), password) for j in range(excel_instance.ExceptionSupportCharacterIdsFieldLength())],
-        "ExceptionTSSIds": [convert_int(excel_instance.ExceptionTSSIdsField(j), password) for j in range(excel_instance.ExceptionTSSIdsFieldLength())],
+        "ExceptionMainCharacterIds": [convert_long(excel_instance.ExceptionMainCharacterIdsField(j), password) for j in range(excel_instance.ExceptionMainCharacterIdsFieldLength())],
+        "ExceptionSupportCharacterIds": [convert_long(excel_instance.ExceptionSupportCharacterIdsField(j), password) for j in range(excel_instance.ExceptionSupportCharacterIdsFieldLength())],
+        "ExceptionTSSIds": [convert_long(excel_instance.ExceptionTSSIdsField(j), password) for j in range(excel_instance.ExceptionTSSIdsFieldLength())],
     }
 
 def dump_ExcelDB_ArenaRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "ArenaRewardType": ArenaRewardType(convert_int(excel_instance.ArenaRewardTypeField(), password)).name,
-        "RankStart": convert_int(excel_instance.RankStartField(), password),
-        "RankEnd": convert_int(excel_instance.RankEndField(), password),
+        "RankStart": convert_long(excel_instance.RankStartField(), password),
+        "RankEnd": convert_long(excel_instance.RankEndField(), password),
         "RankIconPath": convert_string(excel_instance.RankIconPathField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelUniqueId": [convert_int(excel_instance.RewardParcelUniqueIdField(j), password) for j in range(excel_instance.RewardParcelUniqueIdFieldLength())],
-        "RewardParcelAmount": [convert_int(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
+        "RewardParcelUniqueId": [convert_long(excel_instance.RewardParcelUniqueIdField(j), password) for j in range(excel_instance.RewardParcelUniqueIdFieldLength())],
+        "RewardParcelAmount": [convert_long(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
     }
 
 def dump_ExcelDB_ArenaSeasonCloseRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "SeasonId": convert_int(excel_instance.SeasonIdField(), password),
-        "RankStart": convert_int(excel_instance.RankStartField(), password),
-        "RankEnd": convert_int(excel_instance.RankEndField(), password),
+        "SeasonId": convert_long(excel_instance.SeasonIdField(), password),
+        "RankStart": convert_long(excel_instance.RankStartField(), password),
+        "RankEnd": convert_long(excel_instance.RankEndField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelUniqueId": [convert_int(excel_instance.RewardParcelUniqueIdField(j), password) for j in range(excel_instance.RewardParcelUniqueIdFieldLength())],
-        "RewardParcelAmount": [convert_int(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
+        "RewardParcelUniqueId": [convert_long(excel_instance.RewardParcelUniqueIdField(j), password) for j in range(excel_instance.RewardParcelUniqueIdFieldLength())],
+        "RewardParcelAmount": [convert_long(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
     }
 
 def dump_ExcelDB_ArenaSeasonExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "SeasonStartDate": convert_string(excel_instance.SeasonStartDateField(), password),
         "SeasonEndDate": convert_string(excel_instance.SeasonEndDateField(), password),
-        "SeasonGroupLimit": convert_int(excel_instance.SeasonGroupLimitField(), password),
-        "PrevSeasonId": convert_int(excel_instance.PrevSeasonIdField(), password),
-        "InformationGroupId": convert_int(excel_instance.InformationGroupIdField(), password),
+        "SeasonGroupLimit": convert_long(excel_instance.SeasonGroupLimitField(), password),
+        "PrevSeasonId": convert_long(excel_instance.PrevSeasonIdField(), password),
+        "InformationGroupId": convert_long(excel_instance.InformationGroupIdField(), password),
     }
 
 def dump_ExcelDB_AssistEchelonTypeConvertExcel(excel_instance, password: bytes = b"") -> dict:
@@ -7699,39 +7724,39 @@ def dump_ExcelDB_AssistRewardExcel(excel_instance, password: bytes = b"") -> dic
         "RewardType": AssistRewardType(convert_int(excel_instance.RewardTypeField(), password)).name,
         "EchelonType": EchelonType(convert_int(excel_instance.EchelonTypeField(), password)).name,
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardParcelId": convert_int(excel_instance.RewardParcelIdField(), password),
-        "RewardParcelAmount": convert_int(excel_instance.RewardParcelAmountField(), password),
+        "RewardParcelId": convert_long(excel_instance.RewardParcelIdField(), password),
+        "RewardParcelAmount": convert_long(excel_instance.RewardParcelAmountField(), password),
     }
 
 def dump_ExcelDB_AssistSlotExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "SlotId": convert_int(excel_instance.SlotIdField(), password),
+        "SlotId": convert_long(excel_instance.SlotIdField(), password),
         "EchelonType": EchelonType(convert_int(excel_instance.EchelonTypeField(), password)).name,
-        "SlotNumber": convert_int(excel_instance.SlotNumberField(), password),
-        "AssistTermRewardPeriodFromSec": convert_int(excel_instance.AssistTermRewardPeriodFromSecField(), password),
-        "AssistRewardLimit": convert_int(excel_instance.AssistRewardLimitField(), password),
-        "AssistRentRewardDailyMaxCount": convert_int(excel_instance.AssistRentRewardDailyMaxCountField(), password),
-        "AssistRentalFeeAmount": convert_int(excel_instance.AssistRentalFeeAmountField(), password),
-        "AssistRentalFeeAmountStranger": convert_int(excel_instance.AssistRentalFeeAmountStrangerField(), password),
+        "SlotNumber": convert_long(excel_instance.SlotNumberField(), password),
+        "AssistTermRewardPeriodFromSec": convert_long(excel_instance.AssistTermRewardPeriodFromSecField(), password),
+        "AssistRewardLimit": convert_long(excel_instance.AssistRewardLimitField(), password),
+        "AssistRentRewardDailyMaxCount": convert_long(excel_instance.AssistRentRewardDailyMaxCountField(), password),
+        "AssistRentalFeeAmount": convert_long(excel_instance.AssistRentalFeeAmountField(), password),
+        "AssistRentalFeeAmountStranger": convert_long(excel_instance.AssistRentalFeeAmountStrangerField(), password),
     }
 
 def dump_ExcelDB_AttendanceExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Type": AttendanceType(convert_int(excel_instance.TypeField(), password)).name,
         "CountdownPrefab": convert_string(excel_instance.CountdownPrefabField(), password),
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
         "TargetGroup": TargetGroup(convert_int(excel_instance.TargetGroupField(), password)).name,
-        "AccountLevelLimit": convert_int(excel_instance.AccountLevelLimitField(), password),
+        "AccountLevelLimit": convert_long(excel_instance.AccountLevelLimitField(), password),
         "Title": convert_string(excel_instance.TitleField(), password),
         "InfomationLocalizeCode": convert_string(excel_instance.InfomationLocalizeCodeField(), password),
         "CountRule": AttendanceCountRule(convert_int(excel_instance.CountRuleField(), password)).name,
         "CountReset": AttendanceResetType(convert_int(excel_instance.CountResetField(), password)).name,
-        "BookSize": convert_int(excel_instance.BookSizeField(), password),
+        "BookSize": convert_long(excel_instance.BookSizeField(), password),
         "StartDate": convert_string(excel_instance.StartDateField(), password),
         "StartableEndDate": convert_string(excel_instance.StartableEndDateField(), password),
         "EndDate": convert_string(excel_instance.EndDateField(), password),
-        "ExpiryDate": convert_int(excel_instance.ExpiryDateField(), password),
+        "ExpiryDate": convert_long(excel_instance.ExpiryDateField(), password),
         "MailType": MailType(convert_int(excel_instance.MailTypeField(), password)).name,
         "DialogCategory": DialogCategory(convert_int(excel_instance.DialogCategoryField(), password)).name,
         "TitleImagePath": convert_string(excel_instance.TitleImagePathField(), password),
@@ -7741,12 +7766,12 @@ def dump_ExcelDB_AttendanceExcel(excel_instance, password: bytes = b"") -> dict:
 
 def dump_ExcelDB_AttendanceRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "AttendanceId": convert_int(excel_instance.AttendanceIdField(), password),
-        "Day": convert_int(excel_instance.DayField(), password),
+        "AttendanceId": convert_long(excel_instance.AttendanceIdField(), password),
+        "Day": convert_long(excel_instance.DayField(), password),
         "RewardIcon": convert_string(excel_instance.RewardIconField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardId": [convert_int(excel_instance.RewardIdField(j), password) for j in range(excel_instance.RewardIdFieldLength())],
-        "RewardAmount": [convert_int(excel_instance.RewardAmountField(j), password) for j in range(excel_instance.RewardAmountFieldLength())],
+        "RewardId": [convert_long(excel_instance.RewardIdField(j), password) for j in range(excel_instance.RewardIdFieldLength())],
+        "RewardAmount": [convert_long(excel_instance.RewardAmountField(j), password) for j in range(excel_instance.RewardAmountFieldLength())],
     }
 
 def dump_ExcelDB_AudioAnimatorExcel(excel_instance, password: bytes = b"") -> dict:
@@ -7769,7 +7794,7 @@ def dump_ExcelDB_AudioAnimatorExcel(excel_instance, password: bytes = b"") -> di
 
 def dump_ExcelDB_BGMExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Nation": [Nation(convert_int(excel_instance.NationField(j), password)).name for j in range(excel_instance.NationFieldLength())],
         "Path": [convert_string(excel_instance.PathField(j), password) for j in range(excel_instance.PathFieldLength())],
         "Volume": [convert_float(excel_instance.VolumeField(j), password) for j in range(excel_instance.VolumeFieldLength())],
@@ -7781,60 +7806,60 @@ def dump_ExcelDB_BGMExcel(excel_instance, password: bytes = b"") -> dict:
 
 def dump_ExcelDB_BGMRaidExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "StageId": convert_int(excel_instance.StageIdField(), password),
-        "PhaseIndex": convert_int(excel_instance.PhaseIndexField(), password),
-        "BGMId": convert_int(excel_instance.BGMIdField(), password),
+        "StageId": convert_long(excel_instance.StageIdField(), password),
+        "PhaseIndex": convert_long(excel_instance.PhaseIndexField(), password),
+        "BGMId": convert_long(excel_instance.BGMIdField(), password),
     }
 
 def dump_ExcelDB_BGMUIExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "UIPrefab": convert_uint(excel_instance.UIPrefabField(), password),
-        "BGMId": convert_int(excel_instance.BGMIdField(), password),
-        "BGMId2nd": convert_int(excel_instance.BGMId2NdField(), password),
-        "BGMId3rd": convert_int(excel_instance.BGMId3RdField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "BGMId": convert_long(excel_instance.BGMIdField(), password),
+        "BGMId2nd": convert_long(excel_instance.BGMId2NdField(), password),
+        "BGMId3rd": convert_long(excel_instance.BGMId3RdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
     }
 
 def dump_ExcelDB_BattleLevelFactorExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "LevelDiff": convert_int(excel_instance.LevelDiffField(), password),
-        "DamageRate": convert_int(excel_instance.DamageRateField(), password),
+        "DamageRate": convert_long(excel_instance.DamageRateField(), password),
     }
 
 def dump_ExcelDB_BattlePassExpLimitExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "BattlePassId": convert_int(excel_instance.BattlePassIdField(), password),
+        "BattlePassId": convert_long(excel_instance.BattlePassIdField(), password),
         "LimitStartTime": convert_string(excel_instance.LimitStartTimeField(), password),
         "LimitEndTime": convert_string(excel_instance.LimitEndTimeField(), password),
-        "ExpLimitAmount": convert_int(excel_instance.ExpLimitAmountField(), password),
+        "ExpLimitAmount": convert_long(excel_instance.ExpLimitAmountField(), password),
     }
 
 def dump_ExcelDB_BattlePassFlavorTextExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
-        "Id": convert_int(excel_instance.IdField(), password),
-        "TextGroup": convert_int(excel_instance.TextGroupField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "TextGroup": convert_long(excel_instance.TextGroupField(), password),
         "LocalizeCodeId": convert_uint(excel_instance.LocalizeCodeIdField(), password),
-        "Sort": convert_int(excel_instance.SortField(), password),
+        "Sort": convert_long(excel_instance.SortField(), password),
     }
 
 def dump_ExcelDB_BattlePassInfoExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "FreeRewardGroupID": convert_int(excel_instance.FreeRewardGroupIDField(), password),
-        "PurchaseRewardGroupID": convert_int(excel_instance.PurchaseRewardGroupIDField(), password),
-        "NormalProductGroupID": convert_int(excel_instance.NormalProductGroupIDField(), password),
-        "PremiumProductGroupID": convert_int(excel_instance.PremiumProductGroupIDField(), password),
-        "DiscountPremiumProductGroupID": convert_int(excel_instance.DiscountPremiumProductGroupIDField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "FreeRewardGroupID": convert_long(excel_instance.FreeRewardGroupIDField(), password),
+        "PurchaseRewardGroupID": convert_long(excel_instance.PurchaseRewardGroupIDField(), password),
+        "NormalProductGroupID": convert_long(excel_instance.NormalProductGroupIDField(), password),
+        "PremiumProductGroupID": convert_long(excel_instance.PremiumProductGroupIDField(), password),
+        "DiscountPremiumProductGroupID": convert_long(excel_instance.DiscountPremiumProductGroupIDField(), password),
         "NextLvNeedExp": convert_int(excel_instance.NextLvNeedExpField(), password),
-        "PassLvUpGoodsID": convert_int(excel_instance.PassLvUpGoodsIDField(), password),
+        "PassLvUpGoodsID": convert_long(excel_instance.PassLvUpGoodsIDField(), password),
         "BuyPremiumLvUpAmount": convert_int(excel_instance.BuyPremiumLvUpAmountField(), password),
         "SalePeriodFrom": convert_string(excel_instance.SalePeriodFromField(), password),
         "SalePeriodTo": convert_string(excel_instance.SalePeriodToField(), password),
-        "VideoId": [convert_int(excel_instance.VideoIdField(j), password) for j in range(excel_instance.VideoIdFieldLength())],
-        "FlavorTextGroupID": convert_int(excel_instance.FlavorTextGroupIDField(), password),
-        "ExclusiveRewardID": convert_int(excel_instance.ExclusiveRewardIDField(), password),
-        "ExclusiveEmblemID": convert_int(excel_instance.ExclusiveEmblemIDField(), password),
+        "VideoId": [convert_long(excel_instance.VideoIdField(j), password) for j in range(excel_instance.VideoIdFieldLength())],
+        "FlavorTextGroupID": convert_long(excel_instance.FlavorTextGroupIDField(), password),
+        "ExclusiveRewardID": convert_long(excel_instance.ExclusiveRewardIDField(), password),
+        "ExclusiveEmblemID": convert_long(excel_instance.ExclusiveEmblemIDField(), password),
         "PassExpLocalizeEtcId": convert_uint(excel_instance.PassExpLocalizeEtcIdField(), password),
         "LobbyBannerPath": convert_string(excel_instance.LobbyBannerPathField(), password),
         "MainIconParcelPath": convert_string(excel_instance.MainIconParcelPathField(), password),
@@ -7843,50 +7868,50 @@ def dump_ExcelDB_BattlePassInfoExcel(excel_instance, password: bytes = b"") -> d
 
 def dump_ExcelDB_BattlePassLevelExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "BattlePassId": convert_int(excel_instance.BattlePassIdField(), password),
-        "Level": convert_int(excel_instance.LevelField(), password),
+        "BattlePassId": convert_long(excel_instance.BattlePassIdField(), password),
+        "Level": convert_long(excel_instance.LevelField(), password),
         "IsPickUpReward": bool(excel_instance.IsPickUpRewardField()),
     }
 
 def dump_ExcelDB_BattlePassMissionExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "BattlePassId": convert_int(excel_instance.BattlePassIdField(), password),
-        "Id": convert_int(excel_instance.IdField(), password),
+        "BattlePassId": convert_long(excel_instance.BattlePassIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Category": MissionCategory(convert_int(excel_instance.CategoryField(), password)).name,
-        "PreMissionId": [convert_int(excel_instance.PreMissionIdField(j), password) for j in range(excel_instance.PreMissionIdFieldLength())],
+        "PreMissionId": [convert_long(excel_instance.PreMissionIdField(j), password) for j in range(excel_instance.PreMissionIdFieldLength())],
         "Description": convert_uint(excel_instance.DescriptionField(), password),
         "ResetType": MissionResetType(convert_int(excel_instance.ResetTypeField(), password)).name,
         "ToastDisplayType": MissionToastDisplayConditionType(convert_int(excel_instance.ToastDisplayTypeField(), password)).name,
         "ToastImagePath": convert_string(excel_instance.ToastImagePathField(), password),
         "ViewFlag": bool(excel_instance.ViewFlagField()),
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
         "ShortcutUI": [convert_string(excel_instance.ShortcutUIField(j), password) for j in range(excel_instance.ShortcutUIFieldLength())],
-        "ChallengeStageShortcut": convert_int(excel_instance.ChallengeStageShortcutField(), password),
+        "ChallengeStageShortcut": convert_long(excel_instance.ChallengeStageShortcutField(), password),
         "CompleteConditionType": MissionCompleteConditionType(convert_int(excel_instance.CompleteConditionTypeField(), password)).name,
-        "CompleteConditionCount": convert_int(excel_instance.CompleteConditionCountField(), password),
-        "CompleteConditionParameter": [convert_int(excel_instance.CompleteConditionParameterField(j), password) for j in range(excel_instance.CompleteConditionParameterFieldLength())],
+        "CompleteConditionCount": convert_long(excel_instance.CompleteConditionCountField(), password),
+        "CompleteConditionParameter": [convert_long(excel_instance.CompleteConditionParameterField(j), password) for j in range(excel_instance.CompleteConditionParameterFieldLength())],
         "CompleteConditionParameterTag": [Tag(convert_int(excel_instance.CompleteConditionParameterTagField(j), password)).name for j in range(excel_instance.CompleteConditionParameterTagFieldLength())],
         "BattlePassExpAmount": convert_int(excel_instance.BattlePassExpAmountField(), password),
     }
 
 def dump_ExcelDB_BattlePassRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "RewardGroupId": convert_int(excel_instance.RewardGroupIdField(), password),
-        "Level": convert_int(excel_instance.LevelField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "RewardGroupId": convert_long(excel_instance.RewardGroupIdField(), password),
+        "Level": convert_long(excel_instance.LevelField(), password),
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardParcelUniqueId": convert_int(excel_instance.RewardParcelUniqueIdField(), password),
-        "RewardParcelAmount": convert_int(excel_instance.RewardParcelAmountField(), password),
+        "RewardParcelUniqueId": convert_long(excel_instance.RewardParcelUniqueIdField(), password),
+        "RewardParcelAmount": convert_long(excel_instance.RewardParcelAmountField(), password),
     }
 
 def dump_ExcelDB_BossExternalBTExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "ExternalBTId": convert_int(excel_instance.ExternalBTIdField(), password),
-        "AIPhase": convert_int(excel_instance.AIPhaseField(), password),
+        "ExternalBTId": convert_long(excel_instance.ExternalBTIdField(), password),
+        "AIPhase": convert_long(excel_instance.AIPhaseField(), password),
         "ExternalBTNodeType": ExternalBTNodeType(convert_int(excel_instance.ExternalBTNodeTypeField(), password)).name,
         "ExternalBTTrigger": ExternalBTTrigger(convert_int(excel_instance.ExternalBTTriggerField(), password)).name,
         "TriggerArgument": convert_string(excel_instance.TriggerArgumentField(), password),
-        "BehaviorRate": convert_int(excel_instance.BehaviorRateField(), password),
+        "BehaviorRate": convert_long(excel_instance.BehaviorRateField(), password),
         "ExternalBehavior": ExternalBehavior(convert_int(excel_instance.ExternalBehaviorField(), password)).name,
         "BehaviorArgument": convert_string(excel_instance.BehaviorArgumentField(), password),
     }
@@ -7896,58 +7921,58 @@ def dump_ExcelDB_BulletArmorDamageFactorExcel(excel_instance, password: bytes = 
         "DamageFactorGroupId": convert_string(excel_instance.DamageFactorGroupIdField(), password),
         "BulletType": BulletType(convert_int(excel_instance.BulletTypeField(), password)).name,
         "ArmorType": ArmorType(convert_int(excel_instance.ArmorTypeField(), password)).name,
-        "DamageRate": convert_int(excel_instance.DamageRateField(), password),
+        "DamageRate": convert_long(excel_instance.DamageRateField(), password),
         "DamageAttribute": DamageAttribute(convert_int(excel_instance.DamageAttributeField(), password)).name,
-        "MinDamageRate": convert_int(excel_instance.MinDamageRateField(), password),
-        "MaxDamageRate": convert_int(excel_instance.MaxDamageRateField(), password),
+        "MinDamageRate": convert_long(excel_instance.MinDamageRateField(), password),
+        "MaxDamageRate": convert_long(excel_instance.MaxDamageRateField(), password),
         "ShowHighlightFloater": bool(excel_instance.ShowHighlightFloaterField()),
     }
 
 def dump_ExcelDB_CafeInfoExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "CafeId": convert_int(excel_instance.CafeIdField(), password),
+        "CafeId": convert_long(excel_instance.CafeIdField(), password),
         "IsDefault": bool(excel_instance.IsDefaultField()),
         "OpenConditionCafeId": OpenConditionContent(convert_int(excel_instance.OpenConditionCafeIdField(), password)).name,
         "OpenConditionCafeInvite": OpenConditionContent(convert_int(excel_instance.OpenConditionCafeInviteField(), password)).name,
         "SummonParcelType": ParcelType(convert_int(excel_instance.SummonParcelTypeField(), password)).name,
-        "SummonParcelId": convert_int(excel_instance.SummonParcelIdField(), password),
-        "SummonParcelAmount": convert_int(excel_instance.SummonParcelAmountField(), password),
+        "SummonParcelId": convert_long(excel_instance.SummonParcelIdField(), password),
+        "SummonParcelAmount": convert_long(excel_instance.SummonParcelAmountField(), password),
         "CategoryType": convert_float(excel_instance.CategoryTypeField(), password),
         "SummonTicketIconPath": convert_string(excel_instance.SummonTicketIconPathField(), password),
     }
 
 def dump_ExcelDB_CafeInteractionExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
         "IgnoreIfUnobtained": bool(excel_instance.IgnoreIfUnobtainedField()),
         "IgnoreIfUnobtainedStartDate": convert_string(excel_instance.IgnoreIfUnobtainedStartDateField(), password),
         "IgnoreIfUnobtainedEndDate": convert_string(excel_instance.IgnoreIfUnobtainedEndDateField(), password),
         "BubbleType": [BubbleType(convert_int(excel_instance.BubbleTypeField(j), password)).name for j in range(excel_instance.BubbleTypeFieldLength())],
-        "BubbleDuration": [convert_int(excel_instance.BubbleDurationField(j), password) for j in range(excel_instance.BubbleDurationFieldLength())],
+        "BubbleDuration": [convert_long(excel_instance.BubbleDurationField(j), password) for j in range(excel_instance.BubbleDurationFieldLength())],
         "FavorEmoticonRewardParcelType": ParcelType(convert_int(excel_instance.FavorEmoticonRewardParcelTypeField(), password)).name,
-        "FavorEmoticonRewardId": convert_int(excel_instance.FavorEmoticonRewardIdField(), password),
-        "FavorEmoticonRewardAmount": convert_int(excel_instance.FavorEmoticonRewardAmountField(), password),
+        "FavorEmoticonRewardId": convert_long(excel_instance.FavorEmoticonRewardIdField(), password),
+        "FavorEmoticonRewardAmount": convert_long(excel_instance.FavorEmoticonRewardAmountField(), password),
         "CafeCharacterState": [convert_string(excel_instance.CafeCharacterStateField(j), password) for j in range(excel_instance.CafeCharacterStateFieldLength())],
     }
 
 def dump_ExcelDB_CafeProductionExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "CafeId": convert_int(excel_instance.CafeIdField(), password),
-        "Rank": convert_int(excel_instance.RankField(), password),
+        "CafeId": convert_long(excel_instance.CafeIdField(), password),
+        "Rank": convert_long(excel_instance.RankField(), password),
         "CafeProductionParcelType": ParcelType(convert_int(excel_instance.CafeProductionParcelTypeField(), password)).name,
-        "CafeProductionParcelId": convert_int(excel_instance.CafeProductionParcelIdField(), password),
-        "ParcelProductionCoefficient": convert_int(excel_instance.ParcelProductionCoefficientField(), password),
-        "ParcelProductionCorrectionValue": convert_int(excel_instance.ParcelProductionCorrectionValueField(), password),
-        "ParcelStorageMax": convert_int(excel_instance.ParcelStorageMaxField(), password),
+        "CafeProductionParcelId": convert_long(excel_instance.CafeProductionParcelIdField(), password),
+        "ParcelProductionCoefficient": convert_long(excel_instance.ParcelProductionCoefficientField(), password),
+        "ParcelProductionCorrectionValue": convert_long(excel_instance.ParcelProductionCorrectionValueField(), password),
+        "ParcelStorageMax": convert_long(excel_instance.ParcelStorageMaxField(), password),
     }
 
 def dump_ExcelDB_CafeRankExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "CafeId": convert_int(excel_instance.CafeIdField(), password),
-        "Rank": convert_int(excel_instance.RankField(), password),
-        "RecipeId": convert_int(excel_instance.RecipeIdField(), password),
-        "ComfortMax": convert_int(excel_instance.ComfortMaxField(), password),
-        "TagCountMax": convert_int(excel_instance.TagCountMaxField(), password),
+        "CafeId": convert_long(excel_instance.CafeIdField(), password),
+        "Rank": convert_long(excel_instance.RankField(), password),
+        "RecipeId": convert_long(excel_instance.RecipeIdField(), password),
+        "ComfortMax": convert_long(excel_instance.ComfortMaxField(), password),
+        "TagCountMax": convert_long(excel_instance.TagCountMaxField(), password),
         "CharacterVisitMin": convert_int(excel_instance.CharacterVisitMinField(), password),
         "CharacterVisitMax": convert_int(excel_instance.CharacterVisitMaxField(), password),
         "CafeVisitWeightBase": convert_int(excel_instance.CafeVisitWeightBaseField(), password),
@@ -7957,7 +7982,7 @@ def dump_ExcelDB_CafeRankExcel(excel_instance, password: bytes = b"") -> dict:
 
 def dump_ExcelDB_CameraExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "MinDistance": convert_float(excel_instance.MinDistanceField(), password),
         "MaxDistance": convert_float(excel_instance.MaxDistanceField(), password),
         "RotationX": convert_float(excel_instance.RotationXField(), password),
@@ -7972,92 +7997,92 @@ def dump_ExcelDB_CameraExcel(excel_instance, password: bytes = b"") -> dict:
 
 def dump_ExcelDB_CampaignChapterExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Name": convert_string(excel_instance.NameField(), password),
         "NormalImagePath": convert_string(excel_instance.NormalImagePathField(), password),
         "HardImagePath": convert_string(excel_instance.HardImagePathField(), password),
-        "Order": convert_int(excel_instance.OrderField(), password),
-        "PreChapterId": [convert_int(excel_instance.PreChapterIdField(j), password) for j in range(excel_instance.PreChapterIdFieldLength())],
-        "ChapterRewardId": convert_int(excel_instance.ChapterRewardIdField(), password),
-        "ChapterHardRewardId": convert_int(excel_instance.ChapterHardRewardIdField(), password),
-        "ChapterVeryHardRewardId": convert_int(excel_instance.ChapterVeryHardRewardIdField(), password),
-        "NormalCampaignStageId": [convert_int(excel_instance.NormalCampaignStageIdField(j), password) for j in range(excel_instance.NormalCampaignStageIdFieldLength())],
-        "NormalExtraStageId": [convert_int(excel_instance.NormalExtraStageIdField(j), password) for j in range(excel_instance.NormalExtraStageIdFieldLength())],
-        "HardCampaignStageId": [convert_int(excel_instance.HardCampaignStageIdField(j), password) for j in range(excel_instance.HardCampaignStageIdFieldLength())],
-        "VeryHardCampaignStageId": [convert_int(excel_instance.VeryHardCampaignStageIdField(j), password) for j in range(excel_instance.VeryHardCampaignStageIdFieldLength())],
+        "Order": convert_long(excel_instance.OrderField(), password),
+        "PreChapterId": [convert_long(excel_instance.PreChapterIdField(j), password) for j in range(excel_instance.PreChapterIdFieldLength())],
+        "ChapterRewardId": convert_long(excel_instance.ChapterRewardIdField(), password),
+        "ChapterHardRewardId": convert_long(excel_instance.ChapterHardRewardIdField(), password),
+        "ChapterVeryHardRewardId": convert_long(excel_instance.ChapterVeryHardRewardIdField(), password),
+        "NormalCampaignStageId": [convert_long(excel_instance.NormalCampaignStageIdField(j), password) for j in range(excel_instance.NormalCampaignStageIdFieldLength())],
+        "NormalExtraStageId": [convert_long(excel_instance.NormalExtraStageIdField(j), password) for j in range(excel_instance.NormalExtraStageIdFieldLength())],
+        "HardCampaignStageId": [convert_long(excel_instance.HardCampaignStageIdField(j), password) for j in range(excel_instance.HardCampaignStageIdFieldLength())],
+        "VeryHardCampaignStageId": [convert_long(excel_instance.VeryHardCampaignStageIdField(j), password) for j in range(excel_instance.VeryHardCampaignStageIdFieldLength())],
         "IsTacticSkip": bool(excel_instance.IsTacticSkipField()),
     }
 
 def dump_ExcelDB_CampaignChapterRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "CampaignChapterStar": convert_int(excel_instance.CampaignChapterStarField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "CampaignChapterStar": convert_long(excel_instance.CampaignChapterStarField(), password),
         "ChapterRewardParcelType": [ParcelType(convert_int(excel_instance.ChapterRewardParcelTypeField(j), password)).name for j in range(excel_instance.ChapterRewardParcelTypeFieldLength())],
-        "ChapterRewardId": [convert_int(excel_instance.ChapterRewardIdField(j), password) for j in range(excel_instance.ChapterRewardIdFieldLength())],
+        "ChapterRewardId": [convert_long(excel_instance.ChapterRewardIdField(j), password) for j in range(excel_instance.ChapterRewardIdFieldLength())],
         "ChapterRewardAmount": [convert_int(excel_instance.ChapterRewardAmountField(j), password) for j in range(excel_instance.ChapterRewardAmountFieldLength())],
     }
 
 def dump_ExcelDB_CampaignStageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Deprecated": bool(excel_instance.DeprecatedField()),
         "Name": convert_string(excel_instance.NameField(), password),
         "StageNumber": convert_string(excel_instance.StageNumberField(), password),
-        "CleardScenarioId": convert_int(excel_instance.CleardScenarioIdField(), password),
-        "BattleDuration": convert_int(excel_instance.BattleDurationField(), password),
+        "CleardScenarioId": convert_long(excel_instance.CleardScenarioIdField(), password),
+        "BattleDuration": convert_long(excel_instance.BattleDurationField(), password),
         "StageEnterCostType": ParcelType(convert_int(excel_instance.StageEnterCostTypeField(), password)).name,
-        "StageEnterCostId": convert_int(excel_instance.StageEnterCostIdField(), password),
+        "StageEnterCostId": convert_long(excel_instance.StageEnterCostIdField(), password),
         "StageEnterCostAmount": convert_int(excel_instance.StageEnterCostAmountField(), password),
         "StageEnterEchelonCount": convert_int(excel_instance.StageEnterEchelonCountField(), password),
-        "StarConditionTacticRankSCount": convert_int(excel_instance.StarConditionTacticRankSCountField(), password),
-        "StarConditionTurnCount": convert_int(excel_instance.StarConditionTurnCountField(), password),
-        "EnterScenarioGroupId": [convert_int(excel_instance.EnterScenarioGroupIdField(j), password) for j in range(excel_instance.EnterScenarioGroupIdFieldLength())],
-        "ClearScenarioGroupId": [convert_int(excel_instance.ClearScenarioGroupIdField(j), password) for j in range(excel_instance.ClearScenarioGroupIdFieldLength())],
+        "StarConditionTacticRankSCount": convert_long(excel_instance.StarConditionTacticRankSCountField(), password),
+        "StarConditionTurnCount": convert_long(excel_instance.StarConditionTurnCountField(), password),
+        "EnterScenarioGroupId": [convert_long(excel_instance.EnterScenarioGroupIdField(j), password) for j in range(excel_instance.EnterScenarioGroupIdFieldLength())],
+        "ClearScenarioGroupId": [convert_long(excel_instance.ClearScenarioGroupIdField(j), password) for j in range(excel_instance.ClearScenarioGroupIdFieldLength())],
         "StrategyMap": convert_string(excel_instance.StrategyMapField(), password),
         "StrategyMapBG": convert_string(excel_instance.StrategyMapBGField(), password),
-        "CampaignStageRewardId": convert_int(excel_instance.CampaignStageRewardIdField(), password),
+        "CampaignStageRewardId": convert_long(excel_instance.CampaignStageRewardIdField(), password),
         "MaxTurn": convert_int(excel_instance.MaxTurnField(), password),
         "StageTopography": StageTopography(convert_int(excel_instance.StageTopographyField(), password)).name,
         "RecommandLevel": convert_int(excel_instance.RecommandLevelField(), password),
         "RecommandLevelGapForGuide": convert_int(excel_instance.RecommandLevelGapForGuideField(), password),
-        "MinEquipmentTierForGuide": [convert_int(excel_instance.MinEquipmentTierForGuideField(j), password) for j in range(excel_instance.MinEquipmentTierForGuideFieldLength())],
-        "MinSkillLevelForGuide": [convert_int(excel_instance.MinSkillLevelForGuideField(j), password) for j in range(excel_instance.MinSkillLevelForGuideFieldLength())],
-        "BgmId": convert_int(excel_instance.BgmIdField(), password),
+        "MinEquipmentTierForGuide": [convert_long(excel_instance.MinEquipmentTierForGuideField(j), password) for j in range(excel_instance.MinEquipmentTierForGuideFieldLength())],
+        "MinSkillLevelForGuide": [convert_long(excel_instance.MinSkillLevelForGuideField(j), password) for j in range(excel_instance.MinSkillLevelForGuideFieldLength())],
+        "BgmId": convert_long(excel_instance.BgmIdField(), password),
         "StrategyEnvironment": StrategyEnvironment(convert_int(excel_instance.StrategyEnvironmentField(), password)).name,
-        "GroundId": convert_int(excel_instance.GroundIdField(), password),
+        "GroundId": convert_long(excel_instance.GroundIdField(), password),
         "StrategySkipGroundId": convert_int(excel_instance.StrategySkipGroundIdField(), password),
         "ContentType": ContentType(convert_int(excel_instance.ContentTypeField(), password)).name,
-        "BGMId": convert_int(excel_instance.BGMIdField(), password),
+        "BGMId": convert_long(excel_instance.BGMIdField(), password),
         "FirstClearReportEventName": convert_string(excel_instance.FirstClearReportEventNameField(), password),
-        "TacticRewardExp": convert_int(excel_instance.TacticRewardExpField(), password),
-        "FixedEchelonId": convert_int(excel_instance.FixedEchelonIdField(), password),
+        "TacticRewardExp": convert_long(excel_instance.TacticRewardExpField(), password),
+        "FixedEchelonId": convert_long(excel_instance.FixedEchelonIdField(), password),
         "EchelonExtensionType": EchelonExtensionType(convert_int(excel_instance.EchelonExtensionTypeField(), password)).name,
         "EchelonRecommendPresetId": convert_int(excel_instance.EchelonRecommendPresetIdField(), password),
     }
 
 def dump_ExcelDB_CampaignStageRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "RewardTag": convert_float(excel_instance.RewardTagField(), password),
         "StageRewardProb": convert_int(excel_instance.StageRewardProbField(), password),
         "StageRewardParcelType": ParcelType(convert_int(excel_instance.StageRewardParcelTypeField(), password)).name,
-        "StageRewardId": convert_int(excel_instance.StageRewardIdField(), password),
+        "StageRewardId": convert_long(excel_instance.StageRewardIdField(), password),
         "StageRewardAmount": convert_int(excel_instance.StageRewardAmountField(), password),
         "IsDisplayed": bool(excel_instance.IsDisplayedField()),
     }
 
 def dump_ExcelDB_CampaignStrategyObjectExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Key": convert_uint(excel_instance.KeyField(), password),
         "Name": convert_string(excel_instance.NameField(), password),
         "PrefabName": convert_string(excel_instance.PrefabNameField(), password),
         "StrategyObjectType": StrategyObjectType(convert_int(excel_instance.StrategyObjectTypeField(), password)).name,
         "StrategyRewardParcelType": ParcelType(convert_int(excel_instance.StrategyRewardParcelTypeField(), password)).name,
-        "StrategyRewardID": convert_int(excel_instance.StrategyRewardIDField(), password),
+        "StrategyRewardID": convert_long(excel_instance.StrategyRewardIDField(), password),
         "StrategyRewardName": convert_string(excel_instance.StrategyRewardNameField(), password),
         "StrategyRewardAmount": convert_int(excel_instance.StrategyRewardAmountField(), password),
-        "StrategySightRange": convert_int(excel_instance.StrategySightRangeField(), password),
+        "StrategySightRange": convert_long(excel_instance.StrategySightRangeField(), password),
         "PortalId": convert_int(excel_instance.PortalIdField(), password),
         "HealValue": convert_int(excel_instance.HealValueField(), password),
         "SwithId": convert_int(excel_instance.SwithIdField(), password),
@@ -8067,14 +8092,14 @@ def dump_ExcelDB_CampaignStrategyObjectExcel(excel_instance, password: bytes = b
 
 def dump_ExcelDB_CampaignUnitExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Key": convert_uint(excel_instance.KeyField(), password),
         "Name": convert_string(excel_instance.NameField(), password),
         "PrefabName": convert_string(excel_instance.PrefabNameField(), password),
         "StrategyPrefabName": convert_string(excel_instance.StrategyPrefabNameField(), password),
-        "EnterScenarioGroupId": [convert_int(excel_instance.EnterScenarioGroupIdField(j), password) for j in range(excel_instance.EnterScenarioGroupIdFieldLength())],
-        "ClearScenarioGroupId": [convert_int(excel_instance.ClearScenarioGroupIdField(j), password) for j in range(excel_instance.ClearScenarioGroupIdFieldLength())],
-        "GroundId": convert_int(excel_instance.GroundIdField(), password),
+        "EnterScenarioGroupId": [convert_long(excel_instance.EnterScenarioGroupIdField(j), password) for j in range(excel_instance.EnterScenarioGroupIdFieldLength())],
+        "ClearScenarioGroupId": [convert_long(excel_instance.ClearScenarioGroupIdField(j), password) for j in range(excel_instance.ClearScenarioGroupIdFieldLength())],
+        "GroundId": convert_long(excel_instance.GroundIdField(), password),
         "MoveRange": convert_int(excel_instance.MoveRangeField(), password),
         "AIMoveType": StrategyAIType(convert_int(excel_instance.AIMoveTypeField(), password)).name,
         "Grade": HexaUnitGrade(convert_int(excel_instance.GradeField(), password)).name,
@@ -8085,15 +8110,15 @@ def dump_ExcelDB_CampaignUnitExcel(excel_instance, password: bytes = b"") -> dic
 
 def dump_ExcelDB_CharacterAIExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "EngageType": EngageType(convert_int(excel_instance.EngageTypeField(), password)).name,
         "Positioning": PositioningType(convert_int(excel_instance.PositioningField(), password)).name,
         "CheckCanUseAutoSkill": bool(excel_instance.CheckCanUseAutoSkillField()),
-        "DistanceReduceRatioObstaclePath": convert_int(excel_instance.DistanceReduceRatioObstaclePathField(), password),
-        "DistanceReduceObstaclePath": convert_int(excel_instance.DistanceReduceObstaclePathField(), password),
-        "DistanceReduceRatioFormationPath": convert_int(excel_instance.DistanceReduceRatioFormationPathField(), password),
-        "DistanceReduceFormationPath": convert_int(excel_instance.DistanceReduceFormationPathField(), password),
-        "MinimumPositionGap": convert_int(excel_instance.MinimumPositionGapField(), password),
+        "DistanceReduceRatioObstaclePath": convert_long(excel_instance.DistanceReduceRatioObstaclePathField(), password),
+        "DistanceReduceObstaclePath": convert_long(excel_instance.DistanceReduceObstaclePathField(), password),
+        "DistanceReduceRatioFormationPath": convert_long(excel_instance.DistanceReduceRatioFormationPathField(), password),
+        "DistanceReduceFormationPath": convert_long(excel_instance.DistanceReduceFormationPathField(), password),
+        "MinimumPositionGap": convert_long(excel_instance.MinimumPositionGapField(), password),
         "CanUseObstacleOfKneelMotion": bool(excel_instance.CanUseObstacleOfKneelMotionField()),
         "CanUseObstacleOfStandMotion": bool(excel_instance.CanUseObstacleOfStandMotionField()),
         "HasTargetSwitchingMotion": bool(excel_instance.HasTargetSwitchingMotionField()),
@@ -8101,7 +8126,7 @@ def dump_ExcelDB_CharacterAIExcel(excel_instance, password: bytes = b"") -> dict
 
 def dump_ExcelDB_CharacterAcademyTagsExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "FavorTags": [Tag(convert_int(excel_instance.FavorTagsField(j), password)).name for j in range(excel_instance.FavorTagsFieldLength())],
         "FavorItemTags": [Tag(convert_int(excel_instance.FavorItemTagsField(j), password)).name for j in range(excel_instance.FavorItemTagsFieldLength())],
         "FavorItemUniqueTags": [Tag(convert_int(excel_instance.FavorItemUniqueTagsField(j), password)).name for j in range(excel_instance.FavorItemUniqueTagsFieldLength())],
@@ -8111,30 +8136,30 @@ def dump_ExcelDB_CharacterAcademyTagsExcel(excel_instance, password: bytes = b""
 
 def dump_ExcelDB_CharacterAdaptationExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "SeasonId": convert_int(excel_instance.SeasonIdField(), password),
-        "AdaptationCharacterId": convert_int(excel_instance.AdaptationCharacterIdField(), password),
+        "SeasonId": convert_long(excel_instance.SeasonIdField(), password),
+        "AdaptationCharacterId": convert_long(excel_instance.AdaptationCharacterIdField(), password),
         "ChooseBtnPath": convert_string(excel_instance.ChooseBtnPathField(), password),
-        "ProgressOrder": convert_int(excel_instance.ProgressOrderField(), password),
-        "AdaptationMissionStepCount": convert_int(excel_instance.AdaptationMissionStepCountField(), password),
-        "CharacterStepGrowthGroupId": convert_int(excel_instance.CharacterStepGrowthGroupIdField(), password),
+        "ProgressOrder": convert_long(excel_instance.ProgressOrderField(), password),
+        "AdaptationMissionStepCount": convert_long(excel_instance.AdaptationMissionStepCountField(), password),
+        "CharacterStepGrowthGroupId": convert_long(excel_instance.CharacterStepGrowthGroupIdField(), password),
     }
 
 def dump_ExcelDB_CharacterAdaptationGrowthReturnExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "GrowthReturnType": GrowthReturnType(convert_int(excel_instance.GrowthReturnTypeField(), password)).name,
-        "ReturnStep": convert_int(excel_instance.ReturnStepField(), password),
-        "ReturnDivideUnit": convert_int(excel_instance.ReturnDivideUnitField(), password),
+        "ReturnStep": convert_long(excel_instance.ReturnStepField(), password),
+        "ReturnDivideUnit": convert_long(excel_instance.ReturnDivideUnitField(), password),
         "ReturnParcelType": ParcelType(convert_int(excel_instance.ReturnParcelTypeField(), password)).name,
-        "ReturnParcelId": convert_int(excel_instance.ReturnParcelIdField(), password),
+        "ReturnParcelId": convert_long(excel_instance.ReturnParcelIdField(), password),
         "ReturnParcelAmount": convert_int(excel_instance.ReturnParcelAmountField(), password),
     }
 
 def dump_ExcelDB_CharacterAdaptationMissionExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "SeasonId": convert_int(excel_instance.SeasonIdField(), password),
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
-        "Id": convert_int(excel_instance.IdField(), password),
+        "SeasonId": convert_long(excel_instance.SeasonIdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Category": MissionCategory(convert_int(excel_instance.CategoryField(), password)).name,
         "IsLegacy": bool(excel_instance.IsLegacyField()),
         "Step": convert_int(excel_instance.StepField(), password),
@@ -8143,121 +8168,122 @@ def dump_ExcelDB_CharacterAdaptationMissionExcel(excel_instance, password: bytes
         "ToastImagePath": convert_string(excel_instance.ToastImagePathField(), password),
         "ShortcutUI": [convert_string(excel_instance.ShortcutUIField(j), password) for j in range(excel_instance.ShortcutUIFieldLength())],
         "CompleteConditionType": MissionCompleteConditionType(convert_int(excel_instance.CompleteConditionTypeField(), password)).name,
-        "CompleteConditionCount": convert_int(excel_instance.CompleteConditionCountField(), password),
-        "CompleteConditionParameter": [convert_int(excel_instance.CompleteConditionParameterField(j), password) for j in range(excel_instance.CompleteConditionParameterFieldLength())],
+        "CompleteConditionCount": convert_long(excel_instance.CompleteConditionCountField(), password),
+        "CompleteConditionParameter": [convert_long(excel_instance.CompleteConditionParameterField(j), password) for j in range(excel_instance.CompleteConditionParameterFieldLength())],
         "CompleteConditionParameterTag": [Tag(convert_int(excel_instance.CompleteConditionParameterTagField(j), password)).name for j in range(excel_instance.CompleteConditionParameterTagFieldLength())],
         "MissionRewardParcelType": [ParcelType(convert_int(excel_instance.MissionRewardParcelTypeField(j), password)).name for j in range(excel_instance.MissionRewardParcelTypeFieldLength())],
-        "MissionRewardParcelId": [convert_int(excel_instance.MissionRewardParcelIdField(j), password) for j in range(excel_instance.MissionRewardParcelIdFieldLength())],
+        "MissionRewardParcelId": [convert_long(excel_instance.MissionRewardParcelIdField(j), password) for j in range(excel_instance.MissionRewardParcelIdFieldLength())],
         "MissionRewardAmount": [convert_int(excel_instance.MissionRewardAmountField(j), password) for j in range(excel_instance.MissionRewardAmountFieldLength())],
     }
 
 def dump_ExcelDB_CharacterAdaptationSeasonExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Enabled": bool(excel_instance.EnabledField()),
         "StartDate": convert_string(excel_instance.StartDateField(), password),
         "EndDate": convert_string(excel_instance.EndDateField(), password),
-        "IconOrder": convert_int(excel_instance.IconOrderField(), password),
+        "PreSeasonId": convert_long(excel_instance.PreSeasonIdField(), password),
+        "IconOrder": convert_long(excel_instance.IconOrderField(), password),
         "LobbyBannerImage": convert_string(excel_instance.LobbyBannerImageField(), password),
     }
 
 def dump_ExcelDB_CharacterAdaptationStepGrowthExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
-        "MissionStep": convert_int(excel_instance.MissionStepField(), password),
-        "CharacterLevel": convert_int(excel_instance.CharacterLevelField(), password),
-        "EquipSlot1Tier": convert_int(excel_instance.EquipSlot1TierField(), password),
-        "EquipSlot1Level": convert_int(excel_instance.EquipSlot1LevelField(), password),
-        "EquipSlot2Tier": convert_int(excel_instance.EquipSlot2TierField(), password),
-        "EquipSlot2Level": convert_int(excel_instance.EquipSlot2LevelField(), password),
-        "EquipSlot3Tier": convert_int(excel_instance.EquipSlot3TierField(), password),
-        "EquipSlot3Level": convert_int(excel_instance.EquipSlot3LevelField(), password),
-        "ExSkillLevel": convert_int(excel_instance.ExSkillLevelField(), password),
-        "PublicSkillLevel": convert_int(excel_instance.PublicSkillLevelField(), password),
-        "PassiveSkillLevel": convert_int(excel_instance.PassiveSkillLevelField(), password),
-        "ExtraPassiveSkillLevel": convert_int(excel_instance.ExtraPassiveSkillLevelField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
+        "MissionStep": convert_long(excel_instance.MissionStepField(), password),
+        "CharacterLevel": convert_long(excel_instance.CharacterLevelField(), password),
+        "EquipSlot1Tier": convert_long(excel_instance.EquipSlot1TierField(), password),
+        "EquipSlot1Level": convert_long(excel_instance.EquipSlot1LevelField(), password),
+        "EquipSlot2Tier": convert_long(excel_instance.EquipSlot2TierField(), password),
+        "EquipSlot2Level": convert_long(excel_instance.EquipSlot2LevelField(), password),
+        "EquipSlot3Tier": convert_long(excel_instance.EquipSlot3TierField(), password),
+        "EquipSlot3Level": convert_long(excel_instance.EquipSlot3LevelField(), password),
+        "ExSkillLevel": convert_long(excel_instance.ExSkillLevelField(), password),
+        "PublicSkillLevel": convert_long(excel_instance.PublicSkillLevelField(), password),
+        "PassiveSkillLevel": convert_long(excel_instance.PassiveSkillLevelField(), password),
+        "ExtraPassiveSkillLevel": convert_long(excel_instance.ExtraPassiveSkillLevelField(), password),
     }
 
 def dump_ExcelDB_CharacterCalculationLimitExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "TacticEntityType": TacticEntityType(convert_int(excel_instance.TacticEntityTypeField(), password)).name,
         "CalculationValue": BattleCalculationStat(convert_int(excel_instance.CalculationValueField(), password)).name,
-        "MinValue": convert_int(excel_instance.MinValueField(), password),
-        "MaxValue": convert_int(excel_instance.MaxValueField(), password),
-        "LimitStartValue": [convert_int(excel_instance.LimitStartValueField(j), password) for j in range(excel_instance.LimitStartValueFieldLength())],
-        "DecreaseRate": [convert_int(excel_instance.DecreaseRateField(j), password) for j in range(excel_instance.DecreaseRateFieldLength())],
+        "MinValue": convert_long(excel_instance.MinValueField(), password),
+        "MaxValue": convert_long(excel_instance.MaxValueField(), password),
+        "LimitStartValue": [convert_long(excel_instance.LimitStartValueField(j), password) for j in range(excel_instance.LimitStartValueFieldLength())],
+        "DecreaseRate": [convert_long(excel_instance.DecreaseRateField(j), password) for j in range(excel_instance.DecreaseRateFieldLength())],
     }
 
 def dump_ExcelDB_CharacterCombatSkinExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "GroupId": convert_string(excel_instance.GroupIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "ResourcePath": convert_string(excel_instance.ResourcePathField(), password),
     }
 
 def dump_ExcelDB_CharacterDialogBattlePassExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "CostumeUniqueId": convert_int(excel_instance.CostumeUniqueIdField(), password),
-        "OriginalCharacterId": convert_int(excel_instance.OriginalCharacterIdField(), password),
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
-        "BattlePassID": convert_int(excel_instance.BattlePassIDField(), password),
+        "CostumeUniqueId": convert_long(excel_instance.CostumeUniqueIdField(), password),
+        "OriginalCharacterId": convert_long(excel_instance.OriginalCharacterIdField(), password),
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
+        "BattlePassID": convert_long(excel_instance.BattlePassIDField(), password),
         "ProductionStep": ProductionStep(convert_int(excel_instance.ProductionStepField(), password)).name,
         "DialogCategory": DialogCategory(convert_int(excel_instance.DialogCategoryField(), password)).name,
         "DialogCondition": DialogCondition(convert_int(excel_instance.DialogConditionField(), password)).name,
         "DialogConditionDetail": DialogConditionDetail(convert_int(excel_instance.DialogConditionDetailField(), password)).name,
-        "DialogConditionDetailValue": convert_int(excel_instance.DialogConditionDetailValueField(), password),
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "DialogConditionDetailValue": convert_long(excel_instance.DialogConditionDetailValueField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "DialogType": DialogType(convert_int(excel_instance.DialogTypeField(), password)).name,
-        "Duration": convert_int(excel_instance.DurationField(), password),
+        "Duration": convert_long(excel_instance.DurationField(), password),
         "AnimationName": convert_string(excel_instance.AnimationNameField(), password),
         "LocalizeKR": convert_string(excel_instance.LocalizeKRField(), password),
         "LocalizeJP": convert_string(excel_instance.LocalizeJPField(), password),
         "VoiceId": [convert_uint(excel_instance.VoiceIdField(j), password) for j in range(excel_instance.VoiceIdFieldLength())],
         "CollectionVisible": bool(excel_instance.CollectionVisibleField()),
         "CVCollectionType": CVCollectionType(convert_int(excel_instance.CVCollectionTypeField(), password)).name,
-        "UnlockBattlePassId": convert_int(excel_instance.UnlockBattlePassIdField(), password),
+        "UnlockBattlePassId": convert_long(excel_instance.UnlockBattlePassIdField(), password),
         "LocalizeCVGroup": convert_string(excel_instance.LocalizeCVGroupField(), password),
     }
 
 def dump_ExcelDB_CharacterDialogEmojiExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "TargetIndex": convert_int(excel_instance.TargetIndexField(), password),
         "DialogType": convert_string(excel_instance.DialogTypeField(), password),
-        "Duration": convert_int(excel_instance.DurationField(), password),
-        "DurationAdd": convert_int(excel_instance.DurationAddField(), password),
+        "Duration": convert_long(excel_instance.DurationField(), password),
+        "DurationAdd": convert_long(excel_instance.DurationAddField(), password),
         "HideUI": bool(excel_instance.HideUIField()),
         "LocalizeKR": convert_string(excel_instance.LocalizeKRField(), password),
         "LocalizeJP": convert_string(excel_instance.LocalizeJPField(), password),
         "VoiceId": [convert_uint(excel_instance.VoiceIdField(j), password) for j in range(excel_instance.VoiceIdFieldLength())],
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
-        "CostumeUniqueId": convert_int(excel_instance.CostumeUniqueIdField(), password),
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
+        "CostumeUniqueId": convert_long(excel_instance.CostumeUniqueIdField(), password),
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
         "CollectionVisible": bool(excel_instance.CollectionVisibleField()),
         "CVCollectionType": CVCollectionType(convert_int(excel_instance.CVCollectionTypeField(), password)).name,
         "CVUnlockScenarioType": CVUnlockScenarioType(convert_int(excel_instance.CVUnlockScenarioTypeField(), password)).name,
-        "ScenarioGroupId": convert_int(excel_instance.ScenarioGroupIdField(), password),
-        "UnlockEventSeason": convert_int(excel_instance.UnlockEventSeasonField(), password),
+        "ScenarioGroupId": convert_long(excel_instance.ScenarioGroupIdField(), password),
+        "UnlockEventSeason": convert_long(excel_instance.UnlockEventSeasonField(), password),
         "LocalizeCVGroup": convert_string(excel_instance.LocalizeCVGroupField(), password),
     }
 
 def dump_ExcelDB_CharacterDialogEventExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "CostumeUniqueId": convert_int(excel_instance.CostumeUniqueIdField(), password),
-        "OriginalCharacterId": convert_int(excel_instance.OriginalCharacterIdField(), password),
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
-        "EventID": convert_int(excel_instance.EventIDField(), password),
+        "CostumeUniqueId": convert_long(excel_instance.CostumeUniqueIdField(), password),
+        "OriginalCharacterId": convert_long(excel_instance.OriginalCharacterIdField(), password),
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
+        "EventID": convert_long(excel_instance.EventIDField(), password),
         "ProductionStep": ProductionStep(convert_int(excel_instance.ProductionStepField(), password)).name,
         "DialogCategory": DialogCategory(convert_int(excel_instance.DialogCategoryField(), password)).name,
         "DialogCondition": DialogCondition(convert_int(excel_instance.DialogConditionField(), password)).name,
         "DialogConditionDetail": DialogConditionDetail(convert_int(excel_instance.DialogConditionDetailField(), password)).name,
-        "DialogConditionDetailValue": convert_int(excel_instance.DialogConditionDetailValueField(), password),
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "DialogConditionDetailValue": convert_long(excel_instance.DialogConditionDetailValueField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "DialogType": DialogType(convert_int(excel_instance.DialogTypeField(), password)).name,
         "ActionName": convert_string(excel_instance.ActionNameField(), password),
-        "Duration": convert_int(excel_instance.DurationField(), password),
+        "Duration": convert_long(excel_instance.DurationField(), password),
         "AnimationName": convert_string(excel_instance.AnimationNameField(), password),
         "LocalizeKR": convert_string(excel_instance.LocalizeKRField(), password),
         "LocalizeJP": convert_string(excel_instance.LocalizeJPField(), password),
@@ -8265,27 +8291,27 @@ def dump_ExcelDB_CharacterDialogEventExcel(excel_instance, password: bytes = b""
         "CollectionVisible": bool(excel_instance.CollectionVisibleField()),
         "CVCollectionType": CVCollectionType(convert_int(excel_instance.CVCollectionTypeField(), password)).name,
         "CVUnlockScenarioType": CVUnlockScenarioType(convert_int(excel_instance.CVUnlockScenarioTypeField(), password)).name,
-        "UnlockEventSeason": convert_int(excel_instance.UnlockEventSeasonField(), password),
-        "ScenarioGroupId": convert_int(excel_instance.ScenarioGroupIdField(), password),
+        "UnlockEventSeason": convert_long(excel_instance.UnlockEventSeasonField(), password),
+        "ScenarioGroupId": convert_long(excel_instance.ScenarioGroupIdField(), password),
         "LocalizeCVGroup": convert_string(excel_instance.LocalizeCVGroupField(), password),
         "ScenarioCharacterShapes": ScenarioCharacterShapes(convert_int(excel_instance.ScenarioCharacterShapesField(), password)).name,
     }
 
 def dump_ExcelDB_CharacterDialogExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
-        "CostumeUniqueId": convert_int(excel_instance.CostumeUniqueIdField(), password),
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
+        "CostumeUniqueId": convert_long(excel_instance.CostumeUniqueIdField(), password),
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
         "ProductionStep": ProductionStep(convert_int(excel_instance.ProductionStepField(), password)).name,
         "DialogCategory": DialogCategory(convert_int(excel_instance.DialogCategoryField(), password)).name,
         "DialogCondition": DialogCondition(convert_int(excel_instance.DialogConditionField(), password)).name,
         "Anniversary": Anniversary(convert_int(excel_instance.AnniversaryField(), password)).name,
         "StartDate": convert_string(excel_instance.StartDateField(), password),
         "EndDate": convert_string(excel_instance.EndDateField(), password),
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "DialogType": DialogType(convert_int(excel_instance.DialogTypeField(), password)).name,
         "ActionName": convert_string(excel_instance.ActionNameField(), password),
-        "Duration": convert_int(excel_instance.DurationField(), password),
+        "Duration": convert_long(excel_instance.DurationField(), password),
         "AnimationName": convert_string(excel_instance.AnimationNameField(), password),
         "LocalizeKR": convert_string(excel_instance.LocalizeKRField(), password),
         "LocalizeJP": convert_string(excel_instance.LocalizeJPField(), password),
@@ -8295,7 +8321,7 @@ def dump_ExcelDB_CharacterDialogExcel(excel_instance, password: bytes = b"") -> 
         "PosY": convert_float(excel_instance.PosYField(), password),
         "CollectionVisible": bool(excel_instance.CollectionVisibleField()),
         "CVCollectionType": CVCollectionType(convert_int(excel_instance.CVCollectionTypeField(), password)).name,
-        "UnlockFavorRank": convert_int(excel_instance.UnlockFavorRankField(), password),
+        "UnlockFavorRank": convert_long(excel_instance.UnlockFavorRankField(), password),
         "UnlockEquipWeapon": bool(excel_instance.UnlockEquipWeaponField()),
         "LocalizeCVGroup": convert_string(excel_instance.LocalizeCVGroupField(), password),
     }
@@ -8303,8 +8329,8 @@ def dump_ExcelDB_CharacterDialogExcel(excel_instance, password: bytes = b"") -> 
 def dump_ExcelDB_CharacterDialogSubtitleExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "LocalizeCVGroup": convert_string(excel_instance.LocalizeCVGroupField(), password),
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
-        "Duration": convert_int(excel_instance.DurationField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
+        "Duration": convert_long(excel_instance.DurationField(), password),
         "Separate": bool(excel_instance.SeparateField()),
         "LocalizeKR": convert_string(excel_instance.LocalizeKRField(), password),
         "LocalizeJP": convert_string(excel_instance.LocalizeJPField(), password),
@@ -8312,16 +8338,16 @@ def dump_ExcelDB_CharacterDialogSubtitleExcel(excel_instance, password: bytes = 
 
 def dump_ExcelDB_CharacterEngraveExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "UnlockAllNode": bool(excel_instance.UnlockAllNodeField()),
-        "NodeTreeId": convert_int(excel_instance.NodeTreeIdField(), password),
+        "NodeTreeId": convert_long(excel_instance.NodeTreeIdField(), password),
     }
 
 def dump_ExcelDB_CharacterExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "DevName": convert_string(excel_instance.DevNameField(), password),
-        "CostumeGroupId": convert_int(excel_instance.CostumeGroupIdField(), password),
+        "CostumeGroupId": convert_long(excel_instance.CostumeGroupIdField(), password),
         "IsPlayable": bool(excel_instance.IsPlayableField()),
         "ProductionStep": ProductionStep(convert_int(excel_instance.ProductionStepField(), password)).name,
         "CollectionVisible": bool(excel_instance.CollectionVisibleField()),
@@ -8349,10 +8375,10 @@ def dump_ExcelDB_CharacterExcel(excel_instance, password: bytes = b"") -> dict:
         "StatLevelUpType": StatLevelUpType(convert_int(excel_instance.StatLevelUpTypeField(), password)).name,
         "SquadType": SquadType(convert_int(excel_instance.SquadTypeField(), password)).name,
         "Jumpable": bool(excel_instance.JumpableField()),
-        "PersonalityId": convert_int(excel_instance.PersonalityIdField(), password),
-        "CharacterAIId": convert_int(excel_instance.CharacterAIIdField(), password),
-        "ExternalBTId": convert_int(excel_instance.ExternalBTIdField(), password),
-        "MainCombatStyleId": convert_int(excel_instance.MainCombatStyleIdField(), password),
+        "PersonalityId": convert_long(excel_instance.PersonalityIdField(), password),
+        "CharacterAIId": convert_long(excel_instance.CharacterAIIdField(), password),
+        "ExternalBTId": convert_long(excel_instance.ExternalBTIdField(), password),
+        "MainCombatStyleId": convert_long(excel_instance.MainCombatStyleIdField(), password),
         "CombatStyleIndex": convert_int(excel_instance.CombatStyleIndexField(), password),
         "UseRepStyleOnCharacterGrowth": bool(excel_instance.UseRepStyleOnCharacterGrowthField()),
         "ScenarioCharacter": convert_string(excel_instance.ScenarioCharacterField(), password),
@@ -8361,8 +8387,8 @@ def dump_ExcelDB_CharacterExcel(excel_instance, password: bytes = b"") -> dict:
         "EquipmentSlot": [EquipmentCategory(convert_int(excel_instance.EquipmentSlotField(j), password)).name for j in range(excel_instance.EquipmentSlotFieldLength())],
         "WeaponLocalizeId": convert_uint(excel_instance.WeaponLocalizeIdField(), password),
         "DisplayEnemyInfo": bool(excel_instance.DisplayEnemyInfoField()),
-        "BodyRadius": convert_int(excel_instance.BodyRadiusField(), password),
-        "RandomEffectRadius": convert_int(excel_instance.RandomEffectRadiusField(), password),
+        "BodyRadius": convert_long(excel_instance.BodyRadiusField(), password),
+        "RandomEffectRadius": convert_long(excel_instance.RandomEffectRadiusField(), password),
         "TargetGuideScale": convert_float(excel_instance.TargetGuideScaleField(), password),
         "HPBarHide": bool(excel_instance.HPBarHideField()),
         "HpBarHeight": convert_float(excel_instance.HpBarHeightField(), password),
@@ -8379,29 +8405,29 @@ def dump_ExcelDB_CharacterExcel(excel_instance, password: bytes = b"") -> dict:
         "CanBattleItemMove": bool(excel_instance.CanBattleItemMoveField()),
         "IgnoreObstacle": bool(excel_instance.IgnoreObstacleField()),
         "IsAirUnit": bool(excel_instance.IsAirUnitField()),
-        "AirUnitHeight": convert_int(excel_instance.AirUnitHeightField(), password),
+        "AirUnitHeight": convert_long(excel_instance.AirUnitHeightField(), password),
         "Tags": [Tag(convert_int(excel_instance.TagsField(j), password)).name for j in range(excel_instance.TagsFieldLength())],
-        "SecretStoneItemId": convert_int(excel_instance.SecretStoneItemIdField(), password),
+        "SecretStoneItemId": convert_long(excel_instance.SecretStoneItemIdField(), password),
         "SecretStoneItemAmount": convert_int(excel_instance.SecretStoneItemAmountField(), password),
-        "CharacterPieceItemId": convert_int(excel_instance.CharacterPieceItemIdField(), password),
+        "CharacterPieceItemId": convert_long(excel_instance.CharacterPieceItemIdField(), password),
         "CharacterPieceItemAmount": convert_int(excel_instance.CharacterPieceItemAmountField(), password),
-        "CombineRecipeId": convert_int(excel_instance.CombineRecipeIdField(), password),
+        "CombineRecipeId": convert_long(excel_instance.CombineRecipeIdField(), password),
     }
 
 def dump_ExcelDB_CharacterGearExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
         "StatLevelUpType": StatLevelUpType(convert_int(excel_instance.StatLevelUpTypeField(), password)).name,
-        "Tier": convert_int(excel_instance.TierField(), password),
-        "NextTierEquipment": convert_int(excel_instance.NextTierEquipmentField(), password),
-        "RecipeId": convert_int(excel_instance.RecipeIdField(), password),
-        "OpenFavorLevel": convert_int(excel_instance.OpenFavorLevelField(), password),
-        "MaxLevel": convert_int(excel_instance.MaxLevelField(), password),
+        "Tier": convert_long(excel_instance.TierField(), password),
+        "NextTierEquipment": convert_long(excel_instance.NextTierEquipmentField(), password),
+        "RecipeId": convert_long(excel_instance.RecipeIdField(), password),
+        "OpenFavorLevel": convert_long(excel_instance.OpenFavorLevelField(), password),
+        "MaxLevel": convert_long(excel_instance.MaxLevelField(), password),
         "LearnSkillSlot": convert_string(excel_instance.LearnSkillSlotField(), password),
         "StatType": [EquipmentOptionType(convert_int(excel_instance.StatTypeField(j), password)).name for j in range(excel_instance.StatTypeFieldLength())],
-        "MinStatValue": [convert_int(excel_instance.MinStatValueField(j), password) for j in range(excel_instance.MinStatValueFieldLength())],
-        "MaxStatValue": [convert_int(excel_instance.MaxStatValueField(j), password) for j in range(excel_instance.MaxStatValueFieldLength())],
+        "MinStatValue": [convert_long(excel_instance.MinStatValueField(j), password) for j in range(excel_instance.MinStatValueFieldLength())],
+        "MaxStatValue": [convert_long(excel_instance.MaxStatValueField(j), password) for j in range(excel_instance.MaxStatValueFieldLength())],
         "Icon": convert_string(excel_instance.IconField(), password),
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
         "Tags": [Tag(convert_int(excel_instance.TagsField(j), password)).name for j in range(excel_instance.TagsFieldLength())],
@@ -8410,13 +8436,13 @@ def dump_ExcelDB_CharacterGearExcel(excel_instance, password: bytes = b"") -> di
 def dump_ExcelDB_CharacterGearLevelExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "Level": convert_int(excel_instance.LevelField(), password),
-        "TierLevelExp": [convert_int(excel_instance.TierLevelExpField(j), password) for j in range(excel_instance.TierLevelExpFieldLength())],
-        "TotalExp": [convert_int(excel_instance.TotalExpField(j), password) for j in range(excel_instance.TotalExpFieldLength())],
+        "TierLevelExp": [convert_long(excel_instance.TierLevelExpField(j), password) for j in range(excel_instance.TierLevelExpFieldLength())],
+        "TotalExp": [convert_long(excel_instance.TotalExpField(j), password) for j in range(excel_instance.TotalExpFieldLength())],
     }
 
 def dump_ExcelDB_CharacterIllustCoordinateExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "CharacterBodyCenterX": convert_float(excel_instance.CharacterBodyCenterXField(), password),
         "CharacterBodyCenterY": convert_float(excel_instance.CharacterBodyCenterYField(), password),
         "DefaultScale": convert_float(excel_instance.DefaultScaleField(), password),
@@ -8427,17 +8453,17 @@ def dump_ExcelDB_CharacterIllustCoordinateExcel(excel_instance, password: bytes 
 def dump_ExcelDB_CharacterLevelExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "Level": convert_int(excel_instance.LevelField(), password),
-        "Exp": convert_int(excel_instance.ExpField(), password),
-        "TotalExp": convert_int(excel_instance.TotalExpField(), password),
+        "Exp": convert_long(excel_instance.ExpField(), password),
+        "TotalExp": convert_long(excel_instance.TotalExpField(), password),
     }
 
 def dump_ExcelDB_CharacterLevelStatFactorExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Level": convert_int(excel_instance.LevelField(), password),
-        "CriticalFactor": convert_int(excel_instance.CriticalFactorField(), password),
-        "StabilityFactor": convert_int(excel_instance.StabilityFactorField(), password),
-        "DefenceFactor": convert_int(excel_instance.DefenceFactorField(), password),
-        "AccuracyFactor": convert_int(excel_instance.AccuracyFactorField(), password),
+        "Level": convert_long(excel_instance.LevelField(), password),
+        "CriticalFactor": convert_long(excel_instance.CriticalFactorField(), password),
+        "StabilityFactor": convert_long(excel_instance.StabilityFactorField(), password),
+        "DefenceFactor": convert_long(excel_instance.DefenceFactorField(), password),
+        "AccuracyFactor": convert_long(excel_instance.AccuracyFactorField(), password),
     }
 
 def dump_ExcelDB_CharacterLeveladjustmentExcel(excel_instance, password: bytes = b"") -> dict:
@@ -8459,33 +8485,33 @@ def dump_ExcelDB_CharacterLeveladjustmentExcel(excel_instance, password: bytes =
 
 def dump_ExcelDB_CharacterPotentialExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "PotentialStatGroupId": convert_int(excel_instance.PotentialStatGroupIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "PotentialStatGroupId": convert_long(excel_instance.PotentialStatGroupIdField(), password),
         "PotentialStatBonusRateType": PotentialStatBonusRateType(convert_int(excel_instance.PotentialStatBonusRateTypeField(), password)).name,
         "IsUnnecessaryStat": bool(excel_instance.IsUnnecessaryStatField()),
     }
 
 def dump_ExcelDB_CharacterPotentialRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "RequirePotentialStatType": [PotentialStatBonusRateType(convert_int(excel_instance.RequirePotentialStatTypeField(j), password)).name for j in range(excel_instance.RequirePotentialStatTypeFieldLength())],
-        "RequirePotentialStatLevel": [convert_int(excel_instance.RequirePotentialStatLevelField(j), password) for j in range(excel_instance.RequirePotentialStatLevelFieldLength())],
+        "RequirePotentialStatLevel": [convert_long(excel_instance.RequirePotentialStatLevelField(j), password) for j in range(excel_instance.RequirePotentialStatLevelFieldLength())],
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardId": convert_int(excel_instance.RewardIdField(), password),
+        "RewardId": convert_long(excel_instance.RewardIdField(), password),
         "RewardAmount": convert_int(excel_instance.RewardAmountField(), password),
     }
 
 def dump_ExcelDB_CharacterPotentialStatExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "PotentialStatGroupId": convert_int(excel_instance.PotentialStatGroupIdField(), password),
+        "PotentialStatGroupId": convert_long(excel_instance.PotentialStatGroupIdField(), password),
         "PotentialLevel": convert_int(excel_instance.PotentialLevelField(), password),
-        "RecipeId": convert_int(excel_instance.RecipeIdField(), password),
-        "StatBonusRate": convert_int(excel_instance.StatBonusRateField(), password),
+        "RecipeId": convert_long(excel_instance.RecipeIdField(), password),
+        "StatBonusRate": convert_long(excel_instance.StatBonusRateField(), password),
     }
 
 def dump_ExcelDB_CharacterSettingExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "CharacterSettingId": convert_int(excel_instance.CharacterSettingIdField(), password),
+        "CharacterSettingId": convert_long(excel_instance.CharacterSettingIdField(), password),
         "Level": convert_int(excel_instance.LevelField(), password),
         "FavorRank": convert_int(excel_instance.FavorRankField(), password),
         "StarGrade": convert_int(excel_instance.StarGradeField(), password),
@@ -8515,14 +8541,14 @@ def dump_ExcelDB_CharacterSettingExcel(excel_instance, password: bytes = b"") ->
 
 def dump_ExcelDB_CharacterSkillListExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "CharacterSkillListGroupId": convert_int(excel_instance.CharacterSkillListGroupIdField(), password),
+        "CharacterSkillListGroupId": convert_long(excel_instance.CharacterSkillListGroupIdField(), password),
         "MinimumGradeCharacterWeapon": convert_int(excel_instance.MinimumGradeCharacterWeaponField(), password),
         "MinimumTierCharacterGear": convert_int(excel_instance.MinimumTierCharacterGearField(), password),
         "FormIndex": convert_int(excel_instance.FormIndexField(), password),
         "IsRootMotion": bool(excel_instance.IsRootMotionField()),
         "IsMoveLeftRight": bool(excel_instance.IsMoveLeftRightField()),
         "UseRandomExSkillTimeline": bool(excel_instance.UseRandomExSkillTimelineField()),
-        "TSAInteractionId": convert_int(excel_instance.TSAInteractionIdField(), password),
+        "TSAInteractionId": convert_long(excel_instance.TSAInteractionIdField(), password),
         "NormalSkillGroupId": [convert_string(excel_instance.NormalSkillGroupIdField(j), password) for j in range(excel_instance.NormalSkillGroupIdFieldLength())],
         "NormalSkillTimeLineIndex": [convert_int(excel_instance.NormalSkillTimeLineIndexField(j), password) for j in range(excel_instance.NormalSkillTimeLineIndexFieldLength())],
         "SelectExSkillActionSkillSlot": convert_int(excel_instance.SelectExSkillActionSkillSlotField(), password),
@@ -8539,119 +8565,119 @@ def dump_ExcelDB_CharacterSkillListExcel(excel_instance, password: bytes = b"") 
 
 def dump_ExcelDB_CharacterStatExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
-        "StabilityRate": convert_int(excel_instance.StabilityRateField(), password),
-        "StabilityPoint": convert_int(excel_instance.StabilityPointField(), password),
-        "AttackPower1": convert_int(excel_instance.AttackPower1Field(), password),
-        "AttackPower100": convert_int(excel_instance.AttackPower100Field(), password),
-        "MaxHP1": convert_int(excel_instance.MaxHP1Field(), password),
-        "MaxHP100": convert_int(excel_instance.MaxHP100Field(), password),
-        "DefensePower1": convert_int(excel_instance.DefensePower1Field(), password),
-        "DefensePower100": convert_int(excel_instance.DefensePower100Field(), password),
-        "HealPower1": convert_int(excel_instance.HealPower1Field(), password),
-        "HealPower100": convert_int(excel_instance.HealPower100Field(), password),
-        "DodgePoint": convert_int(excel_instance.DodgePointField(), password),
-        "AccuracyPoint": convert_int(excel_instance.AccuracyPointField(), password),
-        "CriticalPoint": convert_int(excel_instance.CriticalPointField(), password),
-        "CriticalResistPoint": convert_int(excel_instance.CriticalResistPointField(), password),
-        "CriticalDamageRate": convert_int(excel_instance.CriticalDamageRateField(), password),
-        "CriticalDamageResistRate": convert_int(excel_instance.CriticalDamageResistRateField(), password),
-        "BlockRate": convert_int(excel_instance.BlockRateField(), password),
-        "HealEffectivenessRate": convert_int(excel_instance.HealEffectivenessRateField(), password),
-        "OppressionPower": convert_int(excel_instance.OppressionPowerField(), password),
-        "OppressionResist": convert_int(excel_instance.OppressionResistField(), password),
-        "DefensePenetration1": convert_int(excel_instance.DefensePenetration1Field(), password),
-        "DefensePenetration100": convert_int(excel_instance.DefensePenetration100Field(), password),
-        "DefensePenetrationResist1": convert_int(excel_instance.DefensePenetrationResist1Field(), password),
-        "DefensePenetrationResist100": convert_int(excel_instance.DefensePenetrationResist100Field(), password),
-        "EnhanceExplosionRate": convert_int(excel_instance.EnhanceExplosionRateField(), password),
-        "EnhancePierceRate": convert_int(excel_instance.EnhancePierceRateField(), password),
-        "EnhanceMysticRate": convert_int(excel_instance.EnhanceMysticRateField(), password),
-        "EnhanceSonicRate": convert_int(excel_instance.EnhanceSonicRateField(), password),
-        "EnhanceChemicalRate": convert_int(excel_instance.EnhanceChemicalRateField(), password),
-        "EnhanceSiegeRate": convert_int(excel_instance.EnhanceSiegeRateField(), password),
-        "EnhanceNormalRate": convert_int(excel_instance.EnhanceNormalRateField(), password),
-        "EnhanceLightArmorRate": convert_int(excel_instance.EnhanceLightArmorRateField(), password),
-        "EnhanceHeavyArmorRate": convert_int(excel_instance.EnhanceHeavyArmorRateField(), password),
-        "EnhanceUnarmedRate": convert_int(excel_instance.EnhanceUnarmedRateField(), password),
-        "EnhanceElasticArmorRate": convert_int(excel_instance.EnhanceElasticArmorRateField(), password),
-        "EnhanceCompositeArmorRate": convert_int(excel_instance.EnhanceCompositeArmorRateField(), password),
-        "EnhanceStructureRate": convert_int(excel_instance.EnhanceStructureRateField(), password),
-        "EnhanceNormalArmorRate": convert_int(excel_instance.EnhanceNormalArmorRateField(), password),
-        "ExtendBuffDuration": convert_int(excel_instance.ExtendBuffDurationField(), password),
-        "ExtendDebuffDuration": convert_int(excel_instance.ExtendDebuffDurationField(), password),
-        "ExtendCrowdControlDuration": convert_int(excel_instance.ExtendCrowdControlDurationField(), password),
-        "AmmoCount": convert_int(excel_instance.AmmoCountField(), password),
-        "AmmoCost": convert_int(excel_instance.AmmoCostField(), password),
-        "IgnoreDelayCount": convert_int(excel_instance.IgnoreDelayCountField(), password),
-        "NormalAttackSpeed": convert_int(excel_instance.NormalAttackSpeedField(), password),
-        "Range": convert_int(excel_instance.RangeField(), password),
-        "InitialRangeRate": convert_int(excel_instance.InitialRangeRateField(), password),
-        "MoveSpeed": convert_int(excel_instance.MoveSpeedField(), password),
-        "SightPoint": convert_int(excel_instance.SightPointField(), password),
-        "ActiveGauge": convert_int(excel_instance.ActiveGaugeField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
+        "StabilityRate": convert_long(excel_instance.StabilityRateField(), password),
+        "StabilityPoint": convert_long(excel_instance.StabilityPointField(), password),
+        "AttackPower1": convert_long(excel_instance.AttackPower1Field(), password),
+        "AttackPower100": convert_long(excel_instance.AttackPower100Field(), password),
+        "MaxHP1": convert_long(excel_instance.MaxHP1Field(), password),
+        "MaxHP100": convert_long(excel_instance.MaxHP100Field(), password),
+        "DefensePower1": convert_long(excel_instance.DefensePower1Field(), password),
+        "DefensePower100": convert_long(excel_instance.DefensePower100Field(), password),
+        "HealPower1": convert_long(excel_instance.HealPower1Field(), password),
+        "HealPower100": convert_long(excel_instance.HealPower100Field(), password),
+        "DodgePoint": convert_long(excel_instance.DodgePointField(), password),
+        "AccuracyPoint": convert_long(excel_instance.AccuracyPointField(), password),
+        "CriticalPoint": convert_long(excel_instance.CriticalPointField(), password),
+        "CriticalResistPoint": convert_long(excel_instance.CriticalResistPointField(), password),
+        "CriticalDamageRate": convert_long(excel_instance.CriticalDamageRateField(), password),
+        "CriticalDamageResistRate": convert_long(excel_instance.CriticalDamageResistRateField(), password),
+        "BlockRate": convert_long(excel_instance.BlockRateField(), password),
+        "HealEffectivenessRate": convert_long(excel_instance.HealEffectivenessRateField(), password),
+        "OppressionPower": convert_long(excel_instance.OppressionPowerField(), password),
+        "OppressionResist": convert_long(excel_instance.OppressionResistField(), password),
+        "DefensePenetration1": convert_long(excel_instance.DefensePenetration1Field(), password),
+        "DefensePenetration100": convert_long(excel_instance.DefensePenetration100Field(), password),
+        "DefensePenetrationResist1": convert_long(excel_instance.DefensePenetrationResist1Field(), password),
+        "DefensePenetrationResist100": convert_long(excel_instance.DefensePenetrationResist100Field(), password),
+        "EnhanceExplosionRate": convert_long(excel_instance.EnhanceExplosionRateField(), password),
+        "EnhancePierceRate": convert_long(excel_instance.EnhancePierceRateField(), password),
+        "EnhanceMysticRate": convert_long(excel_instance.EnhanceMysticRateField(), password),
+        "EnhanceSonicRate": convert_long(excel_instance.EnhanceSonicRateField(), password),
+        "EnhanceChemicalRate": convert_long(excel_instance.EnhanceChemicalRateField(), password),
+        "EnhanceSiegeRate": convert_long(excel_instance.EnhanceSiegeRateField(), password),
+        "EnhanceNormalRate": convert_long(excel_instance.EnhanceNormalRateField(), password),
+        "EnhanceLightArmorRate": convert_long(excel_instance.EnhanceLightArmorRateField(), password),
+        "EnhanceHeavyArmorRate": convert_long(excel_instance.EnhanceHeavyArmorRateField(), password),
+        "EnhanceUnarmedRate": convert_long(excel_instance.EnhanceUnarmedRateField(), password),
+        "EnhanceElasticArmorRate": convert_long(excel_instance.EnhanceElasticArmorRateField(), password),
+        "EnhanceCompositeArmorRate": convert_long(excel_instance.EnhanceCompositeArmorRateField(), password),
+        "EnhanceStructureRate": convert_long(excel_instance.EnhanceStructureRateField(), password),
+        "EnhanceNormalArmorRate": convert_long(excel_instance.EnhanceNormalArmorRateField(), password),
+        "ExtendBuffDuration": convert_long(excel_instance.ExtendBuffDurationField(), password),
+        "ExtendDebuffDuration": convert_long(excel_instance.ExtendDebuffDurationField(), password),
+        "ExtendCrowdControlDuration": convert_long(excel_instance.ExtendCrowdControlDurationField(), password),
+        "AmmoCount": convert_long(excel_instance.AmmoCountField(), password),
+        "AmmoCost": convert_long(excel_instance.AmmoCostField(), password),
+        "IgnoreDelayCount": convert_long(excel_instance.IgnoreDelayCountField(), password),
+        "NormalAttackSpeed": convert_long(excel_instance.NormalAttackSpeedField(), password),
+        "Range": convert_long(excel_instance.RangeField(), password),
+        "InitialRangeRate": convert_long(excel_instance.InitialRangeRateField(), password),
+        "MoveSpeed": convert_long(excel_instance.MoveSpeedField(), password),
+        "SightPoint": convert_long(excel_instance.SightPointField(), password),
+        "ActiveGauge": convert_long(excel_instance.ActiveGaugeField(), password),
         "GroggyGauge": convert_int(excel_instance.GroggyGaugeField(), password),
         "GroggyTime": convert_int(excel_instance.GroggyTimeField(), password),
-        "StrategyMobility": convert_int(excel_instance.StrategyMobilityField(), password),
-        "ActionCount": convert_int(excel_instance.ActionCountField(), password),
-        "StrategySightRange": convert_int(excel_instance.StrategySightRangeField(), password),
-        "DamageRatio": convert_int(excel_instance.DamageRatioField(), password),
-        "DamagedRatio": convert_int(excel_instance.DamagedRatioField(), password),
-        "DamageRatio2Increase": convert_int(excel_instance.DamageRatio2IncreaseField(), password),
-        "DamageRatio2Decrease": convert_int(excel_instance.DamageRatio2DecreaseField(), password),
-        "DamagedRatio2Increase": convert_int(excel_instance.DamagedRatio2IncreaseField(), password),
-        "DamagedRatio2Decrease": convert_int(excel_instance.DamagedRatio2DecreaseField(), password),
-        "ExDamagedRatioIncrease": convert_int(excel_instance.ExDamagedRatioIncreaseField(), password),
-        "ExDamagedRatioDecrease": convert_int(excel_instance.ExDamagedRatioDecreaseField(), password),
-        "EnhanceExDamageRate": convert_int(excel_instance.EnhanceExDamageRateField(), password),
-        "ReduceExDamagedRate": convert_int(excel_instance.ReduceExDamagedRateField(), password),
-        "EnhanceBasicsDamageRate": convert_int(excel_instance.EnhanceBasicsDamageRateField(), password),
-        "ReduceBasicsDamagedRate": convert_int(excel_instance.ReduceBasicsDamagedRateField(), password),
-        "EnhanceWeakDamageRate": convert_int(excel_instance.EnhanceWeakDamageRateField(), password),
-        "ReduceWeakDamagedRate": convert_int(excel_instance.ReduceWeakDamagedRateField(), password),
-        "EnhanceResistDamageRate": convert_int(excel_instance.EnhanceResistDamageRateField(), password),
-        "ReduceResistDamagedRate": convert_int(excel_instance.ReduceResistDamagedRateField(), password),
-        "WeakDamagedRatio": convert_int(excel_instance.WeakDamagedRatioField(), password),
-        "EffectiveDamagedRatio": convert_int(excel_instance.EffectiveDamagedRatioField(), password),
-        "NormalDamagedRatio": convert_int(excel_instance.NormalDamagedRatioField(), password),
-        "ResistDamagedRatio": convert_int(excel_instance.ResistDamagedRatioField(), password),
-        "AddDamageRatioSynergyBulletType": convert_int(excel_instance.AddDamageRatioSynergyBulletTypeField(), password),
-        "AddSummonedObstacleDamagedRatio": convert_int(excel_instance.AddSummonedObstacleDamagedRatioField(), password),
-        "DamagedRatioObstacle": convert_int(excel_instance.DamagedRatioObstacleField(), password),
-        "HealRate": convert_int(excel_instance.HealRateField(), password),
-        "HealLightArmorRate": convert_int(excel_instance.HealLightArmorRateField(), password),
-        "HealHeavyArmorRate": convert_int(excel_instance.HealHeavyArmorRateField(), password),
-        "HealUnarmedRate": convert_int(excel_instance.HealUnarmedRateField(), password),
-        "HealElasticArmorRate": convert_int(excel_instance.HealElasticArmorRateField(), password),
-        "HealNormalArmorRate": convert_int(excel_instance.HealNormalArmorRateField(), password),
-        "HealedExplosionRate": convert_int(excel_instance.HealedExplosionRateField(), password),
-        "HealedPierceRate": convert_int(excel_instance.HealedPierceRateField(), password),
-        "HealedMysticRate": convert_int(excel_instance.HealedMysticRateField(), password),
-        "HealedSonicRate": convert_int(excel_instance.HealedSonicRateField(), password),
-        "HealedNormalRate": convert_int(excel_instance.HealedNormalRateField(), password),
-        "AddStreetTerrainFactor": convert_int(excel_instance.AddStreetTerrainFactorField(), password),
-        "AddOutdoorTerrainFactor": convert_int(excel_instance.AddOutdoorTerrainFactorField(), password),
-        "AddIndoorTerrainFactor": convert_int(excel_instance.AddIndoorTerrainFactorField(), password),
+        "StrategyMobility": convert_long(excel_instance.StrategyMobilityField(), password),
+        "ActionCount": convert_long(excel_instance.ActionCountField(), password),
+        "StrategySightRange": convert_long(excel_instance.StrategySightRangeField(), password),
+        "DamageRatio": convert_long(excel_instance.DamageRatioField(), password),
+        "DamagedRatio": convert_long(excel_instance.DamagedRatioField(), password),
+        "DamageRatio2Increase": convert_long(excel_instance.DamageRatio2IncreaseField(), password),
+        "DamageRatio2Decrease": convert_long(excel_instance.DamageRatio2DecreaseField(), password),
+        "DamagedRatio2Increase": convert_long(excel_instance.DamagedRatio2IncreaseField(), password),
+        "DamagedRatio2Decrease": convert_long(excel_instance.DamagedRatio2DecreaseField(), password),
+        "ExDamagedRatioIncrease": convert_long(excel_instance.ExDamagedRatioIncreaseField(), password),
+        "ExDamagedRatioDecrease": convert_long(excel_instance.ExDamagedRatioDecreaseField(), password),
+        "EnhanceExDamageRate": convert_long(excel_instance.EnhanceExDamageRateField(), password),
+        "ReduceExDamagedRate": convert_long(excel_instance.ReduceExDamagedRateField(), password),
+        "EnhanceBasicsDamageRate": convert_long(excel_instance.EnhanceBasicsDamageRateField(), password),
+        "ReduceBasicsDamagedRate": convert_long(excel_instance.ReduceBasicsDamagedRateField(), password),
+        "EnhanceWeakDamageRate": convert_long(excel_instance.EnhanceWeakDamageRateField(), password),
+        "ReduceWeakDamagedRate": convert_long(excel_instance.ReduceWeakDamagedRateField(), password),
+        "EnhanceResistDamageRate": convert_long(excel_instance.EnhanceResistDamageRateField(), password),
+        "ReduceResistDamagedRate": convert_long(excel_instance.ReduceResistDamagedRateField(), password),
+        "WeakDamagedRatio": convert_long(excel_instance.WeakDamagedRatioField(), password),
+        "EffectiveDamagedRatio": convert_long(excel_instance.EffectiveDamagedRatioField(), password),
+        "NormalDamagedRatio": convert_long(excel_instance.NormalDamagedRatioField(), password),
+        "ResistDamagedRatio": convert_long(excel_instance.ResistDamagedRatioField(), password),
+        "AddDamageRatioSynergyBulletType": convert_long(excel_instance.AddDamageRatioSynergyBulletTypeField(), password),
+        "AddSummonedObstacleDamagedRatio": convert_long(excel_instance.AddSummonedObstacleDamagedRatioField(), password),
+        "DamagedRatioObstacle": convert_long(excel_instance.DamagedRatioObstacleField(), password),
+        "HealRate": convert_long(excel_instance.HealRateField(), password),
+        "HealLightArmorRate": convert_long(excel_instance.HealLightArmorRateField(), password),
+        "HealHeavyArmorRate": convert_long(excel_instance.HealHeavyArmorRateField(), password),
+        "HealUnarmedRate": convert_long(excel_instance.HealUnarmedRateField(), password),
+        "HealElasticArmorRate": convert_long(excel_instance.HealElasticArmorRateField(), password),
+        "HealNormalArmorRate": convert_long(excel_instance.HealNormalArmorRateField(), password),
+        "HealedExplosionRate": convert_long(excel_instance.HealedExplosionRateField(), password),
+        "HealedPierceRate": convert_long(excel_instance.HealedPierceRateField(), password),
+        "HealedMysticRate": convert_long(excel_instance.HealedMysticRateField(), password),
+        "HealedSonicRate": convert_long(excel_instance.HealedSonicRateField(), password),
+        "HealedNormalRate": convert_long(excel_instance.HealedNormalRateField(), password),
+        "AddStreetTerrainFactor": convert_long(excel_instance.AddStreetTerrainFactorField(), password),
+        "AddOutdoorTerrainFactor": convert_long(excel_instance.AddOutdoorTerrainFactorField(), password),
+        "AddIndoorTerrainFactor": convert_long(excel_instance.AddIndoorTerrainFactorField(), password),
         "StreetBattleAdaptation": TerrainAdaptationStat(convert_int(excel_instance.StreetBattleAdaptationField(), password)).name,
         "OutdoorBattleAdaptation": TerrainAdaptationStat(convert_int(excel_instance.OutdoorBattleAdaptationField(), password)).name,
         "IndoorBattleAdaptation": TerrainAdaptationStat(convert_int(excel_instance.IndoorBattleAdaptationField(), password)).name,
-        "RegenCost": convert_int(excel_instance.RegenCostField(), password),
+        "RegenCost": convert_long(excel_instance.RegenCostField(), password),
     }
 
 def dump_ExcelDB_CharacterStatLimitExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "TacticEntityType": TacticEntityType(convert_int(excel_instance.TacticEntityTypeField(), password)).name,
         "StatType": StatType(convert_int(excel_instance.StatTypeField(), password)).name,
-        "StatMinValue": convert_int(excel_instance.StatMinValueField(), password),
-        "StatMaxValue": convert_int(excel_instance.StatMaxValueField(), password),
-        "StatRatioMinValue": convert_int(excel_instance.StatRatioMinValueField(), password),
-        "StatRatioMaxValue": convert_int(excel_instance.StatRatioMaxValueField(), password),
+        "StatMinValue": convert_long(excel_instance.StatMinValueField(), password),
+        "StatMaxValue": convert_long(excel_instance.StatMaxValueField(), password),
+        "StatRatioMinValue": convert_long(excel_instance.StatRatioMinValueField(), password),
+        "StatRatioMaxValue": convert_long(excel_instance.StatRatioMaxValueField(), password),
     }
 
 def dump_ExcelDB_CharacterStatsDetailExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "DetailShowStats": [StatType(convert_int(excel_instance.DetailShowStatsField(j), password)).name for j in range(excel_instance.DetailShowStatsFieldLength())],
         "IsStatsPercent": [bool(excel_instance.IsStatsPercentField(j)) for j in range(excel_instance.IsStatsPercentFieldLength())],
     }
@@ -8666,12 +8692,12 @@ def dump_ExcelDB_CharacterStatsTransExcel(excel_instance, password: bytes = b"")
 
 def dump_ExcelDB_CharacterTranscendenceExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
         "MaxFavorLevel": [convert_int(excel_instance.MaxFavorLevelField(j), password) for j in range(excel_instance.MaxFavorLevelFieldLength())],
-        "StatBonusRateAttack": [convert_int(excel_instance.StatBonusRateAttackField(j), password) for j in range(excel_instance.StatBonusRateAttackFieldLength())],
-        "StatBonusRateHP": [convert_int(excel_instance.StatBonusRateHPField(j), password) for j in range(excel_instance.StatBonusRateHPFieldLength())],
-        "StatBonusRateHeal": [convert_int(excel_instance.StatBonusRateHealField(j), password) for j in range(excel_instance.StatBonusRateHealFieldLength())],
-        "RecipeId": [convert_int(excel_instance.RecipeIdField(j), password) for j in range(excel_instance.RecipeIdFieldLength())],
+        "StatBonusRateAttack": [convert_long(excel_instance.StatBonusRateAttackField(j), password) for j in range(excel_instance.StatBonusRateAttackFieldLength())],
+        "StatBonusRateHP": [convert_long(excel_instance.StatBonusRateHPField(j), password) for j in range(excel_instance.StatBonusRateHPFieldLength())],
+        "StatBonusRateHeal": [convert_long(excel_instance.StatBonusRateHealField(j), password) for j in range(excel_instance.StatBonusRateHealFieldLength())],
+        "RecipeId": [convert_long(excel_instance.RecipeIdField(j), password) for j in range(excel_instance.RecipeIdFieldLength())],
         "SkillSlotA": [convert_string(excel_instance.SkillSlotAField(j), password) for j in range(excel_instance.SkillSlotAFieldLength())],
         "SkillSlotB": [convert_string(excel_instance.SkillSlotBField(j), password) for j in range(excel_instance.SkillSlotBFieldLength())],
         "SkillSlotC": [convert_string(excel_instance.SkillSlotCField(j), password) for j in range(excel_instance.SkillSlotCFieldLength())],
@@ -8680,34 +8706,34 @@ def dump_ExcelDB_CharacterTranscendenceExcel(excel_instance, password: bytes = b
 
 def dump_ExcelDB_CharacterVictoryInteractionExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "InteractionId": convert_int(excel_instance.InteractionIdField(), password),
+        "InteractionId": convert_long(excel_instance.InteractionIdField(), password),
         "OverrideIfEchelonExtension": bool(excel_instance.OverrideIfEchelonExtensionField()),
-        "CostumeId01": convert_int(excel_instance.CostumeId01Field(), password),
+        "CostumeId01": convert_long(excel_instance.CostumeId01Field(), password),
         "PositionIndex01": convert_int(excel_instance.PositionIndex01Field(), password),
         "VictoryStartAnimationPath01": convert_string(excel_instance.VictoryStartAnimationPath01Field(), password),
         "VictoryEndAnimationPath01": convert_string(excel_instance.VictoryEndAnimationPath01Field(), password),
         "VoiceEvent01": VoiceEvent(convert_int(excel_instance.VoiceEvent01Field(), password)).name,
-        "CostumeId02": convert_int(excel_instance.CostumeId02Field(), password),
+        "CostumeId02": convert_long(excel_instance.CostumeId02Field(), password),
         "PositionIndex02": convert_int(excel_instance.PositionIndex02Field(), password),
         "VictoryStartAnimationPath02": convert_string(excel_instance.VictoryStartAnimationPath02Field(), password),
         "VictoryEndAnimationPath02": convert_string(excel_instance.VictoryEndAnimationPath02Field(), password),
         "VoiceEvent02": VoiceEvent(convert_int(excel_instance.VoiceEvent02Field(), password)).name,
-        "CostumeId03": convert_int(excel_instance.CostumeId03Field(), password),
+        "CostumeId03": convert_long(excel_instance.CostumeId03Field(), password),
         "PositionIndex03": convert_int(excel_instance.PositionIndex03Field(), password),
         "VictoryStartAnimationPath03": convert_string(excel_instance.VictoryStartAnimationPath03Field(), password),
         "VictoryEndAnimationPath03": convert_string(excel_instance.VictoryEndAnimationPath03Field(), password),
         "VoiceEvent03": VoiceEvent(convert_int(excel_instance.VoiceEvent03Field(), password)).name,
-        "CostumeId04": convert_int(excel_instance.CostumeId04Field(), password),
+        "CostumeId04": convert_long(excel_instance.CostumeId04Field(), password),
         "PositionIndex04": convert_int(excel_instance.PositionIndex04Field(), password),
         "VictoryStartAnimationPath04": convert_string(excel_instance.VictoryStartAnimationPath04Field(), password),
         "VictoryEndAnimationPath04": convert_string(excel_instance.VictoryEndAnimationPath04Field(), password),
         "VoiceEvent04": VoiceEvent(convert_int(excel_instance.VoiceEvent04Field(), password)).name,
-        "CostumeId05": convert_int(excel_instance.CostumeId05Field(), password),
+        "CostumeId05": convert_long(excel_instance.CostumeId05Field(), password),
         "PositionIndex05": convert_int(excel_instance.PositionIndex05Field(), password),
         "VictoryStartAnimationPath05": convert_string(excel_instance.VictoryStartAnimationPath05Field(), password),
         "VictoryEndAnimationPath05": convert_string(excel_instance.VictoryEndAnimationPath05Field(), password),
         "VoiceEvent05": VoiceEvent(convert_int(excel_instance.VoiceEvent05Field(), password)).name,
-        "CostumeId06": convert_int(excel_instance.CostumeId06Field(), password),
+        "CostumeId06": convert_long(excel_instance.CostumeId06Field(), password),
         "PositionIndex06": convert_int(excel_instance.PositionIndex06Field(), password),
         "VictoryStartAnimationPath06": convert_string(excel_instance.VictoryStartAnimationPath06Field(), password),
         "VictoryEndAnimationPath06": convert_string(excel_instance.VictoryEndAnimationPath06Field(), password),
@@ -8716,15 +8742,15 @@ def dump_ExcelDB_CharacterVictoryInteractionExcel(excel_instance, password: byte
 
 def dump_ExcelDB_CharacterVoiceExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "CharacterVoiceUniqueId": convert_int(excel_instance.CharacterVoiceUniqueIdField(), password),
-        "CharacterVoiceGroupId": convert_int(excel_instance.CharacterVoiceGroupIdField(), password),
+        "CharacterVoiceUniqueId": convert_long(excel_instance.CharacterVoiceUniqueIdField(), password),
+        "CharacterVoiceGroupId": convert_long(excel_instance.CharacterVoiceGroupIdField(), password),
         "VoiceHash": convert_uint(excel_instance.VoiceHashField(), password),
         "OnlyOne": bool(excel_instance.OnlyOneField()),
         "Priority": convert_int(excel_instance.PriorityField(), password),
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
         "CollectionVisible": bool(excel_instance.CollectionVisibleField()),
         "CVCollectionType": CVCollectionType(convert_int(excel_instance.CVCollectionTypeField(), password)).name,
-        "UnlockFavorRank": convert_int(excel_instance.UnlockFavorRankField(), password),
+        "UnlockFavorRank": convert_long(excel_instance.UnlockFavorRankField(), password),
         "LocalizeCVGroup": convert_string(excel_instance.LocalizeCVGroupField(), password),
         "Nation": [Nation(convert_int(excel_instance.NationField(j), password)).name for j in range(excel_instance.NationFieldLength())],
         "Volume": [convert_float(excel_instance.VolumeField(j), password) for j in range(excel_instance.VolumeFieldLength())],
@@ -8735,8 +8761,8 @@ def dump_ExcelDB_CharacterVoiceExcel(excel_instance, password: bytes = b"") -> d
 def dump_ExcelDB_CharacterVoiceSubtitleExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "LocalizeCVGroup": convert_string(excel_instance.LocalizeCVGroupField(), password),
-        "CharacterVoiceGroupId": convert_int(excel_instance.CharacterVoiceGroupIdField(), password),
-        "Duration": convert_int(excel_instance.DurationField(), password),
+        "CharacterVoiceGroupId": convert_long(excel_instance.CharacterVoiceGroupIdField(), password),
+        "Duration": convert_long(excel_instance.DurationField(), password),
         "Separate": bool(excel_instance.SeparateField()),
         "LocalizeKR": convert_string(excel_instance.LocalizeKRField(), password),
         "LocalizeJP": convert_string(excel_instance.LocalizeJPField(), password),
@@ -8744,22 +8770,22 @@ def dump_ExcelDB_CharacterVoiceSubtitleExcel(excel_instance, password: bytes = b
 
 def dump_ExcelDB_CharacterWeaponExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "ImagePath": convert_string(excel_instance.ImagePathField(), password),
-        "SetRecipe": convert_int(excel_instance.SetRecipeField(), password),
+        "SetRecipe": convert_long(excel_instance.SetRecipeField(), password),
         "StatLevelUpType": StatLevelUpType(convert_int(excel_instance.StatLevelUpTypeField(), password)).name,
-        "AttackPower": convert_int(excel_instance.AttackPowerField(), password),
-        "AttackPower100": convert_int(excel_instance.AttackPower100Field(), password),
-        "MaxHP": convert_int(excel_instance.MaxHPField(), password),
-        "MaxHP100": convert_int(excel_instance.MaxHP100Field(), password),
-        "HealPower": convert_int(excel_instance.HealPowerField(), password),
-        "HealPower100": convert_int(excel_instance.HealPower100Field(), password),
+        "AttackPower": convert_long(excel_instance.AttackPowerField(), password),
+        "AttackPower100": convert_long(excel_instance.AttackPower100Field(), password),
+        "MaxHP": convert_long(excel_instance.MaxHPField(), password),
+        "MaxHP100": convert_long(excel_instance.MaxHP100Field(), password),
+        "HealPower": convert_long(excel_instance.HealPowerField(), password),
+        "HealPower100": convert_long(excel_instance.HealPower100Field(), password),
         "Unlock": [bool(excel_instance.UnlockField(j)) for j in range(excel_instance.UnlockFieldLength())],
-        "RecipeId": [convert_int(excel_instance.RecipeIdField(j), password) for j in range(excel_instance.RecipeIdFieldLength())],
+        "RecipeId": [convert_long(excel_instance.RecipeIdField(j), password) for j in range(excel_instance.RecipeIdFieldLength())],
         "MaxLevel": [convert_int(excel_instance.MaxLevelField(j), password) for j in range(excel_instance.MaxLevelFieldLength())],
         "LearnSkillSlot": [convert_string(excel_instance.LearnSkillSlotField(j), password) for j in range(excel_instance.LearnSkillSlotFieldLength())],
         "StatType": [EquipmentOptionType(convert_int(excel_instance.StatTypeField(j), password)).name for j in range(excel_instance.StatTypeFieldLength())],
-        "StatValue": [convert_int(excel_instance.StatValueField(j), password) for j in range(excel_instance.StatValueFieldLength())],
+        "StatValue": [convert_long(excel_instance.StatValueField(j), password) for j in range(excel_instance.StatValueFieldLength())],
     }
 
 def dump_ExcelDB_CharacterWeaponExpBonusExcel(excel_instance, password: bytes = b"") -> dict:
@@ -8774,13 +8800,13 @@ def dump_ExcelDB_CharacterWeaponExpBonusExcel(excel_instance, password: bytes = 
 def dump_ExcelDB_CharacterWeaponLevelExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "Level": convert_int(excel_instance.LevelField(), password),
-        "Exp": convert_int(excel_instance.ExpField(), password),
-        "TotalExp": convert_int(excel_instance.TotalExpField(), password),
+        "Exp": convert_long(excel_instance.ExpField(), password),
+        "TotalExp": convert_long(excel_instance.TotalExpField(), password),
     }
 
 def dump_ExcelDB_CheatCodeListExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "CheatCode": [convert_string(excel_instance.CheatCodeField(j), password) for j in range(excel_instance.CheatCodeFieldLength())],
         "InputTitle": [convert_string(excel_instance.InputTitleField(j), password) for j in range(excel_instance.InputTitleFieldLength())],
         "Desc": convert_string(excel_instance.DescField(), password),
@@ -8788,7 +8814,7 @@ def dump_ExcelDB_CheatCodeListExcel(excel_instance, password: bytes = b"") -> di
 
 def dump_ExcelDB_ClanChattingEmojiExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "TabGroupId": convert_int(excel_instance.TabGroupIdField(), password),
         "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
         "ImagePathKr": convert_string(excel_instance.ImagePathKrField(), password),
@@ -8800,13 +8826,13 @@ def dump_ExcelDB_ClanRewardExcel(excel_instance, password: bytes = b"") -> dict:
         "ClanRewardType": ClanRewardType(convert_int(excel_instance.ClanRewardTypeField(), password)).name,
         "EchelonType": EchelonType(convert_int(excel_instance.EchelonTypeField(), password)).name,
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardParcelId": convert_int(excel_instance.RewardParcelIdField(), password),
-        "RewardParcelAmount": convert_int(excel_instance.RewardParcelAmountField(), password),
+        "RewardParcelId": convert_long(excel_instance.RewardParcelIdField(), password),
+        "RewardParcelAmount": convert_long(excel_instance.RewardParcelAmountField(), password),
     }
 
 def dump_ExcelDB_CombatEmojiExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "EmojiEvent": EmojiEvent(convert_int(excel_instance.EmojiEventField(), password)).name,
         "OrderOfPriority": convert_int(excel_instance.OrderOfPriorityField(), password),
         "EmojiDuration": bool(excel_instance.EmojiDurationField()),
@@ -8818,15 +8844,15 @@ def dump_ExcelDB_CombatEmojiExcel(excel_instance, password: bytes = b"") -> dict
 
 def dump_ExcelDB_ConquestCalculateExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "CalculateConditionParcelType": ParcelType(convert_int(excel_instance.CalculateConditionParcelTypeField(), password)).name,
-        "CalculateConditionParcelUniqueId": convert_int(excel_instance.CalculateConditionParcelUniqueIdField(), password),
-        "CalculateConditionParcelAmount": convert_int(excel_instance.CalculateConditionParcelAmountField(), password),
+        "CalculateConditionParcelUniqueId": convert_long(excel_instance.CalculateConditionParcelUniqueIdField(), password),
+        "CalculateConditionParcelAmount": convert_long(excel_instance.CalculateConditionParcelAmountField(), password),
     }
 
 def dump_ExcelDB_ConquestCameraSettingExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "ConquestMapBoundaryOffsetLeft": convert_float(excel_instance.ConquestMapBoundaryOffsetLeftField(), password),
         "ConquestMapBoundaryOffsetRight": convert_float(excel_instance.ConquestMapBoundaryOffsetRightField(), password),
         "ConquestMapBoundaryOffsetTop": convert_float(excel_instance.ConquestMapBoundaryOffsetTopField(), password),
@@ -8841,8 +8867,8 @@ def dump_ExcelDB_ConquestCameraSettingExcel(excel_instance, password: bytes = b"
 
 def dump_ExcelDB_ConquestErosionExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "Id": convert_int(excel_instance.IdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "ErosionType": ConquestErosionType(convert_int(excel_instance.ErosionTypeField(), password)).name,
         "Phase": convert_int(excel_instance.PhaseField(), password),
         "PhaseAlarm": bool(excel_instance.PhaseAlarmField()),
@@ -8852,24 +8878,24 @@ def dump_ExcelDB_ConquestErosionExcel(excel_instance, password: bytes = b"") -> 
         "PhaseBeforeExposeConditionType": [ConquestConditionType(convert_int(excel_instance.PhaseBeforeExposeConditionTypeField(j), password)).name for j in range(excel_instance.PhaseBeforeExposeConditionTypeFieldLength())],
         "PhaseBeforeExposeConditionParameter": [convert_string(excel_instance.PhaseBeforeExposeConditionParameterField(j), password) for j in range(excel_instance.PhaseBeforeExposeConditionParameterFieldLength())],
         "ErosionBattleConditionParcelType": ParcelType(convert_int(excel_instance.ErosionBattleConditionParcelTypeField(), password)).name,
-        "ErosionBattleConditionParcelUniqueId": convert_int(excel_instance.ErosionBattleConditionParcelUniqueIdField(), password),
-        "ErosionBattleConditionParcelAmount": convert_int(excel_instance.ErosionBattleConditionParcelAmountField(), password),
-        "ConquestRewardId": convert_int(excel_instance.ConquestRewardIdField(), password),
+        "ErosionBattleConditionParcelUniqueId": convert_long(excel_instance.ErosionBattleConditionParcelUniqueIdField(), password),
+        "ErosionBattleConditionParcelAmount": convert_long(excel_instance.ErosionBattleConditionParcelAmountField(), password),
+        "ConquestRewardId": convert_long(excel_instance.ConquestRewardIdField(), password),
     }
 
 def dump_ExcelDB_ConquestErosionUnitExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "TilePrefabId": convert_int(excel_instance.TilePrefabIdField(), password),
-        "MassErosionUnitId": convert_int(excel_instance.MassErosionUnitIdField(), password),
+        "TilePrefabId": convert_long(excel_instance.TilePrefabIdField(), password),
+        "MassErosionUnitId": convert_long(excel_instance.MassErosionUnitIdField(), password),
         "MassErosionUnitRotationY": convert_float(excel_instance.MassErosionUnitRotationYField(), password),
-        "IndividualErosionUnitId": convert_int(excel_instance.IndividualErosionUnitIdField(), password),
+        "IndividualErosionUnitId": convert_long(excel_instance.IndividualErosionUnitIdField(), password),
         "IndividualErosionUnitRotationY": convert_float(excel_instance.IndividualErosionUnitRotationYField(), password),
     }
 
 def dump_ExcelDB_ConquestEventExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "MainStoryEventContentId": convert_int(excel_instance.MainStoryEventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "MainStoryEventContentId": convert_long(excel_instance.MainStoryEventContentIdField(), password),
         "ConquestEventType": ConquestEventType(convert_int(excel_instance.ConquestEventTypeField(), password)).name,
         "UseErosion": bool(excel_instance.UseErosionField()),
         "UseUnexpectedEvent": bool(excel_instance.UseUnexpectedEventField()),
@@ -8877,7 +8903,7 @@ def dump_ExcelDB_ConquestEventExcel(excel_instance, password: bytes = b"") -> di
         "UseConquestObject": bool(excel_instance.UseConquestObjectField()),
         "EvnetMapGoalLocalize": convert_string(excel_instance.EvnetMapGoalLocalizeField(), password),
         "EvnetMapNameLocalize": convert_string(excel_instance.EvnetMapNameLocalizeField(), password),
-        "MapEnterScenarioGroupId": convert_int(excel_instance.MapEnterScenarioGroupIdField(), password),
+        "MapEnterScenarioGroupId": convert_long(excel_instance.MapEnterScenarioGroupIdField(), password),
         "EvnetScenarioBG": convert_string(excel_instance.EvnetScenarioBGField(), password),
         "ManageUnitChange": convert_int(excel_instance.ManageUnitChangeField(), password),
         "AssistCount": convert_int(excel_instance.AssistCountField(), password),
@@ -8893,27 +8919,27 @@ def dump_ExcelDB_ConquestEventExcel(excel_instance, password: bytes = b"") -> di
         "LocalizeManage": convert_string(excel_instance.LocalizeManageField(), password),
         "LocalizeUpgrade": convert_string(excel_instance.LocalizeUpgradeField(), password),
         "LocalizeTreasureBox": convert_string(excel_instance.LocalizeTreasureBoxField(), password),
-        "IndividualErosionDailyCount": convert_int(excel_instance.IndividualErosionDailyCountField(), password),
+        "IndividualErosionDailyCount": convert_long(excel_instance.IndividualErosionDailyCountField(), password),
     }
 
 def dump_ExcelDB_ConquestGroupBonusExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "ConquestBonusId": convert_int(excel_instance.ConquestBonusIdField(), password),
+        "ConquestBonusId": convert_long(excel_instance.ConquestBonusIdField(), password),
         "School": [School(convert_int(excel_instance.SchoolField(j), password)).name for j in range(excel_instance.SchoolFieldLength())],
         "RecommandLocalizeEtcId": convert_uint(excel_instance.RecommandLocalizeEtcIdField(), password),
         "BonusParcelType": [ParcelType(convert_int(excel_instance.BonusParcelTypeField(j), password)).name for j in range(excel_instance.BonusParcelTypeFieldLength())],
-        "BonusId": [convert_int(excel_instance.BonusIdField(j), password) for j in range(excel_instance.BonusIdFieldLength())],
+        "BonusId": [convert_long(excel_instance.BonusIdField(j), password) for j in range(excel_instance.BonusIdFieldLength())],
         "BonusCharacterCount1": [convert_int(excel_instance.BonusCharacterCount1Field(j), password) for j in range(excel_instance.BonusCharacterCount1FieldLength())],
-        "BonusPercentage1": [convert_int(excel_instance.BonusPercentage1Field(j), password) for j in range(excel_instance.BonusPercentage1FieldLength())],
+        "BonusPercentage1": [convert_long(excel_instance.BonusPercentage1Field(j), password) for j in range(excel_instance.BonusPercentage1FieldLength())],
         "BonusCharacterCount2": [convert_int(excel_instance.BonusCharacterCount2Field(j), password) for j in range(excel_instance.BonusCharacterCount2FieldLength())],
-        "BonusPercentage2": [convert_int(excel_instance.BonusPercentage2Field(j), password) for j in range(excel_instance.BonusPercentage2FieldLength())],
+        "BonusPercentage2": [convert_long(excel_instance.BonusPercentage2Field(j), password) for j in range(excel_instance.BonusPercentage2FieldLength())],
         "BonusCharacterCount3": [convert_int(excel_instance.BonusCharacterCount3Field(j), password) for j in range(excel_instance.BonusCharacterCount3FieldLength())],
-        "BonusPercentage3": [convert_int(excel_instance.BonusPercentage3Field(j), password) for j in range(excel_instance.BonusPercentage3FieldLength())],
+        "BonusPercentage3": [convert_long(excel_instance.BonusPercentage3Field(j), password) for j in range(excel_instance.BonusPercentage3FieldLength())],
     }
 
 def dump_ExcelDB_ConquestGroupBuffExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "ConquestBuffId": convert_int(excel_instance.ConquestBuffIdField(), password),
+        "ConquestBuffId": convert_long(excel_instance.ConquestBuffIdField(), password),
         "School": [School(convert_int(excel_instance.SchoolField(j), password)).name for j in range(excel_instance.SchoolFieldLength())],
         "RecommandLocalizeEtcId": convert_uint(excel_instance.RecommandLocalizeEtcIdField(), password),
         "SkillGroupId": convert_string(excel_instance.SkillGroupIdField(), password),
@@ -8921,31 +8947,31 @@ def dump_ExcelDB_ConquestGroupBuffExcel(excel_instance, password: bytes = b"") -
 
 def dump_ExcelDB_ConquestMapExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "DevName": convert_string(excel_instance.DevNameField(), password),
         "MapDifficulty": StageDifficulty(convert_int(excel_instance.MapDifficultyField(), password)).name,
         "StepIndex": convert_int(excel_instance.StepIndexField(), password),
         "ConquestMap": convert_string(excel_instance.ConquestMapField(), password),
-        "StepEnterScenarioGroupId": convert_int(excel_instance.StepEnterScenarioGroupIdField(), password),
+        "StepEnterScenarioGroupId": convert_long(excel_instance.StepEnterScenarioGroupIdField(), password),
         "StepOpenConditionType": [ConquestConditionType(convert_int(excel_instance.StepOpenConditionTypeField(j), password)).name for j in range(excel_instance.StepOpenConditionTypeFieldLength())],
         "StepOpenConditionParameter": [convert_string(excel_instance.StepOpenConditionParameterField(j), password) for j in range(excel_instance.StepOpenConditionParameterFieldLength())],
         "MapGoalLocalize": convert_string(excel_instance.MapGoalLocalizeField(), password),
         "StepGoalLocalize": convert_string(excel_instance.StepGoalLocalizeField(), password),
         "StepNameLocalize": convert_string(excel_instance.StepNameLocalizeField(), password),
         "ConquestMapBG": convert_string(excel_instance.ConquestMapBGField(), password),
-        "CameraSettingId": convert_int(excel_instance.CameraSettingIdField(), password),
+        "CameraSettingId": convert_long(excel_instance.CameraSettingIdField(), password),
     }
 
 def dump_ExcelDB_ConquestObjectExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "ConquestObjectType": ConquestObjectType(convert_int(excel_instance.ConquestObjectTypeField(), password)).name,
         "Key": convert_uint(excel_instance.KeyField(), password),
         "Name": convert_string(excel_instance.NameField(), password),
         "PrefabName": convert_string(excel_instance.PrefabNameField(), password),
         "ConquestRewardParcelType": ParcelType(convert_int(excel_instance.ConquestRewardParcelTypeField(), password)).name,
-        "ConquestRewardID": convert_int(excel_instance.ConquestRewardIDField(), password),
+        "ConquestRewardID": convert_long(excel_instance.ConquestRewardIDField(), password),
         "ConquestRewardAmount": convert_int(excel_instance.ConquestRewardAmountField(), password),
         "Disposable": bool(excel_instance.DisposableField()),
         "StepIndex": convert_int(excel_instance.StepIndexField(), password),
@@ -8954,8 +8980,8 @@ def dump_ExcelDB_ConquestObjectExcel(excel_instance, password: bytes = b"") -> d
 
 def dump_ExcelDB_ConquestPlayGuideExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
         "GuideTitle": convert_string(excel_instance.GuideTitleField(), password),
         "GuideImagePath": convert_string(excel_instance.GuideImagePathField(), password),
@@ -8964,8 +8990,8 @@ def dump_ExcelDB_ConquestPlayGuideExcel(excel_instance, password: bytes = b"") -
 
 def dump_ExcelDB_ConquestProgressResourceExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "Group": ConquestProgressType(convert_int(excel_instance.GroupField(), password)).name,
         "ProgressResource": convert_string(excel_instance.ProgressResourceField(), password),
         "VoiceId": [convert_uint(excel_instance.VoiceIdField(j), password) for j in range(excel_instance.VoiceIdFieldLength())],
@@ -8974,20 +9000,20 @@ def dump_ExcelDB_ConquestProgressResourceExcel(excel_instance, password: bytes =
 
 def dump_ExcelDB_ConquestRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "RewardTag": convert_float(excel_instance.RewardTagField(), password),
         "RewardProb": convert_int(excel_instance.RewardProbField(), password),
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardId": convert_int(excel_instance.RewardIdField(), password),
+        "RewardId": convert_long(excel_instance.RewardIdField(), password),
         "RewardAmount": convert_int(excel_instance.RewardAmountField(), password),
         "IsDisplayed": bool(excel_instance.IsDisplayedField()),
     }
 
 def dump_ExcelDB_ConquestTileExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Name": convert_string(excel_instance.NameField(), password),
-        "EventId": convert_int(excel_instance.EventIdField(), password),
+        "EventId": convert_long(excel_instance.EventIdField(), password),
         "Step": convert_int(excel_instance.StepField(), password),
         "PrefabName": convert_string(excel_instance.PrefabNameField(), password),
         "TileNameLocalize": convert_string(excel_instance.TileNameLocalizeField(), password),
@@ -8995,38 +9021,38 @@ def dump_ExcelDB_ConquestTileExcel(excel_instance, password: bytes = b"") -> dic
         "Playable": bool(excel_instance.PlayableField()),
         "TileType": ConquestTileType(convert_int(excel_instance.TileTypeField(), password)).name,
         "NotMapFog": bool(excel_instance.NotMapFogField()),
-        "GroupBonusId": convert_int(excel_instance.GroupBonusIdField(), password),
+        "GroupBonusId": convert_long(excel_instance.GroupBonusIdField(), password),
         "ConquestCostType": ParcelType(convert_int(excel_instance.ConquestCostTypeField(), password)).name,
-        "ConquestCostId": convert_int(excel_instance.ConquestCostIdField(), password),
+        "ConquestCostId": convert_long(excel_instance.ConquestCostIdField(), password),
         "ConquestCostAmount": convert_int(excel_instance.ConquestCostAmountField(), password),
         "ManageCostType": ParcelType(convert_int(excel_instance.ManageCostTypeField(), password)).name,
-        "ManageCostId": convert_int(excel_instance.ManageCostIdField(), password),
+        "ManageCostId": convert_long(excel_instance.ManageCostIdField(), password),
         "ManageCostAmount": convert_int(excel_instance.ManageCostAmountField(), password),
-        "ConquestRewardId": convert_int(excel_instance.ConquestRewardIdField(), password),
-        "MassErosionId": convert_int(excel_instance.MassErosionIdField(), password),
+        "ConquestRewardId": convert_long(excel_instance.ConquestRewardIdField(), password),
+        "MassErosionId": convert_long(excel_instance.MassErosionIdField(), password),
         "Upgrade2CostType": ParcelType(convert_int(excel_instance.Upgrade2CostTypeField(), password)).name,
-        "Upgrade2CostId": convert_int(excel_instance.Upgrade2CostIdField(), password),
+        "Upgrade2CostId": convert_long(excel_instance.Upgrade2CostIdField(), password),
         "Upgrade2CostAmount": convert_int(excel_instance.Upgrade2CostAmountField(), password),
         "Upgrade3CostType": ParcelType(convert_int(excel_instance.Upgrade3CostTypeField(), password)).name,
-        "Upgrade3CostId": convert_int(excel_instance.Upgrade3CostIdField(), password),
+        "Upgrade3CostId": convert_long(excel_instance.Upgrade3CostIdField(), password),
         "Upgrade3CostAmount": convert_int(excel_instance.Upgrade3CostAmountField(), password),
     }
 
 def dump_ExcelDB_ConquestUnexpectedEventExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "UnexpectedEventConditionType": ParcelType(convert_int(excel_instance.UnexpectedEventConditionTypeField(), password)).name,
-        "UnexpectedEventConditionUniqueId": convert_int(excel_instance.UnexpectedEventConditionUniqueIdField(), password),
-        "UnexpectedEventConditionAmount": convert_int(excel_instance.UnexpectedEventConditionAmountField(), password),
+        "UnexpectedEventConditionUniqueId": convert_long(excel_instance.UnexpectedEventConditionUniqueIdField(), password),
+        "UnexpectedEventConditionAmount": convert_long(excel_instance.UnexpectedEventConditionAmountField(), password),
         "UnexpectedEventOccurDailyLimitCount": convert_int(excel_instance.UnexpectedEventOccurDailyLimitCountField(), password),
         "UnitCountPerStep": convert_int(excel_instance.UnitCountPerStepField(), password),
         "UnexpectedEventPrefab": [convert_string(excel_instance.UnexpectedEventPrefabField(j), password) for j in range(excel_instance.UnexpectedEventPrefabFieldLength())],
-        "UnexpectedEventUnitId": [convert_int(excel_instance.UnexpectedEventUnitIdField(j), password) for j in range(excel_instance.UnexpectedEventUnitIdFieldLength())],
+        "UnexpectedEventUnitId": [convert_long(excel_instance.UnexpectedEventUnitIdField(j), password) for j in range(excel_instance.UnexpectedEventUnitIdFieldLength())],
     }
 
 def dump_ExcelDB_ConquestUnitExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Key": convert_uint(excel_instance.KeyField(), password),
         "Name": convert_string(excel_instance.NameField(), password),
         "PrefabName": convert_string(excel_instance.PrefabNameField(), password),
@@ -9037,37 +9063,37 @@ def dump_ExcelDB_ConquestUnitExcel(excel_instance, password: bytes = b"") -> dic
         "PointAnimation": convert_string(excel_instance.PointAnimationField(), password),
         "EnemyType": ConquestEnemyType(convert_int(excel_instance.EnemyTypeField(), password)).name,
         "Team": ConquestTeamType(convert_int(excel_instance.TeamField(), password)).name,
-        "UnitGroup": convert_int(excel_instance.UnitGroupField(), password),
-        "PrevUnitGroup": convert_int(excel_instance.PrevUnitGroupField(), password),
-        "BattleDuration": convert_int(excel_instance.BattleDurationField(), password),
-        "GroundId": convert_int(excel_instance.GroundIdField(), password),
+        "UnitGroup": convert_long(excel_instance.UnitGroupField(), password),
+        "PrevUnitGroup": convert_long(excel_instance.PrevUnitGroupField(), password),
+        "BattleDuration": convert_long(excel_instance.BattleDurationField(), password),
+        "GroundId": convert_long(excel_instance.GroundIdField(), password),
         "StarGoal": [StarGoalType(convert_int(excel_instance.StarGoalField(j), password)).name for j in range(excel_instance.StarGoalFieldLength())],
         "StarGoalAmount": [convert_int(excel_instance.StarGoalAmountField(j), password) for j in range(excel_instance.StarGoalAmountFieldLength())],
-        "GroupBuffId": convert_int(excel_instance.GroupBuffIdField(), password),
+        "GroupBuffId": convert_long(excel_instance.GroupBuffIdField(), password),
         "StageEnterCostType": ParcelType(convert_int(excel_instance.StageEnterCostTypeField(), password)).name,
-        "StageEnterCostId": convert_int(excel_instance.StageEnterCostIdField(), password),
+        "StageEnterCostId": convert_long(excel_instance.StageEnterCostIdField(), password),
         "StageEnterCostAmount": convert_int(excel_instance.StageEnterCostAmountField(), password),
         "ManageEchelonStageEnterCostType": ParcelType(convert_int(excel_instance.ManageEchelonStageEnterCostTypeField(), password)).name,
-        "ManageEchelonStageEnterCostId": convert_int(excel_instance.ManageEchelonStageEnterCostIdField(), password),
+        "ManageEchelonStageEnterCostId": convert_long(excel_instance.ManageEchelonStageEnterCostIdField(), password),
         "ManageEchelonStageEnterCostAmount": convert_int(excel_instance.ManageEchelonStageEnterCostAmountField(), password),
-        "EnterScenarioGroupId": convert_int(excel_instance.EnterScenarioGroupIdField(), password),
-        "ClearScenarioGroupId": convert_int(excel_instance.ClearScenarioGroupIdField(), password),
-        "ConquestRewardId": convert_int(excel_instance.ConquestRewardIdField(), password),
+        "EnterScenarioGroupId": convert_long(excel_instance.EnterScenarioGroupIdField(), password),
+        "ClearScenarioGroupId": convert_long(excel_instance.ClearScenarioGroupIdField(), password),
+        "ConquestRewardId": convert_long(excel_instance.ConquestRewardIdField(), password),
         "StageTopography": StageTopography(convert_int(excel_instance.StageTopographyField(), password)).name,
         "RecommandLevel": convert_int(excel_instance.RecommandLevelField(), password),
-        "TacticRewardExp": convert_int(excel_instance.TacticRewardExpField(), password),
-        "FixedEchelonId": convert_int(excel_instance.FixedEchelonIdField(), password),
+        "TacticRewardExp": convert_long(excel_instance.TacticRewardExpField(), password),
+        "FixedEchelonId": convert_long(excel_instance.FixedEchelonIdField(), password),
         "EchelonExtensionType": EchelonExtensionType(convert_int(excel_instance.EchelonExtensionTypeField(), password)).name,
     }
 
 def dump_ExcelDB_ContentEnterCostReduceExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EnterCostReduceGroupId": convert_int(excel_instance.EnterCostReduceGroupIdField(), password),
+        "EnterCostReduceGroupId": convert_long(excel_instance.EnterCostReduceGroupIdField(), password),
         "ContentType": ContentType(convert_int(excel_instance.ContentTypeField(), password)).name,
-        "StageId": convert_int(excel_instance.StageIdField(), password),
+        "StageId": convert_long(excel_instance.StageIdField(), password),
         "ReduceEnterCostType": ParcelType(convert_int(excel_instance.ReduceEnterCostTypeField(), password)).name,
-        "ReduceEnterCostId": convert_int(excel_instance.ReduceEnterCostIdField(), password),
-        "ReduceAmount": convert_int(excel_instance.ReduceAmountField(), password),
+        "ReduceEnterCostId": convert_long(excel_instance.ReduceEnterCostIdField(), password),
+        "ReduceAmount": convert_long(excel_instance.ReduceAmountField(), password),
     }
 
 def dump_ExcelDB_ContentSpoilerPopupExcel(excel_instance, password: bytes = b"") -> dict:
@@ -9076,7 +9102,7 @@ def dump_ExcelDB_ContentSpoilerPopupExcel(excel_instance, password: bytes = b"")
         "SpoilerPopupTitle": convert_uint(excel_instance.SpoilerPopupTitleField(), password),
         "SpoilerPopupDescription": convert_uint(excel_instance.SpoilerPopupDescriptionField(), password),
         "PopupType": SpoilerPopupType(convert_int(excel_instance.PopupTypeField(), password)).name,
-        "ConditionScenarioModeId": convert_int(excel_instance.ConditionScenarioModeIdField(), password),
+        "ConditionScenarioModeId": convert_long(excel_instance.ConditionScenarioModeIdField(), password),
     }
 
 def dump_ExcelDB_ContentTargetGroupExcel(excel_instance, password: bytes = b"") -> dict:
@@ -9089,9 +9115,9 @@ def dump_ExcelDB_ContentsFeverExcel(excel_instance, password: bytes = b"") -> di
     return {
         "ConditionContent": FeverBattleType(convert_int(excel_instance.ConditionContentField(), password)).name,
         "SkillFeverCheckCondition": SkillPriorityCheckTarget(convert_int(excel_instance.SkillFeverCheckConditionField(), password)).name,
-        "SkillCostFever": convert_int(excel_instance.SkillCostFeverField(), password),
-        "FeverStartTime": convert_int(excel_instance.FeverStartTimeField(), password),
-        "FeverDurationTime": convert_int(excel_instance.FeverDurationTimeField(), password),
+        "SkillCostFever": convert_long(excel_instance.SkillCostFeverField(), password),
+        "FeverStartTime": convert_long(excel_instance.FeverStartTimeField(), password),
+        "FeverDurationTime": convert_long(excel_instance.FeverDurationTimeField(), password),
     }
 
 def dump_ExcelDB_ContentsScenarioExcel(excel_instance, password: bytes = b"") -> dict:
@@ -9100,32 +9126,32 @@ def dump_ExcelDB_ContentsScenarioExcel(excel_instance, password: bytes = b"") ->
         "LocalizeId": convert_uint(excel_instance.LocalizeIdField(), password),
         "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
         "ScenarioContentType": ScenarioContentType(convert_int(excel_instance.ScenarioContentTypeField(), password)).name,
-        "ScenarioGroupId": [convert_int(excel_instance.ScenarioGroupIdField(j), password) for j in range(excel_instance.ScenarioGroupIdFieldLength())],
+        "ScenarioGroupId": [convert_long(excel_instance.ScenarioGroupIdField(j), password) for j in range(excel_instance.ScenarioGroupIdFieldLength())],
     }
 
 def dump_ExcelDB_ContentsShortcutExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "ContentType": ContentType(convert_int(excel_instance.ContentTypeField(), password)).name,
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "ScenarioModeType": ScenarioModeTypes(convert_int(excel_instance.ScenarioModeTypeField(), password)).name,
         "ScenarioModeSubType": ScenarioModeSubTypes(convert_int(excel_instance.ScenarioModeSubTypeField(), password)).name,
-        "ScenarioModeVolume": convert_int(excel_instance.ScenarioModeVolumeField(), password),
-        "ScenarioModeChapter": convert_int(excel_instance.ScenarioModeChapterField(), password),
+        "ScenarioModeVolume": convert_long(excel_instance.ScenarioModeVolumeField(), password),
+        "ScenarioModeChapter": convert_long(excel_instance.ScenarioModeChapterField(), password),
         "ShortcutOpenTime": convert_string(excel_instance.ShortcutOpenTimeField(), password),
         "ShortcutCloseTime": convert_string(excel_instance.ShortcutCloseTimeField(), password),
-        "ConditionContentId": convert_int(excel_instance.ConditionContentIdField(), password),
+        "ConditionContentId": convert_long(excel_instance.ConditionContentIdField(), password),
         "ConquestMapDifficulty": StageDifficulty(convert_int(excel_instance.ConquestMapDifficultyField(), password)).name,
         "ConquestStepIndex": convert_int(excel_instance.ConquestStepIndexField(), password),
-        "ShortcutContentId": convert_int(excel_instance.ShortcutContentIdField(), password),
+        "ShortcutContentId": convert_long(excel_instance.ShortcutContentIdField(), password),
         "ShortcutUIName": [convert_string(excel_instance.ShortcutUINameField(j), password) for j in range(excel_instance.ShortcutUINameFieldLength())],
         "Localize": convert_string(excel_instance.LocalizeField(), password),
     }
 
 def dump_ExcelDB_CostumeExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "CostumeGroupId": convert_int(excel_instance.CostumeGroupIdField(), password),
-        "CostumeUniqueId": convert_int(excel_instance.CostumeUniqueIdField(), password),
+        "CostumeGroupId": convert_long(excel_instance.CostumeGroupIdField(), password),
+        "CostumeUniqueId": convert_long(excel_instance.CostumeUniqueIdField(), password),
         "DevName": convert_string(excel_instance.DevNameField(), password),
         "ProductionStep": ProductionStep(convert_int(excel_instance.ProductionStepField(), password)).name,
         "IsDefault": bool(excel_instance.IsDefaultField()),
@@ -9134,7 +9160,7 @@ def dump_ExcelDB_CostumeExcel(excel_instance, password: bytes = b"") -> dict:
         "CollectionVisibleStartDate": convert_string(excel_instance.CollectionVisibleStartDateField(), password),
         "CollectionVisibleEndDate": convert_string(excel_instance.CollectionVisibleEndDateField(), password),
         "Rarity": Rarity(convert_int(excel_instance.RarityField(), password)).name,
-        "CharacterSkillListGroupId": convert_int(excel_instance.CharacterSkillListGroupIdField(), password),
+        "CharacterSkillListGroupId": convert_long(excel_instance.CharacterSkillListGroupIdField(), password),
         "SpineResourceName": convert_string(excel_instance.SpineResourceNameField(), password),
         "CampaignCompleteAnimationName": convert_string(excel_instance.CampaignCompleteAnimationNameField(), password),
         "CampaignFailAnimationName": convert_string(excel_instance.CampaignFailAnimationNameField(), password),
@@ -9158,13 +9184,13 @@ def dump_ExcelDB_CostumeExcel(excel_instance, password: bytes = b"") -> dict:
         "AnimationSSR": convert_string(excel_instance.AnimationSSRField(), password),
         "EnterStrategyAnimationName": convert_string(excel_instance.EnterStrategyAnimationNameField(), password),
         "AnimationValidator": bool(excel_instance.AnimationValidatorField()),
-        "CharacterVoiceGroupId": convert_int(excel_instance.CharacterVoiceGroupIdField(), password),
+        "CharacterVoiceGroupId": convert_long(excel_instance.CharacterVoiceGroupIdField(), password),
         "ShowObjectHpStatus": bool(excel_instance.ShowObjectHpStatusField()),
     }
 
 def dump_ExcelDB_CurrencyExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "ID": convert_int(excel_instance.IDField(), password),
+        "ID": convert_long(excel_instance.IDField(), password),
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
         "CurrencyType": CurrencyTypes(convert_int(excel_instance.CurrencyTypeField(), password)).name,
         "CurrencyName": convert_string(excel_instance.CurrencyNameField(), password),
@@ -9174,38 +9200,38 @@ def dump_ExcelDB_CurrencyExcel(excel_instance, password: bytes = b"") -> dict:
         "AutoChargeAmount": convert_int(excel_instance.AutoChargeAmountField(), password),
         "CurrencyOverChargeType": CurrencyOverChargeType(convert_int(excel_instance.CurrencyOverChargeTypeField(), password)).name,
         "CurrencyAdditionalChargeType": CurrencyAdditionalChargeType(convert_int(excel_instance.CurrencyAdditionalChargeTypeField(), password)).name,
-        "ChargeLimit": convert_int(excel_instance.ChargeLimitField(), password),
-        "OverChargeLimit": convert_int(excel_instance.OverChargeLimitField(), password),
+        "ChargeLimit": convert_long(excel_instance.ChargeLimitField(), password),
+        "OverChargeLimit": convert_long(excel_instance.OverChargeLimitField(), password),
         "SpriteName": convert_string(excel_instance.SpriteNameField(), password),
         "DailyRefillType": DailyRefillType(convert_int(excel_instance.DailyRefillTypeField(), password)).name,
-        "DailyRefillAmount": convert_int(excel_instance.DailyRefillAmountField(), password),
-        "DailyRefillTime": [convert_int(excel_instance.DailyRefillTimeField(j), password) for j in range(excel_instance.DailyRefillTimeFieldLength())],
+        "DailyRefillAmount": convert_long(excel_instance.DailyRefillAmountField(), password),
+        "DailyRefillTime": [convert_long(excel_instance.DailyRefillTimeField(j), password) for j in range(excel_instance.DailyRefillTimeFieldLength())],
         "ExpirationDateTime": convert_string(excel_instance.ExpirationDateTimeField(), password),
         "ExpirationNotifyDateIn": convert_int(excel_instance.ExpirationNotifyDateInField(), password),
         "ExpiryChangeParcelType": ParcelType(convert_int(excel_instance.ExpiryChangeParcelTypeField(), password)).name,
-        "ExpiryChangeId": convert_int(excel_instance.ExpiryChangeIdField(), password),
-        "ExpiryChangeAmount": convert_int(excel_instance.ExpiryChangeAmountField(), password),
+        "ExpiryChangeId": convert_long(excel_instance.ExpiryChangeIdField(), password),
+        "ExpiryChangeAmount": convert_long(excel_instance.ExpiryChangeAmountField(), password),
         "ResetType": PeriodType(convert_int(excel_instance.ResetTypeField(), password)).name,
-        "ResetAmount": convert_int(excel_instance.ResetAmountField(), password),
+        "ResetAmount": convert_long(excel_instance.ResetAmountField(), password),
     }
 
 def dump_ExcelDB_DuplicateBonusExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "ItemCategory": ItemCategory(convert_int(excel_instance.ItemCategoryField(), password)).name,
-        "ItemId": convert_int(excel_instance.ItemIdField(), password),
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
+        "ItemId": convert_long(excel_instance.ItemIdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardParcelId": convert_int(excel_instance.RewardParcelIdField(), password),
-        "RewardParcelAmount": convert_int(excel_instance.RewardParcelAmountField(), password),
+        "RewardParcelId": convert_long(excel_instance.RewardParcelIdField(), password),
+        "RewardParcelAmount": convert_long(excel_instance.RewardParcelAmountField(), password),
     }
 
 def dump_ExcelDB_EchelonConstraintExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "IsWhiteList": bool(excel_instance.IsWhiteListField()),
-        "CharacterId": [convert_int(excel_instance.CharacterIdField(j), password) for j in range(excel_instance.CharacterIdFieldLength())],
-        "PersonalityId": [convert_int(excel_instance.PersonalityIdField(j), password) for j in range(excel_instance.PersonalityIdFieldLength())],
+        "CharacterId": [convert_long(excel_instance.CharacterIdField(j), password) for j in range(excel_instance.CharacterIdFieldLength())],
+        "PersonalityId": [convert_long(excel_instance.PersonalityIdField(j), password) for j in range(excel_instance.PersonalityIdFieldLength())],
         "WeaponType": WeaponType(convert_int(excel_instance.WeaponTypeField(), password)).name,
         "School": School(convert_int(excel_instance.SchoolField(), password)).name,
         "Club": Club(convert_int(excel_instance.ClubField(), password)).name,
@@ -9235,22 +9261,22 @@ def dump_ExcelDB_EchelonRecommendPresetExcel(excel_instance, password: bytes = b
 
 def dump_ExcelDB_EliminateRaidRankingRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "RankingRewardGroupId": convert_int(excel_instance.RankingRewardGroupIdField(), password),
-        "Id": convert_int(excel_instance.IdField(), password),
-        "RankStart": convert_int(excel_instance.RankStartField(), password),
-        "RankEnd": convert_int(excel_instance.RankEndField(), password),
-        "PercentRankStart": convert_int(excel_instance.PercentRankStartField(), password),
-        "PercentRankEnd": convert_int(excel_instance.PercentRankEndField(), password),
+        "RankingRewardGroupId": convert_long(excel_instance.RankingRewardGroupIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "RankStart": convert_long(excel_instance.RankStartField(), password),
+        "RankEnd": convert_long(excel_instance.RankEndField(), password),
+        "PercentRankStart": convert_long(excel_instance.PercentRankStartField(), password),
+        "PercentRankEnd": convert_long(excel_instance.PercentRankEndField(), password),
         "Tier": convert_int(excel_instance.TierField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelUniqueId": [convert_int(excel_instance.RewardParcelUniqueIdField(j), password) for j in range(excel_instance.RewardParcelUniqueIdFieldLength())],
-        "RewardParcelAmount": [convert_int(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
+        "RewardParcelUniqueId": [convert_long(excel_instance.RewardParcelUniqueIdField(j), password) for j in range(excel_instance.RewardParcelUniqueIdFieldLength())],
+        "RewardParcelAmount": [convert_long(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
     }
 
 def dump_ExcelDB_EliminateRaidSeasonManageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "SeasonId": convert_int(excel_instance.SeasonIdField(), password),
-        "SeasonDisplay": convert_int(excel_instance.SeasonDisplayField(), password),
+        "SeasonId": convert_long(excel_instance.SeasonIdField(), password),
+        "SeasonDisplay": convert_long(excel_instance.SeasonDisplayField(), password),
         "SeasonStartData": convert_string(excel_instance.SeasonStartDataField(), password),
         "EndNoteLabelStartDate": convert_string(excel_instance.EndNoteLabelStartDateField(), password),
         "SeasonEndData": convert_string(excel_instance.SeasonEndDataField(), password),
@@ -9260,56 +9286,56 @@ def dump_ExcelDB_EliminateRaidSeasonManageExcel(excel_instance, password: bytes 
         "OpenRaidBossGroup01": convert_string(excel_instance.OpenRaidBossGroup01Field(), password),
         "OpenRaidBossGroup02": convert_string(excel_instance.OpenRaidBossGroup02Field(), password),
         "OpenRaidBossGroup03": convert_string(excel_instance.OpenRaidBossGroup03Field(), password),
-        "RankingRewardGroupId": convert_int(excel_instance.RankingRewardGroupIdField(), password),
+        "RankingRewardGroupId": convert_long(excel_instance.RankingRewardGroupIdField(), password),
         "MaxSeasonRewardGauage": convert_int(excel_instance.MaxSeasonRewardGauageField(), password),
-        "StackedSeasonRewardGauge": [convert_int(excel_instance.StackedSeasonRewardGaugeField(j), password) for j in range(excel_instance.StackedSeasonRewardGaugeFieldLength())],
-        "SeasonRewardId": [convert_int(excel_instance.SeasonRewardIdField(j), password) for j in range(excel_instance.SeasonRewardIdFieldLength())],
-        "LimitedRewardIdNormal": convert_int(excel_instance.LimitedRewardIdNormalField(), password),
-        "LimitedRewardIdHard": convert_int(excel_instance.LimitedRewardIdHardField(), password),
-        "LimitedRewardIdVeryhard": convert_int(excel_instance.LimitedRewardIdVeryhardField(), password),
-        "LimitedRewardIdHardcore": convert_int(excel_instance.LimitedRewardIdHardcoreField(), password),
-        "LimitedRewardIdExtreme": convert_int(excel_instance.LimitedRewardIdExtremeField(), password),
-        "LimitedRewardIdInsane": convert_int(excel_instance.LimitedRewardIdInsaneField(), password),
-        "LimitedRewardIdTorment": convert_int(excel_instance.LimitedRewardIdTormentField(), password),
+        "StackedSeasonRewardGauge": [convert_long(excel_instance.StackedSeasonRewardGaugeField(j), password) for j in range(excel_instance.StackedSeasonRewardGaugeFieldLength())],
+        "SeasonRewardId": [convert_long(excel_instance.SeasonRewardIdField(j), password) for j in range(excel_instance.SeasonRewardIdFieldLength())],
+        "LimitedRewardIdNormal": convert_long(excel_instance.LimitedRewardIdNormalField(), password),
+        "LimitedRewardIdHard": convert_long(excel_instance.LimitedRewardIdHardField(), password),
+        "LimitedRewardIdVeryhard": convert_long(excel_instance.LimitedRewardIdVeryhardField(), password),
+        "LimitedRewardIdHardcore": convert_long(excel_instance.LimitedRewardIdHardcoreField(), password),
+        "LimitedRewardIdExtreme": convert_long(excel_instance.LimitedRewardIdExtremeField(), password),
+        "LimitedRewardIdInsane": convert_long(excel_instance.LimitedRewardIdInsaneField(), password),
+        "LimitedRewardIdTorment": convert_long(excel_instance.LimitedRewardIdTormentField(), password),
     }
 
 def dump_ExcelDB_EliminateRaidStageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "UseBossIndex": bool(excel_instance.UseBossIndexField()),
         "UseBossAIPhaseSync": bool(excel_instance.UseBossAIPhaseSyncField()),
         "RaidBossGroup": convert_string(excel_instance.RaidBossGroupField(), password),
         "RaidEnterCostType": ParcelType(convert_int(excel_instance.RaidEnterCostTypeField(), password)).name,
-        "RaidEnterCostId": convert_int(excel_instance.RaidEnterCostIdField(), password),
+        "RaidEnterCostId": convert_long(excel_instance.RaidEnterCostIdField(), password),
         "RaidEnterCostAmount": convert_int(excel_instance.RaidEnterCostAmountField(), password),
         "BossSpinePath": convert_string(excel_instance.BossSpinePathField(), password),
         "PortraitPath": convert_string(excel_instance.PortraitPathField(), password),
         "BGPath": convert_string(excel_instance.BGPathField(), password),
-        "RaidCharacterId": convert_int(excel_instance.RaidCharacterIdField(), password),
-        "BossCharacterId": [convert_int(excel_instance.BossCharacterIdField(j), password) for j in range(excel_instance.BossCharacterIdFieldLength())],
+        "RaidCharacterId": convert_long(excel_instance.RaidCharacterIdField(), password),
+        "BossCharacterId": [convert_long(excel_instance.BossCharacterIdField(j), password) for j in range(excel_instance.BossCharacterIdFieldLength())],
         "Difficulty": Difficulty(convert_int(excel_instance.DifficultyField(), password)).name,
         "IsOpen": bool(excel_instance.IsOpenField()),
-        "MaxPlayerCount": convert_int(excel_instance.MaxPlayerCountField(), password),
+        "MaxPlayerCount": convert_long(excel_instance.MaxPlayerCountField(), password),
         "RaidRoomLifeTime": convert_int(excel_instance.RaidRoomLifeTimeField(), password),
         "ExtraRoomLifeTime": convert_int(excel_instance.ExtraRoomLifeTimeField(), password),
-        "BattleDuration": convert_int(excel_instance.BattleDurationField(), password),
-        "GroundId": convert_int(excel_instance.GroundIdField(), password),
+        "BattleDuration": convert_long(excel_instance.BattleDurationField(), password),
+        "GroundId": convert_long(excel_instance.GroundIdField(), password),
         "RaidBossGroupType": RaidBossGroupType(convert_int(excel_instance.RaidBossGroupTypeField(), password)).name,
         "EnterTimeLine": convert_string(excel_instance.EnterTimeLineField(), password),
         "TacticEnvironment": TacticEnvironment(convert_int(excel_instance.TacticEnvironmentField(), password)).name,
-        "DefaultClearScore": convert_int(excel_instance.DefaultClearScoreField(), password),
-        "MaximumScore": convert_int(excel_instance.MaximumScoreField(), password),
-        "PerSecondMinusScore": convert_int(excel_instance.PerSecondMinusScoreField(), password),
-        "HPPercentScore": convert_int(excel_instance.HPPercentScoreField(), password),
-        "MinimumAcquisitionScore": convert_int(excel_instance.MinimumAcquisitionScoreField(), password),
-        "MaximumAcquisitionScore": convert_int(excel_instance.MaximumAcquisitionScoreField(), password),
-        "RaidRewardGroupId": convert_int(excel_instance.RaidRewardGroupIdField(), password),
+        "DefaultClearScore": convert_long(excel_instance.DefaultClearScoreField(), password),
+        "MaximumScore": convert_long(excel_instance.MaximumScoreField(), password),
+        "PerSecondMinusScore": convert_long(excel_instance.PerSecondMinusScoreField(), password),
+        "HPPercentScore": convert_long(excel_instance.HPPercentScoreField(), password),
+        "MinimumAcquisitionScore": convert_long(excel_instance.MinimumAcquisitionScoreField(), password),
+        "MaximumAcquisitionScore": convert_long(excel_instance.MaximumAcquisitionScoreField(), password),
+        "RaidRewardGroupId": convert_long(excel_instance.RaidRewardGroupIdField(), password),
         "BattleReadyTimelinePath": [convert_string(excel_instance.BattleReadyTimelinePathField(j), password) for j in range(excel_instance.BattleReadyTimelinePathFieldLength())],
         "BattleReadyTimelinePhaseStart": [convert_int(excel_instance.BattleReadyTimelinePhaseStartField(j), password) for j in range(excel_instance.BattleReadyTimelinePhaseStartFieldLength())],
         "BattleReadyTimelinePhaseEnd": [convert_int(excel_instance.BattleReadyTimelinePhaseEndField(j), password) for j in range(excel_instance.BattleReadyTimelinePhaseEndFieldLength())],
         "VictoryTimelinePath": convert_string(excel_instance.VictoryTimelinePathField(), password),
         "PhaseChangeTimelinePath": convert_string(excel_instance.PhaseChangeTimelinePathField(), password),
-        "TimeLinePhase": convert_int(excel_instance.TimeLinePhaseField(), password),
+        "TimeLinePhase": convert_long(excel_instance.TimeLinePhaseField(), password),
         "EnterScenarioKey": convert_uint(excel_instance.EnterScenarioKeyField(), password),
         "ClearScenarioKey": convert_uint(excel_instance.ClearScenarioKeyField(), password),
         "ShowSkillCard": bool(excel_instance.ShowSkillCardField()),
@@ -9319,39 +9345,39 @@ def dump_ExcelDB_EliminateRaidStageExcel(excel_instance, password: bytes = b"") 
 
 def dump_ExcelDB_EliminateRaidStageLimitedRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "LimitedRewardId": convert_int(excel_instance.LimitedRewardIdField(), password),
+        "LimitedRewardId": convert_long(excel_instance.LimitedRewardIdField(), password),
         "LimitedRewardParcelType": [ParcelType(convert_int(excel_instance.LimitedRewardParcelTypeField(j), password)).name for j in range(excel_instance.LimitedRewardParcelTypeFieldLength())],
-        "LimitedRewardParcelUniqueId": [convert_int(excel_instance.LimitedRewardParcelUniqueIdField(j), password) for j in range(excel_instance.LimitedRewardParcelUniqueIdFieldLength())],
-        "LimitedRewardAmount": [convert_int(excel_instance.LimitedRewardAmountField(j), password) for j in range(excel_instance.LimitedRewardAmountFieldLength())],
+        "LimitedRewardParcelUniqueId": [convert_long(excel_instance.LimitedRewardParcelUniqueIdField(j), password) for j in range(excel_instance.LimitedRewardParcelUniqueIdFieldLength())],
+        "LimitedRewardAmount": [convert_long(excel_instance.LimitedRewardAmountField(j), password) for j in range(excel_instance.LimitedRewardAmountFieldLength())],
     }
 
 def dump_ExcelDB_EliminateRaidStageRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "IsClearStageRewardHideInfo": bool(excel_instance.IsClearStageRewardHideInfoField()),
-        "ClearStageRewardProb": convert_int(excel_instance.ClearStageRewardProbField(), password),
+        "ClearStageRewardProb": convert_long(excel_instance.ClearStageRewardProbField(), password),
         "ClearStageRewardParcelType": ParcelType(convert_int(excel_instance.ClearStageRewardParcelTypeField(), password)).name,
-        "ClearStageRewardParcelUniqueID": convert_int(excel_instance.ClearStageRewardParcelUniqueIDField(), password),
-        "ClearStageRewardAmount": convert_int(excel_instance.ClearStageRewardAmountField(), password),
+        "ClearStageRewardParcelUniqueID": convert_long(excel_instance.ClearStageRewardParcelUniqueIDField(), password),
+        "ClearStageRewardAmount": convert_long(excel_instance.ClearStageRewardAmountField(), password),
     }
 
 def dump_ExcelDB_EliminateRaidStageSeasonRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "SeasonRewardId": convert_int(excel_instance.SeasonRewardIdField(), password),
+        "SeasonRewardId": convert_long(excel_instance.SeasonRewardIdField(), password),
         "SeasonRewardParcelType": [ParcelType(convert_int(excel_instance.SeasonRewardParcelTypeField(j), password)).name for j in range(excel_instance.SeasonRewardParcelTypeFieldLength())],
-        "SeasonRewardParcelUniqueId": [convert_int(excel_instance.SeasonRewardParcelUniqueIdField(j), password) for j in range(excel_instance.SeasonRewardParcelUniqueIdFieldLength())],
-        "SeasonRewardAmount": [convert_int(excel_instance.SeasonRewardAmountField(j), password) for j in range(excel_instance.SeasonRewardAmountFieldLength())],
+        "SeasonRewardParcelUniqueId": [convert_long(excel_instance.SeasonRewardParcelUniqueIdField(j), password) for j in range(excel_instance.SeasonRewardParcelUniqueIdFieldLength())],
+        "SeasonRewardAmount": [convert_long(excel_instance.SeasonRewardAmountField(j), password) for j in range(excel_instance.SeasonRewardAmountFieldLength())],
     }
 
 def dump_ExcelDB_EmblemExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Category": EmblemCategory(convert_int(excel_instance.CategoryField(), password)).name,
         "Rarity": Rarity(convert_int(excel_instance.RarityField(), password)).name,
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
         "LocalizeCodeId": convert_uint(excel_instance.LocalizeCodeIdField(), password),
-        "UseAtLocalizeId": convert_int(excel_instance.UseAtLocalizeIdField(), password),
+        "UseAtLocalizeId": convert_long(excel_instance.UseAtLocalizeIdField(), password),
         "EmblemTextVisible": bool(excel_instance.EmblemTextVisibleField()),
         "IconPath": convert_string(excel_instance.IconPathField(), password),
         "EmblemIconPath": convert_string(excel_instance.EmblemIconPathField(), password),
@@ -9365,13 +9391,13 @@ def dump_ExcelDB_EmblemExcel(excel_instance, password: bytes = b"") -> dict:
         "DisplayEndDate": convert_string(excel_instance.DisplayEndDateField(), password),
         "DislpayFavorLevel": convert_int(excel_instance.DislpayFavorLevelField(), password),
         "CheckPassType": EmblemCheckPassType(convert_int(excel_instance.CheckPassTypeField(), password)).name,
-        "EmblemParameter": convert_int(excel_instance.EmblemParameterField(), password),
-        "CheckPassCount": convert_int(excel_instance.CheckPassCountField(), password),
+        "EmblemParameter": convert_long(excel_instance.EmblemParameterField(), password),
+        "CheckPassCount": convert_long(excel_instance.CheckPassCountField(), password),
     }
 
 def dump_ExcelDB_EngraveInfoExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "EngraveStage": EngraveStage(convert_int(excel_instance.EngraveStageField(), password)).name,
         "BG": convert_string(excel_instance.BGField(), password),
         "Scenario": convert_uint(excel_instance.ScenarioField(), password),
@@ -9380,7 +9406,7 @@ def dump_ExcelDB_EngraveInfoExcel(excel_instance, password: bytes = b"") -> dict
 
 def dump_ExcelDB_EngraveTreeExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "NodeIndex": convert_int(excel_instance.NodeIndexField(), password),
         "NodeType": EngraveNodeType(convert_int(excel_instance.NodeTypeField(), password)).name,
         "IsUnlock": bool(excel_instance.IsUnlockField()),
@@ -9391,63 +9417,63 @@ def dump_ExcelDB_EngraveTreeExcel(excel_instance, password: bytes = b"") -> dict
         "EngraveStage": EngraveStage(convert_int(excel_instance.EngraveStageField(), password)).name,
         "GradeType": NodeGrade(convert_int(excel_instance.GradeTypeField(), password)).name,
         "LocalizeEtcId": convert_string(excel_instance.LocalizeEtcIdField(), password),
-        "Recipe": convert_int(excel_instance.RecipeField(), password),
+        "Recipe": convert_long(excel_instance.RecipeField(), password),
         "LearnSkillSlot": convert_string(excel_instance.LearnSkillSlotField(), password),
         "StatType": [EquipmentOptionType(convert_int(excel_instance.StatTypeField(j), password)).name for j in range(excel_instance.StatTypeFieldLength())],
-        "StatValue": [convert_int(excel_instance.StatValueField(j), password) for j in range(excel_instance.StatValueFieldLength())],
+        "StatValue": [convert_long(excel_instance.StatValueField(j), password) for j in range(excel_instance.StatValueFieldLength())],
     }
 
 def dump_ExcelDB_EquipmentChangePieceExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EquipmentId": convert_int(excel_instance.EquipmentIdField(), password),
-        "ChangeEquipmentId": convert_int(excel_instance.ChangeEquipmentIdField(), password),
-        "ChangeAmount": convert_int(excel_instance.ChangeAmountField(), password),
+        "EquipmentId": convert_long(excel_instance.EquipmentIdField(), password),
+        "ChangeEquipmentId": convert_long(excel_instance.ChangeEquipmentIdField(), password),
+        "ChangeAmount": convert_long(excel_instance.ChangeAmountField(), password),
     }
 
 def dump_ExcelDB_EquipmentExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "EquipmentCategory": EquipmentCategory(convert_int(excel_instance.EquipmentCategoryField(), password)).name,
         "Rarity": Rarity(convert_int(excel_instance.RarityField(), password)).name,
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
         "Wear": bool(excel_instance.WearField()),
         "MaxLevel": convert_int(excel_instance.MaxLevelField(), password),
         "RecipeId": convert_int(excel_instance.RecipeIdField(), password),
-        "TierInit": convert_int(excel_instance.TierInitField(), password),
-        "NextTierEquipment": convert_int(excel_instance.NextTierEquipmentField(), password),
+        "TierInit": convert_long(excel_instance.TierInitField(), password),
+        "NextTierEquipment": convert_long(excel_instance.NextTierEquipmentField(), password),
         "StackableMax": convert_int(excel_instance.StackableMaxField(), password),
         "Icon": convert_string(excel_instance.IconField(), password),
         "ImageName": convert_string(excel_instance.ImageNameField(), password),
         "Tags": [Tag(convert_int(excel_instance.TagsField(j), password)).name for j in range(excel_instance.TagsFieldLength())],
-        "CraftQualityTier0": convert_int(excel_instance.CraftQualityTier0Field(), password),
-        "CraftQualityTier1": convert_int(excel_instance.CraftQualityTier1Field(), password),
-        "CraftQualityTier2": convert_int(excel_instance.CraftQualityTier2Field(), password),
-        "ShiftingCraftQuality": convert_int(excel_instance.ShiftingCraftQualityField(), password),
+        "CraftQualityTier0": convert_long(excel_instance.CraftQualityTier0Field(), password),
+        "CraftQualityTier1": convert_long(excel_instance.CraftQualityTier1Field(), password),
+        "CraftQualityTier2": convert_long(excel_instance.CraftQualityTier2Field(), password),
+        "ShiftingCraftQuality": convert_long(excel_instance.ShiftingCraftQualityField(), password),
         "ShopCategory": [convert_float(excel_instance.ShopCategoryField(j), password) for j in range(excel_instance.ShopCategoryFieldLength())],
-        "ShortcutTypeId": convert_int(excel_instance.ShortcutTypeIdField(), password),
-        "RedirectItemId": convert_int(excel_instance.RedirectItemIdField(), password),
+        "ShortcutTypeId": convert_long(excel_instance.ShortcutTypeIdField(), password),
+        "RedirectItemId": convert_long(excel_instance.RedirectItemIdField(), password),
     }
 
 def dump_ExcelDB_EquipmentLevelExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "Level": convert_int(excel_instance.LevelField(), password),
-        "TierLevelExp": [convert_int(excel_instance.TierLevelExpField(j), password) for j in range(excel_instance.TierLevelExpFieldLength())],
-        "TotalExp": [convert_int(excel_instance.TotalExpField(j), password) for j in range(excel_instance.TotalExpFieldLength())],
+        "TierLevelExp": [convert_long(excel_instance.TierLevelExpField(j), password) for j in range(excel_instance.TierLevelExpFieldLength())],
+        "TotalExp": [convert_long(excel_instance.TotalExpField(j), password) for j in range(excel_instance.TotalExpFieldLength())],
     }
 
 def dump_ExcelDB_EquipmentStatExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EquipmentId": convert_int(excel_instance.EquipmentIdField(), password),
+        "EquipmentId": convert_long(excel_instance.EquipmentIdField(), password),
         "StatLevelUpType": StatLevelUpType(convert_int(excel_instance.StatLevelUpTypeField(), password)).name,
         "StatType": [EquipmentOptionType(convert_int(excel_instance.StatTypeField(j), password)).name for j in range(excel_instance.StatTypeFieldLength())],
-        "MinStat": [convert_int(excel_instance.MinStatField(j), password) for j in range(excel_instance.MinStatFieldLength())],
-        "MaxStat": [convert_int(excel_instance.MaxStatField(j), password) for j in range(excel_instance.MaxStatFieldLength())],
+        "MinStat": [convert_long(excel_instance.MinStatField(j), password) for j in range(excel_instance.MinStatFieldLength())],
+        "MaxStat": [convert_long(excel_instance.MaxStatField(j), password) for j in range(excel_instance.MaxStatFieldLength())],
         "LevelUpInsertLimit": convert_int(excel_instance.LevelUpInsertLimitField(), password),
-        "LevelUpFeedExp": convert_int(excel_instance.LevelUpFeedExpField(), password),
+        "LevelUpFeedExp": convert_long(excel_instance.LevelUpFeedExpField(), password),
         "LevelUpFeedCostCurrency": CurrencyTypes(convert_int(excel_instance.LevelUpFeedCostCurrencyField(), password)).name,
-        "LevelUpFeedCostAmount": convert_int(excel_instance.LevelUpFeedCostAmountField(), password),
+        "LevelUpFeedCostAmount": convert_long(excel_instance.LevelUpFeedCostAmountField(), password),
         "EquipmentCategory": EquipmentCategory(convert_int(excel_instance.EquipmentCategoryField(), password)).name,
-        "LevelUpFeedAddExp": convert_int(excel_instance.LevelUpFeedAddExpField(), password),
+        "LevelUpFeedAddExp": convert_long(excel_instance.LevelUpFeedAddExpField(), password),
         "DefaultMaxLevel": convert_int(excel_instance.DefaultMaxLevelField(), password),
         "TranscendenceMax": convert_int(excel_instance.TranscendenceMaxField(), password),
         "DamageFactorGroupId": convert_string(excel_instance.DamageFactorGroupIdField(), password),
@@ -9461,7 +9487,7 @@ def dump_ExcelDB_EquipmentStatsDetailExcel(excel_instance, password: bytes = b""
 
 def dump_ExcelDB_EventContentArchiveBannerOffsetExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "OffsetX": convert_float(excel_instance.OffsetXField(), password),
         "OffsetY": convert_float(excel_instance.OffsetYField(), password),
         "ScaleX": convert_float(excel_instance.ScaleXField(), password),
@@ -9470,27 +9496,27 @@ def dump_ExcelDB_EventContentArchiveBannerOffsetExcel(excel_instance, password: 
 
 def dump_ExcelDB_EventContentBoxGachaManageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "Round": convert_int(excel_instance.RoundField(), password),
-        "GoodsId": convert_int(excel_instance.GoodsIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "Round": convert_long(excel_instance.RoundField(), password),
+        "GoodsId": convert_long(excel_instance.GoodsIdField(), password),
         "IsLoop": bool(excel_instance.IsLoopField()),
     }
 
 def dump_ExcelDB_EventContentBoxGachaShopExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
-        "GroupElementAmount": convert_int(excel_instance.GroupElementAmountField(), password),
-        "Round": convert_int(excel_instance.RoundField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
+        "GroupElementAmount": convert_long(excel_instance.GroupElementAmountField(), password),
+        "Round": convert_long(excel_instance.RoundField(), password),
         "IsLegacy": bool(excel_instance.IsLegacyField()),
         "IsPrize": bool(excel_instance.IsPrizeField()),
-        "GoodsId": [convert_int(excel_instance.GoodsIdField(j), password) for j in range(excel_instance.GoodsIdFieldLength())],
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
+        "GoodsId": [convert_long(excel_instance.GoodsIdField(j), password) for j in range(excel_instance.GoodsIdFieldLength())],
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
     }
 
 def dump_ExcelDB_EventContentBuffExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentBuffId": convert_int(excel_instance.EventContentBuffIdField(), password),
+        "EventContentBuffId": convert_long(excel_instance.EventContentBuffIdField(), password),
         "IsBuff": bool(excel_instance.IsBuffField()),
         "CharacterTag": Tag(convert_int(excel_instance.CharacterTagField(), password)).name,
         "EnumType": EventContentBuffFindRule(convert_int(excel_instance.EnumTypeField(), password)).name,
@@ -9503,129 +9529,129 @@ def dump_ExcelDB_EventContentBuffExcel(excel_instance, password: bytes = b"") ->
 
 def dump_ExcelDB_EventContentBuffGroupExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "BuffContentId": convert_int(excel_instance.BuffContentIdField(), password),
-        "BuffGroupId": convert_int(excel_instance.BuffGroupIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "BuffContentId": convert_long(excel_instance.BuffContentIdField(), password),
+        "BuffGroupId": convert_long(excel_instance.BuffGroupIdField(), password),
         "BuffGroupNameLocalizeCodeId": convert_string(excel_instance.BuffGroupNameLocalizeCodeIdField(), password),
-        "EventContentBuffId1": convert_int(excel_instance.EventContentBuffId1Field(), password),
+        "EventContentBuffId1": convert_long(excel_instance.EventContentBuffId1Field(), password),
         "BuffNameLocalizeCodeId1": convert_string(excel_instance.BuffNameLocalizeCodeId1Field(), password),
         "BuffDescriptionIconPath1": convert_string(excel_instance.BuffDescriptionIconPath1Field(), password),
-        "EventContentBuffId2": convert_int(excel_instance.EventContentBuffId2Field(), password),
+        "EventContentBuffId2": convert_long(excel_instance.EventContentBuffId2Field(), password),
         "BuffNameLocalizeCodeId2": convert_string(excel_instance.BuffNameLocalizeCodeId2Field(), password),
         "BuffDescriptionIconPath2": convert_string(excel_instance.BuffDescriptionIconPath2Field(), password),
-        "EventContentDebuffId": convert_int(excel_instance.EventContentDebuffIdField(), password),
+        "EventContentDebuffId": convert_long(excel_instance.EventContentDebuffIdField(), password),
         "DebuffNameLocalizeCodeId": convert_string(excel_instance.DebuffNameLocalizeCodeIdField(), password),
         "DeBuffDescriptionIconPath": convert_string(excel_instance.DeBuffDescriptionIconPathField(), password),
-        "BuffGroupProb": convert_int(excel_instance.BuffGroupProbField(), password),
+        "BuffGroupProb": convert_long(excel_instance.BuffGroupProbField(), password),
     }
 
 def dump_ExcelDB_EventContentCardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "CardGroupId": convert_int(excel_instance.CardGroupIdField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
         "IconPath": convert_string(excel_instance.IconPathField(), password),
         "BackIconPath": convert_string(excel_instance.BackIconPathField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
     }
 
 def dump_ExcelDB_EventContentCardShopExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "Id": convert_int(excel_instance.IdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Rarity": Rarity(convert_int(excel_instance.RarityField(), password)).name,
-        "CostGoodsId": convert_int(excel_instance.CostGoodsIdField(), password),
+        "CostGoodsId": convert_long(excel_instance.CostGoodsIdField(), password),
         "CardGroupId": convert_int(excel_instance.CardGroupIdField(), password),
         "IsLegacy": bool(excel_instance.IsLegacyField()),
         "RefreshGroup": convert_int(excel_instance.RefreshGroupField(), password),
         "Prob": convert_int(excel_instance.ProbField(), password),
         "ProbWeight1": convert_int(excel_instance.ProbWeight1Field(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
-        "RewardParcelAmount": [convert_int(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardParcelAmount": [convert_long(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
     }
 
 def dump_ExcelDB_EventContentCardShopModifyExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "UsePrefabName": convert_string(excel_instance.UsePrefabNameField(), password),
     }
 
 def dump_ExcelDB_EventContentChangeExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "ChangeCount": convert_int(excel_instance.ChangeCountField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "ChangeCount": convert_long(excel_instance.ChangeCountField(), password),
         "IsLast": bool(excel_instance.IsLastField()),
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardId": convert_int(excel_instance.RewardIdField(), password),
+        "RewardId": convert_long(excel_instance.RewardIdField(), password),
         "RewardAmount": convert_int(excel_instance.RewardAmountField(), password),
         "ChangeCostType": ParcelType(convert_int(excel_instance.ChangeCostTypeField(), password)).name,
-        "ChangeCostId": convert_int(excel_instance.ChangeCostIdField(), password),
+        "ChangeCostId": convert_long(excel_instance.ChangeCostIdField(), password),
         "ChangeCostAmount": convert_int(excel_instance.ChangeCostAmountField(), password),
     }
 
 def dump_ExcelDB_EventContentChangeScenarioExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "ChangeType": EventChangeType(convert_int(excel_instance.ChangeTypeField(), password)).name,
-        "ChangeCount": convert_int(excel_instance.ChangeCountField(), password),
-        "ScenarioGroupId": convert_int(excel_instance.ScenarioGroupIdField(), password),
+        "ChangeCount": convert_long(excel_instance.ChangeCountField(), password),
+        "ScenarioGroupId": convert_long(excel_instance.ScenarioGroupIdField(), password),
     }
 
 def dump_ExcelDB_EventContentCharacterBonusExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
         "EventContentItemType": [EventContentItemType(convert_int(excel_instance.EventContentItemTypeField(j), password)).name for j in range(excel_instance.EventContentItemTypeFieldLength())],
-        "BonusPercentage": [convert_int(excel_instance.BonusPercentageField(j), password) for j in range(excel_instance.BonusPercentageFieldLength())],
+        "BonusPercentage": [convert_long(excel_instance.BonusPercentageField(j), password) for j in range(excel_instance.BonusPercentageFieldLength())],
     }
 
 def dump_ExcelDB_EventContentClueExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "ClueId": convert_int(excel_instance.ClueIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "ClueId": convert_long(excel_instance.ClueIdField(), password),
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
         "SlotClueImagePath": convert_string(excel_instance.SlotClueImagePathField(), password),
         "ClueImagePath": convert_string(excel_instance.ClueImagePathField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
-        "RewardParcelAmount": [convert_int(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardParcelAmount": [convert_long(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
         "HintUse": bool(excel_instance.HintUseField()),
         "Hintlocalizeid": convert_uint(excel_instance.HintlocalizeidField(), password),
     }
 
 def dump_ExcelDB_EventContentClueSearchExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "TitleLocalize": convert_uint(excel_instance.TitleLocalizeField(), password),
-        "SearchCostGoodsId": convert_int(excel_instance.SearchCostGoodsIdField(), password),
-        "DeductionPointItemId": convert_int(excel_instance.DeductionPointItemIdField(), password),
-        "InspirationConvertCount": convert_int(excel_instance.InspirationConvertCountField(), password),
-        "MaxSearchCount": convert_int(excel_instance.MaxSearchCountField(), password),
+        "SearchCostGoodsId": convert_long(excel_instance.SearchCostGoodsIdField(), password),
+        "DeductionPointItemId": convert_long(excel_instance.DeductionPointItemIdField(), password),
+        "InspirationConvertCount": convert_long(excel_instance.InspirationConvertCountField(), password),
+        "MaxSearchCount": convert_long(excel_instance.MaxSearchCountField(), password),
         "UsePrefabName": convert_string(excel_instance.UsePrefabNameField(), password),
         "ClueBGImagePath": convert_string(excel_instance.ClueBGImagePathField(), password),
     }
 
 def dump_ExcelDB_EventContentClueSearchRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
-        "RewardParcelAmount": [convert_int(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardParcelAmount": [convert_long(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
     }
 
 def dump_ExcelDB_EventContentClueSearchRoundExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "Round": convert_int(excel_instance.RoundField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "Round": convert_long(excel_instance.RoundField(), password),
         "IsLoop": bool(excel_instance.IsLoopField()),
         "TargetImagePath": convert_string(excel_instance.TargetImagePathField(), password),
         "Localizeld": convert_uint(excel_instance.LocalizeldField(), password),
-        "RewardId": convert_int(excel_instance.RewardIdField(), password),
+        "RewardId": convert_long(excel_instance.RewardIdField(), password),
         "ClueSlotNumber": [convert_int(excel_instance.ClueSlotNumberField(j), password) for j in range(excel_instance.ClueSlotNumberFieldLength())],
-        "ClueId": [convert_int(excel_instance.ClueIdField(j), password) for j in range(excel_instance.ClueIdFieldLength())],
-        "ClueCostAmount": [convert_int(excel_instance.ClueCostAmountField(j), password) for j in range(excel_instance.ClueCostAmountFieldLength())],
+        "ClueId": [convert_long(excel_instance.ClueIdField(j), password) for j in range(excel_instance.ClueIdFieldLength())],
+        "ClueCostAmount": [convert_long(excel_instance.ClueCostAmountField(j), password) for j in range(excel_instance.ClueCostAmountFieldLength())],
         "HintlocalizeId": convert_uint(excel_instance.HintlocalizeIdField(), password),
         "ClearlocalizeId": convert_uint(excel_instance.ClearlocalizeIdField(), password),
         "ClearPageImagePath": convert_string(excel_instance.ClearPageImagePathField(), password),
@@ -9633,13 +9659,13 @@ def dump_ExcelDB_EventContentClueSearchRoundExcel(excel_instance, password: byte
 
 def dump_ExcelDB_EventContentCollectionExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "UnlockConditionType": CollectionUnlockType(convert_int(excel_instance.UnlockConditionTypeField(), password)).name,
-        "UnlockConditionParameter": [convert_int(excel_instance.UnlockConditionParameterField(j), password) for j in range(excel_instance.UnlockConditionParameterFieldLength())],
+        "UnlockConditionParameter": [convert_long(excel_instance.UnlockConditionParameterField(j), password) for j in range(excel_instance.UnlockConditionParameterFieldLength())],
         "MultipleConditionCheckType": MultipleConditionCheckType(convert_int(excel_instance.MultipleConditionCheckTypeField(), password)).name,
-        "UnlockConditionCount": convert_int(excel_instance.UnlockConditionCountField(), password),
+        "UnlockConditionCount": convert_long(excel_instance.UnlockConditionCountField(), password),
         "IsObject": bool(excel_instance.IsObjectField()),
         "IsObjectOnFullResource": bool(excel_instance.IsObjectOnFullResourceField()),
         "IsHorizon": bool(excel_instance.IsHorizonField()),
@@ -9653,16 +9679,16 @@ def dump_ExcelDB_EventContentCollectionExcel(excel_instance, password: bytes = b
 
 def dump_ExcelDB_EventContentConcentrationCardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "CardId": convert_int(excel_instance.CardIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "CardId": convert_long(excel_instance.CardIdField(), password),
         "Rarity": Rarity(convert_int(excel_instance.RarityField(), password)).name,
         "ImagePath": convert_string(excel_instance.ImagePathField(), password),
     }
 
 def dump_ExcelDB_EventContentConcentrationExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "CostGoodsId": convert_int(excel_instance.CostGoodsIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "CostGoodsId": convert_long(excel_instance.CostGoodsIdField(), password),
         "MaxCardPairCount": convert_int(excel_instance.MaxCardPairCountField(), password),
         "MaxCardOpenCount": convert_int(excel_instance.MaxCardOpenCountField(), password),
         "InstantClearRound": convert_int(excel_instance.InstantClearRoundField(), password),
@@ -9672,44 +9698,44 @@ def dump_ExcelDB_EventContentConcentrationExcel(excel_instance, password: bytes 
 
 def dump_ExcelDB_EventContentConcentrationRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "ConcentrationRewardType": ConcentrationRewardType(convert_int(excel_instance.ConcentrationRewardTypeField(), password)).name,
         "Rarity": Rarity(convert_int(excel_instance.RarityField(), password)).name,
         "Round": convert_int(excel_instance.RoundField(), password),
         "IsLoop": bool(excel_instance.IsLoopField()),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
         "RewardParcelAmount": [convert_int(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
     }
 
 def dump_ExcelDB_EventContentConcentrationVoiceExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "VoiceCondition": ConcentrationVoiceCondition(convert_int(excel_instance.VoiceConditionField(), password)).name,
         "VoiceClip": convert_uint(excel_instance.VoiceClipField(), password),
     }
 
 def dump_ExcelDB_EventContentCurrencyItemExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "EventContentItemType": EventContentItemType(convert_int(excel_instance.EventContentItemTypeField(), password)).name,
-        "ItemUniqueId": convert_int(excel_instance.ItemUniqueIdField(), password),
+        "ItemUniqueId": convert_long(excel_instance.ItemUniqueIdField(), password),
         "UseShortCutContentType": convert_string(excel_instance.UseShortCutContentTypeField(), password),
     }
 
 def dump_ExcelDB_EventContentDebuffRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "EventStageId": convert_int(excel_instance.EventStageIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "EventStageId": convert_long(excel_instance.EventStageIdField(), password),
         "EventContentItemType": EventContentItemType(convert_int(excel_instance.EventContentItemTypeField(), password)).name,
-        "RewardPercentage": convert_int(excel_instance.RewardPercentageField(), password),
+        "RewardPercentage": convert_long(excel_instance.RewardPercentageField(), password),
     }
 
 def dump_ExcelDB_EventContentDiceRaceEffectExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "EventContentDiceRaceResultType": EventContentDiceRaceResultType(convert_int(excel_instance.EventContentDiceRaceResultTypeField(), password)).name,
         "IsDiceResult": bool(excel_instance.IsDiceResultField()),
         "AniClip": convert_string(excel_instance.AniClipField(), password),
@@ -9718,8 +9744,8 @@ def dump_ExcelDB_EventContentDiceRaceEffectExcel(excel_instance, password: bytes
 
 def dump_ExcelDB_EventContentDiceRaceExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "DiceCostGoodsId": convert_int(excel_instance.DiceCostGoodsIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "DiceCostGoodsId": convert_long(excel_instance.DiceCostGoodsIdField(), password),
         "SkipableLap": convert_int(excel_instance.SkipableLapField(), password),
         "DiceRacePawnPrefab": convert_string(excel_instance.DiceRacePawnPrefabField(), password),
         "IsUsingFixedDice": bool(excel_instance.IsUsingFixedDiceField()),
@@ -9729,20 +9755,20 @@ def dump_ExcelDB_EventContentDiceRaceExcel(excel_instance, password: bytes = b""
 
 def dump_ExcelDB_EventContentDiceRaceNodeExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "NodeId": convert_int(excel_instance.NodeIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "NodeId": convert_long(excel_instance.NodeIdField(), password),
         "EventContentDiceRaceNodeType": EventContentDiceRaceNodeType(convert_int(excel_instance.EventContentDiceRaceNodeTypeField(), password)).name,
         "MoveForwardTypeArg": convert_int(excel_instance.MoveForwardTypeArgField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
-        "RewardAmount": [convert_int(excel_instance.RewardAmountField(j), password) for j in range(excel_instance.RewardAmountFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardAmount": [convert_long(excel_instance.RewardAmountField(j), password) for j in range(excel_instance.RewardAmountFieldLength())],
     }
 
 def dump_ExcelDB_EventContentDiceRaceProbExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "EventContentDiceRaceResultType": EventContentDiceRaceResultType(convert_int(excel_instance.EventContentDiceRaceResultTypeField(), password)).name,
-        "CostItemId": convert_int(excel_instance.CostItemIdField(), password),
+        "CostItemId": convert_long(excel_instance.CostItemIdField(), password),
         "CostItemAmount": convert_int(excel_instance.CostItemAmountField(), password),
         "DiceResult": convert_int(excel_instance.DiceResultField(), password),
         "Prob": convert_int(excel_instance.ProbField(), password),
@@ -9750,13 +9776,13 @@ def dump_ExcelDB_EventContentDiceRaceProbExcel(excel_instance, password: bytes =
 
 def dump_ExcelDB_EventContentDiceRaceTotalRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "RewardID": convert_int(excel_instance.RewardIDField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "RewardID": convert_long(excel_instance.RewardIDField(), password),
         "RequiredLapFinishCount": convert_int(excel_instance.RequiredLapFinishCountField(), password),
         "DisplayLapFinishCount": convert_int(excel_instance.DisplayLapFinishCountField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
-        "RewardParcelAmount": [convert_int(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardParcelAmount": [convert_long(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
     }
 
 def dump_ExcelDB_EventContentFortuneGachaExcel(excel_instance, password: bytes = b"") -> dict:
@@ -9780,23 +9806,23 @@ def dump_ExcelDB_EventContentFortuneGachaModifyExcel(excel_instance, password: b
 
 def dump_ExcelDB_EventContentFortuneGachaShopExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "Id": convert_int(excel_instance.IdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Grade": convert_int(excel_instance.GradeField(), password),
-        "CostGoodsId": convert_int(excel_instance.CostGoodsIdField(), password),
+        "CostGoodsId": convert_long(excel_instance.CostGoodsIdField(), password),
         "IsLegacy": bool(excel_instance.IsLegacyField()),
         "FortuneGachaGroupId": convert_int(excel_instance.FortuneGachaGroupIdField(), password),
         "Prob": convert_int(excel_instance.ProbField(), password),
         "ProbModifyValue": convert_int(excel_instance.ProbModifyValueField(), password),
         "ProbModifyLimit": convert_int(excel_instance.ProbModifyLimitField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
-        "RewardParcelAmount": [convert_int(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardParcelAmount": [convert_long(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
     }
 
 def dump_ExcelDB_EventContentLobbyMenuExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "EventContentType": EventContentType(convert_int(excel_instance.EventContentTypeField(), password)).name,
         "IconSpriteName": convert_string(excel_instance.IconSpriteNameField(), password),
         "ButtonText": convert_string(excel_instance.ButtonTextField(), password),
@@ -9808,61 +9834,61 @@ def dump_ExcelDB_EventContentLobbyMenuExcel(excel_instance, password: bytes = b"
 
 def dump_ExcelDB_EventContentLocationExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "Id": convert_int(excel_instance.IdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
         "PrefabPath": convert_string(excel_instance.PrefabPathField(), password),
         "BGPath": convert_string(excel_instance.BGPathField(), password),
         "LocationResetScheduleCount": convert_int(excel_instance.LocationResetScheduleCountField(), password),
         "ScheduleEventPointCostParcelType": ParcelType(convert_int(excel_instance.ScheduleEventPointCostParcelTypeField(), password)).name,
-        "ScheduleEventPointCostParcelId": convert_int(excel_instance.ScheduleEventPointCostParcelIdField(), password),
-        "ScheduleEventPointCostParcelAmount": convert_int(excel_instance.ScheduleEventPointCostParcelAmountField(), password),
+        "ScheduleEventPointCostParcelId": convert_long(excel_instance.ScheduleEventPointCostParcelIdField(), password),
+        "ScheduleEventPointCostParcelAmount": convert_long(excel_instance.ScheduleEventPointCostParcelAmountField(), password),
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardParcelId": convert_int(excel_instance.RewardParcelIdField(), password),
-        "InformationGroupId": convert_int(excel_instance.InformationGroupIdField(), password),
+        "RewardParcelId": convert_long(excel_instance.RewardParcelIdField(), password),
+        "InformationGroupId": convert_long(excel_instance.InformationGroupIdField(), password),
     }
 
 def dump_ExcelDB_EventContentLocationRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "Location": convert_string(excel_instance.LocationField(), password),
-        "ScheduleGroupId": convert_int(excel_instance.ScheduleGroupIdField(), password),
-        "OrderInGroup": convert_int(excel_instance.OrderInGroupField(), password),
-        "Id": convert_int(excel_instance.IdField(), password),
+        "ScheduleGroupId": convert_long(excel_instance.ScheduleGroupIdField(), password),
+        "OrderInGroup": convert_long(excel_instance.OrderInGroupField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "ProgressTexture": convert_string(excel_instance.ProgressTextureField(), password),
         "VoiceId": [convert_uint(excel_instance.VoiceIdField(j), password) for j in range(excel_instance.VoiceIdFieldLength())],
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
-        "LocationRank": convert_int(excel_instance.LocationRankField(), password),
-        "FavorExp": convert_int(excel_instance.FavorExpField(), password),
-        "SecretStoneAmount": convert_int(excel_instance.SecretStoneAmountField(), password),
-        "SecretStoneProb": convert_int(excel_instance.SecretStoneProbField(), password),
-        "ExtraFavorExp": convert_int(excel_instance.ExtraFavorExpField(), password),
-        "ExtraFavorExpProb": convert_int(excel_instance.ExtraFavorExpProbField(), password),
+        "LocationRank": convert_long(excel_instance.LocationRankField(), password),
+        "FavorExp": convert_long(excel_instance.FavorExpField(), password),
+        "SecretStoneAmount": convert_long(excel_instance.SecretStoneAmountField(), password),
+        "SecretStoneProb": convert_long(excel_instance.SecretStoneProbField(), password),
+        "ExtraFavorExp": convert_long(excel_instance.ExtraFavorExpField(), password),
+        "ExtraFavorExpProb": convert_long(excel_instance.ExtraFavorExpProbField(), password),
         "ExtraRewardParcelType": [ParcelType(convert_int(excel_instance.ExtraRewardParcelTypeField(j), password)).name for j in range(excel_instance.ExtraRewardParcelTypeFieldLength())],
-        "ExtraRewardParcelId": [convert_int(excel_instance.ExtraRewardParcelIdField(j), password) for j in range(excel_instance.ExtraRewardParcelIdFieldLength())],
-        "ExtraRewardAmount": [convert_int(excel_instance.ExtraRewardAmountField(j), password) for j in range(excel_instance.ExtraRewardAmountFieldLength())],
-        "ExtraRewardProb": [convert_int(excel_instance.ExtraRewardProbField(j), password) for j in range(excel_instance.ExtraRewardProbFieldLength())],
+        "ExtraRewardParcelId": [convert_long(excel_instance.ExtraRewardParcelIdField(j), password) for j in range(excel_instance.ExtraRewardParcelIdFieldLength())],
+        "ExtraRewardAmount": [convert_long(excel_instance.ExtraRewardAmountField(j), password) for j in range(excel_instance.ExtraRewardAmountFieldLength())],
+        "ExtraRewardProb": [convert_long(excel_instance.ExtraRewardProbField(j), password) for j in range(excel_instance.ExtraRewardProbFieldLength())],
         "IsExtraRewardDisplayed": [bool(excel_instance.IsExtraRewardDisplayedField(j)) for j in range(excel_instance.IsExtraRewardDisplayedFieldLength())],
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
-        "RewardAmount": [convert_int(excel_instance.RewardAmountField(j), password) for j in range(excel_instance.RewardAmountFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardAmount": [convert_long(excel_instance.RewardAmountField(j), password) for j in range(excel_instance.RewardAmountFieldLength())],
     }
 
 def dump_ExcelDB_EventContentMeetupExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
-        "ConditionScenarioGroupId": convert_int(excel_instance.ConditionScenarioGroupIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
+        "ConditionScenarioGroupId": convert_long(excel_instance.ConditionScenarioGroupIdField(), password),
         "ConditionType": MeetupConditionType(convert_int(excel_instance.ConditionTypeField(), password)).name,
-        "ConditionParameter": [convert_int(excel_instance.ConditionParameterField(j), password) for j in range(excel_instance.ConditionParameterFieldLength())],
+        "ConditionParameter": [convert_long(excel_instance.ConditionParameterField(j), password) for j in range(excel_instance.ConditionParameterFieldLength())],
         "ConditionPrintType": MeetupConditionPrintType(convert_int(excel_instance.ConditionPrintTypeField(), password)).name,
     }
 
 def dump_ExcelDB_EventContentMeetupInfoExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "CostParcelType": ParcelType(convert_int(excel_instance.CostParcelTypeField(), password)).name,
-        "CostId": convert_int(excel_instance.CostIdField(), password),
+        "CostId": convert_long(excel_instance.CostIdField(), password),
         "CostAmount": convert_int(excel_instance.CostAmountField(), password),
     }
 
@@ -9876,16 +9902,16 @@ def dump_ExcelDB_EventContentMiniEventShortCutExcel(excel_instance, password: by
 
 def dump_ExcelDB_EventContentMiniEventTokenExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "ItemUniqueId": convert_int(excel_instance.ItemUniqueIdField(), password),
-        "MaximumAmount": convert_int(excel_instance.MaximumAmountField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "ItemUniqueId": convert_long(excel_instance.ItemUniqueIdField(), password),
+        "MaximumAmount": convert_long(excel_instance.MaximumAmountField(), password),
     }
 
 def dump_ExcelDB_EventContentMissionExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "GroupName": convert_string(excel_instance.GroupNameField(), password),
         "Category": MissionCategory(convert_int(excel_instance.CategoryField(), password)).name,
         "Description": convert_uint(excel_instance.DescriptionField(), password),
@@ -9893,25 +9919,25 @@ def dump_ExcelDB_EventContentMissionExcel(excel_instance, password: bytes = b"")
         "ToastDisplayType": MissionToastDisplayConditionType(convert_int(excel_instance.ToastDisplayTypeField(), password)).name,
         "ToastImagePath": convert_string(excel_instance.ToastImagePathField(), password),
         "ViewFlag": bool(excel_instance.ViewFlagField()),
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
-        "PreMissionId": [convert_int(excel_instance.PreMissionIdField(j), password) for j in range(excel_instance.PreMissionIdFieldLength())],
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
+        "PreMissionId": [convert_long(excel_instance.PreMissionIdField(j), password) for j in range(excel_instance.PreMissionIdFieldLength())],
         "TargetGroup": TargetGroup(convert_int(excel_instance.TargetGroupField(), password)).name,
-        "AccountLevel": convert_int(excel_instance.AccountLevelField(), password),
+        "AccountLevel": convert_long(excel_instance.AccountLevelField(), password),
         "ShortcutUI": [convert_string(excel_instance.ShortcutUIField(j), password) for j in range(excel_instance.ShortcutUIFieldLength())],
-        "ChallengeStageShortcut": convert_int(excel_instance.ChallengeStageShortcutField(), password),
+        "ChallengeStageShortcut": convert_long(excel_instance.ChallengeStageShortcutField(), password),
         "CompleteConditionType": MissionCompleteConditionType(convert_int(excel_instance.CompleteConditionTypeField(), password)).name,
         "IsCompleteExtensionTime": bool(excel_instance.IsCompleteExtensionTimeField()),
-        "CompleteConditionCount": convert_int(excel_instance.CompleteConditionCountField(), password),
-        "CompleteConditionParameter": [convert_int(excel_instance.CompleteConditionParameterField(j), password) for j in range(excel_instance.CompleteConditionParameterFieldLength())],
+        "CompleteConditionCount": convert_long(excel_instance.CompleteConditionCountField(), password),
+        "CompleteConditionParameter": [convert_long(excel_instance.CompleteConditionParameterField(j), password) for j in range(excel_instance.CompleteConditionParameterFieldLength())],
         "CompleteConditionParameterTag": [Tag(convert_int(excel_instance.CompleteConditionParameterTagField(j), password)).name for j in range(excel_instance.CompleteConditionParameterTagFieldLength())],
         "RewardIcon": convert_string(excel_instance.RewardIconField(), password),
-        "CompleteConditionMissionId": [convert_int(excel_instance.CompleteConditionMissionIdField(j), password) for j in range(excel_instance.CompleteConditionMissionIdFieldLength())],
-        "CompleteConditionMissionCount": convert_int(excel_instance.CompleteConditionMissionCountField(), password),
+        "CompleteConditionMissionId": [convert_long(excel_instance.CompleteConditionMissionIdField(j), password) for j in range(excel_instance.CompleteConditionMissionIdFieldLength())],
+        "CompleteConditionMissionCount": convert_long(excel_instance.CompleteConditionMissionCountField(), password),
         "MissionRewardParcelType": [ParcelType(convert_int(excel_instance.MissionRewardParcelTypeField(j), password)).name for j in range(excel_instance.MissionRewardParcelTypeFieldLength())],
-        "MissionRewardParcelId": [convert_int(excel_instance.MissionRewardParcelIdField(j), password) for j in range(excel_instance.MissionRewardParcelIdFieldLength())],
+        "MissionRewardParcelId": [convert_long(excel_instance.MissionRewardParcelIdField(j), password) for j in range(excel_instance.MissionRewardParcelIdFieldLength())],
         "MissionRewardAmount": [convert_int(excel_instance.MissionRewardAmountField(j), password) for j in range(excel_instance.MissionRewardAmountFieldLength())],
         "ConditionRewardParcelType": [ParcelType(convert_int(excel_instance.ConditionRewardParcelTypeField(j), password)).name for j in range(excel_instance.ConditionRewardParcelTypeFieldLength())],
-        "ConditionRewardParcelId": [convert_int(excel_instance.ConditionRewardParcelIdField(j), password) for j in range(excel_instance.ConditionRewardParcelIdFieldLength())],
+        "ConditionRewardParcelId": [convert_long(excel_instance.ConditionRewardParcelIdField(j), password) for j in range(excel_instance.ConditionRewardParcelIdFieldLength())],
         "ConditionRewardAmount": [convert_int(excel_instance.ConditionRewardAmountField(j), password) for j in range(excel_instance.ConditionRewardAmountFieldLength())],
     }
 
@@ -9928,8 +9954,8 @@ def dump_ExcelDB_EventContentNotifyExcel(excel_instance, password: bytes = b"") 
 
 def dump_ExcelDB_EventContentPlayGuideExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "IsPcBuild": bool(excel_instance.IsPcBuildField()),
         "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
         "GuideTitle": convert_string(excel_instance.GuideTitleField(), password),
@@ -9939,46 +9965,46 @@ def dump_ExcelDB_EventContentPlayGuideExcel(excel_instance, password: bytes = b"
 
 def dump_ExcelDB_EventContentScenarioExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "ReturnScenarioPlay": bool(excel_instance.ReturnScenarioPlayField()),
         "ReplayDisplayGroup": convert_int(excel_instance.ReplayDisplayGroupField(), password),
-        "Order": convert_int(excel_instance.OrderField(), password),
-        "RecollectionNumber": convert_int(excel_instance.RecollectionNumberField(), password),
+        "Order": convert_long(excel_instance.OrderField(), password),
+        "RecollectionNumber": convert_long(excel_instance.RecollectionNumberField(), password),
         "IsRecollection": bool(excel_instance.IsRecollectionField()),
         "IsMeetup": bool(excel_instance.IsMeetupField()),
         "IsOmnibus": bool(excel_instance.IsOmnibusField()),
-        "ScenarioGroupId": [convert_int(excel_instance.ScenarioGroupIdField(j), password) for j in range(excel_instance.ScenarioGroupIdFieldLength())],
+        "ScenarioGroupId": [convert_long(excel_instance.ScenarioGroupIdField(j), password) for j in range(excel_instance.ScenarioGroupIdFieldLength())],
         "ScenarioConditionType": EventContentScenarioConditionType(convert_int(excel_instance.ScenarioConditionTypeField(), password)).name,
-        "ConditionAmount": convert_int(excel_instance.ConditionAmountField(), password),
-        "ConditionEventContentId": convert_int(excel_instance.ConditionEventContentIdField(), password),
-        "ClearedScenarioGroupId": convert_int(excel_instance.ClearedScenarioGroupIdField(), password),
+        "ConditionAmount": convert_long(excel_instance.ConditionAmountField(), password),
+        "ConditionEventContentId": convert_long(excel_instance.ConditionEventContentIdField(), password),
+        "ClearedScenarioGroupId": convert_long(excel_instance.ClearedScenarioGroupIdField(), password),
         "RecollectionSummaryLocalizeScenarioId": convert_uint(excel_instance.RecollectionSummaryLocalizeScenarioIdField(), password),
         "RecollectionResource": convert_string(excel_instance.RecollectionResourceField(), password),
         "IsRecollectionHorizon": bool(excel_instance.IsRecollectionHorizonField()),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardId": [convert_int(excel_instance.RewardIdField(j), password) for j in range(excel_instance.RewardIdFieldLength())],
+        "RewardId": [convert_long(excel_instance.RewardIdField(j), password) for j in range(excel_instance.RewardIdFieldLength())],
         "RewardAmount": [convert_int(excel_instance.RewardAmountField(j), password) for j in range(excel_instance.RewardAmountFieldLength())],
     }
 
 def dump_ExcelDB_EventContentSeasonExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "OriginalEventContentId": convert_int(excel_instance.OriginalEventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "OriginalEventContentId": convert_long(excel_instance.OriginalEventContentIdField(), password),
         "IsReturn": bool(excel_instance.IsReturnField()),
         "Name": convert_string(excel_instance.NameField(), password),
         "EventContentType": EventContentType(convert_int(excel_instance.EventContentTypeField(), password)).name,
         "OpenConditionContent": OpenConditionContent(convert_int(excel_instance.OpenConditionContentField(), password)).name,
-        "EventCampaignStageId": [convert_int(excel_instance.EventCampaignStageIdField(j), password) for j in range(excel_instance.EventCampaignStageIdFieldLength())],
-        "ScenarioModeId": [convert_int(excel_instance.ScenarioModeIdField(j), password) for j in range(excel_instance.ScenarioModeIdFieldLength())],
-        "ScenarioGroupId": [convert_int(excel_instance.ScenarioGroupIdField(j), password) for j in range(excel_instance.ScenarioGroupIdFieldLength())],
+        "EventCampaignStageId": [convert_long(excel_instance.EventCampaignStageIdField(j), password) for j in range(excel_instance.EventCampaignStageIdFieldLength())],
+        "ScenarioModeId": [convert_long(excel_instance.ScenarioModeIdField(j), password) for j in range(excel_instance.ScenarioModeIdFieldLength())],
+        "ScenarioGroupId": [convert_long(excel_instance.ScenarioGroupIdField(j), password) for j in range(excel_instance.ScenarioGroupIdFieldLength())],
         "EventDisplay": bool(excel_instance.EventDisplayField()),
         "IconOrder": convert_int(excel_instance.IconOrderField(), password),
         "SubEventType": SubEventType(convert_int(excel_instance.SubEventTypeField(), password)).name,
         "SubEvent": bool(excel_instance.SubEventField()),
-        "EventItemId": convert_int(excel_instance.EventItemIdField(), password),
-        "MainEventId": convert_int(excel_instance.MainEventIdField(), password),
-        "EventChangeOpenCondition": convert_int(excel_instance.EventChangeOpenConditionField(), password),
+        "EventItemId": convert_long(excel_instance.EventItemIdField(), password),
+        "MainEventId": convert_long(excel_instance.MainEventIdField(), password),
+        "EventChangeOpenCondition": convert_long(excel_instance.EventChangeOpenConditionField(), password),
         "BeforehandExposedTime": convert_string(excel_instance.BeforehandExposedTimeField(), password),
         "EventContentOpenTime": convert_string(excel_instance.EventContentOpenTimeField(), password),
         "EventContentCloseNoteTime": convert_string(excel_instance.EventContentCloseNoteTimeField(), password),
@@ -9987,11 +10013,11 @@ def dump_ExcelDB_EventContentSeasonExcel(excel_instance, password: bytes = b"") 
         "MainIconParcelPath": convert_string(excel_instance.MainIconParcelPathField(), password),
         "SubIconParcelPath": convert_string(excel_instance.SubIconParcelPathField(), password),
         "BeforehandBgImagePath": convert_string(excel_instance.BeforehandBgImagePathField(), password),
-        "MinigamePrologScenarioGroupId": convert_int(excel_instance.MinigamePrologScenarioGroupIdField(), password),
-        "BeforehandScenarioGroupId": [convert_int(excel_instance.BeforehandScenarioGroupIdField(j), password) for j in range(excel_instance.BeforehandScenarioGroupIdFieldLength())],
+        "MinigamePrologScenarioGroupId": convert_long(excel_instance.MinigamePrologScenarioGroupIdField(), password),
+        "BeforehandScenarioGroupId": [convert_long(excel_instance.BeforehandScenarioGroupIdField(j), password) for j in range(excel_instance.BeforehandScenarioGroupIdFieldLength())],
         "MainBannerImagePath": convert_string(excel_instance.MainBannerImagePathField(), password),
         "MainBgImagePath": convert_string(excel_instance.MainBgImagePathField(), password),
-        "ShiftTriggerStageId": convert_int(excel_instance.ShiftTriggerStageIdField(), password),
+        "ShiftTriggerStageId": convert_long(excel_instance.ShiftTriggerStageIdField(), password),
         "ShiftMainBgImagePath": convert_string(excel_instance.ShiftMainBgImagePathField(), password),
         "MinigameLobbyPrefabName": convert_string(excel_instance.MinigameLobbyPrefabNameField(), password),
         "MinigameVictoryPrefabName": convert_string(excel_instance.MinigameVictoryPrefabNameField(), password),
@@ -10000,25 +10026,25 @@ def dump_ExcelDB_EventContentSeasonExcel(excel_instance, password: bytes = b"") 
         "CardBgImagePath": convert_string(excel_instance.CardBgImagePathField(), password),
         "EventAssist": bool(excel_instance.EventAssistField()),
         "EventContentReleaseType": EventContentReleaseType(convert_int(excel_instance.EventContentReleaseTypeField(), password)).name,
-        "EventContentStageRewardIdPermanent": convert_int(excel_instance.EventContentStageRewardIdPermanentField(), password),
+        "EventContentStageRewardIdPermanent": convert_long(excel_instance.EventContentStageRewardIdPermanentField(), password),
         "RewardTagPermanent": convert_float(excel_instance.RewardTagPermanentField(), password),
-        "MiniEventShortCutScenarioModeId": convert_int(excel_instance.MiniEventShortCutScenarioModeIdField(), password),
-        "ScenarioContentCollectionGroupId": convert_int(excel_instance.ScenarioContentCollectionGroupIdField(), password),
+        "MiniEventShortCutScenarioModeId": convert_long(excel_instance.MiniEventShortCutScenarioModeIdField(), password),
+        "ScenarioContentCollectionGroupId": convert_long(excel_instance.ScenarioContentCollectionGroupIdField(), password),
     }
 
 def dump_ExcelDB_EventContentShopExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "Id": convert_int(excel_instance.IdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
         "CategoryType": convert_float(excel_instance.CategoryTypeField(), password),
         "IsLegacy": bool(excel_instance.IsLegacyField()),
-        "GoodsId": [convert_int(excel_instance.GoodsIdField(j), password) for j in range(excel_instance.GoodsIdFieldLength())],
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
+        "GoodsId": [convert_long(excel_instance.GoodsIdField(j), password) for j in range(excel_instance.GoodsIdFieldLength())],
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
         "SalePeriodFrom": convert_string(excel_instance.SalePeriodFromField(), password),
         "SalePeriodTo": convert_string(excel_instance.SalePeriodToField(), password),
-        "PurchaseCooltimeMin": convert_int(excel_instance.PurchaseCooltimeMinField(), password),
-        "PurchaseCountLimit": convert_int(excel_instance.PurchaseCountLimitField(), password),
+        "PurchaseCooltimeMin": convert_long(excel_instance.PurchaseCooltimeMinField(), password),
+        "PurchaseCountLimit": convert_long(excel_instance.PurchaseCountLimitField(), password),
         "PurchaseCountResetType": PurchaseCountResetType(convert_int(excel_instance.PurchaseCountResetTypeField(), password)).name,
         "BuyReportEventName": convert_string(excel_instance.BuyReportEventNameField(), password),
         "RestrictBuyWhenInventoryFull": bool(excel_instance.RestrictBuyWhenInventoryFullField()),
@@ -10026,16 +10052,16 @@ def dump_ExcelDB_EventContentShopExcel(excel_instance, password: bytes = b"") ->
 
 def dump_ExcelDB_EventContentShopInfoExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "CategoryType": convert_float(excel_instance.CategoryTypeField(), password),
         "LocalizeCode": convert_uint(excel_instance.LocalizeCodeField(), password),
         "CostParcelType": [ParcelType(convert_int(excel_instance.CostParcelTypeField(j), password)).name for j in range(excel_instance.CostParcelTypeFieldLength())],
-        "CostParcelId": [convert_int(excel_instance.CostParcelIdField(j), password) for j in range(excel_instance.CostParcelIdFieldLength())],
+        "CostParcelId": [convert_long(excel_instance.CostParcelIdField(j), password) for j in range(excel_instance.CostParcelIdFieldLength())],
         "IsRefresh": bool(excel_instance.IsRefreshField()),
         "IsSoldOutDimmed": bool(excel_instance.IsSoldOutDimmedField()),
-        "AutoRefreshCoolTime": convert_int(excel_instance.AutoRefreshCoolTimeField(), password),
-        "RefreshAbleCount": convert_int(excel_instance.RefreshAbleCountField(), password),
-        "GoodsId": [convert_int(excel_instance.GoodsIdField(j), password) for j in range(excel_instance.GoodsIdFieldLength())],
+        "AutoRefreshCoolTime": convert_long(excel_instance.AutoRefreshCoolTimeField(), password),
+        "RefreshAbleCount": convert_long(excel_instance.RefreshAbleCountField(), password),
+        "GoodsId": [convert_long(excel_instance.GoodsIdField(j), password) for j in range(excel_instance.GoodsIdFieldLength())],
         "OpenPeriodFrom": convert_string(excel_instance.OpenPeriodFromField(), password),
         "OpenPeriodTo": convert_string(excel_instance.OpenPeriodToField(), password),
         "ShopProductUpdateDate": convert_string(excel_instance.ShopProductUpdateDateField(), password),
@@ -10043,12 +10069,12 @@ def dump_ExcelDB_EventContentShopInfoExcel(excel_instance, password: bytes = b""
 
 def dump_ExcelDB_EventContentShopRefreshExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "Id": convert_int(excel_instance.IdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
         "IsLegacy": bool(excel_instance.IsLegacyField()),
-        "GoodsId": convert_int(excel_instance.GoodsIdField(), password),
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
+        "GoodsId": convert_long(excel_instance.GoodsIdField(), password),
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
         "CategoryType": convert_float(excel_instance.CategoryTypeField(), password),
         "RefreshGroup": convert_int(excel_instance.RefreshGroupField(), password),
         "Prob": convert_int(excel_instance.ProbField(), password),
@@ -10058,15 +10084,15 @@ def dump_ExcelDB_EventContentShopRefreshExcel(excel_instance, password: bytes = 
 
 def dump_ExcelDB_EventContentSpecialOperationsExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "PointItemId": convert_int(excel_instance.PointItemIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "PointItemId": convert_long(excel_instance.PointItemIdField(), password),
     }
 
 def dump_ExcelDB_EventContentSpineDialogOffsetExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "EventContentType": EventContentType(convert_int(excel_instance.EventContentTypeField(), password)).name,
-        "CostumeUniqueId": convert_int(excel_instance.CostumeUniqueIdField(), password),
+        "CostumeUniqueId": convert_long(excel_instance.CostumeUniqueIdField(), password),
         "SpineOffsetX": convert_float(excel_instance.SpineOffsetXField(), password),
         "SpineOffsetY": convert_float(excel_instance.SpineOffsetYField(), password),
         "DialogOffsetX": convert_float(excel_instance.DialogOffsetXField(), password),
@@ -10075,63 +10101,63 @@ def dump_ExcelDB_EventContentSpineDialogOffsetExcel(excel_instance, password: by
 
 def dump_ExcelDB_EventContentSpineDisplayPeriodExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "DialogCategory": DialogCategory(convert_int(excel_instance.DialogCategoryField(), password)).name,
-        "CostumeUniqueId": convert_int(excel_instance.CostumeUniqueIdField(), password),
+        "CostumeUniqueId": convert_long(excel_instance.CostumeUniqueIdField(), password),
         "ShowPeriodFrom": convert_string(excel_instance.ShowPeriodFromField(), password),
         "ShowPeriodTo": convert_string(excel_instance.ShowPeriodToField(), password),
-        "ShowWorldRaidConditionIDFrom": convert_int(excel_instance.ShowWorldRaidConditionIDFromField(), password),
-        "ShowWorldRaidConditionIDTo": convert_int(excel_instance.ShowWorldRaidConditionIDToField(), password),
+        "ShowWorldRaidConditionIDFrom": convert_long(excel_instance.ShowWorldRaidConditionIDFromField(), password),
+        "ShowWorldRaidConditionIDTo": convert_long(excel_instance.ShowWorldRaidConditionIDToField(), password),
     }
 
 def dump_ExcelDB_EventContentSpoilerPopupExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "SpoilerPopupTitle": convert_uint(excel_instance.SpoilerPopupTitleField(), password),
         "SpoilerPopupDescription": convert_uint(excel_instance.SpoilerPopupDescriptionField(), password),
         "PopupType": SpoilerPopupType(convert_int(excel_instance.PopupTypeField(), password)).name,
-        "ConditionScenarioModeId": convert_int(excel_instance.ConditionScenarioModeIdField(), password),
+        "ConditionScenarioModeId": convert_long(excel_instance.ConditionScenarioModeIdField(), password),
     }
 
 def dump_ExcelDB_EventContentStageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Name": convert_string(excel_instance.NameField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "StageDifficulty": StageDifficulty(convert_int(excel_instance.StageDifficultyField(), password)).name,
         "StageNumber": convert_string(excel_instance.StageNumberField(), password),
         "StageDisplay": convert_int(excel_instance.StageDisplayField(), password),
-        "PrevStageId": convert_int(excel_instance.PrevStageIdField(), password),
-        "OpenDate": convert_int(excel_instance.OpenDateField(), password),
-        "OpenEventPoint": convert_int(excel_instance.OpenEventPointField(), password),
-        "OpenConditionScenarioPermanentSubEventId": convert_int(excel_instance.OpenConditionScenarioPermanentSubEventIdField(), password),
-        "PrevStageSubEventId": convert_int(excel_instance.PrevStageSubEventIdField(), password),
-        "OpenConditionScenarioId": convert_int(excel_instance.OpenConditionScenarioIdField(), password),
+        "PrevStageId": convert_long(excel_instance.PrevStageIdField(), password),
+        "OpenDate": convert_long(excel_instance.OpenDateField(), password),
+        "OpenEventPoint": convert_long(excel_instance.OpenEventPointField(), password),
+        "OpenConditionScenarioPermanentSubEventId": convert_long(excel_instance.OpenConditionScenarioPermanentSubEventIdField(), password),
+        "PrevStageSubEventId": convert_long(excel_instance.PrevStageSubEventIdField(), password),
+        "OpenConditionScenarioId": convert_long(excel_instance.OpenConditionScenarioIdField(), password),
         "OpenConditionContentType": EventContentType(convert_int(excel_instance.OpenConditionContentTypeField(), password)).name,
-        "OpenConditionContentId": convert_int(excel_instance.OpenConditionContentIdField(), password),
-        "BattleDuration": convert_int(excel_instance.BattleDurationField(), password),
+        "OpenConditionContentId": convert_long(excel_instance.OpenConditionContentIdField(), password),
+        "BattleDuration": convert_long(excel_instance.BattleDurationField(), password),
         "StageEnterCostType": ParcelType(convert_int(excel_instance.StageEnterCostTypeField(), password)).name,
-        "StageEnterCostId": convert_int(excel_instance.StageEnterCostIdField(), password),
+        "StageEnterCostId": convert_long(excel_instance.StageEnterCostIdField(), password),
         "StageEnterCostAmount": convert_int(excel_instance.StageEnterCostAmountField(), password),
         "StageEnterEchelonCount": convert_int(excel_instance.StageEnterEchelonCountField(), password),
-        "StarConditionTacticRankSCount": convert_int(excel_instance.StarConditionTacticRankSCountField(), password),
-        "StarConditionTurnCount": convert_int(excel_instance.StarConditionTurnCountField(), password),
-        "EnterScenarioGroupId": [convert_int(excel_instance.EnterScenarioGroupIdField(j), password) for j in range(excel_instance.EnterScenarioGroupIdFieldLength())],
-        "ClearScenarioGroupId": [convert_int(excel_instance.ClearScenarioGroupIdField(j), password) for j in range(excel_instance.ClearScenarioGroupIdFieldLength())],
+        "StarConditionTacticRankSCount": convert_long(excel_instance.StarConditionTacticRankSCountField(), password),
+        "StarConditionTurnCount": convert_long(excel_instance.StarConditionTurnCountField(), password),
+        "EnterScenarioGroupId": [convert_long(excel_instance.EnterScenarioGroupIdField(j), password) for j in range(excel_instance.EnterScenarioGroupIdFieldLength())],
+        "ClearScenarioGroupId": [convert_long(excel_instance.ClearScenarioGroupIdField(j), password) for j in range(excel_instance.ClearScenarioGroupIdFieldLength())],
         "StrategyMap": convert_string(excel_instance.StrategyMapField(), password),
         "StrategyMapBG": convert_string(excel_instance.StrategyMapBGField(), password),
-        "EventContentStageRewardId": convert_int(excel_instance.EventContentStageRewardIdField(), password),
+        "EventContentStageRewardId": convert_long(excel_instance.EventContentStageRewardIdField(), password),
         "MaxTurn": convert_int(excel_instance.MaxTurnField(), password),
         "StageTopography": StageTopography(convert_int(excel_instance.StageTopographyField(), password)).name,
         "RecommandLevel": convert_int(excel_instance.RecommandLevelField(), password),
-        "BgmId": convert_int(excel_instance.BgmIdField(), password),
+        "BgmId": convert_long(excel_instance.BgmIdField(), password),
         "StrategyEnvironment": StrategyEnvironment(convert_int(excel_instance.StrategyEnvironmentField(), password)).name,
-        "GroundID": convert_int(excel_instance.GroundIDField(), password),
+        "GroundID": convert_long(excel_instance.GroundIDField(), password),
         "ContentType": ContentType(convert_int(excel_instance.ContentTypeField(), password)).name,
-        "BGMId": convert_int(excel_instance.BGMIdField(), password),
+        "BGMId": convert_long(excel_instance.BGMIdField(), password),
         "InstantClear": bool(excel_instance.InstantClearField()),
-        "BuffContentId": convert_int(excel_instance.BuffContentIdField(), password),
-        "FixedEchelonId": convert_int(excel_instance.FixedEchelonIdField(), password),
+        "BuffContentId": convert_long(excel_instance.BuffContentIdField(), password),
+        "FixedEchelonId": convert_long(excel_instance.FixedEchelonIdField(), password),
         "ChallengeDisplay": bool(excel_instance.ChallengeDisplayField()),
         "StarGoal": [StarGoalType(convert_int(excel_instance.StarGoalField(j), password)).name for j in range(excel_instance.StarGoalFieldLength())],
         "StarGoalAmount": [convert_int(excel_instance.StarGoalAmountField(j), password) for j in range(excel_instance.StarGoalAmountFieldLength())],
@@ -10143,37 +10169,37 @@ def dump_ExcelDB_EventContentStageExcel(excel_instance, password: bytes = b"") -
 
 def dump_ExcelDB_EventContentStageRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "RewardTag": convert_float(excel_instance.RewardTagField(), password),
         "RewardProb": convert_int(excel_instance.RewardProbField(), password),
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardId": convert_int(excel_instance.RewardIdField(), password),
+        "RewardId": convert_long(excel_instance.RewardIdField(), password),
         "RewardAmount": convert_int(excel_instance.RewardAmountField(), password),
         "IsDisplayed": bool(excel_instance.IsDisplayedField()),
     }
 
 def dump_ExcelDB_EventContentStageTotalRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "RequiredEventItemAmount": convert_int(excel_instance.RequiredEventItemAmountField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "RequiredEventItemAmount": convert_long(excel_instance.RequiredEventItemAmountField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
-        "RewardParcelAmount": [convert_int(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardParcelAmount": [convert_long(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
     }
 
 def dump_ExcelDB_EventContentTreasureCellRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "LocalizeCodeID": convert_string(excel_instance.LocalizeCodeIDField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
-        "RewardParcelAmount": [convert_int(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardParcelAmount": [convert_long(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
     }
 
 def dump_ExcelDB_EventContentTreasureExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "TitleLocalize": convert_string(excel_instance.TitleLocalizeField(), password),
         "LoopRound": convert_int(excel_instance.LoopRoundField(), password),
         "UsePrefabName": convert_string(excel_instance.UsePrefabNameField(), password),
@@ -10183,14 +10209,14 @@ def dump_ExcelDB_EventContentTreasureExcel(excel_instance, password: bytes = b""
 
 def dump_ExcelDB_EventContentTreasureRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "LocalizeCodeID": convert_string(excel_instance.LocalizeCodeIDField(), password),
         "CellUnderImageWidth": convert_int(excel_instance.CellUnderImageWidthField(), password),
         "CellUnderImageHeight": convert_int(excel_instance.CellUnderImageHeightField(), password),
         "HiddenImage": bool(excel_instance.HiddenImageField()),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
-        "RewardParcelAmount": [convert_int(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardParcelAmount": [convert_long(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
         "CellUnderImagePath": convert_string(excel_instance.CellUnderImagePathField(), password),
         "TreasureSmallImagePath": convert_string(excel_instance.TreasureSmallImagePathField(), password),
         "TreasureSizeIconPath": convert_string(excel_instance.TreasureSizeIconPathField(), password),
@@ -10198,53 +10224,53 @@ def dump_ExcelDB_EventContentTreasureRewardExcel(excel_instance, password: bytes
 
 def dump_ExcelDB_EventContentTreasureRoundExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "TreasureRound": convert_int(excel_instance.TreasureRoundField(), password),
         "TreasureRoundSize": [convert_int(excel_instance.TreasureRoundSizeField(j), password) for j in range(excel_instance.TreasureRoundSizeFieldLength())],
         "CellVisualSortUnstructed": bool(excel_instance.CellVisualSortUnstructedField()),
-        "CellCheckGoodsId": convert_int(excel_instance.CellCheckGoodsIdField(), password),
-        "CellRewardId": convert_int(excel_instance.CellRewardIdField(), password),
-        "RewardID": [convert_int(excel_instance.RewardIDField(j), password) for j in range(excel_instance.RewardIDFieldLength())],
+        "CellCheckGoodsId": convert_long(excel_instance.CellCheckGoodsIdField(), password),
+        "CellRewardId": convert_long(excel_instance.CellRewardIdField(), password),
+        "RewardID": [convert_long(excel_instance.RewardIDField(j), password) for j in range(excel_instance.RewardIDFieldLength())],
         "RewardAmount": [convert_int(excel_instance.RewardAmountField(j), password) for j in range(excel_instance.RewardAmountFieldLength())],
         "TreasureCellImagePath": convert_string(excel_instance.TreasureCellImagePathField(), password),
-        "CertainOpenGoodsId": convert_int(excel_instance.CertainOpenGoodsIdField(), password),
+        "CertainOpenGoodsId": convert_long(excel_instance.CertainOpenGoodsIdField(), password),
         "CertainOpenChargeCount": convert_int(excel_instance.CertainOpenChargeCountField(), password),
     }
 
 def dump_ExcelDB_EventContentZoneExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "OriginalZoneId": convert_int(excel_instance.OriginalZoneIdField(), password),
-        "LocationId": convert_int(excel_instance.LocationIdField(), password),
-        "LocationRank": convert_int(excel_instance.LocationRankField(), password),
-        "EventPointForLocationRank": convert_int(excel_instance.EventPointForLocationRankField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "OriginalZoneId": convert_long(excel_instance.OriginalZoneIdField(), password),
+        "LocationId": convert_long(excel_instance.LocationIdField(), password),
+        "LocationRank": convert_long(excel_instance.LocationRankField(), password),
+        "EventPointForLocationRank": convert_long(excel_instance.EventPointForLocationRankField(), password),
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
-        "StudentVisitProb": [convert_int(excel_instance.StudentVisitProbField(j), password) for j in range(excel_instance.StudentVisitProbFieldLength())],
-        "RewardGroupId": convert_int(excel_instance.RewardGroupIdField(), password),
+        "StudentVisitProb": [convert_long(excel_instance.StudentVisitProbField(j), password) for j in range(excel_instance.StudentVisitProbFieldLength())],
+        "RewardGroupId": convert_long(excel_instance.RewardGroupIdField(), password),
         "Tags": [Tag(convert_int(excel_instance.TagsField(j), password)).name for j in range(excel_instance.TagsFieldLength())],
         "WhiteListTags": [Tag(convert_int(excel_instance.WhiteListTagsField(j), password)).name for j in range(excel_instance.WhiteListTagsFieldLength())],
     }
 
 def dump_ExcelDB_EventContentZoneVisitRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "EventContentLocationId": convert_int(excel_instance.EventContentLocationIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "EventContentLocationId": convert_long(excel_instance.EventContentLocationIdField(), password),
         "DevName": convert_string(excel_instance.DevNameField(), password),
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
         "CharacterDevName": convert_string(excel_instance.CharacterDevNameField(), password),
         "VisitRewardParcelType": [ParcelType(convert_int(excel_instance.VisitRewardParcelTypeField(j), password)).name for j in range(excel_instance.VisitRewardParcelTypeFieldLength())],
-        "VisitRewardParcelId": [convert_int(excel_instance.VisitRewardParcelIdField(j), password) for j in range(excel_instance.VisitRewardParcelIdFieldLength())],
-        "VisitRewardAmount": [convert_int(excel_instance.VisitRewardAmountField(j), password) for j in range(excel_instance.VisitRewardAmountFieldLength())],
-        "VisitRewardProb": [convert_int(excel_instance.VisitRewardProbField(j), password) for j in range(excel_instance.VisitRewardProbFieldLength())],
+        "VisitRewardParcelId": [convert_long(excel_instance.VisitRewardParcelIdField(j), password) for j in range(excel_instance.VisitRewardParcelIdFieldLength())],
+        "VisitRewardAmount": [convert_long(excel_instance.VisitRewardAmountField(j), password) for j in range(excel_instance.VisitRewardAmountFieldLength())],
+        "VisitRewardProb": [convert_long(excel_instance.VisitRewardProbField(j), password) for j in range(excel_instance.VisitRewardProbFieldLength())],
     }
 
 def dump_ExcelDB_FarmingDungeonLocationManageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "FarmingDungeonLocationId": convert_int(excel_instance.FarmingDungeonLocationIdField(), password),
+        "FarmingDungeonLocationId": convert_long(excel_instance.FarmingDungeonLocationIdField(), password),
         "ContentType": ContentType(convert_int(excel_instance.ContentTypeField(), password)).name,
         "WeekDungeonType": convert_float(excel_instance.WeekDungeonTypeField(), password),
         "SchoolDungeonType": SchoolDungeonType(convert_int(excel_instance.SchoolDungeonTypeField(), password)).name,
-        "Order": convert_int(excel_instance.OrderField(), password),
+        "Order": convert_long(excel_instance.OrderField(), password),
         "OpenStartDateTime": convert_string(excel_instance.OpenStartDateTimeField(), password),
         "OpenEndDateTime": convert_string(excel_instance.OpenEndDateTimeField(), password),
         "LocationButtonImagePath": convert_string(excel_instance.LocationButtonImagePathField(), password),
@@ -10254,82 +10280,82 @@ def dump_ExcelDB_FarmingDungeonLocationManageExcel(excel_instance, password: byt
 
 def dump_ExcelDB_FavorCollectionScoreBonusExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "ScorePerOwnedStudent": convert_int(excel_instance.ScorePerOwnedStudentField(), password),
-        "ScorePerFavorRank": convert_int(excel_instance.ScorePerFavorRankField(), password),
-        "ScoreForRank20": convert_int(excel_instance.ScoreForRank20Field(), password),
-        "ScoreForRank50": convert_int(excel_instance.ScoreForRank50Field(), password),
-        "ScoreForRank75": convert_int(excel_instance.ScoreForRank75Field(), password),
-        "ScoreForRank100": convert_int(excel_instance.ScoreForRank100Field(), password),
-        "RequiredScore01": convert_int(excel_instance.RequiredScore01Field(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "ScorePerOwnedStudent": convert_long(excel_instance.ScorePerOwnedStudentField(), password),
+        "ScorePerFavorRank": convert_long(excel_instance.ScorePerFavorRankField(), password),
+        "ScoreForRank20": convert_long(excel_instance.ScoreForRank20Field(), password),
+        "ScoreForRank50": convert_long(excel_instance.ScoreForRank50Field(), password),
+        "ScoreForRank75": convert_long(excel_instance.ScoreForRank75Field(), password),
+        "ScoreForRank100": convert_long(excel_instance.ScoreForRank100Field(), password),
+        "RequiredScore01": convert_long(excel_instance.RequiredScore01Field(), password),
         "AppliedSkillGroupId01": convert_string(excel_instance.AppliedSkillGroupId01Field(), password),
-        "RequiredScore02": convert_int(excel_instance.RequiredScore02Field(), password),
+        "RequiredScore02": convert_long(excel_instance.RequiredScore02Field(), password),
         "AppliedSkillGroupId02": convert_string(excel_instance.AppliedSkillGroupId02Field(), password),
-        "RequiredScore03": convert_int(excel_instance.RequiredScore03Field(), password),
+        "RequiredScore03": convert_long(excel_instance.RequiredScore03Field(), password),
         "AppliedSkillGroupId03": convert_string(excel_instance.AppliedSkillGroupId03Field(), password),
-        "RequiredScore04": convert_int(excel_instance.RequiredScore04Field(), password),
+        "RequiredScore04": convert_long(excel_instance.RequiredScore04Field(), password),
         "AppliedSkillGroupId04": convert_string(excel_instance.AppliedSkillGroupId04Field(), password),
-        "RequiredScore05": convert_int(excel_instance.RequiredScore05Field(), password),
+        "RequiredScore05": convert_long(excel_instance.RequiredScore05Field(), password),
         "AppliedSkillGroupId05": convert_string(excel_instance.AppliedSkillGroupId05Field(), password),
-        "RequiredScore06": convert_int(excel_instance.RequiredScore06Field(), password),
+        "RequiredScore06": convert_long(excel_instance.RequiredScore06Field(), password),
         "AppliedSkillGroupId06": convert_string(excel_instance.AppliedSkillGroupId06Field(), password),
-        "RequiredScore07": convert_int(excel_instance.RequiredScore07Field(), password),
+        "RequiredScore07": convert_long(excel_instance.RequiredScore07Field(), password),
         "AppliedSkillGroupId07": convert_string(excel_instance.AppliedSkillGroupId07Field(), password),
-        "RequiredScore08": convert_int(excel_instance.RequiredScore08Field(), password),
+        "RequiredScore08": convert_long(excel_instance.RequiredScore08Field(), password),
         "AppliedSkillGroupId08": convert_string(excel_instance.AppliedSkillGroupId08Field(), password),
-        "RequiredScore09": convert_int(excel_instance.RequiredScore09Field(), password),
+        "RequiredScore09": convert_long(excel_instance.RequiredScore09Field(), password),
         "AppliedSkillGroupId09": convert_string(excel_instance.AppliedSkillGroupId09Field(), password),
-        "RequiredScore10": convert_int(excel_instance.RequiredScore10Field(), password),
+        "RequiredScore10": convert_long(excel_instance.RequiredScore10Field(), password),
         "AppliedSkillGroupId10": convert_string(excel_instance.AppliedSkillGroupId10Field(), password),
-        "RequiredScore11": convert_int(excel_instance.RequiredScore11Field(), password),
+        "RequiredScore11": convert_long(excel_instance.RequiredScore11Field(), password),
         "AppliedSkillGroupId11": convert_string(excel_instance.AppliedSkillGroupId11Field(), password),
-        "RequiredScore12": convert_int(excel_instance.RequiredScore12Field(), password),
+        "RequiredScore12": convert_long(excel_instance.RequiredScore12Field(), password),
         "AppliedSkillGroupId12": convert_string(excel_instance.AppliedSkillGroupId12Field(), password),
-        "RequiredScore13": convert_int(excel_instance.RequiredScore13Field(), password),
+        "RequiredScore13": convert_long(excel_instance.RequiredScore13Field(), password),
         "AppliedSkillGroupId13": convert_string(excel_instance.AppliedSkillGroupId13Field(), password),
-        "RequiredScore14": convert_int(excel_instance.RequiredScore14Field(), password),
+        "RequiredScore14": convert_long(excel_instance.RequiredScore14Field(), password),
         "AppliedSkillGroupId14": convert_string(excel_instance.AppliedSkillGroupId14Field(), password),
-        "RequiredScore15": convert_int(excel_instance.RequiredScore15Field(), password),
+        "RequiredScore15": convert_long(excel_instance.RequiredScore15Field(), password),
         "AppliedSkillGroupId15": convert_string(excel_instance.AppliedSkillGroupId15Field(), password),
-        "RequiredScore16": convert_int(excel_instance.RequiredScore16Field(), password),
+        "RequiredScore16": convert_long(excel_instance.RequiredScore16Field(), password),
         "AppliedSkillGroupId16": convert_string(excel_instance.AppliedSkillGroupId16Field(), password),
-        "RequiredScore17": convert_int(excel_instance.RequiredScore17Field(), password),
+        "RequiredScore17": convert_long(excel_instance.RequiredScore17Field(), password),
         "AppliedSkillGroupId17": convert_string(excel_instance.AppliedSkillGroupId17Field(), password),
-        "RequiredScore18": convert_int(excel_instance.RequiredScore18Field(), password),
+        "RequiredScore18": convert_long(excel_instance.RequiredScore18Field(), password),
         "AppliedSkillGroupId18": convert_string(excel_instance.AppliedSkillGroupId18Field(), password),
-        "RequiredScore19": convert_int(excel_instance.RequiredScore19Field(), password),
+        "RequiredScore19": convert_long(excel_instance.RequiredScore19Field(), password),
         "AppliedSkillGroupId19": convert_string(excel_instance.AppliedSkillGroupId19Field(), password),
-        "RequiredScore20": convert_int(excel_instance.RequiredScore20Field(), password),
+        "RequiredScore20": convert_long(excel_instance.RequiredScore20Field(), password),
         "AppliedSkillGroupId20": convert_string(excel_instance.AppliedSkillGroupId20Field(), password),
     }
 
 def dump_ExcelDB_FavorLevelExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Level": convert_int(excel_instance.LevelField(), password),
-        "ExpType": [convert_int(excel_instance.ExpTypeField(j), password) for j in range(excel_instance.ExpTypeFieldLength())],
+        "Level": convert_long(excel_instance.LevelField(), password),
+        "ExpType": [convert_long(excel_instance.ExpTypeField(j), password) for j in range(excel_instance.ExpTypeFieldLength())],
     }
 
 def dump_ExcelDB_FavorLevelRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
-        "FavorLevel": convert_int(excel_instance.FavorLevelField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
+        "FavorLevel": convert_long(excel_instance.FavorLevelField(), password),
         "StatType": [EquipmentOptionType(convert_int(excel_instance.StatTypeField(j), password)).name for j in range(excel_instance.StatTypeFieldLength())],
-        "StatValue": [convert_int(excel_instance.StatValueField(j), password) for j in range(excel_instance.StatValueFieldLength())],
+        "StatValue": [convert_long(excel_instance.StatValueField(j), password) for j in range(excel_instance.StatValueFieldLength())],
     }
 
 def dump_ExcelDB_FieldQuestGroupExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "SkipFromInteractionId": convert_int(excel_instance.SkipFromInteractionIdField(), password),
-        "SkipToInteractionId": convert_int(excel_instance.SkipToInteractionIdField(), password),
-        "NextSceneId": convert_int(excel_instance.NextSceneIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "SkipFromInteractionId": convert_long(excel_instance.SkipFromInteractionIdField(), password),
+        "SkipToInteractionId": convert_long(excel_instance.SkipToInteractionIdField(), password),
+        "NextSceneId": convert_long(excel_instance.NextSceneIdField(), password),
         "SkipResultUI": bool(excel_instance.SkipResultUIField()),
     }
 
 def dump_ExcelDB_FieldSNSInfoExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "InteractionGroupId": convert_int(excel_instance.InteractionGroupIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "InteractionGroupId": convert_long(excel_instance.InteractionGroupIdField(), password),
         "SNSStateType": FieldSNSStateType(convert_int(excel_instance.SNSStateTypeField(), password)).name,
         "StateLocalizeKey": convert_uint(excel_instance.StateLocalizeKeyField(), password),
         "DescLocalizeKey": convert_uint(excel_instance.DescLocalizeKeyField(), password),
@@ -10337,34 +10363,34 @@ def dump_ExcelDB_FieldSNSInfoExcel(excel_instance, password: bytes = b"") -> dic
 
 def dump_ExcelDB_FieldSNSPostExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "GroupInteractionId": convert_int(excel_instance.GroupInteractionIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "GroupInteractionId": convert_long(excel_instance.GroupInteractionIdField(), password),
         "PostType": FieldSNSPostType(convert_int(excel_instance.PostTypeField(), password)).name,
-        "SNSPostId": convert_int(excel_instance.SNSPostIdField(), password),
+        "SNSPostId": convert_long(excel_instance.SNSPostIdField(), password),
         "IsSequence": bool(excel_instance.IsSequenceField()),
-        "Order": convert_int(excel_instance.OrderField(), password),
-        "DelayTime": convert_int(excel_instance.DelayTimeField(), password),
-        "RepostMinNum": convert_int(excel_instance.RepostMinNumField(), password),
-        "RepostMaxNum": convert_int(excel_instance.RepostMaxNumField(), password),
-        "FavorMinNum": convert_int(excel_instance.FavorMinNumField(), password),
-        "FavorMaxNum": convert_int(excel_instance.FavorMaxNumField(), password),
+        "Order": convert_long(excel_instance.OrderField(), password),
+        "DelayTime": convert_long(excel_instance.DelayTimeField(), password),
+        "RepostMinNum": convert_long(excel_instance.RepostMinNumField(), password),
+        "RepostMaxNum": convert_long(excel_instance.RepostMaxNumField(), password),
+        "FavorMinNum": convert_long(excel_instance.FavorMinNumField(), password),
+        "FavorMaxNum": convert_long(excel_instance.FavorMaxNumField(), password),
     }
 
 def dump_ExcelDB_FieldWarpExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
-        "CurrentSceneId": convert_int(excel_instance.CurrentSceneIdField(), password),
-        "ResultSceneId": convert_int(excel_instance.ResultSceneIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
+        "CurrentSceneId": convert_long(excel_instance.CurrentSceneIdField(), password),
+        "ResultSceneId": convert_long(excel_instance.ResultSceneIdField(), password),
         "ResultSceneNameKey": convert_uint(excel_instance.ResultSceneNameKeyField(), password),
         "ResultSceneImagePath": convert_string(excel_instance.ResultSceneImagePathField(), password),
     }
 
 def dump_ExcelDB_FixedEchelonSettingExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "FixedEchelonID": convert_int(excel_instance.FixedEchelonIDField(), password),
+        "FixedEchelonID": convert_long(excel_instance.FixedEchelonIDField(), password),
         "EchelonSceneSkip": bool(excel_instance.EchelonSceneSkipField()),
         "MainLeaderSlot": convert_int(excel_instance.MainLeaderSlotField(), password),
-        "MainCharacterID": [convert_int(excel_instance.MainCharacterIDField(j), password) for j in range(excel_instance.MainCharacterIDFieldLength())],
+        "MainCharacterID": [convert_long(excel_instance.MainCharacterIDField(j), password) for j in range(excel_instance.MainCharacterIDFieldLength())],
         "MainLevel": [convert_int(excel_instance.MainLevelField(j), password) for j in range(excel_instance.MainLevelFieldLength())],
         "MainGrade": [convert_int(excel_instance.MainGradeField(j), password) for j in range(excel_instance.MainGradeFieldLength())],
         "MainExSkillLevel": [convert_int(excel_instance.MainExSkillLevelField(j), password) for j in range(excel_instance.MainExSkillLevelFieldLength())],
@@ -10379,7 +10405,7 @@ def dump_ExcelDB_FixedEchelonSettingExcel(excel_instance, password: bytes = b"")
         "MainCharacterWeaponLevel": [convert_int(excel_instance.MainCharacterWeaponLevelField(j), password) for j in range(excel_instance.MainCharacterWeaponLevelFieldLength())],
         "MainCharacterGearTier": [convert_int(excel_instance.MainCharacterGearTierField(j), password) for j in range(excel_instance.MainCharacterGearTierFieldLength())],
         "MainCharacterGearLevel": [convert_int(excel_instance.MainCharacterGearLevelField(j), password) for j in range(excel_instance.MainCharacterGearLevelFieldLength())],
-        "SupportCharacterID": [convert_int(excel_instance.SupportCharacterIDField(j), password) for j in range(excel_instance.SupportCharacterIDFieldLength())],
+        "SupportCharacterID": [convert_long(excel_instance.SupportCharacterIDField(j), password) for j in range(excel_instance.SupportCharacterIDFieldLength())],
         "SupportLevel": [convert_int(excel_instance.SupportLevelField(j), password) for j in range(excel_instance.SupportLevelFieldLength())],
         "SupportGrade": [convert_int(excel_instance.SupportGradeField(j), password) for j in range(excel_instance.SupportGradeFieldLength())],
         "SupportExSkillLevel": [convert_int(excel_instance.SupportExSkillLevelField(j), password) for j in range(excel_instance.SupportExSkillLevelFieldLength())],
@@ -10394,25 +10420,25 @@ def dump_ExcelDB_FixedEchelonSettingExcel(excel_instance, password: bytes = b"")
         "SupportCharacterWeaponLevel": [convert_int(excel_instance.SupportCharacterWeaponLevelField(j), password) for j in range(excel_instance.SupportCharacterWeaponLevelFieldLength())],
         "SupportCharacterGearTier": [convert_int(excel_instance.SupportCharacterGearTierField(j), password) for j in range(excel_instance.SupportCharacterGearTierFieldLength())],
         "SupportCharacterGearLevel": [convert_int(excel_instance.SupportCharacterGearLevelField(j), password) for j in range(excel_instance.SupportCharacterGearLevelFieldLength())],
-        "InteractionTSCharacterId": convert_int(excel_instance.InteractionTSCharacterIdField(), password),
+        "InteractionTSCharacterId": convert_long(excel_instance.InteractionTSCharacterIdField(), password),
     }
 
 def dump_ExcelDB_FixedStrategyExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "StageEnterEchelon01FixedEchelonId": convert_int(excel_instance.StageEnterEchelon01FixedEchelonIdField(), password),
-        "StageEnterEchelon01Starttile": convert_int(excel_instance.StageEnterEchelon01StarttileField(), password),
-        "StageEnterEchelon02FixedEchelonId": convert_int(excel_instance.StageEnterEchelon02FixedEchelonIdField(), password),
-        "StageEnterEchelon02Starttile": convert_int(excel_instance.StageEnterEchelon02StarttileField(), password),
-        "StageEnterEchelon03FixedEchelonId": convert_int(excel_instance.StageEnterEchelon03FixedEchelonIdField(), password),
-        "StageEnterEchelon03Starttile": convert_int(excel_instance.StageEnterEchelon03StarttileField(), password),
-        "StageEnterEchelon04FixedEchelonId": convert_int(excel_instance.StageEnterEchelon04FixedEchelonIdField(), password),
-        "StageEnterEchelon04Starttile": convert_int(excel_instance.StageEnterEchelon04StarttileField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "StageEnterEchelon01FixedEchelonId": convert_long(excel_instance.StageEnterEchelon01FixedEchelonIdField(), password),
+        "StageEnterEchelon01Starttile": convert_long(excel_instance.StageEnterEchelon01StarttileField(), password),
+        "StageEnterEchelon02FixedEchelonId": convert_long(excel_instance.StageEnterEchelon02FixedEchelonIdField(), password),
+        "StageEnterEchelon02Starttile": convert_long(excel_instance.StageEnterEchelon02StarttileField(), password),
+        "StageEnterEchelon03FixedEchelonId": convert_long(excel_instance.StageEnterEchelon03FixedEchelonIdField(), password),
+        "StageEnterEchelon03Starttile": convert_long(excel_instance.StageEnterEchelon03StarttileField(), password),
+        "StageEnterEchelon04FixedEchelonId": convert_long(excel_instance.StageEnterEchelon04FixedEchelonIdField(), password),
+        "StageEnterEchelon04Starttile": convert_long(excel_instance.StageEnterEchelon04StarttileField(), password),
     }
 
 def dump_ExcelDB_FloaterCommonExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "TacticEntityType": TacticEntityType(convert_int(excel_instance.TacticEntityTypeField(), password)).name,
         "FloaterOffsetPosX": convert_int(excel_instance.FloaterOffsetPosXField(), password),
         "FloaterOffsetPosY": convert_int(excel_instance.FloaterOffsetPosYField(), password),
@@ -10423,15 +10449,15 @@ def dump_ExcelDB_FloaterCommonExcel(excel_instance, password: bytes = b"") -> di
 
 def dump_ExcelDB_FormationLocationExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "GroupID": convert_int(excel_instance.GroupIDField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "GroupID": convert_long(excel_instance.GroupIDField(), password),
         "SlotZ": [convert_float(excel_instance.SlotZField(j), password) for j in range(excel_instance.SlotZFieldLength())],
         "SlotX": [convert_float(excel_instance.SlotXField(j), password) for j in range(excel_instance.SlotXFieldLength())],
     }
 
 def dump_ExcelDB_FurnitureExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "ProductionStep": ProductionStep(convert_int(excel_instance.ProductionStepField(), password)).name,
         "Rarity": Rarity(convert_int(excel_instance.RarityField(), password)).name,
         "Category": FurnitureCategory(convert_int(excel_instance.CategoryField(), password)).name,
@@ -10439,7 +10465,7 @@ def dump_ExcelDB_FurnitureExcel(excel_instance, password: bytes = b"") -> dict:
         "CheckFloorDecoration": bool(excel_instance.CheckFloorDecorationField()),
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
         "StarGradeInit": convert_int(excel_instance.StarGradeInitField(), password),
-        "Tier": convert_int(excel_instance.TierField(), password),
+        "Tier": convert_long(excel_instance.TierField(), password),
         "Icon": convert_string(excel_instance.IconField(), password),
         "SizeWidth": convert_int(excel_instance.SizeWidthField(), password),
         "SizeHeight": convert_int(excel_instance.SizeHeightField(), password),
@@ -10452,23 +10478,23 @@ def dump_ExcelDB_FurnitureExcel(excel_instance, password: bytes = b"") -> dict:
         "SubPrefab": convert_string(excel_instance.SubPrefabField(), password),
         "SubExpandPrefab": convert_string(excel_instance.SubExpandPrefabField(), password),
         "CornerPrefab": convert_string(excel_instance.CornerPrefabField(), password),
-        "StackableMax": convert_int(excel_instance.StackableMaxField(), password),
-        "RecipeCraftId": convert_int(excel_instance.RecipeCraftIdField(), password),
-        "SetGroudpId": convert_int(excel_instance.SetGroudpIdField(), password),
-        "ComfortBonus": convert_int(excel_instance.ComfortBonusField(), password),
-        "VisitOperationType": convert_int(excel_instance.VisitOperationTypeField(), password),
-        "VisitBonusOperationType": convert_int(excel_instance.VisitBonusOperationTypeField(), password),
+        "StackableMax": convert_long(excel_instance.StackableMaxField(), password),
+        "RecipeCraftId": convert_long(excel_instance.RecipeCraftIdField(), password),
+        "SetGroudpId": convert_long(excel_instance.SetGroudpIdField(), password),
+        "ComfortBonus": convert_long(excel_instance.ComfortBonusField(), password),
+        "VisitOperationType": convert_long(excel_instance.VisitOperationTypeField(), password),
+        "VisitBonusOperationType": convert_long(excel_instance.VisitBonusOperationTypeField(), password),
         "Tags": [Tag(convert_int(excel_instance.TagsField(j), password)).name for j in range(excel_instance.TagsFieldLength())],
-        "CraftQualityTier0": convert_int(excel_instance.CraftQualityTier0Field(), password),
-        "CraftQualityTier1": convert_int(excel_instance.CraftQualityTier1Field(), password),
-        "CraftQualityTier2": convert_int(excel_instance.CraftQualityTier2Field(), password),
-        "ShiftingCraftQuality": convert_int(excel_instance.ShiftingCraftQualityField(), password),
+        "CraftQualityTier0": convert_long(excel_instance.CraftQualityTier0Field(), password),
+        "CraftQualityTier1": convert_long(excel_instance.CraftQualityTier1Field(), password),
+        "CraftQualityTier2": convert_long(excel_instance.CraftQualityTier2Field(), password),
+        "ShiftingCraftQuality": convert_long(excel_instance.ShiftingCraftQualityField(), password),
         "FurnitureFunctionType": FurnitureFunctionType(convert_int(excel_instance.FurnitureFunctionTypeField(), password)).name,
-        "FurnitureFunctionParameter": [convert_int(excel_instance.FurnitureFunctionParameterField(j), password) for j in range(excel_instance.FurnitureFunctionParameterFieldLength())],
-        "VideoId": convert_int(excel_instance.VideoIdField(), password),
-        "EventCollectionId": convert_int(excel_instance.EventCollectionIdField(), password),
-        "FurnitureBubbleOffsetX": convert_int(excel_instance.FurnitureBubbleOffsetXField(), password),
-        "FurnitureBubbleOffsetY": convert_int(excel_instance.FurnitureBubbleOffsetYField(), password),
+        "FurnitureFunctionParameter": [convert_long(excel_instance.FurnitureFunctionParameterField(j), password) for j in range(excel_instance.FurnitureFunctionParameterFieldLength())],
+        "VideoId": convert_long(excel_instance.VideoIdField(), password),
+        "EventCollectionId": convert_long(excel_instance.EventCollectionIdField(), password),
+        "FurnitureBubbleOffsetX": convert_long(excel_instance.FurnitureBubbleOffsetXField(), password),
+        "FurnitureBubbleOffsetY": convert_long(excel_instance.FurnitureBubbleOffsetYField(), password),
         "CafeCharacterStateReq": [convert_string(excel_instance.CafeCharacterStateReqField(j), password) for j in range(excel_instance.CafeCharacterStateReqFieldLength())],
         "CafeCharacterStateAdd": [convert_string(excel_instance.CafeCharacterStateAddField(j), password) for j in range(excel_instance.CafeCharacterStateAddFieldLength())],
         "CafeCharacterStateMake": [convert_string(excel_instance.CafeCharacterStateMakeField(j), password) for j in range(excel_instance.CafeCharacterStateMakeFieldLength())],
@@ -10478,27 +10504,27 @@ def dump_ExcelDB_FurnitureExcel(excel_instance, password: bytes = b"") -> dict:
 
 def dump_ExcelDB_FurnitureGroupExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "GroupNameLocalize": convert_uint(excel_instance.GroupNameLocalizeField(), password),
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
         "RequiredFurnitureCount": [convert_int(excel_instance.RequiredFurnitureCountField(j), password) for j in range(excel_instance.RequiredFurnitureCountFieldLength())],
-        "ComfortBonus": [convert_int(excel_instance.ComfortBonusField(j), password) for j in range(excel_instance.ComfortBonusFieldLength())],
+        "ComfortBonus": [convert_long(excel_instance.ComfortBonusField(j), password) for j in range(excel_instance.ComfortBonusFieldLength())],
     }
 
 def dump_ExcelDB_FurnitureTemplateElementExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "FurnitureTemplateId": convert_int(excel_instance.FurnitureTemplateIdField(), password),
-        "FurnitureId": convert_int(excel_instance.FurnitureIdField(), password),
+        "FurnitureTemplateId": convert_long(excel_instance.FurnitureTemplateIdField(), password),
+        "FurnitureId": convert_long(excel_instance.FurnitureIdField(), password),
         "Location": FurnitureLocation(convert_int(excel_instance.LocationField(), password)).name,
         "PositionX": convert_float(excel_instance.PositionXField(), password),
         "PositionY": convert_float(excel_instance.PositionYField(), password),
         "Rotation": convert_float(excel_instance.RotationField(), password),
-        "Order": convert_int(excel_instance.OrderField(), password),
+        "Order": convert_long(excel_instance.OrderField(), password),
     }
 
 def dump_ExcelDB_FurnitureTemplateExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "FurnitureTemplateId": convert_int(excel_instance.FurnitureTemplateIdField(), password),
+        "FurnitureTemplateId": convert_long(excel_instance.FurnitureTemplateIdField(), password),
         "FunitureTemplateTitle": convert_uint(excel_instance.FunitureTemplateTitleField(), password),
         "ThumbnailImagePath": convert_string(excel_instance.ThumbnailImagePathField(), password),
         "ImagePath": convert_string(excel_instance.ImagePathField(), password),
@@ -10506,31 +10532,31 @@ def dump_ExcelDB_FurnitureTemplateExcel(excel_instance, password: bytes = b"") -
 
 def dump_ExcelDB_GachaCombinedCostExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
-        "Priority": convert_int(excel_instance.PriorityField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
+        "Priority": convert_long(excel_instance.PriorityField(), password),
         "ConsumeGachaTicketType": GachaTicketType(convert_int(excel_instance.ConsumeGachaTicketTypeField(), password)).name,
-        "ConsumeGachaTicketTypeAmount": convert_int(excel_instance.ConsumeGachaTicketTypeAmountField(), password),
+        "ConsumeGachaTicketTypeAmount": convert_long(excel_instance.ConsumeGachaTicketTypeAmountField(), password),
         "ConsumeParcelType": ParcelType(convert_int(excel_instance.ConsumeParcelTypeField(), password)).name,
-        "ConsumeParcelId": convert_int(excel_instance.ConsumeParcelIdField(), password),
-        "ConsumeParcelAmount": convert_int(excel_instance.ConsumeParcelAmountField(), password),
+        "ConsumeParcelId": convert_long(excel_instance.ConsumeParcelIdField(), password),
+        "ConsumeParcelAmount": convert_long(excel_instance.ConsumeParcelAmountField(), password),
     }
 
 def dump_ExcelDB_GachaCraftNodeExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "ID": convert_int(excel_instance.IDField(), password),
-        "Tier": convert_int(excel_instance.TierField(), password),
+        "ID": convert_long(excel_instance.IDField(), password),
+        "Tier": convert_long(excel_instance.TierField(), password),
         "QuickCraftNodeDisplayOrder": convert_int(excel_instance.QuickCraftNodeDisplayOrderField(), password),
-        "NodeQuality": convert_int(excel_instance.NodeQualityField(), password),
+        "NodeQuality": convert_long(excel_instance.NodeQualityField(), password),
         "Icon": convert_string(excel_instance.IconField(), password),
         "LocalizeKey": convert_uint(excel_instance.LocalizeKeyField(), password),
-        "Property": convert_int(excel_instance.PropertyField(), password),
+        "Property": convert_long(excel_instance.PropertyField(), password),
     }
 
 def dump_ExcelDB_GachaCraftNodeGroupExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "NodeId": convert_int(excel_instance.NodeIdField(), password),
-        "GachaGroupId": convert_int(excel_instance.GachaGroupIdField(), password),
-        "ProbWeight": convert_int(excel_instance.ProbWeightField(), password),
+        "NodeId": convert_long(excel_instance.NodeIdField(), password),
+        "GachaGroupId": convert_long(excel_instance.GachaGroupIdField(), password),
+        "ProbWeight": convert_long(excel_instance.ProbWeightField(), password),
     }
 
 def dump_ExcelDB_GachaCraftOpenTagExcel(excel_instance, password: bytes = b"") -> dict:
@@ -10541,10 +10567,10 @@ def dump_ExcelDB_GachaCraftOpenTagExcel(excel_instance, password: bytes = b"") -
 
 def dump_ExcelDB_GachaElementExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "ID": convert_int(excel_instance.IDField(), password),
-        "GachaGroupID": convert_int(excel_instance.GachaGroupIDField(), password),
+        "ID": convert_long(excel_instance.IDField(), password),
+        "GachaGroupID": convert_long(excel_instance.GachaGroupIDField(), password),
         "ParcelType": ParcelType(convert_int(excel_instance.ParcelTypeField(), password)).name,
-        "ParcelID": convert_int(excel_instance.ParcelIDField(), password),
+        "ParcelID": convert_long(excel_instance.ParcelIDField(), password),
         "Rarity": Rarity(convert_int(excel_instance.RarityField(), password)).name,
         "ParcelAmountMin": convert_int(excel_instance.ParcelAmountMinField(), password),
         "ParcelAmountMax": convert_int(excel_instance.ParcelAmountMaxField(), password),
@@ -10554,10 +10580,10 @@ def dump_ExcelDB_GachaElementExcel(excel_instance, password: bytes = b"") -> dic
 
 def dump_ExcelDB_GachaElementRecursiveExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "ID": convert_int(excel_instance.IDField(), password),
-        "GachaGroupID": convert_int(excel_instance.GachaGroupIDField(), password),
+        "ID": convert_long(excel_instance.IDField(), password),
+        "GachaGroupID": convert_long(excel_instance.GachaGroupIDField(), password),
         "ParcelType": ParcelType(convert_int(excel_instance.ParcelTypeField(), password)).name,
-        "ParcelID": convert_int(excel_instance.ParcelIDField(), password),
+        "ParcelID": convert_long(excel_instance.ParcelIDField(), password),
         "ParcelAmountMin": convert_int(excel_instance.ParcelAmountMinField(), password),
         "ParcelAmountMax": convert_int(excel_instance.ParcelAmountMaxField(), password),
         "Prob": convert_int(excel_instance.ProbField(), password),
@@ -10566,7 +10592,7 @@ def dump_ExcelDB_GachaElementRecursiveExcel(excel_instance, password: bytes = b"
 
 def dump_ExcelDB_GachaGroupExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "ID": convert_int(excel_instance.IDField(), password),
+        "ID": convert_long(excel_instance.IDField(), password),
         "NameKr": convert_string(excel_instance.NameKrField(), password),
         "IsRecursive": bool(excel_instance.IsRecursiveField()),
         "GroupType": GachaGroupType(convert_int(excel_instance.GroupTypeField(), password)).name,
@@ -10574,73 +10600,73 @@ def dump_ExcelDB_GachaGroupExcel(excel_instance, password: bytes = b"") -> dict:
 
 def dump_ExcelDB_GachaSelectPickupGroupExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "GachaGroupId": convert_int(excel_instance.GachaGroupIdField(), password),
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "GachaGroupId": convert_long(excel_instance.GachaGroupIdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
     }
 
 def dump_ExcelDB_GoodsExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Type": convert_int(excel_instance.TypeField(), password),
         "Rarity": Rarity(convert_int(excel_instance.RarityField(), password)).name,
         "IconPath": convert_string(excel_instance.IconPathField(), password),
         "ConsumeParcelType": [ParcelType(convert_int(excel_instance.ConsumeParcelTypeField(j), password)).name for j in range(excel_instance.ConsumeParcelTypeFieldLength())],
-        "ConsumeParcelId": [convert_int(excel_instance.ConsumeParcelIdField(j), password) for j in range(excel_instance.ConsumeParcelIdFieldLength())],
-        "ConsumeParcelAmount": [convert_int(excel_instance.ConsumeParcelAmountField(j), password) for j in range(excel_instance.ConsumeParcelAmountFieldLength())],
+        "ConsumeParcelId": [convert_long(excel_instance.ConsumeParcelIdField(j), password) for j in range(excel_instance.ConsumeParcelIdFieldLength())],
+        "ConsumeParcelAmount": [convert_long(excel_instance.ConsumeParcelAmountField(j), password) for j in range(excel_instance.ConsumeParcelAmountFieldLength())],
         "ConsumeCondition": [ConsumeCondition(convert_int(excel_instance.ConsumeConditionField(j), password)).name for j in range(excel_instance.ConsumeConditionFieldLength())],
         "ConsumeGachaTicketType": [GachaTicketType(convert_int(excel_instance.ConsumeGachaTicketTypeField(j), password)).name for j in range(excel_instance.ConsumeGachaTicketTypeFieldLength())],
-        "ConsumeGachaTicketTypeAmount": [convert_int(excel_instance.ConsumeGachaTicketTypeAmountField(j), password) for j in range(excel_instance.ConsumeGachaTicketTypeAmountFieldLength())],
-        "CombinedGachaCostId": convert_int(excel_instance.CombinedGachaCostIdField(), password),
+        "ConsumeGachaTicketTypeAmount": [convert_long(excel_instance.ConsumeGachaTicketTypeAmountField(j), password) for j in range(excel_instance.ConsumeGachaTicketTypeAmountFieldLength())],
+        "CombinedGachaCostId": convert_long(excel_instance.CombinedGachaCostIdField(), password),
         "ProductId": convert_string(excel_instance.ProductIdField(), password),
-        "ConsumeExtraStep": [convert_int(excel_instance.ConsumeExtraStepField(j), password) for j in range(excel_instance.ConsumeExtraStepFieldLength())],
-        "ConsumeExtraAmount": [convert_int(excel_instance.ConsumeExtraAmountField(j), password) for j in range(excel_instance.ConsumeExtraAmountFieldLength())],
+        "ConsumeExtraStep": [convert_long(excel_instance.ConsumeExtraStepField(j), password) for j in range(excel_instance.ConsumeExtraStepFieldLength())],
+        "ConsumeExtraAmount": [convert_long(excel_instance.ConsumeExtraAmountField(j), password) for j in range(excel_instance.ConsumeExtraAmountFieldLength())],
         "State": convert_int(excel_instance.StateField(), password),
         "ParcelType": [ParcelType(convert_int(excel_instance.ParcelTypeField(j), password)).name for j in range(excel_instance.ParcelTypeFieldLength())],
-        "ParcelId": [convert_int(excel_instance.ParcelIdField(j), password) for j in range(excel_instance.ParcelIdFieldLength())],
-        "ParcelAmount": [convert_int(excel_instance.ParcelAmountField(j), password) for j in range(excel_instance.ParcelAmountFieldLength())],
+        "ParcelId": [convert_long(excel_instance.ParcelIdField(j), password) for j in range(excel_instance.ParcelIdFieldLength())],
+        "ParcelAmount": [convert_long(excel_instance.ParcelAmountField(j), password) for j in range(excel_instance.ParcelAmountFieldLength())],
     }
 
 def dump_ExcelDB_GroundExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "StageFileName": [convert_string(excel_instance.StageFileNameField(j), password) for j in range(excel_instance.StageFileNameFieldLength())],
         "GroundSceneName": convert_string(excel_instance.GroundSceneNameField(), password),
-        "FormationGroupId": convert_int(excel_instance.FormationGroupIdField(), password),
+        "FormationGroupId": convert_long(excel_instance.FormationGroupIdField(), password),
         "StageTopography": [StageTopography(convert_int(excel_instance.StageTopographyField(j), password)).name for j in range(excel_instance.StageTopographyFieldLength())],
         "EnemyBulletType": BulletType(convert_int(excel_instance.EnemyBulletTypeField(), password)).name,
         "EnemyArmorType": ArmorType(convert_int(excel_instance.EnemyArmorTypeField(), password)).name,
         "EnemySubArmorType": ArmorType(convert_int(excel_instance.EnemySubArmorTypeField(), password)).name,
-        "LevelNPC": convert_int(excel_instance.LevelNPCField(), password),
-        "LevelMinion": convert_int(excel_instance.LevelMinionField(), password),
-        "LevelElite": convert_int(excel_instance.LevelEliteField(), password),
-        "LevelChampion": convert_int(excel_instance.LevelChampionField(), password),
-        "LevelBoss": convert_int(excel_instance.LevelBossField(), password),
-        "ObstacleLevel": convert_int(excel_instance.ObstacleLevelField(), password),
-        "GradeNPC": convert_int(excel_instance.GradeNPCField(), password),
-        "GradeMinion": convert_int(excel_instance.GradeMinionField(), password),
-        "GradeElite": convert_int(excel_instance.GradeEliteField(), password),
-        "GradeChampion": convert_int(excel_instance.GradeChampionField(), password),
-        "GradeBoss": convert_int(excel_instance.GradeBossField(), password),
-        "PlayerSightPointAdd": convert_int(excel_instance.PlayerSightPointAddField(), password),
-        "PlayerSightPointRate": convert_int(excel_instance.PlayerSightPointRateField(), password),
-        "PlayerAttackRangeAdd": convert_int(excel_instance.PlayerAttackRangeAddField(), password),
-        "PlayerAttackRangeRate": convert_int(excel_instance.PlayerAttackRangeRateField(), password),
-        "EnemySightPointAdd": convert_int(excel_instance.EnemySightPointAddField(), password),
-        "EnemySightPointRate": convert_int(excel_instance.EnemySightPointRateField(), password),
-        "EnemyAttackRangeAdd": convert_int(excel_instance.EnemyAttackRangeAddField(), password),
-        "EnemyAttackRangeRate": convert_int(excel_instance.EnemyAttackRangeRateField(), password),
-        "PlayerSkillRangeAdd": convert_int(excel_instance.PlayerSkillRangeAddField(), password),
-        "PlayerSkillRangeRate": convert_int(excel_instance.PlayerSkillRangeRateField(), password),
-        "EnemySkillRangeAdd": convert_int(excel_instance.EnemySkillRangeAddField(), password),
-        "EnemySkillRangeRate": convert_int(excel_instance.EnemySkillRangeRateField(), password),
-        "PlayerMinimumPositionGapRate": convert_int(excel_instance.PlayerMinimumPositionGapRateField(), password),
-        "EnemyMinimumPositionGapRate": convert_int(excel_instance.EnemyMinimumPositionGapRateField(), password),
+        "LevelNPC": convert_long(excel_instance.LevelNPCField(), password),
+        "LevelMinion": convert_long(excel_instance.LevelMinionField(), password),
+        "LevelElite": convert_long(excel_instance.LevelEliteField(), password),
+        "LevelChampion": convert_long(excel_instance.LevelChampionField(), password),
+        "LevelBoss": convert_long(excel_instance.LevelBossField(), password),
+        "ObstacleLevel": convert_long(excel_instance.ObstacleLevelField(), password),
+        "GradeNPC": convert_long(excel_instance.GradeNPCField(), password),
+        "GradeMinion": convert_long(excel_instance.GradeMinionField(), password),
+        "GradeElite": convert_long(excel_instance.GradeEliteField(), password),
+        "GradeChampion": convert_long(excel_instance.GradeChampionField(), password),
+        "GradeBoss": convert_long(excel_instance.GradeBossField(), password),
+        "PlayerSightPointAdd": convert_long(excel_instance.PlayerSightPointAddField(), password),
+        "PlayerSightPointRate": convert_long(excel_instance.PlayerSightPointRateField(), password),
+        "PlayerAttackRangeAdd": convert_long(excel_instance.PlayerAttackRangeAddField(), password),
+        "PlayerAttackRangeRate": convert_long(excel_instance.PlayerAttackRangeRateField(), password),
+        "EnemySightPointAdd": convert_long(excel_instance.EnemySightPointAddField(), password),
+        "EnemySightPointRate": convert_long(excel_instance.EnemySightPointRateField(), password),
+        "EnemyAttackRangeAdd": convert_long(excel_instance.EnemyAttackRangeAddField(), password),
+        "EnemyAttackRangeRate": convert_long(excel_instance.EnemyAttackRangeRateField(), password),
+        "PlayerSkillRangeAdd": convert_long(excel_instance.PlayerSkillRangeAddField(), password),
+        "PlayerSkillRangeRate": convert_long(excel_instance.PlayerSkillRangeRateField(), password),
+        "EnemySkillRangeAdd": convert_long(excel_instance.EnemySkillRangeAddField(), password),
+        "EnemySkillRangeRate": convert_long(excel_instance.EnemySkillRangeRateField(), password),
+        "PlayerMinimumPositionGapRate": convert_long(excel_instance.PlayerMinimumPositionGapRateField(), password),
+        "EnemyMinimumPositionGapRate": convert_long(excel_instance.EnemyMinimumPositionGapRateField(), password),
         "PlayerSightRangeMax": bool(excel_instance.PlayerSightRangeMaxField()),
         "EnemySightRangeMax": bool(excel_instance.EnemySightRangeMaxField()),
-        "TSSAirUnitHeight": convert_int(excel_instance.TSSAirUnitHeightField(), password),
+        "TSSAirUnitHeight": convert_long(excel_instance.TSSAirUnitHeightField(), password),
         "IsPhaseBGM": bool(excel_instance.IsPhaseBGMField()),
-        "BGMId": convert_int(excel_instance.BGMIdField(), password),
+        "BGMId": convert_long(excel_instance.BGMIdField(), password),
         "WarningUI": bool(excel_instance.WarningUIField()),
         "TSSHatchOpen": bool(excel_instance.TSSHatchOpenField()),
         "ForcedTacticSpeed": TacticSpeed(convert_int(excel_instance.ForcedTacticSpeedField(), password)).name,
@@ -10658,7 +10684,7 @@ def dump_ExcelDB_GroundExcel(excel_instance, password: bytes = b"") -> dict:
         "UIEmojiScale": convert_float(excel_instance.UIEmojiScaleField(), password),
         "UISkillMainLogScale": convert_float(excel_instance.UISkillMainLogScaleField(), password),
         "EffectCountLimit": convert_int(excel_instance.EffectCountLimitField(), password),
-        "CarrierSkillGroupId": convert_int(excel_instance.CarrierSkillGroupIdField(), password),
+        "CarrierSkillGroupId": convert_long(excel_instance.CarrierSkillGroupIdField(), password),
         "AllyPassiveSkillId": [convert_string(excel_instance.AllyPassiveSkillIdField(j), password) for j in range(excel_instance.AllyPassiveSkillIdFieldLength())],
         "AllyPassiveSkillLevel": [convert_int(excel_instance.AllyPassiveSkillLevelField(j), password) for j in range(excel_instance.AllyPassiveSkillLevelFieldLength())],
         "EnemyPassiveSkillId": [convert_string(excel_instance.EnemyPassiveSkillIdField(j), password) for j in range(excel_instance.EnemyPassiveSkillIdFieldLength())],
@@ -10669,58 +10695,58 @@ def dump_ExcelDB_GroundModuleRewardExcel(excel_instance, password: bytes = b"") 
     return {
         "GroupId": convert_uint(excel_instance.GroupIdField(), password),
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardParcelId": convert_int(excel_instance.RewardParcelIdField(), password),
-        "RewardParcelAmount": convert_int(excel_instance.RewardParcelAmountField(), password),
-        "RewardParcelProbability": convert_int(excel_instance.RewardParcelProbabilityField(), password),
+        "RewardParcelId": convert_long(excel_instance.RewardParcelIdField(), password),
+        "RewardParcelAmount": convert_long(excel_instance.RewardParcelAmountField(), password),
+        "RewardParcelProbability": convert_long(excel_instance.RewardParcelProbabilityField(), password),
         "IsDisplayed": bool(excel_instance.IsDisplayedField()),
         "DropItemModelPrefabPath": convert_string(excel_instance.DropItemModelPrefabPathField(), password),
     }
 
 def dump_ExcelDB_GrowthScoreCalculationExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "IncludeGrowthFactor": GrowthFactor(convert_int(excel_instance.IncludeGrowthFactorField(), password)).name,
-        "ConversionCoefficient": convert_int(excel_instance.ConversionCoefficientField(), password),
+        "ConversionCoefficient": convert_long(excel_instance.ConversionCoefficientField(), password),
     }
 
 def dump_ExcelDB_GuideMissionExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "SeasonId": convert_int(excel_instance.SeasonIdField(), password),
-        "Id": convert_int(excel_instance.IdField(), password),
+        "SeasonId": convert_long(excel_instance.SeasonIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Category": MissionCategory(convert_int(excel_instance.CategoryField(), password)).name,
         "IsLegacy": bool(excel_instance.IsLegacyField()),
-        "TabNumber": convert_int(excel_instance.TabNumberField(), password),
-        "PreMissionId": [convert_int(excel_instance.PreMissionIdField(j), password) for j in range(excel_instance.PreMissionIdFieldLength())],
+        "TabNumber": convert_long(excel_instance.TabNumberField(), password),
+        "PreMissionId": [convert_long(excel_instance.PreMissionIdField(j), password) for j in range(excel_instance.PreMissionIdFieldLength())],
         "Description": convert_uint(excel_instance.DescriptionField(), password),
         "ToastDisplayType": MissionToastDisplayConditionType(convert_int(excel_instance.ToastDisplayTypeField(), password)).name,
         "ToastImagePath": convert_string(excel_instance.ToastImagePathField(), password),
         "ShortcutUI": [convert_string(excel_instance.ShortcutUIField(j), password) for j in range(excel_instance.ShortcutUIFieldLength())],
         "CompleteConditionType": MissionCompleteConditionType(convert_int(excel_instance.CompleteConditionTypeField(), password)).name,
-        "CompleteConditionCount": convert_int(excel_instance.CompleteConditionCountField(), password),
-        "CompleteConditionParameter": [convert_int(excel_instance.CompleteConditionParameterField(j), password) for j in range(excel_instance.CompleteConditionParameterFieldLength())],
+        "CompleteConditionCount": convert_long(excel_instance.CompleteConditionCountField(), password),
+        "CompleteConditionParameter": [convert_long(excel_instance.CompleteConditionParameterField(j), password) for j in range(excel_instance.CompleteConditionParameterFieldLength())],
         "CompleteConditionParameterTag": [Tag(convert_int(excel_instance.CompleteConditionParameterTagField(j), password)).name for j in range(excel_instance.CompleteConditionParameterTagFieldLength())],
         "IsAutoClearForScenario": bool(excel_instance.IsAutoClearForScenarioField()),
         "MissionRewardParcelType": [ParcelType(convert_int(excel_instance.MissionRewardParcelTypeField(j), password)).name for j in range(excel_instance.MissionRewardParcelTypeFieldLength())],
-        "MissionRewardParcelId": [convert_int(excel_instance.MissionRewardParcelIdField(j), password) for j in range(excel_instance.MissionRewardParcelIdFieldLength())],
+        "MissionRewardParcelId": [convert_long(excel_instance.MissionRewardParcelIdField(j), password) for j in range(excel_instance.MissionRewardParcelIdFieldLength())],
         "MissionRewardAmount": [convert_int(excel_instance.MissionRewardAmountField(j), password) for j in range(excel_instance.MissionRewardAmountFieldLength())],
     }
 
 def dump_ExcelDB_GuideMissionOpenStageConditionExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "SeasonId": convert_int(excel_instance.SeasonIdField(), password),
-        "OrderNumber": convert_int(excel_instance.OrderNumberField(), password),
+        "SeasonId": convert_long(excel_instance.SeasonIdField(), password),
+        "OrderNumber": convert_long(excel_instance.OrderNumberField(), password),
         "TabLocalizeCode": convert_string(excel_instance.TabLocalizeCodeField(), password),
-        "ClearScenarioModeId": convert_int(excel_instance.ClearScenarioModeIdField(), password),
+        "ClearScenarioModeId": convert_long(excel_instance.ClearScenarioModeIdField(), password),
         "LockScenarioTextLocailzeCode": convert_string(excel_instance.LockScenarioTextLocailzeCodeField(), password),
         "ShortcutScenarioUI": convert_string(excel_instance.ShortcutScenarioUIField(), password),
-        "ClearStageId": convert_int(excel_instance.ClearStageIdField(), password),
+        "ClearStageId": convert_long(excel_instance.ClearStageIdField(), password),
         "LockStageTextLocailzeCode": convert_string(excel_instance.LockStageTextLocailzeCodeField(), password),
         "ShortcutStageUI": convert_string(excel_instance.ShortcutStageUIField(), password),
     }
 
 def dump_ExcelDB_GuideMissionSeasonExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "TitleLocalizeCode": convert_string(excel_instance.TitleLocalizeCodeField(), password),
         "PermanentInfomationLocalizeCode": convert_string(excel_instance.PermanentInfomationLocalizeCodeField(), password),
         "InfomationLocalizeCode": convert_string(excel_instance.InfomationLocalizeCodeField(), password),
@@ -10731,21 +10757,21 @@ def dump_ExcelDB_GuideMissionSeasonExcel(excel_instance, password: bytes = b"") 
         "StartableEndDate": convert_string(excel_instance.StartableEndDateField(), password),
         "EndDate": convert_string(excel_instance.EndDateField(), password),
         "CloseBannerAfterCompletion": bool(excel_instance.CloseBannerAfterCompletionField()),
-        "MaximumLoginCount": convert_int(excel_instance.MaximumLoginCountField(), password),
-        "ExpiryDate": convert_int(excel_instance.ExpiryDateField(), password),
-        "IconOrder": convert_int(excel_instance.IconOrderField(), password),
-        "SpineCharacterId": convert_int(excel_instance.SpineCharacterIdField(), password),
+        "MaximumLoginCount": convert_long(excel_instance.MaximumLoginCountField(), password),
+        "ExpiryDate": convert_long(excel_instance.ExpiryDateField(), password),
+        "IconOrder": convert_long(excel_instance.IconOrderField(), password),
+        "SpineCharacterId": convert_long(excel_instance.SpineCharacterIdField(), password),
         "RequirementParcelImage": convert_string(excel_instance.RequirementParcelImageField(), password),
         "RewardImage": convert_string(excel_instance.RewardImageField(), password),
         "LobbyBannerImage": convert_string(excel_instance.LobbyBannerImageField(), password),
         "BackgroundImage": convert_string(excel_instance.BackgroundImageField(), password),
         "TitleImage": convert_string(excel_instance.TitleImageField(), password),
         "RequirementParcelType": ParcelType(convert_int(excel_instance.RequirementParcelTypeField(), password)).name,
-        "RequirementParcelId": convert_int(excel_instance.RequirementParcelIdField(), password),
+        "RequirementParcelId": convert_long(excel_instance.RequirementParcelIdField(), password),
         "RequirementParcelAmount": convert_int(excel_instance.RequirementParcelAmountField(), password),
         "TabType": GuideMissionTabType(convert_int(excel_instance.TabTypeField(), password)).name,
         "IsPermanent": bool(excel_instance.IsPermanentField()),
-        "PreSeasonId": convert_int(excel_instance.PreSeasonIdField(), password),
+        "PreSeasonId": convert_long(excel_instance.PreSeasonIdField(), password),
     }
 
 def dump_ExcelDB_HpBarAbbreviationExcel(excel_instance, password: bytes = b"") -> dict:
@@ -10757,20 +10783,20 @@ def dump_ExcelDB_HpBarAbbreviationExcel(excel_instance, password: bytes = b"") -
 
 def dump_ExcelDB_IAWorldRaidStageRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "IsClearStageRewardHideInfo": bool(excel_instance.IsClearStageRewardHideInfoField()),
-        "ClearStageRewardProb": convert_int(excel_instance.ClearStageRewardProbField(), password),
+        "ClearStageRewardProb": convert_long(excel_instance.ClearStageRewardProbField(), password),
         "ClearStageRewardParcelType": ParcelType(convert_int(excel_instance.ClearStageRewardParcelTypeField(), password)).name,
-        "ClearStageRewardParcelUniqueID": convert_int(excel_instance.ClearStageRewardParcelUniqueIDField(), password),
+        "ClearStageRewardParcelUniqueID": convert_long(excel_instance.ClearStageRewardParcelUniqueIDField(), password),
         "ClearStageRewardParcelUniqueName": convert_string(excel_instance.ClearStageRewardParcelUniqueNameField(), password),
-        "ClearStageRewardAmount": convert_int(excel_instance.ClearStageRewardAmountField(), password),
+        "ClearStageRewardAmount": convert_long(excel_instance.ClearStageRewardAmountField(), password),
     }
 
 def dump_ExcelDB_IdCardBackgroundExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Rarity": Rarity(convert_int(excel_instance.RarityField(), password)).name,
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
         "CollectionVisible": bool(excel_instance.CollectionVisibleField()),
         "IsDefault": bool(excel_instance.IsDefaultField()),
         "BgPath": convert_string(excel_instance.BgPathField(), password),
@@ -10780,7 +10806,7 @@ def dump_ExcelDB_IdCardBackgroundExcel(excel_instance, password: bytes = b"") ->
 
 def dump_ExcelDB_InformationExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupID": convert_int(excel_instance.GroupIDField(), password),
+        "GroupID": convert_long(excel_instance.GroupIDField(), password),
         "PageName": convert_string(excel_instance.PageNameField(), password),
         "IsPcBuild": bool(excel_instance.IsPcBuildField()),
         "LocalizeCodeId": convert_string(excel_instance.LocalizeCodeIdField(), password),
@@ -10790,18 +10816,18 @@ def dump_ExcelDB_InformationExcel(excel_instance, password: bytes = b"") -> dict
 
 def dump_ExcelDB_InformationStrategyObjectExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "StageId": convert_int(excel_instance.StageIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "StageId": convert_long(excel_instance.StageIdField(), password),
         "PageName": convert_string(excel_instance.PageNameField(), password),
         "LocalizeCodeId": convert_string(excel_instance.LocalizeCodeIdField(), password),
     }
 
 def dump_ExcelDB_InteractiveWorldRaidArcadeMachineExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "MiniGameType": [EventContentType(convert_int(excel_instance.MiniGameTypeField(j), password)).name for j in range(excel_instance.MiniGameTypeFieldLength())],
-        "MiniGameCostItemId": [convert_int(excel_instance.MiniGameCostItemIdField(j), password) for j in range(excel_instance.MiniGameCostItemIdFieldLength())],
-        "MiniGameCostItemAmount": [convert_int(excel_instance.MiniGameCostItemAmountField(j), password) for j in range(excel_instance.MiniGameCostItemAmountFieldLength())],
+        "MiniGameCostItemId": [convert_long(excel_instance.MiniGameCostItemIdField(j), password) for j in range(excel_instance.MiniGameCostItemIdFieldLength())],
+        "MiniGameCostItemAmount": [convert_long(excel_instance.MiniGameCostItemAmountField(j), password) for j in range(excel_instance.MiniGameCostItemAmountFieldLength())],
         "MiniGameSoftLimitItemId": [convert_string(excel_instance.MiniGameSoftLimitItemIdField(j), password) for j in range(excel_instance.MiniGameSoftLimitItemIdFieldLength())],
         "MiniGameSoftLimitItemAmount": [convert_string(excel_instance.MiniGameSoftLimitItemAmountField(j), password) for j in range(excel_instance.MiniGameSoftLimitItemAmountFieldLength())],
         "MiniGameImage": [convert_string(excel_instance.MiniGameImageField(j), password) for j in range(excel_instance.MiniGameImageFieldLength())],
@@ -10811,35 +10837,35 @@ def dump_ExcelDB_InteractiveWorldRaidArcadeMachineExcel(excel_instance, password
 
 def dump_ExcelDB_InteractiveWorldRaidBossGroupExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "WorldRaidBossGroupId": convert_int(excel_instance.WorldRaidBossGroupIdField(), password),
-        "WorldBossHPLinkGroup": convert_int(excel_instance.WorldBossHPLinkGroupField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "WorldRaidBossGroupId": convert_long(excel_instance.WorldRaidBossGroupIdField(), password),
+        "WorldBossHPLinkGroup": convert_long(excel_instance.WorldBossHPLinkGroupField(), password),
         "WorldBossName": convert_string(excel_instance.WorldBossNameField(), password),
         "WorldBossPopupPortrait": convert_string(excel_instance.WorldBossPopupPortraitField(), password),
         "WorldBossPopupNameTexture": convert_string(excel_instance.WorldBossPopupNameTextureField(), password),
         "WorldBossPopupBG": convert_string(excel_instance.WorldBossPopupBGField(), password),
         "WorldBossParcelPortrait": convert_string(excel_instance.WorldBossParcelPortraitField(), password),
         "WorldBossListParcel": convert_string(excel_instance.WorldBossListParcelField(), password),
-        "WorldBossHP": convert_int(excel_instance.WorldBossHPField(), password),
+        "WorldBossHP": convert_long(excel_instance.WorldBossHPField(), password),
         "UIHideBeforeSpawn": bool(excel_instance.UIHideBeforeSpawnField()),
         "HideAnotherBossKilled": bool(excel_instance.HideAnotherBossKilledField()),
-        "WorldBossClearRewardGroupId": convert_int(excel_instance.WorldBossClearRewardGroupIdField(), password),
-        "AnotherBossKilled": [convert_int(excel_instance.AnotherBossKilledField(j), password) for j in range(excel_instance.AnotherBossKilledFieldLength())],
-        "EchelonConstraintGroupId": convert_int(excel_instance.EchelonConstraintGroupIdField(), password),
+        "WorldBossClearRewardGroupId": convert_long(excel_instance.WorldBossClearRewardGroupIdField(), password),
+        "AnotherBossKilled": [convert_long(excel_instance.AnotherBossKilledField(j), password) for j in range(excel_instance.AnotherBossKilledFieldLength())],
+        "EchelonConstraintGroupId": convert_long(excel_instance.EchelonConstraintGroupIdField(), password),
         "ExclusiveOperatorBossSpawn": convert_string(excel_instance.ExclusiveOperatorBossSpawnField(), password),
         "ExclusiveOperatorBossKill": convert_string(excel_instance.ExclusiveOperatorBossKillField(), password),
         "ExclusiveOperatorScenarioBattle": convert_string(excel_instance.ExclusiveOperatorScenarioBattleField(), password),
         "ExclusiveOperatorBossDamaged": convert_string(excel_instance.ExclusiveOperatorBossDamagedField(), password),
-        "BossGroupOpenCondition": convert_int(excel_instance.BossGroupOpenConditionField(), password),
+        "BossGroupOpenCondition": convert_long(excel_instance.BossGroupOpenConditionField(), password),
         "RaidScenarioBattleLocalizeKey": convert_string(excel_instance.RaidScenarioBattleLocalizeKeyField(), password),
         "IsSeasonFinalBoss": bool(excel_instance.IsSeasonFinalBossField()),
     }
 
 def dump_ExcelDB_InteractiveWorldRaidCarrierExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "CarrierSkillListGroupId": convert_int(excel_instance.CarrierSkillListGroupIdField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
+        "CarrierSkillListGroupId": convert_long(excel_instance.CarrierSkillListGroupIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
         "CharacterLevel": convert_int(excel_instance.CharacterLevelField(), password),
         "CharacterGrade": convert_int(excel_instance.CharacterGradeField(), password),
         "ExSkillGroupId": [convert_string(excel_instance.ExSkillGroupIdField(j), password) for j in range(excel_instance.ExSkillGroupIdFieldLength())],
@@ -10858,54 +10884,54 @@ def dump_ExcelDB_InteractiveWorldRaidCarrierExcel(excel_instance, password: byte
 
 def dump_ExcelDB_InteractiveWorldRaidCarrierMapExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "ConditionId": convert_int(excel_instance.ConditionIdField(), password),
-        "WorldRaidSeasonId": convert_int(excel_instance.WorldRaidSeasonIdField(), password),
-        "WorldRaidPhaseId": convert_int(excel_instance.WorldRaidPhaseIdField(), password),
-        "ReplaySeasonGroupId": convert_int(excel_instance.ReplaySeasonGroupIdField(), password),
-        "ReplaySeasonOriginalPhaseId": convert_int(excel_instance.ReplaySeasonOriginalPhaseIdField(), password),
-        "RecentClearBossGroupId": convert_int(excel_instance.RecentClearBossGroupIdField(), password),
-        "RecentClearEventStageId": convert_int(excel_instance.RecentClearEventStageIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "ConditionId": convert_long(excel_instance.ConditionIdField(), password),
+        "WorldRaidSeasonId": convert_long(excel_instance.WorldRaidSeasonIdField(), password),
+        "WorldRaidPhaseId": convert_long(excel_instance.WorldRaidPhaseIdField(), password),
+        "ReplaySeasonGroupId": convert_long(excel_instance.ReplaySeasonGroupIdField(), password),
+        "ReplaySeasonOriginalPhaseId": convert_long(excel_instance.ReplaySeasonOriginalPhaseIdField(), password),
+        "RecentClearBossGroupId": convert_long(excel_instance.RecentClearBossGroupIdField(), password),
+        "RecentClearEventStageId": convert_long(excel_instance.RecentClearEventStageIdField(), password),
         "ChangeTarget": WorldRaidMapType(convert_int(excel_instance.ChangeTargetField(), password)).name,
-        "Priority": convert_int(excel_instance.PriorityField(), password),
+        "Priority": convert_long(excel_instance.PriorityField(), password),
         "ArtLevelPath": convert_string(excel_instance.ArtLevelPathField(), password),
         "DesignLevelPath": convert_string(excel_instance.DesignLevelPathField(), password),
-        "BridgeBGM": convert_int(excel_instance.BridgeBGMField(), password),
-        "HangarBGM": convert_int(excel_instance.HangarBGMField(), password),
-        "LobbyBGM": convert_int(excel_instance.LobbyBGMField(), password),
-        "WorldMapBGM": convert_int(excel_instance.WorldMapBGMField(), password),
-        "InformationGroupIdWorldMap": convert_int(excel_instance.InformationGroupIdWorldMapField(), password),
-        "InformationGroupIdUCPopup": convert_int(excel_instance.InformationGroupIdUCPopupField(), password),
-        "InformationGroupIdBridge": convert_int(excel_instance.InformationGroupIdBridgeField(), password),
-        "InformationGroupIdHangar": convert_int(excel_instance.InformationGroupIdHangarField(), password),
-        "InformationGroupIdLobby": convert_int(excel_instance.InformationGroupIdLobbyField(), password),
+        "BridgeBGM": convert_long(excel_instance.BridgeBGMField(), password),
+        "HangarBGM": convert_long(excel_instance.HangarBGMField(), password),
+        "LobbyBGM": convert_long(excel_instance.LobbyBGMField(), password),
+        "WorldMapBGM": convert_long(excel_instance.WorldMapBGMField(), password),
+        "InformationGroupIdWorldMap": convert_long(excel_instance.InformationGroupIdWorldMapField(), password),
+        "InformationGroupIdUCPopup": convert_long(excel_instance.InformationGroupIdUCPopupField(), password),
+        "InformationGroupIdBridge": convert_long(excel_instance.InformationGroupIdBridgeField(), password),
+        "InformationGroupIdHangar": convert_long(excel_instance.InformationGroupIdHangarField(), password),
+        "InformationGroupIdLobby": convert_long(excel_instance.InformationGroupIdLobbyField(), password),
     }
 
 def dump_ExcelDB_InteractiveWorldRaidCarrierRecipeExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "SkillId": convert_int(excel_instance.SkillIdField(), password),
+        "SkillId": convert_long(excel_instance.SkillIdField(), password),
         "SkillSlot": convert_string(excel_instance.SkillSlotField(), password),
         "Level": convert_int(excel_instance.LevelField(), password),
-        "RecipeIngredientId": [convert_int(excel_instance.RecipeIngredientIdField(j), password) for j in range(excel_instance.RecipeIngredientIdFieldLength())],
+        "RecipeIngredientId": [convert_long(excel_instance.RecipeIngredientIdField(j), password) for j in range(excel_instance.RecipeIngredientIdFieldLength())],
     }
 
 def dump_ExcelDB_InteractiveWorldRaidConditionExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "WorldRaidSeasonId": convert_int(excel_instance.WorldRaidSeasonIdField(), password),
-        "WorldRaidPhaseId": convert_int(excel_instance.WorldRaidPhaseIdField(), password),
-        "Priority": convert_int(excel_instance.PriorityField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "WorldRaidSeasonId": convert_long(excel_instance.WorldRaidSeasonIdField(), password),
+        "WorldRaidPhaseId": convert_long(excel_instance.WorldRaidPhaseIdField(), password),
+        "Priority": convert_long(excel_instance.PriorityField(), password),
         "MultipleConditionCheckType": MultipleConditionCheckType(convert_int(excel_instance.MultipleConditionCheckTypeField(), password)).name,
-        "MultipleConditionCheckParameter": convert_int(excel_instance.MultipleConditionCheckParameterField(), password),
+        "MultipleConditionCheckParameter": convert_long(excel_instance.MultipleConditionCheckParameterField(), password),
         "ConditionType": [WorldRaidConditionType(convert_int(excel_instance.ConditionTypeField(j), password)).name for j in range(excel_instance.ConditionTypeFieldLength())],
-        "ConditionValue": [convert_int(excel_instance.ConditionValueField(j), password) for j in range(excel_instance.ConditionValueFieldLength())],
+        "ConditionValue": [convert_long(excel_instance.ConditionValueField(j), password) for j in range(excel_instance.ConditionValueFieldLength())],
     }
 
 def dump_ExcelDB_InteractiveWorldRaidSeasonManageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "SeasonId": convert_int(excel_instance.SeasonIdField(), password),
-        "PhaseId": convert_int(excel_instance.PhaseIdField(), password),
-        "PhaseStartCondition": convert_int(excel_instance.PhaseStartConditionField(), password),
+        "SeasonId": convert_long(excel_instance.SeasonIdField(), password),
+        "PhaseId": convert_long(excel_instance.PhaseIdField(), password),
+        "PhaseStartCondition": convert_long(excel_instance.PhaseStartConditionField(), password),
         "IsReplaySeason": bool(excel_instance.IsReplaySeasonField()),
         "EnterTicket": CurrencyTypes(convert_int(excel_instance.EnterTicketField(), password)).name,
         "PhaseStartTime": convert_string(excel_instance.PhaseStartTimeField(), password),
@@ -10914,8 +10940,8 @@ def dump_ExcelDB_InteractiveWorldRaidSeasonManageExcel(excel_instance, password:
         "WorldRaidLobbyBanner": convert_string(excel_instance.WorldRaidLobbyBannerField(), password),
         "WorldRaidLobbyBG": convert_string(excel_instance.WorldRaidLobbyBGField(), password),
         "WorldRaidLobbyBannerShow": bool(excel_instance.WorldRaidLobbyBannerShowField()),
-        "SeasonOpenCondition": convert_int(excel_instance.SeasonOpenConditionField(), password),
-        "WorldRaidLobbyEnterScenario": convert_int(excel_instance.WorldRaidLobbyEnterScenarioField(), password),
+        "SeasonOpenCondition": convert_long(excel_instance.SeasonOpenConditionField(), password),
+        "WorldRaidLobbyEnterScenario": convert_long(excel_instance.WorldRaidLobbyEnterScenarioField(), password),
         "CanPlayNotSeasonTime": bool(excel_instance.CanPlayNotSeasonTimeField()),
         "WorldRaidUniqueThemeLobbyUI": bool(excel_instance.WorldRaidUniqueThemeLobbyUIField()),
         "WorldRaidUniqueThemeName": convert_string(excel_instance.WorldRaidUniqueThemeNameField(), password),
@@ -10923,22 +10949,22 @@ def dump_ExcelDB_InteractiveWorldRaidSeasonManageExcel(excel_instance, password:
         "HideWorldRaidTicketUI": bool(excel_instance.HideWorldRaidTicketUIField()),
         "HideWorldRaidBossCompleteRewardUI": bool(excel_instance.HideWorldRaidBossCompleteRewardUIField()),
         "UseWorldRaidCommonToast": bool(excel_instance.UseWorldRaidCommonToastField()),
-        "OpenRaidBossGroupId": [convert_int(excel_instance.OpenRaidBossGroupIdField(j), password) for j in range(excel_instance.OpenRaidBossGroupIdFieldLength())],
+        "OpenRaidBossGroupId": [convert_long(excel_instance.OpenRaidBossGroupIdField(j), password) for j in range(excel_instance.OpenRaidBossGroupIdFieldLength())],
         "BossSpawnTime": [convert_string(excel_instance.BossSpawnTimeField(j), password) for j in range(excel_instance.BossSpawnTimeFieldLength())],
         "EliminateTime": [convert_string(excel_instance.EliminateTimeField(j), password) for j in range(excel_instance.EliminateTimeFieldLength())],
-        "ScenarioOutputConditionId": [convert_int(excel_instance.ScenarioOutputConditionIdField(j), password) for j in range(excel_instance.ScenarioOutputConditionIdFieldLength())],
-        "ConditionScenarioGroupid": [convert_int(excel_instance.ConditionScenarioGroupidField(j), password) for j in range(excel_instance.ConditionScenarioGroupidFieldLength())],
-        "CarrierSkillGroupId": convert_int(excel_instance.CarrierSkillGroupIdField(), password),
+        "ScenarioOutputConditionId": [convert_long(excel_instance.ScenarioOutputConditionIdField(j), password) for j in range(excel_instance.ScenarioOutputConditionIdFieldLength())],
+        "ConditionScenarioGroupid": [convert_long(excel_instance.ConditionScenarioGroupidField(j), password) for j in range(excel_instance.ConditionScenarioGroupidFieldLength())],
+        "CarrierSkillGroupId": convert_long(excel_instance.CarrierSkillGroupIdField(), password),
         "WorldRaidMapEnterOperator": convert_string(excel_instance.WorldRaidMapEnterOperatorField(), password),
         "UseFavorRankBuff": bool(excel_instance.UseFavorRankBuffField()),
     }
 
 def dump_ExcelDB_InteractiveWorldRaidSkillDescriptionListExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "SkillParcelEchelonType": EchelonExtensionType(convert_int(excel_instance.SkillParcelEchelonTypeField(), password)).name,
         "GlobalSkillGroupId": [convert_string(excel_instance.GlobalSkillGroupIdField(j), password) for j in range(excel_instance.GlobalSkillGroupIdFieldLength())],
-        "GlobalSkillRemoveCondition": [convert_int(excel_instance.GlobalSkillRemoveConditionField(j), password) for j in range(excel_instance.GlobalSkillRemoveConditionFieldLength())],
+        "GlobalSkillRemoveCondition": [convert_long(excel_instance.GlobalSkillRemoveConditionField(j), password) for j in range(excel_instance.GlobalSkillRemoveConditionFieldLength())],
         "GlobalSkillShowSkillSlot": [SkillSlotShowType(convert_int(excel_instance.GlobalSkillShowSkillSlotField(j), password)).name for j in range(excel_instance.GlobalSkillShowSkillSlotFieldLength())],
         "GlobalSkillHighlightResource": [SkillSlotHighLightType(convert_int(excel_instance.GlobalSkillHighlightResourceField(j), password)).name for j in range(excel_instance.GlobalSkillHighlightResourceFieldLength())],
         "SkillGroupId": [convert_string(excel_instance.SkillGroupIdField(j), password) for j in range(excel_instance.SkillGroupIdFieldLength())],
@@ -10948,97 +10974,97 @@ def dump_ExcelDB_InteractiveWorldRaidSkillDescriptionListExcel(excel_instance, p
 
 def dump_ExcelDB_InteractiveWorldRaidStageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "UseBossIndex": bool(excel_instance.UseBossIndexField()),
         "UseBossAIPhaseSync": bool(excel_instance.UseBossAIPhaseSyncField()),
-        "WorldRaidBossGroupId": convert_int(excel_instance.WorldRaidBossGroupIdField(), password),
+        "WorldRaidBossGroupId": convert_long(excel_instance.WorldRaidBossGroupIdField(), password),
         "PortraitPath": convert_string(excel_instance.PortraitPathField(), password),
         "BGPath": convert_string(excel_instance.BGPathField(), password),
-        "RaidSkillDescriptionListId": convert_int(excel_instance.RaidSkillDescriptionListIdField(), password),
-        "RaidCharacterId": convert_int(excel_instance.RaidCharacterIdField(), password),
-        "BossCharacterId": [convert_int(excel_instance.BossCharacterIdField(j), password) for j in range(excel_instance.BossCharacterIdFieldLength())],
-        "AssistCharacterLimitCount": convert_int(excel_instance.AssistCharacterLimitCountField(), password),
+        "RaidSkillDescriptionListId": convert_long(excel_instance.RaidSkillDescriptionListIdField(), password),
+        "RaidCharacterId": convert_long(excel_instance.RaidCharacterIdField(), password),
+        "BossCharacterId": [convert_long(excel_instance.BossCharacterIdField(j), password) for j in range(excel_instance.BossCharacterIdFieldLength())],
+        "AssistCharacterLimitCount": convert_long(excel_instance.AssistCharacterLimitCountField(), password),
         "WorldRaidDifficulty": WorldRaidDifficulty(convert_int(excel_instance.WorldRaidDifficultyField(), password)).name,
         "DifficultyOpenCondition": bool(excel_instance.DifficultyOpenConditionField()),
-        "RaidEnterAmount": convert_int(excel_instance.RaidEnterAmountField(), password),
-        "ReEnterAmount": convert_int(excel_instance.ReEnterAmountField(), password),
-        "BattleDuration": convert_int(excel_instance.BattleDurationField(), password),
-        "GroundId": convert_int(excel_instance.GroundIdField(), password),
-        "RaidBattleEndRewardGroupId": convert_int(excel_instance.RaidBattleEndRewardGroupIdField(), password),
-        "RaidRewardGroupId": convert_int(excel_instance.RaidRewardGroupIdField(), password),
+        "RaidEnterAmount": convert_long(excel_instance.RaidEnterAmountField(), password),
+        "ReEnterAmount": convert_long(excel_instance.ReEnterAmountField(), password),
+        "BattleDuration": convert_long(excel_instance.BattleDurationField(), password),
+        "GroundId": convert_long(excel_instance.GroundIdField(), password),
+        "RaidBattleEndRewardGroupId": convert_long(excel_instance.RaidBattleEndRewardGroupIdField(), password),
+        "RaidRewardGroupId": convert_long(excel_instance.RaidRewardGroupIdField(), password),
         "BattleReadyTimelinePath": [convert_string(excel_instance.BattleReadyTimelinePathField(j), password) for j in range(excel_instance.BattleReadyTimelinePathFieldLength())],
         "BattleReadyTimelinePhaseStart": [convert_int(excel_instance.BattleReadyTimelinePhaseStartField(j), password) for j in range(excel_instance.BattleReadyTimelinePhaseStartFieldLength())],
         "BattleReadyTimelinePhaseEnd": [convert_int(excel_instance.BattleReadyTimelinePhaseEndField(j), password) for j in range(excel_instance.BattleReadyTimelinePhaseEndFieldLength())],
         "VictoryTimelinePath": convert_string(excel_instance.VictoryTimelinePathField(), password),
         "PhaseChangeTimelinePath": convert_string(excel_instance.PhaseChangeTimelinePathField(), password),
-        "TimeLinePhase": convert_int(excel_instance.TimeLinePhaseField(), password),
-        "EnterScenarioKey": convert_int(excel_instance.EnterScenarioKeyField(), password),
-        "ClearScenarioKey": convert_int(excel_instance.ClearScenarioKeyField(), password),
+        "TimeLinePhase": convert_long(excel_instance.TimeLinePhaseField(), password),
+        "EnterScenarioKey": convert_long(excel_instance.EnterScenarioKeyField(), password),
+        "ClearScenarioKey": convert_long(excel_instance.ClearScenarioKeyField(), password),
         "UseFixedEchelon": bool(excel_instance.UseFixedEchelonField()),
-        "FixedEchelonId": convert_int(excel_instance.FixedEchelonIdField(), password),
+        "FixedEchelonId": convert_long(excel_instance.FixedEchelonIdField(), password),
         "IsRaidScenarioBattle": bool(excel_instance.IsRaidScenarioBattleField()),
         "ShowSkillCard": bool(excel_instance.ShowSkillCardField()),
         "BossBGInfoKey": convert_uint(excel_instance.BossBGInfoKeyField(), password),
-        "DamageToWorldBoss": convert_int(excel_instance.DamageToWorldBossField(), password),
+        "DamageToWorldBoss": convert_long(excel_instance.DamageToWorldBossField(), password),
         "AllyPassiveSkill": [convert_string(excel_instance.AllyPassiveSkillField(j), password) for j in range(excel_instance.AllyPassiveSkillFieldLength())],
         "AllyPassiveSkillLevel": [convert_int(excel_instance.AllyPassiveSkillLevelField(j), password) for j in range(excel_instance.AllyPassiveSkillLevelFieldLength())],
-        "AllyPassiveSkillRemoveCondition": [convert_int(excel_instance.AllyPassiveSkillRemoveConditionField(j), password) for j in range(excel_instance.AllyPassiveSkillRemoveConditionFieldLength())],
+        "AllyPassiveSkillRemoveCondition": [convert_long(excel_instance.AllyPassiveSkillRemoveConditionField(j), password) for j in range(excel_instance.AllyPassiveSkillRemoveConditionFieldLength())],
         "EnemyPassiveSkill": [convert_string(excel_instance.EnemyPassiveSkillField(j), password) for j in range(excel_instance.EnemyPassiveSkillFieldLength())],
         "EnemyPassiveSkillLevel": [convert_int(excel_instance.EnemyPassiveSkillLevelField(j), password) for j in range(excel_instance.EnemyPassiveSkillLevelFieldLength())],
-        "EnemyPassiveSkillRemoveCondition": [convert_int(excel_instance.EnemyPassiveSkillRemoveConditionField(j), password) for j in range(excel_instance.EnemyPassiveSkillRemoveConditionFieldLength())],
+        "EnemyPassiveSkillRemoveCondition": [convert_long(excel_instance.EnemyPassiveSkillRemoveConditionField(j), password) for j in range(excel_instance.EnemyPassiveSkillRemoveConditionFieldLength())],
         "SaveCurrentLocalBossHP": bool(excel_instance.SaveCurrentLocalBossHPField()),
         "EchelonExtensionType": EchelonExtensionType(convert_int(excel_instance.EchelonExtensionTypeField(), password)).name,
     }
 
 def dump_ExcelDB_InteractiveWorldRaidStatusPresetExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "WorldRaidSeasonId": convert_int(excel_instance.WorldRaidSeasonIdField(), password),
-        "WorldRaidPhaseId": convert_int(excel_instance.WorldRaidPhaseIdField(), password),
-        "ScenarioModeId": convert_int(excel_instance.ScenarioModeIdField(), password),
-        "IAWorldRaidGroupId": [convert_int(excel_instance.IAWorldRaidGroupIdField(j), password) for j in range(excel_instance.IAWorldRaidGroupIdFieldLength())],
-        "EventContentStageId": [convert_int(excel_instance.EventContentStageIdField(j), password) for j in range(excel_instance.EventContentStageIdFieldLength())],
-        "EventContentScenarioId": [convert_int(excel_instance.EventContentScenarioIdField(j), password) for j in range(excel_instance.EventContentScenarioIdFieldLength())],
+        "Id": convert_long(excel_instance.IdField(), password),
+        "WorldRaidSeasonId": convert_long(excel_instance.WorldRaidSeasonIdField(), password),
+        "WorldRaidPhaseId": convert_long(excel_instance.WorldRaidPhaseIdField(), password),
+        "ScenarioModeId": convert_long(excel_instance.ScenarioModeIdField(), password),
+        "IAWorldRaidGroupId": [convert_long(excel_instance.IAWorldRaidGroupIdField(j), password) for j in range(excel_instance.IAWorldRaidGroupIdFieldLength())],
+        "EventContentStageId": [convert_long(excel_instance.EventContentStageIdField(j), password) for j in range(excel_instance.EventContentStageIdFieldLength())],
+        "EventContentScenarioId": [convert_long(excel_instance.EventContentScenarioIdField(j), password) for j in range(excel_instance.EventContentScenarioIdFieldLength())],
     }
 
 def dump_ExcelDB_ItemExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "Rarity": Rarity(convert_int(excel_instance.RarityField(), password)).name,
         "ProductionStep": ProductionStep(convert_int(excel_instance.ProductionStepField(), password)).name,
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
         "ItemCategory": ItemCategory(convert_int(excel_instance.ItemCategoryField(), password)).name,
-        "Quality": convert_int(excel_instance.QualityField(), password),
+        "Quality": convert_long(excel_instance.QualityField(), password),
         "Icon": convert_string(excel_instance.IconField(), password),
         "SpriteName": convert_string(excel_instance.SpriteNameField(), password),
         "StackableMax": convert_int(excel_instance.StackableMaxField(), password),
         "StackableFunction": convert_int(excel_instance.StackableFunctionField(), password),
         "ImmediateUse": bool(excel_instance.ImmediateUseField()),
         "UsingResultParcelType": ParcelType(convert_int(excel_instance.UsingResultParcelTypeField(), password)).name,
-        "UsingResultId": convert_int(excel_instance.UsingResultIdField(), password),
-        "UsingResultAmount": convert_int(excel_instance.UsingResultAmountField(), password),
+        "UsingResultId": convert_long(excel_instance.UsingResultIdField(), password),
+        "UsingResultAmount": convert_long(excel_instance.UsingResultAmountField(), password),
         "MailType": MailType(convert_int(excel_instance.MailTypeField(), password)).name,
         "ExpiryChangeParcelType": ParcelType(convert_int(excel_instance.ExpiryChangeParcelTypeField(), password)).name,
-        "ExpiryChangeId": convert_int(excel_instance.ExpiryChangeIdField(), password),
-        "ExpiryChangeAmount": convert_int(excel_instance.ExpiryChangeAmountField(), password),
+        "ExpiryChangeId": convert_long(excel_instance.ExpiryChangeIdField(), password),
+        "ExpiryChangeAmount": convert_long(excel_instance.ExpiryChangeAmountField(), password),
         "CanTierUpgrade": bool(excel_instance.CanTierUpgradeField()),
-        "TierUpgradeRecipeCraftId": convert_int(excel_instance.TierUpgradeRecipeCraftIdField(), password),
+        "TierUpgradeRecipeCraftId": convert_long(excel_instance.TierUpgradeRecipeCraftIdField(), password),
         "Tags": [Tag(convert_int(excel_instance.TagsField(j), password)).name for j in range(excel_instance.TagsFieldLength())],
         "IsCollaboration": bool(excel_instance.IsCollaborationField()),
-        "CraftQualityTier0": convert_int(excel_instance.CraftQualityTier0Field(), password),
-        "CraftQualityTier1": convert_int(excel_instance.CraftQualityTier1Field(), password),
-        "CraftQualityTier2": convert_int(excel_instance.CraftQualityTier2Field(), password),
-        "ShiftingCraftQuality": convert_int(excel_instance.ShiftingCraftQualityField(), password),
+        "CraftQualityTier0": convert_long(excel_instance.CraftQualityTier0Field(), password),
+        "CraftQualityTier1": convert_long(excel_instance.CraftQualityTier1Field(), password),
+        "CraftQualityTier2": convert_long(excel_instance.CraftQualityTier2Field(), password),
+        "ShiftingCraftQuality": convert_long(excel_instance.ShiftingCraftQualityField(), password),
         "MaxGiftTags": convert_int(excel_instance.MaxGiftTagsField(), password),
         "ShopCategory": [convert_float(excel_instance.ShopCategoryField(j), password) for j in range(excel_instance.ShopCategoryFieldLength())],
         "ExpirationDateTime": convert_string(excel_instance.ExpirationDateTimeField(), password),
         "ExpirationNotifyDateIn": convert_int(excel_instance.ExpirationNotifyDateInField(), password),
         "IsOverrideExpiration": bool(excel_instance.IsOverrideExpirationField()),
-        "ShortcutTypeId": convert_int(excel_instance.ShortcutTypeIdField(), password),
+        "ShortcutTypeId": convert_long(excel_instance.ShortcutTypeIdField(), password),
         "GachaTicket": GachaTicketType(convert_int(excel_instance.GachaTicketField(), password)).name,
-        "AlertPopupId": convert_int(excel_instance.AlertPopupIdField(), password),
-        "ShiftingCraftRecipe": convert_int(excel_instance.ShiftingCraftRecipeField(), password),
+        "AlertPopupId": convert_long(excel_instance.AlertPopupIdField(), password),
+        "ShiftingCraftRecipe": convert_long(excel_instance.ShiftingCraftRecipeField(), password),
         "ShowContents": bool(excel_instance.ShowContentsField()),
     }
 
@@ -11065,22 +11091,22 @@ def dump_ExcelDB_KeyMappingPopupExcel(excel_instance, password: bytes = b"") -> 
 
 def dump_ExcelDB_LevelExpMasterCoinExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "MinLevel": convert_int(excel_instance.MinLevelField(), password),
         "MaxLevel": convert_int(excel_instance.MaxLevelField(), password),
         "Ratio": convert_int(excel_instance.RatioField(), password),
-        "ProductMonthlyId1": [convert_int(excel_instance.ProductMonthlyId1Field(j), password) for j in range(excel_instance.ProductMonthlyId1FieldLength())],
-        "PlusMasterCoinRatio1": convert_int(excel_instance.PlusMasterCoinRatio1Field(), password),
+        "ProductMonthlyId1": [convert_long(excel_instance.ProductMonthlyId1Field(j), password) for j in range(excel_instance.ProductMonthlyId1FieldLength())],
+        "PlusMasterCoinRatio1": convert_long(excel_instance.PlusMasterCoinRatio1Field(), password),
         "PlusMasterCoinIconName1": convert_string(excel_instance.PlusMasterCoinIconName1Field(), password),
-        "ProductMonthlyId2": [convert_int(excel_instance.ProductMonthlyId2Field(j), password) for j in range(excel_instance.ProductMonthlyId2FieldLength())],
-        "PlusMasterCoinRatio2": convert_int(excel_instance.PlusMasterCoinRatio2Field(), password),
+        "ProductMonthlyId2": [convert_long(excel_instance.ProductMonthlyId2Field(j), password) for j in range(excel_instance.ProductMonthlyId2FieldLength())],
+        "PlusMasterCoinRatio2": convert_long(excel_instance.PlusMasterCoinRatio2Field(), password),
         "PlusMasterCoinIconName2": convert_string(excel_instance.PlusMasterCoinIconName2Field(), password),
         "PlusMasterCoinIconName3": convert_string(excel_instance.PlusMasterCoinIconName3Field(), password),
     }
 
 def dump_ExcelDB_LoadingImageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "ID": convert_int(excel_instance.IDField(), password),
+        "ID": convert_long(excel_instance.IDField(), password),
         "ImagePathKr": convert_string(excel_instance.ImagePathKrField(), password),
         "ImagePathJp": convert_string(excel_instance.ImagePathJpField(), password),
         "DisplayWeight": convert_int(excel_instance.DisplayWeightField(), password),
@@ -11088,15 +11114,15 @@ def dump_ExcelDB_LoadingImageExcel(excel_instance, password: bytes = b"") -> dic
 
 def dump_ExcelDB_LocalizeCharProfileChangeExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
-        "ScenarioModeId": convert_int(excel_instance.ScenarioModeIdField(), password),
-        "ChangeCharacterID": convert_int(excel_instance.ChangeCharacterIDField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
+        "ScenarioModeId": convert_long(excel_instance.ScenarioModeIdField(), password),
+        "ChangeCharacterID": convert_long(excel_instance.ChangeCharacterIDField(), password),
         "OverrideClub": bool(excel_instance.OverrideClubField()),
     }
 
 def dump_ExcelDB_LocalizeCharProfileExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
         "StatusMessageKr": convert_string(excel_instance.StatusMessageKrField(), password),
         "StatusMessageJp": convert_string(excel_instance.StatusMessageJpField(), password),
         "FullNameKr": convert_string(excel_instance.FullNameKrField(), password),
@@ -11172,7 +11198,7 @@ def dump_ExcelDB_LocalizeExcel(excel_instance, password: bytes = b"") -> dict:
 
 def dump_ExcelDB_LocalizeGachaShopExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GachaShopId": convert_int(excel_instance.GachaShopIdField(), password),
+        "GachaShopId": convert_long(excel_instance.GachaShopIdField(), password),
         "TabNameKr": convert_string(excel_instance.TabNameKrField(), password),
         "TabNameJp": convert_string(excel_instance.TabNameJpField(), password),
         "TitleNameKr": convert_string(excel_instance.TitleNameKrField(), password),
@@ -11196,7 +11222,7 @@ def dump_ExcelDB_LocalizeSkillEffectExcel(excel_instance, password: bytes = b"")
         "SkillEffectAdditionalDescKR": convert_string(excel_instance.SkillEffectAdditionalDescKRField(), password),
         "SkillEffectAdditionalDescJP": convert_string(excel_instance.SkillEffectAdditionalDescJPField(), password),
         "SkillEffectTypeKey": convert_string(excel_instance.SkillEffectTypeKeyField(), password),
-        "SharedCharacterParcels": [convert_int(excel_instance.SharedCharacterParcelsField(j), password) for j in range(excel_instance.SharedCharacterParcelsFieldLength())],
+        "SharedCharacterParcels": [convert_long(excel_instance.SharedCharacterParcelsField(j), password) for j in range(excel_instance.SharedCharacterParcelsFieldLength())],
         "TextFontSizeOverride": convert_float(excel_instance.TextFontSizeOverrideField(), password),
     }
 
@@ -11250,15 +11276,15 @@ def dump_ExcelDB_LogicEffectCommonVisualExcel(excel_instance, password: bytes = 
 
 def dump_ExcelDB_MemoryLobbyExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "ProductionStep": ProductionStep(convert_int(excel_instance.ProductionStepField(), password)).name,
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
         "PrefabName": convert_string(excel_instance.PrefabNameField(), password),
         "MemoryLobbyCategory": MemoryLobbyCategory(convert_int(excel_instance.MemoryLobbyCategoryField(), password)).name,
         "SlotTextureName": convert_string(excel_instance.SlotTextureNameField(), password),
         "RewardTextureName": convert_string(excel_instance.RewardTextureNameField(), password),
-        "BGMId": convert_int(excel_instance.BGMIdField(), password),
+        "BGMId": convert_long(excel_instance.BGMIdField(), password),
         "AudioClipJp": convert_string(excel_instance.AudioClipJpField(), password),
         "AudioClipKr": convert_string(excel_instance.AudioClipKrField(), password),
     }
@@ -11297,20 +11323,20 @@ def dump_ExcelDB_MiniGameAudioAnimatorExcel(excel_instance, password: bytes = b"
 
 def dump_ExcelDB_MiniGameDefenseCharacterBanExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
     }
 
 def dump_ExcelDB_MiniGameDefenseFixedPoolEchelonExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
     }
 
 def dump_ExcelDB_MiniGameDefenseFixedStatExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "MinigameDefenseFixedStatId": convert_int(excel_instance.MinigameDefenseFixedStatIdField(), password),
+        "MinigameDefenseFixedStatId": convert_long(excel_instance.MinigameDefenseFixedStatIdField(), password),
         "Level": convert_int(excel_instance.LevelField(), password),
         "Grade": convert_int(excel_instance.GradeField(), password),
         "ExSkillLevel": convert_int(excel_instance.ExSkillLevelField(), password),
@@ -11329,122 +11355,122 @@ def dump_ExcelDB_MiniGameDefenseFixedStatExcel(excel_instance, password: bytes =
 
 def dump_ExcelDB_MiniGameDefenseInfoExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "DefenseBattleParcelType": ParcelType(convert_int(excel_instance.DefenseBattleParcelTypeField(), password)).name,
-        "DefenseBattleParcelId": convert_int(excel_instance.DefenseBattleParcelIdField(), password),
-        "DefenseBattleMultiplierMax": convert_int(excel_instance.DefenseBattleMultiplierMaxField(), password),
+        "DefenseBattleParcelId": convert_long(excel_instance.DefenseBattleParcelIdField(), password),
+        "DefenseBattleMultiplierMax": convert_long(excel_instance.DefenseBattleMultiplierMaxField(), password),
         "DisableRootMotion": bool(excel_instance.DisableRootMotionField()),
     }
 
 def dump_ExcelDB_MiniGameDefenseStageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Name": convert_string(excel_instance.NameField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "StageDifficulty": StageDifficulty(convert_int(excel_instance.StageDifficultyField(), password)).name,
         "StageDifficultyLocalize": convert_uint(excel_instance.StageDifficultyLocalizeField(), password),
         "StageNumber": convert_int(excel_instance.StageNumberField(), password),
         "StageDisplay": convert_int(excel_instance.StageDisplayField(), password),
-        "PrevStageId": convert_int(excel_instance.PrevStageIdField(), password),
+        "PrevStageId": convert_long(excel_instance.PrevStageIdField(), password),
         "EchelonExtensionType": EchelonExtensionType(convert_int(excel_instance.EchelonExtensionTypeField(), password)).name,
-        "BattleDuration": convert_int(excel_instance.BattleDurationField(), password),
+        "BattleDuration": convert_long(excel_instance.BattleDurationField(), password),
         "StageEnterCostType": ParcelType(convert_int(excel_instance.StageEnterCostTypeField(), password)).name,
-        "StageEnterCostId": convert_int(excel_instance.StageEnterCostIdField(), password),
+        "StageEnterCostId": convert_long(excel_instance.StageEnterCostIdField(), password),
         "StageEnterCostAmount": convert_int(excel_instance.StageEnterCostAmountField(), password),
-        "EventContentStageRewardId": convert_int(excel_instance.EventContentStageRewardIdField(), password),
-        "EnterScenarioGroupId": [convert_int(excel_instance.EnterScenarioGroupIdField(j), password) for j in range(excel_instance.EnterScenarioGroupIdFieldLength())],
-        "ClearScenarioGroupId": [convert_int(excel_instance.ClearScenarioGroupIdField(j), password) for j in range(excel_instance.ClearScenarioGroupIdFieldLength())],
+        "EventContentStageRewardId": convert_long(excel_instance.EventContentStageRewardIdField(), password),
+        "EnterScenarioGroupId": [convert_long(excel_instance.EnterScenarioGroupIdField(j), password) for j in range(excel_instance.EnterScenarioGroupIdFieldLength())],
+        "ClearScenarioGroupId": [convert_long(excel_instance.ClearScenarioGroupIdField(j), password) for j in range(excel_instance.ClearScenarioGroupIdFieldLength())],
         "StageTopography": StageTopography(convert_int(excel_instance.StageTopographyField(), password)).name,
         "RecommandLevel": convert_int(excel_instance.RecommandLevelField(), password),
-        "GroundID": convert_int(excel_instance.GroundIDField(), password),
+        "GroundID": convert_long(excel_instance.GroundIDField(), password),
         "ContentType": ContentType(convert_int(excel_instance.ContentTypeField(), password)).name,
         "StarGoal": [StarGoalType(convert_int(excel_instance.StarGoalField(j), password)).name for j in range(excel_instance.StarGoalFieldLength())],
         "StarGoalAmount": [convert_int(excel_instance.StarGoalAmountField(j), password) for j in range(excel_instance.StarGoalAmountFieldLength())],
         "DefenseFormationBGPrefab": convert_string(excel_instance.DefenseFormationBGPrefabField(), password),
         "DefenseFormationBGPrefabScale": convert_float(excel_instance.DefenseFormationBGPrefabScaleField(), password),
-        "FixedEchelon": convert_int(excel_instance.FixedEchelonField(), password),
-        "MininageDefenseFixedStatId": convert_int(excel_instance.MininageDefenseFixedStatIdField(), password),
+        "FixedEchelon": convert_long(excel_instance.FixedEchelonField(), password),
+        "MininageDefenseFixedStatId": convert_long(excel_instance.MininageDefenseFixedStatIdField(), password),
         "StageHint": convert_uint(excel_instance.StageHintField(), password),
     }
 
 def dump_ExcelDB_MiniGameDreamCollectionScenarioExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "IsSkip": bool(excel_instance.IsSkipField()),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "Parameter": [DreamMakerParameterType(convert_int(excel_instance.ParameterField(j), password)).name for j in range(excel_instance.ParameterFieldLength())],
-        "ParameterAmount": [convert_int(excel_instance.ParameterAmountField(j), password) for j in range(excel_instance.ParameterAmountFieldLength())],
-        "ScenarioGroupId": convert_int(excel_instance.ScenarioGroupIdField(), password),
+        "ParameterAmount": [convert_long(excel_instance.ParameterAmountField(j), password) for j in range(excel_instance.ParameterAmountFieldLength())],
+        "ScenarioGroupId": convert_long(excel_instance.ScenarioGroupIdField(), password),
     }
 
 def dump_ExcelDB_MiniGameDreamDailyPointExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "TotalParameterMin": convert_int(excel_instance.TotalParameterMinField(), password),
-        "TotalParameterMax": convert_int(excel_instance.TotalParameterMaxField(), password),
-        "DailyPointCoefficient": convert_int(excel_instance.DailyPointCoefficientField(), password),
-        "DailyPointCorrectionValue": convert_int(excel_instance.DailyPointCorrectionValueField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "TotalParameterMin": convert_long(excel_instance.TotalParameterMinField(), password),
+        "TotalParameterMax": convert_long(excel_instance.TotalParameterMaxField(), password),
+        "DailyPointCoefficient": convert_long(excel_instance.DailyPointCoefficientField(), password),
+        "DailyPointCorrectionValue": convert_long(excel_instance.DailyPointCorrectionValueField(), password),
     }
 
 def dump_ExcelDB_MiniGameDreamEndingExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "EndingId": convert_int(excel_instance.EndingIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "EndingId": convert_long(excel_instance.EndingIdField(), password),
         "DreamMakerEndingType": DreamMakerEndingType(convert_int(excel_instance.DreamMakerEndingTypeField(), password)).name,
         "Order": convert_int(excel_instance.OrderField(), password),
-        "ScenarioGroupId": convert_int(excel_instance.ScenarioGroupIdField(), password),
+        "ScenarioGroupId": convert_long(excel_instance.ScenarioGroupIdField(), password),
         "EndingCondition": [DreamMakerEndingCondition(convert_int(excel_instance.EndingConditionField(j), password)).name for j in range(excel_instance.EndingConditionFieldLength())],
-        "EndingConditionValue": [convert_int(excel_instance.EndingConditionValueField(j), password) for j in range(excel_instance.EndingConditionValueFieldLength())],
+        "EndingConditionValue": [convert_long(excel_instance.EndingConditionValueField(j), password) for j in range(excel_instance.EndingConditionValueFieldLength())],
     }
 
 def dump_ExcelDB_MiniGameDreamEndingRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "EndingId": convert_int(excel_instance.EndingIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "EndingId": convert_long(excel_instance.EndingIdField(), password),
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
         "DreamMakerEndingRewardType": DreamMakerEndingRewardType(convert_int(excel_instance.DreamMakerEndingRewardTypeField(), password)).name,
         "DreamMakerEndingType": DreamMakerEndingType(convert_int(excel_instance.DreamMakerEndingTypeField(), password)).name,
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
-        "RewardParcelAmount": [convert_int(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardParcelAmount": [convert_long(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
     }
 
 def dump_ExcelDB_MiniGameDreamInfoExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "DreamMakerMultiplierCondition": DreamMakerMultiplierCondition(convert_int(excel_instance.DreamMakerMultiplierConditionField(), password)).name,
-        "DreamMakerMultiplierConditionValue": convert_int(excel_instance.DreamMakerMultiplierConditionValueField(), password),
-        "DreamMakerMultiplierMax": convert_int(excel_instance.DreamMakerMultiplierMaxField(), password),
-        "DreamMakerDays": convert_int(excel_instance.DreamMakerDaysField(), password),
-        "DreamMakerActionPoint": convert_int(excel_instance.DreamMakerActionPointField(), password),
+        "DreamMakerMultiplierConditionValue": convert_long(excel_instance.DreamMakerMultiplierConditionValueField(), password),
+        "DreamMakerMultiplierMax": convert_long(excel_instance.DreamMakerMultiplierMaxField(), password),
+        "DreamMakerDays": convert_long(excel_instance.DreamMakerDaysField(), password),
+        "DreamMakerActionPoint": convert_long(excel_instance.DreamMakerActionPointField(), password),
         "DreamMakerParcelType": ParcelType(convert_int(excel_instance.DreamMakerParcelTypeField(), password)).name,
-        "DreamMakerParcelId": convert_int(excel_instance.DreamMakerParcelIdField(), password),
+        "DreamMakerParcelId": convert_long(excel_instance.DreamMakerParcelIdField(), password),
         "DreamMakerDailyPointParcelType": ParcelType(convert_int(excel_instance.DreamMakerDailyPointParcelTypeField(), password)).name,
-        "DreamMakerDailyPointId": convert_int(excel_instance.DreamMakerDailyPointIdField(), password),
-        "DreamMakerParameterTransfer": convert_int(excel_instance.DreamMakerParameterTransferField(), password),
-        "ScheduleCostGoodsId": convert_int(excel_instance.ScheduleCostGoodsIdField(), password),
-        "LobbyBGMChangeScenarioId": convert_int(excel_instance.LobbyBGMChangeScenarioIdField(), password),
+        "DreamMakerDailyPointId": convert_long(excel_instance.DreamMakerDailyPointIdField(), password),
+        "DreamMakerParameterTransfer": convert_long(excel_instance.DreamMakerParameterTransferField(), password),
+        "ScheduleCostGoodsId": convert_long(excel_instance.ScheduleCostGoodsIdField(), password),
+        "LobbyBGMChangeScenarioId": convert_long(excel_instance.LobbyBGMChangeScenarioIdField(), password),
     }
 
 def dump_ExcelDB_MiniGameDreamParameterExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "ParameterType": DreamMakerParameterType(convert_int(excel_instance.ParameterTypeField(), password)).name,
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
         "IconPath": convert_string(excel_instance.IconPathField(), password),
-        "ParameterBase": convert_int(excel_instance.ParameterBaseField(), password),
-        "ParameterBaseMax": convert_int(excel_instance.ParameterBaseMaxField(), password),
-        "ParameterMin": convert_int(excel_instance.ParameterMinField(), password),
-        "ParameterMax": convert_int(excel_instance.ParameterMaxField(), password),
+        "ParameterBase": convert_long(excel_instance.ParameterBaseField(), password),
+        "ParameterBaseMax": convert_long(excel_instance.ParameterBaseMaxField(), password),
+        "ParameterMin": convert_long(excel_instance.ParameterMinField(), password),
+        "ParameterMax": convert_long(excel_instance.ParameterMaxField(), password),
     }
 
 def dump_ExcelDB_MiniGameDreamReplayScenarioExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "ScenarioGroupId": convert_int(excel_instance.ScenarioGroupIdField(), password),
-        "Order": convert_int(excel_instance.OrderField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "ScenarioGroupId": convert_long(excel_instance.ScenarioGroupIdField(), password),
+        "Order": convert_long(excel_instance.OrderField(), password),
         "ReplaySummaryTitleLocalize": convert_uint(excel_instance.ReplaySummaryTitleLocalizeField(), password),
         "ReplaySummaryLocalizeScenarioId": convert_uint(excel_instance.ReplaySummaryLocalizeScenarioIdField(), password),
         "ReplayScenarioResource": convert_string(excel_instance.ReplayScenarioResourceField(), password),
@@ -11453,9 +11479,9 @@ def dump_ExcelDB_MiniGameDreamReplayScenarioExcel(excel_instance, password: byte
 
 def dump_ExcelDB_MiniGameDreamScheduleExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "DreamMakerScheduleGroupId": convert_int(excel_instance.DreamMakerScheduleGroupIdField(), password),
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "DreamMakerScheduleGroupId": convert_long(excel_instance.DreamMakerScheduleGroupIdField(), password),
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
         "IconPath": convert_string(excel_instance.IconPathField(), password),
         "LoadingResource01": convert_string(excel_instance.LoadingResource01Field(), password),
@@ -11465,37 +11491,37 @@ def dump_ExcelDB_MiniGameDreamScheduleExcel(excel_instance, password: bytes = b"
 
 def dump_ExcelDB_MiniGameDreamScheduleResultExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "DreamMakerResult": DreamMakerResult(convert_int(excel_instance.DreamMakerResultField(), password)).name,
-        "DreamMakerScheduleGroup": convert_int(excel_instance.DreamMakerScheduleGroupField(), password),
+        "DreamMakerScheduleGroup": convert_long(excel_instance.DreamMakerScheduleGroupField(), password),
         "Prob": convert_int(excel_instance.ProbField(), password),
         "RewardParameter": [DreamMakerParameterType(convert_int(excel_instance.RewardParameterField(j), password)).name for j in range(excel_instance.RewardParameterFieldLength())],
         "RewardParameterOperationType": [DreamMakerParamOperationType(convert_int(excel_instance.RewardParameterOperationTypeField(j), password)).name for j in range(excel_instance.RewardParameterOperationTypeFieldLength())],
-        "RewardParameterAmount": [convert_int(excel_instance.RewardParameterAmountField(j), password) for j in range(excel_instance.RewardParameterAmountFieldLength())],
+        "RewardParameterAmount": [convert_long(excel_instance.RewardParameterAmountField(j), password) for j in range(excel_instance.RewardParameterAmountFieldLength())],
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardParcelId": convert_int(excel_instance.RewardParcelIdField(), password),
-        "RewardParcelAmount": convert_int(excel_instance.RewardParcelAmountField(), password),
+        "RewardParcelId": convert_long(excel_instance.RewardParcelIdField(), password),
+        "RewardParcelAmount": convert_long(excel_instance.RewardParcelAmountField(), password),
     }
 
 def dump_ExcelDB_MiniGameDreamTimelineExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
-        "DreamMakerDays": convert_int(excel_instance.DreamMakerDaysField(), password),
-        "DreamMakerActionPoint": convert_int(excel_instance.DreamMakerActionPointField(), password),
-        "EnterScenarioGroupId": convert_int(excel_instance.EnterScenarioGroupIdField(), password),
-        "Bgm": convert_int(excel_instance.BgmField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
+        "DreamMakerDays": convert_long(excel_instance.DreamMakerDaysField(), password),
+        "DreamMakerActionPoint": convert_long(excel_instance.DreamMakerActionPointField(), password),
+        "EnterScenarioGroupId": convert_long(excel_instance.EnterScenarioGroupIdField(), password),
+        "Bgm": convert_long(excel_instance.BgmField(), password),
         "ArtLevelPath": convert_string(excel_instance.ArtLevelPathField(), password),
         "DesignLevelPath": convert_string(excel_instance.DesignLevelPathField(), password),
     }
 
 def dump_ExcelDB_MiniGameMissionExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "GroupName": convert_string(excel_instance.GroupNameField(), password),
         "Category": MissionCategory(convert_int(excel_instance.CategoryField(), password)).name,
         "Description": convert_uint(excel_instance.DescriptionField(), password),
@@ -11503,31 +11529,31 @@ def dump_ExcelDB_MiniGameMissionExcel(excel_instance, password: bytes = b"") -> 
         "ToastDisplayType": MissionToastDisplayConditionType(convert_int(excel_instance.ToastDisplayTypeField(), password)).name,
         "ToastImagePath": convert_string(excel_instance.ToastImagePathField(), password),
         "ViewFlag": bool(excel_instance.ViewFlagField()),
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
-        "PreMissionId": [convert_int(excel_instance.PreMissionIdField(j), password) for j in range(excel_instance.PreMissionIdFieldLength())],
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
+        "PreMissionId": [convert_long(excel_instance.PreMissionIdField(j), password) for j in range(excel_instance.PreMissionIdFieldLength())],
         "TargetGroup": TargetGroup(convert_int(excel_instance.TargetGroupField(), password)).name,
-        "AccountLevel": convert_int(excel_instance.AccountLevelField(), password),
+        "AccountLevel": convert_long(excel_instance.AccountLevelField(), password),
         "ShortcutUI": [convert_string(excel_instance.ShortcutUIField(j), password) for j in range(excel_instance.ShortcutUIFieldLength())],
         "CompleteConditionType": MissionCompleteConditionType(convert_int(excel_instance.CompleteConditionTypeField(), password)).name,
         "IsCompleteExtensionTime": bool(excel_instance.IsCompleteExtensionTimeField()),
-        "CompleteConditionCount": convert_int(excel_instance.CompleteConditionCountField(), password),
-        "CompleteConditionParameter": [convert_int(excel_instance.CompleteConditionParameterField(j), password) for j in range(excel_instance.CompleteConditionParameterFieldLength())],
+        "CompleteConditionCount": convert_long(excel_instance.CompleteConditionCountField(), password),
+        "CompleteConditionParameter": [convert_long(excel_instance.CompleteConditionParameterField(j), password) for j in range(excel_instance.CompleteConditionParameterFieldLength())],
         "CompleteConditionParameterTag": [Tag(convert_int(excel_instance.CompleteConditionParameterTagField(j), password)).name for j in range(excel_instance.CompleteConditionParameterTagFieldLength())],
         "RewardIcon": convert_string(excel_instance.RewardIconField(), password),
-        "CompleteConditionMissionId": [convert_int(excel_instance.CompleteConditionMissionIdField(j), password) for j in range(excel_instance.CompleteConditionMissionIdFieldLength())],
-        "CompleteConditionMissionCount": convert_int(excel_instance.CompleteConditionMissionCountField(), password),
+        "CompleteConditionMissionId": [convert_long(excel_instance.CompleteConditionMissionIdField(j), password) for j in range(excel_instance.CompleteConditionMissionIdFieldLength())],
+        "CompleteConditionMissionCount": convert_long(excel_instance.CompleteConditionMissionCountField(), password),
         "MissionRewardParcelType": [ParcelType(convert_int(excel_instance.MissionRewardParcelTypeField(j), password)).name for j in range(excel_instance.MissionRewardParcelTypeFieldLength())],
-        "MissionRewardParcelId": [convert_int(excel_instance.MissionRewardParcelIdField(j), password) for j in range(excel_instance.MissionRewardParcelIdFieldLength())],
+        "MissionRewardParcelId": [convert_long(excel_instance.MissionRewardParcelIdField(j), password) for j in range(excel_instance.MissionRewardParcelIdFieldLength())],
         "MissionRewardAmount": [convert_int(excel_instance.MissionRewardAmountField(j), password) for j in range(excel_instance.MissionRewardAmountFieldLength())],
         "ConditionRewardParcelType": [ParcelType(convert_int(excel_instance.ConditionRewardParcelTypeField(j), password)).name for j in range(excel_instance.ConditionRewardParcelTypeFieldLength())],
-        "ConditionRewardParcelId": [convert_int(excel_instance.ConditionRewardParcelIdField(j), password) for j in range(excel_instance.ConditionRewardParcelIdFieldLength())],
+        "ConditionRewardParcelId": [convert_long(excel_instance.ConditionRewardParcelIdField(j), password) for j in range(excel_instance.ConditionRewardParcelIdFieldLength())],
         "ConditionRewardAmount": [convert_int(excel_instance.ConditionRewardAmountField(j), password) for j in range(excel_instance.ConditionRewardAmountFieldLength())],
     }
 
 def dump_ExcelDB_MiniGamePlayGuideExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "MiniGameType": EventContentType(convert_int(excel_instance.MiniGameTypeField(), password)).name,
         "IsPcBuild": bool(excel_instance.IsPcBuildField()),
         "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
@@ -11538,11 +11564,11 @@ def dump_ExcelDB_MiniGamePlayGuideExcel(excel_instance, password: bytes = b"") -
 
 def dump_ExcelDB_MiniGameRhythmBgmExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "RhythmBgmId": convert_int(excel_instance.RhythmBgmIdField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "RhythmBgmId": convert_long(excel_instance.RhythmBgmIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "StageSelectImagePath": convert_string(excel_instance.StageSelectImagePathField(), password),
-        "Bpm": convert_int(excel_instance.BpmField(), password),
-        "Bgm": convert_int(excel_instance.BgmField(), password),
+        "Bpm": convert_long(excel_instance.BpmField(), password),
+        "Bgm": convert_long(excel_instance.BgmField(), password),
         "BgmNameText": convert_string(excel_instance.BgmNameTextField(), password),
         "BgmArtistText": convert_string(excel_instance.BgmArtistTextField(), password),
         "HasLyricist": bool(excel_instance.HasLyricistField()),
@@ -11552,23 +11578,23 @@ def dump_ExcelDB_MiniGameRhythmBgmExcel(excel_instance, password: bytes = b"") -
 
 def dump_ExcelDB_MiniGameRhythmExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
-        "RhythmBgmId": convert_int(excel_instance.RhythmBgmIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
+        "RhythmBgmId": convert_long(excel_instance.RhythmBgmIdField(), password),
         "PresetName": convert_string(excel_instance.PresetNameField(), password),
         "StageDifficulty": Difficulty(convert_int(excel_instance.StageDifficultyField(), password)).name,
         "IsSpecial": bool(excel_instance.IsSpecialField()),
-        "OpenStageScoreAmount": convert_int(excel_instance.OpenStageScoreAmountField(), password),
-        "MaxHp": convert_int(excel_instance.MaxHpField(), password),
-        "MissDamage": convert_int(excel_instance.MissDamageField(), password),
-        "CriticalHPRestoreValue": convert_int(excel_instance.CriticalHPRestoreValueField(), password),
-        "MaxScore": convert_int(excel_instance.MaxScoreField(), password),
-        "FeverScoreRate": convert_int(excel_instance.FeverScoreRateField(), password),
-        "NoteScoreRate": convert_int(excel_instance.NoteScoreRateField(), password),
-        "ComboScoreRate": convert_int(excel_instance.ComboScoreRateField(), password),
-        "AttackScoreRate": convert_int(excel_instance.AttackScoreRateField(), password),
+        "OpenStageScoreAmount": convert_long(excel_instance.OpenStageScoreAmountField(), password),
+        "MaxHp": convert_long(excel_instance.MaxHpField(), password),
+        "MissDamage": convert_long(excel_instance.MissDamageField(), password),
+        "CriticalHPRestoreValue": convert_long(excel_instance.CriticalHPRestoreValueField(), password),
+        "MaxScore": convert_long(excel_instance.MaxScoreField(), password),
+        "FeverScoreRate": convert_long(excel_instance.FeverScoreRateField(), password),
+        "NoteScoreRate": convert_long(excel_instance.NoteScoreRateField(), password),
+        "ComboScoreRate": convert_long(excel_instance.ComboScoreRateField(), password),
+        "AttackScoreRate": convert_long(excel_instance.AttackScoreRateField(), password),
         "FeverCriticalRate": convert_float(excel_instance.FeverCriticalRateField(), password),
         "FeverAttackRate": convert_float(excel_instance.FeverAttackRateField(), password),
-        "MaxHpScore": convert_int(excel_instance.MaxHpScoreField(), password),
+        "MaxHpScore": convert_long(excel_instance.MaxHpScoreField(), password),
         "RhythmFileName": convert_string(excel_instance.RhythmFileNameField(), password),
         "ArtLevelSceneName": convert_string(excel_instance.ArtLevelSceneNameField(), password),
         "ComboImagePath": convert_string(excel_instance.ComboImagePathField(), password),
@@ -11576,173 +11602,191 @@ def dump_ExcelDB_MiniGameRhythmExcel(excel_instance, password: bytes = b"") -> d
 
 def dump_ExcelDB_MiniGameRoadPuzzleAdditionalRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardParcelId": convert_int(excel_instance.RewardParcelIdField(), password),
-        "RewardParcelAmount": convert_int(excel_instance.RewardParcelAmountField(), password),
+        "RewardParcelId": convert_long(excel_instance.RewardParcelIdField(), password),
+        "RewardParcelAmount": convert_long(excel_instance.RewardParcelAmountField(), password),
     }
 
 def dump_ExcelDB_MiniGameRoadPuzzleInfoExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "EventUseCostType": ParcelType(convert_int(excel_instance.EventUseCostTypeField(), password)).name,
-        "EventUseCostId": convert_int(excel_instance.EventUseCostIdField(), password),
-        "CostGoodsId": convert_int(excel_instance.CostGoodsIdField(), password),
-        "RailSetRewardId": convert_int(excel_instance.RailSetRewardIdField(), password),
+        "EventUseCostId": convert_long(excel_instance.EventUseCostIdField(), password),
+        "CostGoodsId": convert_long(excel_instance.CostGoodsIdField(), password),
+        "RailSetRewardId": convert_long(excel_instance.RailSetRewardIdField(), password),
         "InstantClearRound": convert_int(excel_instance.InstantClearRoundField(), password),
     }
 
 def dump_ExcelDB_MiniGameRoadPuzzleRailSetRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "LocalizePrefabID": convert_string(excel_instance.LocalizePrefabIDField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
-        "RewardParcelAmount": [convert_int(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardParcelAmount": [convert_long(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
     }
 
 def dump_ExcelDB_MiniGameRoadPuzzleRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
-        "RewardParcelAmount": [convert_int(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardParcelAmount": [convert_long(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
     }
 
 def dump_ExcelDB_MiniGameRoadPuzzleVoiceExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "VoiceCondition": RoadPuzzleVoiceCondition(convert_int(excel_instance.VoiceConditionField(), password)).name,
         "VoiceClip": convert_uint(excel_instance.VoiceClipField(), password),
+        "SkillUniqueId": convert_long(excel_instance.SkillUniqueIdField(), password),
+        "AnimationName": convert_string(excel_instance.AnimationNameField(), password),
+        "LocalizeKR": convert_string(excel_instance.LocalizeKRField(), password),
+        "LocalizeJP": convert_string(excel_instance.LocalizeJPField(), password),
+        "Duration": convert_long(excel_instance.DurationField(), password),
+    }
+
+def dump_ExcelDB_MiniGameRoadSkillExcel(excel_instance, password: bytes = b"") -> dict:
+    return {
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
+        "SkillType": RoadPuzzleSkillType(convert_int(excel_instance.SkillTypeField(), password)).name,
+        "UseCountPerRound": convert_int(excel_instance.UseCountPerRoundField(), password),
+        "SpineResourceName": convert_string(excel_instance.SpineResourceNameField(), password),
+        "SkillIcon": convert_string(excel_instance.SkillIconField(), password),
+        "SkillName": convert_uint(excel_instance.SkillNameField(), password),
+        "SkillDesc": convert_uint(excel_instance.SkillDescField(), password),
     }
 
 def dump_ExcelDB_MiniGameShootingCharacterExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "SpineResourceName": convert_string(excel_instance.SpineResourceNameField(), password),
         "BodyRadius": convert_float(excel_instance.BodyRadiusField(), password),
         "ModelPrefabName": convert_string(excel_instance.ModelPrefabNameField(), password),
         "NormalAttackSkillData": convert_string(excel_instance.NormalAttackSkillDataField(), password),
         "PublicSkillData": [convert_string(excel_instance.PublicSkillDataField(j), password) for j in range(excel_instance.PublicSkillDataFieldLength())],
         "DeathSkillData": convert_string(excel_instance.DeathSkillDataField(), password),
-        "MaxHP": convert_int(excel_instance.MaxHPField(), password),
-        "AttackPower": convert_int(excel_instance.AttackPowerField(), password),
-        "DefensePower": convert_int(excel_instance.DefensePowerField(), password),
-        "CriticalRate": convert_int(excel_instance.CriticalRateField(), password),
-        "CriticalDamageRate": convert_int(excel_instance.CriticalDamageRateField(), password),
-        "AttackRange": convert_int(excel_instance.AttackRangeField(), password),
-        "MoveSpeed": convert_int(excel_instance.MoveSpeedField(), password),
-        "ShotTime": convert_int(excel_instance.ShotTimeField(), password),
+        "MaxHP": convert_long(excel_instance.MaxHPField(), password),
+        "AttackPower": convert_long(excel_instance.AttackPowerField(), password),
+        "DefensePower": convert_long(excel_instance.DefensePowerField(), password),
+        "CriticalRate": convert_long(excel_instance.CriticalRateField(), password),
+        "CriticalDamageRate": convert_long(excel_instance.CriticalDamageRateField(), password),
+        "AttackRange": convert_long(excel_instance.AttackRangeField(), password),
+        "MoveSpeed": convert_long(excel_instance.MoveSpeedField(), password),
+        "ShotTime": convert_long(excel_instance.ShotTimeField(), password),
         "IsBoss": bool(excel_instance.IsBossField()),
         "Scale": convert_float(excel_instance.ScaleField(), password),
         "IgnoreObstacleCheck": bool(excel_instance.IgnoreObstacleCheckField()),
-        "CharacterVoiceGroupId": convert_int(excel_instance.CharacterVoiceGroupIdField(), password),
+        "CharacterVoiceGroupId": convert_long(excel_instance.CharacterVoiceGroupIdField(), password),
     }
 
 def dump_ExcelDB_MiniGameShootingGeasExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "GeasType": Geas(convert_int(excel_instance.GeasTypeField(), password)).name,
         "Icon": convert_string(excel_instance.IconField(), password),
-        "Probability": convert_int(excel_instance.ProbabilityField(), password),
+        "Probability": convert_long(excel_instance.ProbabilityField(), password),
         "MaxOverlapCount": convert_int(excel_instance.MaxOverlapCountField(), password),
         "GeasData": convert_string(excel_instance.GeasDataField(), password),
-        "NeedGeasId": convert_int(excel_instance.NeedGeasIdField(), password),
+        "NeedGeasId": convert_long(excel_instance.NeedGeasIdField(), password),
         "HideInPausePopup": bool(excel_instance.HideInPausePopupField()),
     }
 
 def dump_ExcelDB_MiniGameShootingStageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
-        "BgmId": [convert_int(excel_instance.BgmIdField(j), password) for j in range(excel_instance.BgmIdFieldLength())],
-        "CostGoodsId": convert_int(excel_instance.CostGoodsIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
+        "BgmId": [convert_long(excel_instance.BgmIdField(j), password) for j in range(excel_instance.BgmIdFieldLength())],
+        "CostGoodsId": convert_long(excel_instance.CostGoodsIdField(), password),
         "Difficulty": Difficulty(convert_int(excel_instance.DifficultyField(), password)).name,
         "DesignLevel": convert_string(excel_instance.DesignLevelField(), password),
         "ArtLevel": convert_string(excel_instance.ArtLevelField(), password),
-        "StartBattleDuration": convert_int(excel_instance.StartBattleDurationField(), password),
-        "DefaultBattleDuration": convert_int(excel_instance.DefaultBattleDurationField(), password),
+        "StartBattleDuration": convert_long(excel_instance.StartBattleDurationField(), password),
+        "DefaultBattleDuration": convert_long(excel_instance.DefaultBattleDurationField(), password),
         "DefaultLogicEffect": convert_string(excel_instance.DefaultLogicEffectField(), password),
         "CameraSizeRate": convert_float(excel_instance.CameraSizeRateField(), password),
-        "EventContentStageRewardId": convert_int(excel_instance.EventContentStageRewardIdField(), password),
+        "EventContentStageRewardId": convert_long(excel_instance.EventContentStageRewardIdField(), password),
     }
 
 def dump_ExcelDB_MiniGameShootingStageRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
-        "RewardId": convert_int(excel_instance.RewardIdField(), password),
-        "ClearSection": convert_int(excel_instance.ClearSectionField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
+        "RewardId": convert_long(excel_instance.RewardIdField(), password),
+        "ClearSection": convert_long(excel_instance.ClearSectionField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
         "RewardParcelAmount": [convert_int(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
     }
 
 def dump_ExcelDB_MiniGameTBGThemaRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "ThemaRound": convert_int(excel_instance.ThemaRoundField(), password),
         "ThemaUniqueId": convert_int(excel_instance.ThemaUniqueIdField(), password),
         "IsLoop": bool(excel_instance.IsLoopField()),
         "MiniGameTBGThemaRewardType": MiniGameTBGThemaRewardType(convert_int(excel_instance.MiniGameTBGThemaRewardTypeField(), password)).name,
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
         "RewardParcelAmount": [convert_int(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
     }
 
 def dump_ExcelDB_MiniGameTankCharacterExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
-        "PrevGradeId": convert_int(excel_instance.PrevGradeIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
+        "PrevGradeId": convert_long(excel_instance.PrevGradeIdField(), password),
         "Playable": bool(excel_instance.PlayableField()),
-        "Grade": convert_int(excel_instance.GradeField(), password),
+        "Grade": convert_long(excel_instance.GradeField(), password),
         "TankName": convert_uint(excel_instance.TankNameField(), password),
         "TeamName": convert_uint(excel_instance.TeamNameField(), password),
         "ModelPrefabName": convert_string(excel_instance.ModelPrefabNameField(), password),
         "IconResourceName": convert_string(excel_instance.IconResourceNameField(), password),
         "HUDIconResourceName": convert_string(excel_instance.HUDIconResourceNameField(), password),
-        "UnlockConditionStageId": convert_int(excel_instance.UnlockConditionStageIdField(), password),
+        "UnlockConditionStageId": convert_long(excel_instance.UnlockConditionStageIdField(), password),
         "UpgradeItemParcelType": ParcelType(convert_int(excel_instance.UpgradeItemParcelTypeField(), password)).name,
-        "UpgradeItemParcelId": convert_int(excel_instance.UpgradeItemParcelIdField(), password),
-        "UpgradeItemAmount": convert_int(excel_instance.UpgradeItemAmountField(), password),
-        "MaxHP": convert_int(excel_instance.MaxHPField(), password),
-        "AttackPower": convert_int(excel_instance.AttackPowerField(), password),
-        "AttackCooltime": convert_int(excel_instance.AttackCooltimeField(), password),
+        "UpgradeItemParcelId": convert_long(excel_instance.UpgradeItemParcelIdField(), password),
+        "UpgradeItemAmount": convert_long(excel_instance.UpgradeItemAmountField(), password),
+        "MaxHP": convert_long(excel_instance.MaxHPField(), password),
+        "AttackPower": convert_long(excel_instance.AttackPowerField(), password),
+        "AttackCooltime": convert_long(excel_instance.AttackCooltimeField(), password),
         "DecelerationScale": convert_float(excel_instance.DecelerationScaleField(), password),
-        "DecelerationCycle": convert_int(excel_instance.DecelerationCycleField(), password),
-        "DecelerationTime": convert_int(excel_instance.DecelerationTimeField(), password),
-        "Acceleration": convert_int(excel_instance.AccelerationField(), password),
-        "MinSpeed": convert_int(excel_instance.MinSpeedField(), password),
-        "MaxSpeed": convert_int(excel_instance.MaxSpeedField(), password),
-        "DriftSpeed": convert_int(excel_instance.DriftSpeedField(), password),
-        "DashItemSpeed": convert_int(excel_instance.DashItemSpeedField(), password),
-        "PerfectStartDashSpeed": convert_int(excel_instance.PerfectStartDashSpeedField(), password),
-        "RivalDestroyDashSpeed": convert_int(excel_instance.RivalDestroyDashSpeedField(), password),
-        "RivalDestroyDashDuration": convert_int(excel_instance.RivalDestroyDashDurationField(), password),
-        "Cornering": convert_int(excel_instance.CorneringField(), password),
-        "MaxFuel": convert_int(excel_instance.MaxFuelField(), password),
-        "FuelReductionAmount": convert_int(excel_instance.FuelReductionAmountField(), password),
-        "FuelReductionRate": convert_int(excel_instance.FuelReductionRateField(), password),
-        "MinBossReactionTime": convert_int(excel_instance.MinBossReactionTimeField(), password),
-        "MaxBossReactionTime": convert_int(excel_instance.MaxBossReactionTimeField(), password),
-        "MinBossChaseTime": convert_int(excel_instance.MinBossChaseTimeField(), password),
-        "MaxBossChaseTime": convert_int(excel_instance.MaxBossChaseTimeField(), password),
-        "MinBossDelayTime": convert_int(excel_instance.MinBossDelayTimeField(), password),
-        "MaxBossDelayTime": convert_int(excel_instance.MaxBossDelayTimeField(), password),
+        "DecelerationCycle": convert_long(excel_instance.DecelerationCycleField(), password),
+        "DecelerationTime": convert_long(excel_instance.DecelerationTimeField(), password),
+        "Acceleration": convert_long(excel_instance.AccelerationField(), password),
+        "MinSpeed": convert_long(excel_instance.MinSpeedField(), password),
+        "MaxSpeed": convert_long(excel_instance.MaxSpeedField(), password),
+        "DriftSpeed": convert_long(excel_instance.DriftSpeedField(), password),
+        "DashItemSpeed": convert_long(excel_instance.DashItemSpeedField(), password),
+        "PerfectStartDashSpeed": convert_long(excel_instance.PerfectStartDashSpeedField(), password),
+        "RivalDestroyDashSpeed": convert_long(excel_instance.RivalDestroyDashSpeedField(), password),
+        "RivalDestroyDashDuration": convert_long(excel_instance.RivalDestroyDashDurationField(), password),
+        "Cornering": convert_long(excel_instance.CorneringField(), password),
+        "MaxFuel": convert_long(excel_instance.MaxFuelField(), password),
+        "FuelReductionAmount": convert_long(excel_instance.FuelReductionAmountField(), password),
+        "FuelReductionRate": convert_long(excel_instance.FuelReductionRateField(), password),
+        "MinBossReactionTime": convert_long(excel_instance.MinBossReactionTimeField(), password),
+        "MaxBossReactionTime": convert_long(excel_instance.MaxBossReactionTimeField(), password),
+        "MinBossChaseTime": convert_long(excel_instance.MinBossChaseTimeField(), password),
+        "MaxBossChaseTime": convert_long(excel_instance.MaxBossChaseTimeField(), password),
+        "MinBossDelayTime": convert_long(excel_instance.MinBossDelayTimeField(), password),
+        "MaxBossDelayTime": convert_long(excel_instance.MaxBossDelayTimeField(), password),
         "NormalAttackSkillData": convert_string(excel_instance.NormalAttackSkillDataField(), password),
-        "PublicSkillBaseWeight": [convert_int(excel_instance.PublicSkillBaseWeightField(j), password) for j in range(excel_instance.PublicSkillBaseWeightFieldLength())],
-        "PublicSkillMaxConsecutive": [convert_int(excel_instance.PublicSkillMaxConsecutiveField(j), password) for j in range(excel_instance.PublicSkillMaxConsecutiveFieldLength())],
+        "PublicSkillBaseWeight": [convert_long(excel_instance.PublicSkillBaseWeightField(j), password) for j in range(excel_instance.PublicSkillBaseWeightFieldLength())],
+        "PublicSkillMaxConsecutive": [convert_long(excel_instance.PublicSkillMaxConsecutiveField(j), password) for j in range(excel_instance.PublicSkillMaxConsecutiveFieldLength())],
         "PublicSkillData": [convert_string(excel_instance.PublicSkillDataField(j), password) for j in range(excel_instance.PublicSkillDataFieldLength())],
     }
 
 def dump_ExcelDB_MiniGameTankItemExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "ItemType": TankRacingItemType(convert_int(excel_instance.ItemTypeField(), password)).name,
         "ItemParameter": convert_int(excel_instance.ItemParameterField(), password),
         "SpawnLane": [convert_int(excel_instance.SpawnLaneField(j), password) for j in range(excel_instance.SpawnLaneFieldLength())],
@@ -11751,88 +11795,88 @@ def dump_ExcelDB_MiniGameTankItemExcel(excel_instance, password: bytes = b"") ->
 
 def dump_ExcelDB_MiniGameTankLevelExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "StageId": convert_int(excel_instance.StageIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "StageId": convert_long(excel_instance.StageIdField(), password),
         "ArtLevel": convert_string(excel_instance.ArtLevelField(), password),
-        "BGMId": convert_int(excel_instance.BGMIdField(), password),
-        "FirstPatternDistance": convert_int(excel_instance.FirstPatternDistanceField(), password),
-        "GoalCreateDistance": convert_int(excel_instance.GoalCreateDistanceField(), password),
-        "RivalRushDistance": convert_int(excel_instance.RivalRushDistanceField(), password),
-        "RivalCharacterId": [convert_int(excel_instance.RivalCharacterIdField(j), password) for j in range(excel_instance.RivalCharacterIdFieldLength())],
-        "RivalVanishTime": convert_int(excel_instance.RivalVanishTimeField(), password),
-        "RivalInterval": convert_int(excel_instance.RivalIntervalField(), password),
-        "MinVerticalSpacing": convert_int(excel_instance.MinVerticalSpacingField(), password),
-        "MaxVerticalSpacing": convert_int(excel_instance.MaxVerticalSpacingField(), password),
-        "ItemId": [convert_int(excel_instance.ItemIdField(j), password) for j in range(excel_instance.ItemIdFieldLength())],
-        "ItemCreateDistance": [convert_int(excel_instance.ItemCreateDistanceField(j), password) for j in range(excel_instance.ItemCreateDistanceFieldLength())],
-        "ItemInterval": [convert_int(excel_instance.ItemIntervalField(j), password) for j in range(excel_instance.ItemIntervalFieldLength())],
+        "BGMId": convert_long(excel_instance.BGMIdField(), password),
+        "FirstPatternDistance": convert_long(excel_instance.FirstPatternDistanceField(), password),
+        "GoalCreateDistance": convert_long(excel_instance.GoalCreateDistanceField(), password),
+        "RivalRushDistance": convert_long(excel_instance.RivalRushDistanceField(), password),
+        "RivalCharacterId": [convert_long(excel_instance.RivalCharacterIdField(j), password) for j in range(excel_instance.RivalCharacterIdFieldLength())],
+        "RivalVanishTime": convert_long(excel_instance.RivalVanishTimeField(), password),
+        "RivalInterval": convert_long(excel_instance.RivalIntervalField(), password),
+        "MinVerticalSpacing": convert_long(excel_instance.MinVerticalSpacingField(), password),
+        "MaxVerticalSpacing": convert_long(excel_instance.MaxVerticalSpacingField(), password),
+        "ItemId": [convert_long(excel_instance.ItemIdField(j), password) for j in range(excel_instance.ItemIdFieldLength())],
+        "ItemCreateDistance": [convert_long(excel_instance.ItemCreateDistanceField(j), password) for j in range(excel_instance.ItemCreateDistanceFieldLength())],
+        "ItemInterval": [convert_long(excel_instance.ItemIntervalField(j), password) for j in range(excel_instance.ItemIntervalFieldLength())],
     }
 
 def dump_ExcelDB_MiniGameTankObstacleExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "PrefabName": convert_string(excel_instance.PrefabNameField(), password),
         "ObstacleType": TankRacingObstacleType(convert_int(excel_instance.ObstacleTypeField(), password)).name,
-        "FallingScanDistance": convert_int(excel_instance.FallingScanDistanceField(), password),
-        "FallingIndicatorDisplayTime": convert_int(excel_instance.FallingIndicatorDisplayTimeField(), password),
-        "FallingTime": convert_int(excel_instance.FallingTimeField(), password),
+        "FallingScanDistance": convert_long(excel_instance.FallingScanDistanceField(), password),
+        "FallingIndicatorDisplayTime": convert_long(excel_instance.FallingIndicatorDisplayTimeField(), password),
+        "FallingTime": convert_long(excel_instance.FallingTimeField(), password),
     }
 
 def dump_ExcelDB_MiniGameTankPatternExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "StageId": convert_int(excel_instance.StageIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "StageId": convert_long(excel_instance.StageIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "Pattern": convert_string(excel_instance.PatternField(), password),
-        "BaseWeight": convert_int(excel_instance.BaseWeightField(), password),
-        "MinReqSpeed": convert_int(excel_instance.MinReqSpeedField(), password),
-        "MaxReqSpeed": convert_int(excel_instance.MaxReqSpeedField(), password),
+        "BaseWeight": convert_long(excel_instance.BaseWeightField(), password),
+        "MinReqSpeed": convert_long(excel_instance.MinReqSpeedField(), password),
+        "MaxReqSpeed": convert_long(excel_instance.MaxReqSpeedField(), password),
         "MaxConsecutive": convert_int(excel_instance.MaxConsecutiveField(), password),
-        "Spacing": convert_int(excel_instance.SpacingField(), password),
+        "Spacing": convert_long(excel_instance.SpacingField(), password),
     }
 
 def dump_ExcelDB_MiniGameTankScoreExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "DistanceScore": convert_int(excel_instance.DistanceScoreField(), password),
-        "DestroyScore": convert_int(excel_instance.DestroyScoreField(), password),
-        "MinComboValue": convert_int(excel_instance.MinComboValueField(), password),
-        "ComboStepInterval": convert_int(excel_instance.ComboStepIntervalField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "DistanceScore": convert_long(excel_instance.DistanceScoreField(), password),
+        "DestroyScore": convert_long(excel_instance.DestroyScoreField(), password),
+        "MinComboValue": convert_long(excel_instance.MinComboValueField(), password),
+        "ComboStepInterval": convert_long(excel_instance.ComboStepIntervalField(), password),
         "ComboMultiplier": convert_float(excel_instance.ComboMultiplierField(), password),
         "MaxComboMultiplier": convert_float(excel_instance.MaxComboMultiplierField(), password),
-        "ComboDuration": convert_int(excel_instance.ComboDurationField(), password),
-        "RivalDestroyScore": convert_int(excel_instance.RivalDestroyScoreField(), password),
-        "BossTimeMaxScore": convert_int(excel_instance.BossTimeMaxScoreField(), password),
-        "BossPerSecMinusScore": convert_int(excel_instance.BossPerSecMinusScoreField(), password),
-        "BossHitScore": convert_int(excel_instance.BossHitScoreField(), password),
-        "BossHitMinusScore": convert_int(excel_instance.BossHitMinusScoreField(), password),
+        "ComboDuration": convert_long(excel_instance.ComboDurationField(), password),
+        "RivalDestroyScore": convert_long(excel_instance.RivalDestroyScoreField(), password),
+        "BossTimeMaxScore": convert_long(excel_instance.BossTimeMaxScoreField(), password),
+        "BossPerSecMinusScore": convert_long(excel_instance.BossPerSecMinusScoreField(), password),
+        "BossHitScore": convert_long(excel_instance.BossHitScoreField(), password),
+        "BossHitMinusScore": convert_long(excel_instance.BossHitMinusScoreField(), password),
     }
 
 def dump_ExcelDB_MiniGameTankStageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
-        "StageNumber": convert_int(excel_instance.StageNumberField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
+        "StageNumber": convert_long(excel_instance.StageNumberField(), password),
         "Name": convert_uint(excel_instance.NameField(), password),
         "StageType": TankRacingStageType(convert_int(excel_instance.StageTypeField(), password)).name,
-        "PrevStageId": convert_int(excel_instance.PrevStageIdField(), password),
-        "StageDuration": convert_int(excel_instance.StageDurationField(), password),
+        "PrevStageId": convert_long(excel_instance.PrevStageIdField(), password),
+        "StageDuration": convert_long(excel_instance.StageDurationField(), password),
         "CostParcelType": ParcelType(convert_int(excel_instance.CostParcelTypeField(), password)).name,
-        "CostParcelId": convert_int(excel_instance.CostParcelIdField(), password),
+        "CostParcelId": convert_long(excel_instance.CostParcelIdField(), password),
         "CostParcelAmount": convert_int(excel_instance.CostParcelAmountField(), password),
-        "RewardGroupId": convert_int(excel_instance.RewardGroupIdField(), password),
+        "RewardGroupId": convert_long(excel_instance.RewardGroupIdField(), password),
         "StarGoal": [StarGoalType(convert_int(excel_instance.StarGoalField(j), password)).name for j in range(excel_instance.StarGoalFieldLength())],
         "StarGoalAmount": [convert_int(excel_instance.StarGoalAmountField(j), password) for j in range(excel_instance.StarGoalAmountFieldLength())],
-        "BossEntryPlayerTankGroupIds": [convert_int(excel_instance.BossEntryPlayerTankGroupIdsField(j), password) for j in range(excel_instance.BossEntryPlayerTankGroupIdsFieldLength())],
-        "BossEntryBossGroupIds": [convert_int(excel_instance.BossEntryBossGroupIdsField(j), password) for j in range(excel_instance.BossEntryBossGroupIdsFieldLength())],
+        "BossEntryPlayerTankGroupIds": [convert_long(excel_instance.BossEntryPlayerTankGroupIdsField(j), password) for j in range(excel_instance.BossEntryPlayerTankGroupIdsFieldLength())],
+        "BossEntryBossGroupIds": [convert_long(excel_instance.BossEntryBossGroupIdsField(j), password) for j in range(excel_instance.BossEntryBossGroupIdsFieldLength())],
     }
 
 def dump_ExcelDB_MiniGameTankVoiceExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "CharacterGroupId": convert_int(excel_instance.CharacterGroupIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "CharacterGroupId": convert_long(excel_instance.CharacterGroupIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "VoiceCondition": TankRacingVoiceCondition(convert_int(excel_instance.VoiceConditionField(), password)).name,
         "ChatBubbleType": TankRacingChatBubbleType(convert_int(excel_instance.ChatBubbleTypeField(), password)).name,
         "VoiceClip": convert_uint(excel_instance.VoiceClipField(), password),
@@ -11843,7 +11887,7 @@ def dump_ExcelDB_MiniGameTankVoiceExcel(excel_instance, password: bytes = b"") -
 
 def dump_ExcelDB_MinigameCCGCardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Type": CCGCardType(convert_int(excel_instance.TypeField(), password)).name,
         "IsDisposal": bool(excel_instance.IsDisposalField()),
         "ActiveSkillId": convert_int(excel_instance.ActiveSkillIdField(), password),
@@ -11860,14 +11904,14 @@ def dump_ExcelDB_MinigameCCGCardExcel(excel_instance, password: bytes = b"") -> 
 
 def dump_ExcelDB_MinigameCCGCharacterExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Type": CCGCharacterType(convert_int(excel_instance.TypeField(), password)).name,
-        "ActiveSkillId": convert_int(excel_instance.ActiveSkillIdField(), password),
+        "ActiveSkillId": convert_long(excel_instance.ActiveSkillIdField(), password),
         "ActiveSkillCost": convert_int(excel_instance.ActiveSkillCostField(), password),
         "ActiveSkilleCostVisible": bool(excel_instance.ActiveSkilleCostVisibleField()),
         "ActiveSkillCooldown": convert_int(excel_instance.ActiveSkillCooldownField(), password),
         "MaxHealth": convert_int(excel_instance.MaxHealthField(), password),
-        "PassiveSkillId": [convert_int(excel_instance.PassiveSkillIdField(j), password) for j in range(excel_instance.PassiveSkillIdFieldLength())],
+        "PassiveSkillId": [convert_long(excel_instance.PassiveSkillIdField(j), password) for j in range(excel_instance.PassiveSkillIdFieldLength())],
         "Name": convert_uint(excel_instance.NameField(), password),
         "Description": convert_string(excel_instance.DescriptionField(), password),
         "ImagePath": convert_string(excel_instance.ImagePathField(), password),
@@ -11877,97 +11921,97 @@ def dump_ExcelDB_MinigameCCGCharacterExcel(excel_instance, password: bytes = b""
 
 def dump_ExcelDB_MinigameCCGEnemyExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "CharacterType": CCGCharacterType(convert_int(excel_instance.CharacterTypeField(), password)).name,
         "Order": convert_int(excel_instance.OrderField(), password),
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
     }
 
 def dump_ExcelDB_MinigameCCGEnemyGroupExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "EnemyAI": convert_string(excel_instance.EnemyAIField(), password),
-        "EnemyBGM": convert_int(excel_instance.EnemyBGMField(), password),
+        "EnemyBGM": convert_long(excel_instance.EnemyBGMField(), password),
         "LocalizeEnemyGroupName": convert_uint(excel_instance.LocalizeEnemyGroupNameField(), password),
         "LocalizeEnemyGroupDesc": convert_uint(excel_instance.LocalizeEnemyGroupDescField(), password),
     }
 
 def dump_ExcelDB_MinigameCCGInfoExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "CCGId": convert_int(excel_instance.CCGIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "CCGId": convert_long(excel_instance.CCGIdField(), password),
         "CostParcelType": ParcelType(convert_int(excel_instance.CostParcelTypeField(), password)).name,
-        "CostParcelId": convert_int(excel_instance.CostParcelIdField(), password),
+        "CostParcelId": convert_long(excel_instance.CostParcelIdField(), password),
         "CostParcelAmount": convert_int(excel_instance.CostParcelAmountField(), password),
         "CardBackPath": convert_string(excel_instance.CardBackPathField(), password),
         "PerkCostParcelType": ParcelType(convert_int(excel_instance.PerkCostParcelTypeField(), password)).name,
-        "PerkCostParcelId": convert_int(excel_instance.PerkCostParcelIdField(), password),
+        "PerkCostParcelId": convert_long(excel_instance.PerkCostParcelIdField(), password),
     }
 
 def dump_ExcelDB_MinigameCCGLevelExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "LevelId": convert_int(excel_instance.LevelIdField(), password),
-        "CCGId": convert_int(excel_instance.CCGIdField(), password),
+        "LevelId": convert_long(excel_instance.LevelIdField(), password),
+        "CCGId": convert_long(excel_instance.CCGIdField(), password),
         "FloorIndex": convert_int(excel_instance.FloorIndexField(), password),
         "BackgroundPath": convert_string(excel_instance.BackgroundPathField(), password),
-        "BGMId": convert_int(excel_instance.BGMIdField(), password),
+        "BGMId": convert_long(excel_instance.BGMIdField(), password),
     }
 
 def dump_ExcelDB_MinigameCCGLevelNodeExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "LevelId": convert_int(excel_instance.LevelIdField(), password),
-        "NodeId": convert_int(excel_instance.NodeIdField(), password),
+        "LevelId": convert_long(excel_instance.LevelIdField(), password),
+        "NodeId": convert_long(excel_instance.NodeIdField(), password),
         "NodeIcon": CCGLevelNodeIcon(convert_int(excel_instance.NodeIconField(), password)).name,
-        "StageGroupId": convert_int(excel_instance.StageGroupIdField(), password),
-        "NextNodeId": [convert_int(excel_instance.NextNodeIdField(j), password) for j in range(excel_instance.NextNodeIdFieldLength())],
+        "StageGroupId": convert_long(excel_instance.StageGroupIdField(), password),
+        "NextNodeId": [convert_long(excel_instance.NextNodeIdField(j), password) for j in range(excel_instance.NextNodeIdFieldLength())],
     }
 
 def dump_ExcelDB_MinigameCCGLevelStageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
-        "EnemyGroupId": [convert_int(excel_instance.EnemyGroupIdField(j), password) for j in range(excel_instance.EnemyGroupIdFieldLength())],
+        "Id": convert_long(excel_instance.IdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
+        "EnemyGroupId": [convert_long(excel_instance.EnemyGroupIdField(j), password) for j in range(excel_instance.EnemyGroupIdFieldLength())],
         "StageType": CCGStageType(convert_int(excel_instance.StageTypeField(), password)).name,
         "CampDiscardCardCount": convert_int(excel_instance.CampDiscardCardCountField(), password),
         "CampSprPath": convert_string(excel_instance.CampSprPathField(), password),
         "CampBackgroundPath": convert_string(excel_instance.CampBackgroundPathField(), password),
         "RewardType": CCGStageRewardType(convert_int(excel_instance.RewardTypeField(), password)).name,
         "RewardCount": convert_int(excel_instance.RewardCountField(), password),
-        "RewardCardGroupId": convert_int(excel_instance.RewardCardGroupIdField(), password),
-        "CardRarityGroupId": convert_int(excel_instance.CardRarityGroupIdField(), password),
+        "RewardCardGroupId": convert_long(excel_instance.RewardCardGroupIdField(), password),
+        "CardRarityGroupId": convert_long(excel_instance.CardRarityGroupIdField(), password),
         "IsSkipIntroScenario": bool(excel_instance.IsSkipIntroScenarioField()),
-        "IntroScenarioGroupId": convert_int(excel_instance.IntroScenarioGroupIdField(), password),
+        "IntroScenarioGroupId": convert_long(excel_instance.IntroScenarioGroupIdField(), password),
         "IsSkipOutroScenario": bool(excel_instance.IsSkipOutroScenarioField()),
-        "OutroScenarioGroupId": convert_int(excel_instance.OutroScenarioGroupIdField(), password),
+        "OutroScenarioGroupId": convert_long(excel_instance.OutroScenarioGroupIdField(), password),
     }
 
 def dump_ExcelDB_MinigameCCGLogicEffectExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "DataLoadPath": convert_string(excel_instance.DataLoadPathField(), password),
         "Icon": convert_string(excel_instance.IconField(), password),
     }
 
 def dump_ExcelDB_MinigameCCGOpenDialogExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "DialogId": convert_int(excel_instance.DialogIdField(), password),
+        "DialogId": convert_long(excel_instance.DialogIdField(), password),
         "PlayOrder": convert_int(excel_instance.PlayOrderField(), password),
-        "ConditionCard": convert_int(excel_instance.ConditionCardField(), password),
+        "ConditionCard": convert_long(excel_instance.ConditionCardField(), password),
         "Dialog": convert_uint(excel_instance.DialogField(), password),
-        "Duration": convert_int(excel_instance.DurationField(), password),
+        "Duration": convert_long(excel_instance.DurationField(), password),
         "Voice": convert_uint(excel_instance.VoiceField(), password),
     }
 
 def dump_ExcelDB_MinigameCCGPerkExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "CCGId": convert_int(excel_instance.CCGIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "CCGId": convert_long(excel_instance.CCGIdField(), password),
         "CostParcelAmount": convert_int(excel_instance.CostParcelAmountField(), password),
         "RerollPoint": convert_int(excel_instance.RerollPointField(), password),
         "DiscardPoint": convert_int(excel_instance.DiscardPointField(), password),
-        "EnvironmentLogicEffectId": [convert_int(excel_instance.EnvironmentLogicEffectIdField(j), password) for j in range(excel_instance.EnvironmentLogicEffectIdFieldLength())],
-        "RequiredPerkId": [convert_int(excel_instance.RequiredPerkIdField(j), password) for j in range(excel_instance.RequiredPerkIdFieldLength())],
+        "EnvironmentLogicEffectId": [convert_long(excel_instance.EnvironmentLogicEffectIdField(j), password) for j in range(excel_instance.EnvironmentLogicEffectIdFieldLength())],
+        "RequiredPerkId": [convert_long(excel_instance.RequiredPerkIdField(j), password) for j in range(excel_instance.RequiredPerkIdFieldLength())],
         "ShopOrder": convert_int(excel_instance.ShopOrderField(), password),
         "ShopIcon": convert_string(excel_instance.ShopIconField(), password),
         "ShopLocalizeTitle": convert_uint(excel_instance.ShopLocalizeTitleField(), password),
@@ -11976,34 +12020,34 @@ def dump_ExcelDB_MinigameCCGPerkExcel(excel_instance, password: bytes = b"") -> 
 
 def dump_ExcelDB_MinigameCCGRewardCardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "EntityType": CCGEntityType(convert_int(excel_instance.EntityTypeField(), password)).name,
-        "CardId": convert_int(excel_instance.CardIdField(), password),
+        "CardId": convert_long(excel_instance.CardIdField(), password),
         "CardRarity": convert_int(excel_instance.CardRarityField(), password),
     }
 
 def dump_ExcelDB_MinigameCCGRewardCardRateExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "RarityGroupId": convert_int(excel_instance.RarityGroupIdField(), password),
+        "RarityGroupId": convert_long(excel_instance.RarityGroupIdField(), password),
         "CardRarity": convert_int(excel_instance.CardRarityField(), password),
         "Rate": convert_int(excel_instance.RateField(), password),
     }
 
 def dump_ExcelDB_MinigameCCGRewardItemExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "CCGId": convert_int(excel_instance.CCGIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "CCGId": convert_long(excel_instance.CCGIdField(), password),
         "MinPoint": convert_int(excel_instance.MinPointField(), password),
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardParcelId": convert_int(excel_instance.RewardParcelIdField(), password),
+        "RewardParcelId": convert_long(excel_instance.RewardParcelIdField(), password),
         "RewardParcelAmount": convert_int(excel_instance.RewardParcelAmountField(), password),
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
     }
 
 def dump_ExcelDB_MinigameCCGSkillExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "SkillType": convert_string(excel_instance.SkillTypeField(), password),
         "DataLoadPath": convert_string(excel_instance.DataLoadPathField(), password),
         "Name": convert_uint(excel_instance.NameField(), password),
@@ -12013,39 +12057,39 @@ def dump_ExcelDB_MinigameCCGSkillExcel(excel_instance, password: bytes = b"") ->
 
 def dump_ExcelDB_MinigameCCGStartDeckCardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "CCGId": convert_int(excel_instance.CCGIdField(), password),
-        "CardId": convert_int(excel_instance.CardIdField(), password),
+        "CCGId": convert_long(excel_instance.CCGIdField(), password),
+        "CardId": convert_long(excel_instance.CardIdField(), password),
     }
 
 def dump_ExcelDB_MinigameCCGStartDeckCharacterExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "CCGId": convert_int(excel_instance.CCGIdField(), password),
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
+        "CCGId": convert_long(excel_instance.CCGIdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
     }
 
 def dump_ExcelDB_MinigameDreamVoiceExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "VoiceCondition": DreamMakerVoiceCondition(convert_int(excel_instance.VoiceConditionField(), password)).name,
         "VoiceClip": convert_uint(excel_instance.VoiceClipField(), password),
     }
 
 def dump_ExcelDB_MinigameJankenCharacterAiExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
-        "Rock": convert_int(excel_instance.RockField(), password),
-        "Scissor": convert_int(excel_instance.ScissorField(), password),
-        "Paper": convert_int(excel_instance.PaperField(), password),
-        "GroupChance": convert_int(excel_instance.GroupChanceField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
+        "Rock": convert_long(excel_instance.RockField(), password),
+        "Scissor": convert_long(excel_instance.ScissorField(), password),
+        "Paper": convert_long(excel_instance.PaperField(), password),
+        "GroupChance": convert_long(excel_instance.GroupChanceField(), password),
     }
 
 def dump_ExcelDB_MinigameJankenCharacterExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "IsPlayable": bool(excel_instance.IsPlayableField()),
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
         "IconResourceName": convert_string(excel_instance.IconResourceNameField(), password),
         "IconDecoResourceName": convert_string(excel_instance.IconDecoResourceNameField(), password),
         "NameTagResourceName": convert_string(excel_instance.NameTagResourceNameField(), password),
@@ -12054,132 +12098,132 @@ def dump_ExcelDB_MinigameJankenCharacterExcel(excel_instance, password: bytes = 
         "SkillCardResourceName": convert_string(excel_instance.SkillCardResourceNameField(), password),
         "LocalizeId": convert_uint(excel_instance.LocalizeIdField(), password),
         "CharacterNameLocalizeId": convert_uint(excel_instance.CharacterNameLocalizeIdField(), password),
-        "AttackPower": convert_int(excel_instance.AttackPowerField(), password),
-        "HitPoint": convert_int(excel_instance.HitPointField(), password),
-        "BlockPower": convert_int(excel_instance.BlockPowerField(), password),
-        "JankenSkill": convert_int(excel_instance.JankenSkillField(), password),
+        "AttackPower": convert_long(excel_instance.AttackPowerField(), password),
+        "HitPoint": convert_long(excel_instance.HitPointField(), password),
+        "BlockPower": convert_long(excel_instance.BlockPowerField(), password),
+        "JankenSkill": convert_long(excel_instance.JankenSkillField(), password),
         "IsBoss": bool(excel_instance.IsBossField()),
         "IsBossUnit": bool(excel_instance.IsBossUnitField()),
-        "ATGGauge": convert_int(excel_instance.ATGGaugeField(), password),
+        "ATGGauge": convert_long(excel_instance.ATGGaugeField(), password),
         "ATGDmgBlock": convert_float(excel_instance.ATGDmgBlockField(), password),
         "ATGDmgHit": convert_float(excel_instance.ATGDmgHitField(), password),
-        "ATGLogicEffect": convert_int(excel_instance.ATGLogicEffectField(), password),
+        "ATGLogicEffect": convert_long(excel_instance.ATGLogicEffectField(), password),
         "ModelPrefabName": convert_string(excel_instance.ModelPrefabNameField(), password),
-        "AiProfile": convert_int(excel_instance.AiProfileField(), password),
+        "AiProfile": convert_long(excel_instance.AiProfileField(), password),
     }
 
 def dump_ExcelDB_MinigameJankenCharacterSkillExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "LocalizeId": convert_uint(excel_instance.LocalizeIdField(), password),
         "DataLoadPath": convert_string(excel_instance.DataLoadPathField(), password),
-        "JankenLogicEffect": convert_int(excel_instance.JankenLogicEffectField(), password),
-        "SkillCost": convert_int(excel_instance.SkillCostField(), password),
+        "JankenLogicEffect": convert_long(excel_instance.JankenLogicEffectField(), password),
+        "SkillCost": convert_long(excel_instance.SkillCostField(), password),
         "OncePerMatch": bool(excel_instance.OncePerMatchField()),
     }
 
 def dump_ExcelDB_MinigameJankenEquipmentExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "EquipmentGroup": convert_int(excel_instance.EquipmentGroupField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "EquipmentGroup": convert_long(excel_instance.EquipmentGroupField(), password),
         "Tier": convert_int(excel_instance.TierField(), password),
         "LocalizeId": convert_uint(excel_instance.LocalizeIdField(), password),
-        "UnlockConditionStage": convert_int(excel_instance.UnlockConditionStageField(), password),
-        "AttackPower": convert_int(excel_instance.AttackPowerField(), password),
-        "HitPoint": convert_int(excel_instance.HitPointField(), password),
+        "UnlockConditionStage": convert_long(excel_instance.UnlockConditionStageField(), password),
+        "AttackPower": convert_long(excel_instance.AttackPowerField(), password),
+        "HitPoint": convert_long(excel_instance.HitPointField(), password),
         "ModelPrefabName": convert_string(excel_instance.ModelPrefabNameField(), password),
         "IconResourceName": convert_string(excel_instance.IconResourceNameField(), password),
     }
 
 def dump_ExcelDB_MinigameJankenFixedEchelonSetExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "FixedEchelonID": convert_int(excel_instance.FixedEchelonIDField(), password),
+        "FixedEchelonID": convert_long(excel_instance.FixedEchelonIDField(), password),
         "EchelonSceneSkip": bool(excel_instance.EchelonSceneSkipField()),
-        "CharacterID": convert_int(excel_instance.CharacterIDField(), password),
-        "EquipMentID": convert_int(excel_instance.EquipMentIDField(), password),
+        "CharacterID": convert_long(excel_instance.CharacterIDField(), password),
+        "EquipMentID": convert_long(excel_instance.EquipMentIDField(), password),
     }
 
 def dump_ExcelDB_MinigameJankenInfoExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "CostParcelType": ParcelType(convert_int(excel_instance.CostParcelTypeField(), password)).name,
-        "CostParcelId": convert_int(excel_instance.CostParcelIdField(), password),
-        "MultipleMax": convert_int(excel_instance.MultipleMaxField(), password),
+        "CostParcelId": convert_long(excel_instance.CostParcelIdField(), password),
+        "MultipleMax": convert_long(excel_instance.MultipleMaxField(), password),
         "CostParcelEquipUpgradeType": ParcelType(convert_int(excel_instance.CostParcelEquipUpgradeTypeField(), password)).name,
-        "CostParcelEquipUpgradeId": convert_int(excel_instance.CostParcelEquipUpgradeIdField(), password),
-        "ChallengeMultipleUnlockScore": convert_int(excel_instance.ChallengeMultipleUnlockScoreField(), password),
-        "NeedItemAmountT2": convert_int(excel_instance.NeedItemAmountT2Field(), password),
-        "NeedItemAmountT3": convert_int(excel_instance.NeedItemAmountT3Field(), password),
-        "NeedItemAmountT4": convert_int(excel_instance.NeedItemAmountT4Field(), password),
-        "NeedItemAmountT5": convert_int(excel_instance.NeedItemAmountT5Field(), password),
+        "CostParcelEquipUpgradeId": convert_long(excel_instance.CostParcelEquipUpgradeIdField(), password),
+        "ChallengeMultipleUnlockScore": convert_long(excel_instance.ChallengeMultipleUnlockScoreField(), password),
+        "NeedItemAmountT2": convert_long(excel_instance.NeedItemAmountT2Field(), password),
+        "NeedItemAmountT3": convert_long(excel_instance.NeedItemAmountT3Field(), password),
+        "NeedItemAmountT4": convert_long(excel_instance.NeedItemAmountT4Field(), password),
+        "NeedItemAmountT5": convert_long(excel_instance.NeedItemAmountT5Field(), password),
         "EquipmentMaxTier": convert_int(excel_instance.EquipmentMaxTierField(), password),
-        "BGMId": convert_int(excel_instance.BGMIdField(), password),
-        "ScoreMaxStack": convert_int(excel_instance.ScoreMaxStackField(), password),
+        "BGMId": convert_long(excel_instance.BGMIdField(), password),
+        "ScoreMaxStack": convert_long(excel_instance.ScoreMaxStackField(), password),
     }
 
 def dump_ExcelDB_MinigameJankenLogicEffectExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Target": convert_uint(excel_instance.TargetField(), password),
         "Path": convert_string(excel_instance.PathField(), password),
     }
 
 def dump_ExcelDB_MinigameJankenRewardScoreExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "StackedScore": [convert_int(excel_instance.StackedScoreField(j), password) for j in range(excel_instance.StackedScoreFieldLength())],
-        "ScoreRewardId": [convert_int(excel_instance.ScoreRewardIdField(j), password) for j in range(excel_instance.ScoreRewardIdFieldLength())],
+        "Id": convert_long(excel_instance.IdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "StackedScore": [convert_long(excel_instance.StackedScoreField(j), password) for j in range(excel_instance.StackedScoreFieldLength())],
+        "ScoreRewardId": [convert_long(excel_instance.ScoreRewardIdField(j), password) for j in range(excel_instance.ScoreRewardIdFieldLength())],
     }
 
 def dump_ExcelDB_MinigameJankenRewardScoreItemExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "ParcelType": [ParcelType(convert_int(excel_instance.ParcelTypeField(j), password)).name for j in range(excel_instance.ParcelTypeFieldLength())],
-        "ParcelUniqueId": [convert_int(excel_instance.ParcelUniqueIdField(j), password) for j in range(excel_instance.ParcelUniqueIdFieldLength())],
-        "Amount": [convert_int(excel_instance.AmountField(j), password) for j in range(excel_instance.AmountFieldLength())],
+        "ParcelUniqueId": [convert_long(excel_instance.ParcelUniqueIdField(j), password) for j in range(excel_instance.ParcelUniqueIdFieldLength())],
+        "Amount": [convert_long(excel_instance.AmountField(j), password) for j in range(excel_instance.AmountFieldLength())],
     }
 
 def dump_ExcelDB_MinigameJankenStageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Name": convert_string(excel_instance.NameField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "JankenStageType": JankenStageType(convert_int(excel_instance.JankenStageTypeField(), password)).name,
         "StageTypeLocalize": convert_uint(excel_instance.StageTypeLocalizeField(), password),
         "StageNumber": convert_int(excel_instance.StageNumberField(), password),
         "StageDisplay": convert_int(excel_instance.StageDisplayField(), password),
-        "PrevStageId": convert_int(excel_instance.PrevStageIdField(), password),
-        "EnemyId": convert_int(excel_instance.EnemyIdField(), password),
+        "PrevStageId": convert_long(excel_instance.PrevStageIdField(), password),
+        "EnemyId": convert_long(excel_instance.EnemyIdField(), password),
         "StageDiscription": convert_uint(excel_instance.StageDiscriptionField(), password),
-        "SKillCostEventChance": convert_int(excel_instance.SKillCostEventChanceField(), password),
+        "SKillCostEventChance": convert_long(excel_instance.SKillCostEventChanceField(), password),
         "StageEnterCostType": ParcelType(convert_int(excel_instance.StageEnterCostTypeField(), password)).name,
-        "StageEnterCostId": convert_int(excel_instance.StageEnterCostIdField(), password),
-        "StageEnterCostAmount": convert_int(excel_instance.StageEnterCostAmountField(), password),
-        "EventContentStageRewardId": convert_int(excel_instance.EventContentStageRewardIdField(), password),
-        "EnterScenarioGroupId": convert_int(excel_instance.EnterScenarioGroupIdField(), password),
-        "ClearScenarioGroupId": convert_int(excel_instance.ClearScenarioGroupIdField(), password),
+        "StageEnterCostId": convert_long(excel_instance.StageEnterCostIdField(), password),
+        "StageEnterCostAmount": convert_long(excel_instance.StageEnterCostAmountField(), password),
+        "EventContentStageRewardId": convert_long(excel_instance.EventContentStageRewardIdField(), password),
+        "EnterScenarioGroupId": convert_long(excel_instance.EnterScenarioGroupIdField(), password),
+        "ClearScenarioGroupId": convert_long(excel_instance.ClearScenarioGroupIdField(), password),
         "StarGoal": [StarGoalType(convert_int(excel_instance.StarGoalField(j), password)).name for j in range(excel_instance.StarGoalFieldLength())],
         "StarGoalAmount": [convert_int(excel_instance.StarGoalAmountField(j), password) for j in range(excel_instance.StarGoalAmountFieldLength())],
         "EnemyInfoImage": convert_string(excel_instance.EnemyInfoImageField(), password),
         "EnemyInfoDifficulty": convert_uint(excel_instance.EnemyInfoDifficultyField(), password),
         "StageIconName": convert_string(excel_instance.StageIconNameField(), password),
-        "FixedEchelon": convert_int(excel_instance.FixedEchelonField(), password),
-        "Bgm": convert_int(excel_instance.BgmField(), password),
-        "BgmClimax": convert_int(excel_instance.BgmClimaxField(), password),
+        "FixedEchelon": convert_long(excel_instance.FixedEchelonField(), password),
+        "Bgm": convert_long(excel_instance.BgmField(), password),
+        "BgmClimax": convert_long(excel_instance.BgmClimaxField(), password),
     }
 
 def dump_ExcelDB_MinigameJankenVoiceExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
-        "CostumeUniqueId": convert_int(excel_instance.CostumeUniqueIdField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
+        "CostumeUniqueId": convert_long(excel_instance.CostumeUniqueIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "VoiceCondition": JankenVoiceCondition(convert_int(excel_instance.VoiceConditionField(), password)).name,
         "AnimationName": convert_string(excel_instance.AnimationNameField(), password),
-        "Duration": convert_int(excel_instance.DurationField(), password),
+        "Duration": convert_long(excel_instance.DurationField(), password),
         "LocalizeKR": convert_string(excel_instance.LocalizeKRField(), password),
         "LocalizeJP": convert_string(excel_instance.LocalizeJPField(), password),
         "VoiceId": convert_uint(excel_instance.VoiceIdField(), password),
@@ -12187,54 +12231,57 @@ def dump_ExcelDB_MinigameJankenVoiceExcel(excel_instance, password: bytes = b"")
 
 def dump_ExcelDB_MinigameRoadPuzzleMapExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
-        "MapGroupId": convert_int(excel_instance.MapGroupIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
+        "MapGroupId": convert_long(excel_instance.MapGroupIdField(), password),
         "Map": convert_string(excel_instance.MapField(), password),
         "MapBG": convert_string(excel_instance.MapBGField(), password),
-        "BGMId": convert_int(excel_instance.BGMIdField(), password),
-        "AvailableRailTile": [convert_int(excel_instance.AvailableRailTileField(j), password) for j in range(excel_instance.AvailableRailTileFieldLength())],
-        "AvailableRailTileAmount": [convert_int(excel_instance.AvailableRailTileAmountField(j), password) for j in range(excel_instance.AvailableRailTileAmountFieldLength())],
-        "OriginalTileCount": [convert_int(excel_instance.OriginalTileCountField(j), password) for j in range(excel_instance.OriginalTileCountFieldLength())],
+        "BGMId": convert_long(excel_instance.BGMIdField(), password),
+        "SkillOpenRailCount": convert_long(excel_instance.SkillOpenRailCountField(), password),
+        "SkillGroupId": convert_long(excel_instance.SkillGroupIdField(), password),
+        "AvailableRailTile": [convert_long(excel_instance.AvailableRailTileField(j), password) for j in range(excel_instance.AvailableRailTileFieldLength())],
+        "AvailableRailTileAmount": [convert_long(excel_instance.AvailableRailTileAmountField(j), password) for j in range(excel_instance.AvailableRailTileAmountFieldLength())],
+        "OriginalTileCount": [convert_long(excel_instance.OriginalTileCountField(j), password) for j in range(excel_instance.OriginalTileCountFieldLength())],
         "TrainSpeed": convert_float(excel_instance.TrainSpeedField(), password),
     }
 
 def dump_ExcelDB_MinigameRoadPuzzleMapTileExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "PrefabName": convert_string(excel_instance.PrefabNameField(), password),
         "MapTileType": RoadPuzzleMapTileType(convert_int(excel_instance.MapTileTypeField(), password)).name,
     }
 
 def dump_ExcelDB_MinigameRoadPuzzleRailTileExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "OriginalTile": bool(excel_instance.OriginalTileField()),
         "PrefabName": convert_string(excel_instance.PrefabNameField(), password),
         "RailTileType": RoadPuzzleRailTileType(convert_int(excel_instance.RailTileTypeField(), password)).name,
+        "IsUniversal": bool(excel_instance.IsUniversalField()),
     }
 
 def dump_ExcelDB_MinigameRoadPuzzleRoadRoundExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "Round": convert_int(excel_instance.RoundField(), password),
         "IsLoop": bool(excel_instance.IsLoopField()),
-        "EnterScenarioGroupId": convert_int(excel_instance.EnterScenarioGroupIdField(), password),
-        "EndScenarioGroupId": convert_int(excel_instance.EndScenarioGroupIdField(), password),
-        "MapGroupId": convert_int(excel_instance.MapGroupIdField(), password),
-        "RoundReward": convert_int(excel_instance.RoundRewardField(), password),
-        "AdditionalRewardID": [convert_int(excel_instance.AdditionalRewardIDField(j), password) for j in range(excel_instance.AdditionalRewardIDFieldLength())],
+        "EnterScenarioGroupId": convert_long(excel_instance.EnterScenarioGroupIdField(), password),
+        "EndScenarioGroupId": convert_long(excel_instance.EndScenarioGroupIdField(), password),
+        "MapGroupId": convert_long(excel_instance.MapGroupIdField(), password),
+        "RoundReward": convert_long(excel_instance.RoundRewardField(), password),
+        "AdditionalRewardID": [convert_long(excel_instance.AdditionalRewardIDField(j), password) for j in range(excel_instance.AdditionalRewardIDFieldLength())],
         "AdditionalRewardAmount": [convert_int(excel_instance.AdditionalRewardAmountField(j), password) for j in range(excel_instance.AdditionalRewardAmountFieldLength())],
     }
 
 def dump_ExcelDB_MinigameTBGDiceExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "DiceGroup": convert_int(excel_instance.DiceGroupField(), password),
         "DiceResult": convert_int(excel_instance.DiceResultField(), password),
         "Prob": convert_int(excel_instance.ProbField(), password),
@@ -12245,8 +12292,8 @@ def dump_ExcelDB_MinigameTBGDiceExcel(excel_instance, password: bytes = b"") -> 
 
 def dump_ExcelDB_MinigameTBGEncounterExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "AllThema": bool(excel_instance.AllThemaField()),
         "ThemaIndex": convert_int(excel_instance.ThemaIndexField(), password),
         "ThemaType": TBGThemaType(convert_int(excel_instance.ThemaTypeField(), password)).name,
@@ -12254,7 +12301,7 @@ def dump_ExcelDB_MinigameTBGEncounterExcel(excel_instance, password: bytes = b""
         "EnemyImagePath": convert_string(excel_instance.EnemyImagePathField(), password),
         "EnemyPrefabName": convert_string(excel_instance.EnemyPrefabNameField(), password),
         "EnemyNameLocalize": convert_string(excel_instance.EnemyNameLocalizeField(), password),
-        "OptionGroupId": convert_int(excel_instance.OptionGroupIdField(), password),
+        "OptionGroupId": convert_long(excel_instance.OptionGroupIdField(), password),
         "RewardHide": bool(excel_instance.RewardHideField()),
         "EncounterTitleLocalize": convert_string(excel_instance.EncounterTitleLocalizeField(), password),
         "StoryImagePath": convert_string(excel_instance.StoryImagePathField(), password),
@@ -12272,12 +12319,12 @@ def dump_ExcelDB_MinigameTBGEncounterExcel(excel_instance, password: bytes = b""
 
 def dump_ExcelDB_MinigameTBGEncounterOptionExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "OptionGroupId": convert_int(excel_instance.OptionGroupIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "OptionGroupId": convert_long(excel_instance.OptionGroupIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "SlotIndex": convert_int(excel_instance.SlotIndexField(), password),
         "OptionTitleLocalize": convert_string(excel_instance.OptionTitleLocalizeField(), password),
         "OptionSuccessLocalize": convert_string(excel_instance.OptionSuccessLocalizeField(), password),
-        "OptionSuccessRewardGroupId": convert_int(excel_instance.OptionSuccessRewardGroupIdField(), password),
+        "OptionSuccessRewardGroupId": convert_long(excel_instance.OptionSuccessRewardGroupIdField(), password),
         "OptionSuccessOrHigherDiceCount": convert_int(excel_instance.OptionSuccessOrHigherDiceCountField(), password),
         "OptionGreatSuccessOrHigherDiceCount": convert_int(excel_instance.OptionGreatSuccessOrHigherDiceCountField(), password),
         "OptionFailLocalize": convert_string(excel_instance.OptionFailLocalizeField(), password),
@@ -12288,19 +12335,19 @@ def dump_ExcelDB_MinigameTBGEncounterOptionExcel(excel_instance, password: bytes
 
 def dump_ExcelDB_MinigameTBGEncounterRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "TBGOptionSuccessType": TBGOptionSuccessType(convert_int(excel_instance.TBGOptionSuccessTypeField(), password)).name,
-        "Paremeter": convert_int(excel_instance.ParemeterField(), password),
+        "Paremeter": convert_long(excel_instance.ParemeterField(), password),
         "ParcelType": ParcelType(convert_int(excel_instance.ParcelTypeField(), password)).name,
-        "ParcelId": convert_int(excel_instance.ParcelIdField(), password),
-        "Amount": convert_int(excel_instance.AmountField(), password),
+        "ParcelId": convert_long(excel_instance.ParcelIdField(), password),
+        "Amount": convert_long(excel_instance.AmountField(), password),
         "Prob": convert_int(excel_instance.ProbField(), password),
     }
 
 def dump_ExcelDB_MinigameTBGItemExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "ItemType": TBGItemType(convert_int(excel_instance.ItemTypeField(), password)).name,
         "TBGItemEffectType": TBGItemEffectType(convert_int(excel_instance.TBGItemEffectTypeField(), password)).name,
         "ItemParameter": convert_int(excel_instance.ItemParameterField(), password),
@@ -12314,14 +12361,14 @@ def dump_ExcelDB_MinigameTBGItemExcel(excel_instance, password: bytes = b"") -> 
 
 def dump_ExcelDB_MinigameTBGObjectExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "Key": convert_string(excel_instance.KeyField(), password),
         "PrefabName": convert_string(excel_instance.PrefabNameField(), password),
         "ObjectType": TBGObjectType(convert_int(excel_instance.ObjectTypeField(), password)).name,
         "ObjectCostType": ParcelType(convert_int(excel_instance.ObjectCostTypeField(), password)).name,
-        "ObjectCostId": convert_int(excel_instance.ObjectCostIdField(), password),
+        "ObjectCostId": convert_long(excel_instance.ObjectCostIdField(), password),
         "ObjectCostAmount": convert_int(excel_instance.ObjectCostAmountField(), password),
-        "SessionCostId": convert_int(excel_instance.SessionCostIdField(), password),
+        "SessionCostId": convert_long(excel_instance.SessionCostIdField(), password),
         "SessionCostAmount": convert_int(excel_instance.SessionCostAmountField(), password),
         "Disposable": bool(excel_instance.DisposableField()),
         "ReEncounterCost": bool(excel_instance.ReEncounterCostField()),
@@ -12329,25 +12376,25 @@ def dump_ExcelDB_MinigameTBGObjectExcel(excel_instance, password: bytes = b"") -
 
 def dump_ExcelDB_MinigameTBGSeasonExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "ItemSlot": convert_int(excel_instance.ItemSlotField(), password),
         "DefaultEchelonHp": convert_int(excel_instance.DefaultEchelonHpField(), password),
-        "DefaultItemDiceId": convert_int(excel_instance.DefaultItemDiceIdField(), password),
-        "EchelonSlot1CharacterId": convert_int(excel_instance.EchelonSlot1CharacterIdField(), password),
-        "EchelonSlot2CharacterId": convert_int(excel_instance.EchelonSlot2CharacterIdField(), password),
-        "EchelonSlot3CharacterId": convert_int(excel_instance.EchelonSlot3CharacterIdField(), password),
-        "EchelonSlot4CharacterId": convert_int(excel_instance.EchelonSlot4CharacterIdField(), password),
+        "DefaultItemDiceId": convert_long(excel_instance.DefaultItemDiceIdField(), password),
+        "EchelonSlot1CharacterId": convert_long(excel_instance.EchelonSlot1CharacterIdField(), password),
+        "EchelonSlot2CharacterId": convert_long(excel_instance.EchelonSlot2CharacterIdField(), password),
+        "EchelonSlot3CharacterId": convert_long(excel_instance.EchelonSlot3CharacterIdField(), password),
+        "EchelonSlot4CharacterId": convert_long(excel_instance.EchelonSlot4CharacterIdField(), password),
         "EchelonSlot1Portrait": convert_string(excel_instance.EchelonSlot1PortraitField(), password),
         "EchelonSlot2Portrait": convert_string(excel_instance.EchelonSlot2PortraitField(), password),
         "EchelonSlot3Portrait": convert_string(excel_instance.EchelonSlot3PortraitField(), password),
         "EchelonSlot4Portrait": convert_string(excel_instance.EchelonSlot4PortraitField(), password),
         "EventUseCostType": ParcelType(convert_int(excel_instance.EventUseCostTypeField(), password)).name,
-        "EventUseCostId": convert_int(excel_instance.EventUseCostIdField(), password),
-        "SessionUseCostId": convert_int(excel_instance.SessionUseCostIdField(), password),
+        "EventUseCostId": convert_long(excel_instance.EventUseCostIdField(), password),
+        "SessionUseCostId": convert_long(excel_instance.SessionUseCostIdField(), password),
         "EchelonRevivalCostType": ParcelType(convert_int(excel_instance.EchelonRevivalCostTypeField(), password)).name,
-        "EchelonRevivalCostId": convert_int(excel_instance.EchelonRevivalCostIdField(), password),
+        "EchelonRevivalCostId": convert_long(excel_instance.EchelonRevivalCostIdField(), password),
         "EchelonRevivalCostAmount": convert_int(excel_instance.EchelonRevivalCostAmountField(), password),
-        "EchelonRevivalSessionCostId": convert_int(excel_instance.EchelonRevivalSessionCostIdField(), password),
+        "EchelonRevivalSessionCostId": convert_long(excel_instance.EchelonRevivalSessionCostIdField(), password),
         "EchelonRevivalSessionCostAmount": convert_int(excel_instance.EchelonRevivalSessionCostAmountField(), password),
         "EnemyBossHP": convert_int(excel_instance.EnemyBossHPField(), password),
         "EnemyMinionHP": convert_int(excel_instance.EnemyMinionHPField(), password),
@@ -12365,8 +12412,8 @@ def dump_ExcelDB_MinigameTBGSeasonExcel(excel_instance, password: bytes = b"") -
 
 def dump_ExcelDB_MinigameTBGThemaExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "ThemaIndex": convert_int(excel_instance.ThemaIndexField(), password),
         "ThemaType": TBGThemaType(convert_int(excel_instance.ThemaTypeField(), password)).name,
         "ThemaMap": convert_string(excel_instance.ThemaMapField(), password),
@@ -12376,29 +12423,29 @@ def dump_ExcelDB_MinigameTBGThemaExcel(excel_instance, password: bytes = b"") ->
         "ThemaNameLocalize": convert_string(excel_instance.ThemaNameLocalizeField(), password),
         "ThemaLoadingImage": convert_string(excel_instance.ThemaLoadingImageField(), password),
         "ThemaPlayerPrefab": convert_string(excel_instance.ThemaPlayerPrefabField(), password),
-        "ThemaLeaderId": convert_int(excel_instance.ThemaLeaderIdField(), password),
+        "ThemaLeaderId": convert_long(excel_instance.ThemaLeaderIdField(), password),
         "ThemaGoalLocalize": convert_string(excel_instance.ThemaGoalLocalizeField(), password),
-        "InstantClearCostAmount": convert_int(excel_instance.InstantClearCostAmountField(), password),
+        "InstantClearCostAmount": convert_long(excel_instance.InstantClearCostAmountField(), password),
         "IsTutorial": bool(excel_instance.IsTutorialField()),
     }
 
 def dump_ExcelDB_MinigameTBGVoiceExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "VoiceCondition": TBGVoiceCondition(convert_int(excel_instance.VoiceConditionField(), password)).name,
         "VoiceId": convert_uint(excel_instance.VoiceIdField(), password),
     }
 
 def dump_ExcelDB_MissionEmergencyCompleteExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "MissionId": convert_int(excel_instance.MissionIdField(), password),
+        "MissionId": convert_long(excel_instance.MissionIdField(), password),
         "EmergencyComplete": bool(excel_instance.EmergencyCompleteField()),
     }
 
 def dump_ExcelDB_MissionExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Category": MissionCategory(convert_int(excel_instance.CategoryField(), password)).name,
         "Description": convert_uint(excel_instance.DescriptionField(), password),
         "ResetType": MissionResetType(convert_int(excel_instance.ResetTypeField(), password)).name,
@@ -12408,54 +12455,54 @@ def dump_ExcelDB_MissionExcel(excel_instance, password: bytes = b"") -> dict:
         "Limit": bool(excel_instance.LimitField()),
         "StartDate": convert_string(excel_instance.StartDateField(), password),
         "EndDate": convert_string(excel_instance.EndDateField(), password),
-        "EndDay": convert_int(excel_instance.EndDayField(), password),
+        "EndDay": convert_long(excel_instance.EndDayField(), password),
         "StartableEndDate": convert_string(excel_instance.StartableEndDateField(), password),
         "DateAutoRefer": ContentType(convert_int(excel_instance.DateAutoReferField(), password)).name,
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
-        "PreMissionId": [convert_int(excel_instance.PreMissionIdField(j), password) for j in range(excel_instance.PreMissionIdFieldLength())],
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
+        "PreMissionId": [convert_long(excel_instance.PreMissionIdField(j), password) for j in range(excel_instance.PreMissionIdFieldLength())],
         "TargetGroup": TargetGroup(convert_int(excel_instance.TargetGroupField(), password)).name,
-        "AccountLevel": convert_int(excel_instance.AccountLevelField(), password),
+        "AccountLevel": convert_long(excel_instance.AccountLevelField(), password),
         "ContentTags": [SuddenMissionContentType(convert_int(excel_instance.ContentTagsField(j), password)).name for j in range(excel_instance.ContentTagsFieldLength())],
         "ShortcutUI": [convert_string(excel_instance.ShortcutUIField(j), password) for j in range(excel_instance.ShortcutUIFieldLength())],
-        "ChallengeStageShortcut": convert_int(excel_instance.ChallengeStageShortcutField(), password),
+        "ChallengeStageShortcut": convert_long(excel_instance.ChallengeStageShortcutField(), password),
         "CompleteConditionType": MissionCompleteConditionType(convert_int(excel_instance.CompleteConditionTypeField(), password)).name,
-        "CompleteConditionCount": convert_int(excel_instance.CompleteConditionCountField(), password),
-        "CompleteConditionParameter": [convert_int(excel_instance.CompleteConditionParameterField(j), password) for j in range(excel_instance.CompleteConditionParameterFieldLength())],
+        "CompleteConditionCount": convert_long(excel_instance.CompleteConditionCountField(), password),
+        "CompleteConditionParameter": [convert_long(excel_instance.CompleteConditionParameterField(j), password) for j in range(excel_instance.CompleteConditionParameterFieldLength())],
         "CompleteConditionParameterTag": [Tag(convert_int(excel_instance.CompleteConditionParameterTagField(j), password)).name for j in range(excel_instance.CompleteConditionParameterTagFieldLength())],
         "RewardIcon": convert_string(excel_instance.RewardIconField(), password),
         "MissionRewardParcelType": [ParcelType(convert_int(excel_instance.MissionRewardParcelTypeField(j), password)).name for j in range(excel_instance.MissionRewardParcelTypeFieldLength())],
-        "MissionRewardParcelId": [convert_int(excel_instance.MissionRewardParcelIdField(j), password) for j in range(excel_instance.MissionRewardParcelIdFieldLength())],
+        "MissionRewardParcelId": [convert_long(excel_instance.MissionRewardParcelIdField(j), password) for j in range(excel_instance.MissionRewardParcelIdFieldLength())],
         "MissionRewardAmount": [convert_int(excel_instance.MissionRewardAmountField(j), password) for j in range(excel_instance.MissionRewardAmountFieldLength())],
     }
 
 def dump_ExcelDB_MissionRetroactiveCheckExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "CheckStartDate": convert_string(excel_instance.CheckStartDateField(), password),
-        "MissionId": [convert_int(excel_instance.MissionIdField(j), password) for j in range(excel_instance.MissionIdFieldLength())],
+        "MissionId": [convert_long(excel_instance.MissionIdField(j), password) for j in range(excel_instance.MissionIdFieldLength())],
     }
 
 def dump_ExcelDB_MomotalkScheduleSpoilerPopupExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "FavorScheduleId": convert_int(excel_instance.FavorScheduleIdField(), password),
+        "FavorScheduleId": convert_long(excel_instance.FavorScheduleIdField(), password),
         "SpoilerPopupTitle": convert_uint(excel_instance.SpoilerPopupTitleField(), password),
         "SpoilerPopupDescription": convert_uint(excel_instance.SpoilerPopupDescriptionField(), password),
         "PopupType": SpoilerPopupType(convert_int(excel_instance.PopupTypeField(), password)).name,
-        "ConditionScenarioModeId": convert_int(excel_instance.ConditionScenarioModeIdField(), password),
+        "ConditionScenarioModeId": convert_long(excel_instance.ConditionScenarioModeIdField(), password),
     }
 
 def dump_ExcelDB_MultiFloorRaidRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "RewardGroupId": convert_int(excel_instance.RewardGroupIdField(), password),
-        "ClearStageRewardProb": convert_int(excel_instance.ClearStageRewardProbField(), password),
+        "RewardGroupId": convert_long(excel_instance.RewardGroupIdField(), password),
+        "ClearStageRewardProb": convert_long(excel_instance.ClearStageRewardProbField(), password),
         "ClearStageRewardParcelType": ParcelType(convert_int(excel_instance.ClearStageRewardParcelTypeField(), password)).name,
-        "ClearStageRewardParcelUniqueID": convert_int(excel_instance.ClearStageRewardParcelUniqueIDField(), password),
-        "ClearStageRewardAmount": convert_int(excel_instance.ClearStageRewardAmountField(), password),
+        "ClearStageRewardParcelUniqueID": convert_long(excel_instance.ClearStageRewardParcelUniqueIDField(), password),
+        "ClearStageRewardAmount": convert_long(excel_instance.ClearStageRewardAmountField(), password),
     }
 
 def dump_ExcelDB_MultiFloorRaidSeasonManageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "SeasonId": convert_int(excel_instance.SeasonIdField(), password),
+        "SeasonId": convert_long(excel_instance.SeasonIdField(), password),
         "LobbyEnterScenario": convert_uint(excel_instance.LobbyEnterScenarioField(), password),
         "ShowLobbyBanner": bool(excel_instance.ShowLobbyBannerField()),
         "SeasonStartDate": convert_string(excel_instance.SeasonStartDateField(), password),
@@ -12471,26 +12518,26 @@ def dump_ExcelDB_MultiFloorRaidSeasonManageExcel(excel_instance, password: bytes
 
 def dump_ExcelDB_MultiFloorRaidStageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "EchelonExtensionType": EchelonExtensionType(convert_int(excel_instance.EchelonExtensionTypeField(), password)).name,
         "BossGroupId": convert_string(excel_instance.BossGroupIdField(), password),
         "AssistSlot": convert_int(excel_instance.AssistSlotField(), password),
-        "StageOpenCondition": convert_int(excel_instance.StageOpenConditionField(), password),
+        "StageOpenCondition": convert_long(excel_instance.StageOpenConditionField(), password),
         "FloorListSection": bool(excel_instance.FloorListSectionField()),
-        "FloorListSectionOpenCondition": convert_int(excel_instance.FloorListSectionOpenConditionField(), password),
+        "FloorListSectionOpenCondition": convert_long(excel_instance.FloorListSectionOpenConditionField(), password),
         "FloorListSectionLabel": convert_uint(excel_instance.FloorListSectionLabelField(), password),
         "Difficulty": convert_int(excel_instance.DifficultyField(), password),
         "UseBossIndex": bool(excel_instance.UseBossIndexField()),
         "UseBossAIPhaseSync": bool(excel_instance.UseBossAIPhaseSyncField()),
         "FloorListImgPath": convert_string(excel_instance.FloorListImgPathField(), password),
         "FloorImgPath": convert_string(excel_instance.FloorImgPathField(), password),
-        "RaidCharacterId": convert_int(excel_instance.RaidCharacterIdField(), password),
-        "BossCharacterId": [convert_int(excel_instance.BossCharacterIdField(j), password) for j in range(excel_instance.BossCharacterIdFieldLength())],
-        "StatChangeId": [convert_int(excel_instance.StatChangeIdField(j), password) for j in range(excel_instance.StatChangeIdFieldLength())],
-        "BattleDuration": convert_int(excel_instance.BattleDurationField(), password),
-        "GroundId": convert_int(excel_instance.GroundIdField(), password),
-        "RecommendLevel": convert_int(excel_instance.RecommendLevelField(), password),
-        "RewardGroupId": convert_int(excel_instance.RewardGroupIdField(), password),
+        "RaidCharacterId": convert_long(excel_instance.RaidCharacterIdField(), password),
+        "BossCharacterId": [convert_long(excel_instance.BossCharacterIdField(j), password) for j in range(excel_instance.BossCharacterIdFieldLength())],
+        "StatChangeId": [convert_long(excel_instance.StatChangeIdField(j), password) for j in range(excel_instance.StatChangeIdFieldLength())],
+        "BattleDuration": convert_long(excel_instance.BattleDurationField(), password),
+        "GroundId": convert_long(excel_instance.GroundIdField(), password),
+        "RecommendLevel": convert_long(excel_instance.RecommendLevelField(), password),
+        "RewardGroupId": convert_long(excel_instance.RewardGroupIdField(), password),
         "BattleReadyTimelinePath": [convert_string(excel_instance.BattleReadyTimelinePathField(j), password) for j in range(excel_instance.BattleReadyTimelinePathFieldLength())],
         "BattleReadyTimelinePhaseStart": [convert_int(excel_instance.BattleReadyTimelinePhaseStartField(j), password) for j in range(excel_instance.BattleReadyTimelinePhaseStartFieldLength())],
         "BattleReadyTimelinePhaseEnd": [convert_int(excel_instance.BattleReadyTimelinePhaseEndField(j), password) for j in range(excel_instance.BattleReadyTimelinePhaseEndFieldLength())],
@@ -12500,11 +12547,11 @@ def dump_ExcelDB_MultiFloorRaidStageExcel(excel_instance, password: bytes = b"")
 
 def dump_ExcelDB_MultiFloorRaidStatChangeExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "StatChangeId": convert_int(excel_instance.StatChangeIdField(), password),
+        "StatChangeId": convert_long(excel_instance.StatChangeIdField(), password),
         "StatType": [StatType(convert_int(excel_instance.StatTypeField(j), password)).name for j in range(excel_instance.StatTypeFieldLength())],
-        "StatAdd": [convert_int(excel_instance.StatAddField(j), password) for j in range(excel_instance.StatAddFieldLength())],
-        "StatMultiply": [convert_int(excel_instance.StatMultiplyField(j), password) for j in range(excel_instance.StatMultiplyFieldLength())],
-        "ApplyCharacterId": [convert_int(excel_instance.ApplyCharacterIdField(j), password) for j in range(excel_instance.ApplyCharacterIdFieldLength())],
+        "StatAdd": [convert_long(excel_instance.StatAddField(j), password) for j in range(excel_instance.StatAddFieldLength())],
+        "StatMultiply": [convert_long(excel_instance.StatMultiplyField(j), password) for j in range(excel_instance.StatMultiplyFieldLength())],
+        "ApplyCharacterId": [convert_long(excel_instance.ApplyCharacterIdField(j), password) for j in range(excel_instance.ApplyCharacterIdFieldLength())],
     }
 
 def dump_ExcelDB_ObstacleFireLineCheckExcel(excel_instance, password: bytes = b"") -> dict:
@@ -12519,58 +12566,58 @@ def dump_ExcelDB_ObstacleStatExcel(excel_instance, password: bytes = b"") -> dic
     return {
         "StringID": convert_uint(excel_instance.StringIDField(), password),
         "Name": convert_string(excel_instance.NameField(), password),
-        "MaxHP1": convert_int(excel_instance.MaxHP1Field(), password),
-        "MaxHP100": convert_int(excel_instance.MaxHP100Field(), password),
-        "BlockRate": convert_int(excel_instance.BlockRateField(), password),
-        "Dodge": convert_int(excel_instance.DodgeField(), password),
-        "CanNotStandRange": convert_int(excel_instance.CanNotStandRangeField(), password),
+        "MaxHP1": convert_long(excel_instance.MaxHP1Field(), password),
+        "MaxHP100": convert_long(excel_instance.MaxHP100Field(), password),
+        "BlockRate": convert_long(excel_instance.BlockRateField(), password),
+        "Dodge": convert_long(excel_instance.DodgeField(), password),
+        "CanNotStandRange": convert_long(excel_instance.CanNotStandRangeField(), password),
         "HighlightFloaterHeight": convert_float(excel_instance.HighlightFloaterHeightField(), password),
-        "EnhanceLightArmorRate": convert_int(excel_instance.EnhanceLightArmorRateField(), password),
-        "EnhanceHeavyArmorRate": convert_int(excel_instance.EnhanceHeavyArmorRateField(), password),
-        "EnhanceUnarmedRate": convert_int(excel_instance.EnhanceUnarmedRateField(), password),
-        "EnhanceElasticArmorRate": convert_int(excel_instance.EnhanceElasticArmorRateField(), password),
-        "EnhanceCompositeArmorRate": convert_int(excel_instance.EnhanceCompositeArmorRateField(), password),
-        "EnhanceStructureRate": convert_int(excel_instance.EnhanceStructureRateField(), password),
-        "EnhanceNormalArmorRate": convert_int(excel_instance.EnhanceNormalArmorRateField(), password),
-        "ReduceExDamagedRate": convert_int(excel_instance.ReduceExDamagedRateField(), password),
-        "ReduceBasicsDamagedRate": convert_int(excel_instance.ReduceBasicsDamagedRateField(), password),
-        "ReduceWeakDamagedRate": convert_int(excel_instance.ReduceWeakDamagedRateField(), password),
-        "ReduceResistDamagedRate": convert_int(excel_instance.ReduceResistDamagedRateField(), password),
-        "AddSummonedObstacleDamagedRatio": convert_int(excel_instance.AddSummonedObstacleDamagedRatioField(), password),
-        "DamagedRatioObstacle": convert_int(excel_instance.DamagedRatioObstacleField(), password),
-        "WeakDamagedRatio": convert_int(excel_instance.WeakDamagedRatioField(), password),
-        "EffectiveDamagedRatio": convert_int(excel_instance.EffectiveDamagedRatioField(), password),
-        "NormalDamagedRatio": convert_int(excel_instance.NormalDamagedRatioField(), password),
-        "ResistDamagedRatio": convert_int(excel_instance.ResistDamagedRatioField(), password),
+        "EnhanceLightArmorRate": convert_long(excel_instance.EnhanceLightArmorRateField(), password),
+        "EnhanceHeavyArmorRate": convert_long(excel_instance.EnhanceHeavyArmorRateField(), password),
+        "EnhanceUnarmedRate": convert_long(excel_instance.EnhanceUnarmedRateField(), password),
+        "EnhanceElasticArmorRate": convert_long(excel_instance.EnhanceElasticArmorRateField(), password),
+        "EnhanceCompositeArmorRate": convert_long(excel_instance.EnhanceCompositeArmorRateField(), password),
+        "EnhanceStructureRate": convert_long(excel_instance.EnhanceStructureRateField(), password),
+        "EnhanceNormalArmorRate": convert_long(excel_instance.EnhanceNormalArmorRateField(), password),
+        "ReduceExDamagedRate": convert_long(excel_instance.ReduceExDamagedRateField(), password),
+        "ReduceBasicsDamagedRate": convert_long(excel_instance.ReduceBasicsDamagedRateField(), password),
+        "ReduceWeakDamagedRate": convert_long(excel_instance.ReduceWeakDamagedRateField(), password),
+        "ReduceResistDamagedRate": convert_long(excel_instance.ReduceResistDamagedRateField(), password),
+        "AddSummonedObstacleDamagedRatio": convert_long(excel_instance.AddSummonedObstacleDamagedRatioField(), password),
+        "DamagedRatioObstacle": convert_long(excel_instance.DamagedRatioObstacleField(), password),
+        "WeakDamagedRatio": convert_long(excel_instance.WeakDamagedRatioField(), password),
+        "EffectiveDamagedRatio": convert_long(excel_instance.EffectiveDamagedRatioField(), password),
+        "NormalDamagedRatio": convert_long(excel_instance.NormalDamagedRatioField(), password),
+        "ResistDamagedRatio": convert_long(excel_instance.ResistDamagedRatioField(), password),
     }
 
 def dump_ExcelDB_OpenConditionExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "OpenConditionContentType": OpenConditionContent(convert_int(excel_instance.OpenConditionContentTypeField(), password)).name,
         "LockUI": [convert_string(excel_instance.LockUIField(j), password) for j in range(excel_instance.LockUIFieldLength())],
-        "ShortcutPopupPriority": convert_int(excel_instance.ShortcutPopupPriorityField(), password),
+        "ShortcutPopupPriority": convert_long(excel_instance.ShortcutPopupPriorityField(), password),
         "ShortcutUIName": [convert_string(excel_instance.ShortcutUINameField(j), password) for j in range(excel_instance.ShortcutUINameFieldLength())],
         "ShortcutParam": convert_int(excel_instance.ShortcutParamField(), password),
         "Scene": convert_string(excel_instance.SceneField(), password),
         "HideWhenLocked": bool(excel_instance.HideWhenLockedField()),
-        "AccountLevel": convert_int(excel_instance.AccountLevelField(), password),
-        "ScenarioModeId": convert_int(excel_instance.ScenarioModeIdField(), password),
-        "CampaignStageId": convert_int(excel_instance.CampaignStageIdField(), password),
+        "AccountLevel": convert_long(excel_instance.AccountLevelField(), password),
+        "ScenarioModeId": convert_long(excel_instance.ScenarioModeIdField(), password),
+        "CampaignStageId": convert_long(excel_instance.CampaignStageIdField(), password),
         "MultipleConditionCheckType": MultipleConditionCheckType(convert_int(excel_instance.MultipleConditionCheckTypeField(), password)).name,
         "OpenDayOfWeek": WeekDay(convert_int(excel_instance.OpenDayOfWeekField(), password)).name,
-        "OpenHour": convert_int(excel_instance.OpenHourField(), password),
+        "OpenHour": convert_long(excel_instance.OpenHourField(), password),
         "CloseDayOfWeek": WeekDay(convert_int(excel_instance.CloseDayOfWeekField(), password)).name,
-        "CloseHour": convert_int(excel_instance.CloseHourField(), password),
-        "OpenedCafeId": convert_int(excel_instance.OpenedCafeIdField(), password),
-        "CafeIdforCafeRank": convert_int(excel_instance.CafeIdforCafeRankField(), password),
-        "CafeRank": convert_int(excel_instance.CafeRankField(), password),
+        "CloseHour": convert_long(excel_instance.CloseHourField(), password),
+        "OpenedCafeId": convert_long(excel_instance.OpenedCafeIdField(), password),
+        "CafeIdforCafeRank": convert_long(excel_instance.CafeIdforCafeRankField(), password),
+        "CafeRank": convert_long(excel_instance.CafeRankField(), password),
         "ContentsOpenShow": bool(excel_instance.ContentsOpenShowField()),
         "ContentsOpenShortcutUI": convert_string(excel_instance.ContentsOpenShortcutUIField(), password),
     }
 
 def dump_ExcelDB_OperatorExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "GroupId": convert_string(excel_instance.GroupIdField(), password),
         "OperatorCondition": OperatorCondition(convert_int(excel_instance.OperatorConditionField(), password)).name,
         "OutputSequence": convert_int(excel_instance.OutputSequenceField(), password),
@@ -12588,83 +12635,83 @@ def dump_ExcelDB_OperatorExcel(excel_instance, password: bytes = b"") -> dict:
 def dump_ExcelDB_ParcelAutoSynthExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "RequireParcelType": ParcelType(convert_int(excel_instance.RequireParcelTypeField(), password)).name,
-        "RequireParcelId": convert_int(excel_instance.RequireParcelIdField(), password),
-        "RequireParcelAmount": convert_int(excel_instance.RequireParcelAmountField(), password),
-        "SynthStartAmount": convert_int(excel_instance.SynthStartAmountField(), password),
-        "SynthEndAmount": convert_int(excel_instance.SynthEndAmountField(), password),
+        "RequireParcelId": convert_long(excel_instance.RequireParcelIdField(), password),
+        "RequireParcelAmount": convert_long(excel_instance.RequireParcelAmountField(), password),
+        "SynthStartAmount": convert_long(excel_instance.SynthStartAmountField(), password),
+        "SynthEndAmount": convert_long(excel_instance.SynthEndAmountField(), password),
         "SynthMaxItem": bool(excel_instance.SynthMaxItemField()),
         "ResultParcelType": ParcelType(convert_int(excel_instance.ResultParcelTypeField(), password)).name,
-        "ResultParcelId": convert_int(excel_instance.ResultParcelIdField(), password),
-        "ResultParcelAmount": convert_int(excel_instance.ResultParcelAmountField(), password),
+        "ResultParcelId": convert_long(excel_instance.ResultParcelIdField(), password),
+        "ResultParcelAmount": convert_long(excel_instance.ResultParcelAmountField(), password),
     }
 
 def dump_ExcelDB_PermanentMiniGameDefenseAutoExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "MiniGameDefenseStageId": convert_int(excel_instance.MiniGameDefenseStageIdField(), password),
-        "MainLeaderSlot": convert_int(excel_instance.MainLeaderSlotField(), password),
-        "MainCharacterId": [convert_int(excel_instance.MainCharacterIdField(j), password) for j in range(excel_instance.MainCharacterIdFieldLength())],
-        "SupportCharacterId": [convert_int(excel_instance.SupportCharacterIdField(j), password) for j in range(excel_instance.SupportCharacterIdFieldLength())],
+        "MiniGameDefenseStageId": convert_long(excel_instance.MiniGameDefenseStageIdField(), password),
+        "MainLeaderSlot": convert_long(excel_instance.MainLeaderSlotField(), password),
+        "MainCharacterId": [convert_long(excel_instance.MainCharacterIdField(j), password) for j in range(excel_instance.MainCharacterIdFieldLength())],
+        "SupportCharacterId": [convert_long(excel_instance.SupportCharacterIdField(j), password) for j in range(excel_instance.SupportCharacterIdFieldLength())],
     }
 
 def dump_ExcelDB_PermanentMiniGameExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "EventContentGroupId": convert_int(excel_instance.EventContentGroupIdField(), password),
-        "OriginalEventContentId": convert_int(excel_instance.OriginalEventContentIdField(), password),
-        "PermanentEventContentId": convert_int(excel_instance.PermanentEventContentIdField(), password),
+        "EventContentGroupId": convert_long(excel_instance.EventContentGroupIdField(), password),
+        "OriginalEventContentId": convert_long(excel_instance.OriginalEventContentIdField(), password),
+        "PermanentEventContentId": convert_long(excel_instance.PermanentEventContentIdField(), password),
         "EventContentType": EventContentType(convert_int(excel_instance.EventContentTypeField(), password)).name,
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
-        "ScoreRewardGroupId": convert_int(excel_instance.ScoreRewardGroupIdField(), password),
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
+        "ScoreRewardGroupId": convert_long(excel_instance.ScoreRewardGroupIdField(), password),
         "SessionCostCurrencyIcon": convert_string(excel_instance.SessionCostCurrencyIconField(), password),
         "SessionCostLocalizeEtcId": convert_uint(excel_instance.SessionCostLocalizeEtcIdField(), password),
-        "SessionCostId": convert_int(excel_instance.SessionCostIdField(), password),
+        "SessionCostId": convert_long(excel_instance.SessionCostIdField(), password),
         "SessionCostAmount": convert_int(excel_instance.SessionCostAmountField(), password),
         "MiniGameImage": convert_string(excel_instance.MiniGameImageField(), password),
         "MiniGameEnterButtonImage": convert_string(excel_instance.MiniGameEnterButtonImageField(), password),
         "LocalizeTitle": convert_uint(excel_instance.LocalizeTitleField(), password),
         "LocalizeDesc": convert_uint(excel_instance.LocalizeDescField(), password),
-        "SpoilerConditionScenarioGroupId": convert_int(excel_instance.SpoilerConditionScenarioGroupIdField(), password),
+        "SpoilerConditionScenarioGroupId": convert_long(excel_instance.SpoilerConditionScenarioGroupIdField(), password),
         "SpoilerPopupTitle": convert_uint(excel_instance.SpoilerPopupTitleField(), password),
         "SpoilerPopupDescription": convert_uint(excel_instance.SpoilerPopupDescriptionField(), password),
         "RankName1": convert_string(excel_instance.RankName1Field(), password),
-        "RankScore1": convert_int(excel_instance.RankScore1Field(), password),
+        "RankScore1": convert_long(excel_instance.RankScore1Field(), password),
         "RankName2": convert_string(excel_instance.RankName2Field(), password),
-        "RankScore2": convert_int(excel_instance.RankScore2Field(), password),
+        "RankScore2": convert_long(excel_instance.RankScore2Field(), password),
         "RankName3": convert_string(excel_instance.RankName3Field(), password),
-        "RankScore3": convert_int(excel_instance.RankScore3Field(), password),
+        "RankScore3": convert_long(excel_instance.RankScore3Field(), password),
         "RankName4": convert_string(excel_instance.RankName4Field(), password),
-        "RankScore4": convert_int(excel_instance.RankScore4Field(), password),
+        "RankScore4": convert_long(excel_instance.RankScore4Field(), password),
         "RankName5": convert_string(excel_instance.RankName5Field(), password),
-        "RankScore5": convert_int(excel_instance.RankScore5Field(), password),
+        "RankScore5": convert_long(excel_instance.RankScore5Field(), password),
     }
 
 def dump_ExcelDB_PermanentMiniGameShootingScoreExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "PermanentEventContentId": convert_int(excel_instance.PermanentEventContentIdField(), password),
-        "DifficultyScoreNormal": convert_int(excel_instance.DifficultyScoreNormalField(), password),
-        "DifficultyScoreHard": convert_int(excel_instance.DifficultyScoreHardField(), password),
-        "DifficultyScoreFree": convert_int(excel_instance.DifficultyScoreFreeField(), password),
-        "TimeMaxScore": convert_int(excel_instance.TimeMaxScoreField(), password),
-        "PerSecMinusScore": convert_int(excel_instance.PerSecMinusScoreField(), password),
+        "PermanentEventContentId": convert_long(excel_instance.PermanentEventContentIdField(), password),
+        "DifficultyScoreNormal": convert_long(excel_instance.DifficultyScoreNormalField(), password),
+        "DifficultyScoreHard": convert_long(excel_instance.DifficultyScoreHardField(), password),
+        "DifficultyScoreFree": convert_long(excel_instance.DifficultyScoreFreeField(), password),
+        "TimeMaxScore": convert_long(excel_instance.TimeMaxScoreField(), password),
+        "PerSecMinusScore": convert_long(excel_instance.PerSecMinusScoreField(), password),
     }
 
 def dump_ExcelDB_PermanentMinigameScoreRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "ScoreRewardGroupId": convert_int(excel_instance.ScoreRewardGroupIdField(), password),
-        "Id": convert_int(excel_instance.IdField(), password),
-        "ScoreStart": convert_int(excel_instance.ScoreStartField(), password),
-        "ScoreEnd": convert_int(excel_instance.ScoreEndField(), password),
+        "ScoreRewardGroupId": convert_long(excel_instance.ScoreRewardGroupIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "ScoreStart": convert_long(excel_instance.ScoreStartField(), password),
+        "ScoreEnd": convert_long(excel_instance.ScoreEndField(), password),
         "Tier": convert_int(excel_instance.TierField(), password),
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardParcelUniqueId": [convert_int(excel_instance.RewardParcelUniqueIdField(j), password) for j in range(excel_instance.RewardParcelUniqueIdFieldLength())],
-        "RewardParcelAmount": [convert_int(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
+        "RewardParcelUniqueId": [convert_long(excel_instance.RewardParcelUniqueIdField(j), password) for j in range(excel_instance.RewardParcelUniqueIdFieldLength())],
+        "RewardParcelAmount": [convert_long(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
     }
 
 def dump_ExcelDB_PermanentMiniGameTBGScoreExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "PermanentEventContentId": convert_int(excel_instance.PermanentEventContentIdField(), password),
-        "AreaClearScore": convert_int(excel_instance.AreaClearScoreField(), password),
-        "EncounterScore": convert_int(excel_instance.EncounterScoreField(), password),
-        "HiddenBonus": convert_int(excel_instance.HiddenBonusField(), password),
+        "PermanentEventContentId": convert_long(excel_instance.PermanentEventContentIdField(), password),
+        "AreaClearScore": convert_long(excel_instance.AreaClearScoreField(), password),
+        "EncounterScore": convert_long(excel_instance.EncounterScoreField(), password),
+        "HiddenBonus": convert_long(excel_instance.HiddenBonusField(), password),
     }
 
 def dump_ExcelDB_PermanentRaidManageExcel(excel_instance, password: bytes = b"") -> dict:
@@ -12677,58 +12724,58 @@ def dump_ExcelDB_PermanentRaidManageExcel(excel_instance, password: bytes = b"")
 
 def dump_ExcelDB_PersonalityExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Name": convert_string(excel_instance.NameField(), password),
     }
 
 def dump_ExcelDB_PickupDuplicateBonusExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "ShopCategoryType": convert_float(excel_instance.ShopCategoryTypeField(), password),
-        "ShopId": convert_int(excel_instance.ShopIdField(), password),
-        "PickupCharacterId": convert_int(excel_instance.PickupCharacterIdField(), password),
+        "ShopId": convert_long(excel_instance.ShopIdField(), password),
+        "PickupCharacterId": convert_long(excel_instance.PickupCharacterIdField(), password),
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardParcelId": convert_int(excel_instance.RewardParcelIdField(), password),
-        "RewardParcelAmount": convert_int(excel_instance.RewardParcelAmountField(), password),
+        "RewardParcelId": convert_long(excel_instance.RewardParcelIdField(), password),
+        "RewardParcelAmount": convert_long(excel_instance.RewardParcelAmountField(), password),
     }
 
 def dump_ExcelDB_PickupFirstGetBonus2Excel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "ShopRecruitId": convert_int(excel_instance.ShopRecruitIdField(), password),
-        "RecruitSellectionShopId": convert_int(excel_instance.RecruitSellectionShopIdField(), password),
-        "PickupCharacterId": convert_int(excel_instance.PickupCharacterIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "ShopRecruitId": convert_long(excel_instance.ShopRecruitIdField(), password),
+        "RecruitSellectionShopId": convert_long(excel_instance.RecruitSellectionShopIdField(), password),
+        "PickupCharacterId": convert_long(excel_instance.PickupCharacterIdField(), password),
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardParcelId": convert_int(excel_instance.RewardParcelIdField(), password),
-        "RewardParcelAmount": convert_int(excel_instance.RewardParcelAmountField(), password),
-        "ShopCashIds": [convert_int(excel_instance.ShopCashIdsField(j), password) for j in range(excel_instance.ShopCashIdsFieldLength())],
+        "RewardParcelId": convert_long(excel_instance.RewardParcelIdField(), password),
+        "RewardParcelAmount": convert_long(excel_instance.RewardParcelAmountField(), password),
+        "ShopCashIds": [convert_long(excel_instance.ShopCashIdsField(j), password) for j in range(excel_instance.ShopCashIdsFieldLength())],
     }
 
 def dump_ExcelDB_PickupFirstGetBonusExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "ShopRecruitId": convert_int(excel_instance.ShopRecruitIdField(), password),
-        "RecruitSellectionShopId": convert_int(excel_instance.RecruitSellectionShopIdField(), password),
-        "PickupCharacterId": convert_int(excel_instance.PickupCharacterIdField(), password),
+        "ShopRecruitId": convert_long(excel_instance.ShopRecruitIdField(), password),
+        "RecruitSellectionShopId": convert_long(excel_instance.RecruitSellectionShopIdField(), password),
+        "PickupCharacterId": convert_long(excel_instance.PickupCharacterIdField(), password),
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardParcelId": convert_int(excel_instance.RewardParcelIdField(), password),
-        "RewardParcelAmount": convert_int(excel_instance.RewardParcelAmountField(), password),
-        "ShopCashIds": [convert_int(excel_instance.ShopCashIdsField(j), password) for j in range(excel_instance.ShopCashIdsFieldLength())],
+        "RewardParcelId": convert_long(excel_instance.RewardParcelIdField(), password),
+        "RewardParcelAmount": convert_long(excel_instance.RewardParcelAmountField(), password),
+        "ShopCashIds": [convert_long(excel_instance.ShopCashIdsField(j), password) for j in range(excel_instance.ShopCashIdsFieldLength())],
     }
 
 def dump_ExcelDB_PossessionCheckExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "DefaultParcelType": ParcelType(convert_int(excel_instance.DefaultParcelTypeField(), password)).name,
-        "DefaultParcelId": convert_int(excel_instance.DefaultParcelIdField(), password),
+        "DefaultParcelId": convert_long(excel_instance.DefaultParcelIdField(), password),
         "DefaultParcelAmount": convert_int(excel_instance.DefaultParcelAmountField(), password),
         "ReplaceParcelType": ParcelType(convert_int(excel_instance.ReplaceParcelTypeField(), password)).name,
-        "ReplaceParcelId": convert_int(excel_instance.ReplaceParcelIdField(), password),
+        "ReplaceParcelId": convert_long(excel_instance.ReplaceParcelIdField(), password),
         "ReplaceParcelAmount": convert_int(excel_instance.ReplaceParcelAmountField(), password),
     }
 
 def dump_ExcelDB_PresetCharacterGroupExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "PresetCharacterGroupId": convert_int(excel_instance.PresetCharacterGroupIdField(), password),
+        "PresetCharacterGroupId": convert_long(excel_instance.PresetCharacterGroupIdField(), password),
         "GetPresetType": convert_string(excel_instance.GetPresetTypeField(), password),
         "Level": convert_int(excel_instance.LevelField(), password),
         "Exp": convert_int(excel_instance.ExpField(), password),
@@ -12767,7 +12814,7 @@ def dump_ExcelDB_PresetCharacterGroupExcel(excel_instance, password: bytes = b""
 
 def dump_ExcelDB_PresetCharacterGroupSettingExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
         "ArenaSimulatorFixed": bool(excel_instance.ArenaSimulatorFixedField()),
         "PresetType": [convert_string(excel_instance.PresetTypeField(j), password) for j in range(excel_instance.PresetTypeFieldLength())],
     }
@@ -12775,141 +12822,141 @@ def dump_ExcelDB_PresetCharacterGroupSettingExcel(excel_instance, password: byte
 def dump_ExcelDB_PresetParcelsExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "ParcelType": ParcelType(convert_int(excel_instance.ParcelTypeField(), password)).name,
-        "ParcelId": convert_int(excel_instance.ParcelIdField(), password),
-        "PresetGroupId": convert_int(excel_instance.PresetGroupIdField(), password),
-        "ParcelAmount": convert_int(excel_instance.ParcelAmountField(), password),
+        "ParcelId": convert_long(excel_instance.ParcelIdField(), password),
+        "PresetGroupId": convert_long(excel_instance.PresetGroupIdField(), password),
+        "ParcelAmount": convert_long(excel_instance.ParcelAmountField(), password),
     }
 
 def dump_ExcelDB_ProductAutoSelectionGroupExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "ProductAutoSelectionGroupId": convert_int(excel_instance.ProductAutoSelectionGroupIdField(), password),
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
+        "ProductAutoSelectionGroupId": convert_long(excel_instance.ProductAutoSelectionGroupIdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
-        "ResultAmount": [convert_int(excel_instance.ResultAmountField(j), password) for j in range(excel_instance.ResultAmountFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "ResultAmount": [convert_long(excel_instance.ResultAmountField(j), password) for j in range(excel_instance.ResultAmountFieldLength())],
         "ConditionParcelType": ParcelType(convert_int(excel_instance.ConditionParcelTypeField(), password)).name,
-        "ConditionParcelId": convert_int(excel_instance.ConditionParcelIdField(), password),
+        "ConditionParcelId": convert_long(excel_instance.ConditionParcelIdField(), password),
     }
 
 def dump_ExcelDB_ProductBattlePassExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "ProductId": convert_string(excel_instance.ProductIdField(), password),
         "StoreType": StoreType(convert_int(excel_instance.StoreTypeField(), password)).name,
-        "Price": convert_int(excel_instance.PriceField(), password),
-        "PurchaseCountLimit": convert_int(excel_instance.PurchaseCountLimitField(), password),
-        "BattlePassProductGroupId": convert_int(excel_instance.BattlePassProductGroupIdField(), password),
+        "Price": convert_long(excel_instance.PriceField(), password),
+        "PurchaseCountLimit": convert_long(excel_instance.PurchaseCountLimitField(), password),
+        "BattlePassProductGroupId": convert_long(excel_instance.BattlePassProductGroupIdField(), password),
         "ParcelType": [ParcelType(convert_int(excel_instance.ParcelTypeField(j), password)).name for j in range(excel_instance.ParcelTypeFieldLength())],
-        "ParcelId": [convert_int(excel_instance.ParcelIdField(j), password) for j in range(excel_instance.ParcelIdFieldLength())],
-        "ParcelAmount": [convert_int(excel_instance.ParcelAmountField(j), password) for j in range(excel_instance.ParcelAmountFieldLength())],
+        "ParcelId": [convert_long(excel_instance.ParcelIdField(j), password) for j in range(excel_instance.ParcelIdFieldLength())],
+        "ParcelAmount": [convert_long(excel_instance.ParcelAmountField(j), password) for j in range(excel_instance.ParcelAmountFieldLength())],
     }
 
 def dump_ExcelDB_ProductDailyRecordExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "ProductId": convert_string(excel_instance.ProductIdField(), password),
         "StoreType": StoreType(convert_int(excel_instance.StoreTypeField(), password)).name,
-        "Price": convert_int(excel_instance.PriceField(), password),
-        "PurchaseCountLimit": convert_int(excel_instance.PurchaseCountLimitField(), password),
-        "RewardId": convert_int(excel_instance.RewardIdField(), password),
+        "Price": convert_long(excel_instance.PriceField(), password),
+        "PurchaseCountLimit": convert_long(excel_instance.PurchaseCountLimitField(), password),
+        "RewardId": convert_long(excel_instance.RewardIdField(), password),
         "ParcelType": [ParcelType(convert_int(excel_instance.ParcelTypeField(j), password)).name for j in range(excel_instance.ParcelTypeFieldLength())],
-        "ParcelId": [convert_int(excel_instance.ParcelIdField(j), password) for j in range(excel_instance.ParcelIdFieldLength())],
-        "ParcelAmount": [convert_int(excel_instance.ParcelAmountField(j), password) for j in range(excel_instance.ParcelAmountFieldLength())],
+        "ParcelId": [convert_long(excel_instance.ParcelIdField(j), password) for j in range(excel_instance.ParcelIdFieldLength())],
+        "ParcelAmount": [convert_long(excel_instance.ParcelAmountField(j), password) for j in range(excel_instance.ParcelAmountFieldLength())],
         "TitleImagePath": convert_string(excel_instance.TitleImagePathField(), password),
     }
 
 def dump_ExcelDB_ProductDailyRecordInfoExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "DaySize": convert_int(excel_instance.DaySizeField(), password),
         "ExpirationDate": convert_string(excel_instance.ExpirationDateField(), password),
     }
 
 def dump_ExcelDB_ProductDailyRecordRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Day": convert_int(excel_instance.DayField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardId": [convert_int(excel_instance.RewardIdField(j), password) for j in range(excel_instance.RewardIdFieldLength())],
-        "RewardAmount": [convert_int(excel_instance.RewardAmountField(j), password) for j in range(excel_instance.RewardAmountFieldLength())],
+        "RewardId": [convert_long(excel_instance.RewardIdField(j), password) for j in range(excel_instance.RewardIdFieldLength())],
+        "RewardAmount": [convert_long(excel_instance.RewardAmountField(j), password) for j in range(excel_instance.RewardAmountFieldLength())],
     }
 
 def dump_ExcelDB_ProductExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "ProductId": convert_string(excel_instance.ProductIdField(), password),
         "StoreType": StoreType(convert_int(excel_instance.StoreTypeField(), password)).name,
-        "Price": convert_int(excel_instance.PriceField(), password),
+        "Price": convert_long(excel_instance.PriceField(), password),
         "PriceReference": convert_string(excel_instance.PriceReferenceField(), password),
         "PurchasePeriodType": PurchasePeriodType(convert_int(excel_instance.PurchasePeriodTypeField(), password)).name,
-        "PurchasePeriodLimit": convert_int(excel_instance.PurchasePeriodLimitField(), password),
+        "PurchasePeriodLimit": convert_long(excel_instance.PurchasePeriodLimitField(), password),
         "ParcelType": [ParcelType(convert_int(excel_instance.ParcelTypeField(j), password)).name for j in range(excel_instance.ParcelTypeFieldLength())],
-        "ParcelId": [convert_int(excel_instance.ParcelIdField(j), password) for j in range(excel_instance.ParcelIdFieldLength())],
-        "ParcelAmount": [convert_int(excel_instance.ParcelAmountField(j), password) for j in range(excel_instance.ParcelAmountFieldLength())],
+        "ParcelId": [convert_long(excel_instance.ParcelIdField(j), password) for j in range(excel_instance.ParcelIdFieldLength())],
+        "ParcelAmount": [convert_long(excel_instance.ParcelAmountField(j), password) for j in range(excel_instance.ParcelAmountFieldLength())],
     }
 
 def dump_ExcelDB_ProductMonthlyExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "ProductId": convert_string(excel_instance.ProductIdField(), password),
         "StoreType": StoreType(convert_int(excel_instance.StoreTypeField(), password)).name,
-        "Price": convert_int(excel_instance.PriceField(), password),
+        "Price": convert_long(excel_instance.PriceField(), password),
         "PriceReference": convert_string(excel_instance.PriceReferenceField(), password),
         "ProductTagType": ProductTagType(convert_int(excel_instance.ProductTagTypeField(), password)).name,
-        "MonthlyDays": convert_int(excel_instance.MonthlyDaysField(), password),
+        "MonthlyDays": convert_long(excel_instance.MonthlyDaysField(), password),
         "UseMonthlyProductCheck": bool(excel_instance.UseMonthlyProductCheckField()),
-        "PurchaseCountLimit": convert_int(excel_instance.PurchaseCountLimitField(), password),
+        "PurchaseCountLimit": convert_long(excel_instance.PurchaseCountLimitField(), password),
         "ParcelType": [ParcelType(convert_int(excel_instance.ParcelTypeField(j), password)).name for j in range(excel_instance.ParcelTypeFieldLength())],
-        "ParcelId": [convert_int(excel_instance.ParcelIdField(j), password) for j in range(excel_instance.ParcelIdFieldLength())],
-        "ParcelAmount": [convert_int(excel_instance.ParcelAmountField(j), password) for j in range(excel_instance.ParcelAmountFieldLength())],
-        "EnterCostReduceGroupId": convert_int(excel_instance.EnterCostReduceGroupIdField(), password),
+        "ParcelId": [convert_long(excel_instance.ParcelIdField(j), password) for j in range(excel_instance.ParcelIdFieldLength())],
+        "ParcelAmount": [convert_long(excel_instance.ParcelAmountField(j), password) for j in range(excel_instance.ParcelAmountFieldLength())],
+        "EnterCostReduceGroupId": convert_long(excel_instance.EnterCostReduceGroupIdField(), password),
         "DailyParcelType": [ParcelType(convert_int(excel_instance.DailyParcelTypeField(j), password)).name for j in range(excel_instance.DailyParcelTypeFieldLength())],
-        "DailyParcelId": [convert_int(excel_instance.DailyParcelIdField(j), password) for j in range(excel_instance.DailyParcelIdFieldLength())],
-        "DailyParcelAmount": [convert_int(excel_instance.DailyParcelAmountField(j), password) for j in range(excel_instance.DailyParcelAmountFieldLength())],
+        "DailyParcelId": [convert_long(excel_instance.DailyParcelIdField(j), password) for j in range(excel_instance.DailyParcelIdFieldLength())],
+        "DailyParcelAmount": [convert_long(excel_instance.DailyParcelAmountField(j), password) for j in range(excel_instance.DailyParcelAmountFieldLength())],
     }
 
 def dump_ExcelDB_ProductSelectExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "ProductSelectSubType": ProductSelectSubType(convert_int(excel_instance.ProductSelectSubTypeField(), password)).name,
         "AutoSelectPopupType": AutoSelectPopupType(convert_int(excel_instance.AutoSelectPopupTypeField(), password)).name,
         "ProductId": convert_string(excel_instance.ProductIdField(), password),
         "StoreType": StoreType(convert_int(excel_instance.StoreTypeField(), password)).name,
-        "Price": convert_int(excel_instance.PriceField(), password),
+        "Price": convert_long(excel_instance.PriceField(), password),
         "PriceReference": convert_string(excel_instance.PriceReferenceField(), password),
         "PurchasePeriodType": PurchasePeriodType(convert_int(excel_instance.PurchasePeriodTypeField(), password)).name,
-        "PurchasePeriodLimit": convert_int(excel_instance.PurchasePeriodLimitField(), password),
+        "PurchasePeriodLimit": convert_long(excel_instance.PurchasePeriodLimitField(), password),
         "ParcelType": [ParcelType(convert_int(excel_instance.ParcelTypeField(j), password)).name for j in range(excel_instance.ParcelTypeFieldLength())],
-        "ParcelId": [convert_int(excel_instance.ParcelIdField(j), password) for j in range(excel_instance.ParcelIdFieldLength())],
-        "ParcelAmount": [convert_int(excel_instance.ParcelAmountField(j), password) for j in range(excel_instance.ParcelAmountFieldLength())],
-        "ProductSelectionSlot": [convert_int(excel_instance.ProductSelectionSlotField(j), password) for j in range(excel_instance.ProductSelectionSlotFieldLength())],
+        "ParcelId": [convert_long(excel_instance.ParcelIdField(j), password) for j in range(excel_instance.ParcelIdFieldLength())],
+        "ParcelAmount": [convert_long(excel_instance.ParcelAmountField(j), password) for j in range(excel_instance.ParcelAmountFieldLength())],
+        "ProductSelectionSlot": [convert_long(excel_instance.ProductSelectionSlotField(j), password) for j in range(excel_instance.ProductSelectionSlotFieldLength())],
     }
 
 def dump_ExcelDB_ProductSelectionGroupExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "ProductSelectionGroupId": convert_int(excel_instance.ProductSelectionGroupIdField(), password),
-        "ProductSelectionGroupComponentId": convert_int(excel_instance.ProductSelectionGroupComponentIdField(), password),
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
+        "ProductSelectionGroupId": convert_long(excel_instance.ProductSelectionGroupIdField(), password),
+        "ProductSelectionGroupComponentId": convert_long(excel_instance.ProductSelectionGroupComponentIdField(), password),
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
         "ParcelType": ParcelType(convert_int(excel_instance.ParcelTypeField(), password)).name,
-        "ParcelId": convert_int(excel_instance.ParcelIdField(), password),
-        "ResultAmount": convert_int(excel_instance.ResultAmountField(), password),
+        "ParcelId": convert_long(excel_instance.ParcelIdField(), password),
+        "ResultAmount": convert_long(excel_instance.ResultAmountField(), password),
         "ConditionParcelType": ParcelType(convert_int(excel_instance.ConditionParcelTypeField(), password)).name,
-        "ConditionParcelId": convert_int(excel_instance.ConditionParcelIdField(), password),
+        "ConditionParcelId": convert_long(excel_instance.ConditionParcelIdField(), password),
     }
 
 def dump_ExcelDB_ProductStreakRecordExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "ProductId": convert_string(excel_instance.ProductIdField(), password),
         "StoreType": StoreType(convert_int(excel_instance.StoreTypeField(), password)).name,
-        "Price": convert_int(excel_instance.PriceField(), password),
-        "PurchaseCountLimit": convert_int(excel_instance.PurchaseCountLimitField(), password),
-        "StreakRecordId": convert_int(excel_instance.StreakRecordIdField(), password),
+        "Price": convert_long(excel_instance.PriceField(), password),
+        "PurchaseCountLimit": convert_long(excel_instance.PurchaseCountLimitField(), password),
+        "StreakRecordId": convert_long(excel_instance.StreakRecordIdField(), password),
     }
 
 def dump_ExcelDB_RaidContentPlayGuideExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "RaidBossGroupType": RaidBossGroupType(convert_int(excel_instance.RaidBossGroupTypeField(), password)).name,
         "IsPCBuild": bool(excel_instance.IsPCBuildField()),
         "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
@@ -12920,31 +12967,31 @@ def dump_ExcelDB_RaidContentPlayGuideExcel(excel_instance, password: bytes = b""
 
 def dump_ExcelDB_RaidRankingRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "RankingRewardGroupId": convert_int(excel_instance.RankingRewardGroupIdField(), password),
-        "Id": convert_int(excel_instance.IdField(), password),
-        "RankStart": convert_int(excel_instance.RankStartField(), password),
-        "RankEnd": convert_int(excel_instance.RankEndField(), password),
-        "PercentRankStart": convert_int(excel_instance.PercentRankStartField(), password),
-        "PercentRankEnd": convert_int(excel_instance.PercentRankEndField(), password),
+        "RankingRewardGroupId": convert_long(excel_instance.RankingRewardGroupIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "RankStart": convert_long(excel_instance.RankStartField(), password),
+        "RankEnd": convert_long(excel_instance.RankEndField(), password),
+        "PercentRankStart": convert_long(excel_instance.PercentRankStartField(), password),
+        "PercentRankEnd": convert_long(excel_instance.PercentRankEndField(), password),
         "Tier": convert_int(excel_instance.TierField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelUniqueId": [convert_int(excel_instance.RewardParcelUniqueIdField(j), password) for j in range(excel_instance.RewardParcelUniqueIdFieldLength())],
-        "RewardParcelAmount": [convert_int(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
+        "RewardParcelUniqueId": [convert_long(excel_instance.RewardParcelUniqueIdField(j), password) for j in range(excel_instance.RewardParcelUniqueIdFieldLength())],
+        "RewardParcelAmount": [convert_long(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
     }
 
 def dump_ExcelDB_RaidSeasonManageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "SeasonId": convert_int(excel_instance.SeasonIdField(), password),
-        "SeasonDisplay": convert_int(excel_instance.SeasonDisplayField(), password),
+        "SeasonId": convert_long(excel_instance.SeasonIdField(), password),
+        "SeasonDisplay": convert_long(excel_instance.SeasonDisplayField(), password),
         "SeasonStartData": convert_string(excel_instance.SeasonStartDataField(), password),
         "EndNoteLabelStartDate": convert_string(excel_instance.EndNoteLabelStartDateField(), password),
         "SeasonEndData": convert_string(excel_instance.SeasonEndDataField(), password),
         "SettlementEndDate": convert_string(excel_instance.SettlementEndDateField(), password),
         "OpenRaidBossGroup": [convert_string(excel_instance.OpenRaidBossGroupField(j), password) for j in range(excel_instance.OpenRaidBossGroupFieldLength())],
-        "RankingRewardGroupId": convert_int(excel_instance.RankingRewardGroupIdField(), password),
+        "RankingRewardGroupId": convert_long(excel_instance.RankingRewardGroupIdField(), password),
         "MaxSeasonRewardGauage": convert_int(excel_instance.MaxSeasonRewardGauageField(), password),
-        "StackedSeasonRewardGauge": [convert_int(excel_instance.StackedSeasonRewardGaugeField(j), password) for j in range(excel_instance.StackedSeasonRewardGaugeFieldLength())],
-        "SeasonRewardId": [convert_int(excel_instance.SeasonRewardIdField(j), password) for j in range(excel_instance.SeasonRewardIdFieldLength())],
+        "StackedSeasonRewardGauge": [convert_long(excel_instance.StackedSeasonRewardGaugeField(j), password) for j in range(excel_instance.StackedSeasonRewardGaugeFieldLength())],
+        "SeasonRewardId": [convert_long(excel_instance.SeasonRewardIdField(j), password) for j in range(excel_instance.SeasonRewardIdFieldLength())],
     }
 
 def dump_ExcelDB_RaidSkillDescriptionListExcel(excel_instance, password: bytes = b"") -> dict:
@@ -12953,44 +13000,44 @@ def dump_ExcelDB_RaidSkillDescriptionListExcel(excel_instance, password: bytes =
         "Difficulty": convert_string(excel_instance.DifficultyField(), password),
         "PhaseNameOverrideKey": convert_string(excel_instance.PhaseNameOverrideKeyField(), password),
         "SkillGroupId": [convert_string(excel_instance.SkillGroupIdField(j), password) for j in range(excel_instance.SkillGroupIdFieldLength())],
-        "SkillUsePhase": [convert_int(excel_instance.SkillUsePhaseField(j), password) for j in range(excel_instance.SkillUsePhaseFieldLength())],
+        "SkillUsePhase": [convert_long(excel_instance.SkillUsePhaseField(j), password) for j in range(excel_instance.SkillUsePhaseFieldLength())],
         "ShowSkillSlot": [SkillSlotShowType(convert_int(excel_instance.ShowSkillSlotField(j), password)).name for j in range(excel_instance.ShowSkillSlotFieldLength())],
         "HighlightResource": [SkillSlotHighLightType(convert_int(excel_instance.HighlightResourceField(j), password)).name for j in range(excel_instance.HighlightResourceFieldLength())],
     }
 
 def dump_ExcelDB_RaidStageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "UseBossIndex": bool(excel_instance.UseBossIndexField()),
         "UseBossAIPhaseSync": bool(excel_instance.UseBossAIPhaseSyncField()),
         "RaidBossGroup": convert_string(excel_instance.RaidBossGroupField(), password),
         "PortraitPath": convert_string(excel_instance.PortraitPathField(), password),
         "BGPath": convert_string(excel_instance.BGPathField(), password),
-        "RaidCharacterId": convert_int(excel_instance.RaidCharacterIdField(), password),
-        "BossCharacterId": [convert_int(excel_instance.BossCharacterIdField(j), password) for j in range(excel_instance.BossCharacterIdFieldLength())],
+        "RaidCharacterId": convert_long(excel_instance.RaidCharacterIdField(), password),
+        "BossCharacterId": [convert_long(excel_instance.BossCharacterIdField(j), password) for j in range(excel_instance.BossCharacterIdFieldLength())],
         "Difficulty": Difficulty(convert_int(excel_instance.DifficultyField(), password)).name,
         "DifficultyOpenCondition": bool(excel_instance.DifficultyOpenConditionField()),
-        "MaxPlayerCount": convert_int(excel_instance.MaxPlayerCountField(), password),
+        "MaxPlayerCount": convert_long(excel_instance.MaxPlayerCountField(), password),
         "RaidRoomLifeTime": convert_int(excel_instance.RaidRoomLifeTimeField(), password),
         "ExtraRoomLifeTime": convert_int(excel_instance.ExtraRoomLifeTimeField(), password),
-        "BattleDuration": convert_int(excel_instance.BattleDurationField(), password),
-        "GroundId": convert_int(excel_instance.GroundIdField(), password),
+        "BattleDuration": convert_long(excel_instance.BattleDurationField(), password),
+        "GroundId": convert_long(excel_instance.GroundIdField(), password),
         "RaidBossGroupType": RaidBossGroupType(convert_int(excel_instance.RaidBossGroupTypeField(), password)).name,
         "EnterTimeLine": convert_string(excel_instance.EnterTimeLineField(), password),
         "TacticEnvironment": TacticEnvironment(convert_int(excel_instance.TacticEnvironmentField(), password)).name,
-        "DefaultClearScore": convert_int(excel_instance.DefaultClearScoreField(), password),
-        "MaximumScore": convert_int(excel_instance.MaximumScoreField(), password),
-        "PerSecondMinusScore": convert_int(excel_instance.PerSecondMinusScoreField(), password),
-        "HPPercentScore": convert_int(excel_instance.HPPercentScoreField(), password),
-        "MinimumAcquisitionScore": convert_int(excel_instance.MinimumAcquisitionScoreField(), password),
-        "MaximumAcquisitionScore": convert_int(excel_instance.MaximumAcquisitionScoreField(), password),
-        "RaidRewardGroupId": convert_int(excel_instance.RaidRewardGroupIdField(), password),
+        "DefaultClearScore": convert_long(excel_instance.DefaultClearScoreField(), password),
+        "MaximumScore": convert_long(excel_instance.MaximumScoreField(), password),
+        "PerSecondMinusScore": convert_long(excel_instance.PerSecondMinusScoreField(), password),
+        "HPPercentScore": convert_long(excel_instance.HPPercentScoreField(), password),
+        "MinimumAcquisitionScore": convert_long(excel_instance.MinimumAcquisitionScoreField(), password),
+        "MaximumAcquisitionScore": convert_long(excel_instance.MaximumAcquisitionScoreField(), password),
+        "RaidRewardGroupId": convert_long(excel_instance.RaidRewardGroupIdField(), password),
         "BattleReadyTimelinePath": [convert_string(excel_instance.BattleReadyTimelinePathField(j), password) for j in range(excel_instance.BattleReadyTimelinePathFieldLength())],
         "BattleReadyTimelinePhaseStart": [convert_int(excel_instance.BattleReadyTimelinePhaseStartField(j), password) for j in range(excel_instance.BattleReadyTimelinePhaseStartFieldLength())],
         "BattleReadyTimelinePhaseEnd": [convert_int(excel_instance.BattleReadyTimelinePhaseEndField(j), password) for j in range(excel_instance.BattleReadyTimelinePhaseEndFieldLength())],
         "VictoryTimelinePath": convert_string(excel_instance.VictoryTimelinePathField(), password),
         "PhaseChangeTimelinePath": convert_string(excel_instance.PhaseChangeTimelinePathField(), password),
-        "TimeLinePhase": convert_int(excel_instance.TimeLinePhaseField(), password),
+        "TimeLinePhase": convert_long(excel_instance.TimeLinePhaseField(), password),
         "EnterScenarioKey": convert_uint(excel_instance.EnterScenarioKeyField(), password),
         "ClearScenarioKey": convert_uint(excel_instance.ClearScenarioKeyField(), password),
         "ShowSkillCard": bool(excel_instance.ShowSkillCardField()),
@@ -13000,70 +13047,70 @@ def dump_ExcelDB_RaidStageExcel(excel_instance, password: bytes = b"") -> dict:
 
 def dump_ExcelDB_RaidStageRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "IsClearStageRewardHideInfo": bool(excel_instance.IsClearStageRewardHideInfoField()),
-        "ClearStageRewardProb": convert_int(excel_instance.ClearStageRewardProbField(), password),
+        "ClearStageRewardProb": convert_long(excel_instance.ClearStageRewardProbField(), password),
         "ClearStageRewardParcelType": ParcelType(convert_int(excel_instance.ClearStageRewardParcelTypeField(), password)).name,
-        "ClearStageRewardParcelUniqueID": convert_int(excel_instance.ClearStageRewardParcelUniqueIDField(), password),
-        "ClearStageRewardAmount": convert_int(excel_instance.ClearStageRewardAmountField(), password),
+        "ClearStageRewardParcelUniqueID": convert_long(excel_instance.ClearStageRewardParcelUniqueIDField(), password),
+        "ClearStageRewardAmount": convert_long(excel_instance.ClearStageRewardAmountField(), password),
     }
 
 def dump_ExcelDB_RaidStageSeasonRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "SeasonRewardId": convert_int(excel_instance.SeasonRewardIdField(), password),
+        "SeasonRewardId": convert_long(excel_instance.SeasonRewardIdField(), password),
         "SeasonRewardParcelType": [ParcelType(convert_int(excel_instance.SeasonRewardParcelTypeField(j), password)).name for j in range(excel_instance.SeasonRewardParcelTypeFieldLength())],
-        "SeasonRewardParcelUniqueId": [convert_int(excel_instance.SeasonRewardParcelUniqueIdField(j), password) for j in range(excel_instance.SeasonRewardParcelUniqueIdFieldLength())],
-        "SeasonRewardAmount": [convert_int(excel_instance.SeasonRewardAmountField(j), password) for j in range(excel_instance.SeasonRewardAmountFieldLength())],
+        "SeasonRewardParcelUniqueId": [convert_long(excel_instance.SeasonRewardParcelUniqueIdField(j), password) for j in range(excel_instance.SeasonRewardParcelUniqueIdFieldLength())],
+        "SeasonRewardAmount": [convert_long(excel_instance.SeasonRewardAmountField(j), password) for j in range(excel_instance.SeasonRewardAmountFieldLength())],
     }
 
 def dump_ExcelDB_RecipeExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "RecipeType": RecipeType(convert_int(excel_instance.RecipeTypeField(), password)).name,
-        "RecipeIngredientId": convert_int(excel_instance.RecipeIngredientIdField(), password),
-        "RecipeSelectionGroupId": convert_int(excel_instance.RecipeSelectionGroupIdField(), password),
+        "RecipeIngredientId": convert_long(excel_instance.RecipeIngredientIdField(), password),
+        "RecipeSelectionGroupId": convert_long(excel_instance.RecipeSelectionGroupIdField(), password),
         "ParcelType": [ParcelType(convert_int(excel_instance.ParcelTypeField(j), password)).name for j in range(excel_instance.ParcelTypeFieldLength())],
-        "ParcelId": [convert_int(excel_instance.ParcelIdField(j), password) for j in range(excel_instance.ParcelIdFieldLength())],
-        "ResultAmountMin": [convert_int(excel_instance.ResultAmountMinField(j), password) for j in range(excel_instance.ResultAmountMinFieldLength())],
-        "ResultAmountMax": [convert_int(excel_instance.ResultAmountMaxField(j), password) for j in range(excel_instance.ResultAmountMaxFieldLength())],
+        "ParcelId": [convert_long(excel_instance.ParcelIdField(j), password) for j in range(excel_instance.ParcelIdFieldLength())],
+        "ResultAmountMin": [convert_long(excel_instance.ResultAmountMinField(j), password) for j in range(excel_instance.ResultAmountMinFieldLength())],
+        "ResultAmountMax": [convert_long(excel_instance.ResultAmountMaxField(j), password) for j in range(excel_instance.ResultAmountMaxFieldLength())],
     }
 
 def dump_ExcelDB_RecipeIngredientExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "RecipeType": RecipeType(convert_int(excel_instance.RecipeTypeField(), password)).name,
         "CostParcelType": [ParcelType(convert_int(excel_instance.CostParcelTypeField(j), password)).name for j in range(excel_instance.CostParcelTypeFieldLength())],
-        "CostId": [convert_int(excel_instance.CostIdField(j), password) for j in range(excel_instance.CostIdFieldLength())],
-        "CostAmount": [convert_int(excel_instance.CostAmountField(j), password) for j in range(excel_instance.CostAmountFieldLength())],
+        "CostId": [convert_long(excel_instance.CostIdField(j), password) for j in range(excel_instance.CostIdFieldLength())],
+        "CostAmount": [convert_long(excel_instance.CostAmountField(j), password) for j in range(excel_instance.CostAmountFieldLength())],
         "IngredientParcelType": [ParcelType(convert_int(excel_instance.IngredientParcelTypeField(j), password)).name for j in range(excel_instance.IngredientParcelTypeFieldLength())],
-        "IngredientId": [convert_int(excel_instance.IngredientIdField(j), password) for j in range(excel_instance.IngredientIdFieldLength())],
-        "IngredientAmount": [convert_int(excel_instance.IngredientAmountField(j), password) for j in range(excel_instance.IngredientAmountFieldLength())],
-        "CostTimeInSecond": convert_int(excel_instance.CostTimeInSecondField(), password),
+        "IngredientId": [convert_long(excel_instance.IngredientIdField(j), password) for j in range(excel_instance.IngredientIdFieldLength())],
+        "IngredientAmount": [convert_long(excel_instance.IngredientAmountField(j), password) for j in range(excel_instance.IngredientAmountFieldLength())],
+        "CostTimeInSecond": convert_long(excel_instance.CostTimeInSecondField(), password),
     }
 
 def dump_ExcelDB_RecipeSelectionAutoUseExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "ParcelType": ParcelType(convert_int(excel_instance.ParcelTypeField(), password)).name,
-        "TargetItemId": convert_int(excel_instance.TargetItemIdField(), password),
-        "Priority": [convert_int(excel_instance.PriorityField(j), password) for j in range(excel_instance.PriorityFieldLength())],
+        "TargetItemId": convert_long(excel_instance.TargetItemIdField(), password),
+        "Priority": [convert_long(excel_instance.PriorityField(j), password) for j in range(excel_instance.PriorityFieldLength())],
     }
 
 def dump_ExcelDB_RecipeSelectionGroupExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "RecipeSelectionGroupId": convert_int(excel_instance.RecipeSelectionGroupIdField(), password),
-        "RecipeSelectionGroupComponentId": convert_int(excel_instance.RecipeSelectionGroupComponentIdField(), password),
+        "RecipeSelectionGroupId": convert_long(excel_instance.RecipeSelectionGroupIdField(), password),
+        "RecipeSelectionGroupComponentId": convert_long(excel_instance.RecipeSelectionGroupComponentIdField(), password),
         "ParcelType": ParcelType(convert_int(excel_instance.ParcelTypeField(), password)).name,
-        "ParcelId": convert_int(excel_instance.ParcelIdField(), password),
-        "ResultAmountMin": convert_int(excel_instance.ResultAmountMinField(), password),
-        "ResultAmountMax": convert_int(excel_instance.ResultAmountMaxField(), password),
+        "ParcelId": convert_long(excel_instance.ParcelIdField(), password),
+        "ResultAmountMin": convert_long(excel_instance.ResultAmountMinField(), password),
+        "ResultAmountMax": convert_long(excel_instance.ResultAmountMaxField(), password),
     }
 
 def dump_ExcelDB_SNSInfoExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "OpenScenarioModeId": convert_int(excel_instance.OpenScenarioModeIdField(), password),
-        "CloseScenarioModeId": convert_int(excel_instance.CloseScenarioModeIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "OpenScenarioModeId": convert_long(excel_instance.OpenScenarioModeIdField(), password),
+        "CloseScenarioModeId": convert_long(excel_instance.CloseScenarioModeIdField(), password),
         "OpenTitleLocalizeKey": convert_uint(excel_instance.OpenTitleLocalizeKeyField(), password),
         "CloseTitleLocalizeKey": convert_uint(excel_instance.CloseTitleLocalizeKeyField(), password),
         "OpenDescLocalizeKey": convert_uint(excel_instance.OpenDescLocalizeKeyField(), password),
@@ -13072,22 +13119,22 @@ def dump_ExcelDB_SNSInfoExcel(excel_instance, password: bytes = b"") -> dict:
 
 def dump_ExcelDB_SNSPostExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "SNSInfoId": convert_int(excel_instance.SNSInfoIdField(), password),
-        "MasterPostId": convert_int(excel_instance.MasterPostIdField(), password),
-        "RepostSNSProfileId": convert_int(excel_instance.RepostSNSProfileIdField(), password),
-        "SNSProfileId": convert_int(excel_instance.SNSProfileIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "SNSInfoId": convert_long(excel_instance.SNSInfoIdField(), password),
+        "MasterPostId": convert_long(excel_instance.MasterPostIdField(), password),
+        "RepostSNSProfileId": convert_long(excel_instance.RepostSNSProfileIdField(), password),
+        "SNSProfileId": convert_long(excel_instance.SNSProfileIdField(), password),
         "PostTextLocalizeKey": convert_uint(excel_instance.PostTextLocalizeKeyField(), password),
         "PostImagePath": [convert_string(excel_instance.PostImagePathField(j), password) for j in range(excel_instance.PostImagePathFieldLength())],
-        "RepostMinNum": convert_int(excel_instance.RepostMinNumField(), password),
-        "RepostMaxNum": convert_int(excel_instance.RepostMaxNumField(), password),
-        "FavorMinNum": convert_int(excel_instance.FavorMinNumField(), password),
-        "FavorMaxNum": convert_int(excel_instance.FavorMaxNumField(), password),
+        "RepostMinNum": convert_long(excel_instance.RepostMinNumField(), password),
+        "RepostMaxNum": convert_long(excel_instance.RepostMaxNumField(), password),
+        "FavorMinNum": convert_long(excel_instance.FavorMinNumField(), password),
+        "FavorMaxNum": convert_long(excel_instance.FavorMaxNumField(), password),
     }
 
 def dump_ExcelDB_SNSProfileExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "DevName": convert_string(excel_instance.DevNameField(), password),
         "ProfileImagePath": convert_string(excel_instance.ProfileImagePathField(), password),
         "NameLocalizeKey": convert_uint(excel_instance.NameLocalizeKeyField(), password),
@@ -13101,9 +13148,9 @@ def dump_ExcelDB_ScenarioBGEffectExcel(excel_instance, password: bytes = b"") ->
         "Effect": convert_string(excel_instance.EffectField(), password),
         "Effect2": convert_string(excel_instance.Effect2Field(), password),
         "Scroll": ScenarioBGScroll(convert_int(excel_instance.ScrollField(), password)).name,
-        "ScrollTime": convert_int(excel_instance.ScrollTimeField(), password),
-        "ScrollFrom": convert_int(excel_instance.ScrollFromField(), password),
-        "ScrollTo": convert_int(excel_instance.ScrollToField(), password),
+        "ScrollTime": convert_long(excel_instance.ScrollTimeField(), password),
+        "ScrollFrom": convert_long(excel_instance.ScrollFromField(), password),
+        "ScrollTo": convert_long(excel_instance.ScrollToField(), password),
     }
 
 def dump_ExcelDB_ScenarioBGNameExcel(excel_instance, password: bytes = b"") -> dict:
@@ -13151,12 +13198,12 @@ def dump_ExcelDB_ScenarioCharacterSituationSetExcel(excel_instance, password: by
 
 def dump_ExcelDB_ScenarioContentCollectionExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "UnlockConditionType": CollectionUnlockType(convert_int(excel_instance.UnlockConditionTypeField(), password)).name,
-        "UnlockConditionParameter": [convert_int(excel_instance.UnlockConditionParameterField(j), password) for j in range(excel_instance.UnlockConditionParameterFieldLength())],
+        "UnlockConditionParameter": [convert_long(excel_instance.UnlockConditionParameterField(j), password) for j in range(excel_instance.UnlockConditionParameterFieldLength())],
         "MultipleConditionCheckType": MultipleConditionCheckType(convert_int(excel_instance.MultipleConditionCheckTypeField(), password)).name,
-        "UnlockConditionCount": convert_int(excel_instance.UnlockConditionCountField(), password),
+        "UnlockConditionCount": convert_long(excel_instance.UnlockConditionCountField(), password),
         "IsObject": bool(excel_instance.IsObjectField()),
         "IsHorizon": bool(excel_instance.IsHorizonField()),
         "EmblemResource": convert_string(excel_instance.EmblemResourceField(), password),
@@ -13177,49 +13224,49 @@ def dump_ExcelDB_ScenarioEffectExcel(excel_instance, password: bytes = b"") -> d
 
 def dump_ExcelDB_ScenarioModeDigestExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "Series": convert_int(excel_instance.SeriesField(), password),
-        "Order": convert_int(excel_instance.OrderField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "Series": convert_long(excel_instance.SeriesField(), password),
+        "Order": convert_long(excel_instance.OrderField(), password),
         "ImagePath": convert_string(excel_instance.ImagePathField(), password),
-        "VideoId": convert_int(excel_instance.VideoIdField(), password),
+        "VideoId": convert_long(excel_instance.VideoIdField(), password),
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
     }
 
 def dump_ExcelDB_ScenarioModeExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "ModeId": convert_int(excel_instance.ModeIdField(), password),
+        "ModeId": convert_long(excel_instance.ModeIdField(), password),
         "ModeType": ScenarioModeTypes(convert_int(excel_instance.ModeTypeField(), password)).name,
         "SubType": ScenarioModeSubTypes(convert_int(excel_instance.SubTypeField(), password)).name,
         "DisplayVolumeId": convert_string(excel_instance.DisplayVolumeIdField(), password),
-        "VolumeId": convert_int(excel_instance.VolumeIdField(), password),
-        "ChapterId": convert_int(excel_instance.ChapterIdField(), password),
-        "EpisodeId": convert_int(excel_instance.EpisodeIdField(), password),
+        "VolumeId": convert_long(excel_instance.VolumeIdField(), password),
+        "ChapterId": convert_long(excel_instance.ChapterIdField(), password),
+        "EpisodeId": convert_long(excel_instance.EpisodeIdField(), password),
         "ExposedTime": convert_string(excel_instance.ExposedTimeField(), password),
         "Hide": bool(excel_instance.HideField()),
         "Open": bool(excel_instance.OpenField()),
         "IsContinue": bool(excel_instance.IsContinueField()),
-        "EpisodeContinueModeId": convert_int(excel_instance.EpisodeContinueModeIdField(), password),
-        "FrontScenarioGroupId": [convert_int(excel_instance.FrontScenarioGroupIdField(j), password) for j in range(excel_instance.FrontScenarioGroupIdFieldLength())],
-        "StrategyId": convert_int(excel_instance.StrategyIdField(), password),
-        "GroundId": convert_int(excel_instance.GroundIdField(), password),
+        "EpisodeContinueModeId": convert_long(excel_instance.EpisodeContinueModeIdField(), password),
+        "FrontScenarioGroupId": [convert_long(excel_instance.FrontScenarioGroupIdField(j), password) for j in range(excel_instance.FrontScenarioGroupIdFieldLength())],
+        "StrategyId": convert_long(excel_instance.StrategyIdField(), password),
+        "GroundId": convert_long(excel_instance.GroundIdField(), password),
         "EchelonRecommendPresetId": convert_int(excel_instance.EchelonRecommendPresetIdField(), password),
         "IsDefeatBattle": bool(excel_instance.IsDefeatBattleField()),
-        "BattleDuration": convert_int(excel_instance.BattleDurationField(), password),
-        "FieldDateId": convert_int(excel_instance.FieldDateIdField(), password),
-        "BackScenarioGroupId": [convert_int(excel_instance.BackScenarioGroupIdField(j), password) for j in range(excel_instance.BackScenarioGroupIdFieldLength())],
-        "ClearedModeId": [convert_int(excel_instance.ClearedModeIdField(j), password) for j in range(excel_instance.ClearedModeIdFieldLength())],
-        "ScenarioModeRewardId": convert_int(excel_instance.ScenarioModeRewardIdField(), password),
+        "BattleDuration": convert_long(excel_instance.BattleDurationField(), password),
+        "FieldDateId": convert_long(excel_instance.FieldDateIdField(), password),
+        "BackScenarioGroupId": [convert_long(excel_instance.BackScenarioGroupIdField(j), password) for j in range(excel_instance.BackScenarioGroupIdFieldLength())],
+        "ClearedModeId": [convert_long(excel_instance.ClearedModeIdField(j), password) for j in range(excel_instance.ClearedModeIdFieldLength())],
+        "ScenarioModeRewardId": convert_long(excel_instance.ScenarioModeRewardIdField(), password),
         "IsScenarioSpecialReward": bool(excel_instance.IsScenarioSpecialRewardField()),
         "SpecialRewardPrefabName": convert_string(excel_instance.SpecialRewardPrefabNameField(), password),
         "SpecialRewardLogOut": bool(excel_instance.SpecialRewardLogOutField()),
-        "AccountLevelLimit": convert_int(excel_instance.AccountLevelLimitField(), password),
-        "ClearedStageId": convert_int(excel_instance.ClearedStageIdField(), password),
+        "AccountLevelLimit": convert_long(excel_instance.AccountLevelLimitField(), password),
+        "ClearedStageId": convert_long(excel_instance.ClearedStageIdField(), password),
         "NeedClub": Club(convert_int(excel_instance.NeedClubField(), password)).name,
         "NeedClubStudentCount": convert_int(excel_instance.NeedClubStudentCountField(), password),
-        "EventContentId": convert_int(excel_instance.EventContentIdField(), password),
+        "EventContentId": convert_long(excel_instance.EventContentIdField(), password),
         "EventContentType": EventContentType(convert_int(excel_instance.EventContentTypeField(), password)).name,
-        "EventContentCondition": convert_int(excel_instance.EventContentConditionField(), password),
-        "EventContentConditionGroup": convert_int(excel_instance.EventContentConditionGroupField(), password),
+        "EventContentCondition": convert_long(excel_instance.EventContentConditionField(), password),
+        "EventContentConditionGroup": convert_long(excel_instance.EventContentConditionGroupField(), password),
         "MapDifficulty": StageDifficulty(convert_int(excel_instance.MapDifficultyField(), password)).name,
         "StepIndex": convert_int(excel_instance.StepIndexField(), password),
         "RecommendLevel": convert_int(excel_instance.RecommendLevelField(), password),
@@ -13227,19 +13274,19 @@ def dump_ExcelDB_ScenarioModeExcel(excel_instance, password: bytes = b"") -> dic
         "EventBannerTitle": convert_uint(excel_instance.EventBannerTitleField(), password),
         "Lof": bool(excel_instance.LofField()),
         "StageTopography": StageTopography(convert_int(excel_instance.StageTopographyField(), password)).name,
-        "FixedEchelonId": convert_int(excel_instance.FixedEchelonIdField(), password),
+        "FixedEchelonId": convert_long(excel_instance.FixedEchelonIdField(), password),
         "CompleteReportEventName": convert_string(excel_instance.CompleteReportEventNameField(), password),
         "EchelonExtensionType": EchelonExtensionType(convert_int(excel_instance.EchelonExtensionTypeField(), password)).name,
-        "CollectionGroupId": convert_int(excel_instance.CollectionGroupIdField(), password),
+        "CollectionGroupId": convert_long(excel_instance.CollectionGroupIdField(), password),
     }
 
 def dump_ExcelDB_ScenarioModeRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "ScenarioModeRewardId": convert_int(excel_instance.ScenarioModeRewardIdField(), password),
+        "ScenarioModeRewardId": convert_long(excel_instance.ScenarioModeRewardIdField(), password),
         "RewardTag": convert_float(excel_instance.RewardTagField(), password),
         "RewardProb": convert_int(excel_instance.RewardProbField(), password),
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardParcelId": convert_int(excel_instance.RewardParcelIdField(), password),
+        "RewardParcelId": convert_long(excel_instance.RewardParcelIdField(), password),
         "RewardParcelAmount": convert_int(excel_instance.RewardParcelAmountField(), password),
         "IsDisplayed": bool(excel_instance.IsDisplayedField()),
     }
@@ -13248,22 +13295,22 @@ def dump_ExcelDB_ScenarioModeSpoilerPopupExcel(excel_instance, password: bytes =
     return {
         "ModeType": ScenarioModeTypes(convert_int(excel_instance.ModeTypeField(), password)).name,
         "SubType": ScenarioModeSubTypes(convert_int(excel_instance.SubTypeField(), password)).name,
-        "VolumeId": convert_int(excel_instance.VolumeIdField(), password),
-        "ChapterId": convert_int(excel_instance.ChapterIdField(), password),
+        "VolumeId": convert_long(excel_instance.VolumeIdField(), password),
+        "ChapterId": convert_long(excel_instance.ChapterIdField(), password),
         "SpoilerPopupTitle": convert_uint(excel_instance.SpoilerPopupTitleField(), password),
         "SpoilerPopupDescription": convert_uint(excel_instance.SpoilerPopupDescriptionField(), password),
         "PopupType": SpoilerPopupType(convert_int(excel_instance.PopupTypeField(), password)).name,
-        "ConditionScenarioModeId": convert_int(excel_instance.ConditionScenarioModeIdField(), password),
+        "ConditionScenarioModeId": convert_long(excel_instance.ConditionScenarioModeIdField(), password),
     }
 
 def dump_ExcelDB_ScenarioResourceInfoExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "ScenarioModeId": convert_int(excel_instance.ScenarioModeIdField(), password),
-        "PriorityOrder": convert_int(excel_instance.PriorityOrderField(), password),
-        "PVDisplayOrder": convert_int(excel_instance.PVDisplayOrderField(), password),
-        "VideoId": convert_int(excel_instance.VideoIdField(), password),
-        "BgmId": convert_int(excel_instance.BgmIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "ScenarioModeId": convert_long(excel_instance.ScenarioModeIdField(), password),
+        "PriorityOrder": convert_long(excel_instance.PriorityOrderField(), password),
+        "PVDisplayOrder": convert_long(excel_instance.PVDisplayOrderField(), password),
+        "VideoId": convert_long(excel_instance.VideoIdField(), password),
+        "BgmId": convert_long(excel_instance.BgmIdField(), password),
         "AudioName": convert_string(excel_instance.AudioNameField(), password),
         "SpinePath": convert_string(excel_instance.SpinePathField(), password),
         "Ratio": convert_int(excel_instance.RatioField(), password),
@@ -13271,15 +13318,15 @@ def dump_ExcelDB_ScenarioResourceInfoExcel(excel_instance, password: bytes = b""
         "MovieCGPath": convert_string(excel_instance.MovieCGPathField(), password),
         "ScenarioForceEnter": ScenarioModeSubTypes(convert_int(excel_instance.ScenarioForceEnterField(), password)).name,
         "LocalizeId": convert_uint(excel_instance.LocalizeIdField(), password),
-        "AcademyLobbyCharacterId": [convert_int(excel_instance.AcademyLobbyCharacterIdField(j), password) for j in range(excel_instance.AcademyLobbyCharacterIdFieldLength())],
+        "AcademyLobbyCharacterId": [convert_long(excel_instance.AcademyLobbyCharacterIdField(j), password) for j in range(excel_instance.AcademyLobbyCharacterIdFieldLength())],
         "SweepAnimation": [convert_string(excel_instance.SweepAnimationField(j), password) for j in range(excel_instance.SweepAnimationFieldLength())],
     }
 
 def dump_ExcelDB_ScenarioScriptExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
-        "SelectionGroup": convert_int(excel_instance.SelectionGroupField(), password),
-        "BGMId": convert_int(excel_instance.BGMIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
+        "SelectionGroup": convert_long(excel_instance.SelectionGroupField(), password),
+        "BGMId": convert_long(excel_instance.BGMIdField(), password),
         "Sound": convert_string(excel_instance.SoundField(), password),
         "Transition": convert_uint(excel_instance.TransitionField(), password),
         "BGName": convert_uint(excel_instance.BGNameField(), password),
@@ -13294,100 +13341,100 @@ def dump_ExcelDB_ScenarioTransitionExcel(excel_instance, password: bytes = b"") 
     return {
         "Name": convert_uint(excel_instance.NameField(), password),
         "TransitionOut": convert_string(excel_instance.TransitionOutField(), password),
-        "TransitionOutDuration": convert_int(excel_instance.TransitionOutDurationField(), password),
+        "TransitionOutDuration": convert_long(excel_instance.TransitionOutDurationField(), password),
         "TransitionOutResource": convert_string(excel_instance.TransitionOutResourceField(), password),
         "TransitionIn": convert_string(excel_instance.TransitionInField(), password),
-        "TransitionInDuration": convert_int(excel_instance.TransitionInDurationField(), password),
+        "TransitionInDuration": convert_long(excel_instance.TransitionInDurationField(), password),
         "TransitionInResource": convert_string(excel_instance.TransitionInResourceField(), password),
     }
 
 def dump_ExcelDB_SchoolDungeonRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "DungeonType": SchoolDungeonType(convert_int(excel_instance.DungeonTypeField(), password)).name,
         "RewardTag": convert_float(excel_instance.RewardTagField(), password),
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardParcelId": convert_int(excel_instance.RewardParcelIdField(), password),
-        "RewardParcelAmount": convert_int(excel_instance.RewardParcelAmountField(), password),
-        "RewardParcelProbability": convert_int(excel_instance.RewardParcelProbabilityField(), password),
+        "RewardParcelId": convert_long(excel_instance.RewardParcelIdField(), password),
+        "RewardParcelAmount": convert_long(excel_instance.RewardParcelAmountField(), password),
+        "RewardParcelProbability": convert_long(excel_instance.RewardParcelProbabilityField(), password),
         "IsDisplayed": bool(excel_instance.IsDisplayedField()),
     }
 
 def dump_ExcelDB_SchoolDungeonStageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "StageId": convert_int(excel_instance.StageIdField(), password),
+        "StageId": convert_long(excel_instance.StageIdField(), password),
         "DungeonType": SchoolDungeonType(convert_int(excel_instance.DungeonTypeField(), password)).name,
         "Difficulty": convert_int(excel_instance.DifficultyField(), password),
-        "BattleDuration": convert_int(excel_instance.BattleDurationField(), password),
-        "PrevStageId": convert_int(excel_instance.PrevStageIdField(), password),
+        "BattleDuration": convert_long(excel_instance.BattleDurationField(), password),
+        "PrevStageId": convert_long(excel_instance.PrevStageIdField(), password),
         "StageEnterCostType": [ParcelType(convert_int(excel_instance.StageEnterCostTypeField(j), password)).name for j in range(excel_instance.StageEnterCostTypeFieldLength())],
-        "StageEnterCostId": [convert_int(excel_instance.StageEnterCostIdField(j), password) for j in range(excel_instance.StageEnterCostIdFieldLength())],
-        "StageEnterCostAmount": [convert_int(excel_instance.StageEnterCostAmountField(j), password) for j in range(excel_instance.StageEnterCostAmountFieldLength())],
-        "StageEnterCostMinimumAmount": [convert_int(excel_instance.StageEnterCostMinimumAmountField(j), password) for j in range(excel_instance.StageEnterCostMinimumAmountFieldLength())],
+        "StageEnterCostId": [convert_long(excel_instance.StageEnterCostIdField(j), password) for j in range(excel_instance.StageEnterCostIdFieldLength())],
+        "StageEnterCostAmount": [convert_long(excel_instance.StageEnterCostAmountField(j), password) for j in range(excel_instance.StageEnterCostAmountFieldLength())],
+        "StageEnterCostMinimumAmount": [convert_long(excel_instance.StageEnterCostMinimumAmountField(j), password) for j in range(excel_instance.StageEnterCostMinimumAmountFieldLength())],
         "GroundId": convert_int(excel_instance.GroundIdField(), password),
         "StarGoal": [StarGoalType(convert_int(excel_instance.StarGoalField(j), password)).name for j in range(excel_instance.StarGoalFieldLength())],
         "StarGoalAmount": [convert_int(excel_instance.StarGoalAmountField(j), password) for j in range(excel_instance.StarGoalAmountFieldLength())],
         "StageTopography": StageTopography(convert_int(excel_instance.StageTopographyField(), password)).name,
-        "RecommandLevel": convert_int(excel_instance.RecommandLevelField(), password),
-        "StageRewardId": convert_int(excel_instance.StageRewardIdField(), password),
-        "PlayTimeLimitInSeconds": convert_int(excel_instance.PlayTimeLimitInSecondsField(), password),
+        "RecommandLevel": convert_long(excel_instance.RecommandLevelField(), password),
+        "StageRewardId": convert_long(excel_instance.StageRewardIdField(), password),
+        "PlayTimeLimitInSeconds": convert_long(excel_instance.PlayTimeLimitInSecondsField(), password),
         "EchelonExtensionType": EchelonExtensionType(convert_int(excel_instance.EchelonExtensionTypeField(), password)).name,
         "EchelonRecommendPresetId": convert_int(excel_instance.EchelonRecommendPresetIdField(), password),
     }
 
 def dump_ExcelDB_SeasonRecordInfoExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "TargetGroup": TargetGroup(convert_int(excel_instance.TargetGroupField(), password)).name,
-        "AccountLevelLimit": convert_int(excel_instance.AccountLevelLimitField(), password),
+        "AccountLevelLimit": convert_long(excel_instance.AccountLevelLimitField(), password),
         "Title": convert_string(excel_instance.TitleField(), password),
         "StartDate": convert_string(excel_instance.StartDateField(), password),
         "EndDate": convert_string(excel_instance.EndDateField(), password),
-        "BasicRewardId": convert_int(excel_instance.BasicRewardIdField(), password),
-        "AccumulatedRewardId": convert_int(excel_instance.AccumulatedRewardIdField(), password),
-        "SupplementCost": convert_int(excel_instance.SupplementCostField(), password),
+        "BasicRewardId": convert_long(excel_instance.BasicRewardIdField(), password),
+        "AccumulatedRewardId": convert_long(excel_instance.AccumulatedRewardIdField(), password),
+        "SupplementCost": convert_long(excel_instance.SupplementCostField(), password),
         "TitleImagePath": convert_string(excel_instance.TitleImagePathField(), password),
     }
 
 def dump_ExcelDB_SeasonRecordRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "Day": convert_int(excel_instance.DayField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
-        "RewardAmount": [convert_int(excel_instance.RewardAmountField(j), password) for j in range(excel_instance.RewardAmountFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardAmount": [convert_long(excel_instance.RewardAmountField(j), password) for j in range(excel_instance.RewardAmountFieldLength())],
     }
 
 def dump_ExcelDB_ServiceActionExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "ServiceActionType": ServiceActionType(convert_int(excel_instance.ServiceActionTypeField(), password)).name,
         "IsLegacy": bool(excel_instance.IsLegacyField()),
-        "GoodsId": convert_int(excel_instance.GoodsIdField(), password),
+        "GoodsId": convert_long(excel_instance.GoodsIdField(), password),
     }
 
 def dump_ExcelDB_ShiftingCraftRecipeExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
         "NotificationId": convert_int(excel_instance.NotificationIdField(), password),
         "ResultParcel": ParcelType(convert_int(excel_instance.ResultParcelField(), password)).name,
-        "ResultId": convert_int(excel_instance.ResultIdField(), password),
-        "ResultAmount": convert_int(excel_instance.ResultAmountField(), password),
-        "RequireItemId": convert_int(excel_instance.RequireItemIdField(), password),
-        "RequireItemAmount": convert_int(excel_instance.RequireItemAmountField(), password),
-        "RequireGold": convert_int(excel_instance.RequireGoldField(), password),
+        "ResultId": convert_long(excel_instance.ResultIdField(), password),
+        "ResultAmount": convert_long(excel_instance.ResultAmountField(), password),
+        "RequireItemId": convert_long(excel_instance.RequireItemIdField(), password),
+        "RequireItemAmount": convert_long(excel_instance.RequireItemAmountField(), password),
+        "RequireGold": convert_long(excel_instance.RequireGoldField(), password),
         "AdditionalCostParcelType": ParcelType(convert_int(excel_instance.AdditionalCostParcelTypeField(), password)).name,
-        "AdditionalCostParcelId": convert_int(excel_instance.AdditionalCostParcelIdField(), password),
-        "AdditionalCostParcelAmount": convert_int(excel_instance.AdditionalCostParcelAmountField(), password),
+        "AdditionalCostParcelId": convert_long(excel_instance.AdditionalCostParcelIdField(), password),
+        "AdditionalCostParcelAmount": convert_long(excel_instance.AdditionalCostParcelAmountField(), password),
         "IngredientTag": [Tag(convert_int(excel_instance.IngredientTagField(j), password)).name for j in range(excel_instance.IngredientTagFieldLength())],
-        "IngredientExp": convert_int(excel_instance.IngredientExpField(), password),
+        "IngredientExp": convert_long(excel_instance.IngredientExpField(), password),
         "RecipeDisplayOptions": RecipeDisplayOptions(convert_int(excel_instance.RecipeDisplayOptionsField(), password)).name,
     }
 
 def dump_ExcelDB_ShopCashExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "CashProductId": convert_int(excel_instance.CashProductIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "CashProductId": convert_long(excel_instance.CashProductIdField(), password),
         "PackageType": PurchaseSourceType(convert_int(excel_instance.PackageTypeField(), password)).name,
         "TargetGroup": TargetGroup(convert_int(excel_instance.TargetGroupField(), password)).name,
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
@@ -13395,20 +13442,20 @@ def dump_ExcelDB_ShopCashExcel(excel_instance, password: bytes = b"") -> dict:
         "UseMailParcel": bool(excel_instance.UseMailParcelField()),
         "IconPath": convert_string(excel_instance.IconPathField(), password),
         "SubIconPath": convert_string(excel_instance.SubIconPathField(), password),
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
-        "RenewalDisplayOrder": convert_int(excel_instance.RenewalDisplayOrderField(), password),
-        "ShopCashStepupId": convert_int(excel_instance.ShopCashStepupIdField(), password),
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
+        "RenewalDisplayOrder": convert_long(excel_instance.RenewalDisplayOrderField(), password),
+        "ShopCashStepupId": convert_long(excel_instance.ShopCashStepupIdField(), password),
         "CategoryType": ProductCategory(convert_int(excel_instance.CategoryTypeField(), password)).name,
         "DisplayTag": ProductDisplayTag(convert_int(excel_instance.DisplayTagField(), password)).name,
         "ProductSaleType": ProductSaleType(convert_int(excel_instance.ProductSaleTypeField(), password)).name,
         "SalePeriodFrom": convert_string(excel_instance.SalePeriodFromField(), password),
         "SalePeriodTo": convert_string(excel_instance.SalePeriodToField(), password),
-        "ProductSaleDay": convert_int(excel_instance.ProductSaleDayField(), password),
-        "ProductSaleMilliSeconds": convert_int(excel_instance.ProductSaleMilliSecondsField(), password),
+        "ProductSaleDay": convert_long(excel_instance.ProductSaleDayField(), password),
+        "ProductSaleMilliSeconds": convert_long(excel_instance.ProductSaleMilliSecondsField(), password),
         "PeriodTag": bool(excel_instance.PeriodTagField()),
-        "AccountLevelLimit": convert_int(excel_instance.AccountLevelLimitField(), password),
+        "AccountLevelLimit": convert_long(excel_instance.AccountLevelLimitField(), password),
         "AccountLevelHide": bool(excel_instance.AccountLevelHideField()),
-        "ClearMissionLimit": convert_int(excel_instance.ClearMissionLimitField(), password),
+        "ClearMissionLimit": convert_long(excel_instance.ClearMissionLimitField(), password),
         "ClearMissionHide": bool(excel_instance.ClearMissionHideField()),
         "PurchaseReportEventName": convert_string(excel_instance.PurchaseReportEventNameField(), password),
         "RecommendIconPath": convert_string(excel_instance.RecommendIconPathField(), password),
@@ -13417,34 +13464,34 @@ def dump_ExcelDB_ShopCashExcel(excel_instance, password: bytes = b"") -> dict:
 
 def dump_ExcelDB_ShopCashPromotionPopupExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "DevName": convert_string(excel_instance.DevNameField(), password),
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
         "IllustOffsetX": convert_float(excel_instance.IllustOffsetXField(), password),
         "IllustOffsetY": convert_float(excel_instance.IllustOffsetYField(), password),
         "IllustScale": convert_float(excel_instance.IllustScaleField(), password),
         "TitleImagePath": convert_string(excel_instance.TitleImagePathField(), password),
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
-        "ShopCashIds": [convert_int(excel_instance.ShopCashIdsField(j), password) for j in range(excel_instance.ShopCashIdsFieldLength())],
+        "ShopCashIds": [convert_long(excel_instance.ShopCashIdsField(j), password) for j in range(excel_instance.ShopCashIdsFieldLength())],
     }
 
 def dump_ExcelDB_ShopCashRecommendExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "RecommendPageType": RecommendPageType(convert_int(excel_instance.RecommendPageTypeField(), password)).name,
-        "ShopCashId": convert_int(excel_instance.ShopCashIdField(), password),
+        "ShopCashId": convert_long(excel_instance.ShopCashIdField(), password),
         "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
         "VisiblePeriodFrom": convert_string(excel_instance.VisiblePeriodFromField(), password),
         "VisiblePeriodTo": convert_string(excel_instance.VisiblePeriodToField(), password),
-        "VideoId": [convert_int(excel_instance.VideoIdField(j), password) for j in range(excel_instance.VideoIdFieldLength())],
+        "VideoId": [convert_long(excel_instance.VideoIdField(j), password) for j in range(excel_instance.VideoIdFieldLength())],
         "ImagePath": convert_string(excel_instance.ImagePathField(), password),
         "InfoLocalizeCodeId": convert_uint(excel_instance.InfoLocalizeCodeIdField(), password),
     }
 
 def dump_ExcelDB_ShopCashScenarioResourceInfoExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "ScenarioResrouceInfoId": convert_int(excel_instance.ScenarioResrouceInfoIdField(), password),
-        "ShopCashId": convert_int(excel_instance.ShopCashIdField(), password),
+        "ScenarioResrouceInfoId": convert_long(excel_instance.ScenarioResrouceInfoIdField(), password),
+        "ShopCashId": convert_long(excel_instance.ShopCashIdField(), password),
         "IconPath": convert_string(excel_instance.IconPathField(), password),
         "RecommendIconPath": convert_string(excel_instance.RecommendIconPathField(), password),
         "RecommendPrefabPath": convert_string(excel_instance.RecommendPrefabPathField(), password),
@@ -13452,10 +13499,10 @@ def dump_ExcelDB_ShopCashScenarioResourceInfoExcel(excel_instance, password: byt
 
 def dump_ExcelDB_ShopCashStepupExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Step": convert_int(excel_instance.StepField(), password),
         "IsFreeProduct": bool(excel_instance.IsFreeProductField()),
-        "ShopCashIds": [convert_int(excel_instance.ShopCashIdsField(j), password) for j in range(excel_instance.ShopCashIdsFieldLength())],
+        "ShopCashIds": [convert_long(excel_instance.ShopCashIdsField(j), password) for j in range(excel_instance.ShopCashIdsFieldLength())],
         "TargetGroup": TargetGroup(convert_int(excel_instance.TargetGroupField(), password)).name,
         "TitlePath": convert_string(excel_instance.TitlePathField(), password),
         "Colors": [convert_string(excel_instance.ColorsField(j), password) for j in range(excel_instance.ColorsFieldLength())],
@@ -13466,13 +13513,13 @@ def dump_ExcelDB_ShopCashStepupExcel(excel_instance, password: bytes = b"") -> d
         "ProductSaleType": ProductSaleType(convert_int(excel_instance.ProductSaleTypeField(), password)).name,
         "SalePeriodFrom": convert_string(excel_instance.SalePeriodFromField(), password),
         "SalePeriodTo": convert_string(excel_instance.SalePeriodToField(), password),
-        "ProductSaleDay": convert_int(excel_instance.ProductSaleDayField(), password),
+        "ProductSaleDay": convert_long(excel_instance.ProductSaleDayField(), password),
         "PeriodTag": bool(excel_instance.PeriodTagField()),
     }
 
 def dump_ExcelDB_ShopCashTabGroupExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "ProductGroupType": ProductGroupType(convert_int(excel_instance.ProductGroupTypeField(), password)).name,
         "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
         "DisplayTag": ProductDisplayTag(convert_int(excel_instance.DisplayTagField(), password)).name,
@@ -13483,17 +13530,17 @@ def dump_ExcelDB_ShopCashTabGroupExcel(excel_instance, password: bytes = b"") ->
 
 def dump_ExcelDB_ShopExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
         "CategoryType": convert_float(excel_instance.CategoryTypeField(), password),
         "IsLegacy": bool(excel_instance.IsLegacyField()),
         "UseBigPopup": bool(excel_instance.UseBigPopupField()),
-        "GoodsId": [convert_int(excel_instance.GoodsIdField(j), password) for j in range(excel_instance.GoodsIdFieldLength())],
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
+        "GoodsId": [convert_long(excel_instance.GoodsIdField(j), password) for j in range(excel_instance.GoodsIdFieldLength())],
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
         "SalePeriodFrom": convert_string(excel_instance.SalePeriodFromField(), password),
         "SalePeriodTo": convert_string(excel_instance.SalePeriodToField(), password),
-        "PurchaseCooltimeMin": convert_int(excel_instance.PurchaseCooltimeMinField(), password),
-        "PurchaseCountLimit": convert_int(excel_instance.PurchaseCountLimitField(), password),
+        "PurchaseCooltimeMin": convert_long(excel_instance.PurchaseCooltimeMinField(), password),
+        "PurchaseCountLimit": convert_long(excel_instance.PurchaseCountLimitField(), password),
         "PurchaseCountResetType": PurchaseCountResetType(convert_int(excel_instance.PurchaseCountResetTypeField(), password)).name,
         "BuyReportEventName": convert_string(excel_instance.BuyReportEventNameField(), password),
         "RestrictBuyWhenInventoryFull": bool(excel_instance.RestrictBuyWhenInventoryFullField()),
@@ -13503,29 +13550,29 @@ def dump_ExcelDB_ShopExcel(excel_instance, password: bytes = b"") -> dict:
 
 def dump_ExcelDB_ShopFilterClassifiedExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "CategoryType": convert_float(excel_instance.CategoryTypeField(), password),
         "ConsumeParcelType": ParcelType(convert_int(excel_instance.ConsumeParcelTypeField(), password)).name,
-        "ConsumeParcelId": convert_int(excel_instance.ConsumeParcelIdField(), password),
+        "ConsumeParcelId": convert_long(excel_instance.ConsumeParcelIdField(), password),
         "ShopFilterType": convert_float(excel_instance.ShopFilterTypeField(), password),
-        "GoodsId": convert_int(excel_instance.GoodsIdField(), password),
+        "GoodsId": convert_long(excel_instance.GoodsIdField(), password),
     }
 
 def dump_ExcelDB_ShopFreeRecruitExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "FreeRecruitPeriodFrom": convert_string(excel_instance.FreeRecruitPeriodFromField(), password),
         "FreeRecruitPeriodTo": convert_string(excel_instance.FreeRecruitPeriodToField(), password),
         "FreeRecruitType": ShopFreeRecruitType(convert_int(excel_instance.FreeRecruitTypeField(), password)).name,
         "FreeRecruitDecorationImagePath": convert_string(excel_instance.FreeRecruitDecorationImagePathField(), password),
         "TenRecruitCountOnly": bool(excel_instance.TenRecruitCountOnlyField()),
-        "ShopRecruitId": [convert_int(excel_instance.ShopRecruitIdField(j), password) for j in range(excel_instance.ShopRecruitIdFieldLength())],
+        "ShopRecruitId": [convert_long(excel_instance.ShopRecruitIdField(j), password) for j in range(excel_instance.ShopRecruitIdFieldLength())],
     }
 
 def dump_ExcelDB_ShopFreeRecruitPeriodExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "ShopFreeRecruitId": convert_int(excel_instance.ShopFreeRecruitIdField(), password),
-        "ShopFreeRecruitIntervalId": convert_int(excel_instance.ShopFreeRecruitIntervalIdField(), password),
+        "ShopFreeRecruitId": convert_long(excel_instance.ShopFreeRecruitIdField(), password),
+        "ShopFreeRecruitIntervalId": convert_long(excel_instance.ShopFreeRecruitIntervalIdField(), password),
         "IntervalDate": convert_string(excel_instance.IntervalDateField(), password),
         "FreeRecruitCount": convert_int(excel_instance.FreeRecruitCountField(), password),
     }
@@ -13536,18 +13583,18 @@ def dump_ExcelDB_ShopInfoExcel(excel_instance, password: bytes = b"") -> dict:
         "IsRefresh": bool(excel_instance.IsRefreshField()),
         "IsSoldOutDimmed": bool(excel_instance.IsSoldOutDimmedField()),
         "CostParcelType": [ParcelType(convert_int(excel_instance.CostParcelTypeField(j), password)).name for j in range(excel_instance.CostParcelTypeFieldLength())],
-        "CostParcelId": [convert_int(excel_instance.CostParcelIdField(j), password) for j in range(excel_instance.CostParcelIdFieldLength())],
-        "AutoRefreshCoolTime": convert_int(excel_instance.AutoRefreshCoolTimeField(), password),
+        "CostParcelId": [convert_long(excel_instance.CostParcelIdField(j), password) for j in range(excel_instance.CostParcelIdFieldLength())],
+        "AutoRefreshCoolTime": convert_long(excel_instance.AutoRefreshCoolTimeField(), password),
         "ShopRefresherType": ShopRefresherType(convert_int(excel_instance.ShopRefresherTypeField(), password)).name,
         "ShopRefreshPeriodType": ShopRefreshPeriodType(convert_int(excel_instance.ShopRefreshPeriodTypeField(), password)).name,
-        "RefreshAbleCount": convert_int(excel_instance.RefreshAbleCountField(), password),
-        "GoodsId": [convert_int(excel_instance.GoodsIdField(j), password) for j in range(excel_instance.GoodsIdFieldLength())],
+        "RefreshAbleCount": convert_long(excel_instance.RefreshAbleCountField(), password),
+        "GoodsId": [convert_long(excel_instance.GoodsIdField(j), password) for j in range(excel_instance.GoodsIdFieldLength())],
         "OpenPeriodFrom": convert_string(excel_instance.OpenPeriodFromField(), password),
         "OpenPeriodTo": convert_string(excel_instance.OpenPeriodToField(), password),
         "RefreshPeriodBaseTime": convert_string(excel_instance.RefreshPeriodBaseTimeField(), password),
         "ShopProductUpdateTime": convert_string(excel_instance.ShopProductUpdateTimeField(), password),
         "DisplayParcelType": ParcelType(convert_int(excel_instance.DisplayParcelTypeField(), password)).name,
-        "DisplayParcelId": convert_int(excel_instance.DisplayParcelIdField(), password),
+        "DisplayParcelId": convert_long(excel_instance.DisplayParcelIdField(), password),
         "IsShopVisible": bool(excel_instance.IsShopVisibleField()),
         "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
         "ShopUpdateDate": convert_int(excel_instance.ShopUpdateDateField(), password),
@@ -13576,66 +13623,66 @@ def dump_ExcelDB_ShopRecruitDirectingExcel(excel_instance, password: bytes = b""
 
 def dump_ExcelDB_ShopRecruitExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "CategoryType": convert_float(excel_instance.CategoryTypeField(), password),
         "IsLegacy": bool(excel_instance.IsLegacyField()),
-        "OneGachaGoodsId": convert_int(excel_instance.OneGachaGoodsIdField(), password),
-        "TenGachaGoodsId": convert_int(excel_instance.TenGachaGoodsIdField(), password),
-        "WishListOneGachaGoodsId": convert_int(excel_instance.WishListOneGachaGoodsIdField(), password),
-        "WishListTenGachaGoodsId": convert_int(excel_instance.WishListTenGachaGoodsIdField(), password),
+        "OneGachaGoodsId": convert_long(excel_instance.OneGachaGoodsIdField(), password),
+        "TenGachaGoodsId": convert_long(excel_instance.TenGachaGoodsIdField(), password),
+        "WishListOneGachaGoodsId": convert_long(excel_instance.WishListOneGachaGoodsIdField(), password),
+        "WishListTenGachaGoodsId": convert_long(excel_instance.WishListTenGachaGoodsIdField(), password),
         "GoodsDevName": convert_string(excel_instance.GoodsDevNameField(), password),
         "DisplayTag": GachaDisplayTag(convert_int(excel_instance.DisplayTagField(), password)).name,
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
         "GachaBannerPath": convert_string(excel_instance.GachaBannerPathField(), password),
-        "VideoId": [convert_int(excel_instance.VideoIdField(j), password) for j in range(excel_instance.VideoIdFieldLength())],
-        "LinkedRobbyBannerId": convert_int(excel_instance.LinkedRobbyBannerIdField(), password),
-        "InfoCharacterId": [convert_int(excel_instance.InfoCharacterIdField(j), password) for j in range(excel_instance.InfoCharacterIdFieldLength())],
+        "VideoId": [convert_long(excel_instance.VideoIdField(j), password) for j in range(excel_instance.VideoIdFieldLength())],
+        "LinkedRobbyBannerId": convert_long(excel_instance.LinkedRobbyBannerIdField(), password),
+        "InfoCharacterId": [convert_long(excel_instance.InfoCharacterIdField(j), password) for j in range(excel_instance.InfoCharacterIdFieldLength())],
         "SalePeriodVisible": bool(excel_instance.SalePeriodVisibleField()),
         "SalePeriodFrom": convert_string(excel_instance.SalePeriodFromField(), password),
         "SalePeriodTo": convert_string(excel_instance.SalePeriodToField(), password),
-        "RecruitCoinId": convert_int(excel_instance.RecruitCoinIdField(), password),
-        "RecruitSellectionShopId": convert_int(excel_instance.RecruitSellectionShopIdField(), password),
-        "RecruitStackItemId": convert_int(excel_instance.RecruitStackItemIdField(), password),
-        "RecruitMileageGroupId": convert_int(excel_instance.RecruitMileageGroupIdField(), password),
+        "RecruitCoinId": convert_long(excel_instance.RecruitCoinIdField(), password),
+        "RecruitSellectionShopId": convert_long(excel_instance.RecruitSellectionShopIdField(), password),
+        "RecruitStackItemId": convert_long(excel_instance.RecruitStackItemIdField(), password),
+        "RecruitMileageGroupId": convert_long(excel_instance.RecruitMileageGroupIdField(), password),
         "MileageCountFreeRecruit": bool(excel_instance.MileageCountFreeRecruitField()),
-        "PurchaseCooltimeMin": convert_int(excel_instance.PurchaseCooltimeMinField(), password),
-        "PurchaseCountLimit": convert_int(excel_instance.PurchaseCountLimitField(), password),
+        "PurchaseCooltimeMin": convert_long(excel_instance.PurchaseCooltimeMinField(), password),
+        "PurchaseCountLimit": convert_long(excel_instance.PurchaseCountLimitField(), password),
         "PurchaseCountResetType": PurchaseCountResetType(convert_int(excel_instance.PurchaseCountResetTypeField(), password)).name,
-        "SalePeriodDayParameter": convert_int(excel_instance.SalePeriodDayParameterField(), password),
+        "SalePeriodDayParameter": convert_long(excel_instance.SalePeriodDayParameterField(), password),
         "IsOverrideSalePeriodTo": bool(excel_instance.IsOverrideSalePeriodToField()),
         "IsNewbie": bool(excel_instance.IsNewbieField()),
         "IsSelectRecruit": bool(excel_instance.IsSelectRecruitField()),
-        "DirectPayInvisibleTokenId": convert_int(excel_instance.DirectPayInvisibleTokenIdField(), password),
+        "DirectPayInvisibleTokenId": convert_long(excel_instance.DirectPayInvisibleTokenIdField(), password),
         "DirectPayProductId": convert_string(excel_instance.DirectPayProductIdField(), password),
-        "SelectAbleGachaGroupId": convert_int(excel_instance.SelectAbleGachaGroupIdField(), password),
-        "MaxSelectCharacterNum": convert_int(excel_instance.MaxSelectCharacterNumField(), password),
-        "RecruitStackId": convert_int(excel_instance.RecruitStackIdField(), password),
-        "HalfStackDisplayItemId": convert_int(excel_instance.HalfStackDisplayItemIdField(), password),
-        "HalfStackGachaGroupId": convert_int(excel_instance.HalfStackGachaGroupIdField(), password),
-        "FullStackGachaGroupId": convert_int(excel_instance.FullStackGachaGroupIdField(), password),
+        "SelectAbleGachaGroupId": convert_long(excel_instance.SelectAbleGachaGroupIdField(), password),
+        "MaxSelectCharacterNum": convert_long(excel_instance.MaxSelectCharacterNumField(), password),
+        "RecruitStackId": convert_long(excel_instance.RecruitStackIdField(), password),
+        "HalfStackDisplayItemId": convert_long(excel_instance.HalfStackDisplayItemIdField(), password),
+        "HalfStackGachaGroupId": convert_long(excel_instance.HalfStackGachaGroupIdField(), password),
+        "FullStackGachaGroupId": convert_long(excel_instance.FullStackGachaGroupIdField(), password),
         "WishListConfig": WishListConfig(convert_int(excel_instance.WishListConfigField(), password)).name,
-        "WishListHalfStackGachaGroupId": convert_int(excel_instance.WishListHalfStackGachaGroupIdField(), password),
-        "WishListFullStackGachaGroupId": convert_int(excel_instance.WishListFullStackGachaGroupIdField(), password),
-        "RecruitSeason": convert_int(excel_instance.RecruitSeasonField(), password),
+        "WishListHalfStackGachaGroupId": convert_long(excel_instance.WishListHalfStackGachaGroupIdField(), password),
+        "WishListFullStackGachaGroupId": convert_long(excel_instance.WishListFullStackGachaGroupIdField(), password),
+        "RecruitSeason": convert_long(excel_instance.RecruitSeasonField(), password),
     }
 
 def dump_ExcelDB_ShopRecruitMileageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "MileageGroupId": convert_int(excel_instance.MileageGroupIdField(), password),
-        "MileageRewardGroupId": convert_int(excel_instance.MileageRewardGroupIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "MileageGroupId": convert_long(excel_instance.MileageGroupIdField(), password),
+        "MileageRewardGroupId": convert_long(excel_instance.MileageRewardGroupIdField(), password),
         "IsLoop": bool(excel_instance.IsLoopField()),
-        "RequiredRecruitAmount": convert_int(excel_instance.RequiredRecruitAmountField(), password),
+        "RequiredRecruitAmount": convert_long(excel_instance.RequiredRecruitAmountField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
-        "RewardParcelAmount": [convert_int(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardParcelAmount": [convert_long(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
     }
 
 def dump_ExcelDB_ShopRecruitSettingExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "RecruitChangeScenarioModeID": convert_int(excel_instance.RecruitChangeScenarioModeIDField(), password),
-        "PriorityOrder": convert_int(excel_instance.PriorityOrderField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "RecruitChangeScenarioModeID": convert_long(excel_instance.RecruitChangeScenarioModeIDField(), password),
+        "PriorityOrder": convert_long(excel_instance.PriorityOrderField(), password),
         "TogetherPercentage": convert_int(excel_instance.TogetherPercentageField(), password),
         "AnotherPercentage": convert_int(excel_instance.AnotherPercentageField(), password),
         "TwistPercentage": convert_int(excel_instance.TwistPercentageField(), password),
@@ -13645,24 +13692,24 @@ def dump_ExcelDB_ShopRecruitSettingExcel(excel_instance, password: bytes = b"") 
 
 def dump_ExcelDB_ShopRecruitStackExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "RecruitStackItemId": convert_int(excel_instance.RecruitStackItemIdField(), password),
-        "HalfStack": convert_int(excel_instance.HalfStackField(), password),
-        "FullStack": convert_int(excel_instance.FullStackField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "RecruitStackItemId": convert_long(excel_instance.RecruitStackItemIdField(), password),
+        "HalfStack": convert_long(excel_instance.HalfStackField(), password),
+        "FullStack": convert_long(excel_instance.FullStackField(), password),
         "StackColor": [convert_string(excel_instance.StackColorField(j), password) for j in range(excel_instance.StackColorFieldLength())],
     }
 
 def dump_ExcelDB_ShopRefreshExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
         "IsLegacy": bool(excel_instance.IsLegacyField()),
-        "GoodsId": convert_int(excel_instance.GoodsIdField(), password),
+        "GoodsId": convert_long(excel_instance.GoodsIdField(), password),
         "IsBundle": bool(excel_instance.IsBundleField()),
         "ShopPurchasePopupType": ShopPurchasePopupType(convert_int(excel_instance.ShopPurchasePopupTypeField(), password)).name,
-        "VisibleAmount": convert_int(excel_instance.VisibleAmountField(), password),
-        "PurchaseCountLimit": convert_int(excel_instance.PurchaseCountLimitField(), password),
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
+        "VisibleAmount": convert_long(excel_instance.VisibleAmountField(), password),
+        "PurchaseCountLimit": convert_long(excel_instance.PurchaseCountLimitField(), password),
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
         "CategoryType": convert_float(excel_instance.CategoryTypeField(), password),
         "RefreshGroup": convert_int(excel_instance.RefreshGroupField(), password),
         "Prob": convert_int(excel_instance.ProbField(), password),
@@ -13674,7 +13721,7 @@ def dump_ExcelDB_ShopRefreshExcel(excel_instance, password: bytes = b"") -> dict
 
 def dump_ExcelDB_ShopTabGroupExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "ShopGroupType": ShopGroupType(convert_int(excel_instance.ShopGroupTypeField(), password)).name,
         "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
         "ShopCategoryTypes": [convert_float(excel_instance.ShopCategoryTypesField(j), password) for j in range(excel_instance.ShopCategoryTypesFieldLength())],
@@ -13682,14 +13729,14 @@ def dump_ExcelDB_ShopTabGroupExcel(excel_instance, password: bytes = b"") -> dic
 
 def dump_ExcelDB_ShortcutTypeExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "IsAscending": bool(excel_instance.IsAscendingField()),
         "ContentType": [ShortcutContentType(convert_int(excel_instance.ContentTypeField(j), password)).name for j in range(excel_instance.ContentTypeFieldLength())],
     }
 
 def dump_ExcelDB_SkillAdditionalTooltipExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "AdditionalSkillGroupId": convert_string(excel_instance.AdditionalSkillGroupIdField(), password),
         "ShowSkillSlot": convert_string(excel_instance.ShowSkillSlotField(), password),
         "DisplayIconBg": bool(excel_instance.DisplayIconBgField()),
@@ -13697,7 +13744,7 @@ def dump_ExcelDB_SkillAdditionalTooltipExcel(excel_instance, password: bytes = b
 
 def dump_ExcelDB_SkillExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "LocalizeSkillId": convert_uint(excel_instance.LocalizeSkillIdField(), password),
         "GroupId": convert_string(excel_instance.GroupIdField(), password),
         "SkillDataKey": convert_string(excel_instance.SkillDataKeyField(), password),
@@ -13718,13 +13765,13 @@ def dump_ExcelDB_SkillExcel(excel_instance, password: bytes = b"") -> dict:
         "NPCCoolTime": convert_int(excel_instance.NPCCoolTimeField(), password),
         "UseAtg": convert_int(excel_instance.UseAtgField(), password),
         "RequireCharacterLevel": convert_int(excel_instance.RequireCharacterLevelField(), password),
-        "RequireLevelUpMaterial": convert_int(excel_instance.RequireLevelUpMaterialField(), password),
+        "RequireLevelUpMaterial": convert_long(excel_instance.RequireLevelUpMaterialField(), password),
         "IconName": convert_string(excel_instance.IconNameField(), password),
         "IsShowInfo": bool(excel_instance.IsShowInfoField()),
         "IsShowSpeechbubble": bool(excel_instance.IsShowSpeechbubbleField()),
         "PublicSpeechDuration": convert_int(excel_instance.PublicSpeechDurationField(), password),
-        "AdditionalToolTipId": convert_int(excel_instance.AdditionalToolTipIdField(), password),
-        "SelectExSkillToolTipId": convert_int(excel_instance.SelectExSkillToolTipIdField(), password),
+        "AdditionalToolTipId": convert_long(excel_instance.AdditionalToolTipIdField(), password),
+        "SelectExSkillToolTipId": convert_long(excel_instance.SelectExSkillToolTipIdField(), password),
         "TextureSkillCardForFormConversion": convert_string(excel_instance.TextureSkillCardForFormConversionField(), password),
         "SkillCardLabelPath": convert_string(excel_instance.SkillCardLabelPathField(), password),
         "SkillRemainCountOverride": convert_string(excel_instance.SkillRemainCountOverrideField(), password),
@@ -13735,14 +13782,14 @@ def dump_ExcelDB_SkillExcel(excel_instance, password: bytes = b"") -> dict:
 
 def dump_ExcelDB_SkillSelectExTooltipExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "SelectableExSkillGroupId": convert_string(excel_instance.SelectableExSkillGroupIdField(), password),
         "SkillUseConditionLocalizeId": convert_string(excel_instance.SkillUseConditionLocalizeIdField(), password),
     }
 
 def dump_ExcelDB_SoundUIExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "ID": convert_int(excel_instance.IDField(), password),
+        "ID": convert_long(excel_instance.IDField(), password),
         "SoundUniqueId": convert_string(excel_instance.SoundUniqueIdField(), password),
         "Path": convert_string(excel_instance.PathField(), password),
     }
@@ -13755,19 +13802,19 @@ def dump_ExcelDB_SpineLipsyncExcel(excel_instance, password: bytes = b"") -> dic
 
 def dump_ExcelDB_StatLevelInterpolationExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Level": convert_int(excel_instance.LevelField(), password),
-        "StatTypeIndex": [convert_int(excel_instance.StatTypeIndexField(j), password) for j in range(excel_instance.StatTypeIndexFieldLength())],
+        "Level": convert_long(excel_instance.LevelField(), password),
+        "StatTypeIndex": [convert_long(excel_instance.StatTypeIndexField(j), password) for j in range(excel_instance.StatTypeIndexFieldLength())],
     }
 
 def dump_ExcelDB_StickerGroupExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Layout": convert_string(excel_instance.LayoutField(), password),
         "UniqueLayoutPath": convert_string(excel_instance.UniqueLayoutPathField(), password),
         "StickerGroupIconpath": convert_string(excel_instance.StickerGroupIconpathField(), password),
-        "PageCompleteSlot": convert_int(excel_instance.PageCompleteSlotField(), password),
+        "PageCompleteSlot": convert_long(excel_instance.PageCompleteSlotField(), password),
         "PageCompleteRewardParcelType": ParcelType(convert_int(excel_instance.PageCompleteRewardParcelTypeField(), password)).name,
-        "PageCompleteRewardParcelId": convert_int(excel_instance.PageCompleteRewardParcelIdField(), password),
+        "PageCompleteRewardParcelId": convert_long(excel_instance.PageCompleteRewardParcelIdField(), password),
         "PageCompleteRewardAmount": convert_int(excel_instance.PageCompleteRewardAmountField(), password),
         "LocalizeTitle": convert_uint(excel_instance.LocalizeTitleField(), password),
         "LocalizeDescription": convert_uint(excel_instance.LocalizeDescriptionField(), password),
@@ -13776,15 +13823,15 @@ def dump_ExcelDB_StickerGroupExcel(excel_instance, password: bytes = b"") -> dic
 
 def dump_ExcelDB_StickerPageContentExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "StickerGroupId": convert_int(excel_instance.StickerGroupIdField(), password),
-        "StickerPageId": convert_int(excel_instance.StickerPageIdField(), password),
-        "StickerSlot": convert_int(excel_instance.StickerSlotField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "StickerGroupId": convert_long(excel_instance.StickerGroupIdField(), password),
+        "StickerPageId": convert_long(excel_instance.StickerPageIdField(), password),
+        "StickerSlot": convert_long(excel_instance.StickerSlotField(), password),
         "StickerGetConditionType": StickerGetConditionType(convert_int(excel_instance.StickerGetConditionTypeField(), password)).name,
         "StickerCheckPassType": StickerCheckPassType(convert_int(excel_instance.StickerCheckPassTypeField(), password)).name,
         "GetStickerConditionType": GetStickerConditionType(convert_int(excel_instance.GetStickerConditionTypeField(), password)).name,
-        "StickerGetConditionCount": convert_int(excel_instance.StickerGetConditionCountField(), password),
-        "StickerGetConditionParameter": [convert_int(excel_instance.StickerGetConditionParameterField(j), password) for j in range(excel_instance.StickerGetConditionParameterFieldLength())],
+        "StickerGetConditionCount": convert_long(excel_instance.StickerGetConditionCountField(), password),
+        "StickerGetConditionParameter": [convert_long(excel_instance.StickerGetConditionParameterField(j), password) for j in range(excel_instance.StickerGetConditionParameterFieldLength())],
         "StickerGetConditionParameterTag": [Tag(convert_int(excel_instance.StickerGetConditionParameterTagField(j), password)).name for j in range(excel_instance.StickerGetConditionParameterTagFieldLength())],
         "PackedStickerIconLocalizeEtcId": convert_uint(excel_instance.PackedStickerIconLocalizeEtcIdField(), password),
         "PackedStickerIconPath": convert_string(excel_instance.PackedStickerIconPathField(), password),
@@ -13794,25 +13841,25 @@ def dump_ExcelDB_StickerPageContentExcel(excel_instance, password: bytes = b"") 
 
 def dump_ExcelDB_StoryStrategyExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Name": convert_string(excel_instance.NameField(), password),
         "Localize": convert_string(excel_instance.LocalizeField(), password),
         "StageEnterEchelonCount": convert_int(excel_instance.StageEnterEchelonCountField(), password),
-        "BattleDuration": convert_int(excel_instance.BattleDurationField(), password),
-        "WhiteListId": convert_int(excel_instance.WhiteListIdField(), password),
+        "BattleDuration": convert_long(excel_instance.BattleDurationField(), password),
+        "WhiteListId": convert_long(excel_instance.WhiteListIdField(), password),
         "StrategyMap": convert_string(excel_instance.StrategyMapField(), password),
         "StrategyMapBG": convert_string(excel_instance.StrategyMapBGField(), password),
         "MaxTurn": convert_int(excel_instance.MaxTurnField(), password),
         "StageTopography": StageTopography(convert_int(excel_instance.StageTopographyField(), password)).name,
         "StrategyEnvironment": StrategyEnvironment(convert_int(excel_instance.StrategyEnvironmentField(), password)).name,
         "ContentType": ContentType(convert_int(excel_instance.ContentTypeField(), password)).name,
-        "BGMId": convert_int(excel_instance.BGMIdField(), password),
+        "BGMId": convert_long(excel_instance.BGMIdField(), password),
         "FirstClearReportEventName": convert_string(excel_instance.FirstClearReportEventNameField(), password),
     }
 
 def dump_ExcelDB_StrategyObjectBuffDefineExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "StrategyObjectBuffID": convert_int(excel_instance.StrategyObjectBuffIDField(), password),
+        "StrategyObjectBuffID": convert_long(excel_instance.StrategyObjectBuffIDField(), password),
         "StrategyObjectTurn": convert_int(excel_instance.StrategyObjectTurnField(), password),
         "SkillGroupId": convert_string(excel_instance.SkillGroupIdField(), password),
         "LocalizeCodeId": convert_uint(excel_instance.LocalizeCodeIdField(), password),
@@ -13821,35 +13868,35 @@ def dump_ExcelDB_StrategyObjectBuffDefineExcel(excel_instance, password: bytes =
 
 def dump_ExcelDB_StreakRecordInfoExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "DaySize": convert_int(excel_instance.DaySizeField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "DaySize": convert_long(excel_instance.DaySizeField(), password),
         "StartDate": convert_string(excel_instance.StartDateField(), password),
         "EndDate": convert_string(excel_instance.EndDateField(), password),
-        "FreeRewardGroupId": convert_int(excel_instance.FreeRewardGroupIdField(), password),
-        "PurchaseRewardGroupId": convert_int(excel_instance.PurchaseRewardGroupIdField(), password),
+        "FreeRewardGroupId": convert_long(excel_instance.FreeRewardGroupIdField(), password),
+        "PurchaseRewardGroupId": convert_long(excel_instance.PurchaseRewardGroupIdField(), password),
         "TitleImagePath": convert_string(excel_instance.TitleImagePathField(), password),
         "DecorationImagePath": convert_string(excel_instance.DecorationImagePathField(), password),
         "RestoreCostParcelType": ParcelType(convert_int(excel_instance.RestoreCostParcelTypeField(), password)).name,
-        "RestoreCostParcelId": convert_int(excel_instance.RestoreCostParcelIdField(), password),
-        "RestoreCostParcelAmount": convert_int(excel_instance.RestoreCostParcelAmountField(), password),
-        "CostIncreaseDayMax": convert_int(excel_instance.CostIncreaseDayMaxField(), password),
+        "RestoreCostParcelId": convert_long(excel_instance.RestoreCostParcelIdField(), password),
+        "RestoreCostParcelAmount": convert_long(excel_instance.RestoreCostParcelAmountField(), password),
+        "CostIncreaseDayMax": convert_long(excel_instance.CostIncreaseDayMaxField(), password),
     }
 
 def dump_ExcelDB_StreakRecordRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "Step": convert_int(excel_instance.StepField(), password),
         "StreakDay": convert_int(excel_instance.StreakDayField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
-        "RewardParcelAmount": [convert_int(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardParcelAmount": [convert_long(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
     }
 
 def dump_ExcelDB_StudentFrameExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Category": FrameCategory(convert_int(excel_instance.CategoryField(), password)).name,
-        "DisplayOrder": convert_int(excel_instance.DisplayOrderField(), password),
+        "DisplayOrder": convert_long(excel_instance.DisplayOrderField(), password),
         "LocalizeEtcId": convert_uint(excel_instance.LocalizeEtcIdField(), password),
         "IconPath": convert_string(excel_instance.IconPathField(), password),
         "FrameImagePath": convert_string(excel_instance.FrameImagePathField(), password),
@@ -13860,16 +13907,16 @@ def dump_ExcelDB_StudentFrameExcel(excel_instance, password: bytes = b"") -> dic
         "DisplayEndDate": convert_string(excel_instance.DisplayEndDateField(), password),
         "DislpayLevel": convert_int(excel_instance.DislpayLevelField(), password),
         "CheckPassType": FrameCheckPassType(convert_int(excel_instance.CheckPassTypeField(), password)).name,
-        "FrameParameter": convert_int(excel_instance.FrameParameterField(), password),
-        "CheckPassCount": convert_int(excel_instance.CheckPassCountField(), password),
+        "FrameParameter": convert_long(excel_instance.FrameParameterField(), password),
+        "CheckPassCount": convert_long(excel_instance.CheckPassCountField(), password),
     }
 
 def dump_ExcelDB_SystemAssistSettingExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "BattleType": ContentType(convert_int(excel_instance.BattleTypeField(), password)).name,
-        "StageId": convert_int(excel_instance.StageIdField(), password),
-        "CharacterSettingId": convert_int(excel_instance.CharacterSettingIdField(), password),
-        "CharacterId": [convert_int(excel_instance.CharacterIdField(j), password) for j in range(excel_instance.CharacterIdFieldLength())],
+        "StageId": convert_long(excel_instance.StageIdField(), password),
+        "CharacterSettingId": convert_long(excel_instance.CharacterSettingIdField(), password),
+        "CharacterId": [convert_long(excel_instance.CharacterIdField(j), password) for j in range(excel_instance.CharacterIdFieldLength())],
     }
 
 def dump_ExcelDB_TacticEntityEffectFilterExcel(excel_instance, password: bytes = b"") -> dict:
@@ -13882,60 +13929,56 @@ def dump_ExcelDB_TacticEntityEffectFilterExcel(excel_instance, password: bytes =
 def dump_ExcelDB_TacticSkipExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "LevelDiff": convert_int(excel_instance.LevelDiffField(), password),
-        "HPResult": convert_int(excel_instance.HPResultField(), password),
+        "HPResult": convert_long(excel_instance.HPResultField(), password),
     }
 
 def dump_ExcelDB_TacticalRelayCharacterBanExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "SeasonGroupId": convert_int(excel_instance.SeasonGroupIdField(), password),
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
+        "SeasonGroupId": convert_long(excel_instance.SeasonGroupIdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
     }
 
 def dump_ExcelDB_TacticalRelaySeasonManageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "SeasonId": convert_int(excel_instance.SeasonIdField(), password),
+        "SeasonId": convert_long(excel_instance.SeasonIdField(), password),
         "SeasonName": convert_string(excel_instance.SeasonNameField(), password),
         "SeasonStartDate": convert_string(excel_instance.SeasonStartDateField(), password),
         "EndNoteLabelStartDate": convert_string(excel_instance.EndNoteLabelStartDateField(), password),
         "SeasonEndDate": convert_string(excel_instance.SeasonEndDateField(), password),
-        "PrevSeasonId": convert_int(excel_instance.PrevSeasonIdField(), password),
+        "PrevSeasonId": convert_long(excel_instance.PrevSeasonIdField(), password),
         "SeasonRankStillCounting": convert_int(excel_instance.SeasonRankStillCountingField(), password),
     }
 
 def dump_ExcelDB_TacticalRelayStageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Name": convert_string(excel_instance.NameField(), password),
-        "SeasonId": convert_int(excel_instance.SeasonIdField(), password),
+        "SeasonId": convert_long(excel_instance.SeasonIdField(), password),
         "StageType": TacticalRelayStageType(convert_int(excel_instance.StageTypeField(), password)).name,
         "StageNumber": convert_string(excel_instance.StageNumberField(), password),
         "StageDifficulty": Difficulty(convert_int(excel_instance.StageDifficultyField(), password)).name,
         "WavesPerSections": [convert_int(excel_instance.WavesPerSectionsField(j), password) for j in range(excel_instance.WavesPerSectionsFieldLength())],
-        "BattleDuration": convert_int(excel_instance.BattleDurationField(), password),
+        "BattleDuration": convert_long(excel_instance.BattleDurationField(), password),
         "RecommandLevel": convert_int(excel_instance.RecommandLevelField(), password),
         "RecommandLevelGapForGuide": convert_int(excel_instance.RecommandLevelGapForGuideField(), password),
-        "MinEquipmentTierForGuide": [convert_int(excel_instance.MinEquipmentTierForGuideField(j), password) for j in range(excel_instance.MinEquipmentTierForGuideFieldLength())],
-        "MinSkillLevelForGuide": [convert_int(excel_instance.MinSkillLevelForGuideField(j), password) for j in range(excel_instance.MinSkillLevelForGuideFieldLength())],
-        "PrevStageId": convert_int(excel_instance.PrevStageIdField(), password),
-        "GroundID": convert_int(excel_instance.GroundIDField(), password),
+        "MinEquipmentTierForGuide": [convert_long(excel_instance.MinEquipmentTierForGuideField(j), password) for j in range(excel_instance.MinEquipmentTierForGuideFieldLength())],
+        "MinSkillLevelForGuide": [convert_long(excel_instance.MinSkillLevelForGuideField(j), password) for j in range(excel_instance.MinSkillLevelForGuideFieldLength())],
+        "PrevStageId": convert_long(excel_instance.PrevStageIdField(), password),
+        "GroundID": convert_long(excel_instance.GroundIDField(), password),
         "StageTopography": StageTopography(convert_int(excel_instance.StageTopographyField(), password)).name,
         "EnemyArmorType": ArmorType(convert_int(excel_instance.EnemyArmorTypeField(), password)).name,
         "EnemySubArmorType": ArmorType(convert_int(excel_instance.EnemySubArmorTypeField(), password)).name,
         "StageEnterCostType": ParcelType(convert_int(excel_instance.StageEnterCostTypeField(), password)).name,
-        "StageEnterCostId": convert_int(excel_instance.StageEnterCostIdField(), password),
+        "StageEnterCostId": convert_long(excel_instance.StageEnterCostIdField(), password),
         "StageEnterCostAmount": convert_int(excel_instance.StageEnterCostAmountField(), password),
-        "TacticRewardExp": convert_int(excel_instance.TacticRewardExpField(), password),
-        "StageRewardIdEgo": convert_int(excel_instance.StageRewardIdEgoField(), password),
-        "StageRewardIdConscious": convert_int(excel_instance.StageRewardIdConsciousField(), password),
-        "StageRewardIdUnconscious": convert_int(excel_instance.StageRewardIdUnconsciousField(), password),
-        "StageRewardLocalizePrefabId01": convert_uint(excel_instance.StageRewardLocalizePrefabId01Field(), password),
-        "StageRewardLocalizePrefabId02": convert_uint(excel_instance.StageRewardLocalizePrefabId02Field(), password),
-        "StageRewardLocalizePrefabId03": convert_uint(excel_instance.StageRewardLocalizePrefabId03Field(), password),
+        "TacticRewardExp": convert_long(excel_instance.TacticRewardExpField(), password),
+        "StageRewardId": convert_long(excel_instance.StageRewardIdField(), password),
         "EchelonCount": convert_int(excel_instance.EchelonCountField(), password),
-        "ApcSlotDefineId": convert_int(excel_instance.ApcSlotDefineIdField(), password),
-        "FavorCollectionScoreBonusId": convert_int(excel_instance.FavorCollectionScoreBonusIdField(), password),
+        "ApcSlotDefineId": convert_long(excel_instance.ApcSlotDefineIdField(), password),
+        "FavorCollectionScoreBonusId": convert_long(excel_instance.FavorCollectionScoreBonusIdField(), password),
         "EchelonExtensionType": EchelonExtensionType(convert_int(excel_instance.EchelonExtensionTypeField(), password)).name,
         "AssistSlot": convert_int(excel_instance.AssistSlotField(), password),
+        "DungeonBgImagePath": convert_string(excel_instance.DungeonBgImagePathField(), password),
         "StageHint": convert_uint(excel_instance.StageHintField(), password),
         "WaveInfoTipIconPath": [convert_string(excel_instance.WaveInfoTipIconPathField(j), password) for j in range(excel_instance.WaveInfoTipIconPathFieldLength())],
         "WaveInfoTipLocalizeEtcId": [convert_uint(excel_instance.WaveInfoTipLocalizeEtcIdField(j), password) for j in range(excel_instance.WaveInfoTipLocalizeEtcIdFieldLength())],
@@ -13943,40 +13986,40 @@ def dump_ExcelDB_TacticalRelayStageExcel(excel_instance, password: bytes = b"") 
 
 def dump_ExcelDB_TacticalRelayStageRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "RewardTag": convert_float(excel_instance.RewardTagField(), password),
         "ClearWave": convert_int(excel_instance.ClearWaveField(), password),
         "RewardProb": convert_int(excel_instance.RewardProbField(), password),
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardId": convert_int(excel_instance.RewardIdField(), password),
+        "RewardId": convert_long(excel_instance.RewardIdField(), password),
         "RewardAmount": convert_int(excel_instance.RewardAmountField(), password),
         "IsDisplayed": bool(excel_instance.IsDisplayedField()),
     }
 
 def dump_ExcelDB_TacticalSupportSystemExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "SummonedTime": convert_int(excel_instance.SummonedTimeField(), password),
-        "DefaultPersonalityId": convert_int(excel_instance.DefaultPersonalityIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "SummonedTime": convert_long(excel_instance.SummonedTimeField(), password),
+        "DefaultPersonalityId": convert_long(excel_instance.DefaultPersonalityIdField(), password),
         "CanTargeting": bool(excel_instance.CanTargetingField()),
         "CanCover": bool(excel_instance.CanCoverField()),
         "ObstacleUniqueName": convert_string(excel_instance.ObstacleUniqueNameField(), password),
-        "ObstacleCoverRange": convert_int(excel_instance.ObstacleCoverRangeField(), password),
+        "ObstacleCoverRange": convert_long(excel_instance.ObstacleCoverRangeField(), password),
         "SummonSkilllGroupId": convert_string(excel_instance.SummonSkilllGroupIdField(), password),
-        "CrashObstacleOBBWidth": convert_int(excel_instance.CrashObstacleOBBWidthField(), password),
-        "CrashObstacleOBBHeight": convert_int(excel_instance.CrashObstacleOBBHeightField(), password),
+        "CrashObstacleOBBWidth": convert_long(excel_instance.CrashObstacleOBBWidthField(), password),
+        "CrashObstacleOBBHeight": convert_long(excel_instance.CrashObstacleOBBHeightField(), password),
         "IsTSSBlockedNodeCheck": bool(excel_instance.IsTSSBlockedNodeCheckField()),
         "NumberOfUses": convert_int(excel_instance.NumberOfUsesField(), password),
         "InventoryOffsetX": convert_float(excel_instance.InventoryOffsetXField(), password),
         "InventoryOffsetY": convert_float(excel_instance.InventoryOffsetYField(), password),
         "InventoryOffsetZ": convert_float(excel_instance.InventoryOffsetZField(), password),
-        "InteractionChar": convert_int(excel_instance.InteractionCharField(), password),
-        "CharacterInteractionStartDelay": convert_int(excel_instance.CharacterInteractionStartDelayField(), password),
+        "InteractionChar": convert_long(excel_instance.InteractionCharField(), password),
+        "CharacterInteractionStartDelay": convert_long(excel_instance.CharacterInteractionStartDelayField(), password),
         "GetOnStartEffectPath": convert_string(excel_instance.GetOnStartEffectPathField(), password),
         "GetOnEndEffectPath": convert_string(excel_instance.GetOnEndEffectPathField(), password),
-        "SummonerCharacterId": convert_int(excel_instance.SummonerCharacterIdField(), password),
+        "SummonerCharacterId": convert_long(excel_instance.SummonerCharacterIdField(), password),
         "InteractionFrame": convert_int(excel_instance.InteractionFrameField(), password),
-        "TSAInteractionAddDuration": convert_int(excel_instance.TSAInteractionAddDurationField(), password),
+        "TSAInteractionAddDuration": convert_long(excel_instance.TSAInteractionAddDurationField(), password),
         "InteractionStudentExSkillGroupId": convert_string(excel_instance.InteractionStudentExSkillGroupIdField(), password),
         "InteractionSkillCardTexture": convert_string(excel_instance.InteractionSkillCardTextureField(), password),
         "InteractionSkillSpine": convert_string(excel_instance.InteractionSkillSpineField(), password),
@@ -13988,11 +14031,11 @@ def dump_ExcelDB_TerrainAdaptationFactorExcel(excel_instance, password: bytes = 
     return {
         "TerrainAdaptation": StageTopography(convert_int(excel_instance.TerrainAdaptationField(), password)).name,
         "TerrainAdaptationStat": TerrainAdaptationStat(convert_int(excel_instance.TerrainAdaptationStatField(), password)).name,
-        "ShotFactor": convert_int(excel_instance.ShotFactorField(), password),
-        "BlockFactor": convert_int(excel_instance.BlockFactorField(), password),
-        "AccuracyFactor": convert_int(excel_instance.AccuracyFactorField(), password),
-        "DodgeFactor": convert_int(excel_instance.DodgeFactorField(), password),
-        "AttackPowerFactor": convert_int(excel_instance.AttackPowerFactorField(), password),
+        "ShotFactor": convert_long(excel_instance.ShotFactorField(), password),
+        "BlockFactor": convert_long(excel_instance.BlockFactorField(), password),
+        "AccuracyFactor": convert_long(excel_instance.AccuracyFactorField(), password),
+        "DodgeFactor": convert_long(excel_instance.DodgeFactorField(), password),
+        "AttackPowerFactor": convert_long(excel_instance.AttackPowerFactorField(), password),
         "TerrainFactorDescription01": convert_string(excel_instance.TerrainFactorDescription01Field(), password),
         "TerrainFactorDescription02": convert_string(excel_instance.TerrainFactorDescription02Field(), password),
         "TerrainFactorDescription03": convert_string(excel_instance.TerrainFactorDescription03Field(), password),
@@ -14000,25 +14043,25 @@ def dump_ExcelDB_TerrainAdaptationFactorExcel(excel_instance, password: bytes = 
 
 def dump_ExcelDB_TimeAttackDungeonExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "TimeAttackDungeonType": TimeAttackDungeonType(convert_int(excel_instance.TimeAttackDungeonTypeField(), password)).name,
         "LocalizeEtcKey": convert_uint(excel_instance.LocalizeEtcKeyField(), password),
         "IconPath": convert_string(excel_instance.IconPathField(), password),
-        "InformationGroupID": convert_int(excel_instance.InformationGroupIDField(), password),
+        "InformationGroupID": convert_long(excel_instance.InformationGroupIDField(), password),
     }
 
 def dump_ExcelDB_TimeAttackDungeonGeasExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "TimeAttackDungeonType": TimeAttackDungeonType(convert_int(excel_instance.TimeAttackDungeonTypeField(), password)).name,
         "LocalizeEtcKey": convert_uint(excel_instance.LocalizeEtcKeyField(), password),
-        "BattleDuration": convert_int(excel_instance.BattleDurationField(), password),
-        "ClearDefaultPoint": convert_int(excel_instance.ClearDefaultPointField(), password),
-        "ClearTimeWeightPoint": convert_int(excel_instance.ClearTimeWeightPointField(), password),
-        "TimeWeightConst": convert_int(excel_instance.TimeWeightConstField(), password),
+        "BattleDuration": convert_long(excel_instance.BattleDurationField(), password),
+        "ClearDefaultPoint": convert_long(excel_instance.ClearDefaultPointField(), password),
+        "ClearTimeWeightPoint": convert_long(excel_instance.ClearTimeWeightPointField(), password),
+        "TimeWeightConst": convert_long(excel_instance.TimeWeightConstField(), password),
         "Difficulty": convert_int(excel_instance.DifficultyField(), password),
         "RecommandLevel": convert_int(excel_instance.RecommandLevelField(), password),
-        "GroundId": convert_int(excel_instance.GroundIdField(), password),
+        "GroundId": convert_long(excel_instance.GroundIdField(), password),
         "AllyPassiveSkillId": [convert_string(excel_instance.AllyPassiveSkillIdField(j), password) for j in range(excel_instance.AllyPassiveSkillIdFieldLength())],
         "AllyPassiveSkillLevel": [convert_int(excel_instance.AllyPassiveSkillLevelField(j), password) for j in range(excel_instance.AllyPassiveSkillLevelFieldLength())],
         "EnemyPassiveSkillId": [convert_string(excel_instance.EnemyPassiveSkillIdField(j), password) for j in range(excel_instance.EnemyPassiveSkillIdFieldLength())],
@@ -14029,27 +14072,27 @@ def dump_ExcelDB_TimeAttackDungeonGeasExcel(excel_instance, password: bytes = b"
 
 def dump_ExcelDB_TimeAttackDungeonRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "RewardMaxPoint": convert_int(excel_instance.RewardMaxPointField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "RewardMaxPoint": convert_long(excel_instance.RewardMaxPointField(), password),
         "RewardType": [TimeAttackDungeonRewardType(convert_int(excel_instance.RewardTypeField(j), password)).name for j in range(excel_instance.RewardTypeFieldLength())],
-        "RewardMinPoint": [convert_int(excel_instance.RewardMinPointField(j), password) for j in range(excel_instance.RewardMinPointFieldLength())],
+        "RewardMinPoint": [convert_long(excel_instance.RewardMinPointField(j), password) for j in range(excel_instance.RewardMinPointFieldLength())],
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
-        "RewardParcelDefaultAmount": [convert_int(excel_instance.RewardParcelDefaultAmountField(j), password) for j in range(excel_instance.RewardParcelDefaultAmountFieldLength())],
-        "RewardParcelMaxAmount": [convert_int(excel_instance.RewardParcelMaxAmountField(j), password) for j in range(excel_instance.RewardParcelMaxAmountFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardParcelDefaultAmount": [convert_long(excel_instance.RewardParcelDefaultAmountField(j), password) for j in range(excel_instance.RewardParcelDefaultAmountFieldLength())],
+        "RewardParcelMaxAmount": [convert_long(excel_instance.RewardParcelMaxAmountField(j), password) for j in range(excel_instance.RewardParcelMaxAmountFieldLength())],
     }
 
 def dump_ExcelDB_TimeAttackDungeonSeasonManageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "StartDate": convert_string(excel_instance.StartDateField(), password),
         "EndNoteLabelStartDate": convert_string(excel_instance.EndNoteLabelStartDateField(), password),
         "EndDate": convert_string(excel_instance.EndDateField(), password),
-        "UISlot": convert_int(excel_instance.UISlotField(), password),
-        "DungeonId": convert_int(excel_instance.DungeonIdField(), password),
-        "DifficultyGeas": [convert_int(excel_instance.DifficultyGeasField(j), password) for j in range(excel_instance.DifficultyGeasFieldLength())],
-        "TimeAttackDungeonRewardId": convert_int(excel_instance.TimeAttackDungeonRewardIdField(), password),
-        "RoomLifeTimeInSeconds": convert_int(excel_instance.RoomLifeTimeInSecondsField(), password),
+        "UISlot": convert_long(excel_instance.UISlotField(), password),
+        "DungeonId": convert_long(excel_instance.DungeonIdField(), password),
+        "DifficultyGeas": [convert_long(excel_instance.DifficultyGeasField(j), password) for j in range(excel_instance.DifficultyGeasFieldLength())],
+        "TimeAttackDungeonRewardId": convert_long(excel_instance.TimeAttackDungeonRewardIdField(), password),
+        "RoomLifeTimeInSeconds": convert_long(excel_instance.RoomLifeTimeInSecondsField(), password),
     }
 
 def dump_ExcelDB_ToastExcel(excel_instance, password: bytes = b"") -> dict:
@@ -14058,19 +14101,19 @@ def dump_ExcelDB_ToastExcel(excel_instance, password: bytes = b"") -> dict:
         "ToastType": ToastType(convert_int(excel_instance.ToastTypeField(), password)).name,
         "MissionId": convert_uint(excel_instance.MissionIdField(), password),
         "TextId": convert_uint(excel_instance.TextIdField(), password),
-        "LifeTime": convert_int(excel_instance.LifeTimeField(), password),
+        "LifeTime": convert_long(excel_instance.LifeTimeField(), password),
     }
 
 def dump_ExcelDB_TrophyCollectionExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "LocalizeCodeId": convert_uint(excel_instance.LocalizeCodeIdField(), password),
-        "FurnitureId": [convert_int(excel_instance.FurnitureIdField(j), password) for j in range(excel_instance.FurnitureIdFieldLength())],
+        "FurnitureId": [convert_long(excel_instance.FurnitureIdField(j), password) for j in range(excel_instance.FurnitureIdFieldLength())],
     }
 
 def dump_ExcelDB_TutorialCharacterDialogExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "TalkId": convert_int(excel_instance.TalkIdField(), password),
+        "TalkId": convert_long(excel_instance.TalkIdField(), password),
         "AnimationName": convert_string(excel_instance.AnimationNameField(), password),
         "LocalizeKR": convert_string(excel_instance.LocalizeKRField(), password),
         "LocalizeJP": convert_string(excel_instance.LocalizeJPField(), password),
@@ -14079,18 +14122,18 @@ def dump_ExcelDB_TutorialCharacterDialogExcel(excel_instance, password: bytes = 
 
 def dump_ExcelDB_TutorialExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "ID": convert_int(excel_instance.IDField(), password),
+        "ID": convert_long(excel_instance.IDField(), password),
         "CompletionReportEventName": convert_string(excel_instance.CompletionReportEventNameField(), password),
         "CompulsoryTutorial": bool(excel_instance.CompulsoryTutorialField()),
         "DescriptionTutorial": bool(excel_instance.DescriptionTutorialField()),
-        "TutorialStageId": convert_int(excel_instance.TutorialStageIdField(), password),
+        "TutorialStageId": convert_long(excel_instance.TutorialStageIdField(), password),
         "UIName": [convert_string(excel_instance.UINameField(j), password) for j in range(excel_instance.UINameFieldLength())],
         "TutorialParentName": [convert_string(excel_instance.TutorialParentNameField(j), password) for j in range(excel_instance.TutorialParentNameFieldLength())],
     }
 
 def dump_ExcelDB_TutorialFailureImageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Contents": TutorialFailureContentType(convert_int(excel_instance.ContentsField(), password)).name,
         "Type": convert_string(excel_instance.TypeField(), password),
         "ImagePathKr": convert_string(excel_instance.ImagePathKrField(), password),
@@ -14100,7 +14143,7 @@ def dump_ExcelDB_TutorialFailureImageExcel(excel_instance, password: bytes = b""
 
 def dump_ExcelDB_UnderCoverStageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "StageNameFile": convert_string(excel_instance.StageNameFileField(), password),
         "StageTryCount": convert_int(excel_instance.StageTryCountField(), password),
         "ApplySkip": bool(excel_instance.ApplySkipField()),
@@ -14112,7 +14155,7 @@ def dump_ExcelDB_UnderCoverStageExcel(excel_instance, password: bytes = b"") -> 
 
 def dump_ExcelDB_VideoExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Nation": [Nation(convert_int(excel_instance.NationField(j), password)).name for j in range(excel_instance.NationFieldLength())],
         "VideoPath": [convert_string(excel_instance.VideoPathField(j), password) for j in range(excel_instance.VideoPathFieldLength())],
         "SoundPath": [convert_string(excel_instance.SoundPathField(j), password) for j in range(excel_instance.SoundPathFieldLength())],
@@ -14122,13 +14165,13 @@ def dump_ExcelDB_VideoExcel(excel_instance, password: bytes = b"") -> dict:
 def dump_ExcelDB_VoiceCommonExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "VoiceEvent": VoiceEvent(convert_int(excel_instance.VoiceEventField(), password)).name,
-        "Rate": convert_int(excel_instance.RateField(), password),
+        "Rate": convert_long(excel_instance.RateField(), password),
         "VoiceHash": [convert_uint(excel_instance.VoiceHashField(j), password) for j in range(excel_instance.VoiceHashFieldLength())],
     }
 
 def dump_ExcelDB_VoiceExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "Id": convert_uint(excel_instance.IdField(), password),
         "Nation": [Nation(convert_int(excel_instance.NationField(j), password)).name for j in range(excel_instance.NationFieldLength())],
         "Path": [convert_string(excel_instance.PathField(j), password) for j in range(excel_instance.PathFieldLength())],
@@ -14146,9 +14189,9 @@ def dump_ExcelDB_VoiceLogicEffectExcel(excel_instance, password: bytes = b"") ->
 
 def dump_ExcelDB_VoiceMailContentExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "VoiceMailContentId": convert_int(excel_instance.VoiceMailContentIdField(), password),
-        "VoiceMailId": convert_int(excel_instance.VoiceMailIdField(), password),
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "VoiceMailContentId": convert_long(excel_instance.VoiceMailContentIdField(), password),
+        "VoiceMailId": convert_long(excel_instance.VoiceMailIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "LocalizeKR": convert_string(excel_instance.LocalizeKRField(), password),
         "LocalizeJP": convert_string(excel_instance.LocalizeJPField(), password),
         "VoiceId": convert_string(excel_instance.VoiceIdField(), password),
@@ -14156,34 +14199,34 @@ def dump_ExcelDB_VoiceMailContentExcel(excel_instance, password: bytes = b"") ->
 
 def dump_ExcelDB_VoiceMailContentRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "VoiceMailRewardId": convert_int(excel_instance.VoiceMailRewardIdField(), password),
+        "VoiceMailRewardId": convert_long(excel_instance.VoiceMailRewardIdField(), password),
         "RewardParcelType": [ParcelType(convert_int(excel_instance.RewardParcelTypeField(j), password)).name for j in range(excel_instance.RewardParcelTypeFieldLength())],
-        "RewardParcelId": [convert_int(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
-        "RewardParcelAmount": [convert_int(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
+        "RewardParcelId": [convert_long(excel_instance.RewardParcelIdField(j), password) for j in range(excel_instance.RewardParcelIdFieldLength())],
+        "RewardParcelAmount": [convert_long(excel_instance.RewardParcelAmountField(j), password) for j in range(excel_instance.RewardParcelAmountFieldLength())],
     }
 
 def dump_ExcelDB_VoiceMailExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "VoiceMailId": convert_int(excel_instance.VoiceMailIdField(), password),
-        "CharacterId": convert_int(excel_instance.CharacterIdField(), password),
+        "VoiceMailId": convert_long(excel_instance.VoiceMailIdField(), password),
+        "CharacterId": convert_long(excel_instance.CharacterIdField(), password),
         "VoiceMailType": VoiceMailType(convert_int(excel_instance.VoiceMailTypeField(), password)).name,
-        "UnlockFavorLevel": convert_int(excel_instance.UnlockFavorLevelField(), password),
-        "PreConditionVoiceMailId": [convert_int(excel_instance.PreConditionVoiceMailIdField(j), password) for j in range(excel_instance.PreConditionVoiceMailIdFieldLength())],
-        "VoiceMailRewardId": convert_int(excel_instance.VoiceMailRewardIdField(), password),
-        "GroupDuration": convert_int(excel_instance.GroupDurationField(), password),
+        "UnlockFavorLevel": convert_long(excel_instance.UnlockFavorLevelField(), password),
+        "PreConditionVoiceMailId": [convert_long(excel_instance.PreConditionVoiceMailIdField(j), password) for j in range(excel_instance.PreConditionVoiceMailIdFieldLength())],
+        "VoiceMailRewardId": convert_long(excel_instance.VoiceMailRewardIdField(), password),
+        "GroupDuration": convert_long(excel_instance.GroupDurationField(), password),
         "GroupVolumes": [convert_int(excel_instance.GroupVolumesField(j), password) for j in range(excel_instance.GroupVolumesFieldLength())],
     }
 
 def dump_ExcelDB_VoiceRoomExceptionExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "CostumeUniqueId": convert_int(excel_instance.CostumeUniqueIdField(), password),
+        "CostumeUniqueId": convert_long(excel_instance.CostumeUniqueIdField(), password),
         "LinkedCharacterVoicePrintType": CVPrintType(convert_int(excel_instance.LinkedCharacterVoicePrintTypeField(), password)).name,
-        "LinkedCostumeUniqueId": convert_int(excel_instance.LinkedCostumeUniqueIdField(), password),
+        "LinkedCostumeUniqueId": convert_long(excel_instance.LinkedCostumeUniqueIdField(), password),
     }
 
 def dump_ExcelDB_VoiceSpineExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "Id": convert_uint(excel_instance.IdField(), password),
         "Nation": [Nation(convert_int(excel_instance.NationField(j), password)).name for j in range(excel_instance.NationFieldLength())],
         "Path": [convert_string(excel_instance.PathField(j), password) for j in range(excel_instance.PathFieldLength())],
@@ -14192,7 +14235,7 @@ def dump_ExcelDB_VoiceSpineExcel(excel_instance, password: bytes = b"") -> dict:
 
 def dump_ExcelDB_VoiceTimelineExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "UniqueId": convert_int(excel_instance.UniqueIdField(), password),
+        "UniqueId": convert_long(excel_instance.UniqueIdField(), password),
         "Id": convert_uint(excel_instance.IdField(), password),
         "Nation": [Nation(convert_int(excel_instance.NationField(j), password)).name for j in range(excel_instance.NationFieldLength())],
         "Path": [convert_string(excel_instance.PathField(j), password) for j in range(excel_instance.PathFieldLength())],
@@ -14201,24 +14244,24 @@ def dump_ExcelDB_VoiceTimelineExcel(excel_instance, password: bytes = b"") -> di
 
 def dump_ExcelDB_WeekDungeonExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "StageId": convert_int(excel_instance.StageIdField(), password),
+        "StageId": convert_long(excel_instance.StageIdField(), password),
         "WeekDungeonType": convert_float(excel_instance.WeekDungeonTypeField(), password),
         "Difficulty": convert_int(excel_instance.DifficultyField(), password),
-        "BattleDuration": convert_int(excel_instance.BattleDurationField(), password),
-        "PrevStageId": convert_int(excel_instance.PrevStageIdField(), password),
+        "BattleDuration": convert_long(excel_instance.BattleDurationField(), password),
+        "PrevStageId": convert_long(excel_instance.PrevStageIdField(), password),
         "StageEnterCostType": [ParcelType(convert_int(excel_instance.StageEnterCostTypeField(j), password)).name for j in range(excel_instance.StageEnterCostTypeFieldLength())],
-        "StageEnterCostId": [convert_int(excel_instance.StageEnterCostIdField(j), password) for j in range(excel_instance.StageEnterCostIdFieldLength())],
+        "StageEnterCostId": [convert_long(excel_instance.StageEnterCostIdField(j), password) for j in range(excel_instance.StageEnterCostIdFieldLength())],
         "StageEnterCostAmount": [convert_int(excel_instance.StageEnterCostAmountField(j), password) for j in range(excel_instance.StageEnterCostAmountFieldLength())],
         "GroundId": convert_int(excel_instance.GroundIdField(), password),
         "StarGoal": [StarGoalType(convert_int(excel_instance.StarGoalField(j), password)).name for j in range(excel_instance.StarGoalFieldLength())],
         "StarGoalAmount": [convert_int(excel_instance.StarGoalAmountField(j), password) for j in range(excel_instance.StarGoalAmountFieldLength())],
         "StageTopography": StageTopography(convert_int(excel_instance.StageTopographyField(), password)).name,
-        "RecommandLevel": convert_int(excel_instance.RecommandLevelField(), password),
-        "StageRewardId": convert_int(excel_instance.StageRewardIdField(), password),
-        "PlayTimeLimitInSeconds": convert_int(excel_instance.PlayTimeLimitInSecondsField(), password),
-        "BattleRewardExp": convert_int(excel_instance.BattleRewardExpField(), password),
-        "BattleRewardPlayerExp": convert_int(excel_instance.BattleRewardPlayerExpField(), password),
-        "GroupBuffID": [convert_int(excel_instance.GroupBuffIDField(j), password) for j in range(excel_instance.GroupBuffIDFieldLength())],
+        "RecommandLevel": convert_long(excel_instance.RecommandLevelField(), password),
+        "StageRewardId": convert_long(excel_instance.StageRewardIdField(), password),
+        "PlayTimeLimitInSeconds": convert_long(excel_instance.PlayTimeLimitInSecondsField(), password),
+        "BattleRewardExp": convert_long(excel_instance.BattleRewardExpField(), password),
+        "BattleRewardPlayerExp": convert_long(excel_instance.BattleRewardPlayerExpField(), password),
+        "GroupBuffID": [convert_long(excel_instance.GroupBuffIDField(j), password) for j in range(excel_instance.GroupBuffIDFieldLength())],
         "EchelonExtensionType": EchelonExtensionType(convert_int(excel_instance.EchelonExtensionTypeField(), password)).name,
         "EchelonRecommendPresetId": convert_int(excel_instance.EchelonRecommendPresetIdField(), password),
         "HideChaserPortraitSpawnTemplateId": [convert_string(excel_instance.HideChaserPortraitSpawnTemplateIdField(j), password) for j in range(excel_instance.HideChaserPortraitSpawnTemplateIdFieldLength())],
@@ -14226,7 +14269,7 @@ def dump_ExcelDB_WeekDungeonExcel(excel_instance, password: bytes = b"") -> dict
 
 def dump_ExcelDB_WeekDungeonGroupBuffExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "WeekDungeonBuffId": convert_int(excel_instance.WeekDungeonBuffIdField(), password),
+        "WeekDungeonBuffId": convert_long(excel_instance.WeekDungeonBuffIdField(), password),
         "School": School(convert_int(excel_instance.SchoolField(), password)).name,
         "RecommandLocalizeEtcId": convert_uint(excel_instance.RecommandLocalizeEtcIdField(), password),
         "FormationLocalizeEtcId": convert_uint(excel_instance.FormationLocalizeEtcIdField(), password),
@@ -14241,62 +14284,62 @@ def dump_ExcelDB_WeekDungeonOpenScheduleExcel(excel_instance, password: bytes = 
 
 def dump_ExcelDB_WeekDungeonRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "DungeonType": convert_float(excel_instance.DungeonTypeField(), password),
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardParcelId": convert_int(excel_instance.RewardParcelIdField(), password),
-        "RewardParcelAmount": convert_int(excel_instance.RewardParcelAmountField(), password),
-        "RewardParcelProbability": convert_int(excel_instance.RewardParcelProbabilityField(), password),
+        "RewardParcelId": convert_long(excel_instance.RewardParcelIdField(), password),
+        "RewardParcelAmount": convert_long(excel_instance.RewardParcelAmountField(), password),
+        "RewardParcelProbability": convert_long(excel_instance.RewardParcelProbabilityField(), password),
         "IsDisplayed": bool(excel_instance.IsDisplayedField()),
         "DropItemModelPrefabPath": convert_string(excel_instance.DropItemModelPrefabPathField(), password),
     }
 
 def dump_ExcelDB_WelcomeCampaignAttendanceRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "SeasonId": convert_int(excel_instance.SeasonIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "SeasonId": convert_long(excel_instance.SeasonIdField(), password),
         "CountCheckType": WelcomeCampaignAttendanceType(convert_int(excel_instance.CountCheckTypeField(), password)).name,
-        "Day": convert_int(excel_instance.DayField(), password),
+        "Day": convert_long(excel_instance.DayField(), password),
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardId": convert_int(excel_instance.RewardIdField(), password),
-        "RewardAmount": convert_int(excel_instance.RewardAmountField(), password),
+        "RewardId": convert_long(excel_instance.RewardIdField(), password),
+        "RewardAmount": convert_long(excel_instance.RewardAmountField(), password),
     }
 
 def dump_ExcelDB_WelcomeCampaignEnterRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "RewardParcelType": ParcelType(convert_int(excel_instance.RewardParcelTypeField(), password)).name,
-        "RewardParcelUniqueID": convert_int(excel_instance.RewardParcelUniqueIDField(), password),
-        "RewardAmount": convert_int(excel_instance.RewardAmountField(), password),
+        "RewardParcelUniqueID": convert_long(excel_instance.RewardParcelUniqueIDField(), password),
+        "RewardAmount": convert_long(excel_instance.RewardAmountField(), password),
     }
 
 def dump_ExcelDB_WelcomeCampaignMissionExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "SeasonId": convert_int(excel_instance.SeasonIdField(), password),
-        "Id": convert_int(excel_instance.IdField(), password),
+        "SeasonId": convert_long(excel_instance.SeasonIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "Category": MissionCategory(convert_int(excel_instance.CategoryField(), password)).name,
         "IsLegacy": bool(excel_instance.IsLegacyField()),
         "Day": convert_int(excel_instance.DayField(), password),
-        "PreMissionId": [convert_int(excel_instance.PreMissionIdField(j), password) for j in range(excel_instance.PreMissionIdFieldLength())],
+        "PreMissionId": [convert_long(excel_instance.PreMissionIdField(j), password) for j in range(excel_instance.PreMissionIdFieldLength())],
         "Description": convert_uint(excel_instance.DescriptionField(), password),
         "ToastDisplayType": MissionToastDisplayConditionType(convert_int(excel_instance.ToastDisplayTypeField(), password)).name,
         "ToastImagePath": convert_string(excel_instance.ToastImagePathField(), password),
         "ShortcutUI": [convert_string(excel_instance.ShortcutUIField(j), password) for j in range(excel_instance.ShortcutUIFieldLength())],
         "CompleteConditionDayBlock": bool(excel_instance.CompleteConditionDayBlockField()),
         "CompleteConditionType": MissionCompleteConditionType(convert_int(excel_instance.CompleteConditionTypeField(), password)).name,
-        "CompleteConditionCount": convert_int(excel_instance.CompleteConditionCountField(), password),
-        "CompleteConditionParameter": [convert_int(excel_instance.CompleteConditionParameterField(j), password) for j in range(excel_instance.CompleteConditionParameterFieldLength())],
+        "CompleteConditionCount": convert_long(excel_instance.CompleteConditionCountField(), password),
+        "CompleteConditionParameter": [convert_long(excel_instance.CompleteConditionParameterField(j), password) for j in range(excel_instance.CompleteConditionParameterFieldLength())],
         "CompleteConditionParameterTag": [Tag(convert_int(excel_instance.CompleteConditionParameterTagField(j), password)).name for j in range(excel_instance.CompleteConditionParameterTagFieldLength())],
         "CompleteConditionParameterUIPrefabType": MissionCompleteUIPrefabType(convert_int(excel_instance.CompleteConditionParameterUIPrefabTypeField(), password)).name,
         "MissionRewardParcelType": [ParcelType(convert_int(excel_instance.MissionRewardParcelTypeField(j), password)).name for j in range(excel_instance.MissionRewardParcelTypeFieldLength())],
-        "MissionRewardParcelId": [convert_int(excel_instance.MissionRewardParcelIdField(j), password) for j in range(excel_instance.MissionRewardParcelIdFieldLength())],
+        "MissionRewardParcelId": [convert_long(excel_instance.MissionRewardParcelIdField(j), password) for j in range(excel_instance.MissionRewardParcelIdFieldLength())],
         "MissionRewardAmount": [convert_int(excel_instance.MissionRewardAmountField(j), password) for j in range(excel_instance.MissionRewardAmountFieldLength())],
     }
 
 def dump_ExcelDB_WelcomeCampaignRewardIncreaseExcel(excel_instance, password: bytes = b"") -> dict:
     return {
         "Id": convert_int(excel_instance.IdField(), password),
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "LocalizeCodeId": convert_uint(excel_instance.LocalizeCodeIdField(), password),
         "IconPath": convert_string(excel_instance.IconPathField(), password),
         "EventTargetType": EventTargetType(convert_int(excel_instance.EventTargetTypeField(), password)).name,
@@ -14306,75 +14349,75 @@ def dump_ExcelDB_WelcomeCampaignRewardIncreaseExcel(excel_instance, password: by
 
 def dump_ExcelDB_WelcomeCampaignSeasonExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "TitleLocalizeCode": convert_uint(excel_instance.TitleLocalizeCodeField(), password),
         "TargetGroup": TargetGroup(convert_int(excel_instance.TargetGroupField(), password)).name,
         "ActiveOrder": convert_int(excel_instance.ActiveOrderField(), password),
         "StartDate": convert_string(excel_instance.StartDateField(), password),
         "EndDate": convert_string(excel_instance.EndDateField(), password),
-        "ExpiryDate": convert_int(excel_instance.ExpiryDateField(), password),
+        "ExpiryDate": convert_long(excel_instance.ExpiryDateField(), password),
         "EnterIconImage": convert_string(excel_instance.EnterIconImageField(), password),
         "BackgroundImage": convert_string(excel_instance.BackgroundImageField(), password),
         "TitleImage": convert_string(excel_instance.TitleImageField(), password),
-        "EnterRewardGroupId": convert_int(excel_instance.EnterRewardGroupIdField(), password),
-        "RewardIncreaseId": convert_int(excel_instance.RewardIncreaseIdField(), password),
-        "MaximumLoginCount": convert_int(excel_instance.MaximumLoginCountField(), password),
-        "AttendanceBookSize": convert_int(excel_instance.AttendanceBookSizeField(), password),
+        "EnterRewardGroupId": convert_long(excel_instance.EnterRewardGroupIdField(), password),
+        "RewardIncreaseId": convert_long(excel_instance.RewardIncreaseIdField(), password),
+        "MaximumLoginCount": convert_long(excel_instance.MaximumLoginCountField(), password),
+        "AttendanceBookSize": convert_long(excel_instance.AttendanceBookSizeField(), password),
         "ContinuousAttendance": bool(excel_instance.ContinuousAttendanceField()),
     }
 
 def dump_ExcelDB_WorldRaidBossGroupExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
-        "WorldRaidBossGroupId": convert_int(excel_instance.WorldRaidBossGroupIdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
+        "WorldRaidBossGroupId": convert_long(excel_instance.WorldRaidBossGroupIdField(), password),
         "WorldBossName": convert_string(excel_instance.WorldBossNameField(), password),
         "WorldBossPopupPortrait": convert_string(excel_instance.WorldBossPopupPortraitField(), password),
         "WorldBossPopupBG": convert_string(excel_instance.WorldBossPopupBGField(), password),
         "WorldBossParcelPortrait": convert_string(excel_instance.WorldBossParcelPortraitField(), password),
         "WorldBossListParcel": convert_string(excel_instance.WorldBossListParcelField(), password),
-        "WorldBossHP": convert_int(excel_instance.WorldBossHPField(), password),
+        "WorldBossHP": convert_long(excel_instance.WorldBossHPField(), password),
         "UIHideBeforeSpawn": bool(excel_instance.UIHideBeforeSpawnField()),
         "HideAnotherBossKilled": bool(excel_instance.HideAnotherBossKilledField()),
-        "WorldBossClearRewardGroupId": convert_int(excel_instance.WorldBossClearRewardGroupIdField(), password),
-        "AnotherBossKilled": [convert_int(excel_instance.AnotherBossKilledField(j), password) for j in range(excel_instance.AnotherBossKilledFieldLength())],
-        "EchelonConstraintGroupId": convert_int(excel_instance.EchelonConstraintGroupIdField(), password),
+        "WorldBossClearRewardGroupId": convert_long(excel_instance.WorldBossClearRewardGroupIdField(), password),
+        "AnotherBossKilled": [convert_long(excel_instance.AnotherBossKilledField(j), password) for j in range(excel_instance.AnotherBossKilledFieldLength())],
+        "EchelonConstraintGroupId": convert_long(excel_instance.EchelonConstraintGroupIdField(), password),
         "ExclusiveOperatorBossSpawn": convert_string(excel_instance.ExclusiveOperatorBossSpawnField(), password),
         "ExclusiveOperatorBossKill": convert_string(excel_instance.ExclusiveOperatorBossKillField(), password),
         "ExclusiveOperatorScenarioBattle": convert_string(excel_instance.ExclusiveOperatorScenarioBattleField(), password),
         "ExclusiveOperatorBossDamaged": convert_string(excel_instance.ExclusiveOperatorBossDamagedField(), password),
-        "BossGroupOpenCondition": convert_int(excel_instance.BossGroupOpenConditionField(), password),
+        "BossGroupOpenCondition": convert_long(excel_instance.BossGroupOpenConditionField(), password),
     }
 
 def dump_ExcelDB_WorldRaidConditionExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "LockUI": [convert_string(excel_instance.LockUIField(j), password) for j in range(excel_instance.LockUIFieldLength())],
         "HideWhenLocked": bool(excel_instance.HideWhenLockedField()),
-        "AccountLevel": convert_int(excel_instance.AccountLevelField(), password),
-        "ScenarioModeId": [convert_int(excel_instance.ScenarioModeIdField(j), password) for j in range(excel_instance.ScenarioModeIdFieldLength())],
-        "CampaignStageID": [convert_int(excel_instance.CampaignStageIDField(j), password) for j in range(excel_instance.CampaignStageIDFieldLength())],
+        "AccountLevel": convert_long(excel_instance.AccountLevelField(), password),
+        "ScenarioModeId": [convert_long(excel_instance.ScenarioModeIdField(j), password) for j in range(excel_instance.ScenarioModeIdFieldLength())],
+        "CampaignStageID": [convert_long(excel_instance.CampaignStageIDField(j), password) for j in range(excel_instance.CampaignStageIDFieldLength())],
         "MultipleConditionCheckType": MultipleConditionCheckType(convert_int(excel_instance.MultipleConditionCheckTypeField(), password)).name,
         "AfterWhenDate": convert_string(excel_instance.AfterWhenDateField(), password),
-        "WorldRaidBossKill": [convert_int(excel_instance.WorldRaidBossKillField(j), password) for j in range(excel_instance.WorldRaidBossKillFieldLength())],
+        "WorldRaidBossKill": [convert_long(excel_instance.WorldRaidBossKillField(j), password) for j in range(excel_instance.WorldRaidBossKillFieldLength())],
     }
 
 def dump_ExcelDB_WorldRaidFavorBuffExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "WorldRaidFavorRank": convert_int(excel_instance.WorldRaidFavorRankField(), password),
-        "WorldRaidFavorRankBonus": convert_int(excel_instance.WorldRaidFavorRankBonusField(), password),
+        "WorldRaidFavorRank": convert_long(excel_instance.WorldRaidFavorRankField(), password),
+        "WorldRaidFavorRankBonus": convert_long(excel_instance.WorldRaidFavorRankBonusField(), password),
     }
 
 def dump_ExcelDB_WorldRaidSeasonManageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "SeasonId": convert_int(excel_instance.SeasonIdField(), password),
-        "PhaseId": convert_int(excel_instance.PhaseIdField(), password),
+        "SeasonId": convert_long(excel_instance.SeasonIdField(), password),
+        "PhaseId": convert_long(excel_instance.PhaseIdField(), password),
         "EnterTicket": CurrencyTypes(convert_int(excel_instance.EnterTicketField(), password)).name,
         "WorldRaidLobbyScene": convert_string(excel_instance.WorldRaidLobbySceneField(), password),
         "WorldRaidLobbyBanner": convert_string(excel_instance.WorldRaidLobbyBannerField(), password),
         "WorldRaidLobbyBG": convert_string(excel_instance.WorldRaidLobbyBGField(), password),
         "WorldRaidLobbyBannerShow": bool(excel_instance.WorldRaidLobbyBannerShowField()),
-        "SeasonOpenCondition": convert_int(excel_instance.SeasonOpenConditionField(), password),
-        "WorldRaidLobbyEnterScenario": convert_int(excel_instance.WorldRaidLobbyEnterScenarioField(), password),
+        "SeasonOpenCondition": convert_long(excel_instance.SeasonOpenConditionField(), password),
+        "WorldRaidLobbyEnterScenario": convert_long(excel_instance.WorldRaidLobbyEnterScenarioField(), password),
         "CanPlayNotSeasonTime": bool(excel_instance.CanPlayNotSeasonTimeField()),
         "WorldRaidUniqueThemeLobbyUI": bool(excel_instance.WorldRaidUniqueThemeLobbyUIField()),
         "WorldRaidUniqueThemeName": convert_string(excel_instance.WorldRaidUniqueThemeNameField(), password),
@@ -14382,48 +14425,48 @@ def dump_ExcelDB_WorldRaidSeasonManageExcel(excel_instance, password: bytes = b"
         "HideWorldRaidTicketUI": bool(excel_instance.HideWorldRaidTicketUIField()),
         "HideWorldRaidBossCompleteRewardUI": bool(excel_instance.HideWorldRaidBossCompleteRewardUIField()),
         "UseWorldRaidCommonToast": bool(excel_instance.UseWorldRaidCommonToastField()),
-        "OpenRaidBossGroupId": [convert_int(excel_instance.OpenRaidBossGroupIdField(j), password) for j in range(excel_instance.OpenRaidBossGroupIdFieldLength())],
+        "OpenRaidBossGroupId": [convert_long(excel_instance.OpenRaidBossGroupIdField(j), password) for j in range(excel_instance.OpenRaidBossGroupIdFieldLength())],
         "BossSpawnTime": [convert_string(excel_instance.BossSpawnTimeField(j), password) for j in range(excel_instance.BossSpawnTimeFieldLength())],
         "EliminateTime": [convert_string(excel_instance.EliminateTimeField(j), password) for j in range(excel_instance.EliminateTimeFieldLength())],
-        "ScenarioOutputConditionId": [convert_int(excel_instance.ScenarioOutputConditionIdField(j), password) for j in range(excel_instance.ScenarioOutputConditionIdFieldLength())],
-        "ConditionScenarioGroupid": [convert_int(excel_instance.ConditionScenarioGroupidField(j), password) for j in range(excel_instance.ConditionScenarioGroupidFieldLength())],
+        "ScenarioOutputConditionId": [convert_long(excel_instance.ScenarioOutputConditionIdField(j), password) for j in range(excel_instance.ScenarioOutputConditionIdFieldLength())],
+        "ConditionScenarioGroupid": [convert_long(excel_instance.ConditionScenarioGroupidField(j), password) for j in range(excel_instance.ConditionScenarioGroupidFieldLength())],
         "WorldRaidMapEnterOperator": convert_string(excel_instance.WorldRaidMapEnterOperatorField(), password),
         "UseFavorRankBuff": bool(excel_instance.UseFavorRankBuffField()),
     }
 
 def dump_ExcelDB_WorldRaidStageExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "Id": convert_int(excel_instance.IdField(), password),
+        "Id": convert_long(excel_instance.IdField(), password),
         "UseBossIndex": bool(excel_instance.UseBossIndexField()),
         "UseBossAIPhaseSync": bool(excel_instance.UseBossAIPhaseSyncField()),
-        "WorldRaidBossGroupId": convert_int(excel_instance.WorldRaidBossGroupIdField(), password),
+        "WorldRaidBossGroupId": convert_long(excel_instance.WorldRaidBossGroupIdField(), password),
         "PortraitPath": convert_string(excel_instance.PortraitPathField(), password),
         "BGPath": convert_string(excel_instance.BGPathField(), password),
-        "RaidCharacterId": convert_int(excel_instance.RaidCharacterIdField(), password),
-        "BossCharacterId": [convert_int(excel_instance.BossCharacterIdField(j), password) for j in range(excel_instance.BossCharacterIdFieldLength())],
-        "AssistCharacterLimitCount": convert_int(excel_instance.AssistCharacterLimitCountField(), password),
+        "RaidCharacterId": convert_long(excel_instance.RaidCharacterIdField(), password),
+        "BossCharacterId": [convert_long(excel_instance.BossCharacterIdField(j), password) for j in range(excel_instance.BossCharacterIdFieldLength())],
+        "AssistCharacterLimitCount": convert_long(excel_instance.AssistCharacterLimitCountField(), password),
         "WorldRaidDifficulty": WorldRaidDifficulty(convert_int(excel_instance.WorldRaidDifficultyField(), password)).name,
         "DifficultyOpenCondition": bool(excel_instance.DifficultyOpenConditionField()),
-        "RaidEnterAmount": convert_int(excel_instance.RaidEnterAmountField(), password),
-        "ReEnterAmount": convert_int(excel_instance.ReEnterAmountField(), password),
-        "BattleDuration": convert_int(excel_instance.BattleDurationField(), password),
-        "GroundId": convert_int(excel_instance.GroundIdField(), password),
-        "RaidBattleEndRewardGroupId": convert_int(excel_instance.RaidBattleEndRewardGroupIdField(), password),
-        "RaidRewardGroupId": convert_int(excel_instance.RaidRewardGroupIdField(), password),
+        "RaidEnterAmount": convert_long(excel_instance.RaidEnterAmountField(), password),
+        "ReEnterAmount": convert_long(excel_instance.ReEnterAmountField(), password),
+        "BattleDuration": convert_long(excel_instance.BattleDurationField(), password),
+        "GroundId": convert_long(excel_instance.GroundIdField(), password),
+        "RaidBattleEndRewardGroupId": convert_long(excel_instance.RaidBattleEndRewardGroupIdField(), password),
+        "RaidRewardGroupId": convert_long(excel_instance.RaidRewardGroupIdField(), password),
         "BattleReadyTimelinePath": [convert_string(excel_instance.BattleReadyTimelinePathField(j), password) for j in range(excel_instance.BattleReadyTimelinePathFieldLength())],
         "BattleReadyTimelinePhaseStart": [convert_int(excel_instance.BattleReadyTimelinePhaseStartField(j), password) for j in range(excel_instance.BattleReadyTimelinePhaseStartFieldLength())],
         "BattleReadyTimelinePhaseEnd": [convert_int(excel_instance.BattleReadyTimelinePhaseEndField(j), password) for j in range(excel_instance.BattleReadyTimelinePhaseEndFieldLength())],
         "VictoryTimelinePath": convert_string(excel_instance.VictoryTimelinePathField(), password),
         "PhaseChangeTimelinePath": convert_string(excel_instance.PhaseChangeTimelinePathField(), password),
-        "TimeLinePhase": convert_int(excel_instance.TimeLinePhaseField(), password),
-        "EnterScenarioKey": convert_int(excel_instance.EnterScenarioKeyField(), password),
-        "ClearScenarioKey": convert_int(excel_instance.ClearScenarioKeyField(), password),
+        "TimeLinePhase": convert_long(excel_instance.TimeLinePhaseField(), password),
+        "EnterScenarioKey": convert_long(excel_instance.EnterScenarioKeyField(), password),
+        "ClearScenarioKey": convert_long(excel_instance.ClearScenarioKeyField(), password),
         "UseFixedEchelon": bool(excel_instance.UseFixedEchelonField()),
-        "FixedEchelonId": convert_int(excel_instance.FixedEchelonIdField(), password),
+        "FixedEchelonId": convert_long(excel_instance.FixedEchelonIdField(), password),
         "IsRaidScenarioBattle": bool(excel_instance.IsRaidScenarioBattleField()),
         "ShowSkillCard": bool(excel_instance.ShowSkillCardField()),
         "BossBGInfoKey": convert_uint(excel_instance.BossBGInfoKeyField(), password),
-        "DamageToWorldBoss": convert_int(excel_instance.DamageToWorldBossField(), password),
+        "DamageToWorldBoss": convert_long(excel_instance.DamageToWorldBossField(), password),
         "AllyPassiveSkill": [convert_string(excel_instance.AllyPassiveSkillField(j), password) for j in range(excel_instance.AllyPassiveSkillFieldLength())],
         "AllyPassiveSkillLevel": [convert_int(excel_instance.AllyPassiveSkillLevelField(j), password) for j in range(excel_instance.AllyPassiveSkillLevelFieldLength())],
         "SaveCurrentLocalBossHP": bool(excel_instance.SaveCurrentLocalBossHPField()),
@@ -14432,12 +14475,12 @@ def dump_ExcelDB_WorldRaidStageExcel(excel_instance, password: bytes = b"") -> d
 
 def dump_ExcelDB_WorldRaidStageRewardExcel(excel_instance, password: bytes = b"") -> dict:
     return {
-        "GroupId": convert_int(excel_instance.GroupIdField(), password),
+        "GroupId": convert_long(excel_instance.GroupIdField(), password),
         "IsClearStageRewardHideInfo": bool(excel_instance.IsClearStageRewardHideInfoField()),
-        "ClearStageRewardProb": convert_int(excel_instance.ClearStageRewardProbField(), password),
+        "ClearStageRewardProb": convert_long(excel_instance.ClearStageRewardProbField(), password),
         "ClearStageRewardParcelType": ParcelType(convert_int(excel_instance.ClearStageRewardParcelTypeField(), password)).name,
-        "ClearStageRewardParcelUniqueID": convert_int(excel_instance.ClearStageRewardParcelUniqueIDField(), password),
-        "ClearStageRewardAmount": convert_int(excel_instance.ClearStageRewardAmountField(), password),
+        "ClearStageRewardParcelUniqueID": convert_long(excel_instance.ClearStageRewardParcelUniqueIDField(), password),
+        "ClearStageRewardAmount": convert_long(excel_instance.ClearStageRewardAmountField(), password),
     }
 
 def dump_Excel_BattleExcelTable(excel_instance, password: bytes = b"") -> dict:
@@ -14813,6 +14856,11 @@ def dump_Excel_TacticSimulatorSettingExcelTable(excel_instance, password: bytes 
 def dump_Excel_TacticTimeAttackSimulatorConfigExcelTable(excel_instance, password: bytes = b"") -> dict:
     return {
         "DataList": [Excel_TacticTimeAttackSimulatorConfigExcel(excel_instance.DataListField(j), password) for j in range(excel_instance.DataListFieldLength())],
+    }
+
+def dump_Excel_TacticalRelayEchelonBuffExcelTable(excel_instance, password: bytes = b"") -> dict:
+    return {
+        "DataList": [Excel_TacticalRelayEchelonBuffExcel(excel_instance.DataListField(j), password) for j in range(excel_instance.DataListFieldLength())],
     }
 
 def dump_Excel_TagExcelTable(excel_instance, password: bytes = b"") -> dict:
@@ -16218,6 +16266,11 @@ def dump_ExcelDB_MiniGameRoadPuzzleRewardExcelTable(excel_instance, password: by
 def dump_ExcelDB_MiniGameRoadPuzzleVoiceExcelTable(excel_instance, password: bytes = b"") -> dict:
     return {
         "DataList": [ExcelDB_MiniGameRoadPuzzleVoiceExcel(excel_instance.DataListField(j), password) for j in range(excel_instance.DataListFieldLength())],
+    }
+
+def dump_ExcelDB_MiniGameRoadSkillExcelTable(excel_instance, password: bytes = b"") -> dict:
+    return {
+        "DataList": [ExcelDB_MiniGameRoadSkillExcel(excel_instance.DataListField(j), password) for j in range(excel_instance.DataListFieldLength())],
     }
 
 def dump_ExcelDB_MiniGameShootingCharacterExcelTable(excel_instance, password: bytes = b"") -> dict:

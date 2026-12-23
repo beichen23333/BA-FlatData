@@ -28,7 +28,7 @@ class ContentsShortcutExcel(object):
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ContentsShortcutExcel
@@ -42,7 +42,7 @@ class ContentsShortcutExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ContentsShortcutExcel
@@ -63,14 +63,14 @@ class ContentsShortcutExcel(object):
     def ScenarioModeVolumeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ContentsShortcutExcel
     def ScenarioModeChapterField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ContentsShortcutExcel
@@ -91,7 +91,7 @@ class ContentsShortcutExcel(object):
     def ConditionContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ContentsShortcutExcel
@@ -112,7 +112,7 @@ class ContentsShortcutExcel(object):
     def ShortcutContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ContentsShortcutExcel
@@ -149,7 +149,7 @@ def Start(builder):
     ContentsShortcutExcelStart(builder)
 
 def ContentsShortcutExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(0, uniqueIdField, 0)
+    builder.PrependInt64Slot(0, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     ContentsShortcutExcelAddUniqueIdField(builder, uniqueIdField)
@@ -161,7 +161,7 @@ def AddContentTypeField(builder, contentTypeField):
     ContentsShortcutExcelAddContentTypeField(builder, contentTypeField)
 
 def ContentsShortcutExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(2, eventContentIdField, 0)
+    builder.PrependInt64Slot(2, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     ContentsShortcutExcelAddEventContentIdField(builder, eventContentIdField)
@@ -179,13 +179,13 @@ def AddScenarioModeSubTypeField(builder, scenarioModeSubTypeField):
     ContentsShortcutExcelAddScenarioModeSubTypeField(builder, scenarioModeSubTypeField)
 
 def ContentsShortcutExcelAddScenarioModeVolumeField(builder, scenarioModeVolumeField):
-    builder.PrependInt32Slot(5, scenarioModeVolumeField, 0)
+    builder.PrependInt64Slot(5, scenarioModeVolumeField, 0)
 
 def AddScenarioModeVolumeField(builder, scenarioModeVolumeField):
     ContentsShortcutExcelAddScenarioModeVolumeField(builder, scenarioModeVolumeField)
 
 def ContentsShortcutExcelAddScenarioModeChapterField(builder, scenarioModeChapterField):
-    builder.PrependInt32Slot(6, scenarioModeChapterField, 0)
+    builder.PrependInt64Slot(6, scenarioModeChapterField, 0)
 
 def AddScenarioModeChapterField(builder, scenarioModeChapterField):
     ContentsShortcutExcelAddScenarioModeChapterField(builder, scenarioModeChapterField)
@@ -203,7 +203,7 @@ def AddShortcutCloseTimeField(builder, shortcutCloseTimeField):
     ContentsShortcutExcelAddShortcutCloseTimeField(builder, shortcutCloseTimeField)
 
 def ContentsShortcutExcelAddConditionContentIdField(builder, conditionContentIdField):
-    builder.PrependInt32Slot(9, conditionContentIdField, 0)
+    builder.PrependInt64Slot(9, conditionContentIdField, 0)
 
 def AddConditionContentIdField(builder, conditionContentIdField):
     ContentsShortcutExcelAddConditionContentIdField(builder, conditionContentIdField)
@@ -221,7 +221,7 @@ def AddConquestStepIndexField(builder, conquestStepIndexField):
     ContentsShortcutExcelAddConquestStepIndexField(builder, conquestStepIndexField)
 
 def ContentsShortcutExcelAddShortcutContentIdField(builder, shortcutContentIdField):
-    builder.PrependInt32Slot(12, shortcutContentIdField, 0)
+    builder.PrependInt64Slot(12, shortcutContentIdField, 0)
 
 def AddShortcutContentIdField(builder, shortcutContentIdField):
     ContentsShortcutExcelAddShortcutContentIdField(builder, shortcutContentIdField)

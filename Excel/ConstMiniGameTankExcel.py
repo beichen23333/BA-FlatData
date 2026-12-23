@@ -28,98 +28,98 @@ class ConstMiniGameTankExcel(object):
     def StartCountDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstMiniGameTankExcel
     def PerfectStartDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstMiniGameTankExcel
     def FirstPatternTriggerOffsetField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstMiniGameTankExcel
     def RivalSpawnOffsetField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstMiniGameTankExcel
     def BossSpawnOffsetField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstMiniGameTankExcel
     def AppearSurplusSpeedField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstMiniGameTankExcel
     def DistanceToPlayerField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstMiniGameTankExcel
     def DisappearAccelerateValueField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstMiniGameTankExcel
     def DisappearDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstMiniGameTankExcel
     def AdjustAccelerateTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstMiniGameTankExcel
     def ObstacleCheckIntervalField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstMiniGameTankExcel
     def ProjectileSpeedField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstMiniGameTankExcel
     def ProjectileExtinctTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstMiniGameTankExcel
     def BossStageSpeedField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstMiniGameTankExcel
@@ -133,14 +133,14 @@ class ConstMiniGameTankExcel(object):
     def SpeedEffectThreshold1Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstMiniGameTankExcel
     def SpeedEffectThreshold2Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstMiniGameTankExcel
@@ -157,85 +157,85 @@ def Start(builder):
     ConstMiniGameTankExcelStart(builder)
 
 def ConstMiniGameTankExcelAddStartCountDurationField(builder, startCountDurationField):
-    builder.PrependInt32Slot(0, startCountDurationField, 0)
+    builder.PrependInt64Slot(0, startCountDurationField, 0)
 
 def AddStartCountDurationField(builder, startCountDurationField):
     ConstMiniGameTankExcelAddStartCountDurationField(builder, startCountDurationField)
 
 def ConstMiniGameTankExcelAddPerfectStartDurationField(builder, perfectStartDurationField):
-    builder.PrependInt32Slot(1, perfectStartDurationField, 0)
+    builder.PrependInt64Slot(1, perfectStartDurationField, 0)
 
 def AddPerfectStartDurationField(builder, perfectStartDurationField):
     ConstMiniGameTankExcelAddPerfectStartDurationField(builder, perfectStartDurationField)
 
 def ConstMiniGameTankExcelAddFirstPatternTriggerOffsetField(builder, firstPatternTriggerOffsetField):
-    builder.PrependInt32Slot(2, firstPatternTriggerOffsetField, 0)
+    builder.PrependInt64Slot(2, firstPatternTriggerOffsetField, 0)
 
 def AddFirstPatternTriggerOffsetField(builder, firstPatternTriggerOffsetField):
     ConstMiniGameTankExcelAddFirstPatternTriggerOffsetField(builder, firstPatternTriggerOffsetField)
 
 def ConstMiniGameTankExcelAddRivalSpawnOffsetField(builder, rivalSpawnOffsetField):
-    builder.PrependInt32Slot(3, rivalSpawnOffsetField, 0)
+    builder.PrependInt64Slot(3, rivalSpawnOffsetField, 0)
 
 def AddRivalSpawnOffsetField(builder, rivalSpawnOffsetField):
     ConstMiniGameTankExcelAddRivalSpawnOffsetField(builder, rivalSpawnOffsetField)
 
 def ConstMiniGameTankExcelAddBossSpawnOffsetField(builder, bossSpawnOffsetField):
-    builder.PrependInt32Slot(4, bossSpawnOffsetField, 0)
+    builder.PrependInt64Slot(4, bossSpawnOffsetField, 0)
 
 def AddBossSpawnOffsetField(builder, bossSpawnOffsetField):
     ConstMiniGameTankExcelAddBossSpawnOffsetField(builder, bossSpawnOffsetField)
 
 def ConstMiniGameTankExcelAddAppearSurplusSpeedField(builder, appearSurplusSpeedField):
-    builder.PrependInt32Slot(5, appearSurplusSpeedField, 0)
+    builder.PrependInt64Slot(5, appearSurplusSpeedField, 0)
 
 def AddAppearSurplusSpeedField(builder, appearSurplusSpeedField):
     ConstMiniGameTankExcelAddAppearSurplusSpeedField(builder, appearSurplusSpeedField)
 
 def ConstMiniGameTankExcelAddDistanceToPlayerField(builder, distanceToPlayerField):
-    builder.PrependInt32Slot(6, distanceToPlayerField, 0)
+    builder.PrependInt64Slot(6, distanceToPlayerField, 0)
 
 def AddDistanceToPlayerField(builder, distanceToPlayerField):
     ConstMiniGameTankExcelAddDistanceToPlayerField(builder, distanceToPlayerField)
 
 def ConstMiniGameTankExcelAddDisappearAccelerateValueField(builder, disappearAccelerateValueField):
-    builder.PrependInt32Slot(7, disappearAccelerateValueField, 0)
+    builder.PrependInt64Slot(7, disappearAccelerateValueField, 0)
 
 def AddDisappearAccelerateValueField(builder, disappearAccelerateValueField):
     ConstMiniGameTankExcelAddDisappearAccelerateValueField(builder, disappearAccelerateValueField)
 
 def ConstMiniGameTankExcelAddDisappearDurationField(builder, disappearDurationField):
-    builder.PrependInt32Slot(8, disappearDurationField, 0)
+    builder.PrependInt64Slot(8, disappearDurationField, 0)
 
 def AddDisappearDurationField(builder, disappearDurationField):
     ConstMiniGameTankExcelAddDisappearDurationField(builder, disappearDurationField)
 
 def ConstMiniGameTankExcelAddAdjustAccelerateTimeField(builder, adjustAccelerateTimeField):
-    builder.PrependInt32Slot(9, adjustAccelerateTimeField, 0)
+    builder.PrependInt64Slot(9, adjustAccelerateTimeField, 0)
 
 def AddAdjustAccelerateTimeField(builder, adjustAccelerateTimeField):
     ConstMiniGameTankExcelAddAdjustAccelerateTimeField(builder, adjustAccelerateTimeField)
 
 def ConstMiniGameTankExcelAddObstacleCheckIntervalField(builder, obstacleCheckIntervalField):
-    builder.PrependInt32Slot(10, obstacleCheckIntervalField, 0)
+    builder.PrependInt64Slot(10, obstacleCheckIntervalField, 0)
 
 def AddObstacleCheckIntervalField(builder, obstacleCheckIntervalField):
     ConstMiniGameTankExcelAddObstacleCheckIntervalField(builder, obstacleCheckIntervalField)
 
 def ConstMiniGameTankExcelAddProjectileSpeedField(builder, projectileSpeedField):
-    builder.PrependInt32Slot(11, projectileSpeedField, 0)
+    builder.PrependInt64Slot(11, projectileSpeedField, 0)
 
 def AddProjectileSpeedField(builder, projectileSpeedField):
     ConstMiniGameTankExcelAddProjectileSpeedField(builder, projectileSpeedField)
 
 def ConstMiniGameTankExcelAddProjectileExtinctTimeField(builder, projectileExtinctTimeField):
-    builder.PrependInt32Slot(12, projectileExtinctTimeField, 0)
+    builder.PrependInt64Slot(12, projectileExtinctTimeField, 0)
 
 def AddProjectileExtinctTimeField(builder, projectileExtinctTimeField):
     ConstMiniGameTankExcelAddProjectileExtinctTimeField(builder, projectileExtinctTimeField)
 
 def ConstMiniGameTankExcelAddBossStageSpeedField(builder, bossStageSpeedField):
-    builder.PrependInt32Slot(13, bossStageSpeedField, 0)
+    builder.PrependInt64Slot(13, bossStageSpeedField, 0)
 
 def AddBossStageSpeedField(builder, bossStageSpeedField):
     ConstMiniGameTankExcelAddBossStageSpeedField(builder, bossStageSpeedField)
@@ -247,13 +247,13 @@ def AddComboVoicePlayIntervalField(builder, comboVoicePlayIntervalField):
     ConstMiniGameTankExcelAddComboVoicePlayIntervalField(builder, comboVoicePlayIntervalField)
 
 def ConstMiniGameTankExcelAddSpeedEffectThreshold1Field(builder, speedEffectThreshold1Field):
-    builder.PrependInt32Slot(15, speedEffectThreshold1Field, 0)
+    builder.PrependInt64Slot(15, speedEffectThreshold1Field, 0)
 
 def AddSpeedEffectThreshold1Field(builder, speedEffectThreshold1Field):
     ConstMiniGameTankExcelAddSpeedEffectThreshold1Field(builder, speedEffectThreshold1Field)
 
 def ConstMiniGameTankExcelAddSpeedEffectThreshold2Field(builder, speedEffectThreshold2Field):
-    builder.PrependInt32Slot(16, speedEffectThreshold2Field, 0)
+    builder.PrependInt64Slot(16, speedEffectThreshold2Field, 0)
 
 def AddSpeedEffectThreshold2Field(builder, speedEffectThreshold2Field):
     ConstMiniGameTankExcelAddSpeedEffectThreshold2Field(builder, speedEffectThreshold2Field)

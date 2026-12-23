@@ -28,42 +28,42 @@ class ScenarioResourceInfoExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioResourceInfoExcel
     def ScenarioModeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioResourceInfoExcel
     def PriorityOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioResourceInfoExcel
     def PVDisplayOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioResourceInfoExcel
     def VideoIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioResourceInfoExcel
     def BgmIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioResourceInfoExcel
@@ -120,14 +120,14 @@ class ScenarioResourceInfoExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ScenarioResourceInfoExcel
     def AcademyLobbyCharacterIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ScenarioResourceInfoExcel
@@ -169,37 +169,37 @@ def Start(builder):
     ScenarioResourceInfoExcelStart(builder)
 
 def ScenarioResourceInfoExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     ScenarioResourceInfoExcelAddIdField(builder, idField)
 
 def ScenarioResourceInfoExcelAddScenarioModeIdField(builder, scenarioModeIdField):
-    builder.PrependInt32Slot(1, scenarioModeIdField, 0)
+    builder.PrependInt64Slot(1, scenarioModeIdField, 0)
 
 def AddScenarioModeIdField(builder, scenarioModeIdField):
     ScenarioResourceInfoExcelAddScenarioModeIdField(builder, scenarioModeIdField)
 
 def ScenarioResourceInfoExcelAddPriorityOrderField(builder, priorityOrderField):
-    builder.PrependInt32Slot(2, priorityOrderField, 0)
+    builder.PrependInt64Slot(2, priorityOrderField, 0)
 
 def AddPriorityOrderField(builder, priorityOrderField):
     ScenarioResourceInfoExcelAddPriorityOrderField(builder, priorityOrderField)
 
 def ScenarioResourceInfoExcelAddPVDisplayOrderField(builder, pVDisplayOrderField):
-    builder.PrependInt32Slot(3, pVDisplayOrderField, 0)
+    builder.PrependInt64Slot(3, pVDisplayOrderField, 0)
 
 def AddPVDisplayOrderField(builder, pVDisplayOrderField):
     ScenarioResourceInfoExcelAddPVDisplayOrderField(builder, pVDisplayOrderField)
 
 def ScenarioResourceInfoExcelAddVideoIdField(builder, videoIdField):
-    builder.PrependInt32Slot(4, videoIdField, 0)
+    builder.PrependInt64Slot(4, videoIdField, 0)
 
 def AddVideoIdField(builder, videoIdField):
     ScenarioResourceInfoExcelAddVideoIdField(builder, videoIdField)
 
 def ScenarioResourceInfoExcelAddBgmIdField(builder, bgmIdField):
-    builder.PrependInt32Slot(5, bgmIdField, 0)
+    builder.PrependInt64Slot(5, bgmIdField, 0)
 
 def AddBgmIdField(builder, bgmIdField):
     ScenarioResourceInfoExcelAddBgmIdField(builder, bgmIdField)
@@ -253,7 +253,7 @@ def AddAcademyLobbyCharacterIdField(builder, academyLobbyCharacterIdField):
     ScenarioResourceInfoExcelAddAcademyLobbyCharacterIdField(builder, academyLobbyCharacterIdField)
 
 def ScenarioResourceInfoExcelStartAcademyLobbyCharacterIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartAcademyLobbyCharacterIdFieldVector(builder, numElems: int) -> int:
     return ScenarioResourceInfoExcelStartAcademyLobbyCharacterIdFieldVector(builder, numElems)

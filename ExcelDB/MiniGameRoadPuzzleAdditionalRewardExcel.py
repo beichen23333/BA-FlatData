@@ -28,14 +28,14 @@ class MiniGameRoadPuzzleAdditionalRewardExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRoadPuzzleAdditionalRewardExcel
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRoadPuzzleAdditionalRewardExcel
@@ -49,14 +49,14 @@ class MiniGameRoadPuzzleAdditionalRewardExcel(object):
     def RewardParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRoadPuzzleAdditionalRewardExcel
     def RewardParcelAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def MiniGameRoadPuzzleAdditionalRewardExcelStart(builder):
@@ -66,13 +66,13 @@ def Start(builder):
     MiniGameRoadPuzzleAdditionalRewardExcelStart(builder)
 
 def MiniGameRoadPuzzleAdditionalRewardExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MiniGameRoadPuzzleAdditionalRewardExcelAddEventContentIdField(builder, eventContentIdField)
 
 def MiniGameRoadPuzzleAdditionalRewardExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(1, uniqueIdField, 0)
+    builder.PrependInt64Slot(1, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     MiniGameRoadPuzzleAdditionalRewardExcelAddUniqueIdField(builder, uniqueIdField)
@@ -84,13 +84,13 @@ def AddRewardParcelTypeField(builder, rewardParcelTypeField):
     MiniGameRoadPuzzleAdditionalRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
 
 def MiniGameRoadPuzzleAdditionalRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField):
-    builder.PrependInt32Slot(3, rewardParcelIdField, 0)
+    builder.PrependInt64Slot(3, rewardParcelIdField, 0)
 
 def AddRewardParcelIdField(builder, rewardParcelIdField):
     MiniGameRoadPuzzleAdditionalRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def MiniGameRoadPuzzleAdditionalRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField):
-    builder.PrependInt32Slot(4, rewardParcelAmountField, 0)
+    builder.PrependInt64Slot(4, rewardParcelAmountField, 0)
 
 def AddRewardParcelAmountField(builder, rewardParcelAmountField):
     MiniGameRoadPuzzleAdditionalRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)

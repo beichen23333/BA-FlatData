@@ -28,7 +28,7 @@ class EventContentDiceRaceProbExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentDiceRaceProbExcel
@@ -42,7 +42,7 @@ class EventContentDiceRaceProbExcel(object):
     def CostItemIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentDiceRaceProbExcel
@@ -73,7 +73,7 @@ def Start(builder):
     EventContentDiceRaceProbExcelStart(builder)
 
 def EventContentDiceRaceProbExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentDiceRaceProbExcelAddEventContentIdField(builder, eventContentIdField)
@@ -85,7 +85,7 @@ def AddEventContentDiceRaceResultTypeField(builder, eventContentDiceRaceResultTy
     EventContentDiceRaceProbExcelAddEventContentDiceRaceResultTypeField(builder, eventContentDiceRaceResultTypeField)
 
 def EventContentDiceRaceProbExcelAddCostItemIdField(builder, costItemIdField):
-    builder.PrependInt32Slot(2, costItemIdField, 0)
+    builder.PrependInt64Slot(2, costItemIdField, 0)
 
 def AddCostItemIdField(builder, costItemIdField):
     EventContentDiceRaceProbExcelAddCostItemIdField(builder, costItemIdField)

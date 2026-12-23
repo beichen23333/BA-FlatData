@@ -28,14 +28,14 @@ class GachaElementExcel(object):
     def IDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GachaElementExcel
     def GachaGroupIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GachaElementExcel
@@ -49,7 +49,7 @@ class GachaElementExcel(object):
     def ParcelIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GachaElementExcel
@@ -94,13 +94,13 @@ def Start(builder):
     GachaElementExcelStart(builder)
 
 def GachaElementExcelAddIDField(builder, iDField):
-    builder.PrependInt32Slot(0, iDField, 0)
+    builder.PrependInt64Slot(0, iDField, 0)
 
 def AddIDField(builder, iDField):
     GachaElementExcelAddIDField(builder, iDField)
 
 def GachaElementExcelAddGachaGroupIDField(builder, gachaGroupIDField):
-    builder.PrependInt32Slot(1, gachaGroupIDField, 0)
+    builder.PrependInt64Slot(1, gachaGroupIDField, 0)
 
 def AddGachaGroupIDField(builder, gachaGroupIDField):
     GachaElementExcelAddGachaGroupIDField(builder, gachaGroupIDField)
@@ -112,7 +112,7 @@ def AddParcelTypeField(builder, parcelTypeField):
     GachaElementExcelAddParcelTypeField(builder, parcelTypeField)
 
 def GachaElementExcelAddParcelIDField(builder, parcelIDField):
-    builder.PrependInt32Slot(3, parcelIDField, 0)
+    builder.PrependInt64Slot(3, parcelIDField, 0)
 
 def AddParcelIDField(builder, parcelIDField):
     GachaElementExcelAddParcelIDField(builder, parcelIDField)

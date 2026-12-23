@@ -28,14 +28,14 @@ class ShopFreeRecruitPeriodExcel(object):
     def ShopFreeRecruitIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopFreeRecruitPeriodExcel
     def ShopFreeRecruitIntervalIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopFreeRecruitPeriodExcel
@@ -59,13 +59,13 @@ def Start(builder):
     ShopFreeRecruitPeriodExcelStart(builder)
 
 def ShopFreeRecruitPeriodExcelAddShopFreeRecruitIdField(builder, shopFreeRecruitIdField):
-    builder.PrependInt32Slot(0, shopFreeRecruitIdField, 0)
+    builder.PrependInt64Slot(0, shopFreeRecruitIdField, 0)
 
 def AddShopFreeRecruitIdField(builder, shopFreeRecruitIdField):
     ShopFreeRecruitPeriodExcelAddShopFreeRecruitIdField(builder, shopFreeRecruitIdField)
 
 def ShopFreeRecruitPeriodExcelAddShopFreeRecruitIntervalIdField(builder, shopFreeRecruitIntervalIdField):
-    builder.PrependInt32Slot(1, shopFreeRecruitIntervalIdField, 0)
+    builder.PrependInt64Slot(1, shopFreeRecruitIntervalIdField, 0)
 
 def AddShopFreeRecruitIntervalIdField(builder, shopFreeRecruitIntervalIdField):
     ShopFreeRecruitPeriodExcelAddShopFreeRecruitIntervalIdField(builder, shopFreeRecruitIntervalIdField)

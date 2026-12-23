@@ -28,7 +28,7 @@ class MiniGameShootingGeasExcel(object):
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameShootingGeasExcel
@@ -49,7 +49,7 @@ class MiniGameShootingGeasExcel(object):
     def ProbabilityField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameShootingGeasExcel
@@ -70,7 +70,7 @@ class MiniGameShootingGeasExcel(object):
     def NeedGeasIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameShootingGeasExcel
@@ -87,7 +87,7 @@ def Start(builder):
     MiniGameShootingGeasExcelStart(builder)
 
 def MiniGameShootingGeasExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(0, uniqueIdField, 0)
+    builder.PrependInt64Slot(0, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     MiniGameShootingGeasExcelAddUniqueIdField(builder, uniqueIdField)
@@ -105,7 +105,7 @@ def AddIconField(builder, iconField):
     MiniGameShootingGeasExcelAddIconField(builder, iconField)
 
 def MiniGameShootingGeasExcelAddProbabilityField(builder, probabilityField):
-    builder.PrependInt32Slot(3, probabilityField, 0)
+    builder.PrependInt64Slot(3, probabilityField, 0)
 
 def AddProbabilityField(builder, probabilityField):
     MiniGameShootingGeasExcelAddProbabilityField(builder, probabilityField)
@@ -123,7 +123,7 @@ def AddGeasDataField(builder, geasDataField):
     MiniGameShootingGeasExcelAddGeasDataField(builder, geasDataField)
 
 def MiniGameShootingGeasExcelAddNeedGeasIdField(builder, needGeasIdField):
-    builder.PrependInt32Slot(6, needGeasIdField, 0)
+    builder.PrependInt64Slot(6, needGeasIdField, 0)
 
 def AddNeedGeasIdField(builder, needGeasIdField):
     MiniGameShootingGeasExcelAddNeedGeasIdField(builder, needGeasIdField)

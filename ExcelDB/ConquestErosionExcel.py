@@ -28,14 +28,14 @@ class ConquestErosionExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestErosionExcel
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestErosionExcel
@@ -171,21 +171,21 @@ class ConquestErosionExcel(object):
     def ErosionBattleConditionParcelUniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestErosionExcel
     def ErosionBattleConditionParcelAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestErosionExcel
     def ConquestRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def ConquestErosionExcelStart(builder):
@@ -195,13 +195,13 @@ def Start(builder):
     ConquestErosionExcelStart(builder)
 
 def ConquestErosionExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     ConquestErosionExcelAddEventContentIdField(builder, eventContentIdField)
 
 def ConquestErosionExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(1, idField, 0)
+    builder.PrependInt64Slot(1, idField, 0)
 
 def AddIdField(builder, idField):
     ConquestErosionExcelAddIdField(builder, idField)
@@ -285,19 +285,19 @@ def AddErosionBattleConditionParcelTypeField(builder, erosionBattleConditionParc
     ConquestErosionExcelAddErosionBattleConditionParcelTypeField(builder, erosionBattleConditionParcelTypeField)
 
 def ConquestErosionExcelAddErosionBattleConditionParcelUniqueIdField(builder, erosionBattleConditionParcelUniqueIdField):
-    builder.PrependInt32Slot(11, erosionBattleConditionParcelUniqueIdField, 0)
+    builder.PrependInt64Slot(11, erosionBattleConditionParcelUniqueIdField, 0)
 
 def AddErosionBattleConditionParcelUniqueIdField(builder, erosionBattleConditionParcelUniqueIdField):
     ConquestErosionExcelAddErosionBattleConditionParcelUniqueIdField(builder, erosionBattleConditionParcelUniqueIdField)
 
 def ConquestErosionExcelAddErosionBattleConditionParcelAmountField(builder, erosionBattleConditionParcelAmountField):
-    builder.PrependInt32Slot(12, erosionBattleConditionParcelAmountField, 0)
+    builder.PrependInt64Slot(12, erosionBattleConditionParcelAmountField, 0)
 
 def AddErosionBattleConditionParcelAmountField(builder, erosionBattleConditionParcelAmountField):
     ConquestErosionExcelAddErosionBattleConditionParcelAmountField(builder, erosionBattleConditionParcelAmountField)
 
 def ConquestErosionExcelAddConquestRewardIdField(builder, conquestRewardIdField):
-    builder.PrependInt32Slot(13, conquestRewardIdField, 0)
+    builder.PrependInt64Slot(13, conquestRewardIdField, 0)
 
 def AddConquestRewardIdField(builder, conquestRewardIdField):
     ConquestErosionExcelAddConquestRewardIdField(builder, conquestRewardIdField)

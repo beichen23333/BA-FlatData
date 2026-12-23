@@ -28,7 +28,7 @@ class TimeAttackDungeonExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TimeAttackDungeonExcel
@@ -56,7 +56,7 @@ class TimeAttackDungeonExcel(object):
     def InformationGroupIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def TimeAttackDungeonExcelStart(builder):
@@ -66,7 +66,7 @@ def Start(builder):
     TimeAttackDungeonExcelStart(builder)
 
 def TimeAttackDungeonExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     TimeAttackDungeonExcelAddIdField(builder, idField)
@@ -90,7 +90,7 @@ def AddIconPathField(builder, iconPathField):
     TimeAttackDungeonExcelAddIconPathField(builder, iconPathField)
 
 def TimeAttackDungeonExcelAddInformationGroupIDField(builder, informationGroupIDField):
-    builder.PrependInt32Slot(4, informationGroupIDField, 0)
+    builder.PrependInt64Slot(4, informationGroupIDField, 0)
 
 def AddInformationGroupIDField(builder, informationGroupIDField):
     TimeAttackDungeonExcelAddInformationGroupIDField(builder, informationGroupIDField)

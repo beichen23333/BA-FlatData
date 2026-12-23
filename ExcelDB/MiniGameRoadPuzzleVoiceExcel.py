@@ -28,14 +28,14 @@ class MiniGameRoadPuzzleVoiceExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRoadPuzzleVoiceExcel
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRoadPuzzleVoiceExcel
@@ -52,20 +52,55 @@ class MiniGameRoadPuzzleVoiceExcel(object):
             return self._tab.Get(flatbuffers.number_types.Uint32Flags, o + self._tab.Pos)
         return 0
 
+    # MiniGameRoadPuzzleVoiceExcel
+    def SkillUniqueIdField(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
+        return 0
+
+    # MiniGameRoadPuzzleVoiceExcel
+    def AnimationNameField(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
+    # MiniGameRoadPuzzleVoiceExcel
+    def LocalizeKRField(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
+    # MiniGameRoadPuzzleVoiceExcel
+    def LocalizeJPField(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
+        if o != 0:
+            return self._tab.String(o + self._tab.Pos)
+        return None
+
+    # MiniGameRoadPuzzleVoiceExcel
+    def DurationField(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
+        return 0
+
 def MiniGameRoadPuzzleVoiceExcelStart(builder):
-    builder.StartObject(4)
+    builder.StartObject(9)
 
 def Start(builder):
     MiniGameRoadPuzzleVoiceExcelStart(builder)
 
 def MiniGameRoadPuzzleVoiceExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MiniGameRoadPuzzleVoiceExcelAddEventContentIdField(builder, eventContentIdField)
 
 def MiniGameRoadPuzzleVoiceExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(1, uniqueIdField, 0)
+    builder.PrependInt64Slot(1, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     MiniGameRoadPuzzleVoiceExcelAddUniqueIdField(builder, uniqueIdField)
@@ -81,6 +116,36 @@ def MiniGameRoadPuzzleVoiceExcelAddVoiceClipField(builder, voiceClipField):
 
 def AddVoiceClipField(builder, voiceClipField):
     MiniGameRoadPuzzleVoiceExcelAddVoiceClipField(builder, voiceClipField)
+
+def MiniGameRoadPuzzleVoiceExcelAddSkillUniqueIdField(builder, skillUniqueIdField):
+    builder.PrependInt64Slot(4, skillUniqueIdField, 0)
+
+def AddSkillUniqueIdField(builder, skillUniqueIdField):
+    MiniGameRoadPuzzleVoiceExcelAddSkillUniqueIdField(builder, skillUniqueIdField)
+
+def MiniGameRoadPuzzleVoiceExcelAddAnimationNameField(builder, animationNameField):
+    builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(animationNameField), 0)
+
+def AddAnimationNameField(builder, animationNameField):
+    MiniGameRoadPuzzleVoiceExcelAddAnimationNameField(builder, animationNameField)
+
+def MiniGameRoadPuzzleVoiceExcelAddLocalizeKRField(builder, localizeKRField):
+    builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(localizeKRField), 0)
+
+def AddLocalizeKRField(builder, localizeKRField):
+    MiniGameRoadPuzzleVoiceExcelAddLocalizeKRField(builder, localizeKRField)
+
+def MiniGameRoadPuzzleVoiceExcelAddLocalizeJPField(builder, localizeJPField):
+    builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(localizeJPField), 0)
+
+def AddLocalizeJPField(builder, localizeJPField):
+    MiniGameRoadPuzzleVoiceExcelAddLocalizeJPField(builder, localizeJPField)
+
+def MiniGameRoadPuzzleVoiceExcelAddDurationField(builder, durationField):
+    builder.PrependInt64Slot(8, durationField, 0)
+
+def AddDurationField(builder, durationField):
+    MiniGameRoadPuzzleVoiceExcelAddDurationField(builder, durationField)
 
 def MiniGameRoadPuzzleVoiceExcelEnd(builder):
     return builder.EndObject()

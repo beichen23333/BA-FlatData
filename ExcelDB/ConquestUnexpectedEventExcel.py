@@ -28,7 +28,7 @@ class ConquestUnexpectedEventExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestUnexpectedEventExcel
@@ -42,14 +42,14 @@ class ConquestUnexpectedEventExcel(object):
     def UnexpectedEventConditionUniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestUnexpectedEventExcel
     def UnexpectedEventConditionAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestUnexpectedEventExcel
@@ -91,14 +91,14 @@ class ConquestUnexpectedEventExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ConquestUnexpectedEventExcel
     def UnexpectedEventUnitIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ConquestUnexpectedEventExcel
@@ -120,7 +120,7 @@ def Start(builder):
     ConquestUnexpectedEventExcelStart(builder)
 
 def ConquestUnexpectedEventExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     ConquestUnexpectedEventExcelAddEventContentIdField(builder, eventContentIdField)
@@ -132,13 +132,13 @@ def AddUnexpectedEventConditionTypeField(builder, unexpectedEventConditionTypeFi
     ConquestUnexpectedEventExcelAddUnexpectedEventConditionTypeField(builder, unexpectedEventConditionTypeField)
 
 def ConquestUnexpectedEventExcelAddUnexpectedEventConditionUniqueIdField(builder, unexpectedEventConditionUniqueIdField):
-    builder.PrependInt32Slot(2, unexpectedEventConditionUniqueIdField, 0)
+    builder.PrependInt64Slot(2, unexpectedEventConditionUniqueIdField, 0)
 
 def AddUnexpectedEventConditionUniqueIdField(builder, unexpectedEventConditionUniqueIdField):
     ConquestUnexpectedEventExcelAddUnexpectedEventConditionUniqueIdField(builder, unexpectedEventConditionUniqueIdField)
 
 def ConquestUnexpectedEventExcelAddUnexpectedEventConditionAmountField(builder, unexpectedEventConditionAmountField):
-    builder.PrependInt32Slot(3, unexpectedEventConditionAmountField, 0)
+    builder.PrependInt64Slot(3, unexpectedEventConditionAmountField, 0)
 
 def AddUnexpectedEventConditionAmountField(builder, unexpectedEventConditionAmountField):
     ConquestUnexpectedEventExcelAddUnexpectedEventConditionAmountField(builder, unexpectedEventConditionAmountField)
@@ -174,7 +174,7 @@ def AddUnexpectedEventUnitIdField(builder, unexpectedEventUnitIdField):
     ConquestUnexpectedEventExcelAddUnexpectedEventUnitIdField(builder, unexpectedEventUnitIdField)
 
 def ConquestUnexpectedEventExcelStartUnexpectedEventUnitIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartUnexpectedEventUnitIdFieldVector(builder, numElems: int) -> int:
     return ConquestUnexpectedEventExcelStartUnexpectedEventUnitIdFieldVector(builder, numElems)

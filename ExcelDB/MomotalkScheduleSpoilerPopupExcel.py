@@ -28,7 +28,7 @@ class MomotalkScheduleSpoilerPopupExcel(object):
     def FavorScheduleIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MomotalkScheduleSpoilerPopupExcel
@@ -56,7 +56,7 @@ class MomotalkScheduleSpoilerPopupExcel(object):
     def ConditionScenarioModeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def MomotalkScheduleSpoilerPopupExcelStart(builder):
@@ -66,7 +66,7 @@ def Start(builder):
     MomotalkScheduleSpoilerPopupExcelStart(builder)
 
 def MomotalkScheduleSpoilerPopupExcelAddFavorScheduleIdField(builder, favorScheduleIdField):
-    builder.PrependInt32Slot(0, favorScheduleIdField, 0)
+    builder.PrependInt64Slot(0, favorScheduleIdField, 0)
 
 def AddFavorScheduleIdField(builder, favorScheduleIdField):
     MomotalkScheduleSpoilerPopupExcelAddFavorScheduleIdField(builder, favorScheduleIdField)
@@ -90,7 +90,7 @@ def AddPopupTypeField(builder, popupTypeField):
     MomotalkScheduleSpoilerPopupExcelAddPopupTypeField(builder, popupTypeField)
 
 def MomotalkScheduleSpoilerPopupExcelAddConditionScenarioModeIdField(builder, conditionScenarioModeIdField):
-    builder.PrependInt32Slot(4, conditionScenarioModeIdField, 0)
+    builder.PrependInt64Slot(4, conditionScenarioModeIdField, 0)
 
 def AddConditionScenarioModeIdField(builder, conditionScenarioModeIdField):
     MomotalkScheduleSpoilerPopupExcelAddConditionScenarioModeIdField(builder, conditionScenarioModeIdField)

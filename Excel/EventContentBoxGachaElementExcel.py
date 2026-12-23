@@ -28,28 +28,28 @@ class EventContentBoxGachaElementExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentBoxGachaElementExcel
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentBoxGachaElementExcel
     def RoundField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentBoxGachaElementExcel
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def EventContentBoxGachaElementExcelStart(builder):
@@ -59,25 +59,25 @@ def Start(builder):
     EventContentBoxGachaElementExcelStart(builder)
 
 def EventContentBoxGachaElementExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentBoxGachaElementExcelAddEventContentIdField(builder, eventContentIdField)
 
 def EventContentBoxGachaElementExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(1, idField, 0)
+    builder.PrependInt64Slot(1, idField, 0)
 
 def AddIdField(builder, idField):
     EventContentBoxGachaElementExcelAddIdField(builder, idField)
 
 def EventContentBoxGachaElementExcelAddRoundField(builder, roundField):
-    builder.PrependInt32Slot(2, roundField, 0)
+    builder.PrependInt64Slot(2, roundField, 0)
 
 def AddRoundField(builder, roundField):
     EventContentBoxGachaElementExcelAddRoundField(builder, roundField)
 
 def EventContentBoxGachaElementExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(3, groupIdField, 0)
+    builder.PrependInt64Slot(3, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     EventContentBoxGachaElementExcelAddGroupIdField(builder, groupIdField)

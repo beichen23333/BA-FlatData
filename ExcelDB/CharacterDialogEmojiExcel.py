@@ -28,7 +28,7 @@ class CharacterDialogEmojiExcel(object):
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogEmojiExcel
@@ -49,14 +49,14 @@ class CharacterDialogEmojiExcel(object):
     def DurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogEmojiExcel
     def DurationAddField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogEmojiExcel
@@ -111,21 +111,21 @@ class CharacterDialogEmojiExcel(object):
     def CharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogEmojiExcel
     def CostumeUniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogEmojiExcel
     def DisplayOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogEmojiExcel
@@ -153,14 +153,14 @@ class CharacterDialogEmojiExcel(object):
     def ScenarioGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogEmojiExcel
     def UnlockEventSeasonField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogEmojiExcel
@@ -177,7 +177,7 @@ def Start(builder):
     CharacterDialogEmojiExcelStart(builder)
 
 def CharacterDialogEmojiExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(0, groupIdField, 0)
+    builder.PrependInt64Slot(0, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     CharacterDialogEmojiExcelAddGroupIdField(builder, groupIdField)
@@ -195,13 +195,13 @@ def AddDialogTypeField(builder, dialogTypeField):
     CharacterDialogEmojiExcelAddDialogTypeField(builder, dialogTypeField)
 
 def CharacterDialogEmojiExcelAddDurationField(builder, durationField):
-    builder.PrependInt32Slot(3, durationField, 0)
+    builder.PrependInt64Slot(3, durationField, 0)
 
 def AddDurationField(builder, durationField):
     CharacterDialogEmojiExcelAddDurationField(builder, durationField)
 
 def CharacterDialogEmojiExcelAddDurationAddField(builder, durationAddField):
-    builder.PrependInt32Slot(4, durationAddField, 0)
+    builder.PrependInt64Slot(4, durationAddField, 0)
 
 def AddDurationAddField(builder, durationAddField):
     CharacterDialogEmojiExcelAddDurationAddField(builder, durationAddField)
@@ -237,19 +237,19 @@ def StartVoiceIdFieldVector(builder, numElems: int) -> int:
     return CharacterDialogEmojiExcelStartVoiceIdFieldVector(builder, numElems)
 
 def CharacterDialogEmojiExcelAddCharacterIdField(builder, characterIdField):
-    builder.PrependInt32Slot(9, characterIdField, 0)
+    builder.PrependInt64Slot(9, characterIdField, 0)
 
 def AddCharacterIdField(builder, characterIdField):
     CharacterDialogEmojiExcelAddCharacterIdField(builder, characterIdField)
 
 def CharacterDialogEmojiExcelAddCostumeUniqueIdField(builder, costumeUniqueIdField):
-    builder.PrependInt32Slot(10, costumeUniqueIdField, 0)
+    builder.PrependInt64Slot(10, costumeUniqueIdField, 0)
 
 def AddCostumeUniqueIdField(builder, costumeUniqueIdField):
     CharacterDialogEmojiExcelAddCostumeUniqueIdField(builder, costumeUniqueIdField)
 
 def CharacterDialogEmojiExcelAddDisplayOrderField(builder, displayOrderField):
-    builder.PrependInt32Slot(11, displayOrderField, 0)
+    builder.PrependInt64Slot(11, displayOrderField, 0)
 
 def AddDisplayOrderField(builder, displayOrderField):
     CharacterDialogEmojiExcelAddDisplayOrderField(builder, displayOrderField)
@@ -273,13 +273,13 @@ def AddCVUnlockScenarioTypeField(builder, cVUnlockScenarioTypeField):
     CharacterDialogEmojiExcelAddCVUnlockScenarioTypeField(builder, cVUnlockScenarioTypeField)
 
 def CharacterDialogEmojiExcelAddScenarioGroupIdField(builder, scenarioGroupIdField):
-    builder.PrependInt32Slot(15, scenarioGroupIdField, 0)
+    builder.PrependInt64Slot(15, scenarioGroupIdField, 0)
 
 def AddScenarioGroupIdField(builder, scenarioGroupIdField):
     CharacterDialogEmojiExcelAddScenarioGroupIdField(builder, scenarioGroupIdField)
 
 def CharacterDialogEmojiExcelAddUnlockEventSeasonField(builder, unlockEventSeasonField):
-    builder.PrependInt32Slot(16, unlockEventSeasonField, 0)
+    builder.PrependInt64Slot(16, unlockEventSeasonField, 0)
 
 def AddUnlockEventSeasonField(builder, unlockEventSeasonField):
     CharacterDialogEmojiExcelAddUnlockEventSeasonField(builder, unlockEventSeasonField)

@@ -28,42 +28,42 @@ class ConstArenaExcel(object):
     def AttackCoolTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstArenaExcel
     def BattleDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstArenaExcel
     def DefenseCoolTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstArenaExcel
     def TSSStartCoolTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstArenaExcel
     def EndAlarmField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstArenaExcel
     def TimeRewardMaxAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstArenaExcel
@@ -77,14 +77,14 @@ class ConstArenaExcel(object):
     def EnterCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstArenaExcel
     def TicketCostField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstArenaExcel
@@ -106,14 +106,14 @@ class ConstArenaExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ConstArenaExcel
     def CharacterSlotHideRankFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ConstArenaExcel
@@ -132,7 +132,7 @@ class ConstArenaExcel(object):
     def MapSlotHideRankField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstArenaExcel
@@ -140,14 +140,14 @@ class ConstArenaExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ConstArenaExcel
     def RelativeOpponentRankStartFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ConstArenaExcel
@@ -167,14 +167,14 @@ class ConstArenaExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ConstArenaExcel
     def RelativeOpponentRankEndFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ConstArenaExcel
@@ -221,14 +221,14 @@ class ConstArenaExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ConstArenaExcel
     def StatMulFactorFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ConstArenaExcel
@@ -248,14 +248,14 @@ class ConstArenaExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ConstArenaExcel
     def StatSumFactorFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ConstArenaExcel
@@ -294,28 +294,28 @@ class ConstArenaExcel(object):
     def NPCMainCharacterCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(42))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstArenaExcel
     def NPCSupportCharacterCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstArenaExcel
     def NPCCharacterSkillLevelField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(46))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstArenaExcel
     def TimeSpanInDaysForBattleHistoryField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstArenaExcel
@@ -329,35 +329,35 @@ class ConstArenaExcel(object):
     def DefenseVictoryRewardMaxCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(52))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstArenaExcel
     def TopRankerCountLimitField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(54))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstArenaExcel
     def AutoRefreshIntervalMilliSecondsField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(56))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstArenaExcel
     def EchelonSettingIntervalMilliSecondsField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(58))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstArenaExcel
     def SkipAllowedTimeMilliSecondsField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(60))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstArenaExcel
@@ -378,7 +378,7 @@ class ConstArenaExcel(object):
     def ShowSeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(66))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstArenaExcel
@@ -395,37 +395,37 @@ def Start(builder):
     ConstArenaExcelStart(builder)
 
 def ConstArenaExcelAddAttackCoolTimeField(builder, attackCoolTimeField):
-    builder.PrependInt32Slot(0, attackCoolTimeField, 0)
+    builder.PrependInt64Slot(0, attackCoolTimeField, 0)
 
 def AddAttackCoolTimeField(builder, attackCoolTimeField):
     ConstArenaExcelAddAttackCoolTimeField(builder, attackCoolTimeField)
 
 def ConstArenaExcelAddBattleDurationField(builder, battleDurationField):
-    builder.PrependInt32Slot(1, battleDurationField, 0)
+    builder.PrependInt64Slot(1, battleDurationField, 0)
 
 def AddBattleDurationField(builder, battleDurationField):
     ConstArenaExcelAddBattleDurationField(builder, battleDurationField)
 
 def ConstArenaExcelAddDefenseCoolTimeField(builder, defenseCoolTimeField):
-    builder.PrependInt32Slot(2, defenseCoolTimeField, 0)
+    builder.PrependInt64Slot(2, defenseCoolTimeField, 0)
 
 def AddDefenseCoolTimeField(builder, defenseCoolTimeField):
     ConstArenaExcelAddDefenseCoolTimeField(builder, defenseCoolTimeField)
 
 def ConstArenaExcelAddTSSStartCoolTimeField(builder, tSSStartCoolTimeField):
-    builder.PrependInt32Slot(3, tSSStartCoolTimeField, 0)
+    builder.PrependInt64Slot(3, tSSStartCoolTimeField, 0)
 
 def AddTSSStartCoolTimeField(builder, tSSStartCoolTimeField):
     ConstArenaExcelAddTSSStartCoolTimeField(builder, tSSStartCoolTimeField)
 
 def ConstArenaExcelAddEndAlarmField(builder, endAlarmField):
-    builder.PrependInt32Slot(4, endAlarmField, 0)
+    builder.PrependInt64Slot(4, endAlarmField, 0)
 
 def AddEndAlarmField(builder, endAlarmField):
     ConstArenaExcelAddEndAlarmField(builder, endAlarmField)
 
 def ConstArenaExcelAddTimeRewardMaxAmountField(builder, timeRewardMaxAmountField):
-    builder.PrependInt32Slot(5, timeRewardMaxAmountField, 0)
+    builder.PrependInt64Slot(5, timeRewardMaxAmountField, 0)
 
 def AddTimeRewardMaxAmountField(builder, timeRewardMaxAmountField):
     ConstArenaExcelAddTimeRewardMaxAmountField(builder, timeRewardMaxAmountField)
@@ -437,13 +437,13 @@ def AddEnterCostTypeField(builder, enterCostTypeField):
     ConstArenaExcelAddEnterCostTypeField(builder, enterCostTypeField)
 
 def ConstArenaExcelAddEnterCostIdField(builder, enterCostIdField):
-    builder.PrependInt32Slot(7, enterCostIdField, 0)
+    builder.PrependInt64Slot(7, enterCostIdField, 0)
 
 def AddEnterCostIdField(builder, enterCostIdField):
     ConstArenaExcelAddEnterCostIdField(builder, enterCostIdField)
 
 def ConstArenaExcelAddTicketCostField(builder, ticketCostField):
-    builder.PrependInt32Slot(8, ticketCostField, 0)
+    builder.PrependInt64Slot(8, ticketCostField, 0)
 
 def AddTicketCostField(builder, ticketCostField):
     ConstArenaExcelAddTicketCostField(builder, ticketCostField)
@@ -467,13 +467,13 @@ def AddCharacterSlotHideRankField(builder, characterSlotHideRankField):
     ConstArenaExcelAddCharacterSlotHideRankField(builder, characterSlotHideRankField)
 
 def ConstArenaExcelStartCharacterSlotHideRankFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartCharacterSlotHideRankFieldVector(builder, numElems: int) -> int:
     return ConstArenaExcelStartCharacterSlotHideRankFieldVector(builder, numElems)
 
 def ConstArenaExcelAddMapSlotHideRankField(builder, mapSlotHideRankField):
-    builder.PrependInt32Slot(12, mapSlotHideRankField, 0)
+    builder.PrependInt64Slot(12, mapSlotHideRankField, 0)
 
 def AddMapSlotHideRankField(builder, mapSlotHideRankField):
     ConstArenaExcelAddMapSlotHideRankField(builder, mapSlotHideRankField)
@@ -485,7 +485,7 @@ def AddRelativeOpponentRankStartField(builder, relativeOpponentRankStartField):
     ConstArenaExcelAddRelativeOpponentRankStartField(builder, relativeOpponentRankStartField)
 
 def ConstArenaExcelStartRelativeOpponentRankStartFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRelativeOpponentRankStartFieldVector(builder, numElems: int) -> int:
     return ConstArenaExcelStartRelativeOpponentRankStartFieldVector(builder, numElems)
@@ -497,7 +497,7 @@ def AddRelativeOpponentRankEndField(builder, relativeOpponentRankEndField):
     ConstArenaExcelAddRelativeOpponentRankEndField(builder, relativeOpponentRankEndField)
 
 def ConstArenaExcelStartRelativeOpponentRankEndFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRelativeOpponentRankEndFieldVector(builder, numElems: int) -> int:
     return ConstArenaExcelStartRelativeOpponentRankEndFieldVector(builder, numElems)
@@ -521,7 +521,7 @@ def AddStatMulFactorField(builder, statMulFactorField):
     ConstArenaExcelAddStatMulFactorField(builder, statMulFactorField)
 
 def ConstArenaExcelStartStatMulFactorFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartStatMulFactorFieldVector(builder, numElems: int) -> int:
     return ConstArenaExcelStartStatMulFactorFieldVector(builder, numElems)
@@ -533,7 +533,7 @@ def AddStatSumFactorField(builder, statSumFactorField):
     ConstArenaExcelAddStatSumFactorField(builder, statSumFactorField)
 
 def ConstArenaExcelStartStatSumFactorFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartStatSumFactorFieldVector(builder, numElems: int) -> int:
     return ConstArenaExcelStartStatSumFactorFieldVector(builder, numElems)
@@ -551,25 +551,25 @@ def StartNPCNameFieldVector(builder, numElems: int) -> int:
     return ConstArenaExcelStartNPCNameFieldVector(builder, numElems)
 
 def ConstArenaExcelAddNPCMainCharacterCountField(builder, nPCMainCharacterCountField):
-    builder.PrependInt32Slot(19, nPCMainCharacterCountField, 0)
+    builder.PrependInt64Slot(19, nPCMainCharacterCountField, 0)
 
 def AddNPCMainCharacterCountField(builder, nPCMainCharacterCountField):
     ConstArenaExcelAddNPCMainCharacterCountField(builder, nPCMainCharacterCountField)
 
 def ConstArenaExcelAddNPCSupportCharacterCountField(builder, nPCSupportCharacterCountField):
-    builder.PrependInt32Slot(20, nPCSupportCharacterCountField, 0)
+    builder.PrependInt64Slot(20, nPCSupportCharacterCountField, 0)
 
 def AddNPCSupportCharacterCountField(builder, nPCSupportCharacterCountField):
     ConstArenaExcelAddNPCSupportCharacterCountField(builder, nPCSupportCharacterCountField)
 
 def ConstArenaExcelAddNPCCharacterSkillLevelField(builder, nPCCharacterSkillLevelField):
-    builder.PrependInt32Slot(21, nPCCharacterSkillLevelField, 0)
+    builder.PrependInt64Slot(21, nPCCharacterSkillLevelField, 0)
 
 def AddNPCCharacterSkillLevelField(builder, nPCCharacterSkillLevelField):
     ConstArenaExcelAddNPCCharacterSkillLevelField(builder, nPCCharacterSkillLevelField)
 
 def ConstArenaExcelAddTimeSpanInDaysForBattleHistoryField(builder, timeSpanInDaysForBattleHistoryField):
-    builder.PrependInt32Slot(22, timeSpanInDaysForBattleHistoryField, 0)
+    builder.PrependInt64Slot(22, timeSpanInDaysForBattleHistoryField, 0)
 
 def AddTimeSpanInDaysForBattleHistoryField(builder, timeSpanInDaysForBattleHistoryField):
     ConstArenaExcelAddTimeSpanInDaysForBattleHistoryField(builder, timeSpanInDaysForBattleHistoryField)
@@ -581,31 +581,31 @@ def AddHiddenCharacterImagePathField(builder, hiddenCharacterImagePathField):
     ConstArenaExcelAddHiddenCharacterImagePathField(builder, hiddenCharacterImagePathField)
 
 def ConstArenaExcelAddDefenseVictoryRewardMaxCountField(builder, defenseVictoryRewardMaxCountField):
-    builder.PrependInt32Slot(24, defenseVictoryRewardMaxCountField, 0)
+    builder.PrependInt64Slot(24, defenseVictoryRewardMaxCountField, 0)
 
 def AddDefenseVictoryRewardMaxCountField(builder, defenseVictoryRewardMaxCountField):
     ConstArenaExcelAddDefenseVictoryRewardMaxCountField(builder, defenseVictoryRewardMaxCountField)
 
 def ConstArenaExcelAddTopRankerCountLimitField(builder, topRankerCountLimitField):
-    builder.PrependInt32Slot(25, topRankerCountLimitField, 0)
+    builder.PrependInt64Slot(25, topRankerCountLimitField, 0)
 
 def AddTopRankerCountLimitField(builder, topRankerCountLimitField):
     ConstArenaExcelAddTopRankerCountLimitField(builder, topRankerCountLimitField)
 
 def ConstArenaExcelAddAutoRefreshIntervalMilliSecondsField(builder, autoRefreshIntervalMilliSecondsField):
-    builder.PrependInt32Slot(26, autoRefreshIntervalMilliSecondsField, 0)
+    builder.PrependInt64Slot(26, autoRefreshIntervalMilliSecondsField, 0)
 
 def AddAutoRefreshIntervalMilliSecondsField(builder, autoRefreshIntervalMilliSecondsField):
     ConstArenaExcelAddAutoRefreshIntervalMilliSecondsField(builder, autoRefreshIntervalMilliSecondsField)
 
 def ConstArenaExcelAddEchelonSettingIntervalMilliSecondsField(builder, echelonSettingIntervalMilliSecondsField):
-    builder.PrependInt32Slot(27, echelonSettingIntervalMilliSecondsField, 0)
+    builder.PrependInt64Slot(27, echelonSettingIntervalMilliSecondsField, 0)
 
 def AddEchelonSettingIntervalMilliSecondsField(builder, echelonSettingIntervalMilliSecondsField):
     ConstArenaExcelAddEchelonSettingIntervalMilliSecondsField(builder, echelonSettingIntervalMilliSecondsField)
 
 def ConstArenaExcelAddSkipAllowedTimeMilliSecondsField(builder, skipAllowedTimeMilliSecondsField):
-    builder.PrependInt32Slot(28, skipAllowedTimeMilliSecondsField, 0)
+    builder.PrependInt64Slot(28, skipAllowedTimeMilliSecondsField, 0)
 
 def AddSkipAllowedTimeMilliSecondsField(builder, skipAllowedTimeMilliSecondsField):
     ConstArenaExcelAddSkipAllowedTimeMilliSecondsField(builder, skipAllowedTimeMilliSecondsField)
@@ -623,7 +623,7 @@ def AddShowSeasonChangeInfoEndTimeField(builder, showSeasonChangeInfoEndTimeFiel
     ConstArenaExcelAddShowSeasonChangeInfoEndTimeField(builder, showSeasonChangeInfoEndTimeField)
 
 def ConstArenaExcelAddShowSeasonIdField(builder, showSeasonIdField):
-    builder.PrependInt32Slot(31, showSeasonIdField, 0)
+    builder.PrependInt64Slot(31, showSeasonIdField, 0)
 
 def AddShowSeasonIdField(builder, showSeasonIdField):
     ConstArenaExcelAddShowSeasonIdField(builder, showSeasonIdField)

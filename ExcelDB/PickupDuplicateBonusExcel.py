@@ -28,7 +28,7 @@ class PickupDuplicateBonusExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PickupDuplicateBonusExcel
@@ -42,14 +42,14 @@ class PickupDuplicateBonusExcel(object):
     def ShopIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PickupDuplicateBonusExcel
     def PickupCharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PickupDuplicateBonusExcel
@@ -63,14 +63,14 @@ class PickupDuplicateBonusExcel(object):
     def RewardParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PickupDuplicateBonusExcel
     def RewardParcelAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def PickupDuplicateBonusExcelStart(builder):
@@ -80,7 +80,7 @@ def Start(builder):
     PickupDuplicateBonusExcelStart(builder)
 
 def PickupDuplicateBonusExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     PickupDuplicateBonusExcelAddIdField(builder, idField)
@@ -92,13 +92,13 @@ def AddShopCategoryTypeField(builder, shopCategoryTypeField):
     PickupDuplicateBonusExcelAddShopCategoryTypeField(builder, shopCategoryTypeField)
 
 def PickupDuplicateBonusExcelAddShopIdField(builder, shopIdField):
-    builder.PrependInt32Slot(2, shopIdField, 0)
+    builder.PrependInt64Slot(2, shopIdField, 0)
 
 def AddShopIdField(builder, shopIdField):
     PickupDuplicateBonusExcelAddShopIdField(builder, shopIdField)
 
 def PickupDuplicateBonusExcelAddPickupCharacterIdField(builder, pickupCharacterIdField):
-    builder.PrependInt32Slot(3, pickupCharacterIdField, 0)
+    builder.PrependInt64Slot(3, pickupCharacterIdField, 0)
 
 def AddPickupCharacterIdField(builder, pickupCharacterIdField):
     PickupDuplicateBonusExcelAddPickupCharacterIdField(builder, pickupCharacterIdField)
@@ -110,13 +110,13 @@ def AddRewardParcelTypeField(builder, rewardParcelTypeField):
     PickupDuplicateBonusExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
 
 def PickupDuplicateBonusExcelAddRewardParcelIdField(builder, rewardParcelIdField):
-    builder.PrependInt32Slot(5, rewardParcelIdField, 0)
+    builder.PrependInt64Slot(5, rewardParcelIdField, 0)
 
 def AddRewardParcelIdField(builder, rewardParcelIdField):
     PickupDuplicateBonusExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def PickupDuplicateBonusExcelAddRewardParcelAmountField(builder, rewardParcelAmountField):
-    builder.PrependInt32Slot(6, rewardParcelAmountField, 0)
+    builder.PrependInt64Slot(6, rewardParcelAmountField, 0)
 
 def AddRewardParcelAmountField(builder, rewardParcelAmountField):
     PickupDuplicateBonusExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)

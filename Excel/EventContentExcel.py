@@ -28,7 +28,7 @@ class EventContentExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentExcel
@@ -42,7 +42,7 @@ class EventContentExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentExcel
@@ -59,7 +59,7 @@ def Start(builder):
     EventContentExcelStart(builder)
 
 def EventContentExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     EventContentExcelAddIdField(builder, idField)
@@ -71,7 +71,7 @@ def AddDevNameField(builder, devNameField):
     EventContentExcelAddDevNameField(builder, devNameField)
 
 def EventContentExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(2, eventContentIdField, 0)
+    builder.PrependInt64Slot(2, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentExcelAddEventContentIdField(builder, eventContentIdField)

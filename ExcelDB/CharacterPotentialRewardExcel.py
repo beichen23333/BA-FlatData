@@ -28,7 +28,7 @@ class CharacterPotentialRewardExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterPotentialRewardExcel
@@ -63,14 +63,14 @@ class CharacterPotentialRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # CharacterPotentialRewardExcel
     def RequirePotentialStatLevelFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # CharacterPotentialRewardExcel
@@ -96,7 +96,7 @@ class CharacterPotentialRewardExcel(object):
     def RewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterPotentialRewardExcel
@@ -113,7 +113,7 @@ def Start(builder):
     CharacterPotentialRewardExcelStart(builder)
 
 def CharacterPotentialRewardExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     CharacterPotentialRewardExcelAddIdField(builder, idField)
@@ -137,7 +137,7 @@ def AddRequirePotentialStatLevelField(builder, requirePotentialStatLevelField):
     CharacterPotentialRewardExcelAddRequirePotentialStatLevelField(builder, requirePotentialStatLevelField)
 
 def CharacterPotentialRewardExcelStartRequirePotentialStatLevelFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRequirePotentialStatLevelFieldVector(builder, numElems: int) -> int:
     return CharacterPotentialRewardExcelStartRequirePotentialStatLevelFieldVector(builder, numElems)
@@ -149,7 +149,7 @@ def AddRewardParcelTypeField(builder, rewardParcelTypeField):
     CharacterPotentialRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
 
 def CharacterPotentialRewardExcelAddRewardIdField(builder, rewardIdField):
-    builder.PrependInt32Slot(4, rewardIdField, 0)
+    builder.PrependInt64Slot(4, rewardIdField, 0)
 
 def AddRewardIdField(builder, rewardIdField):
     CharacterPotentialRewardExcelAddRewardIdField(builder, rewardIdField)

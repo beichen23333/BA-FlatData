@@ -28,7 +28,7 @@ class MiniGameShootingCharacterExcel(object):
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameShootingCharacterExcel
@@ -90,56 +90,56 @@ class MiniGameShootingCharacterExcel(object):
     def MaxHPField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameShootingCharacterExcel
     def AttackPowerField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameShootingCharacterExcel
     def DefensePowerField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameShootingCharacterExcel
     def CriticalRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameShootingCharacterExcel
     def CriticalDamageRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameShootingCharacterExcel
     def AttackRangeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameShootingCharacterExcel
     def MoveSpeedField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameShootingCharacterExcel
     def ShotTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameShootingCharacterExcel
@@ -167,7 +167,7 @@ class MiniGameShootingCharacterExcel(object):
     def CharacterVoiceGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def MiniGameShootingCharacterExcelStart(builder):
@@ -177,7 +177,7 @@ def Start(builder):
     MiniGameShootingCharacterExcelStart(builder)
 
 def MiniGameShootingCharacterExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(0, uniqueIdField, 0)
+    builder.PrependInt64Slot(0, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     MiniGameShootingCharacterExcelAddUniqueIdField(builder, uniqueIdField)
@@ -225,49 +225,49 @@ def AddDeathSkillDataField(builder, deathSkillDataField):
     MiniGameShootingCharacterExcelAddDeathSkillDataField(builder, deathSkillDataField)
 
 def MiniGameShootingCharacterExcelAddMaxHPField(builder, maxHPField):
-    builder.PrependInt32Slot(7, maxHPField, 0)
+    builder.PrependInt64Slot(7, maxHPField, 0)
 
 def AddMaxHPField(builder, maxHPField):
     MiniGameShootingCharacterExcelAddMaxHPField(builder, maxHPField)
 
 def MiniGameShootingCharacterExcelAddAttackPowerField(builder, attackPowerField):
-    builder.PrependInt32Slot(8, attackPowerField, 0)
+    builder.PrependInt64Slot(8, attackPowerField, 0)
 
 def AddAttackPowerField(builder, attackPowerField):
     MiniGameShootingCharacterExcelAddAttackPowerField(builder, attackPowerField)
 
 def MiniGameShootingCharacterExcelAddDefensePowerField(builder, defensePowerField):
-    builder.PrependInt32Slot(9, defensePowerField, 0)
+    builder.PrependInt64Slot(9, defensePowerField, 0)
 
 def AddDefensePowerField(builder, defensePowerField):
     MiniGameShootingCharacterExcelAddDefensePowerField(builder, defensePowerField)
 
 def MiniGameShootingCharacterExcelAddCriticalRateField(builder, criticalRateField):
-    builder.PrependInt32Slot(10, criticalRateField, 0)
+    builder.PrependInt64Slot(10, criticalRateField, 0)
 
 def AddCriticalRateField(builder, criticalRateField):
     MiniGameShootingCharacterExcelAddCriticalRateField(builder, criticalRateField)
 
 def MiniGameShootingCharacterExcelAddCriticalDamageRateField(builder, criticalDamageRateField):
-    builder.PrependInt32Slot(11, criticalDamageRateField, 0)
+    builder.PrependInt64Slot(11, criticalDamageRateField, 0)
 
 def AddCriticalDamageRateField(builder, criticalDamageRateField):
     MiniGameShootingCharacterExcelAddCriticalDamageRateField(builder, criticalDamageRateField)
 
 def MiniGameShootingCharacterExcelAddAttackRangeField(builder, attackRangeField):
-    builder.PrependInt32Slot(12, attackRangeField, 0)
+    builder.PrependInt64Slot(12, attackRangeField, 0)
 
 def AddAttackRangeField(builder, attackRangeField):
     MiniGameShootingCharacterExcelAddAttackRangeField(builder, attackRangeField)
 
 def MiniGameShootingCharacterExcelAddMoveSpeedField(builder, moveSpeedField):
-    builder.PrependInt32Slot(13, moveSpeedField, 0)
+    builder.PrependInt64Slot(13, moveSpeedField, 0)
 
 def AddMoveSpeedField(builder, moveSpeedField):
     MiniGameShootingCharacterExcelAddMoveSpeedField(builder, moveSpeedField)
 
 def MiniGameShootingCharacterExcelAddShotTimeField(builder, shotTimeField):
-    builder.PrependInt32Slot(14, shotTimeField, 0)
+    builder.PrependInt64Slot(14, shotTimeField, 0)
 
 def AddShotTimeField(builder, shotTimeField):
     MiniGameShootingCharacterExcelAddShotTimeField(builder, shotTimeField)
@@ -291,7 +291,7 @@ def AddIgnoreObstacleCheckField(builder, ignoreObstacleCheckField):
     MiniGameShootingCharacterExcelAddIgnoreObstacleCheckField(builder, ignoreObstacleCheckField)
 
 def MiniGameShootingCharacterExcelAddCharacterVoiceGroupIdField(builder, characterVoiceGroupIdField):
-    builder.PrependInt32Slot(18, characterVoiceGroupIdField, 0)
+    builder.PrependInt64Slot(18, characterVoiceGroupIdField, 0)
 
 def AddCharacterVoiceGroupIdField(builder, characterVoiceGroupIdField):
     MiniGameShootingCharacterExcelAddCharacterVoiceGroupIdField(builder, characterVoiceGroupIdField)

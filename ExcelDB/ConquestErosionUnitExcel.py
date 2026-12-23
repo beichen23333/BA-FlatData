@@ -28,14 +28,14 @@ class ConquestErosionUnitExcel(object):
     def TilePrefabIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestErosionUnitExcel
     def MassErosionUnitIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestErosionUnitExcel
@@ -49,7 +49,7 @@ class ConquestErosionUnitExcel(object):
     def IndividualErosionUnitIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestErosionUnitExcel
@@ -66,13 +66,13 @@ def Start(builder):
     ConquestErosionUnitExcelStart(builder)
 
 def ConquestErosionUnitExcelAddTilePrefabIdField(builder, tilePrefabIdField):
-    builder.PrependInt32Slot(0, tilePrefabIdField, 0)
+    builder.PrependInt64Slot(0, tilePrefabIdField, 0)
 
 def AddTilePrefabIdField(builder, tilePrefabIdField):
     ConquestErosionUnitExcelAddTilePrefabIdField(builder, tilePrefabIdField)
 
 def ConquestErosionUnitExcelAddMassErosionUnitIdField(builder, massErosionUnitIdField):
-    builder.PrependInt32Slot(1, massErosionUnitIdField, 0)
+    builder.PrependInt64Slot(1, massErosionUnitIdField, 0)
 
 def AddMassErosionUnitIdField(builder, massErosionUnitIdField):
     ConquestErosionUnitExcelAddMassErosionUnitIdField(builder, massErosionUnitIdField)
@@ -84,7 +84,7 @@ def AddMassErosionUnitRotationYField(builder, massErosionUnitRotationYField):
     ConquestErosionUnitExcelAddMassErosionUnitRotationYField(builder, massErosionUnitRotationYField)
 
 def ConquestErosionUnitExcelAddIndividualErosionUnitIdField(builder, individualErosionUnitIdField):
-    builder.PrependInt32Slot(3, individualErosionUnitIdField, 0)
+    builder.PrependInt64Slot(3, individualErosionUnitIdField, 0)
 
 def AddIndividualErosionUnitIdField(builder, individualErosionUnitIdField):
     ConquestErosionUnitExcelAddIndividualErosionUnitIdField(builder, individualErosionUnitIdField)

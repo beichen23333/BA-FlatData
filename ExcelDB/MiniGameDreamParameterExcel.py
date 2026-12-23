@@ -28,14 +28,14 @@ class MiniGameDreamParameterExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamParameterExcel
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamParameterExcel
@@ -63,28 +63,28 @@ class MiniGameDreamParameterExcel(object):
     def ParameterBaseField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamParameterExcel
     def ParameterBaseMaxField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamParameterExcel
     def ParameterMinField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamParameterExcel
     def ParameterMaxField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def MiniGameDreamParameterExcelStart(builder):
@@ -94,13 +94,13 @@ def Start(builder):
     MiniGameDreamParameterExcelStart(builder)
 
 def MiniGameDreamParameterExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     MiniGameDreamParameterExcelAddIdField(builder, idField)
 
 def MiniGameDreamParameterExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(1, eventContentIdField, 0)
+    builder.PrependInt64Slot(1, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MiniGameDreamParameterExcelAddEventContentIdField(builder, eventContentIdField)
@@ -124,25 +124,25 @@ def AddIconPathField(builder, iconPathField):
     MiniGameDreamParameterExcelAddIconPathField(builder, iconPathField)
 
 def MiniGameDreamParameterExcelAddParameterBaseField(builder, parameterBaseField):
-    builder.PrependInt32Slot(5, parameterBaseField, 0)
+    builder.PrependInt64Slot(5, parameterBaseField, 0)
 
 def AddParameterBaseField(builder, parameterBaseField):
     MiniGameDreamParameterExcelAddParameterBaseField(builder, parameterBaseField)
 
 def MiniGameDreamParameterExcelAddParameterBaseMaxField(builder, parameterBaseMaxField):
-    builder.PrependInt32Slot(6, parameterBaseMaxField, 0)
+    builder.PrependInt64Slot(6, parameterBaseMaxField, 0)
 
 def AddParameterBaseMaxField(builder, parameterBaseMaxField):
     MiniGameDreamParameterExcelAddParameterBaseMaxField(builder, parameterBaseMaxField)
 
 def MiniGameDreamParameterExcelAddParameterMinField(builder, parameterMinField):
-    builder.PrependInt32Slot(7, parameterMinField, 0)
+    builder.PrependInt64Slot(7, parameterMinField, 0)
 
 def AddParameterMinField(builder, parameterMinField):
     MiniGameDreamParameterExcelAddParameterMinField(builder, parameterMinField)
 
 def MiniGameDreamParameterExcelAddParameterMaxField(builder, parameterMaxField):
-    builder.PrependInt32Slot(8, parameterMaxField, 0)
+    builder.PrependInt64Slot(8, parameterMaxField, 0)
 
 def AddParameterMaxField(builder, parameterMaxField):
     MiniGameDreamParameterExcelAddParameterMaxField(builder, parameterMaxField)

@@ -28,14 +28,14 @@ class ShopCashScenarioResourceInfoExcel(object):
     def ScenarioResrouceInfoIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopCashScenarioResourceInfoExcel
     def ShopCashIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopCashScenarioResourceInfoExcel
@@ -66,13 +66,13 @@ def Start(builder):
     ShopCashScenarioResourceInfoExcelStart(builder)
 
 def ShopCashScenarioResourceInfoExcelAddScenarioResrouceInfoIdField(builder, scenarioResrouceInfoIdField):
-    builder.PrependInt32Slot(0, scenarioResrouceInfoIdField, 0)
+    builder.PrependInt64Slot(0, scenarioResrouceInfoIdField, 0)
 
 def AddScenarioResrouceInfoIdField(builder, scenarioResrouceInfoIdField):
     ShopCashScenarioResourceInfoExcelAddScenarioResrouceInfoIdField(builder, scenarioResrouceInfoIdField)
 
 def ShopCashScenarioResourceInfoExcelAddShopCashIdField(builder, shopCashIdField):
-    builder.PrependInt32Slot(1, shopCashIdField, 0)
+    builder.PrependInt64Slot(1, shopCashIdField, 0)
 
 def AddShopCashIdField(builder, shopCashIdField):
     ShopCashScenarioResourceInfoExcelAddShopCashIdField(builder, shopCashIdField)

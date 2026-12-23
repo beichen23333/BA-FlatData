@@ -28,7 +28,7 @@ class CharacterSettingExcel(object):
     def CharacterSettingIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterSettingExcel
@@ -213,7 +213,7 @@ def Start(builder):
     CharacterSettingExcelStart(builder)
 
 def CharacterSettingExcelAddCharacterSettingIdField(builder, characterSettingIdField):
-    builder.PrependInt32Slot(0, characterSettingIdField, 0)
+    builder.PrependInt64Slot(0, characterSettingIdField, 0)
 
 def AddCharacterSettingIdField(builder, characterSettingIdField):
     CharacterSettingExcelAddCharacterSettingIdField(builder, characterSettingIdField)

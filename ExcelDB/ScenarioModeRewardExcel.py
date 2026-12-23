@@ -28,7 +28,7 @@ class ScenarioModeRewardExcel(object):
     def ScenarioModeRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioModeRewardExcel
@@ -56,7 +56,7 @@ class ScenarioModeRewardExcel(object):
     def RewardParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioModeRewardExcel
@@ -80,7 +80,7 @@ def Start(builder):
     ScenarioModeRewardExcelStart(builder)
 
 def ScenarioModeRewardExcelAddScenarioModeRewardIdField(builder, scenarioModeRewardIdField):
-    builder.PrependInt32Slot(0, scenarioModeRewardIdField, 0)
+    builder.PrependInt64Slot(0, scenarioModeRewardIdField, 0)
 
 def AddScenarioModeRewardIdField(builder, scenarioModeRewardIdField):
     ScenarioModeRewardExcelAddScenarioModeRewardIdField(builder, scenarioModeRewardIdField)
@@ -104,7 +104,7 @@ def AddRewardParcelTypeField(builder, rewardParcelTypeField):
     ScenarioModeRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
 
 def ScenarioModeRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField):
-    builder.PrependInt32Slot(4, rewardParcelIdField, 0)
+    builder.PrependInt64Slot(4, rewardParcelIdField, 0)
 
 def AddRewardParcelIdField(builder, rewardParcelIdField):
     ScenarioModeRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField)

@@ -28,14 +28,14 @@ class MinigameTBGEncounterExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGEncounterExcel
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGEncounterExcel
@@ -91,7 +91,7 @@ class MinigameTBGEncounterExcel(object):
     def OptionGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGEncounterExcel
@@ -192,13 +192,13 @@ def Start(builder):
     MinigameTBGEncounterExcelStart(builder)
 
 def MinigameTBGEncounterExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MinigameTBGEncounterExcelAddEventContentIdField(builder, eventContentIdField)
 
 def MinigameTBGEncounterExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(1, uniqueIdField, 0)
+    builder.PrependInt64Slot(1, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     MinigameTBGEncounterExcelAddUniqueIdField(builder, uniqueIdField)
@@ -246,7 +246,7 @@ def AddEnemyNameLocalizeField(builder, enemyNameLocalizeField):
     MinigameTBGEncounterExcelAddEnemyNameLocalizeField(builder, enemyNameLocalizeField)
 
 def MinigameTBGEncounterExcelAddOptionGroupIdField(builder, optionGroupIdField):
-    builder.PrependInt32Slot(9, optionGroupIdField, 0)
+    builder.PrependInt64Slot(9, optionGroupIdField, 0)
 
 def AddOptionGroupIdField(builder, optionGroupIdField):
     MinigameTBGEncounterExcelAddOptionGroupIdField(builder, optionGroupIdField)

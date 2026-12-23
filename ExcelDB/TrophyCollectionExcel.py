@@ -28,7 +28,7 @@ class TrophyCollectionExcel(object):
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TrophyCollectionExcel
@@ -43,14 +43,14 @@ class TrophyCollectionExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # TrophyCollectionExcel
     def FurnitureIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # TrophyCollectionExcel
@@ -72,7 +72,7 @@ def Start(builder):
     TrophyCollectionExcelStart(builder)
 
 def TrophyCollectionExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(0, groupIdField, 0)
+    builder.PrependInt64Slot(0, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     TrophyCollectionExcelAddGroupIdField(builder, groupIdField)
@@ -90,7 +90,7 @@ def AddFurnitureIdField(builder, furnitureIdField):
     TrophyCollectionExcelAddFurnitureIdField(builder, furnitureIdField)
 
 def TrophyCollectionExcelStartFurnitureIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartFurnitureIdFieldVector(builder, numElems: int) -> int:
     return TrophyCollectionExcelStartFurnitureIdFieldVector(builder, numElems)

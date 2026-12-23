@@ -28,21 +28,21 @@ class ArenaSeasonCloseRewardExcel(object):
     def SeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ArenaSeasonCloseRewardExcel
     def RankStartField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ArenaSeasonCloseRewardExcel
     def RankEndField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ArenaSeasonCloseRewardExcel
@@ -77,14 +77,14 @@ class ArenaSeasonCloseRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ArenaSeasonCloseRewardExcel
     def RewardParcelUniqueIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ArenaSeasonCloseRewardExcel
@@ -104,14 +104,14 @@ class ArenaSeasonCloseRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ArenaSeasonCloseRewardExcel
     def RewardParcelAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ArenaSeasonCloseRewardExcel
@@ -133,19 +133,19 @@ def Start(builder):
     ArenaSeasonCloseRewardExcelStart(builder)
 
 def ArenaSeasonCloseRewardExcelAddSeasonIdField(builder, seasonIdField):
-    builder.PrependInt32Slot(0, seasonIdField, 0)
+    builder.PrependInt64Slot(0, seasonIdField, 0)
 
 def AddSeasonIdField(builder, seasonIdField):
     ArenaSeasonCloseRewardExcelAddSeasonIdField(builder, seasonIdField)
 
 def ArenaSeasonCloseRewardExcelAddRankStartField(builder, rankStartField):
-    builder.PrependInt32Slot(1, rankStartField, 0)
+    builder.PrependInt64Slot(1, rankStartField, 0)
 
 def AddRankStartField(builder, rankStartField):
     ArenaSeasonCloseRewardExcelAddRankStartField(builder, rankStartField)
 
 def ArenaSeasonCloseRewardExcelAddRankEndField(builder, rankEndField):
-    builder.PrependInt32Slot(2, rankEndField, 0)
+    builder.PrependInt64Slot(2, rankEndField, 0)
 
 def AddRankEndField(builder, rankEndField):
     ArenaSeasonCloseRewardExcelAddRankEndField(builder, rankEndField)
@@ -169,7 +169,7 @@ def AddRewardParcelUniqueIdField(builder, rewardParcelUniqueIdField):
     ArenaSeasonCloseRewardExcelAddRewardParcelUniqueIdField(builder, rewardParcelUniqueIdField)
 
 def ArenaSeasonCloseRewardExcelStartRewardParcelUniqueIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelUniqueIdFieldVector(builder, numElems: int) -> int:
     return ArenaSeasonCloseRewardExcelStartRewardParcelUniqueIdFieldVector(builder, numElems)
@@ -181,7 +181,7 @@ def AddRewardParcelAmountField(builder, rewardParcelAmountField):
     ArenaSeasonCloseRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)
 
 def ArenaSeasonCloseRewardExcelStartRewardParcelAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelAmountFieldVector(builder, numElems: int) -> int:
     return ArenaSeasonCloseRewardExcelStartRewardParcelAmountFieldVector(builder, numElems)

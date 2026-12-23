@@ -28,7 +28,7 @@ class MemoryLobbyExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MemoryLobbyExcel
@@ -49,7 +49,7 @@ class MemoryLobbyExcel(object):
     def CharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MemoryLobbyExcel
@@ -84,7 +84,7 @@ class MemoryLobbyExcel(object):
     def BGMIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MemoryLobbyExcel
@@ -108,7 +108,7 @@ def Start(builder):
     MemoryLobbyExcelStart(builder)
 
 def MemoryLobbyExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     MemoryLobbyExcelAddIdField(builder, idField)
@@ -126,7 +126,7 @@ def AddLocalizeEtcIdField(builder, localizeEtcIdField):
     MemoryLobbyExcelAddLocalizeEtcIdField(builder, localizeEtcIdField)
 
 def MemoryLobbyExcelAddCharacterIdField(builder, characterIdField):
-    builder.PrependInt32Slot(3, characterIdField, 0)
+    builder.PrependInt64Slot(3, characterIdField, 0)
 
 def AddCharacterIdField(builder, characterIdField):
     MemoryLobbyExcelAddCharacterIdField(builder, characterIdField)
@@ -156,7 +156,7 @@ def AddRewardTextureNameField(builder, rewardTextureNameField):
     MemoryLobbyExcelAddRewardTextureNameField(builder, rewardTextureNameField)
 
 def MemoryLobbyExcelAddBGMIdField(builder, bGMIdField):
-    builder.PrependInt32Slot(8, bGMIdField, 0)
+    builder.PrependInt64Slot(8, bGMIdField, 0)
 
 def AddBGMIdField(builder, bGMIdField):
     MemoryLobbyExcelAddBGMIdField(builder, bGMIdField)

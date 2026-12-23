@@ -216,8 +216,8 @@ def pack_Excel_BattleExcel(builder: flatbuffers.Builder, data: dict, encrypt=Tru
 
 def pack_Excel_BossPhaseExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("BossPhase") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    AIPhase_val = convert_int(data.get('AIPhase', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    AIPhase_val = convert_long(data.get('AIPhase', 0), password)
     NormalAttackSkillUniqueName_off = builder.CreateString(encrypt_string(data.get('NormalAttackSkillUniqueName', ''), password))
     UseExSkill_vec = 0
     if 'UseExSkill' in data:
@@ -235,7 +235,7 @@ def pack_Excel_BossPhaseExcel(builder: flatbuffers.Builder, data: dict, encrypt=
 
 def pack_Excel_BuffParticleExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("BuffParticle") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     UniqueName_off = builder.CreateString(encrypt_string(data.get('UniqueName', ''), password))
     BuffType_off = builder.CreateString(encrypt_string(data.get('BuffType', ''), password))
     BuffName_off = builder.CreateString(encrypt_string(data.get('BuffName', ''), password))
@@ -250,10 +250,10 @@ def pack_Excel_BuffParticleExcel(builder: flatbuffers.Builder, data: dict, encry
 
 def pack_Excel_CharacterDialogEmojiExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterDialogEmoji") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     TargetIndex_val = convert_int(data.get('TargetIndex', 0), password)
     DialogType_off = builder.CreateString(encrypt_string(data.get('DialogType', ''), password))
-    Duration_val = convert_int(data.get('Duration', 0), password)
+    Duration_val = convert_long(data.get('Duration', 0), password)
     HideUI_val = data.get('HideUI', 0)
     LocalizeKR_off = builder.CreateString(encrypt_string(data.get('LocalizeKR', ''), password))
     LocalizeJP_off = builder.CreateString(encrypt_string(data.get('LocalizeJP', ''), password))
@@ -269,11 +269,11 @@ def pack_Excel_CharacterDialogEmojiExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_Excel_CharacterDialogFieldExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterDialogField") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     Phase_val = convert_int(data.get('Phase', 0), password)
     TargetIndex_val = convert_int(data.get('TargetIndex', 0), password)
     DialogType_val = convert_int(data.get('DialogType', 0), password)
-    Duration_val = convert_int(data.get('Duration', 0), password)
+    Duration_val = convert_long(data.get('Duration', 0), password)
     MotionName_off = builder.CreateString(encrypt_string(data.get('MotionName', ''), password))
     IsInteractionDialog_val = data.get('IsInteractionDialog', 0)
     HideUI_val = data.get('HideUI', 0)
@@ -295,7 +295,7 @@ def pack_Excel_CharacterDialogFieldExcel(builder: flatbuffers.Builder, data: dic
 def pack_Excel_ClearDeckRuleExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ClearDeckRule") if encrypt else None
     ContentType_val = convert_int(data.get('ContentType', 0), password)
-    SizeLimit_val = convert_int(data.get('SizeLimit', 0), password)
+    SizeLimit_val = convert_long(data.get('SizeLimit', 0), password)
     Excel.ClearDeckRuleExcel.Start(builder)
     Excel.ClearDeckRuleExcel.AddContentTypeField(builder, ContentType_val)
     Excel.ClearDeckRuleExcel.AddSizeLimitField(builder, SizeLimit_val)
@@ -303,23 +303,23 @@ def pack_Excel_ClearDeckRuleExcel(builder: flatbuffers.Builder, data: dict, encr
 
 def pack_Excel_ConquestStepExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ConquestStep") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     MapDifficulty_val = convert_int(data.get('MapDifficulty', 0), password)
     Step_val = convert_int(data.get('Step', 0), password)
     StepGoalLocalize_off = builder.CreateString(encrypt_string(data.get('StepGoalLocalize', ''), password))
-    StepEnterScenarioGroupId_val = convert_int(data.get('StepEnterScenarioGroupId', 0), password)
+    StepEnterScenarioGroupId_val = convert_long(data.get('StepEnterScenarioGroupId', 0), password)
     StepEnterItemType_val = convert_int(data.get('StepEnterItemType', 0), password)
-    StepEnterItemUniqueId_val = convert_int(data.get('StepEnterItemUniqueId', 0), password)
-    StepEnterItemAmount_val = convert_int(data.get('StepEnterItemAmount', 0), password)
+    StepEnterItemUniqueId_val = convert_long(data.get('StepEnterItemUniqueId', 0), password)
+    StepEnterItemAmount_val = convert_long(data.get('StepEnterItemAmount', 0), password)
     UnexpectedEventUnitId_vec = 0
     if 'UnexpectedEventUnitId' in data:
         UnexpectedEventUnitId_items = data['UnexpectedEventUnitId']
         Excel.ConquestStepExcel.StartUnexpectedEventUnitIdFieldVector(builder, len(UnexpectedEventUnitId_items))
         for item in reversed(UnexpectedEventUnitId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         UnexpectedEventUnitId_vec = builder.EndVector()
     UnexpectedEventPrefab_off = builder.CreateString(encrypt_string(data.get('UnexpectedEventPrefab', ''), password))
-    TreasureBoxObjectId_val = convert_int(data.get('TreasureBoxObjectId', 0), password)
+    TreasureBoxObjectId_val = convert_long(data.get('TreasureBoxObjectId', 0), password)
     TreasureBoxCountPerStepOpen_val = convert_int(data.get('TreasureBoxCountPerStepOpen', 0), password)
     Excel.ConquestStepExcel.Start(builder)
     Excel.ConquestStepExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -338,15 +338,15 @@ def pack_Excel_ConquestStepExcel(builder: flatbuffers.Builder, data: dict, encry
 
 def pack_Excel_ConstArenaExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ConstArena") if encrypt else None
-    AttackCoolTime_val = convert_int(data.get('AttackCoolTime', 0), password)
-    BattleDuration_val = convert_int(data.get('BattleDuration', 0), password)
-    DefenseCoolTime_val = convert_int(data.get('DefenseCoolTime', 0), password)
-    TSSStartCoolTime_val = convert_int(data.get('TSSStartCoolTime', 0), password)
-    EndAlarm_val = convert_int(data.get('EndAlarm', 0), password)
-    TimeRewardMaxAmount_val = convert_int(data.get('TimeRewardMaxAmount', 0), password)
+    AttackCoolTime_val = convert_long(data.get('AttackCoolTime', 0), password)
+    BattleDuration_val = convert_long(data.get('BattleDuration', 0), password)
+    DefenseCoolTime_val = convert_long(data.get('DefenseCoolTime', 0), password)
+    TSSStartCoolTime_val = convert_long(data.get('TSSStartCoolTime', 0), password)
+    EndAlarm_val = convert_long(data.get('EndAlarm', 0), password)
+    TimeRewardMaxAmount_val = convert_long(data.get('TimeRewardMaxAmount', 0), password)
     EnterCostType_val = convert_int(data.get('EnterCostType', 0), password)
-    EnterCostId_val = convert_int(data.get('EnterCostId', 0), password)
-    TicketCost_val = convert_int(data.get('TicketCost', 0), password)
+    EnterCostId_val = convert_long(data.get('EnterCostId', 0), password)
+    TicketCost_val = convert_long(data.get('TicketCost', 0), password)
     DailyRewardResetTime_off = builder.CreateString(encrypt_string(data.get('DailyRewardResetTime', ''), password))
     OpenScenarioId_off = builder.CreateString(encrypt_string(data.get('OpenScenarioId', ''), password))
     CharacterSlotHideRank_vec = 0
@@ -354,22 +354,22 @@ def pack_Excel_ConstArenaExcel(builder: flatbuffers.Builder, data: dict, encrypt
         CharacterSlotHideRank_items = data['CharacterSlotHideRank']
         Excel.ConstArenaExcel.StartCharacterSlotHideRankFieldVector(builder, len(CharacterSlotHideRank_items))
         for item in reversed(CharacterSlotHideRank_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         CharacterSlotHideRank_vec = builder.EndVector()
-    MapSlotHideRank_val = convert_int(data.get('MapSlotHideRank', 0), password)
+    MapSlotHideRank_val = convert_long(data.get('MapSlotHideRank', 0), password)
     RelativeOpponentRankStart_vec = 0
     if 'RelativeOpponentRankStart' in data:
         RelativeOpponentRankStart_items = data['RelativeOpponentRankStart']
         Excel.ConstArenaExcel.StartRelativeOpponentRankStartFieldVector(builder, len(RelativeOpponentRankStart_items))
         for item in reversed(RelativeOpponentRankStart_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RelativeOpponentRankStart_vec = builder.EndVector()
     RelativeOpponentRankEnd_vec = 0
     if 'RelativeOpponentRankEnd' in data:
         RelativeOpponentRankEnd_items = data['RelativeOpponentRankEnd']
         Excel.ConstArenaExcel.StartRelativeOpponentRankEndFieldVector(builder, len(RelativeOpponentRankEnd_items))
         for item in reversed(RelativeOpponentRankEnd_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RelativeOpponentRankEnd_vec = builder.EndVector()
     ModifiedStatType_vec = 0
     if 'ModifiedStatType' in data:
@@ -383,14 +383,14 @@ def pack_Excel_ConstArenaExcel(builder: flatbuffers.Builder, data: dict, encrypt
         StatMulFactor_items = data['StatMulFactor']
         Excel.ConstArenaExcel.StartStatMulFactorFieldVector(builder, len(StatMulFactor_items))
         for item in reversed(StatMulFactor_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         StatMulFactor_vec = builder.EndVector()
     StatSumFactor_vec = 0
     if 'StatSumFactor' in data:
         StatSumFactor_items = data['StatSumFactor']
         Excel.ConstArenaExcel.StartStatSumFactorFieldVector(builder, len(StatSumFactor_items))
         for item in reversed(StatSumFactor_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         StatSumFactor_vec = builder.EndVector()
     NPCName_vec = 0
     if 'NPCName' in data:
@@ -400,19 +400,19 @@ def pack_Excel_ConstArenaExcel(builder: flatbuffers.Builder, data: dict, encrypt
         for offset in reversed(NPCName_offsets):
             builder.PrependUOffsetTRelative(offset)
         NPCName_vec = builder.EndVector()
-    NPCMainCharacterCount_val = convert_int(data.get('NPCMainCharacterCount', 0), password)
-    NPCSupportCharacterCount_val = convert_int(data.get('NPCSupportCharacterCount', 0), password)
-    NPCCharacterSkillLevel_val = convert_int(data.get('NPCCharacterSkillLevel', 0), password)
-    TimeSpanInDaysForBattleHistory_val = convert_int(data.get('TimeSpanInDaysForBattleHistory', 0), password)
+    NPCMainCharacterCount_val = convert_long(data.get('NPCMainCharacterCount', 0), password)
+    NPCSupportCharacterCount_val = convert_long(data.get('NPCSupportCharacterCount', 0), password)
+    NPCCharacterSkillLevel_val = convert_long(data.get('NPCCharacterSkillLevel', 0), password)
+    TimeSpanInDaysForBattleHistory_val = convert_long(data.get('TimeSpanInDaysForBattleHistory', 0), password)
     HiddenCharacterImagePath_off = builder.CreateString(encrypt_string(data.get('HiddenCharacterImagePath', ''), password))
-    DefenseVictoryRewardMaxCount_val = convert_int(data.get('DefenseVictoryRewardMaxCount', 0), password)
-    TopRankerCountLimit_val = convert_int(data.get('TopRankerCountLimit', 0), password)
-    AutoRefreshIntervalMilliSeconds_val = convert_int(data.get('AutoRefreshIntervalMilliSeconds', 0), password)
-    EchelonSettingIntervalMilliSeconds_val = convert_int(data.get('EchelonSettingIntervalMilliSeconds', 0), password)
-    SkipAllowedTimeMilliSeconds_val = convert_int(data.get('SkipAllowedTimeMilliSeconds', 0), password)
+    DefenseVictoryRewardMaxCount_val = convert_long(data.get('DefenseVictoryRewardMaxCount', 0), password)
+    TopRankerCountLimit_val = convert_long(data.get('TopRankerCountLimit', 0), password)
+    AutoRefreshIntervalMilliSeconds_val = convert_long(data.get('AutoRefreshIntervalMilliSeconds', 0), password)
+    EchelonSettingIntervalMilliSeconds_val = convert_long(data.get('EchelonSettingIntervalMilliSeconds', 0), password)
+    SkipAllowedTimeMilliSeconds_val = convert_long(data.get('SkipAllowedTimeMilliSeconds', 0), password)
     ShowSeasonChangeInfoStartTime_off = builder.CreateString(encrypt_string(data.get('ShowSeasonChangeInfoStartTime', ''), password))
     ShowSeasonChangeInfoEndTime_off = builder.CreateString(encrypt_string(data.get('ShowSeasonChangeInfoEndTime', ''), password))
-    ShowSeasonId_val = convert_int(data.get('ShowSeasonId', 0), password)
+    ShowSeasonId_val = convert_long(data.get('ShowSeasonId', 0), password)
     ArenaHistoryQueryLimitDays_val = convert_int(data.get('ArenaHistoryQueryLimitDays', 0), password)
     Excel.ConstArenaExcel.Start(builder)
     Excel.ConstArenaExcel.AddAttackCoolTimeField(builder, AttackCoolTime_val)
@@ -479,76 +479,76 @@ def pack_Excel_ConstCombatExcel(builder: flatbuffers.Builder, data: dict, encryp
     PublicSpeechBubbleOffsetY_val = encrypt_float(data.get('PublicSpeechBubbleOffsetY', 0), password)
     PublicSpeechBubbleOffsetZ_val = encrypt_float(data.get('PublicSpeechBubbleOffsetZ', 0), password)
     ShowRaidListCount_val = convert_int(data.get('ShowRaidListCount', 0), password)
-    MaxRaidTicketCount_val = convert_int(data.get('MaxRaidTicketCount', 0), password)
-    MaxRaidBossSkillSlot_val = convert_int(data.get('MaxRaidBossSkillSlot', 0), password)
+    MaxRaidTicketCount_val = convert_long(data.get('MaxRaidTicketCount', 0), password)
+    MaxRaidBossSkillSlot_val = convert_long(data.get('MaxRaidBossSkillSlot', 0), password)
     EngageTimelinePath_off = builder.CreateString(encrypt_string(data.get('EngageTimelinePath', ''), password))
     EngageWithSupporterTimelinePath_off = builder.CreateString(encrypt_string(data.get('EngageWithSupporterTimelinePath', ''), password))
     VictoryTimelinePath_off = builder.CreateString(encrypt_string(data.get('VictoryTimelinePath', ''), password))
-    TimeLimitAlarm_val = convert_int(data.get('TimeLimitAlarm', 0), password)
+    TimeLimitAlarm_val = convert_long(data.get('TimeLimitAlarm', 0), password)
     EchelonMaxCommonCost_val = convert_int(data.get('EchelonMaxCommonCost', 0), password)
     EchelonInitCommonCost_val = convert_int(data.get('EchelonInitCommonCost', 0), password)
-    SkillSlotCoolTime_val = convert_int(data.get('SkillSlotCoolTime', 0), password)
-    EnemyRegenCost_val = convert_int(data.get('EnemyRegenCost', 0), password)
-    ChampionRegenCost_val = convert_int(data.get('ChampionRegenCost', 0), password)
-    PlayerRegenCostDelay_val = convert_int(data.get('PlayerRegenCostDelay', 0), password)
-    PlayerAutoUseStartDelay_val = convert_int(data.get('PlayerAutoUseStartDelay', 0), password)
-    CrowdControlFactor_val = convert_int(data.get('CrowdControlFactor', 0), password)
+    SkillSlotCoolTime_val = convert_long(data.get('SkillSlotCoolTime', 0), password)
+    EnemyRegenCost_val = convert_long(data.get('EnemyRegenCost', 0), password)
+    ChampionRegenCost_val = convert_long(data.get('ChampionRegenCost', 0), password)
+    PlayerRegenCostDelay_val = convert_long(data.get('PlayerRegenCostDelay', 0), password)
+    PlayerAutoUseStartDelay_val = convert_long(data.get('PlayerAutoUseStartDelay', 0), password)
+    CrowdControlFactor_val = convert_long(data.get('CrowdControlFactor', 0), password)
     RaidOpenScenarioId_off = builder.CreateString(encrypt_string(data.get('RaidOpenScenarioId', ''), password))
     EliminateRaidOpenScenarioId_off = builder.CreateString(encrypt_string(data.get('EliminateRaidOpenScenarioId', ''), password))
-    DefenceConstA_val = convert_int(data.get('DefenceConstA', 0), password)
-    DefenceConstB_val = convert_int(data.get('DefenceConstB', 0), password)
-    DefenceConstC_val = convert_int(data.get('DefenceConstC', 0), password)
-    DefenceConstD_val = convert_int(data.get('DefenceConstD', 0), password)
-    AccuracyConstA_val = convert_int(data.get('AccuracyConstA', 0), password)
-    AccuracyConstB_val = convert_int(data.get('AccuracyConstB', 0), password)
-    AccuracyConstC_val = convert_int(data.get('AccuracyConstC', 0), password)
-    AccuracyConstD_val = convert_int(data.get('AccuracyConstD', 0), password)
-    CriticalConstA_val = convert_int(data.get('CriticalConstA', 0), password)
-    CriticalConstB_val = convert_int(data.get('CriticalConstB', 0), password)
-    CriticalConstC_val = convert_int(data.get('CriticalConstC', 0), password)
-    CriticalConstD_val = convert_int(data.get('CriticalConstD', 0), password)
+    DefenceConstA_val = convert_long(data.get('DefenceConstA', 0), password)
+    DefenceConstB_val = convert_long(data.get('DefenceConstB', 0), password)
+    DefenceConstC_val = convert_long(data.get('DefenceConstC', 0), password)
+    DefenceConstD_val = convert_long(data.get('DefenceConstD', 0), password)
+    AccuracyConstA_val = convert_long(data.get('AccuracyConstA', 0), password)
+    AccuracyConstB_val = convert_long(data.get('AccuracyConstB', 0), password)
+    AccuracyConstC_val = convert_long(data.get('AccuracyConstC', 0), password)
+    AccuracyConstD_val = convert_long(data.get('AccuracyConstD', 0), password)
+    CriticalConstA_val = convert_long(data.get('CriticalConstA', 0), password)
+    CriticalConstB_val = convert_long(data.get('CriticalConstB', 0), password)
+    CriticalConstC_val = convert_long(data.get('CriticalConstC', 0), password)
+    CriticalConstD_val = convert_long(data.get('CriticalConstD', 0), password)
     MaxGroupBuffLevel_val = convert_int(data.get('MaxGroupBuffLevel', 0), password)
     EmojiDefaultTime_val = convert_int(data.get('EmojiDefaultTime', 0), password)
-    TimeLineActionRotateSpeed_val = convert_int(data.get('TimeLineActionRotateSpeed', 0), password)
-    BodyRotateSpeed_val = convert_int(data.get('BodyRotateSpeed', 0), password)
-    NormalTimeScale_val = convert_int(data.get('NormalTimeScale', 0), password)
-    FastTimeScale_val = convert_int(data.get('FastTimeScale', 0), password)
-    BulletTimeScale_val = convert_int(data.get('BulletTimeScale', 0), password)
-    UIDisplayDelayAfterSkillCutIn_val = convert_int(data.get('UIDisplayDelayAfterSkillCutIn', 0), password)
+    TimeLineActionRotateSpeed_val = convert_long(data.get('TimeLineActionRotateSpeed', 0), password)
+    BodyRotateSpeed_val = convert_long(data.get('BodyRotateSpeed', 0), password)
+    NormalTimeScale_val = convert_long(data.get('NormalTimeScale', 0), password)
+    FastTimeScale_val = convert_long(data.get('FastTimeScale', 0), password)
+    BulletTimeScale_val = convert_long(data.get('BulletTimeScale', 0), password)
+    UIDisplayDelayAfterSkillCutIn_val = convert_long(data.get('UIDisplayDelayAfterSkillCutIn', 0), password)
     UseInitialRangeForCoverMove_val = data.get('UseInitialRangeForCoverMove', 0)
-    SlowTimeScale_val = convert_int(data.get('SlowTimeScale', 0), password)
+    SlowTimeScale_val = convert_long(data.get('SlowTimeScale', 0), password)
     AimIKMinDegree_val = encrypt_float(data.get('AimIKMinDegree', 0), password)
     AimIKMaxDegree_val = encrypt_float(data.get('AimIKMaxDegree', 0), password)
     MinimumClearTime_val = convert_int(data.get('MinimumClearTime', 0), password)
     MinimumClearLevelGap_val = convert_int(data.get('MinimumClearLevelGap', 0), password)
     CheckCheaterMaxUseCostNonArena_val = convert_int(data.get('CheckCheaterMaxUseCostNonArena', 0), password)
     CheckCheaterMaxUseCostArena_val = convert_int(data.get('CheckCheaterMaxUseCostArena', 0), password)
-    AllowedMaxTimeScale_val = convert_int(data.get('AllowedMaxTimeScale', 0), password)
-    RandomAnimationOutput_val = convert_int(data.get('RandomAnimationOutput', 0), password)
-    SummonedTeleportDistance_val = convert_int(data.get('SummonedTeleportDistance', 0), password)
+    AllowedMaxTimeScale_val = convert_long(data.get('AllowedMaxTimeScale', 0), password)
+    RandomAnimationOutput_val = convert_long(data.get('RandomAnimationOutput', 0), password)
+    SummonedTeleportDistance_val = convert_long(data.get('SummonedTeleportDistance', 0), password)
     ArenaMinimumClearTime_val = convert_int(data.get('ArenaMinimumClearTime', 0), password)
-    WORLDBOSSBATTLELITTLE_val = convert_int(data.get('WORLDBOSSBATTLELITTLE', 0), password)
-    WORLDBOSSBATTLEMIDDLE_val = convert_int(data.get('WORLDBOSSBATTLEMIDDLE', 0), password)
-    WORLDBOSSBATTLEHIGH_val = convert_int(data.get('WORLDBOSSBATTLEHIGH', 0), password)
-    WORLDBOSSBATTLEVERYHIGH_val = convert_int(data.get('WORLDBOSSBATTLEVERYHIGH', 0), password)
-    WorldRaidAutoSyncTermSecond_val = convert_int(data.get('WorldRaidAutoSyncTermSecond', 0), password)
-    WorldRaidBossHpDecreaseTerm_val = convert_int(data.get('WorldRaidBossHpDecreaseTerm', 0), password)
-    WorldRaidBossParcelReactionDelay_val = convert_int(data.get('WorldRaidBossParcelReactionDelay', 0), password)
-    RaidRankingJumpMinimumWaitingTime_val = convert_int(data.get('RaidRankingJumpMinimumWaitingTime', 0), password)
+    WORLDBOSSBATTLELITTLE_val = convert_long(data.get('WORLDBOSSBATTLELITTLE', 0), password)
+    WORLDBOSSBATTLEMIDDLE_val = convert_long(data.get('WORLDBOSSBATTLEMIDDLE', 0), password)
+    WORLDBOSSBATTLEHIGH_val = convert_long(data.get('WORLDBOSSBATTLEHIGH', 0), password)
+    WORLDBOSSBATTLEVERYHIGH_val = convert_long(data.get('WORLDBOSSBATTLEVERYHIGH', 0), password)
+    WorldRaidAutoSyncTermSecond_val = convert_long(data.get('WorldRaidAutoSyncTermSecond', 0), password)
+    WorldRaidBossHpDecreaseTerm_val = convert_long(data.get('WorldRaidBossHpDecreaseTerm', 0), password)
+    WorldRaidBossParcelReactionDelay_val = convert_long(data.get('WorldRaidBossParcelReactionDelay', 0), password)
+    RaidRankingJumpMinimumWaitingTime_val = convert_long(data.get('RaidRankingJumpMinimumWaitingTime', 0), password)
     EffectTeleportDistance_val = encrypt_float(data.get('EffectTeleportDistance', 0), password)
-    AuraExitThresholdMargin_val = convert_int(data.get('AuraExitThresholdMargin', 0), password)
-    TSAInteractionDamageFactor_val = convert_int(data.get('TSAInteractionDamageFactor', 0), password)
-    VictoryInteractionRate_val = convert_int(data.get('VictoryInteractionRate', 0), password)
+    AuraExitThresholdMargin_val = convert_long(data.get('AuraExitThresholdMargin', 0), password)
+    TSAInteractionDamageFactor_val = convert_long(data.get('TSAInteractionDamageFactor', 0), password)
+    VictoryInteractionRate_val = convert_long(data.get('VictoryInteractionRate', 0), password)
     EchelonExtensionEngageTimelinePath_off = builder.CreateString(encrypt_string(data.get('EchelonExtensionEngageTimelinePath', ''), password))
     EchelonExtensionEngageWithSupporterTimelinePath_off = builder.CreateString(encrypt_string(data.get('EchelonExtensionEngageWithSupporterTimelinePath', ''), password))
     EchelonExtensionVictoryTimelinePath_off = builder.CreateString(encrypt_string(data.get('EchelonExtensionVictoryTimelinePath', ''), password))
     EchelonExtensionEchelonMaxCommonCost_val = convert_int(data.get('EchelonExtensionEchelonMaxCommonCost', 0), password)
-    EchelonMaxOverloadCost_val = convert_int(data.get('EchelonMaxOverloadCost', 0), password)
-    EchelonExtensionMaxOverloadCost_val = convert_int(data.get('EchelonExtensionMaxOverloadCost', 0), password)
+    EchelonMaxOverloadCost_val = convert_long(data.get('EchelonMaxOverloadCost', 0), password)
+    EchelonExtensionMaxOverloadCost_val = convert_long(data.get('EchelonExtensionMaxOverloadCost', 0), password)
     EchelonExtensionEchelonInitCommonCost_val = convert_int(data.get('EchelonExtensionEchelonInitCommonCost', 0), password)
-    EchelonExtensionCostRegenRatio_val = convert_int(data.get('EchelonExtensionCostRegenRatio', 0), password)
-    EchelonOverloadCostRegenRatio_val = convert_int(data.get('EchelonOverloadCostRegenRatio', 0), password)
-    EchelonExtensionOverloadCostRegenRatio_val = convert_int(data.get('EchelonExtensionOverloadCostRegenRatio', 0), password)
+    EchelonExtensionCostRegenRatio_val = convert_long(data.get('EchelonExtensionCostRegenRatio', 0), password)
+    EchelonOverloadCostRegenRatio_val = convert_long(data.get('EchelonOverloadCostRegenRatio', 0), password)
+    EchelonExtensionOverloadCostRegenRatio_val = convert_long(data.get('EchelonExtensionOverloadCostRegenRatio', 0), password)
     CheckCheaterMaxUseCostMultiFloorRaid_val = convert_int(data.get('CheckCheaterMaxUseCostMultiFloorRaid', 0), password)
     ExcessiveTouchCheckTime_val = encrypt_float(data.get('ExcessiveTouchCheckTime', 0), password)
     ExcessiveTouchCheckCount_val = convert_int(data.get('ExcessiveTouchCheckCount', 0), password)
@@ -659,12 +659,12 @@ def pack_Excel_ConstCommonExcel(builder: flatbuffers.Builder, data: dict, encryp
     HardAdventurePlayCountRecoverDailyNumber_val = convert_int(data.get('HardAdventurePlayCountRecoverDailyNumber', 0), password)
     HardStageCount_val = convert_int(data.get('HardStageCount', 0), password)
     TacticRankClearTime_val = convert_int(data.get('TacticRankClearTime', 0), password)
-    BaseTimeScale_val = convert_int(data.get('BaseTimeScale', 0), password)
-    AcademyFavorZoneId_val = convert_int(data.get('AcademyFavorZoneId', 0), password)
+    BaseTimeScale_val = convert_long(data.get('BaseTimeScale', 0), password)
+    AcademyFavorZoneId_val = convert_long(data.get('AcademyFavorZoneId', 0), password)
     CafePresetSlotCount_val = convert_int(data.get('CafePresetSlotCount', 0), password)
-    CafeMonologueIntervalMillisec_val = convert_int(data.get('CafeMonologueIntervalMillisec', 0), password)
-    CafeMonologueDefaultDuration_val = convert_int(data.get('CafeMonologueDefaultDuration', 0), password)
-    CafeBubbleIdleDurationMilliSec_val = convert_int(data.get('CafeBubbleIdleDurationMilliSec', 0), password)
+    CafeMonologueIntervalMillisec_val = convert_long(data.get('CafeMonologueIntervalMillisec', 0), password)
+    CafeMonologueDefaultDuration_val = convert_long(data.get('CafeMonologueDefaultDuration', 0), password)
+    CafeBubbleIdleDurationMilliSec_val = convert_long(data.get('CafeBubbleIdleDurationMilliSec', 0), password)
     FindGiftTimeLimit_val = convert_int(data.get('FindGiftTimeLimit', 0), password)
     CafeAutoChargePeriodInMsc_val = convert_int(data.get('CafeAutoChargePeriodInMsc', 0), password)
     CafeProductionDecimalPosition_val = convert_int(data.get('CafeProductionDecimalPosition', 0), password)
@@ -704,7 +704,7 @@ def pack_Excel_ConstCommonExcel(builder: flatbuffers.Builder, data: dict, encryp
     CraftTicketItemUniqueId_val = convert_int(data.get('CraftTicketItemUniqueId', 0), password)
     CraftTicketConsumeAmount_val = convert_int(data.get('CraftTicketConsumeAmount', 0), password)
     AcademyEnterCostType_val = convert_int(data.get('AcademyEnterCostType', 0), password)
-    AcademyEnterCostId_val = convert_int(data.get('AcademyEnterCostId', 0), password)
+    AcademyEnterCostId_val = convert_long(data.get('AcademyEnterCostId', 0), password)
     AcademyTicketCost_val = convert_int(data.get('AcademyTicketCost', 0), password)
     MassangerMessageExpireDay_val = convert_int(data.get('MassangerMessageExpireDay', 0), password)
     CraftLeafNodeGenerateLv1Count_val = convert_int(data.get('CraftLeafNodeGenerateLv1Count', 0), password)
@@ -719,34 +719,34 @@ def pack_Excel_ConstCommonExcel(builder: flatbuffers.Builder, data: dict, encryp
         for item in reversed(EquipmentSlotOpenLevel_items):
             builder.PrependInt32(convert_int(item, password))
         EquipmentSlotOpenLevel_vec = builder.EndVector()
-    JoinOrCreateClanCoolTimeFromHour_val = convert_int(data.get('JoinOrCreateClanCoolTimeFromHour', 0), password)
-    ClanMaxMember_val = convert_int(data.get('ClanMaxMember', 0), password)
-    ClanSearchResultCount_val = convert_int(data.get('ClanSearchResultCount', 0), password)
-    ClanMaxApplicant_val = convert_int(data.get('ClanMaxApplicant', 0), password)
+    JoinOrCreateClanCoolTimeFromHour_val = convert_long(data.get('JoinOrCreateClanCoolTimeFromHour', 0), password)
+    ClanMaxMember_val = convert_long(data.get('ClanMaxMember', 0), password)
+    ClanSearchResultCount_val = convert_long(data.get('ClanSearchResultCount', 0), password)
+    ClanMaxApplicant_val = convert_long(data.get('ClanMaxApplicant', 0), password)
     ClanKickHistoryMax_val = convert_int(data.get('ClanKickHistoryMax', 0), password)
-    ClanRejoinCoolTimeFromSecond_val = convert_int(data.get('ClanRejoinCoolTimeFromSecond', 0), password)
+    ClanRejoinCoolTimeFromSecond_val = convert_long(data.get('ClanRejoinCoolTimeFromSecond', 0), password)
     ClanWordBalloonMaxCharacter_val = convert_int(data.get('ClanWordBalloonMaxCharacter', 0), password)
-    CallNameRenameCoolTimeFromHour_val = convert_int(data.get('CallNameRenameCoolTimeFromHour', 0), password)
-    CallNameMinimumLength_val = convert_int(data.get('CallNameMinimumLength', 0), password)
-    CallNameMaximumLength_val = convert_int(data.get('CallNameMaximumLength', 0), password)
-    LobbyToScreenModeWaitTime_val = convert_int(data.get('LobbyToScreenModeWaitTime', 0), password)
-    ScreenshotToLobbyButtonHideDelay_val = convert_int(data.get('ScreenshotToLobbyButtonHideDelay', 0), password)
-    PrologueScenarioID01_val = convert_int(data.get('PrologueScenarioID01', 0), password)
-    PrologueScenarioID02_val = convert_int(data.get('PrologueScenarioID02', 0), password)
-    TutorialHardStage11_val = convert_int(data.get('TutorialHardStage11', 0), password)
-    TutorialSpeedButtonStage_val = convert_int(data.get('TutorialSpeedButtonStage', 0), password)
-    TutorialCharacterDefaultCount_val = convert_int(data.get('TutorialCharacterDefaultCount', 0), password)
+    CallNameRenameCoolTimeFromHour_val = convert_long(data.get('CallNameRenameCoolTimeFromHour', 0), password)
+    CallNameMinimumLength_val = convert_long(data.get('CallNameMinimumLength', 0), password)
+    CallNameMaximumLength_val = convert_long(data.get('CallNameMaximumLength', 0), password)
+    LobbyToScreenModeWaitTime_val = convert_long(data.get('LobbyToScreenModeWaitTime', 0), password)
+    ScreenshotToLobbyButtonHideDelay_val = convert_long(data.get('ScreenshotToLobbyButtonHideDelay', 0), password)
+    PrologueScenarioID01_val = convert_long(data.get('PrologueScenarioID01', 0), password)
+    PrologueScenarioID02_val = convert_long(data.get('PrologueScenarioID02', 0), password)
+    TutorialHardStage11_val = convert_long(data.get('TutorialHardStage11', 0), password)
+    TutorialSpeedButtonStage_val = convert_long(data.get('TutorialSpeedButtonStage', 0), password)
+    TutorialCharacterDefaultCount_val = convert_long(data.get('TutorialCharacterDefaultCount', 0), password)
     TutorialShopCategoryType_val = encrypt_float(data.get('TutorialShopCategoryType', 0), password)
-    AdventureStrategyPlayTimeLimitInSeconds_val = convert_int(data.get('AdventureStrategyPlayTimeLimitInSeconds', 0), password)
-    WeekDungoenTacticPlayTimeLimitInSeconds_val = convert_int(data.get('WeekDungoenTacticPlayTimeLimitInSeconds', 0), password)
-    RaidTacticPlayTimeLimitInSeconds_val = convert_int(data.get('RaidTacticPlayTimeLimitInSeconds', 0), password)
-    RaidOpponentListAmount_val = convert_int(data.get('RaidOpponentListAmount', 0), password)
+    AdventureStrategyPlayTimeLimitInSeconds_val = convert_long(data.get('AdventureStrategyPlayTimeLimitInSeconds', 0), password)
+    WeekDungoenTacticPlayTimeLimitInSeconds_val = convert_long(data.get('WeekDungoenTacticPlayTimeLimitInSeconds', 0), password)
+    RaidTacticPlayTimeLimitInSeconds_val = convert_long(data.get('RaidTacticPlayTimeLimitInSeconds', 0), password)
+    RaidOpponentListAmount_val = convert_long(data.get('RaidOpponentListAmount', 0), password)
     CraftBaseGoldRequired_vec = 0
     if 'CraftBaseGoldRequired' in data:
         CraftBaseGoldRequired_items = data['CraftBaseGoldRequired']
         Excel.ConstCommonExcel.StartCraftBaseGoldRequiredFieldVector(builder, len(CraftBaseGoldRequired_items))
         for item in reversed(CraftBaseGoldRequired_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         CraftBaseGoldRequired_vec = builder.EndVector()
     PostExpiredDayAttendance_val = convert_int(data.get('PostExpiredDayAttendance', 0), password)
     PostExpiredDayInventoryOverflow_val = convert_int(data.get('PostExpiredDayInventoryOverflow', 0), password)
@@ -765,25 +765,25 @@ def pack_Excel_ConstCommonExcel(builder: flatbuffers.Builder, data: dict, encryp
     ExtraPassiveSkillLevelMax_val = convert_int(data.get('ExtraPassiveSkillLevelMax', 0), password)
     AccountCommentMaxLength_val = convert_int(data.get('AccountCommentMaxLength', 0), password)
     CafeSummonCoolTimeFromHour_val = convert_int(data.get('CafeSummonCoolTimeFromHour', 0), password)
-    LimitedStageDailyClearCount_val = convert_int(data.get('LimitedStageDailyClearCount', 0), password)
-    LimitedStageEntryTimeLimit_val = convert_int(data.get('LimitedStageEntryTimeLimit', 0), password)
-    LimitedStageEntryTimeBuffer_val = convert_int(data.get('LimitedStageEntryTimeBuffer', 0), password)
-    LimitedStagePointAmount_val = convert_int(data.get('LimitedStagePointAmount', 0), password)
-    LimitedStagePointPerApMin_val = convert_int(data.get('LimitedStagePointPerApMin', 0), password)
-    LimitedStagePointPerApMax_val = convert_int(data.get('LimitedStagePointPerApMax', 0), password)
+    LimitedStageDailyClearCount_val = convert_long(data.get('LimitedStageDailyClearCount', 0), password)
+    LimitedStageEntryTimeLimit_val = convert_long(data.get('LimitedStageEntryTimeLimit', 0), password)
+    LimitedStageEntryTimeBuffer_val = convert_long(data.get('LimitedStageEntryTimeBuffer', 0), password)
+    LimitedStagePointAmount_val = convert_long(data.get('LimitedStagePointAmount', 0), password)
+    LimitedStagePointPerApMin_val = convert_long(data.get('LimitedStagePointPerApMin', 0), password)
+    LimitedStagePointPerApMax_val = convert_long(data.get('LimitedStagePointPerApMax', 0), password)
     AccountLinkReward_val = convert_int(data.get('AccountLinkReward', 0), password)
     MonthlyProductCheckDays_val = convert_int(data.get('MonthlyProductCheckDays', 0), password)
     WeaponLvUpCoefficient_val = convert_int(data.get('WeaponLvUpCoefficient', 0), password)
     ShowRaidMyListCount_val = convert_int(data.get('ShowRaidMyListCount', 0), password)
     RaidEnterCostType_val = convert_int(data.get('RaidEnterCostType', 0), password)
-    RaidEnterCostId_val = convert_int(data.get('RaidEnterCostId', 0), password)
-    RaidTicketCost_val = convert_int(data.get('RaidTicketCost', 0), password)
+    RaidEnterCostId_val = convert_long(data.get('RaidEnterCostId', 0), password)
+    RaidTicketCost_val = convert_long(data.get('RaidTicketCost', 0), password)
     TimeAttackDungeonScenarioId_off = builder.CreateString(encrypt_string(data.get('TimeAttackDungeonScenarioId', ''), password))
     TimeAttackDungoenPlayCountPerTicket_val = convert_int(data.get('TimeAttackDungoenPlayCountPerTicket', 0), password)
     TimeAttackDungeonEnterCostType_val = convert_int(data.get('TimeAttackDungeonEnterCostType', 0), password)
-    TimeAttackDungeonEnterCostId_val = convert_int(data.get('TimeAttackDungeonEnterCostId', 0), password)
-    TimeAttackDungeonEnterCost_val = convert_int(data.get('TimeAttackDungeonEnterCost', 0), password)
-    ClanLeaderTransferLastLoginLimit_val = convert_int(data.get('ClanLeaderTransferLastLoginLimit', 0), password)
+    TimeAttackDungeonEnterCostId_val = convert_long(data.get('TimeAttackDungeonEnterCostId', 0), password)
+    TimeAttackDungeonEnterCost_val = convert_long(data.get('TimeAttackDungeonEnterCost', 0), password)
+    ClanLeaderTransferLastLoginLimit_val = convert_long(data.get('ClanLeaderTransferLastLoginLimit', 0), password)
     MonthlyProductRepurchasePopupLimit_val = convert_int(data.get('MonthlyProductRepurchasePopupLimit', 0), password)
     CommonFavorItemTags_vec = 0
     if 'CommonFavorItemTags' in data:
@@ -792,27 +792,27 @@ def pack_Excel_ConstCommonExcel(builder: flatbuffers.Builder, data: dict, encryp
         for item in reversed(CommonFavorItemTags_items):
             builder.PrependInt32(convert_int(item, password))
         CommonFavorItemTags_vec = builder.EndVector()
-    MaxApMasterCoinPerWeek_val = convert_int(data.get('MaxApMasterCoinPerWeek', 0), password)
+    MaxApMasterCoinPerWeek_val = convert_long(data.get('MaxApMasterCoinPerWeek', 0), password)
     PlusMaxApMasterCoinPerWeekProductMonthlyId1_vec = 0
     if 'PlusMaxApMasterCoinPerWeekProductMonthlyId1' in data:
         PlusMaxApMasterCoinPerWeekProductMonthlyId1_items = data['PlusMaxApMasterCoinPerWeekProductMonthlyId1']
         Excel.ConstCommonExcel.StartPlusMaxApMasterCoinPerWeekProductMonthlyId1FieldVector(builder, len(PlusMaxApMasterCoinPerWeekProductMonthlyId1_items))
         for item in reversed(PlusMaxApMasterCoinPerWeekProductMonthlyId1_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         PlusMaxApMasterCoinPerWeekProductMonthlyId1_vec = builder.EndVector()
-    PlusMaxApMasterCoinPerWeek1_val = convert_int(data.get('PlusMaxApMasterCoinPerWeek1', 0), password)
+    PlusMaxApMasterCoinPerWeek1_val = convert_long(data.get('PlusMaxApMasterCoinPerWeek1', 0), password)
     PlusMaxApMasterCoinPerWeekProductMonthlyId2_vec = 0
     if 'PlusMaxApMasterCoinPerWeekProductMonthlyId2' in data:
         PlusMaxApMasterCoinPerWeekProductMonthlyId2_items = data['PlusMaxApMasterCoinPerWeekProductMonthlyId2']
         Excel.ConstCommonExcel.StartPlusMaxApMasterCoinPerWeekProductMonthlyId2FieldVector(builder, len(PlusMaxApMasterCoinPerWeekProductMonthlyId2_items))
         for item in reversed(PlusMaxApMasterCoinPerWeekProductMonthlyId2_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         PlusMaxApMasterCoinPerWeekProductMonthlyId2_vec = builder.EndVector()
-    PlusMaxApMasterCoinPerWeek2_val = convert_int(data.get('PlusMaxApMasterCoinPerWeek2', 0), password)
-    CraftOpenExpTier1_val = convert_int(data.get('CraftOpenExpTier1', 0), password)
-    CraftOpenExpTier2_val = convert_int(data.get('CraftOpenExpTier2', 0), password)
-    CraftOpenExpTier3_val = convert_int(data.get('CraftOpenExpTier3', 0), password)
-    CharacterEquipmentGearSlot_val = convert_int(data.get('CharacterEquipmentGearSlot', 0), password)
+    PlusMaxApMasterCoinPerWeek2_val = convert_long(data.get('PlusMaxApMasterCoinPerWeek2', 0), password)
+    CraftOpenExpTier1_val = convert_long(data.get('CraftOpenExpTier1', 0), password)
+    CraftOpenExpTier2_val = convert_long(data.get('CraftOpenExpTier2', 0), password)
+    CraftOpenExpTier3_val = convert_long(data.get('CraftOpenExpTier3', 0), password)
+    CharacterEquipmentGearSlot_val = convert_long(data.get('CharacterEquipmentGearSlot', 0), password)
     BirthDayDDay_val = convert_int(data.get('BirthDayDDay', 0), password)
     RecommendedFriendsLvDifferenceLimit_val = convert_int(data.get('RecommendedFriendsLvDifferenceLimit', 0), password)
     DDosDetectCount_val = convert_int(data.get('DDosDetectCount', 0), password)
@@ -821,11 +821,11 @@ def pack_Excel_ConstCommonExcel(builder: flatbuffers.Builder, data: dict, encryp
     MaxFriendsRequest_val = convert_int(data.get('MaxFriendsRequest', 0), password)
     FriendsSearchRequestCount_val = convert_int(data.get('FriendsSearchRequestCount', 0), password)
     FriendsMaxApplicant_val = convert_int(data.get('FriendsMaxApplicant', 0), password)
-    IdCardDefaultCharacterId_val = convert_int(data.get('IdCardDefaultCharacterId', 0), password)
-    IdCardDefaultBgId_val = convert_int(data.get('IdCardDefaultBgId', 0), password)
-    WorldRaidGemEnterCost_val = convert_int(data.get('WorldRaidGemEnterCost', 0), password)
-    WorldRaidGemEnterAmout_val = convert_int(data.get('WorldRaidGemEnterAmout', 0), password)
-    FriendIdCardCommentMaxLength_val = convert_int(data.get('FriendIdCardCommentMaxLength', 0), password)
+    IdCardDefaultCharacterId_val = convert_long(data.get('IdCardDefaultCharacterId', 0), password)
+    IdCardDefaultBgId_val = convert_long(data.get('IdCardDefaultBgId', 0), password)
+    WorldRaidGemEnterCost_val = convert_long(data.get('WorldRaidGemEnterCost', 0), password)
+    WorldRaidGemEnterAmout_val = convert_long(data.get('WorldRaidGemEnterAmout', 0), password)
+    FriendIdCardCommentMaxLength_val = convert_long(data.get('FriendIdCardCommentMaxLength', 0), password)
     FormationPresetNumberOfEchelonTab_val = convert_int(data.get('FormationPresetNumberOfEchelonTab', 0), password)
     FormationPresetNumberOfEchelon_val = convert_int(data.get('FormationPresetNumberOfEchelon', 0), password)
     FormationPresetRecentNumberOfEchelon_val = convert_int(data.get('FormationPresetRecentNumberOfEchelon', 0), password)
@@ -838,12 +838,12 @@ def pack_Excel_ConstCommonExcel(builder: flatbuffers.Builder, data: dict, encryp
     BeforehandGachaCount_val = convert_int(data.get('BeforehandGachaCount', 0), password)
     BeforehandGachaGroupId_val = convert_int(data.get('BeforehandGachaGroupId', 0), password)
     RenewalDisplayOrderDay_val = convert_int(data.get('RenewalDisplayOrderDay', 0), password)
-    EmblemDefaultId_val = convert_int(data.get('EmblemDefaultId', 0), password)
-    StudentFrameDefaultId_val = convert_int(data.get('StudentFrameDefaultId', 0), password)
+    EmblemDefaultId_val = convert_long(data.get('EmblemDefaultId', 0), password)
+    StudentFrameDefaultId_val = convert_long(data.get('StudentFrameDefaultId', 0), password)
     BirthdayMailStartDate_off = builder.CreateString(encrypt_string(data.get('BirthdayMailStartDate', ''), password))
     BirthdayMailRemainDate_val = convert_int(data.get('BirthdayMailRemainDate', 0), password)
     BirthdayMailParcelType_val = convert_int(data.get('BirthdayMailParcelType', 0), password)
-    BirthdayMailParcelId_val = convert_int(data.get('BirthdayMailParcelId', 0), password)
+    BirthdayMailParcelId_val = convert_long(data.get('BirthdayMailParcelId', 0), password)
     BirthdayMailParcelAmount_val = convert_int(data.get('BirthdayMailParcelAmount', 0), password)
     ClearDeckAverageDeckCount_val = convert_int(data.get('ClearDeckAverageDeckCount', 0), password)
     ClearDeckWorldRaidSaveConditionCoefficient_val = convert_int(data.get('ClearDeckWorldRaidSaveConditionCoefficient', 0), password)
@@ -856,7 +856,7 @@ def pack_Excel_ConstCommonExcel(builder: flatbuffers.Builder, data: dict, encryp
     AssistStrangerMinLevel_val = convert_int(data.get('AssistStrangerMinLevel', 0), password)
     AssistStrangerMaxLevel_val = convert_int(data.get('AssistStrangerMaxLevel', 0), password)
     MaxBlockedUserCount_val = convert_int(data.get('MaxBlockedUserCount', 0), password)
-    CafeRandomVisitMinComfortBonus_val = convert_int(data.get('CafeRandomVisitMinComfortBonus', 0), password)
+    CafeRandomVisitMinComfortBonus_val = convert_long(data.get('CafeRandomVisitMinComfortBonus', 0), password)
     CafeRandomVisitMinLastLogin_val = convert_int(data.get('CafeRandomVisitMinLastLogin', 0), password)
     CafeTravelSyncIntervalByMillisec_val = convert_int(data.get('CafeTravelSyncIntervalByMillisec', 0), password)
     RankBracketPercentage1_val = convert_int(data.get('RankBracketPercentage1', 0), password)
@@ -867,7 +867,7 @@ def pack_Excel_ConstCommonExcel(builder: flatbuffers.Builder, data: dict, encryp
     RankBracketPercentage6_val = convert_int(data.get('RankBracketPercentage6', 0), password)
     RankBracketPercentage7_val = convert_int(data.get('RankBracketPercentage7', 0), password)
     ExpiryBattlePassItemReceiveDay_val = convert_int(data.get('ExpiryBattlePassItemReceiveDay', 0), password)
-    BattlePassFlavorTextIdleDurationMilliSec_val = convert_int(data.get('BattlePassFlavorTextIdleDurationMilliSec', 0), password)
+    BattlePassFlavorTextIdleDurationMilliSec_val = convert_long(data.get('BattlePassFlavorTextIdleDurationMilliSec', 0), password)
     BattlePassEndImminentDay_val = convert_int(data.get('BattlePassEndImminentDay', 0), password)
     BattlePassExpIconPath_off = builder.CreateString(encrypt_string(data.get('BattlePassExpIconPath', ''), password))
     CafeCameraDragThreshold_val = encrypt_float(data.get('CafeCameraDragThreshold', 0), password)
@@ -875,9 +875,9 @@ def pack_Excel_ConstCommonExcel(builder: flatbuffers.Builder, data: dict, encryp
     AutoCraftPresetCountLimit_val = convert_int(data.get('AutoCraftPresetCountLimit', 0), password)
     AutoCraftNodeSelectCount_val = convert_int(data.get('AutoCraftNodeSelectCount', 0), password)
     CraftPresetNameMaxLength_val = convert_int(data.get('CraftPresetNameMaxLength', 0), password)
-    SelectionWaitTime_val = convert_int(data.get('SelectionWaitTime', 0), password)
-    RewardWaitTime_val = convert_int(data.get('RewardWaitTime', 0), password)
-    EpisodeContinueWaitTime_val = convert_int(data.get('EpisodeContinueWaitTime', 0), password)
+    SelectionWaitTime_val = convert_long(data.get('SelectionWaitTime', 0), password)
+    RewardWaitTime_val = convert_long(data.get('RewardWaitTime', 0), password)
+    EpisodeContinueWaitTime_val = convert_long(data.get('EpisodeContinueWaitTime', 0), password)
     ScenarioAutoDelayMillisecLong_val = encrypt_float(data.get('ScenarioAutoDelayMillisecLong', 0), password)
     ScenarioAutoDelayMillisec_val = encrypt_float(data.get('ScenarioAutoDelayMillisec', 0), password)
     ScenarioAutoDelayMillisecShort_val = encrypt_float(data.get('ScenarioAutoDelayMillisecShort', 0), password)
@@ -1138,8 +1138,11 @@ def pack_Excel_ConstContentsExcel(builder: flatbuffers.Builder, data: dict, encr
     CharacterUsageMinAccountSampleCount_val = convert_int(data.get('CharacterUsageMinAccountSampleCount', 0), password)
     CharacterUsageRawDataRetentionInDays_val = convert_int(data.get('CharacterUsageRawDataRetentionInDays', 0), password)
     CharacterUsageAggregateCycleInHours_val = convert_int(data.get('CharacterUsageAggregateCycleInHours', 0), password)
-    VoiceMailCharacterCoolTimeDay_val = convert_int(data.get('VoiceMailCharacterCoolTimeDay', 0), password)
+    VoiceMailCharacterCoolTimeDay_val = convert_long(data.get('VoiceMailCharacterCoolTimeDay', 0), password)
     PermanentMiniGameInitials_off = builder.CreateString(encrypt_string(data.get('PermanentMiniGameInitials', ''), password))
+    VoiceMailBgmVolumePercent_val = convert_int(data.get('VoiceMailBgmVolumePercent', 0), password)
+    VoiceMailVoiceVolumePercent_val = convert_int(data.get('VoiceMailVoiceVolumePercent', 0), password)
+    VoiceMailSFXVolumePercent_val = convert_int(data.get('VoiceMailSFXVolumePercent', 0), password)
     Excel.ConstContentsExcel.Start(builder)
     Excel.ConstContentsExcel.AddUseSearchFieldOptimizeField(builder, UseSearchFieldOptimize_val)
     Excel.ConstContentsExcel.AddSearchUpdateTimeField(builder, SearchUpdateTime_val)
@@ -1153,19 +1156,22 @@ def pack_Excel_ConstContentsExcel(builder: flatbuffers.Builder, data: dict, encr
     Excel.ConstContentsExcel.AddCharacterUsageAggregateCycleInHoursField(builder, CharacterUsageAggregateCycleInHours_val)
     Excel.ConstContentsExcel.AddVoiceMailCharacterCoolTimeDayField(builder, VoiceMailCharacterCoolTimeDay_val)
     Excel.ConstContentsExcel.AddPermanentMiniGameInitialsField(builder, PermanentMiniGameInitials_off)
+    Excel.ConstContentsExcel.AddVoiceMailBgmVolumePercentField(builder, VoiceMailBgmVolumePercent_val)
+    Excel.ConstContentsExcel.AddVoiceMailVoiceVolumePercentField(builder, VoiceMailVoiceVolumePercent_val)
+    Excel.ConstContentsExcel.AddVoiceMailSFXVolumePercentField(builder, VoiceMailSFXVolumePercent_val)
     return Excel.ConstContentsExcel.End(builder)
 
 def pack_Excel_ConstEventCommonExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ConstEventCommon") if encrypt else None
     EventContentHardStageCount_val = convert_int(data.get('EventContentHardStageCount', 0), password)
-    EventStrategyPlayTimeLimitInSeconds_val = convert_int(data.get('EventStrategyPlayTimeLimitInSeconds', 0), password)
-    SubEventChangeLimitSeconds_val = convert_int(data.get('SubEventChangeLimitSeconds', 0), password)
+    EventStrategyPlayTimeLimitInSeconds_val = convert_long(data.get('EventStrategyPlayTimeLimitInSeconds', 0), password)
+    SubEventChangeLimitSeconds_val = convert_long(data.get('SubEventChangeLimitSeconds', 0), password)
     SubEventInstantClear_val = data.get('SubEventInstantClear', 0)
-    CardShopProbWeightCount_val = convert_int(data.get('CardShopProbWeightCount', 0), password)
+    CardShopProbWeightCount_val = convert_long(data.get('CardShopProbWeightCount', 0), password)
     CardShopProbWeightRarity_val = convert_int(data.get('CardShopProbWeightRarity', 0), password)
     MeetupScenarioReplayResource_off = builder.CreateString(encrypt_string(data.get('MeetupScenarioReplayResource', ''), password))
     MeetupScenarioReplayTitleLocalize_off = builder.CreateString(encrypt_string(data.get('MeetupScenarioReplayTitleLocalize', ''), password))
-    SpecialOperactionCollectionGroupId_val = convert_int(data.get('SpecialOperactionCollectionGroupId', 0), password)
+    SpecialOperactionCollectionGroupId_val = convert_long(data.get('SpecialOperactionCollectionGroupId', 0), password)
     TreasureNormalVariationAmount_val = convert_int(data.get('TreasureNormalVariationAmount', 0), password)
     TreasureLoopVariationAmount_val = convert_int(data.get('TreasureLoopVariationAmount', 0), password)
     TreasureLimitVariationLoopCount_val = convert_int(data.get('TreasureLimitVariationLoopCount', 0), password)
@@ -1209,8 +1215,8 @@ def pack_Excel_ConstKeyMappingExcel(builder: flatbuffers.Builder, data: dict, en
     ScrollWheelFactor_val = encrypt_float(data.get('ScrollWheelFactor', 0), password)
     RemoveKeycodeWord_off = builder.CreateString(encrypt_string(data.get('RemoveKeycodeWord', ''), password))
     TutorialDialogTouchKey_off = builder.CreateString(encrypt_string(data.get('TutorialDialogTouchKey', ''), password))
-    PcInformationGroupID_val = convert_int(data.get('PcInformationGroupID', 0), password)
-    PcControllerInformationGroupID_val = convert_int(data.get('PcControllerInformationGroupID', 0), password)
+    PcInformationGroupID_val = convert_long(data.get('PcInformationGroupID', 0), password)
+    PcControllerInformationGroupID_val = convert_long(data.get('PcControllerInformationGroupID', 0), password)
     ControllerCursorFactorSlow_val = convert_int(data.get('ControllerCursorFactorSlow', 0), password)
     ControllerCursorFactor_val = convert_int(data.get('ControllerCursorFactor', 0), password)
     ControllerCursorFactorFast_val = convert_int(data.get('ControllerCursorFactorFast', 0), password)
@@ -1244,20 +1250,20 @@ def pack_Excel_ConstKeyMappingExcel(builder: flatbuffers.Builder, data: dict, en
 
 def pack_Excel_ConstMiniGameShootingExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ConstMiniGameShooting") if encrypt else None
-    NormalStageId_val = convert_int(data.get('NormalStageId', 0), password)
+    NormalStageId_val = convert_long(data.get('NormalStageId', 0), password)
     NormalSectionCount_val = convert_int(data.get('NormalSectionCount', 0), password)
-    HardStageId_val = convert_int(data.get('HardStageId', 0), password)
+    HardStageId_val = convert_long(data.get('HardStageId', 0), password)
     HardSectionCount_val = convert_int(data.get('HardSectionCount', 0), password)
-    FreeStageId_val = convert_int(data.get('FreeStageId', 0), password)
+    FreeStageId_val = convert_long(data.get('FreeStageId', 0), password)
     FreeSectionCount_val = convert_int(data.get('FreeSectionCount', 0), password)
     PlayerCharacterId_vec = 0
     if 'PlayerCharacterId' in data:
         PlayerCharacterId_items = data['PlayerCharacterId']
         Excel.ConstMiniGameShootingExcel.StartPlayerCharacterIdFieldVector(builder, len(PlayerCharacterId_items))
         for item in reversed(PlayerCharacterId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         PlayerCharacterId_vec = builder.EndVector()
-    HiddenPlayerCharacterId_val = convert_int(data.get('HiddenPlayerCharacterId', 0), password)
+    HiddenPlayerCharacterId_val = convert_long(data.get('HiddenPlayerCharacterId', 0), password)
     CameraSmoothTime_val = encrypt_float(data.get('CameraSmoothTime', 0), password)
     SpawnEffectPath_off = builder.CreateString(encrypt_string(data.get('SpawnEffectPath', ''), password))
     WaitTimeAfterSpawn_val = encrypt_float(data.get('WaitTimeAfterSpawn', 0), password)
@@ -1279,23 +1285,23 @@ def pack_Excel_ConstMiniGameShootingExcel(builder: flatbuffers.Builder, data: di
 
 def pack_Excel_ConstMiniGameTankExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ConstMiniGameTank") if encrypt else None
-    StartCountDuration_val = convert_int(data.get('StartCountDuration', 0), password)
-    PerfectStartDuration_val = convert_int(data.get('PerfectStartDuration', 0), password)
-    FirstPatternTriggerOffset_val = convert_int(data.get('FirstPatternTriggerOffset', 0), password)
-    RivalSpawnOffset_val = convert_int(data.get('RivalSpawnOffset', 0), password)
-    BossSpawnOffset_val = convert_int(data.get('BossSpawnOffset', 0), password)
-    AppearSurplusSpeed_val = convert_int(data.get('AppearSurplusSpeed', 0), password)
-    DistanceToPlayer_val = convert_int(data.get('DistanceToPlayer', 0), password)
-    DisappearAccelerateValue_val = convert_int(data.get('DisappearAccelerateValue', 0), password)
-    DisappearDuration_val = convert_int(data.get('DisappearDuration', 0), password)
-    AdjustAccelerateTime_val = convert_int(data.get('AdjustAccelerateTime', 0), password)
-    ObstacleCheckInterval_val = convert_int(data.get('ObstacleCheckInterval', 0), password)
-    ProjectileSpeed_val = convert_int(data.get('ProjectileSpeed', 0), password)
-    ProjectileExtinctTime_val = convert_int(data.get('ProjectileExtinctTime', 0), password)
-    BossStageSpeed_val = convert_int(data.get('BossStageSpeed', 0), password)
+    StartCountDuration_val = convert_long(data.get('StartCountDuration', 0), password)
+    PerfectStartDuration_val = convert_long(data.get('PerfectStartDuration', 0), password)
+    FirstPatternTriggerOffset_val = convert_long(data.get('FirstPatternTriggerOffset', 0), password)
+    RivalSpawnOffset_val = convert_long(data.get('RivalSpawnOffset', 0), password)
+    BossSpawnOffset_val = convert_long(data.get('BossSpawnOffset', 0), password)
+    AppearSurplusSpeed_val = convert_long(data.get('AppearSurplusSpeed', 0), password)
+    DistanceToPlayer_val = convert_long(data.get('DistanceToPlayer', 0), password)
+    DisappearAccelerateValue_val = convert_long(data.get('DisappearAccelerateValue', 0), password)
+    DisappearDuration_val = convert_long(data.get('DisappearDuration', 0), password)
+    AdjustAccelerateTime_val = convert_long(data.get('AdjustAccelerateTime', 0), password)
+    ObstacleCheckInterval_val = convert_long(data.get('ObstacleCheckInterval', 0), password)
+    ProjectileSpeed_val = convert_long(data.get('ProjectileSpeed', 0), password)
+    ProjectileExtinctTime_val = convert_long(data.get('ProjectileExtinctTime', 0), password)
+    BossStageSpeed_val = convert_long(data.get('BossStageSpeed', 0), password)
     ComboVoicePlayInterval_val = convert_int(data.get('ComboVoicePlayInterval', 0), password)
-    SpeedEffectThreshold1_val = convert_int(data.get('SpeedEffectThreshold1', 0), password)
-    SpeedEffectThreshold2_val = convert_int(data.get('SpeedEffectThreshold2', 0), password)
+    SpeedEffectThreshold1_val = convert_long(data.get('SpeedEffectThreshold1', 0), password)
+    SpeedEffectThreshold2_val = convert_long(data.get('SpeedEffectThreshold2', 0), password)
     SpeedVisualMultiplier_val = encrypt_float(data.get('SpeedVisualMultiplier', 0), password)
     Excel.ConstMiniGameTankExcel.Start(builder)
     Excel.ConstMiniGameTankExcel.AddStartCountDurationField(builder, StartCountDuration_val)
@@ -1516,10 +1522,10 @@ def pack_Excel_ConstStrategyExcel(builder: flatbuffers.Builder, data: dict, encr
         HealCostAmount_items = data['HealCostAmount']
         Excel.ConstStrategyExcel.StartHealCostAmountFieldVector(builder, len(HealCostAmount_items))
         for item in reversed(HealCostAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         HealCostAmount_vec = builder.EndVector()
     CanHealHpRate_val = convert_int(data.get('CanHealHpRate', 0), password)
-    PlayTimeLimitInSeconds_val = convert_int(data.get('PlayTimeLimitInSeconds', 0), password)
+    PlayTimeLimitInSeconds_val = convert_long(data.get('PlayTimeLimitInSeconds', 0), password)
     AdventureEchelonCount_val = convert_int(data.get('AdventureEchelonCount', 0), password)
     RaidEchelonCount_val = convert_int(data.get('RaidEchelonCount', 0), password)
     DefaultEchelonCount_val = convert_int(data.get('DefaultEchelonCount', 0), password)
@@ -1566,9 +1572,9 @@ def pack_Excel_ConstStrategyExcel(builder: flatbuffers.Builder, data: dict, encr
 
 def pack_Excel_CouponStuffExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CouponStuff") if encrypt else None
-    StuffId_val = convert_int(data.get('StuffId', 0), password)
+    StuffId_val = convert_long(data.get('StuffId', 0), password)
     ParcelType_val = convert_int(data.get('ParcelType', 0), password)
-    ParcelId_val = convert_int(data.get('ParcelId', 0), password)
+    ParcelId_val = convert_long(data.get('ParcelId', 0), password)
     LimitAmount_val = convert_int(data.get('LimitAmount', 0), password)
     CouponStuffNameLocalizeKey_off = builder.CreateString(encrypt_string(data.get('CouponStuffNameLocalizeKey', ''), password))
     Excel.CouponStuffExcel.Start(builder)
@@ -1581,7 +1587,7 @@ def pack_Excel_CouponStuffExcel(builder: flatbuffers.Builder, data: dict, encryp
 
 def pack_Excel_DefaultCharacterExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("DefaultCharacter") if encrypt else None
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
     FavoriteCharacter_val = data.get('FavoriteCharacter', 0)
     Level_val = convert_int(data.get('Level', 0), password)
     Exp_val = convert_int(data.get('Exp', 0), password)
@@ -1611,22 +1617,22 @@ def pack_Excel_DefaultCharacterExcel(builder: flatbuffers.Builder, data: dict, e
 def pack_Excel_DefaultEchelonExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("DefaultEchelon") if encrypt else None
     EchlonId_val = convert_int(data.get('EchlonId', 0), password)
-    LeaderId_val = convert_int(data.get('LeaderId', 0), password)
+    LeaderId_val = convert_long(data.get('LeaderId', 0), password)
     MainId_vec = 0
     if 'MainId' in data:
         MainId_items = data['MainId']
         Excel.DefaultEchelonExcel.StartMainIdFieldVector(builder, len(MainId_items))
         for item in reversed(MainId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         MainId_vec = builder.EndVector()
     SupportId_vec = 0
     if 'SupportId' in data:
         SupportId_items = data['SupportId']
         Excel.DefaultEchelonExcel.StartSupportIdFieldVector(builder, len(SupportId_items))
         for item in reversed(SupportId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         SupportId_vec = builder.EndVector()
-    TssId_val = convert_int(data.get('TssId', 0), password)
+    TssId_val = convert_long(data.get('TssId', 0), password)
     Excel.DefaultEchelonExcel.Start(builder)
     Excel.DefaultEchelonExcel.AddEchlonIdField(builder, EchlonId_val)
     Excel.DefaultEchelonExcel.AddLeaderIdField(builder, LeaderId_val)
@@ -1637,7 +1643,7 @@ def pack_Excel_DefaultEchelonExcel(builder: flatbuffers.Builder, data: dict, enc
 
 def pack_Excel_DefaultFurnitureExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("DefaultFurniture") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Location_val = convert_int(data.get('Location', 0), password)
     PositionX_val = encrypt_float(data.get('PositionX', 0), password)
     PositionY_val = encrypt_float(data.get('PositionY', 0), password)
@@ -1652,7 +1658,7 @@ def pack_Excel_DefaultFurnitureExcel(builder: flatbuffers.Builder, data: dict, e
 
 def pack_Excel_DefaultMailExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("DefaultMail") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     LocalizeCodeId_val = convert_uint(data.get('LocalizeCodeId', 0), password)
     MailType_val = convert_int(data.get('MailType', 0), password)
     MailSendPeriodFrom_off = builder.CreateString(encrypt_string(data.get('MailSendPeriodFrom', ''), password))
@@ -1669,14 +1675,14 @@ def pack_Excel_DefaultMailExcel(builder: flatbuffers.Builder, data: dict, encryp
         RewardParcelId_items = data['RewardParcelId']
         Excel.DefaultMailExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardParcelAmount_vec = 0
     if 'RewardParcelAmount' in data:
         RewardParcelAmount_items = data['RewardParcelAmount']
         Excel.DefaultMailExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
         for item in reversed(RewardParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelAmount_vec = builder.EndVector()
     Excel.DefaultMailExcel.Start(builder)
     Excel.DefaultMailExcel.AddIdField(builder, Id_val)
@@ -1692,8 +1698,8 @@ def pack_Excel_DefaultMailExcel(builder: flatbuffers.Builder, data: dict, encryp
 def pack_Excel_DefaultParcelExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("DefaultParcel") if encrypt else None
     ParcelType_val = convert_int(data.get('ParcelType', 0), password)
-    ParcelId_val = convert_int(data.get('ParcelId', 0), password)
-    ParcelAmount_val = convert_int(data.get('ParcelAmount', 0), password)
+    ParcelId_val = convert_long(data.get('ParcelId', 0), password)
+    ParcelAmount_val = convert_long(data.get('ParcelAmount', 0), password)
     Excel.DefaultParcelExcel.Start(builder)
     Excel.DefaultParcelExcel.AddParcelTypeField(builder, ParcelType_val)
     Excel.DefaultParcelExcel.AddParcelIdField(builder, ParcelId_val)
@@ -1702,8 +1708,8 @@ def pack_Excel_DefaultParcelExcel(builder: flatbuffers.Builder, data: dict, encr
 
 def pack_Excel_EmoticonSpecialExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EmoticonSpecial") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
-    CharacterUniqueId_val = convert_int(data.get('CharacterUniqueId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
+    CharacterUniqueId_val = convert_long(data.get('CharacterUniqueId', 0), password)
     Random_off = builder.CreateString(encrypt_string(data.get('Random', ''), password))
     Excel.EmoticonSpecialExcel.Start(builder)
     Excel.EmoticonSpecialExcel.AddUniqueIdField(builder, UniqueId_val)
@@ -1713,10 +1719,10 @@ def pack_Excel_EmoticonSpecialExcel(builder: flatbuffers.Builder, data: dict, en
 
 def pack_Excel_EventContentBoxGachaElementExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentBoxGachaElement") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    Id_val = convert_int(data.get('Id', 0), password)
-    Round_val = convert_int(data.get('Round', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    Round_val = convert_long(data.get('Round', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     Excel.EventContentBoxGachaElementExcel.Start(builder)
     Excel.EventContentBoxGachaElementExcel.AddEventContentIdField(builder, EventContentId_val)
     Excel.EventContentBoxGachaElementExcel.AddIdField(builder, Id_val)
@@ -1726,9 +1732,9 @@ def pack_Excel_EventContentBoxGachaElementExcel(builder: flatbuffers.Builder, da
 
 def pack_Excel_EventContentExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContent") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     DevName_off = builder.CreateString(encrypt_string(data.get('DevName', ''), password))
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     BgImagePath_off = builder.CreateString(encrypt_string(data.get('BgImagePath', ''), password))
     Excel.EventContentExcel.Start(builder)
     Excel.EventContentExcel.AddIdField(builder, Id_val)
@@ -1739,23 +1745,23 @@ def pack_Excel_EventContentExcel(builder: flatbuffers.Builder, data: dict, encry
 
 def pack_Excel_FieldContentStageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FieldContentStage") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    SeasonId_val = convert_int(data.get('SeasonId', 0), password)
-    AreaId_val = convert_int(data.get('AreaId', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    SeasonId_val = convert_long(data.get('SeasonId', 0), password)
+    AreaId_val = convert_long(data.get('AreaId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     StageDifficulty_val = convert_int(data.get('StageDifficulty', 0), password)
-    PrevStageId_val = convert_int(data.get('PrevStageId', 0), password)
+    PrevStageId_val = convert_long(data.get('PrevStageId', 0), password)
     Name_off = builder.CreateString(encrypt_string(data.get('Name', ''), password))
-    BattleDuration_val = convert_int(data.get('BattleDuration', 0), password)
+    BattleDuration_val = convert_long(data.get('BattleDuration', 0), password)
     StageEnterCostType_val = convert_int(data.get('StageEnterCostType', 0), password)
-    StageEnterCostId_val = convert_int(data.get('StageEnterCostId', 0), password)
+    StageEnterCostId_val = convert_long(data.get('StageEnterCostId', 0), password)
     StageEnterCostAmount_val = convert_int(data.get('StageEnterCostAmount', 0), password)
     StageTopography_val = convert_int(data.get('StageTopography', 0), password)
     RecommandLevel_val = convert_int(data.get('RecommandLevel', 0), password)
-    GroundID_val = convert_int(data.get('GroundID', 0), password)
-    BGMId_val = convert_int(data.get('BGMId', 0), password)
+    GroundID_val = convert_long(data.get('GroundID', 0), password)
+    BGMId_val = convert_long(data.get('BGMId', 0), password)
     InstantClear_val = data.get('InstantClear', 0)
-    FixedEchelonId_val = convert_int(data.get('FixedEchelonId', 0), password)
+    FixedEchelonId_val = convert_long(data.get('FixedEchelonId', 0), password)
     SkipFormationSettings_val = data.get('SkipFormationSettings', 0)
     DailyLastPlay_val = data.get('DailyLastPlay', 0)
     StarGoal_vec = 0
@@ -1798,11 +1804,11 @@ def pack_Excel_FieldContentStageExcel(builder: flatbuffers.Builder, data: dict, 
 
 def pack_Excel_FieldContentStageRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FieldContentStageReward") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     RewardTag_val = encrypt_float(data.get('RewardTag', 0), password)
     RewardProb_val = convert_int(data.get('RewardProb', 0), password)
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardId_val = convert_int(data.get('RewardId', 0), password)
+    RewardId_val = convert_long(data.get('RewardId', 0), password)
     RewardAmount_val = convert_int(data.get('RewardAmount', 0), password)
     IsDisplayed_val = data.get('IsDisplayed', 0)
     Excel.FieldContentStageRewardExcel.Start(builder)
@@ -1817,10 +1823,10 @@ def pack_Excel_FieldContentStageRewardExcel(builder: flatbuffers.Builder, data: 
 
 def pack_Excel_FieldCurtainCallFreeModeExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FieldCurtainCallFreeMode") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
-    OpenDate_val = convert_int(data.get('OpenDate', 0), password)
-    SetFieldDateID_val = convert_int(data.get('SetFieldDateID', 0), password)
-    SetFieldQuestOpenDate_val = convert_int(data.get('SetFieldQuestOpenDate', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
+    OpenDate_val = convert_long(data.get('OpenDate', 0), password)
+    SetFieldDateID_val = convert_long(data.get('SetFieldDateID', 0), password)
+    SetFieldQuestOpenDate_val = convert_long(data.get('SetFieldQuestOpenDate', 0), password)
     Excel.FieldCurtainCallFreeModeExcel.Start(builder)
     Excel.FieldCurtainCallFreeModeExcel.AddUniqueIdField(builder, UniqueId_val)
     Excel.FieldCurtainCallFreeModeExcel.AddOpenDateField(builder, OpenDate_val)
@@ -1830,18 +1836,18 @@ def pack_Excel_FieldCurtainCallFreeModeExcel(builder: flatbuffers.Builder, data:
 
 def pack_Excel_FieldDateExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FieldDate") if encrypt else None
-    SeasonId_val = convert_int(data.get('SeasonId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
-    OpenDate_val = convert_int(data.get('OpenDate', 0), password)
+    SeasonId_val = convert_long(data.get('SeasonId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
+    OpenDate_val = convert_long(data.get('OpenDate', 0), password)
     DateLocalizeKey_off = builder.CreateString(encrypt_string(data.get('DateLocalizeKey', ''), password))
-    EntrySceneId_val = convert_int(data.get('EntrySceneId', 0), password)
+    EntrySceneId_val = convert_long(data.get('EntrySceneId', 0), password)
     StartConditionType_val = convert_int(data.get('StartConditionType', 0), password)
-    StartConditionId_val = convert_int(data.get('StartConditionId', 0), password)
+    StartConditionId_val = convert_long(data.get('StartConditionId', 0), password)
     EndConditionType_val = convert_int(data.get('EndConditionType', 0), password)
-    EndConditionId_val = convert_int(data.get('EndConditionId', 0), password)
+    EndConditionId_val = convert_long(data.get('EndConditionId', 0), password)
     EndReadyConditionType_val = convert_int(data.get('EndReadyConditionType', 0), password)
-    EndReadyConditionId_val = convert_int(data.get('EndReadyConditionId', 0), password)
-    OpenConditionStage_val = convert_int(data.get('OpenConditionStage', 0), password)
+    EndReadyConditionId_val = convert_long(data.get('EndReadyConditionId', 0), password)
+    OpenConditionStage_val = convert_long(data.get('OpenConditionStage', 0), password)
     CharacterIconPath_off = builder.CreateString(encrypt_string(data.get('CharacterIconPath', ''), password))
     DateResultBGPath_off = builder.CreateString(encrypt_string(data.get('DateResultBGPath', ''), password))
     DateResultSpinePath_off = builder.CreateString(encrypt_string(data.get('DateResultSpinePath', ''), password))
@@ -1867,8 +1873,8 @@ def pack_Excel_FieldDateExcel(builder: flatbuffers.Builder, data: dict, encrypt=
 
 def pack_Excel_FieldEvidenceExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FieldEvidence") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
-    SeasonId_val = convert_int(data.get('SeasonId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
+    SeasonId_val = convert_long(data.get('SeasonId', 0), password)
     NameLocalizeKey_off = builder.CreateString(encrypt_string(data.get('NameLocalizeKey', ''), password))
     DescriptionLocalizeKey_off = builder.CreateString(encrypt_string(data.get('DescriptionLocalizeKey', ''), password))
     DetailLocalizeKey_off = builder.CreateString(encrypt_string(data.get('DetailLocalizeKey', ''), password))
@@ -1959,8 +1965,8 @@ def pack_Excel_FieldInteractionExcel(builder: flatbuffers.Builder, data: dict, e
 
 def pack_Excel_FieldKeywordExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FieldKeyword") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
-    SeasonId_val = convert_int(data.get('SeasonId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
+    SeasonId_val = convert_long(data.get('SeasonId', 0), password)
     NameLocalizeKey_off = builder.CreateString(encrypt_string(data.get('NameLocalizeKey', ''), password))
     DescriptionLocalizeKey_off = builder.CreateString(encrypt_string(data.get('DescriptionLocalizeKey', ''), password))
     ImagePath_off = builder.CreateString(encrypt_string(data.get('ImagePath', ''), password))
@@ -1974,15 +1980,15 @@ def pack_Excel_FieldKeywordExcel(builder: flatbuffers.Builder, data: dict, encry
 
 def pack_Excel_FieldMasteryExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FieldMastery") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
-    SeasonId_val = convert_int(data.get('SeasonId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
+    SeasonId_val = convert_long(data.get('SeasonId', 0), password)
     Order_val = convert_int(data.get('Order', 0), password)
-    ExpAmount_val = convert_int(data.get('ExpAmount', 0), password)
+    ExpAmount_val = convert_long(data.get('ExpAmount', 0), password)
     TokenType_val = convert_int(data.get('TokenType', 0), password)
-    TokenId_val = convert_int(data.get('TokenId', 0), password)
-    TokenRequirement_val = convert_int(data.get('TokenRequirement', 0), password)
+    TokenId_val = convert_long(data.get('TokenId', 0), password)
+    TokenRequirement_val = convert_long(data.get('TokenRequirement', 0), password)
     AccomplishmentConditionType_val = convert_int(data.get('AccomplishmentConditionType', 0), password)
-    AccomplishmentConditionId_val = convert_int(data.get('AccomplishmentConditionId', 0), password)
+    AccomplishmentConditionId_val = convert_long(data.get('AccomplishmentConditionId', 0), password)
     Excel.FieldMasteryExcel.Start(builder)
     Excel.FieldMasteryExcel.AddUniqueIdField(builder, UniqueId_val)
     Excel.FieldMasteryExcel.AddSeasonIdField(builder, SeasonId_val)
@@ -2003,28 +2009,28 @@ def pack_Excel_FieldMasteryLevelExcel(builder: flatbuffers.Builder, data: dict, 
         Id_items = data['Id']
         Excel.FieldMasteryLevelExcel.StartIdFieldVector(builder, len(Id_items))
         for item in reversed(Id_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         Id_vec = builder.EndVector()
     Exp_vec = 0
     if 'Exp' in data:
         Exp_items = data['Exp']
         Excel.FieldMasteryLevelExcel.StartExpFieldVector(builder, len(Exp_items))
         for item in reversed(Exp_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         Exp_vec = builder.EndVector()
     TotalExp_vec = 0
     if 'TotalExp' in data:
         TotalExp_items = data['TotalExp']
         Excel.FieldMasteryLevelExcel.StartTotalExpFieldVector(builder, len(TotalExp_items))
         for item in reversed(TotalExp_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         TotalExp_vec = builder.EndVector()
     RewardId_vec = 0
     if 'RewardId' in data:
         RewardId_items = data['RewardId']
         Excel.FieldMasteryLevelExcel.StartRewardIdFieldVector(builder, len(RewardId_items))
         for item in reversed(RewardId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardId_vec = builder.EndVector()
     Excel.FieldMasteryLevelExcel.Start(builder)
     Excel.FieldMasteryLevelExcel.AddLevelField(builder, Level_val)
@@ -2036,10 +2042,10 @@ def pack_Excel_FieldMasteryLevelExcel(builder: flatbuffers.Builder, data: dict, 
 
 def pack_Excel_FieldMasteryManageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FieldMasteryManage") if encrypt else None
-    FieldSeason_val = convert_int(data.get('FieldSeason', 0), password)
+    FieldSeason_val = convert_long(data.get('FieldSeason', 0), password)
     LocalizeEtc_val = convert_uint(data.get('LocalizeEtc', 0), password)
     ImagePath_off = builder.CreateString(encrypt_string(data.get('ImagePath', ''), password))
-    LevelId_val = convert_int(data.get('LevelId', 0), password)
+    LevelId_val = convert_long(data.get('LevelId', 0), password)
     Excel.FieldMasteryManageExcel.Start(builder)
     Excel.FieldMasteryManageExcel.AddFieldSeasonField(builder, FieldSeason_val)
     Excel.FieldMasteryManageExcel.AddLocalizeEtcField(builder, LocalizeEtc_val)
@@ -2049,14 +2055,14 @@ def pack_Excel_FieldMasteryManageExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_Excel_FieldQuestExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FieldQuest") if encrypt else None
-    FieldSeasonId_val = convert_int(data.get('FieldSeasonId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    FieldSeasonId_val = convert_long(data.get('FieldSeasonId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     IsDaily_val = data.get('IsDaily', 0)
-    FieldDateId_val = convert_int(data.get('FieldDateId', 0), password)
-    Opendate_val = convert_int(data.get('Opendate', 0), password)
-    QuestGroupId_val = convert_int(data.get('QuestGroupId', 0), password)
+    FieldDateId_val = convert_long(data.get('FieldDateId', 0), password)
+    Opendate_val = convert_long(data.get('Opendate', 0), password)
+    QuestGroupId_val = convert_long(data.get('QuestGroupId', 0), password)
     AssetPath_off = builder.CreateString(encrypt_string(data.get('AssetPath', ''), password))
-    RewardId_val = convert_int(data.get('RewardId', 0), password)
+    RewardId_val = convert_long(data.get('RewardId', 0), password)
     Prob_val = convert_int(data.get('Prob', 0), password)
     QuestNamKey_val = convert_uint(data.get('QuestNamKey', 0), password)
     QuestDescKey_val = convert_uint(data.get('QuestDescKey', 0), password)
@@ -2156,15 +2162,15 @@ def pack_Excel_FieldSceneExcel(builder: flatbuffers.Builder, data: dict, encrypt
 
 def pack_Excel_FieldSeasonExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FieldSeason") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     FieldContentType_val = convert_int(data.get('FieldContentType', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    EntryDateId_val = convert_int(data.get('EntryDateId', 0), password)
-    InstantEntryDateId_val = convert_int(data.get('InstantEntryDateId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    EntryDateId_val = convert_long(data.get('EntryDateId', 0), password)
+    InstantEntryDateId_val = convert_long(data.get('InstantEntryDateId', 0), password)
     StartDate_off = builder.CreateString(encrypt_string(data.get('StartDate', ''), password))
     EndDate_off = builder.CreateString(encrypt_string(data.get('EndDate', ''), password))
-    LobbyBGMChangeStageId_val = convert_int(data.get('LobbyBGMChangeStageId', 0), password)
-    FieldPrefabControlID_val = convert_int(data.get('FieldPrefabControlID', 0), password)
+    LobbyBGMChangeStageId_val = convert_long(data.get('LobbyBGMChangeStageId', 0), password)
+    FieldPrefabControlID_val = convert_long(data.get('FieldPrefabControlID', 0), password)
     FieldGetKeywordCallDialogEnum_val = convert_int(data.get('FieldGetKeywordCallDialogEnum', 0), password)
     MasteryImagePath_off = builder.CreateString(encrypt_string(data.get('MasteryImagePath', ''), password))
     FieldLobbyTitleImagePath_off = builder.CreateString(encrypt_string(data.get('FieldLobbyTitleImagePath', ''), password))
@@ -2187,15 +2193,15 @@ def pack_Excel_FieldSeasonExcel(builder: flatbuffers.Builder, data: dict, encryp
 
 def pack_Excel_FieldStoryStageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FieldStoryStage") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    SeasonId_val = convert_int(data.get('SeasonId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    SeasonId_val = convert_long(data.get('SeasonId', 0), password)
     Name_off = builder.CreateString(encrypt_string(data.get('Name', ''), password))
-    BattleDuration_val = convert_int(data.get('BattleDuration', 0), password)
+    BattleDuration_val = convert_long(data.get('BattleDuration', 0), password)
     StageTopography_val = convert_int(data.get('StageTopography', 0), password)
     RecommandLevel_val = convert_int(data.get('RecommandLevel', 0), password)
-    GroundID_val = convert_int(data.get('GroundID', 0), password)
-    BGMId_val = convert_int(data.get('BGMId', 0), password)
-    FixedEchelonId_val = convert_int(data.get('FixedEchelonId', 0), password)
+    GroundID_val = convert_long(data.get('GroundID', 0), password)
+    BGMId_val = convert_long(data.get('BGMId', 0), password)
+    FixedEchelonId_val = convert_long(data.get('FixedEchelonId', 0), password)
     SkipFormationSettings_val = data.get('SkipFormationSettings', 0)
     Excel.FieldStoryStageExcel.Start(builder)
     Excel.FieldStoryStageExcel.AddIdField(builder, Id_val)
@@ -2212,7 +2218,7 @@ def pack_Excel_FieldStoryStageExcel(builder: flatbuffers.Builder, data: dict, en
 
 def pack_Excel_FieldTutorialExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FieldTutorial") if encrypt else None
-    SeasonId_val = convert_int(data.get('SeasonId', 0), password)
+    SeasonId_val = convert_long(data.get('SeasonId', 0), password)
     TutorialType_vec = 0
     if 'TutorialType' in data:
         TutorialType_items = data['TutorialType']
@@ -2232,7 +2238,7 @@ def pack_Excel_FieldTutorialExcel(builder: flatbuffers.Builder, data: dict, encr
         ConditionId_items = data['ConditionId']
         Excel.FieldTutorialExcel.StartConditionIdFieldVector(builder, len(ConditionId_items))
         for item in reversed(ConditionId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ConditionId_vec = builder.EndVector()
     Excel.FieldTutorialExcel.Start(builder)
     Excel.FieldTutorialExcel.AddSeasonIdField(builder, SeasonId_val)
@@ -2243,15 +2249,15 @@ def pack_Excel_FieldTutorialExcel(builder: flatbuffers.Builder, data: dict, encr
 
 def pack_Excel_FieldWorldMapZoneExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FieldWorldMapZone") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     GroupId_val = convert_int(data.get('GroupId', 0), password)
     Date_val = convert_int(data.get('Date', 0), password)
     OpenConditionType_val = convert_int(data.get('OpenConditionType', 0), password)
-    OpenConditionId_val = convert_int(data.get('OpenConditionId', 0), password)
+    OpenConditionId_val = convert_long(data.get('OpenConditionId', 0), password)
     CloseConditionType_val = convert_int(data.get('CloseConditionType', 0), password)
-    CloseConditionId_val = convert_int(data.get('CloseConditionId', 0), password)
-    ResultFieldScene_val = convert_int(data.get('ResultFieldScene', 0), password)
-    FieldStageInteractionId_val = convert_int(data.get('FieldStageInteractionId', 0), password)
+    CloseConditionId_val = convert_long(data.get('CloseConditionId', 0), password)
+    ResultFieldScene_val = convert_long(data.get('ResultFieldScene', 0), password)
+    FieldStageInteractionId_val = convert_long(data.get('FieldStageInteractionId', 0), password)
     WorldMapButtonType_val = convert_int(data.get('WorldMapButtonType', 0), password)
     LocalizeCode_val = convert_uint(data.get('LocalizeCode', 0), password)
     NewTagDisplay_val = data.get('NewTagDisplay', 0)
@@ -2272,10 +2278,10 @@ def pack_Excel_FieldWorldMapZoneExcel(builder: flatbuffers.Builder, data: dict, 
 
 def pack_Excel_GachaSelectPickupGroupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("GachaSelectPickupGroup") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     NameKr_off = builder.CreateString(encrypt_string(data.get('NameKr', ''), password))
-    GachaGroupID_val = convert_int(data.get('GachaGroupID', 0), password)
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    GachaGroupID_val = convert_long(data.get('GachaGroupID', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
     Excel.GachaSelectPickupGroupExcel.Start(builder)
     Excel.GachaSelectPickupGroupExcel.AddIdField(builder, Id_val)
     Excel.GachaSelectPickupGroupExcel.AddNameKrField(builder, NameKr_off)
@@ -2340,7 +2346,7 @@ def pack_Excel_GroundNodeLayerFlat(builder: flatbuffers.Builder, data: dict, enc
 
 def pack_Excel_IAWorldRaidSkillDescriptionListExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("IAWorldRaidSkillDescriptionList") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     GlobalSkillGroupId_vec = 0
     if 'GlobalSkillGroupId' in data:
         GlobalSkillGroupId_items = data['GlobalSkillGroupId']
@@ -2354,7 +2360,7 @@ def pack_Excel_IAWorldRaidSkillDescriptionListExcel(builder: flatbuffers.Builder
         GlobalSkillRemoveCondition_items = data['GlobalSkillRemoveCondition']
         Excel.IAWorldRaidSkillDescriptionListExcel.StartGlobalSkillRemoveConditionFieldVector(builder, len(GlobalSkillRemoveCondition_items))
         for item in reversed(GlobalSkillRemoveCondition_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         GlobalSkillRemoveCondition_vec = builder.EndVector()
     GlobalSkillHighlightResource_vec = 0
     if 'GlobalSkillHighlightResource' in data:
@@ -2389,7 +2395,7 @@ def pack_Excel_IAWorldRaidSkillDescriptionListExcel(builder: flatbuffers.Builder
 
 def pack_Excel_KnockBackExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("KnockBack") if encrypt else None
-    Index_val = convert_int(data.get('Index', 0), password)
+    Index_val = convert_long(data.get('Index', 0), password)
     Dist_val = encrypt_float(data.get('Dist', 0), password)
     Speed_val = encrypt_float(data.get('Speed', 0), password)
     Excel.KnockBackExcel.Start(builder)
@@ -2400,49 +2406,49 @@ def pack_Excel_KnockBackExcel(builder: flatbuffers.Builder, data: dict, encrypt=
 
 def pack_Excel_LimitedStageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("LimitedStage") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Name_off = builder.CreateString(encrypt_string(data.get('Name', ''), password))
-    SeasonId_val = convert_int(data.get('SeasonId', 0), password)
+    SeasonId_val = convert_long(data.get('SeasonId', 0), password)
     StageDifficulty_val = convert_int(data.get('StageDifficulty', 0), password)
     StageNumber_off = builder.CreateString(encrypt_string(data.get('StageNumber', ''), password))
     StageDisplay_val = convert_int(data.get('StageDisplay', 0), password)
-    PrevStageId_val = convert_int(data.get('PrevStageId', 0), password)
-    OpenDate_val = convert_int(data.get('OpenDate', 0), password)
-    OpenEventPoint_val = convert_int(data.get('OpenEventPoint', 0), password)
-    BattleDuration_val = convert_int(data.get('BattleDuration', 0), password)
+    PrevStageId_val = convert_long(data.get('PrevStageId', 0), password)
+    OpenDate_val = convert_long(data.get('OpenDate', 0), password)
+    OpenEventPoint_val = convert_long(data.get('OpenEventPoint', 0), password)
+    BattleDuration_val = convert_long(data.get('BattleDuration', 0), password)
     StageEnterCostType_val = convert_int(data.get('StageEnterCostType', 0), password)
-    StageEnterCostId_val = convert_int(data.get('StageEnterCostId', 0), password)
+    StageEnterCostId_val = convert_long(data.get('StageEnterCostId', 0), password)
     StageEnterCostAmount_val = convert_int(data.get('StageEnterCostAmount', 0), password)
     StageEnterEchelonCount_val = convert_int(data.get('StageEnterEchelonCount', 0), password)
-    StarConditionTacticRankSCount_val = convert_int(data.get('StarConditionTacticRankSCount', 0), password)
-    StarConditionTurnCount_val = convert_int(data.get('StarConditionTurnCount', 0), password)
+    StarConditionTacticRankSCount_val = convert_long(data.get('StarConditionTacticRankSCount', 0), password)
+    StarConditionTurnCount_val = convert_long(data.get('StarConditionTurnCount', 0), password)
     EnterScenarioGroupId_vec = 0
     if 'EnterScenarioGroupId' in data:
         EnterScenarioGroupId_items = data['EnterScenarioGroupId']
         Excel.LimitedStageExcel.StartEnterScenarioGroupIdFieldVector(builder, len(EnterScenarioGroupId_items))
         for item in reversed(EnterScenarioGroupId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         EnterScenarioGroupId_vec = builder.EndVector()
     ClearScenarioGroupId_vec = 0
     if 'ClearScenarioGroupId' in data:
         ClearScenarioGroupId_items = data['ClearScenarioGroupId']
         Excel.LimitedStageExcel.StartClearScenarioGroupIdFieldVector(builder, len(ClearScenarioGroupId_items))
         for item in reversed(ClearScenarioGroupId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ClearScenarioGroupId_vec = builder.EndVector()
     StrategyMap_off = builder.CreateString(encrypt_string(data.get('StrategyMap', ''), password))
     StrategyMapBG_off = builder.CreateString(encrypt_string(data.get('StrategyMapBG', ''), password))
-    StageRewardId_val = convert_int(data.get('StageRewardId', 0), password)
+    StageRewardId_val = convert_long(data.get('StageRewardId', 0), password)
     MaxTurn_val = convert_int(data.get('MaxTurn', 0), password)
     StageTopography_val = convert_int(data.get('StageTopography', 0), password)
     RecommandLevel_val = convert_int(data.get('RecommandLevel', 0), password)
-    BgmId_val = convert_int(data.get('BgmId', 0), password)
+    BgmId_val = convert_long(data.get('BgmId', 0), password)
     StrategyEnvironment_val = convert_int(data.get('StrategyEnvironment', 0), password)
-    GroundID_val = convert_int(data.get('GroundID', 0), password)
+    GroundID_val = convert_long(data.get('GroundID', 0), password)
     ContentType_val = convert_int(data.get('ContentType', 0), password)
-    BGMId_val = convert_int(data.get('BGMId', 0), password)
+    BGMId_val = convert_long(data.get('BGMId', 0), password)
     InstantClear_val = data.get('InstantClear', 0)
-    BuffContentId_val = convert_int(data.get('BuffContentId', 0), password)
+    BuffContentId_val = convert_long(data.get('BuffContentId', 0), password)
     ChallengeDisplay_val = data.get('ChallengeDisplay', 0)
     Excel.LimitedStageExcel.Start(builder)
     Excel.LimitedStageExcel.AddIdField(builder, Id_val)
@@ -2481,11 +2487,11 @@ def pack_Excel_LimitedStageExcel(builder: flatbuffers.Builder, data: dict, encry
 
 def pack_Excel_LimitedStageRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("LimitedStageReward") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     RewardTag_val = encrypt_float(data.get('RewardTag', 0), password)
     RewardProb_val = convert_int(data.get('RewardProb', 0), password)
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardId_val = convert_int(data.get('RewardId', 0), password)
+    RewardId_val = convert_long(data.get('RewardId', 0), password)
     RewardAmount_val = convert_int(data.get('RewardAmount', 0), password)
     IsDisplayed_val = data.get('IsDisplayed', 0)
     Excel.LimitedStageRewardExcel.Start(builder)
@@ -2500,12 +2506,12 @@ def pack_Excel_LimitedStageRewardExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_Excel_LimitedStageSeasonExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("LimitedStageSeason") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     StartDate_off = builder.CreateString(encrypt_string(data.get('StartDate', ''), password))
     EndDate_off = builder.CreateString(encrypt_string(data.get('EndDate', ''), password))
-    TypeACount_val = convert_int(data.get('TypeACount', 0), password)
-    TypeBCount_val = convert_int(data.get('TypeBCount', 0), password)
-    TypeCCount_val = convert_int(data.get('TypeCCount', 0), password)
+    TypeACount_val = convert_long(data.get('TypeACount', 0), password)
+    TypeBCount_val = convert_long(data.get('TypeBCount', 0), password)
+    TypeCCount_val = convert_long(data.get('TypeCCount', 0), password)
     Excel.LimitedStageSeasonExcel.Start(builder)
     Excel.LimitedStageSeasonExcel.AddIdField(builder, Id_val)
     Excel.LimitedStageSeasonExcel.AddStartDateField(builder, StartDate_off)
@@ -2576,7 +2582,7 @@ def pack_Excel_MinigameRoadExcel(builder: flatbuffers.Builder, data: dict, encry
 
 def pack_Excel_NormalSkillTemplateExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("NormalSkillTemplate") if encrypt else None
-    Index_val = convert_int(data.get('Index', 0), password)
+    Index_val = convert_long(data.get('Index', 0), password)
     FirstCoolTime_val = encrypt_float(data.get('FirstCoolTime', 0), password)
     CoolTime_val = encrypt_float(data.get('CoolTime', 0), password)
     MultiAni_val = data.get('MultiAni', 0)
@@ -2589,7 +2595,7 @@ def pack_Excel_NormalSkillTemplateExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_Excel_ObstacleExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Obstacle") if encrypt else None
-    Index_val = convert_int(data.get('Index', 0), password)
+    Index_val = convert_long(data.get('Index', 0), password)
     PrefabName_off = builder.CreateString(encrypt_string(data.get('PrefabName', ''), password))
     JumpAble_val = data.get('JumpAble', 0)
     SubOffset_vec = 0
@@ -2601,8 +2607,8 @@ def pack_Excel_ObstacleExcel(builder: flatbuffers.Builder, data: dict, encrypt=T
         SubOffset_vec = builder.EndVector()
     X_val = encrypt_float(data.get('X', 0), password)
     Z_val = encrypt_float(data.get('Z', 0), password)
-    Hp_val = convert_int(data.get('Hp', 0), password)
-    MaxHp_val = convert_int(data.get('MaxHp', 0), password)
+    Hp_val = convert_long(data.get('Hp', 0), password)
+    MaxHp_val = convert_long(data.get('MaxHp', 0), password)
     BlockRate_val = convert_int(data.get('BlockRate', 0), password)
     EvasionRate_val = convert_int(data.get('EvasionRate', 0), password)
     DestroyType_val = convert_int(data.get('DestroyType', 0), password)
@@ -2639,7 +2645,7 @@ def pack_Excel_ObstacleExcel(builder: flatbuffers.Builder, data: dict, encrypt=T
         SubObstacleID_items = data['SubObstacleID']
         Excel.ObstacleExcel.StartSubObstacleIDFieldVector(builder, len(SubObstacleID_items))
         for item in reversed(SubObstacleID_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         SubObstacleID_vec = builder.EndVector()
     Excel.ObstacleExcel.Start(builder)
     Excel.ObstacleExcel.AddIndexField(builder, Index_val)
@@ -2724,10 +2730,10 @@ def pack_Excel_ProtocolSettingExcel(builder: flatbuffers.Builder, data: dict, en
 
 def pack_Excel_RecipeCraftExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("RecipeCraft") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     DevName_off = builder.CreateString(encrypt_string(data.get('DevName', ''), password))
     RecipeType_val = convert_int(data.get('RecipeType', 0), password)
-    RecipeIngredientId_val = convert_int(data.get('RecipeIngredientId', 0), password)
+    RecipeIngredientId_val = convert_long(data.get('RecipeIngredientId', 0), password)
     RecipeIngredientDevName_off = builder.CreateString(encrypt_string(data.get('RecipeIngredientDevName', ''), password))
     ParcelType_vec = 0
     if 'ParcelType' in data:
@@ -2741,7 +2747,7 @@ def pack_Excel_RecipeCraftExcel(builder: flatbuffers.Builder, data: dict, encryp
         ParcelId_items = data['ParcelId']
         Excel.RecipeCraftExcel.StartParcelIdFieldVector(builder, len(ParcelId_items))
         for item in reversed(ParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ParcelId_vec = builder.EndVector()
     ParcelDevName_vec = 0
     if 'ParcelDevName' in data:
@@ -2756,14 +2762,14 @@ def pack_Excel_RecipeCraftExcel(builder: flatbuffers.Builder, data: dict, encryp
         ResultAmountMin_items = data['ResultAmountMin']
         Excel.RecipeCraftExcel.StartResultAmountMinFieldVector(builder, len(ResultAmountMin_items))
         for item in reversed(ResultAmountMin_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ResultAmountMin_vec = builder.EndVector()
     ResultAmountMax_vec = 0
     if 'ResultAmountMax' in data:
         ResultAmountMax_items = data['ResultAmountMax']
         Excel.RecipeCraftExcel.StartResultAmountMaxFieldVector(builder, len(ResultAmountMax_items))
         for item in reversed(ResultAmountMax_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ResultAmountMax_vec = builder.EndVector()
     Excel.RecipeCraftExcel.Start(builder)
     Excel.RecipeCraftExcel.AddIdField(builder, Id_val)
@@ -2884,26 +2890,26 @@ def pack_Excel_ScenarioExcel(builder: flatbuffers.Builder, data: dict, encrypt=T
 
 def pack_Excel_ScenarioReplayExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ScenarioReplay") if encrypt else None
-    ModeId_val = convert_int(data.get('ModeId', 0), password)
-    VolumeId_val = convert_int(data.get('VolumeId', 0), password)
+    ModeId_val = convert_long(data.get('ModeId', 0), password)
+    VolumeId_val = convert_long(data.get('VolumeId', 0), password)
     ReplayType_val = convert_int(data.get('ReplayType', 0), password)
-    ChapterId_val = convert_int(data.get('ChapterId', 0), password)
-    EpisodeId_val = convert_int(data.get('EpisodeId', 0), password)
+    ChapterId_val = convert_long(data.get('ChapterId', 0), password)
+    EpisodeId_val = convert_long(data.get('EpisodeId', 0), password)
     FrontScenarioGroupId_vec = 0
     if 'FrontScenarioGroupId' in data:
         FrontScenarioGroupId_items = data['FrontScenarioGroupId']
         Excel.ScenarioReplayExcel.StartFrontScenarioGroupIdFieldVector(builder, len(FrontScenarioGroupId_items))
         for item in reversed(FrontScenarioGroupId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         FrontScenarioGroupId_vec = builder.EndVector()
-    GroundId_val = convert_int(data.get('GroundId', 0), password)
-    BattleDuration_val = convert_int(data.get('BattleDuration', 0), password)
+    GroundId_val = convert_long(data.get('GroundId', 0), password)
+    BattleDuration_val = convert_long(data.get('BattleDuration', 0), password)
     BackScenarioGroupId_vec = 0
     if 'BackScenarioGroupId' in data:
         BackScenarioGroupId_items = data['BackScenarioGroupId']
         Excel.ScenarioReplayExcel.StartBackScenarioGroupIdFieldVector(builder, len(BackScenarioGroupId_items))
         for item in reversed(BackScenarioGroupId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         BackScenarioGroupId_vec = builder.EndVector()
     Excel.ScenarioReplayExcel.Start(builder)
     Excel.ScenarioReplayExcel.AddModeIdField(builder, ModeId_val)
@@ -2919,9 +2925,9 @@ def pack_Excel_ScenarioReplayExcel(builder: flatbuffers.Builder, data: dict, enc
 
 def pack_Excel_ScenarioScriptField1Excel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ScenarioScriptField1") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
-    SelectionGroup_val = convert_int(data.get('SelectionGroup', 0), password)
-    BGMId_val = convert_int(data.get('BGMId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
+    SelectionGroup_val = convert_long(data.get('SelectionGroup', 0), password)
+    BGMId_val = convert_long(data.get('BGMId', 0), password)
     Sound_off = builder.CreateString(encrypt_string(data.get('Sound', ''), password))
     Transition_val = convert_uint(data.get('Transition', 0), password)
     BGName_val = convert_uint(data.get('BGName', 0), password)
@@ -2946,9 +2952,9 @@ def pack_Excel_ScenarioScriptField1Excel(builder: flatbuffers.Builder, data: dic
 
 def pack_Excel_SpecialLobbyIllustExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("SpecialLobbyIllust") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     DevName_off = builder.CreateString(encrypt_string(data.get('DevName', ''), password))
-    CharacterCostumeUniqueId_val = convert_int(data.get('CharacterCostumeUniqueId', 0), password)
+    CharacterCostumeUniqueId_val = convert_long(data.get('CharacterCostumeUniqueId', 0), password)
     PrefabName_off = builder.CreateString(encrypt_string(data.get('PrefabName', ''), password))
     SlotTextureName_off = builder.CreateString(encrypt_string(data.get('SlotTextureName', ''), password))
     RewardTextureName_off = builder.CreateString(encrypt_string(data.get('RewardTextureName', ''), password))
@@ -2984,7 +2990,7 @@ def pack_Excel_SystemMailExcel(builder: flatbuffers.Builder, data: dict, encrypt
     MailType_val = convert_int(data.get('MailType', 0), password)
     IsProductMail_val = data.get('IsProductMail', 0)
     IsVariableExpiredDay_val = data.get('IsVariableExpiredDay', 0)
-    ExpiredDay_val = convert_int(data.get('ExpiredDay', 0), password)
+    ExpiredDay_val = convert_long(data.get('ExpiredDay', 0), password)
     Sender_off = builder.CreateString(encrypt_string(data.get('Sender', ''), password))
     Comment_off = builder.CreateString(encrypt_string(data.get('Comment', ''), password))
     Excel.SystemMailExcel.Start(builder)
@@ -2998,21 +3004,21 @@ def pack_Excel_SystemMailExcel(builder: flatbuffers.Builder, data: dict, encrypt
 
 def pack_Excel_TacticArenaSimulatorSettingExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("TacticArenaSimulatorSetting") if encrypt else None
-    Order_val = convert_int(data.get('Order', 0), password)
-    Repeat_val = convert_int(data.get('Repeat', 0), password)
+    Order_val = convert_long(data.get('Order', 0), password)
+    Repeat_val = convert_long(data.get('Repeat', 0), password)
     AttackerFrom_val = convert_int(data.get('AttackerFrom', 0), password)
-    AttackerUserArenaGroup_val = convert_int(data.get('AttackerUserArenaGroup', 0), password)
-    AttackerUserArenaRank_val = convert_int(data.get('AttackerUserArenaRank', 0), password)
-    AttackerPresetGroupId_val = convert_int(data.get('AttackerPresetGroupId', 0), password)
-    AttackerStrikerNum_val = convert_int(data.get('AttackerStrikerNum', 0), password)
-    AttackerSpecialNum_val = convert_int(data.get('AttackerSpecialNum', 0), password)
+    AttackerUserArenaGroup_val = convert_long(data.get('AttackerUserArenaGroup', 0), password)
+    AttackerUserArenaRank_val = convert_long(data.get('AttackerUserArenaRank', 0), password)
+    AttackerPresetGroupId_val = convert_long(data.get('AttackerPresetGroupId', 0), password)
+    AttackerStrikerNum_val = convert_long(data.get('AttackerStrikerNum', 0), password)
+    AttackerSpecialNum_val = convert_long(data.get('AttackerSpecialNum', 0), password)
     DefenderFrom_val = convert_int(data.get('DefenderFrom', 0), password)
-    DefenderUserArenaGroup_val = convert_int(data.get('DefenderUserArenaGroup', 0), password)
-    DefenderUserArenaRank_val = convert_int(data.get('DefenderUserArenaRank', 0), password)
-    DefenderPresetGroupId_val = convert_int(data.get('DefenderPresetGroupId', 0), password)
-    DefenderStrikerNum_val = convert_int(data.get('DefenderStrikerNum', 0), password)
-    DefenderSpecialNum_val = convert_int(data.get('DefenderSpecialNum', 0), password)
-    GroundId_val = convert_int(data.get('GroundId', 0), password)
+    DefenderUserArenaGroup_val = convert_long(data.get('DefenderUserArenaGroup', 0), password)
+    DefenderUserArenaRank_val = convert_long(data.get('DefenderUserArenaRank', 0), password)
+    DefenderPresetGroupId_val = convert_long(data.get('DefenderPresetGroupId', 0), password)
+    DefenderStrikerNum_val = convert_long(data.get('DefenderStrikerNum', 0), password)
+    DefenderSpecialNum_val = convert_long(data.get('DefenderSpecialNum', 0), password)
+    GroundId_val = convert_long(data.get('GroundId', 0), password)
     Excel.TacticArenaSimulatorSettingExcel.Start(builder)
     Excel.TacticArenaSimulatorSettingExcel.AddOrderField(builder, Order_val)
     Excel.TacticArenaSimulatorSettingExcel.AddRepeatField(builder, Repeat_val)
@@ -3035,10 +3041,10 @@ def pack_Excel_TacticDamageSimulatorSettingExcel(builder: flatbuffers.Builder, d
     password = create_key("TacticDamageSimulatorSetting") if encrypt else None
     Order_val = convert_int(data.get('Order', 0), password)
     Repeat_val = convert_int(data.get('Repeat', 0), password)
-    TestPreset_val = convert_int(data.get('TestPreset', 0), password)
-    TestBattleTime_val = convert_int(data.get('TestBattleTime', 0), password)
-    StrikerSquard_val = convert_int(data.get('StrikerSquard', 0), password)
-    SpecialSquard_val = convert_int(data.get('SpecialSquard', 0), password)
+    TestPreset_val = convert_long(data.get('TestPreset', 0), password)
+    TestBattleTime_val = convert_long(data.get('TestBattleTime', 0), password)
+    StrikerSquard_val = convert_long(data.get('StrikerSquard', 0), password)
+    SpecialSquard_val = convert_long(data.get('SpecialSquard', 0), password)
     ReplaceCharacterCostRegen_val = data.get('ReplaceCharacterCostRegen', 0)
     ReplaceCostRegenValue_val = convert_int(data.get('ReplaceCostRegenValue', 0), password)
     UseAutoSkill_val = data.get('UseAutoSkill', 0)
@@ -3048,13 +3054,13 @@ def pack_Excel_TacticDamageSimulatorSettingExcel(builder: flatbuffers.Builder, d
     ApplyOverrideAdaptation_val = data.get('ApplyOverrideAdaptation', 0)
     OverrideFavorLevel_val = convert_int(data.get('OverrideFavorLevel', 0), password)
     ApplyOverrideFavorLevel_val = data.get('ApplyOverrideFavorLevel', 0)
-    GroundId_val = convert_int(data.get('GroundId', 0), password)
+    GroundId_val = convert_long(data.get('GroundId', 0), password)
     FixedCharacter_vec = 0
     if 'FixedCharacter' in data:
         FixedCharacter_items = data['FixedCharacter']
         Excel.TacticDamageSimulatorSettingExcel.StartFixedCharacterFieldVector(builder, len(FixedCharacter_items))
         for item in reversed(FixedCharacter_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         FixedCharacter_vec = builder.EndVector()
     Excel.TacticDamageSimulatorSettingExcel.Start(builder)
     Excel.TacticDamageSimulatorSettingExcel.AddOrderField(builder, Order_val)
@@ -3078,8 +3084,8 @@ def pack_Excel_TacticDamageSimulatorSettingExcel(builder: flatbuffers.Builder, d
 
 def pack_Excel_TacticSimulatorSettingExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("TacticSimulatorSetting") if encrypt else None
-    GroundId_val = convert_int(data.get('GroundId', 0), password)
-    FixedEchelonId_val = convert_int(data.get('FixedEchelonId', 0), password)
+    GroundId_val = convert_long(data.get('GroundId', 0), password)
+    FixedEchelonId_val = convert_long(data.get('FixedEchelonId', 0), password)
     Excel.TacticSimulatorSettingExcel.Start(builder)
     Excel.TacticSimulatorSettingExcel.AddGroundIdField(builder, GroundId_val)
     Excel.TacticSimulatorSettingExcel.AddFixedEchelonIdField(builder, FixedEchelonId_val)
@@ -3087,12 +3093,12 @@ def pack_Excel_TacticSimulatorSettingExcel(builder: flatbuffers.Builder, data: d
 
 def pack_Excel_TacticTimeAttackSimulatorConfigExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("TacticTimeAttackSimulatorConfig") if encrypt else None
-    Order_val = convert_int(data.get('Order', 0), password)
-    Repeat_val = convert_int(data.get('Repeat', 0), password)
-    PresetGroupId_val = convert_int(data.get('PresetGroupId', 0), password)
-    AttackStrikerNum_val = convert_int(data.get('AttackStrikerNum', 0), password)
-    AttackSpecialNum_val = convert_int(data.get('AttackSpecialNum', 0), password)
-    GeasId_val = convert_int(data.get('GeasId', 0), password)
+    Order_val = convert_long(data.get('Order', 0), password)
+    Repeat_val = convert_long(data.get('Repeat', 0), password)
+    PresetGroupId_val = convert_long(data.get('PresetGroupId', 0), password)
+    AttackStrikerNum_val = convert_long(data.get('AttackStrikerNum', 0), password)
+    AttackSpecialNum_val = convert_long(data.get('AttackSpecialNum', 0), password)
+    GeasId_val = convert_long(data.get('GeasId', 0), password)
     Excel.TacticTimeAttackSimulatorConfigExcel.Start(builder)
     Excel.TacticTimeAttackSimulatorConfigExcel.AddOrderField(builder, Order_val)
     Excel.TacticTimeAttackSimulatorConfigExcel.AddRepeatField(builder, Repeat_val)
@@ -3101,6 +3107,25 @@ def pack_Excel_TacticTimeAttackSimulatorConfigExcel(builder: flatbuffers.Builder
     Excel.TacticTimeAttackSimulatorConfigExcel.AddAttackSpecialNumField(builder, AttackSpecialNum_val)
     Excel.TacticTimeAttackSimulatorConfigExcel.AddGeasIdField(builder, GeasId_val)
     return Excel.TacticTimeAttackSimulatorConfigExcel.End(builder)
+
+def pack_Excel_TacticalRelayEchelonBuffExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("TacticalRelayEchelonBuff") if encrypt else None
+    CostRegenRatePerFavorRank_val = convert_long(data.get('CostRegenRatePerFavorRank', 0), password)
+    BulletTypeSynergyRequiredCount01_val = convert_int(data.get('BulletTypeSynergyRequiredCount01', 0), password)
+    BulletTypeSynergyRate01_val = convert_long(data.get('BulletTypeSynergyRate01', 0), password)
+    BulletTypeSynergyRequiredCount02_val = convert_int(data.get('BulletTypeSynergyRequiredCount02', 0), password)
+    BulletTypeSynergyRate02_val = convert_long(data.get('BulletTypeSynergyRate02', 0), password)
+    BulletTypeSynergyRequiredCount03_val = convert_int(data.get('BulletTypeSynergyRequiredCount03', 0), password)
+    BulletTypeSynergyRate03_val = convert_long(data.get('BulletTypeSynergyRate03', 0), password)
+    Excel.TacticalRelayEchelonBuffExcel.Start(builder)
+    Excel.TacticalRelayEchelonBuffExcel.AddCostRegenRatePerFavorRankField(builder, CostRegenRatePerFavorRank_val)
+    Excel.TacticalRelayEchelonBuffExcel.AddBulletTypeSynergyRequiredCount01Field(builder, BulletTypeSynergyRequiredCount01_val)
+    Excel.TacticalRelayEchelonBuffExcel.AddBulletTypeSynergyRate01Field(builder, BulletTypeSynergyRate01_val)
+    Excel.TacticalRelayEchelonBuffExcel.AddBulletTypeSynergyRequiredCount02Field(builder, BulletTypeSynergyRequiredCount02_val)
+    Excel.TacticalRelayEchelonBuffExcel.AddBulletTypeSynergyRate02Field(builder, BulletTypeSynergyRate02_val)
+    Excel.TacticalRelayEchelonBuffExcel.AddBulletTypeSynergyRequiredCount03Field(builder, BulletTypeSynergyRequiredCount03_val)
+    Excel.TacticalRelayEchelonBuffExcel.AddBulletTypeSynergyRate03Field(builder, BulletTypeSynergyRate03_val)
+    return Excel.TacticalRelayEchelonBuffExcel.End(builder)
 
 def pack_Excel_TagExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Tag") if encrypt else None
@@ -3113,10 +3138,10 @@ def pack_Excel_TagExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) 
 
 def pack_Excel_TranscendenceRecipeExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("TranscendenceRecipe") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     DevName_off = builder.CreateString(encrypt_string(data.get('DevName', ''), password))
     CostCurrencyType_val = convert_int(data.get('CostCurrencyType', 0), password)
-    CostCurrencyAmount_val = convert_int(data.get('CostCurrencyAmount', 0), password)
+    CostCurrencyAmount_val = convert_long(data.get('CostCurrencyAmount', 0), password)
     ParcelType_vec = 0
     if 'ParcelType' in data:
         ParcelType_items = data['ParcelType']
@@ -3129,7 +3154,7 @@ def pack_Excel_TranscendenceRecipeExcel(builder: flatbuffers.Builder, data: dict
         ParcelId_items = data['ParcelId']
         Excel.TranscendenceRecipeExcel.StartParcelIdFieldVector(builder, len(ParcelId_items))
         for item in reversed(ParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ParcelId_vec = builder.EndVector()
     ParcelAmount_vec = 0
     if 'ParcelAmount' in data:
@@ -3150,7 +3175,7 @@ def pack_Excel_TranscendenceRecipeExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_Excel_WeekDungeonFindGiftRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("WeekDungeonFindGiftReward") if encrypt else None
-    StageRewardId_val = convert_int(data.get('StageRewardId', 0), password)
+    StageRewardId_val = convert_long(data.get('StageRewardId', 0), password)
     DevName_off = builder.CreateString(encrypt_string(data.get('DevName', ''), password))
     RewardParcelType_vec = 0
     if 'RewardParcelType' in data:
@@ -3164,21 +3189,21 @@ def pack_Excel_WeekDungeonFindGiftRewardExcel(builder: flatbuffers.Builder, data
         RewardParcelId_items = data['RewardParcelId']
         Excel.WeekDungeonFindGiftRewardExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardParcelAmount_vec = 0
     if 'RewardParcelAmount' in data:
         RewardParcelAmount_items = data['RewardParcelAmount']
         Excel.WeekDungeonFindGiftRewardExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
         for item in reversed(RewardParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelAmount_vec = builder.EndVector()
     RewardParcelProbability_vec = 0
     if 'RewardParcelProbability' in data:
         RewardParcelProbability_items = data['RewardParcelProbability']
         Excel.WeekDungeonFindGiftRewardExcel.StartRewardParcelProbabilityFieldVector(builder, len(RewardParcelProbability_items))
         for item in reversed(RewardParcelProbability_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelProbability_vec = builder.EndVector()
     DropItemModelPrefabPath_vec = 0
     if 'DropItemModelPrefabPath' in data:
@@ -3211,15 +3236,15 @@ def pack_Excel_LocalizeCCGExcel(builder: flatbuffers.Builder, data: dict, encryp
 
 def pack_ExcelDB_AcademyFavorScheduleExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("AcademyFavorSchedule") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
-    ScheduleGroupId_val = convert_int(data.get('ScheduleGroupId', 0), password)
-    OrderInGroup_val = convert_int(data.get('OrderInGroup', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
+    ScheduleGroupId_val = convert_long(data.get('ScheduleGroupId', 0), password)
+    OrderInGroup_val = convert_long(data.get('OrderInGroup', 0), password)
     Location_off = builder.CreateString(encrypt_string(data.get('Location', ''), password))
     LocalizeScenarioId_val = convert_uint(data.get('LocalizeScenarioId', 0), password)
-    FavorRank_val = convert_int(data.get('FavorRank', 0), password)
-    SecretStoneAmount_val = convert_int(data.get('SecretStoneAmount', 0), password)
-    ScenarioSriptGroupId_val = convert_int(data.get('ScenarioSriptGroupId', 0), password)
+    FavorRank_val = convert_long(data.get('FavorRank', 0), password)
+    SecretStoneAmount_val = convert_long(data.get('SecretStoneAmount', 0), password)
+    ScenarioSriptGroupId_val = convert_long(data.get('ScenarioSriptGroupId', 0), password)
     RewardParcelType_vec = 0
     if 'RewardParcelType' in data:
         RewardParcelType_items = data['RewardParcelType']
@@ -3232,14 +3257,14 @@ def pack_ExcelDB_AcademyFavorScheduleExcel(builder: flatbuffers.Builder, data: d
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.AcademyFavorScheduleExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardAmount_vec = 0
     if 'RewardAmount' in data:
         RewardAmount_items = data['RewardAmount']
         ExcelDB.AcademyFavorScheduleExcel.StartRewardAmountFieldVector(builder, len(RewardAmount_items))
         for item in reversed(RewardAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardAmount_vec = builder.EndVector()
     ExcelDB.AcademyFavorScheduleExcel.Start(builder)
     ExcelDB.AcademyFavorScheduleExcel.AddIdField(builder, Id_val)
@@ -3258,7 +3283,7 @@ def pack_ExcelDB_AcademyFavorScheduleExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_AcademyLocationExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("AcademyLocation") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
     PrefabPath_off = builder.CreateString(encrypt_string(data.get('PrefabPath', ''), password))
     IconImagePath_off = builder.CreateString(encrypt_string(data.get('IconImagePath', ''), password))
@@ -3274,11 +3299,11 @@ def pack_ExcelDB_AcademyLocationExcel(builder: flatbuffers.Builder, data: dict, 
         OpenConditionCount_items = data['OpenConditionCount']
         ExcelDB.AcademyLocationExcel.StartOpenConditionCountFieldVector(builder, len(OpenConditionCount_items))
         for item in reversed(OpenConditionCount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         OpenConditionCount_vec = builder.EndVector()
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardParcelId_val = convert_int(data.get('RewardParcelId', 0), password)
-    OpenTeacherRank_val = convert_int(data.get('OpenTeacherRank', 0), password)
+    RewardParcelId_val = convert_long(data.get('RewardParcelId', 0), password)
+    OpenTeacherRank_val = convert_long(data.get('OpenTeacherRank', 0), password)
     ExcelDB.AcademyLocationExcel.Start(builder)
     ExcelDB.AcademyLocationExcel.AddIdField(builder, Id_val)
     ExcelDB.AcademyLocationExcel.AddLocalizeEtcIdField(builder, LocalizeEtcId_val)
@@ -3293,9 +3318,9 @@ def pack_ExcelDB_AcademyLocationExcel(builder: flatbuffers.Builder, data: dict, 
 
 def pack_ExcelDB_AcademyLocationRankExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("AcademyLocationRank") if encrypt else None
-    Rank_val = convert_int(data.get('Rank', 0), password)
-    RankExp_val = convert_int(data.get('RankExp', 0), password)
-    TotalExp_val = convert_int(data.get('TotalExp', 0), password)
+    Rank_val = convert_long(data.get('Rank', 0), password)
+    RankExp_val = convert_long(data.get('RankExp', 0), password)
+    TotalExp_val = convert_long(data.get('TotalExp', 0), password)
     ExcelDB.AcademyLocationRankExcel.Start(builder)
     ExcelDB.AcademyLocationRankExcel.AddRankField(builder, Rank_val)
     ExcelDB.AcademyLocationRankExcel.AddRankExpField(builder, RankExp_val)
@@ -3304,16 +3329,16 @@ def pack_ExcelDB_AcademyLocationRankExcel(builder: flatbuffers.Builder, data: di
 
 def pack_ExcelDB_AcademyMessangerExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("AcademyMessanger") if encrypt else None
-    MessageGroupId_val = convert_int(data.get('MessageGroupId', 0), password)
-    Id_val = convert_int(data.get('Id', 0), password)
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    MessageGroupId_val = convert_long(data.get('MessageGroupId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
     MessageCondition_val = convert_int(data.get('MessageCondition', 0), password)
-    ConditionValue_val = convert_int(data.get('ConditionValue', 0), password)
-    PreConditionGroupId_val = convert_int(data.get('PreConditionGroupId', 0), password)
-    PreConditionFavorScheduleId_val = convert_int(data.get('PreConditionFavorScheduleId', 0), password)
-    FavorScheduleId_val = convert_int(data.get('FavorScheduleId', 0), password)
-    NextGroupId_val = convert_int(data.get('NextGroupId', 0), password)
-    FeedbackTimeMillisec_val = convert_int(data.get('FeedbackTimeMillisec', 0), password)
+    ConditionValue_val = convert_long(data.get('ConditionValue', 0), password)
+    PreConditionGroupId_val = convert_long(data.get('PreConditionGroupId', 0), password)
+    PreConditionFavorScheduleId_val = convert_long(data.get('PreConditionFavorScheduleId', 0), password)
+    FavorScheduleId_val = convert_long(data.get('FavorScheduleId', 0), password)
+    NextGroupId_val = convert_long(data.get('NextGroupId', 0), password)
+    FeedbackTimeMillisec_val = convert_long(data.get('FeedbackTimeMillisec', 0), password)
     MessageType_val = convert_int(data.get('MessageType', 0), password)
     ImagePath_off = builder.CreateString(encrypt_string(data.get('ImagePath', ''), password))
     MessageKR_off = builder.CreateString(encrypt_string(data.get('MessageKR', ''), password))
@@ -3338,17 +3363,17 @@ def pack_ExcelDB_AcademyMessangerExcel(builder: flatbuffers.Builder, data: dict,
 def pack_ExcelDB_AcademyRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("AcademyReward") if encrypt else None
     Location_off = builder.CreateString(encrypt_string(data.get('Location', ''), password))
-    ScheduleGroupId_val = convert_int(data.get('ScheduleGroupId', 0), password)
-    OrderInGroup_val = convert_int(data.get('OrderInGroup', 0), password)
-    Id_val = convert_int(data.get('Id', 0), password)
+    ScheduleGroupId_val = convert_long(data.get('ScheduleGroupId', 0), password)
+    OrderInGroup_val = convert_long(data.get('OrderInGroup', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     ProgressTexture_off = builder.CreateString(encrypt_string(data.get('ProgressTexture', ''), password))
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
-    LocationRank_val = convert_int(data.get('LocationRank', 0), password)
-    FavorExp_val = convert_int(data.get('FavorExp', 0), password)
-    SecretStoneAmount_val = convert_int(data.get('SecretStoneAmount', 0), password)
-    SecretStoneProb_val = convert_int(data.get('SecretStoneProb', 0), password)
-    ExtraFavorExp_val = convert_int(data.get('ExtraFavorExp', 0), password)
-    ExtraFavorExpProb_val = convert_int(data.get('ExtraFavorExpProb', 0), password)
+    LocationRank_val = convert_long(data.get('LocationRank', 0), password)
+    FavorExp_val = convert_long(data.get('FavorExp', 0), password)
+    SecretStoneAmount_val = convert_long(data.get('SecretStoneAmount', 0), password)
+    SecretStoneProb_val = convert_long(data.get('SecretStoneProb', 0), password)
+    ExtraFavorExp_val = convert_long(data.get('ExtraFavorExp', 0), password)
+    ExtraFavorExpProb_val = convert_long(data.get('ExtraFavorExpProb', 0), password)
     ExtraRewardParcelType_vec = 0
     if 'ExtraRewardParcelType' in data:
         ExtraRewardParcelType_items = data['ExtraRewardParcelType']
@@ -3361,21 +3386,21 @@ def pack_ExcelDB_AcademyRewardExcel(builder: flatbuffers.Builder, data: dict, en
         ExtraRewardParcelId_items = data['ExtraRewardParcelId']
         ExcelDB.AcademyRewardExcel.StartExtraRewardParcelIdFieldVector(builder, len(ExtraRewardParcelId_items))
         for item in reversed(ExtraRewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ExtraRewardParcelId_vec = builder.EndVector()
     ExtraRewardAmount_vec = 0
     if 'ExtraRewardAmount' in data:
         ExtraRewardAmount_items = data['ExtraRewardAmount']
         ExcelDB.AcademyRewardExcel.StartExtraRewardAmountFieldVector(builder, len(ExtraRewardAmount_items))
         for item in reversed(ExtraRewardAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ExtraRewardAmount_vec = builder.EndVector()
     ExtraRewardProb_vec = 0
     if 'ExtraRewardProb' in data:
         ExtraRewardProb_items = data['ExtraRewardProb']
         ExcelDB.AcademyRewardExcel.StartExtraRewardProbFieldVector(builder, len(ExtraRewardProb_items))
         for item in reversed(ExtraRewardProb_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ExtraRewardProb_vec = builder.EndVector()
     IsExtraRewardDisplayed_vec = 0
     if 'IsExtraRewardDisplayed' in data:
@@ -3396,14 +3421,14 @@ def pack_ExcelDB_AcademyRewardExcel(builder: flatbuffers.Builder, data: dict, en
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.AcademyRewardExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardAmount_vec = 0
     if 'RewardAmount' in data:
         RewardAmount_items = data['RewardAmount']
         ExcelDB.AcademyRewardExcel.StartRewardAmountFieldVector(builder, len(RewardAmount_items))
         for item in reversed(RewardAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardAmount_vec = builder.EndVector()
     ExcelDB.AcademyRewardExcel.Start(builder)
     ExcelDB.AcademyRewardExcel.AddLocationField(builder, Location_off)
@@ -3430,8 +3455,8 @@ def pack_ExcelDB_AcademyRewardExcel(builder: flatbuffers.Builder, data: dict, en
 
 def pack_ExcelDB_AcademyTicketExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("AcademyTicket") if encrypt else None
-    LocationRankSum_val = convert_int(data.get('LocationRankSum', 0), password)
-    ScheduleTicktetMax_val = convert_int(data.get('ScheduleTicktetMax', 0), password)
+    LocationRankSum_val = convert_long(data.get('LocationRankSum', 0), password)
+    ScheduleTicktetMax_val = convert_long(data.get('ScheduleTicktetMax', 0), password)
     ExcelDB.AcademyTicketExcel.Start(builder)
     ExcelDB.AcademyTicketExcel.AddLocationRankSumField(builder, LocationRankSum_val)
     ExcelDB.AcademyTicketExcel.AddScheduleTicktetMaxField(builder, ScheduleTicktetMax_val)
@@ -3439,18 +3464,18 @@ def pack_ExcelDB_AcademyTicketExcel(builder: flatbuffers.Builder, data: dict, en
 
 def pack_ExcelDB_AcademyZoneExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("AcademyZone") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    LocationId_val = convert_int(data.get('LocationId', 0), password)
-    LocationRankForUnlock_val = convert_int(data.get('LocationRankForUnlock', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    LocationId_val = convert_long(data.get('LocationId', 0), password)
+    LocationRankForUnlock_val = convert_long(data.get('LocationRankForUnlock', 0), password)
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
     StudentVisitProb_vec = 0
     if 'StudentVisitProb' in data:
         StudentVisitProb_items = data['StudentVisitProb']
         ExcelDB.AcademyZoneExcel.StartStudentVisitProbFieldVector(builder, len(StudentVisitProb_items))
         for item in reversed(StudentVisitProb_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         StudentVisitProb_vec = builder.EndVector()
-    RewardGroupId_val = convert_int(data.get('RewardGroupId', 0), password)
+    RewardGroupId_val = convert_long(data.get('RewardGroupId', 0), password)
     Tags_vec = 0
     if 'Tags' in data:
         Tags_items = data['Tags']
@@ -3470,30 +3495,30 @@ def pack_ExcelDB_AcademyZoneExcel(builder: flatbuffers.Builder, data: dict, encr
 
 def pack_ExcelDB_AccountLevelExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("AccountLevel") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    Level_val = convert_int(data.get('Level', 0), password)
-    Exp_val = convert_int(data.get('Exp', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    Level_val = convert_long(data.get('Level', 0), password)
+    Exp_val = convert_long(data.get('Exp', 0), password)
     NewbieExpRatio_val = convert_int(data.get('NewbieExpRatio', 0), password)
     CloseInterval_val = convert_int(data.get('CloseInterval', 0), password)
-    APAutoChargeMax_val = convert_int(data.get('APAutoChargeMax', 0), password)
+    APAutoChargeMax_val = convert_long(data.get('APAutoChargeMax', 0), password)
     NeedReportEvent_val = data.get('NeedReportEvent', 0)
     PlusExpProductMonthlyId1_vec = 0
     if 'PlusExpProductMonthlyId1' in data:
         PlusExpProductMonthlyId1_items = data['PlusExpProductMonthlyId1']
         ExcelDB.AccountLevelExcel.StartPlusExpProductMonthlyId1FieldVector(builder, len(PlusExpProductMonthlyId1_items))
         for item in reversed(PlusExpProductMonthlyId1_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         PlusExpProductMonthlyId1_vec = builder.EndVector()
-    PlusExpRatio1_val = convert_int(data.get('PlusExpRatio1', 0), password)
+    PlusExpRatio1_val = convert_long(data.get('PlusExpRatio1', 0), password)
     PlusExpIconName1_off = builder.CreateString(encrypt_string(data.get('PlusExpIconName1', ''), password))
     PlusExpProductMonthlyId2_vec = 0
     if 'PlusExpProductMonthlyId2' in data:
         PlusExpProductMonthlyId2_items = data['PlusExpProductMonthlyId2']
         ExcelDB.AccountLevelExcel.StartPlusExpProductMonthlyId2FieldVector(builder, len(PlusExpProductMonthlyId2_items))
         for item in reversed(PlusExpProductMonthlyId2_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         PlusExpProductMonthlyId2_vec = builder.EndVector()
-    PlusExpRatio2_val = convert_int(data.get('PlusExpRatio2', 0), password)
+    PlusExpRatio2_val = convert_long(data.get('PlusExpRatio2', 0), password)
     PlusExpIconName2_off = builder.CreateString(encrypt_string(data.get('PlusExpIconName2', ''), password))
     PlusExpIconName3_off = builder.CreateString(encrypt_string(data.get('PlusExpIconName3', ''), password))
     ExcelDB.AccountLevelExcel.Start(builder)
@@ -3515,11 +3540,11 @@ def pack_ExcelDB_AccountLevelExcel(builder: flatbuffers.Builder, data: dict, enc
 
 def pack_ExcelDB_AccountLevelRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("AccountLevelReward") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    Level_val = convert_int(data.get('Level', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    Level_val = convert_long(data.get('Level', 0), password)
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardParcelId_val = convert_int(data.get('RewardParcelId', 0), password)
-    RewardParcelAmount_val = convert_int(data.get('RewardParcelAmount', 0), password)
+    RewardParcelId_val = convert_long(data.get('RewardParcelId', 0), password)
+    RewardParcelAmount_val = convert_long(data.get('RewardParcelAmount', 0), password)
     ExcelDB.AccountLevelRewardExcel.Start(builder)
     ExcelDB.AccountLevelRewardExcel.AddIdField(builder, Id_val)
     ExcelDB.AccountLevelRewardExcel.AddLevelField(builder, Level_val)
@@ -3530,7 +3555,7 @@ def pack_ExcelDB_AccountLevelRewardExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_AlertPopupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("AlertPopup") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     CheckConfirmAble_val = data.get('CheckConfirmAble', 0)
     SystemPopupTitle_val = convert_uint(data.get('SystemPopupTitle', 0), password)
     SystemPopupDescription_val = convert_uint(data.get('SystemPopupDescription', 0), password)
@@ -3549,7 +3574,7 @@ def pack_ExcelDB_AlertPopupExcel(builder: flatbuffers.Builder, data: dict, encry
 
 def pack_ExcelDB_ApcSlotDefineExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ApcSlotDefine") if encrypt else None
-    ApcSlotDefineId_val = convert_int(data.get('ApcSlotDefineId', 0), password)
+    ApcSlotDefineId_val = convert_long(data.get('ApcSlotDefineId', 0), password)
     ApcSlotAmount_val = convert_int(data.get('ApcSlotAmount', 0), password)
     ApcSlotSquadType01_vec = 0
     if 'ApcSlotSquadType01' in data:
@@ -3587,17 +3612,17 @@ def pack_ExcelDB_ApcSlotDefineExcel(builder: flatbuffers.Builder, data: dict, en
         ApcSlotSquadType04_vec = builder.EndVector()
     ApcSlotStartCooltime04_val = convert_int(data.get('ApcSlotStartCooltime04', 0), password)
     ApcSlotCooltime04_val = convert_int(data.get('ApcSlotCooltime04', 0), password)
-    ApcSynergyId_val = convert_int(data.get('ApcSynergyId', 0), password)
+    ApcSynergyId_val = convert_long(data.get('ApcSynergyId', 0), password)
     AddCostRule_off = builder.CreateString(encrypt_string(data.get('AddCostRule', ''), password))
     StatType01_val = convert_int(data.get('StatType01', 0), password)
-    StatAdd01_val = convert_int(data.get('StatAdd01', 0), password)
-    StatMultiply01_val = convert_int(data.get('StatMultiply01', 0), password)
+    StatAdd01_val = convert_long(data.get('StatAdd01', 0), password)
+    StatMultiply01_val = convert_long(data.get('StatMultiply01', 0), password)
     StatType02_val = convert_int(data.get('StatType02', 0), password)
-    StatAdd02_val = convert_int(data.get('StatAdd02', 0), password)
-    StatMultiply02_val = convert_int(data.get('StatMultiply02', 0), password)
+    StatAdd02_val = convert_long(data.get('StatAdd02', 0), password)
+    StatMultiply02_val = convert_long(data.get('StatMultiply02', 0), password)
     StatType03_val = convert_int(data.get('StatType03', 0), password)
-    StatAdd03_val = convert_int(data.get('StatAdd03', 0), password)
-    StatMultiply03_val = convert_int(data.get('StatMultiply03', 0), password)
+    StatAdd03_val = convert_long(data.get('StatAdd03', 0), password)
+    StatMultiply03_val = convert_long(data.get('StatMultiply03', 0), password)
     ExcelDB.ApcSlotDefineExcel.Start(builder)
     ExcelDB.ApcSlotDefineExcel.AddApcSlotDefineIdField(builder, ApcSlotDefineId_val)
     ExcelDB.ApcSlotDefineExcel.AddApcSlotAmountField(builder, ApcSlotAmount_val)
@@ -3628,8 +3653,8 @@ def pack_ExcelDB_ApcSlotDefineExcel(builder: flatbuffers.Builder, data: dict, en
 
 def pack_ExcelDB_ApcSynergySettingExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ApcSynergySetting") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    ApcSynergyGroupId_val = convert_int(data.get('ApcSynergyGroupId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    ApcSynergyGroupId_val = convert_long(data.get('ApcSynergyGroupId', 0), password)
     TriggerType_val = convert_int(data.get('TriggerType', 0), password)
     TriggerValue_vec = 0
     if 'TriggerValue' in data:
@@ -3644,7 +3669,7 @@ def pack_ExcelDB_ApcSynergySettingExcel(builder: flatbuffers.Builder, data: dict
         TriggerValueCount_items = data['TriggerValueCount']
         ExcelDB.ApcSynergySettingExcel.StartTriggerValueCountFieldVector(builder, len(TriggerValueCount_items))
         for item in reversed(TriggerValueCount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         TriggerValueCount_vec = builder.EndVector()
     PassiveSkillGroupId_vec = 0
     if 'PassiveSkillGroupId' in data:
@@ -3659,7 +3684,7 @@ def pack_ExcelDB_ApcSynergySettingExcel(builder: flatbuffers.Builder, data: dict
         PassiveSkillLevel_items = data['PassiveSkillLevel']
         ExcelDB.ApcSynergySettingExcel.StartPassiveSkillLevelFieldVector(builder, len(PassiveSkillLevel_items))
         for item in reversed(PassiveSkillLevel_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         PassiveSkillLevel_vec = builder.EndVector()
     ExcelDB.ApcSynergySettingExcel.Start(builder)
     ExcelDB.ApcSynergySettingExcel.AddIdField(builder, Id_val)
@@ -3673,10 +3698,10 @@ def pack_ExcelDB_ApcSynergySettingExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_ArenaLevelSectionExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ArenaLevelSection") if encrypt else None
-    ArenaSeasonId_val = convert_int(data.get('ArenaSeasonId', 0), password)
-    StartLevel_val = convert_int(data.get('StartLevel', 0), password)
-    LastLevel_val = convert_int(data.get('LastLevel', 0), password)
-    UserCount_val = convert_int(data.get('UserCount', 0), password)
+    ArenaSeasonId_val = convert_long(data.get('ArenaSeasonId', 0), password)
+    StartLevel_val = convert_long(data.get('StartLevel', 0), password)
+    LastLevel_val = convert_long(data.get('LastLevel', 0), password)
+    UserCount_val = convert_long(data.get('UserCount', 0), password)
     ExcelDB.ArenaLevelSectionExcel.Start(builder)
     ExcelDB.ArenaLevelSectionExcel.AddArenaSeasonIdField(builder, ArenaSeasonId_val)
     ExcelDB.ArenaLevelSectionExcel.AddStartLevelField(builder, StartLevel_val)
@@ -3686,16 +3711,16 @@ def pack_ExcelDB_ArenaLevelSectionExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_ArenaMapExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ArenaMap") if encrypt else None
-    ArenaSeasonId_val = convert_int(data.get('ArenaSeasonId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
-    TerrainType_val = convert_int(data.get('TerrainType', 0), password)
+    ArenaSeasonId_val = convert_long(data.get('ArenaSeasonId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
+    TerrainType_val = convert_long(data.get('TerrainType', 0), password)
     TerrainTypeLocalizeKey_off = builder.CreateString(encrypt_string(data.get('TerrainTypeLocalizeKey', ''), password))
     ImagePath_off = builder.CreateString(encrypt_string(data.get('ImagePath', ''), password))
-    GroundGroupId_val = convert_int(data.get('GroundGroupId', 0), password)
+    GroundGroupId_val = convert_long(data.get('GroundGroupId', 0), password)
     GroundGroupNameLocalizeKey_off = builder.CreateString(encrypt_string(data.get('GroundGroupNameLocalizeKey', ''), password))
-    StartRank_val = convert_int(data.get('StartRank', 0), password)
-    EndRank_val = convert_int(data.get('EndRank', 0), password)
-    GroundId_val = convert_int(data.get('GroundId', 0), password)
+    StartRank_val = convert_long(data.get('StartRank', 0), password)
+    EndRank_val = convert_long(data.get('EndRank', 0), password)
+    GroundId_val = convert_long(data.get('GroundId', 0), password)
     ExcelDB.ArenaMapExcel.Start(builder)
     ExcelDB.ArenaMapExcel.AddArenaSeasonIdField(builder, ArenaSeasonId_val)
     ExcelDB.ArenaMapExcel.AddUniqueIdField(builder, UniqueId_val)
@@ -3711,12 +3736,12 @@ def pack_ExcelDB_ArenaMapExcel(builder: flatbuffers.Builder, data: dict, encrypt
 
 def pack_ExcelDB_ArenaNPCExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ArenaNPC") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
-    Rank_val = convert_int(data.get('Rank', 0), password)
-    NPCAccountLevel_val = convert_int(data.get('NPCAccountLevel', 0), password)
-    NPCLevel_val = convert_int(data.get('NPCLevel', 0), password)
-    NPCLevelDeviation_val = convert_int(data.get('NPCLevelDeviation', 0), password)
-    NPCStarGrade_val = convert_int(data.get('NPCStarGrade', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
+    Rank_val = convert_long(data.get('Rank', 0), password)
+    NPCAccountLevel_val = convert_long(data.get('NPCAccountLevel', 0), password)
+    NPCLevel_val = convert_long(data.get('NPCLevel', 0), password)
+    NPCLevelDeviation_val = convert_long(data.get('NPCLevelDeviation', 0), password)
+    NPCStarGrade_val = convert_long(data.get('NPCStarGrade', 0), password)
     ExceptionCharacterRarities_vec = 0
     if 'ExceptionCharacterRarities' in data:
         ExceptionCharacterRarities_items = data['ExceptionCharacterRarities']
@@ -3729,21 +3754,21 @@ def pack_ExcelDB_ArenaNPCExcel(builder: flatbuffers.Builder, data: dict, encrypt
         ExceptionMainCharacterIds_items = data['ExceptionMainCharacterIds']
         ExcelDB.ArenaNPCExcel.StartExceptionMainCharacterIdsFieldVector(builder, len(ExceptionMainCharacterIds_items))
         for item in reversed(ExceptionMainCharacterIds_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ExceptionMainCharacterIds_vec = builder.EndVector()
     ExceptionSupportCharacterIds_vec = 0
     if 'ExceptionSupportCharacterIds' in data:
         ExceptionSupportCharacterIds_items = data['ExceptionSupportCharacterIds']
         ExcelDB.ArenaNPCExcel.StartExceptionSupportCharacterIdsFieldVector(builder, len(ExceptionSupportCharacterIds_items))
         for item in reversed(ExceptionSupportCharacterIds_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ExceptionSupportCharacterIds_vec = builder.EndVector()
     ExceptionTSSIds_vec = 0
     if 'ExceptionTSSIds' in data:
         ExceptionTSSIds_items = data['ExceptionTSSIds']
         ExcelDB.ArenaNPCExcel.StartExceptionTSSIdsFieldVector(builder, len(ExceptionTSSIds_items))
         for item in reversed(ExceptionTSSIds_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ExceptionTSSIds_vec = builder.EndVector()
     ExcelDB.ArenaNPCExcel.Start(builder)
     ExcelDB.ArenaNPCExcel.AddUniqueIdField(builder, UniqueId_val)
@@ -3760,10 +3785,10 @@ def pack_ExcelDB_ArenaNPCExcel(builder: flatbuffers.Builder, data: dict, encrypt
 
 def pack_ExcelDB_ArenaRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ArenaReward") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     ArenaRewardType_val = convert_int(data.get('ArenaRewardType', 0), password)
-    RankStart_val = convert_int(data.get('RankStart', 0), password)
-    RankEnd_val = convert_int(data.get('RankEnd', 0), password)
+    RankStart_val = convert_long(data.get('RankStart', 0), password)
+    RankEnd_val = convert_long(data.get('RankEnd', 0), password)
     RankIconPath_off = builder.CreateString(encrypt_string(data.get('RankIconPath', ''), password))
     RewardParcelType_vec = 0
     if 'RewardParcelType' in data:
@@ -3777,14 +3802,14 @@ def pack_ExcelDB_ArenaRewardExcel(builder: flatbuffers.Builder, data: dict, encr
         RewardParcelUniqueId_items = data['RewardParcelUniqueId']
         ExcelDB.ArenaRewardExcel.StartRewardParcelUniqueIdFieldVector(builder, len(RewardParcelUniqueId_items))
         for item in reversed(RewardParcelUniqueId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelUniqueId_vec = builder.EndVector()
     RewardParcelAmount_vec = 0
     if 'RewardParcelAmount' in data:
         RewardParcelAmount_items = data['RewardParcelAmount']
         ExcelDB.ArenaRewardExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
         for item in reversed(RewardParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelAmount_vec = builder.EndVector()
     ExcelDB.ArenaRewardExcel.Start(builder)
     ExcelDB.ArenaRewardExcel.AddUniqueIdField(builder, UniqueId_val)
@@ -3799,9 +3824,9 @@ def pack_ExcelDB_ArenaRewardExcel(builder: flatbuffers.Builder, data: dict, encr
 
 def pack_ExcelDB_ArenaSeasonCloseRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ArenaSeasonCloseReward") if encrypt else None
-    SeasonId_val = convert_int(data.get('SeasonId', 0), password)
-    RankStart_val = convert_int(data.get('RankStart', 0), password)
-    RankEnd_val = convert_int(data.get('RankEnd', 0), password)
+    SeasonId_val = convert_long(data.get('SeasonId', 0), password)
+    RankStart_val = convert_long(data.get('RankStart', 0), password)
+    RankEnd_val = convert_long(data.get('RankEnd', 0), password)
     RewardParcelType_vec = 0
     if 'RewardParcelType' in data:
         RewardParcelType_items = data['RewardParcelType']
@@ -3814,14 +3839,14 @@ def pack_ExcelDB_ArenaSeasonCloseRewardExcel(builder: flatbuffers.Builder, data:
         RewardParcelUniqueId_items = data['RewardParcelUniqueId']
         ExcelDB.ArenaSeasonCloseRewardExcel.StartRewardParcelUniqueIdFieldVector(builder, len(RewardParcelUniqueId_items))
         for item in reversed(RewardParcelUniqueId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelUniqueId_vec = builder.EndVector()
     RewardParcelAmount_vec = 0
     if 'RewardParcelAmount' in data:
         RewardParcelAmount_items = data['RewardParcelAmount']
         ExcelDB.ArenaSeasonCloseRewardExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
         for item in reversed(RewardParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelAmount_vec = builder.EndVector()
     ExcelDB.ArenaSeasonCloseRewardExcel.Start(builder)
     ExcelDB.ArenaSeasonCloseRewardExcel.AddSeasonIdField(builder, SeasonId_val)
@@ -3834,12 +3859,12 @@ def pack_ExcelDB_ArenaSeasonCloseRewardExcel(builder: flatbuffers.Builder, data:
 
 def pack_ExcelDB_ArenaSeasonExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ArenaSeason") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     SeasonStartDate_off = builder.CreateString(encrypt_string(data.get('SeasonStartDate', ''), password))
     SeasonEndDate_off = builder.CreateString(encrypt_string(data.get('SeasonEndDate', ''), password))
-    SeasonGroupLimit_val = convert_int(data.get('SeasonGroupLimit', 0), password)
-    PrevSeasonId_val = convert_int(data.get('PrevSeasonId', 0), password)
-    InformationGroupId_val = convert_int(data.get('InformationGroupId', 0), password)
+    SeasonGroupLimit_val = convert_long(data.get('SeasonGroupLimit', 0), password)
+    PrevSeasonId_val = convert_long(data.get('PrevSeasonId', 0), password)
+    InformationGroupId_val = convert_long(data.get('InformationGroupId', 0), password)
     ExcelDB.ArenaSeasonExcel.Start(builder)
     ExcelDB.ArenaSeasonExcel.AddUniqueIdField(builder, UniqueId_val)
     ExcelDB.ArenaSeasonExcel.AddSeasonStartDateField(builder, SeasonStartDate_off)
@@ -3863,8 +3888,8 @@ def pack_ExcelDB_AssistRewardExcel(builder: flatbuffers.Builder, data: dict, enc
     RewardType_val = convert_int(data.get('RewardType', 0), password)
     EchelonType_val = convert_int(data.get('EchelonType', 0), password)
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardParcelId_val = convert_int(data.get('RewardParcelId', 0), password)
-    RewardParcelAmount_val = convert_int(data.get('RewardParcelAmount', 0), password)
+    RewardParcelId_val = convert_long(data.get('RewardParcelId', 0), password)
+    RewardParcelAmount_val = convert_long(data.get('RewardParcelAmount', 0), password)
     ExcelDB.AssistRewardExcel.Start(builder)
     ExcelDB.AssistRewardExcel.AddRewardTypeField(builder, RewardType_val)
     ExcelDB.AssistRewardExcel.AddEchelonTypeField(builder, EchelonType_val)
@@ -3875,14 +3900,14 @@ def pack_ExcelDB_AssistRewardExcel(builder: flatbuffers.Builder, data: dict, enc
 
 def pack_ExcelDB_AssistSlotExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("AssistSlot") if encrypt else None
-    SlotId_val = convert_int(data.get('SlotId', 0), password)
+    SlotId_val = convert_long(data.get('SlotId', 0), password)
     EchelonType_val = convert_int(data.get('EchelonType', 0), password)
-    SlotNumber_val = convert_int(data.get('SlotNumber', 0), password)
-    AssistTermRewardPeriodFromSec_val = convert_int(data.get('AssistTermRewardPeriodFromSec', 0), password)
-    AssistRewardLimit_val = convert_int(data.get('AssistRewardLimit', 0), password)
-    AssistRentRewardDailyMaxCount_val = convert_int(data.get('AssistRentRewardDailyMaxCount', 0), password)
-    AssistRentalFeeAmount_val = convert_int(data.get('AssistRentalFeeAmount', 0), password)
-    AssistRentalFeeAmountStranger_val = convert_int(data.get('AssistRentalFeeAmountStranger', 0), password)
+    SlotNumber_val = convert_long(data.get('SlotNumber', 0), password)
+    AssistTermRewardPeriodFromSec_val = convert_long(data.get('AssistTermRewardPeriodFromSec', 0), password)
+    AssistRewardLimit_val = convert_long(data.get('AssistRewardLimit', 0), password)
+    AssistRentRewardDailyMaxCount_val = convert_long(data.get('AssistRentRewardDailyMaxCount', 0), password)
+    AssistRentalFeeAmount_val = convert_long(data.get('AssistRentalFeeAmount', 0), password)
+    AssistRentalFeeAmountStranger_val = convert_long(data.get('AssistRentalFeeAmountStranger', 0), password)
     ExcelDB.AssistSlotExcel.Start(builder)
     ExcelDB.AssistSlotExcel.AddSlotIdField(builder, SlotId_val)
     ExcelDB.AssistSlotExcel.AddEchelonTypeField(builder, EchelonType_val)
@@ -3896,21 +3921,21 @@ def pack_ExcelDB_AssistSlotExcel(builder: flatbuffers.Builder, data: dict, encry
 
 def pack_ExcelDB_AttendanceExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Attendance") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Type_val = convert_int(data.get('Type', 0), password)
     CountdownPrefab_off = builder.CreateString(encrypt_string(data.get('CountdownPrefab', ''), password))
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
     TargetGroup_val = convert_int(data.get('TargetGroup', 0), password)
-    AccountLevelLimit_val = convert_int(data.get('AccountLevelLimit', 0), password)
+    AccountLevelLimit_val = convert_long(data.get('AccountLevelLimit', 0), password)
     Title_off = builder.CreateString(encrypt_string(data.get('Title', ''), password))
     InfomationLocalizeCode_off = builder.CreateString(encrypt_string(data.get('InfomationLocalizeCode', ''), password))
     CountRule_val = convert_int(data.get('CountRule', 0), password)
     CountReset_val = convert_int(data.get('CountReset', 0), password)
-    BookSize_val = convert_int(data.get('BookSize', 0), password)
+    BookSize_val = convert_long(data.get('BookSize', 0), password)
     StartDate_off = builder.CreateString(encrypt_string(data.get('StartDate', ''), password))
     StartableEndDate_off = builder.CreateString(encrypt_string(data.get('StartableEndDate', ''), password))
     EndDate_off = builder.CreateString(encrypt_string(data.get('EndDate', ''), password))
-    ExpiryDate_val = convert_int(data.get('ExpiryDate', 0), password)
+    ExpiryDate_val = convert_long(data.get('ExpiryDate', 0), password)
     MailType_val = convert_int(data.get('MailType', 0), password)
     DialogCategory_val = convert_int(data.get('DialogCategory', 0), password)
     TitleImagePath_off = builder.CreateString(encrypt_string(data.get('TitleImagePath', ''), password))
@@ -3941,8 +3966,8 @@ def pack_ExcelDB_AttendanceExcel(builder: flatbuffers.Builder, data: dict, encry
 
 def pack_ExcelDB_AttendanceRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("AttendanceReward") if encrypt else None
-    AttendanceId_val = convert_int(data.get('AttendanceId', 0), password)
-    Day_val = convert_int(data.get('Day', 0), password)
+    AttendanceId_val = convert_long(data.get('AttendanceId', 0), password)
+    Day_val = convert_long(data.get('Day', 0), password)
     RewardIcon_off = builder.CreateString(encrypt_string(data.get('RewardIcon', ''), password))
     RewardParcelType_vec = 0
     if 'RewardParcelType' in data:
@@ -3956,14 +3981,14 @@ def pack_ExcelDB_AttendanceRewardExcel(builder: flatbuffers.Builder, data: dict,
         RewardId_items = data['RewardId']
         ExcelDB.AttendanceRewardExcel.StartRewardIdFieldVector(builder, len(RewardId_items))
         for item in reversed(RewardId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardId_vec = builder.EndVector()
     RewardAmount_vec = 0
     if 'RewardAmount' in data:
         RewardAmount_items = data['RewardAmount']
         ExcelDB.AttendanceRewardExcel.StartRewardAmountFieldVector(builder, len(RewardAmount_items))
         for item in reversed(RewardAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardAmount_vec = builder.EndVector()
     ExcelDB.AttendanceRewardExcel.Start(builder)
     ExcelDB.AttendanceRewardExcel.AddAttendanceIdField(builder, AttendanceId_val)
@@ -4022,7 +4047,7 @@ def pack_ExcelDB_AudioAnimatorExcel(builder: flatbuffers.Builder, data: dict, en
 
 def pack_ExcelDB_BGMExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("BGM") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Nation_vec = 0
     if 'Nation' in data:
         Nation_items = data['Nation']
@@ -4086,9 +4111,9 @@ def pack_ExcelDB_BGMExcel(builder: flatbuffers.Builder, data: dict, encrypt=True
 
 def pack_ExcelDB_BGMRaidExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("BGMRaid") if encrypt else None
-    StageId_val = convert_int(data.get('StageId', 0), password)
-    PhaseIndex_val = convert_int(data.get('PhaseIndex', 0), password)
-    BGMId_val = convert_int(data.get('BGMId', 0), password)
+    StageId_val = convert_long(data.get('StageId', 0), password)
+    PhaseIndex_val = convert_long(data.get('PhaseIndex', 0), password)
+    BGMId_val = convert_long(data.get('BGMId', 0), password)
     ExcelDB.BGMRaidExcel.Start(builder)
     ExcelDB.BGMRaidExcel.AddStageIdField(builder, StageId_val)
     ExcelDB.BGMRaidExcel.AddPhaseIndexField(builder, PhaseIndex_val)
@@ -4098,10 +4123,10 @@ def pack_ExcelDB_BGMRaidExcel(builder: flatbuffers.Builder, data: dict, encrypt=
 def pack_ExcelDB_BGMUIExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("BGMUI") if encrypt else None
     UIPrefab_val = convert_uint(data.get('UIPrefab', 0), password)
-    BGMId_val = convert_int(data.get('BGMId', 0), password)
-    BGMId2nd_val = convert_int(data.get('BGMId2nd', 0), password)
-    BGMId3rd_val = convert_int(data.get('BGMId3rd', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    BGMId_val = convert_long(data.get('BGMId', 0), password)
+    BGMId2nd_val = convert_long(data.get('BGMId2nd', 0), password)
+    BGMId3rd_val = convert_long(data.get('BGMId3rd', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     ExcelDB.BGMUIExcel.Start(builder)
     ExcelDB.BGMUIExcel.AddUIPrefabField(builder, UIPrefab_val)
     ExcelDB.BGMUIExcel.AddBGMIdField(builder, BGMId_val)
@@ -4113,7 +4138,7 @@ def pack_ExcelDB_BGMUIExcel(builder: flatbuffers.Builder, data: dict, encrypt=Tr
 def pack_ExcelDB_BattleLevelFactorExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("BattleLevelFactor") if encrypt else None
     LevelDiff_val = convert_int(data.get('LevelDiff', 0), password)
-    DamageRate_val = convert_int(data.get('DamageRate', 0), password)
+    DamageRate_val = convert_long(data.get('DamageRate', 0), password)
     ExcelDB.BattleLevelFactorExcel.Start(builder)
     ExcelDB.BattleLevelFactorExcel.AddLevelDiffField(builder, LevelDiff_val)
     ExcelDB.BattleLevelFactorExcel.AddDamageRateField(builder, DamageRate_val)
@@ -4121,10 +4146,10 @@ def pack_ExcelDB_BattleLevelFactorExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_BattlePassExpLimitExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("BattlePassExpLimit") if encrypt else None
-    BattlePassId_val = convert_int(data.get('BattlePassId', 0), password)
+    BattlePassId_val = convert_long(data.get('BattlePassId', 0), password)
     LimitStartTime_off = builder.CreateString(encrypt_string(data.get('LimitStartTime', ''), password))
     LimitEndTime_off = builder.CreateString(encrypt_string(data.get('LimitEndTime', ''), password))
-    ExpLimitAmount_val = convert_int(data.get('ExpLimitAmount', 0), password)
+    ExpLimitAmount_val = convert_long(data.get('ExpLimitAmount', 0), password)
     ExcelDB.BattlePassExpLimitExcel.Start(builder)
     ExcelDB.BattlePassExpLimitExcel.AddBattlePassIdField(builder, BattlePassId_val)
     ExcelDB.BattlePassExpLimitExcel.AddLimitStartTimeField(builder, LimitStartTime_off)
@@ -4134,11 +4159,11 @@ def pack_ExcelDB_BattlePassExpLimitExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_BattlePassFlavorTextExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("BattlePassFlavorText") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
-    Id_val = convert_int(data.get('Id', 0), password)
-    TextGroup_val = convert_int(data.get('TextGroup', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    TextGroup_val = convert_long(data.get('TextGroup', 0), password)
     LocalizeCodeId_val = convert_uint(data.get('LocalizeCodeId', 0), password)
-    Sort_val = convert_int(data.get('Sort', 0), password)
+    Sort_val = convert_long(data.get('Sort', 0), password)
     ExcelDB.BattlePassFlavorTextExcel.Start(builder)
     ExcelDB.BattlePassFlavorTextExcel.AddGroupIdField(builder, GroupId_val)
     ExcelDB.BattlePassFlavorTextExcel.AddIdField(builder, Id_val)
@@ -4149,14 +4174,14 @@ def pack_ExcelDB_BattlePassFlavorTextExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_BattlePassInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("BattlePassInfo") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    FreeRewardGroupID_val = convert_int(data.get('FreeRewardGroupID', 0), password)
-    PurchaseRewardGroupID_val = convert_int(data.get('PurchaseRewardGroupID', 0), password)
-    NormalProductGroupID_val = convert_int(data.get('NormalProductGroupID', 0), password)
-    PremiumProductGroupID_val = convert_int(data.get('PremiumProductGroupID', 0), password)
-    DiscountPremiumProductGroupID_val = convert_int(data.get('DiscountPremiumProductGroupID', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    FreeRewardGroupID_val = convert_long(data.get('FreeRewardGroupID', 0), password)
+    PurchaseRewardGroupID_val = convert_long(data.get('PurchaseRewardGroupID', 0), password)
+    NormalProductGroupID_val = convert_long(data.get('NormalProductGroupID', 0), password)
+    PremiumProductGroupID_val = convert_long(data.get('PremiumProductGroupID', 0), password)
+    DiscountPremiumProductGroupID_val = convert_long(data.get('DiscountPremiumProductGroupID', 0), password)
     NextLvNeedExp_val = convert_int(data.get('NextLvNeedExp', 0), password)
-    PassLvUpGoodsID_val = convert_int(data.get('PassLvUpGoodsID', 0), password)
+    PassLvUpGoodsID_val = convert_long(data.get('PassLvUpGoodsID', 0), password)
     BuyPremiumLvUpAmount_val = convert_int(data.get('BuyPremiumLvUpAmount', 0), password)
     SalePeriodFrom_off = builder.CreateString(encrypt_string(data.get('SalePeriodFrom', ''), password))
     SalePeriodTo_off = builder.CreateString(encrypt_string(data.get('SalePeriodTo', ''), password))
@@ -4165,11 +4190,11 @@ def pack_ExcelDB_BattlePassInfoExcel(builder: flatbuffers.Builder, data: dict, e
         VideoId_items = data['VideoId']
         ExcelDB.BattlePassInfoExcel.StartVideoIdFieldVector(builder, len(VideoId_items))
         for item in reversed(VideoId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         VideoId_vec = builder.EndVector()
-    FlavorTextGroupID_val = convert_int(data.get('FlavorTextGroupID', 0), password)
-    ExclusiveRewardID_val = convert_int(data.get('ExclusiveRewardID', 0), password)
-    ExclusiveEmblemID_val = convert_int(data.get('ExclusiveEmblemID', 0), password)
+    FlavorTextGroupID_val = convert_long(data.get('FlavorTextGroupID', 0), password)
+    ExclusiveRewardID_val = convert_long(data.get('ExclusiveRewardID', 0), password)
+    ExclusiveEmblemID_val = convert_long(data.get('ExclusiveEmblemID', 0), password)
     PassExpLocalizeEtcId_val = convert_uint(data.get('PassExpLocalizeEtcId', 0), password)
     LobbyBannerPath_off = builder.CreateString(encrypt_string(data.get('LobbyBannerPath', ''), password))
     MainIconParcelPath_off = builder.CreateString(encrypt_string(data.get('MainIconParcelPath', ''), password))
@@ -4198,8 +4223,8 @@ def pack_ExcelDB_BattlePassInfoExcel(builder: flatbuffers.Builder, data: dict, e
 
 def pack_ExcelDB_BattlePassLevelExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("BattlePassLevel") if encrypt else None
-    BattlePassId_val = convert_int(data.get('BattlePassId', 0), password)
-    Level_val = convert_int(data.get('Level', 0), password)
+    BattlePassId_val = convert_long(data.get('BattlePassId', 0), password)
+    Level_val = convert_long(data.get('Level', 0), password)
     IsPickUpReward_val = data.get('IsPickUpReward', 0)
     ExcelDB.BattlePassLevelExcel.Start(builder)
     ExcelDB.BattlePassLevelExcel.AddBattlePassIdField(builder, BattlePassId_val)
@@ -4209,22 +4234,22 @@ def pack_ExcelDB_BattlePassLevelExcel(builder: flatbuffers.Builder, data: dict, 
 
 def pack_ExcelDB_BattlePassMissionExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("BattlePassMission") if encrypt else None
-    BattlePassId_val = convert_int(data.get('BattlePassId', 0), password)
-    Id_val = convert_int(data.get('Id', 0), password)
+    BattlePassId_val = convert_long(data.get('BattlePassId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Category_val = convert_int(data.get('Category', 0), password)
     PreMissionId_vec = 0
     if 'PreMissionId' in data:
         PreMissionId_items = data['PreMissionId']
         ExcelDB.BattlePassMissionExcel.StartPreMissionIdFieldVector(builder, len(PreMissionId_items))
         for item in reversed(PreMissionId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         PreMissionId_vec = builder.EndVector()
     Description_val = convert_uint(data.get('Description', 0), password)
     ResetType_val = convert_int(data.get('ResetType', 0), password)
     ToastDisplayType_val = convert_int(data.get('ToastDisplayType', 0), password)
     ToastImagePath_off = builder.CreateString(encrypt_string(data.get('ToastImagePath', ''), password))
     ViewFlag_val = data.get('ViewFlag', 0)
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
     ShortcutUI_vec = 0
     if 'ShortcutUI' in data:
         ShortcutUI_items = data['ShortcutUI']
@@ -4233,15 +4258,15 @@ def pack_ExcelDB_BattlePassMissionExcel(builder: flatbuffers.Builder, data: dict
         for offset in reversed(ShortcutUI_offsets):
             builder.PrependUOffsetTRelative(offset)
         ShortcutUI_vec = builder.EndVector()
-    ChallengeStageShortcut_val = convert_int(data.get('ChallengeStageShortcut', 0), password)
+    ChallengeStageShortcut_val = convert_long(data.get('ChallengeStageShortcut', 0), password)
     CompleteConditionType_val = convert_int(data.get('CompleteConditionType', 0), password)
-    CompleteConditionCount_val = convert_int(data.get('CompleteConditionCount', 0), password)
+    CompleteConditionCount_val = convert_long(data.get('CompleteConditionCount', 0), password)
     CompleteConditionParameter_vec = 0
     if 'CompleteConditionParameter' in data:
         CompleteConditionParameter_items = data['CompleteConditionParameter']
         ExcelDB.BattlePassMissionExcel.StartCompleteConditionParameterFieldVector(builder, len(CompleteConditionParameter_items))
         for item in reversed(CompleteConditionParameter_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         CompleteConditionParameter_vec = builder.EndVector()
     CompleteConditionParameterTag_vec = 0
     if 'CompleteConditionParameterTag' in data:
@@ -4273,12 +4298,12 @@ def pack_ExcelDB_BattlePassMissionExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_BattlePassRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("BattlePassReward") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    RewardGroupId_val = convert_int(data.get('RewardGroupId', 0), password)
-    Level_val = convert_int(data.get('Level', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    RewardGroupId_val = convert_long(data.get('RewardGroupId', 0), password)
+    Level_val = convert_long(data.get('Level', 0), password)
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardParcelUniqueId_val = convert_int(data.get('RewardParcelUniqueId', 0), password)
-    RewardParcelAmount_val = convert_int(data.get('RewardParcelAmount', 0), password)
+    RewardParcelUniqueId_val = convert_long(data.get('RewardParcelUniqueId', 0), password)
+    RewardParcelAmount_val = convert_long(data.get('RewardParcelAmount', 0), password)
     ExcelDB.BattlePassRewardExcel.Start(builder)
     ExcelDB.BattlePassRewardExcel.AddIdField(builder, Id_val)
     ExcelDB.BattlePassRewardExcel.AddRewardGroupIdField(builder, RewardGroupId_val)
@@ -4290,12 +4315,12 @@ def pack_ExcelDB_BattlePassRewardExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_BossExternalBTExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("BossExternalBT") if encrypt else None
-    ExternalBTId_val = convert_int(data.get('ExternalBTId', 0), password)
-    AIPhase_val = convert_int(data.get('AIPhase', 0), password)
+    ExternalBTId_val = convert_long(data.get('ExternalBTId', 0), password)
+    AIPhase_val = convert_long(data.get('AIPhase', 0), password)
     ExternalBTNodeType_val = convert_int(data.get('ExternalBTNodeType', 0), password)
     ExternalBTTrigger_val = convert_int(data.get('ExternalBTTrigger', 0), password)
     TriggerArgument_off = builder.CreateString(encrypt_string(data.get('TriggerArgument', ''), password))
-    BehaviorRate_val = convert_int(data.get('BehaviorRate', 0), password)
+    BehaviorRate_val = convert_long(data.get('BehaviorRate', 0), password)
     ExternalBehavior_val = convert_int(data.get('ExternalBehavior', 0), password)
     BehaviorArgument_off = builder.CreateString(encrypt_string(data.get('BehaviorArgument', ''), password))
     ExcelDB.BossExternalBTExcel.Start(builder)
@@ -4314,10 +4339,10 @@ def pack_ExcelDB_BulletArmorDamageFactorExcel(builder: flatbuffers.Builder, data
     DamageFactorGroupId_off = builder.CreateString(encrypt_string(data.get('DamageFactorGroupId', ''), password))
     BulletType_val = convert_int(data.get('BulletType', 0), password)
     ArmorType_val = convert_int(data.get('ArmorType', 0), password)
-    DamageRate_val = convert_int(data.get('DamageRate', 0), password)
+    DamageRate_val = convert_long(data.get('DamageRate', 0), password)
     DamageAttribute_val = convert_int(data.get('DamageAttribute', 0), password)
-    MinDamageRate_val = convert_int(data.get('MinDamageRate', 0), password)
-    MaxDamageRate_val = convert_int(data.get('MaxDamageRate', 0), password)
+    MinDamageRate_val = convert_long(data.get('MinDamageRate', 0), password)
+    MaxDamageRate_val = convert_long(data.get('MaxDamageRate', 0), password)
     ShowHighlightFloater_val = data.get('ShowHighlightFloater', 0)
     ExcelDB.BulletArmorDamageFactorExcel.Start(builder)
     ExcelDB.BulletArmorDamageFactorExcel.AddDamageFactorGroupIdField(builder, DamageFactorGroupId_off)
@@ -4332,13 +4357,13 @@ def pack_ExcelDB_BulletArmorDamageFactorExcel(builder: flatbuffers.Builder, data
 
 def pack_ExcelDB_CafeInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CafeInfo") if encrypt else None
-    CafeId_val = convert_int(data.get('CafeId', 0), password)
+    CafeId_val = convert_long(data.get('CafeId', 0), password)
     IsDefault_val = data.get('IsDefault', 0)
     OpenConditionCafeId_val = convert_int(data.get('OpenConditionCafeId', 0), password)
     OpenConditionCafeInvite_val = convert_int(data.get('OpenConditionCafeInvite', 0), password)
     SummonParcelType_val = convert_int(data.get('SummonParcelType', 0), password)
-    SummonParcelId_val = convert_int(data.get('SummonParcelId', 0), password)
-    SummonParcelAmount_val = convert_int(data.get('SummonParcelAmount', 0), password)
+    SummonParcelId_val = convert_long(data.get('SummonParcelId', 0), password)
+    SummonParcelAmount_val = convert_long(data.get('SummonParcelAmount', 0), password)
     CategoryType_val = encrypt_float(data.get('CategoryType', 0), password)
     SummonTicketIconPath_off = builder.CreateString(encrypt_string(data.get('SummonTicketIconPath', ''), password))
     ExcelDB.CafeInfoExcel.Start(builder)
@@ -4355,7 +4380,7 @@ def pack_ExcelDB_CafeInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt
 
 def pack_ExcelDB_CafeInteractionExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CafeInteraction") if encrypt else None
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
     IgnoreIfUnobtained_val = data.get('IgnoreIfUnobtained', 0)
     IgnoreIfUnobtainedStartDate_off = builder.CreateString(encrypt_string(data.get('IgnoreIfUnobtainedStartDate', ''), password))
     IgnoreIfUnobtainedEndDate_off = builder.CreateString(encrypt_string(data.get('IgnoreIfUnobtainedEndDate', ''), password))
@@ -4371,11 +4396,11 @@ def pack_ExcelDB_CafeInteractionExcel(builder: flatbuffers.Builder, data: dict, 
         BubbleDuration_items = data['BubbleDuration']
         ExcelDB.CafeInteractionExcel.StartBubbleDurationFieldVector(builder, len(BubbleDuration_items))
         for item in reversed(BubbleDuration_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         BubbleDuration_vec = builder.EndVector()
     FavorEmoticonRewardParcelType_val = convert_int(data.get('FavorEmoticonRewardParcelType', 0), password)
-    FavorEmoticonRewardId_val = convert_int(data.get('FavorEmoticonRewardId', 0), password)
-    FavorEmoticonRewardAmount_val = convert_int(data.get('FavorEmoticonRewardAmount', 0), password)
+    FavorEmoticonRewardId_val = convert_long(data.get('FavorEmoticonRewardId', 0), password)
+    FavorEmoticonRewardAmount_val = convert_long(data.get('FavorEmoticonRewardAmount', 0), password)
     CafeCharacterState_vec = 0
     if 'CafeCharacterState' in data:
         CafeCharacterState_items = data['CafeCharacterState']
@@ -4399,13 +4424,13 @@ def pack_ExcelDB_CafeInteractionExcel(builder: flatbuffers.Builder, data: dict, 
 
 def pack_ExcelDB_CafeProductionExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CafeProduction") if encrypt else None
-    CafeId_val = convert_int(data.get('CafeId', 0), password)
-    Rank_val = convert_int(data.get('Rank', 0), password)
+    CafeId_val = convert_long(data.get('CafeId', 0), password)
+    Rank_val = convert_long(data.get('Rank', 0), password)
     CafeProductionParcelType_val = convert_int(data.get('CafeProductionParcelType', 0), password)
-    CafeProductionParcelId_val = convert_int(data.get('CafeProductionParcelId', 0), password)
-    ParcelProductionCoefficient_val = convert_int(data.get('ParcelProductionCoefficient', 0), password)
-    ParcelProductionCorrectionValue_val = convert_int(data.get('ParcelProductionCorrectionValue', 0), password)
-    ParcelStorageMax_val = convert_int(data.get('ParcelStorageMax', 0), password)
+    CafeProductionParcelId_val = convert_long(data.get('CafeProductionParcelId', 0), password)
+    ParcelProductionCoefficient_val = convert_long(data.get('ParcelProductionCoefficient', 0), password)
+    ParcelProductionCorrectionValue_val = convert_long(data.get('ParcelProductionCorrectionValue', 0), password)
+    ParcelStorageMax_val = convert_long(data.get('ParcelStorageMax', 0), password)
     ExcelDB.CafeProductionExcel.Start(builder)
     ExcelDB.CafeProductionExcel.AddCafeIdField(builder, CafeId_val)
     ExcelDB.CafeProductionExcel.AddRankField(builder, Rank_val)
@@ -4418,11 +4443,11 @@ def pack_ExcelDB_CafeProductionExcel(builder: flatbuffers.Builder, data: dict, e
 
 def pack_ExcelDB_CafeRankExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CafeRank") if encrypt else None
-    CafeId_val = convert_int(data.get('CafeId', 0), password)
-    Rank_val = convert_int(data.get('Rank', 0), password)
-    RecipeId_val = convert_int(data.get('RecipeId', 0), password)
-    ComfortMax_val = convert_int(data.get('ComfortMax', 0), password)
-    TagCountMax_val = convert_int(data.get('TagCountMax', 0), password)
+    CafeId_val = convert_long(data.get('CafeId', 0), password)
+    Rank_val = convert_long(data.get('Rank', 0), password)
+    RecipeId_val = convert_long(data.get('RecipeId', 0), password)
+    ComfortMax_val = convert_long(data.get('ComfortMax', 0), password)
+    TagCountMax_val = convert_long(data.get('TagCountMax', 0), password)
     CharacterVisitMin_val = convert_int(data.get('CharacterVisitMin', 0), password)
     CharacterVisitMax_val = convert_int(data.get('CharacterVisitMax', 0), password)
     CafeVisitWeightBase_val = convert_int(data.get('CafeVisitWeightBase', 0), password)
@@ -4455,7 +4480,7 @@ def pack_ExcelDB_CafeRankExcel(builder: flatbuffers.Builder, data: dict, encrypt
 
 def pack_ExcelDB_CameraExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Camera") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     MinDistance_val = encrypt_float(data.get('MinDistance', 0), password)
     MaxDistance_val = encrypt_float(data.get('MaxDistance', 0), password)
     RotationX_val = encrypt_float(data.get('RotationX', 0), password)
@@ -4482,48 +4507,48 @@ def pack_ExcelDB_CameraExcel(builder: flatbuffers.Builder, data: dict, encrypt=T
 
 def pack_ExcelDB_CampaignChapterExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CampaignChapter") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Name_off = builder.CreateString(encrypt_string(data.get('Name', ''), password))
     NormalImagePath_off = builder.CreateString(encrypt_string(data.get('NormalImagePath', ''), password))
     HardImagePath_off = builder.CreateString(encrypt_string(data.get('HardImagePath', ''), password))
-    Order_val = convert_int(data.get('Order', 0), password)
+    Order_val = convert_long(data.get('Order', 0), password)
     PreChapterId_vec = 0
     if 'PreChapterId' in data:
         PreChapterId_items = data['PreChapterId']
         ExcelDB.CampaignChapterExcel.StartPreChapterIdFieldVector(builder, len(PreChapterId_items))
         for item in reversed(PreChapterId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         PreChapterId_vec = builder.EndVector()
-    ChapterRewardId_val = convert_int(data.get('ChapterRewardId', 0), password)
-    ChapterHardRewardId_val = convert_int(data.get('ChapterHardRewardId', 0), password)
-    ChapterVeryHardRewardId_val = convert_int(data.get('ChapterVeryHardRewardId', 0), password)
+    ChapterRewardId_val = convert_long(data.get('ChapterRewardId', 0), password)
+    ChapterHardRewardId_val = convert_long(data.get('ChapterHardRewardId', 0), password)
+    ChapterVeryHardRewardId_val = convert_long(data.get('ChapterVeryHardRewardId', 0), password)
     NormalCampaignStageId_vec = 0
     if 'NormalCampaignStageId' in data:
         NormalCampaignStageId_items = data['NormalCampaignStageId']
         ExcelDB.CampaignChapterExcel.StartNormalCampaignStageIdFieldVector(builder, len(NormalCampaignStageId_items))
         for item in reversed(NormalCampaignStageId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         NormalCampaignStageId_vec = builder.EndVector()
     NormalExtraStageId_vec = 0
     if 'NormalExtraStageId' in data:
         NormalExtraStageId_items = data['NormalExtraStageId']
         ExcelDB.CampaignChapterExcel.StartNormalExtraStageIdFieldVector(builder, len(NormalExtraStageId_items))
         for item in reversed(NormalExtraStageId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         NormalExtraStageId_vec = builder.EndVector()
     HardCampaignStageId_vec = 0
     if 'HardCampaignStageId' in data:
         HardCampaignStageId_items = data['HardCampaignStageId']
         ExcelDB.CampaignChapterExcel.StartHardCampaignStageIdFieldVector(builder, len(HardCampaignStageId_items))
         for item in reversed(HardCampaignStageId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         HardCampaignStageId_vec = builder.EndVector()
     VeryHardCampaignStageId_vec = 0
     if 'VeryHardCampaignStageId' in data:
         VeryHardCampaignStageId_items = data['VeryHardCampaignStageId']
         ExcelDB.CampaignChapterExcel.StartVeryHardCampaignStageIdFieldVector(builder, len(VeryHardCampaignStageId_items))
         for item in reversed(VeryHardCampaignStageId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         VeryHardCampaignStageId_vec = builder.EndVector()
     IsTacticSkip_val = data.get('IsTacticSkip', 0)
     ExcelDB.CampaignChapterExcel.Start(builder)
@@ -4545,8 +4570,8 @@ def pack_ExcelDB_CampaignChapterExcel(builder: flatbuffers.Builder, data: dict, 
 
 def pack_ExcelDB_CampaignChapterRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CampaignChapterReward") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    CampaignChapterStar_val = convert_int(data.get('CampaignChapterStar', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    CampaignChapterStar_val = convert_long(data.get('CampaignChapterStar', 0), password)
     ChapterRewardParcelType_vec = 0
     if 'ChapterRewardParcelType' in data:
         ChapterRewardParcelType_items = data['ChapterRewardParcelType']
@@ -4559,7 +4584,7 @@ def pack_ExcelDB_CampaignChapterRewardExcel(builder: flatbuffers.Builder, data: 
         ChapterRewardId_items = data['ChapterRewardId']
         ExcelDB.CampaignChapterRewardExcel.StartChapterRewardIdFieldVector(builder, len(ChapterRewardId_items))
         for item in reversed(ChapterRewardId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ChapterRewardId_vec = builder.EndVector()
     ChapterRewardAmount_vec = 0
     if 'ChapterRewardAmount' in data:
@@ -4578,35 +4603,35 @@ def pack_ExcelDB_CampaignChapterRewardExcel(builder: flatbuffers.Builder, data: 
 
 def pack_ExcelDB_CampaignStageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CampaignStage") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Deprecated_val = data.get('Deprecated', 0)
     Name_off = builder.CreateString(encrypt_string(data.get('Name', ''), password))
     StageNumber_off = builder.CreateString(encrypt_string(data.get('StageNumber', ''), password))
-    CleardScenarioId_val = convert_int(data.get('CleardScenarioId', 0), password)
-    BattleDuration_val = convert_int(data.get('BattleDuration', 0), password)
+    CleardScenarioId_val = convert_long(data.get('CleardScenarioId', 0), password)
+    BattleDuration_val = convert_long(data.get('BattleDuration', 0), password)
     StageEnterCostType_val = convert_int(data.get('StageEnterCostType', 0), password)
-    StageEnterCostId_val = convert_int(data.get('StageEnterCostId', 0), password)
+    StageEnterCostId_val = convert_long(data.get('StageEnterCostId', 0), password)
     StageEnterCostAmount_val = convert_int(data.get('StageEnterCostAmount', 0), password)
     StageEnterEchelonCount_val = convert_int(data.get('StageEnterEchelonCount', 0), password)
-    StarConditionTacticRankSCount_val = convert_int(data.get('StarConditionTacticRankSCount', 0), password)
-    StarConditionTurnCount_val = convert_int(data.get('StarConditionTurnCount', 0), password)
+    StarConditionTacticRankSCount_val = convert_long(data.get('StarConditionTacticRankSCount', 0), password)
+    StarConditionTurnCount_val = convert_long(data.get('StarConditionTurnCount', 0), password)
     EnterScenarioGroupId_vec = 0
     if 'EnterScenarioGroupId' in data:
         EnterScenarioGroupId_items = data['EnterScenarioGroupId']
         ExcelDB.CampaignStageExcel.StartEnterScenarioGroupIdFieldVector(builder, len(EnterScenarioGroupId_items))
         for item in reversed(EnterScenarioGroupId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         EnterScenarioGroupId_vec = builder.EndVector()
     ClearScenarioGroupId_vec = 0
     if 'ClearScenarioGroupId' in data:
         ClearScenarioGroupId_items = data['ClearScenarioGroupId']
         ExcelDB.CampaignStageExcel.StartClearScenarioGroupIdFieldVector(builder, len(ClearScenarioGroupId_items))
         for item in reversed(ClearScenarioGroupId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ClearScenarioGroupId_vec = builder.EndVector()
     StrategyMap_off = builder.CreateString(encrypt_string(data.get('StrategyMap', ''), password))
     StrategyMapBG_off = builder.CreateString(encrypt_string(data.get('StrategyMapBG', ''), password))
-    CampaignStageRewardId_val = convert_int(data.get('CampaignStageRewardId', 0), password)
+    CampaignStageRewardId_val = convert_long(data.get('CampaignStageRewardId', 0), password)
     MaxTurn_val = convert_int(data.get('MaxTurn', 0), password)
     StageTopography_val = convert_int(data.get('StageTopography', 0), password)
     RecommandLevel_val = convert_int(data.get('RecommandLevel', 0), password)
@@ -4616,24 +4641,24 @@ def pack_ExcelDB_CampaignStageExcel(builder: flatbuffers.Builder, data: dict, en
         MinEquipmentTierForGuide_items = data['MinEquipmentTierForGuide']
         ExcelDB.CampaignStageExcel.StartMinEquipmentTierForGuideFieldVector(builder, len(MinEquipmentTierForGuide_items))
         for item in reversed(MinEquipmentTierForGuide_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         MinEquipmentTierForGuide_vec = builder.EndVector()
     MinSkillLevelForGuide_vec = 0
     if 'MinSkillLevelForGuide' in data:
         MinSkillLevelForGuide_items = data['MinSkillLevelForGuide']
         ExcelDB.CampaignStageExcel.StartMinSkillLevelForGuideFieldVector(builder, len(MinSkillLevelForGuide_items))
         for item in reversed(MinSkillLevelForGuide_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         MinSkillLevelForGuide_vec = builder.EndVector()
-    BgmId_val = convert_int(data.get('BgmId', 0), password)
+    BgmId_val = convert_long(data.get('BgmId', 0), password)
     StrategyEnvironment_val = convert_int(data.get('StrategyEnvironment', 0), password)
-    GroundId_val = convert_int(data.get('GroundId', 0), password)
+    GroundId_val = convert_long(data.get('GroundId', 0), password)
     StrategySkipGroundId_val = convert_int(data.get('StrategySkipGroundId', 0), password)
     ContentType_val = convert_int(data.get('ContentType', 0), password)
-    BGMId_val = convert_int(data.get('BGMId', 0), password)
+    BGMId_val = convert_long(data.get('BGMId', 0), password)
     FirstClearReportEventName_off = builder.CreateString(encrypt_string(data.get('FirstClearReportEventName', ''), password))
-    TacticRewardExp_val = convert_int(data.get('TacticRewardExp', 0), password)
-    FixedEchelonId_val = convert_int(data.get('FixedEchelonId', 0), password)
+    TacticRewardExp_val = convert_long(data.get('TacticRewardExp', 0), password)
+    FixedEchelonId_val = convert_long(data.get('FixedEchelonId', 0), password)
     EchelonExtensionType_val = convert_int(data.get('EchelonExtensionType', 0), password)
     EchelonRecommendPresetId_val = convert_int(data.get('EchelonRecommendPresetId', 0), password)
     ExcelDB.CampaignStageExcel.Start(builder)
@@ -4675,11 +4700,11 @@ def pack_ExcelDB_CampaignStageExcel(builder: flatbuffers.Builder, data: dict, en
 
 def pack_ExcelDB_CampaignStageRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CampaignStageReward") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     RewardTag_val = encrypt_float(data.get('RewardTag', 0), password)
     StageRewardProb_val = convert_int(data.get('StageRewardProb', 0), password)
     StageRewardParcelType_val = convert_int(data.get('StageRewardParcelType', 0), password)
-    StageRewardId_val = convert_int(data.get('StageRewardId', 0), password)
+    StageRewardId_val = convert_long(data.get('StageRewardId', 0), password)
     StageRewardAmount_val = convert_int(data.get('StageRewardAmount', 0), password)
     IsDisplayed_val = data.get('IsDisplayed', 0)
     ExcelDB.CampaignStageRewardExcel.Start(builder)
@@ -4694,16 +4719,16 @@ def pack_ExcelDB_CampaignStageRewardExcel(builder: flatbuffers.Builder, data: di
 
 def pack_ExcelDB_CampaignStrategyObjectExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CampaignStrategyObject") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Key_val = convert_uint(data.get('Key', 0), password)
     Name_off = builder.CreateString(encrypt_string(data.get('Name', ''), password))
     PrefabName_off = builder.CreateString(encrypt_string(data.get('PrefabName', ''), password))
     StrategyObjectType_val = convert_int(data.get('StrategyObjectType', 0), password)
     StrategyRewardParcelType_val = convert_int(data.get('StrategyRewardParcelType', 0), password)
-    StrategyRewardID_val = convert_int(data.get('StrategyRewardID', 0), password)
+    StrategyRewardID_val = convert_long(data.get('StrategyRewardID', 0), password)
     StrategyRewardName_off = builder.CreateString(encrypt_string(data.get('StrategyRewardName', ''), password))
     StrategyRewardAmount_val = convert_int(data.get('StrategyRewardAmount', 0), password)
-    StrategySightRange_val = convert_int(data.get('StrategySightRange', 0), password)
+    StrategySightRange_val = convert_long(data.get('StrategySightRange', 0), password)
     PortalId_val = convert_int(data.get('PortalId', 0), password)
     HealValue_val = convert_int(data.get('HealValue', 0), password)
     SwithId_val = convert_int(data.get('SwithId', 0), password)
@@ -4729,7 +4754,7 @@ def pack_ExcelDB_CampaignStrategyObjectExcel(builder: flatbuffers.Builder, data:
 
 def pack_ExcelDB_CampaignUnitExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CampaignUnit") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Key_val = convert_uint(data.get('Key', 0), password)
     Name_off = builder.CreateString(encrypt_string(data.get('Name', ''), password))
     PrefabName_off = builder.CreateString(encrypt_string(data.get('PrefabName', ''), password))
@@ -4739,16 +4764,16 @@ def pack_ExcelDB_CampaignUnitExcel(builder: flatbuffers.Builder, data: dict, enc
         EnterScenarioGroupId_items = data['EnterScenarioGroupId']
         ExcelDB.CampaignUnitExcel.StartEnterScenarioGroupIdFieldVector(builder, len(EnterScenarioGroupId_items))
         for item in reversed(EnterScenarioGroupId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         EnterScenarioGroupId_vec = builder.EndVector()
     ClearScenarioGroupId_vec = 0
     if 'ClearScenarioGroupId' in data:
         ClearScenarioGroupId_items = data['ClearScenarioGroupId']
         ExcelDB.CampaignUnitExcel.StartClearScenarioGroupIdFieldVector(builder, len(ClearScenarioGroupId_items))
         for item in reversed(ClearScenarioGroupId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ClearScenarioGroupId_vec = builder.EndVector()
-    GroundId_val = convert_int(data.get('GroundId', 0), password)
+    GroundId_val = convert_long(data.get('GroundId', 0), password)
     MoveRange_val = convert_int(data.get('MoveRange', 0), password)
     AIMoveType_val = convert_int(data.get('AIMoveType', 0), password)
     Grade_val = convert_int(data.get('Grade', 0), password)
@@ -4774,15 +4799,15 @@ def pack_ExcelDB_CampaignUnitExcel(builder: flatbuffers.Builder, data: dict, enc
 
 def pack_ExcelDB_CharacterAIExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterAI") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     EngageType_val = convert_int(data.get('EngageType', 0), password)
     Positioning_val = convert_int(data.get('Positioning', 0), password)
     CheckCanUseAutoSkill_val = data.get('CheckCanUseAutoSkill', 0)
-    DistanceReduceRatioObstaclePath_val = convert_int(data.get('DistanceReduceRatioObstaclePath', 0), password)
-    DistanceReduceObstaclePath_val = convert_int(data.get('DistanceReduceObstaclePath', 0), password)
-    DistanceReduceRatioFormationPath_val = convert_int(data.get('DistanceReduceRatioFormationPath', 0), password)
-    DistanceReduceFormationPath_val = convert_int(data.get('DistanceReduceFormationPath', 0), password)
-    MinimumPositionGap_val = convert_int(data.get('MinimumPositionGap', 0), password)
+    DistanceReduceRatioObstaclePath_val = convert_long(data.get('DistanceReduceRatioObstaclePath', 0), password)
+    DistanceReduceObstaclePath_val = convert_long(data.get('DistanceReduceObstaclePath', 0), password)
+    DistanceReduceRatioFormationPath_val = convert_long(data.get('DistanceReduceRatioFormationPath', 0), password)
+    DistanceReduceFormationPath_val = convert_long(data.get('DistanceReduceFormationPath', 0), password)
+    MinimumPositionGap_val = convert_long(data.get('MinimumPositionGap', 0), password)
     CanUseObstacleOfKneelMotion_val = data.get('CanUseObstacleOfKneelMotion', 0)
     CanUseObstacleOfStandMotion_val = data.get('CanUseObstacleOfStandMotion', 0)
     HasTargetSwitchingMotion_val = data.get('HasTargetSwitchingMotion', 0)
@@ -4803,7 +4828,7 @@ def pack_ExcelDB_CharacterAIExcel(builder: flatbuffers.Builder, data: dict, encr
 
 def pack_ExcelDB_CharacterAcademyTagsExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterAcademyTags") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     FavorTags_vec = 0
     if 'FavorTags' in data:
         FavorTags_items = data['FavorTags']
@@ -4850,12 +4875,12 @@ def pack_ExcelDB_CharacterAcademyTagsExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_CharacterAdaptationExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterAdaptation") if encrypt else None
-    SeasonId_val = convert_int(data.get('SeasonId', 0), password)
-    AdaptationCharacterId_val = convert_int(data.get('AdaptationCharacterId', 0), password)
+    SeasonId_val = convert_long(data.get('SeasonId', 0), password)
+    AdaptationCharacterId_val = convert_long(data.get('AdaptationCharacterId', 0), password)
     ChooseBtnPath_off = builder.CreateString(encrypt_string(data.get('ChooseBtnPath', ''), password))
-    ProgressOrder_val = convert_int(data.get('ProgressOrder', 0), password)
-    AdaptationMissionStepCount_val = convert_int(data.get('AdaptationMissionStepCount', 0), password)
-    CharacterStepGrowthGroupId_val = convert_int(data.get('CharacterStepGrowthGroupId', 0), password)
+    ProgressOrder_val = convert_long(data.get('ProgressOrder', 0), password)
+    AdaptationMissionStepCount_val = convert_long(data.get('AdaptationMissionStepCount', 0), password)
+    CharacterStepGrowthGroupId_val = convert_long(data.get('CharacterStepGrowthGroupId', 0), password)
     ExcelDB.CharacterAdaptationExcel.Start(builder)
     ExcelDB.CharacterAdaptationExcel.AddSeasonIdField(builder, SeasonId_val)
     ExcelDB.CharacterAdaptationExcel.AddAdaptationCharacterIdField(builder, AdaptationCharacterId_val)
@@ -4867,12 +4892,12 @@ def pack_ExcelDB_CharacterAdaptationExcel(builder: flatbuffers.Builder, data: di
 
 def pack_ExcelDB_CharacterAdaptationGrowthReturnExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterAdaptationGrowthReturn") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     GrowthReturnType_val = convert_int(data.get('GrowthReturnType', 0), password)
-    ReturnStep_val = convert_int(data.get('ReturnStep', 0), password)
-    ReturnDivideUnit_val = convert_int(data.get('ReturnDivideUnit', 0), password)
+    ReturnStep_val = convert_long(data.get('ReturnStep', 0), password)
+    ReturnDivideUnit_val = convert_long(data.get('ReturnDivideUnit', 0), password)
     ReturnParcelType_val = convert_int(data.get('ReturnParcelType', 0), password)
-    ReturnParcelId_val = convert_int(data.get('ReturnParcelId', 0), password)
+    ReturnParcelId_val = convert_long(data.get('ReturnParcelId', 0), password)
     ReturnParcelAmount_val = convert_int(data.get('ReturnParcelAmount', 0), password)
     ExcelDB.CharacterAdaptationGrowthReturnExcel.Start(builder)
     ExcelDB.CharacterAdaptationGrowthReturnExcel.AddIdField(builder, Id_val)
@@ -4886,9 +4911,9 @@ def pack_ExcelDB_CharacterAdaptationGrowthReturnExcel(builder: flatbuffers.Build
 
 def pack_ExcelDB_CharacterAdaptationMissionExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterAdaptationMission") if encrypt else None
-    SeasonId_val = convert_int(data.get('SeasonId', 0), password)
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
-    Id_val = convert_int(data.get('Id', 0), password)
+    SeasonId_val = convert_long(data.get('SeasonId', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Category_val = convert_int(data.get('Category', 0), password)
     IsLegacy_val = data.get('IsLegacy', 0)
     Step_val = convert_int(data.get('Step', 0), password)
@@ -4904,13 +4929,13 @@ def pack_ExcelDB_CharacterAdaptationMissionExcel(builder: flatbuffers.Builder, d
             builder.PrependUOffsetTRelative(offset)
         ShortcutUI_vec = builder.EndVector()
     CompleteConditionType_val = convert_int(data.get('CompleteConditionType', 0), password)
-    CompleteConditionCount_val = convert_int(data.get('CompleteConditionCount', 0), password)
+    CompleteConditionCount_val = convert_long(data.get('CompleteConditionCount', 0), password)
     CompleteConditionParameter_vec = 0
     if 'CompleteConditionParameter' in data:
         CompleteConditionParameter_items = data['CompleteConditionParameter']
         ExcelDB.CharacterAdaptationMissionExcel.StartCompleteConditionParameterFieldVector(builder, len(CompleteConditionParameter_items))
         for item in reversed(CompleteConditionParameter_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         CompleteConditionParameter_vec = builder.EndVector()
     CompleteConditionParameterTag_vec = 0
     if 'CompleteConditionParameterTag' in data:
@@ -4931,7 +4956,7 @@ def pack_ExcelDB_CharacterAdaptationMissionExcel(builder: flatbuffers.Builder, d
         MissionRewardParcelId_items = data['MissionRewardParcelId']
         ExcelDB.CharacterAdaptationMissionExcel.StartMissionRewardParcelIdFieldVector(builder, len(MissionRewardParcelId_items))
         for item in reversed(MissionRewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         MissionRewardParcelId_vec = builder.EndVector()
     MissionRewardAmount_vec = 0
     if 'MissionRewardAmount' in data:
@@ -4962,37 +4987,39 @@ def pack_ExcelDB_CharacterAdaptationMissionExcel(builder: flatbuffers.Builder, d
 
 def pack_ExcelDB_CharacterAdaptationSeasonExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterAdaptationSeason") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Enabled_val = data.get('Enabled', 0)
     StartDate_off = builder.CreateString(encrypt_string(data.get('StartDate', ''), password))
     EndDate_off = builder.CreateString(encrypt_string(data.get('EndDate', ''), password))
-    IconOrder_val = convert_int(data.get('IconOrder', 0), password)
+    PreSeasonId_val = convert_long(data.get('PreSeasonId', 0), password)
+    IconOrder_val = convert_long(data.get('IconOrder', 0), password)
     LobbyBannerImage_off = builder.CreateString(encrypt_string(data.get('LobbyBannerImage', ''), password))
     ExcelDB.CharacterAdaptationSeasonExcel.Start(builder)
     ExcelDB.CharacterAdaptationSeasonExcel.AddIdField(builder, Id_val)
     ExcelDB.CharacterAdaptationSeasonExcel.AddEnabledField(builder, Enabled_val)
     ExcelDB.CharacterAdaptationSeasonExcel.AddStartDateField(builder, StartDate_off)
     ExcelDB.CharacterAdaptationSeasonExcel.AddEndDateField(builder, EndDate_off)
+    ExcelDB.CharacterAdaptationSeasonExcel.AddPreSeasonIdField(builder, PreSeasonId_val)
     ExcelDB.CharacterAdaptationSeasonExcel.AddIconOrderField(builder, IconOrder_val)
     ExcelDB.CharacterAdaptationSeasonExcel.AddLobbyBannerImageField(builder, LobbyBannerImage_off)
     return ExcelDB.CharacterAdaptationSeasonExcel.End(builder)
 
 def pack_ExcelDB_CharacterAdaptationStepGrowthExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterAdaptationStepGrowth") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
-    MissionStep_val = convert_int(data.get('MissionStep', 0), password)
-    CharacterLevel_val = convert_int(data.get('CharacterLevel', 0), password)
-    EquipSlot1Tier_val = convert_int(data.get('EquipSlot1Tier', 0), password)
-    EquipSlot1Level_val = convert_int(data.get('EquipSlot1Level', 0), password)
-    EquipSlot2Tier_val = convert_int(data.get('EquipSlot2Tier', 0), password)
-    EquipSlot2Level_val = convert_int(data.get('EquipSlot2Level', 0), password)
-    EquipSlot3Tier_val = convert_int(data.get('EquipSlot3Tier', 0), password)
-    EquipSlot3Level_val = convert_int(data.get('EquipSlot3Level', 0), password)
-    ExSkillLevel_val = convert_int(data.get('ExSkillLevel', 0), password)
-    PublicSkillLevel_val = convert_int(data.get('PublicSkillLevel', 0), password)
-    PassiveSkillLevel_val = convert_int(data.get('PassiveSkillLevel', 0), password)
-    ExtraPassiveSkillLevel_val = convert_int(data.get('ExtraPassiveSkillLevel', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
+    MissionStep_val = convert_long(data.get('MissionStep', 0), password)
+    CharacterLevel_val = convert_long(data.get('CharacterLevel', 0), password)
+    EquipSlot1Tier_val = convert_long(data.get('EquipSlot1Tier', 0), password)
+    EquipSlot1Level_val = convert_long(data.get('EquipSlot1Level', 0), password)
+    EquipSlot2Tier_val = convert_long(data.get('EquipSlot2Tier', 0), password)
+    EquipSlot2Level_val = convert_long(data.get('EquipSlot2Level', 0), password)
+    EquipSlot3Tier_val = convert_long(data.get('EquipSlot3Tier', 0), password)
+    EquipSlot3Level_val = convert_long(data.get('EquipSlot3Level', 0), password)
+    ExSkillLevel_val = convert_long(data.get('ExSkillLevel', 0), password)
+    PublicSkillLevel_val = convert_long(data.get('PublicSkillLevel', 0), password)
+    PassiveSkillLevel_val = convert_long(data.get('PassiveSkillLevel', 0), password)
+    ExtraPassiveSkillLevel_val = convert_long(data.get('ExtraPassiveSkillLevel', 0), password)
     ExcelDB.CharacterAdaptationStepGrowthExcel.Start(builder)
     ExcelDB.CharacterAdaptationStepGrowthExcel.AddIdField(builder, Id_val)
     ExcelDB.CharacterAdaptationStepGrowthExcel.AddGroupIdField(builder, GroupId_val)
@@ -5012,24 +5039,24 @@ def pack_ExcelDB_CharacterAdaptationStepGrowthExcel(builder: flatbuffers.Builder
 
 def pack_ExcelDB_CharacterCalculationLimitExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterCalculationLimit") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     TacticEntityType_val = convert_int(data.get('TacticEntityType', 0), password)
     CalculationValue_val = convert_int(data.get('CalculationValue', 0), password)
-    MinValue_val = convert_int(data.get('MinValue', 0), password)
-    MaxValue_val = convert_int(data.get('MaxValue', 0), password)
+    MinValue_val = convert_long(data.get('MinValue', 0), password)
+    MaxValue_val = convert_long(data.get('MaxValue', 0), password)
     LimitStartValue_vec = 0
     if 'LimitStartValue' in data:
         LimitStartValue_items = data['LimitStartValue']
         ExcelDB.CharacterCalculationLimitExcel.StartLimitStartValueFieldVector(builder, len(LimitStartValue_items))
         for item in reversed(LimitStartValue_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         LimitStartValue_vec = builder.EndVector()
     DecreaseRate_vec = 0
     if 'DecreaseRate' in data:
         DecreaseRate_items = data['DecreaseRate']
         ExcelDB.CharacterCalculationLimitExcel.StartDecreaseRateFieldVector(builder, len(DecreaseRate_items))
         for item in reversed(DecreaseRate_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         DecreaseRate_vec = builder.EndVector()
     ExcelDB.CharacterCalculationLimitExcel.Start(builder)
     ExcelDB.CharacterCalculationLimitExcel.AddIdField(builder, Id_val)
@@ -5044,7 +5071,7 @@ def pack_ExcelDB_CharacterCalculationLimitExcel(builder: flatbuffers.Builder, da
 def pack_ExcelDB_CharacterCombatSkinExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterCombatSkin") if encrypt else None
     GroupId_off = builder.CreateString(encrypt_string(data.get('GroupId', ''), password))
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     ResourcePath_off = builder.CreateString(encrypt_string(data.get('ResourcePath', ''), password))
     ExcelDB.CharacterCombatSkinExcel.Start(builder)
     ExcelDB.CharacterCombatSkinExcel.AddGroupIdField(builder, GroupId_off)
@@ -5054,18 +5081,18 @@ def pack_ExcelDB_CharacterCombatSkinExcel(builder: flatbuffers.Builder, data: di
 
 def pack_ExcelDB_CharacterDialogBattlePassExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterDialogBattlePass") if encrypt else None
-    CostumeUniqueId_val = convert_int(data.get('CostumeUniqueId', 0), password)
-    OriginalCharacterId_val = convert_int(data.get('OriginalCharacterId', 0), password)
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
-    BattlePassID_val = convert_int(data.get('BattlePassID', 0), password)
+    CostumeUniqueId_val = convert_long(data.get('CostumeUniqueId', 0), password)
+    OriginalCharacterId_val = convert_long(data.get('OriginalCharacterId', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
+    BattlePassID_val = convert_long(data.get('BattlePassID', 0), password)
     ProductionStep_val = convert_int(data.get('ProductionStep', 0), password)
     DialogCategory_val = convert_int(data.get('DialogCategory', 0), password)
     DialogCondition_val = convert_int(data.get('DialogCondition', 0), password)
     DialogConditionDetail_val = convert_int(data.get('DialogConditionDetail', 0), password)
-    DialogConditionDetailValue_val = convert_int(data.get('DialogConditionDetailValue', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    DialogConditionDetailValue_val = convert_long(data.get('DialogConditionDetailValue', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     DialogType_val = convert_int(data.get('DialogType', 0), password)
-    Duration_val = convert_int(data.get('Duration', 0), password)
+    Duration_val = convert_long(data.get('Duration', 0), password)
     AnimationName_off = builder.CreateString(encrypt_string(data.get('AnimationName', ''), password))
     LocalizeKR_off = builder.CreateString(encrypt_string(data.get('LocalizeKR', ''), password))
     LocalizeJP_off = builder.CreateString(encrypt_string(data.get('LocalizeJP', ''), password))
@@ -5078,7 +5105,7 @@ def pack_ExcelDB_CharacterDialogBattlePassExcel(builder: flatbuffers.Builder, da
         VoiceId_vec = builder.EndVector()
     CollectionVisible_val = data.get('CollectionVisible', 0)
     CVCollectionType_val = convert_int(data.get('CVCollectionType', 0), password)
-    UnlockBattlePassId_val = convert_int(data.get('UnlockBattlePassId', 0), password)
+    UnlockBattlePassId_val = convert_long(data.get('UnlockBattlePassId', 0), password)
     LocalizeCVGroup_off = builder.CreateString(encrypt_string(data.get('LocalizeCVGroup', ''), password))
     ExcelDB.CharacterDialogBattlePassExcel.Start(builder)
     ExcelDB.CharacterDialogBattlePassExcel.AddCostumeUniqueIdField(builder, CostumeUniqueId_val)
@@ -5105,11 +5132,11 @@ def pack_ExcelDB_CharacterDialogBattlePassExcel(builder: flatbuffers.Builder, da
 
 def pack_ExcelDB_CharacterDialogEmojiExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterDialogEmoji") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     TargetIndex_val = convert_int(data.get('TargetIndex', 0), password)
     DialogType_off = builder.CreateString(encrypt_string(data.get('DialogType', ''), password))
-    Duration_val = convert_int(data.get('Duration', 0), password)
-    DurationAdd_val = convert_int(data.get('DurationAdd', 0), password)
+    Duration_val = convert_long(data.get('Duration', 0), password)
+    DurationAdd_val = convert_long(data.get('DurationAdd', 0), password)
     HideUI_val = data.get('HideUI', 0)
     LocalizeKR_off = builder.CreateString(encrypt_string(data.get('LocalizeKR', ''), password))
     LocalizeJP_off = builder.CreateString(encrypt_string(data.get('LocalizeJP', ''), password))
@@ -5120,14 +5147,14 @@ def pack_ExcelDB_CharacterDialogEmojiExcel(builder: flatbuffers.Builder, data: d
         for item in reversed(VoiceId_items):
             builder.PrependUint32(convert_uint(item, password))
         VoiceId_vec = builder.EndVector()
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
-    CostumeUniqueId_val = convert_int(data.get('CostumeUniqueId', 0), password)
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
+    CostumeUniqueId_val = convert_long(data.get('CostumeUniqueId', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
     CollectionVisible_val = data.get('CollectionVisible', 0)
     CVCollectionType_val = convert_int(data.get('CVCollectionType', 0), password)
     CVUnlockScenarioType_val = convert_int(data.get('CVUnlockScenarioType', 0), password)
-    ScenarioGroupId_val = convert_int(data.get('ScenarioGroupId', 0), password)
-    UnlockEventSeason_val = convert_int(data.get('UnlockEventSeason', 0), password)
+    ScenarioGroupId_val = convert_long(data.get('ScenarioGroupId', 0), password)
+    UnlockEventSeason_val = convert_long(data.get('UnlockEventSeason', 0), password)
     LocalizeCVGroup_off = builder.CreateString(encrypt_string(data.get('LocalizeCVGroup', ''), password))
     ExcelDB.CharacterDialogEmojiExcel.Start(builder)
     ExcelDB.CharacterDialogEmojiExcel.AddGroupIdField(builder, GroupId_val)
@@ -5152,19 +5179,19 @@ def pack_ExcelDB_CharacterDialogEmojiExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_CharacterDialogEventExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterDialogEvent") if encrypt else None
-    CostumeUniqueId_val = convert_int(data.get('CostumeUniqueId', 0), password)
-    OriginalCharacterId_val = convert_int(data.get('OriginalCharacterId', 0), password)
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
-    EventID_val = convert_int(data.get('EventID', 0), password)
+    CostumeUniqueId_val = convert_long(data.get('CostumeUniqueId', 0), password)
+    OriginalCharacterId_val = convert_long(data.get('OriginalCharacterId', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
+    EventID_val = convert_long(data.get('EventID', 0), password)
     ProductionStep_val = convert_int(data.get('ProductionStep', 0), password)
     DialogCategory_val = convert_int(data.get('DialogCategory', 0), password)
     DialogCondition_val = convert_int(data.get('DialogCondition', 0), password)
     DialogConditionDetail_val = convert_int(data.get('DialogConditionDetail', 0), password)
-    DialogConditionDetailValue_val = convert_int(data.get('DialogConditionDetailValue', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    DialogConditionDetailValue_val = convert_long(data.get('DialogConditionDetailValue', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     DialogType_val = convert_int(data.get('DialogType', 0), password)
     ActionName_off = builder.CreateString(encrypt_string(data.get('ActionName', ''), password))
-    Duration_val = convert_int(data.get('Duration', 0), password)
+    Duration_val = convert_long(data.get('Duration', 0), password)
     AnimationName_off = builder.CreateString(encrypt_string(data.get('AnimationName', ''), password))
     LocalizeKR_off = builder.CreateString(encrypt_string(data.get('LocalizeKR', ''), password))
     LocalizeJP_off = builder.CreateString(encrypt_string(data.get('LocalizeJP', ''), password))
@@ -5178,8 +5205,8 @@ def pack_ExcelDB_CharacterDialogEventExcel(builder: flatbuffers.Builder, data: d
     CollectionVisible_val = data.get('CollectionVisible', 0)
     CVCollectionType_val = convert_int(data.get('CVCollectionType', 0), password)
     CVUnlockScenarioType_val = convert_int(data.get('CVUnlockScenarioType', 0), password)
-    UnlockEventSeason_val = convert_int(data.get('UnlockEventSeason', 0), password)
-    ScenarioGroupId_val = convert_int(data.get('ScenarioGroupId', 0), password)
+    UnlockEventSeason_val = convert_long(data.get('UnlockEventSeason', 0), password)
+    ScenarioGroupId_val = convert_long(data.get('ScenarioGroupId', 0), password)
     LocalizeCVGroup_off = builder.CreateString(encrypt_string(data.get('LocalizeCVGroup', ''), password))
     ScenarioCharacterShapes_val = convert_int(data.get('ScenarioCharacterShapes', 0), password)
     ExcelDB.CharacterDialogEventExcel.Start(builder)
@@ -5211,19 +5238,19 @@ def pack_ExcelDB_CharacterDialogEventExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_CharacterDialogExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterDialog") if encrypt else None
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
-    CostumeUniqueId_val = convert_int(data.get('CostumeUniqueId', 0), password)
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
+    CostumeUniqueId_val = convert_long(data.get('CostumeUniqueId', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
     ProductionStep_val = convert_int(data.get('ProductionStep', 0), password)
     DialogCategory_val = convert_int(data.get('DialogCategory', 0), password)
     DialogCondition_val = convert_int(data.get('DialogCondition', 0), password)
     Anniversary_val = convert_int(data.get('Anniversary', 0), password)
     StartDate_off = builder.CreateString(encrypt_string(data.get('StartDate', ''), password))
     EndDate_off = builder.CreateString(encrypt_string(data.get('EndDate', ''), password))
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     DialogType_val = convert_int(data.get('DialogType', 0), password)
     ActionName_off = builder.CreateString(encrypt_string(data.get('ActionName', ''), password))
-    Duration_val = convert_int(data.get('Duration', 0), password)
+    Duration_val = convert_long(data.get('Duration', 0), password)
     AnimationName_off = builder.CreateString(encrypt_string(data.get('AnimationName', ''), password))
     LocalizeKR_off = builder.CreateString(encrypt_string(data.get('LocalizeKR', ''), password))
     LocalizeJP_off = builder.CreateString(encrypt_string(data.get('LocalizeJP', ''), password))
@@ -5239,7 +5266,7 @@ def pack_ExcelDB_CharacterDialogExcel(builder: flatbuffers.Builder, data: dict, 
     PosY_val = encrypt_float(data.get('PosY', 0), password)
     CollectionVisible_val = data.get('CollectionVisible', 0)
     CVCollectionType_val = convert_int(data.get('CVCollectionType', 0), password)
-    UnlockFavorRank_val = convert_int(data.get('UnlockFavorRank', 0), password)
+    UnlockFavorRank_val = convert_long(data.get('UnlockFavorRank', 0), password)
     UnlockEquipWeapon_val = data.get('UnlockEquipWeapon', 0)
     LocalizeCVGroup_off = builder.CreateString(encrypt_string(data.get('LocalizeCVGroup', ''), password))
     ExcelDB.CharacterDialogExcel.Start(builder)
@@ -5273,8 +5300,8 @@ def pack_ExcelDB_CharacterDialogExcel(builder: flatbuffers.Builder, data: dict, 
 def pack_ExcelDB_CharacterDialogSubtitleExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterDialogSubtitle") if encrypt else None
     LocalizeCVGroup_off = builder.CreateString(encrypt_string(data.get('LocalizeCVGroup', ''), password))
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
-    Duration_val = convert_int(data.get('Duration', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
+    Duration_val = convert_long(data.get('Duration', 0), password)
     Separate_val = data.get('Separate', 0)
     LocalizeKR_off = builder.CreateString(encrypt_string(data.get('LocalizeKR', ''), password))
     LocalizeJP_off = builder.CreateString(encrypt_string(data.get('LocalizeJP', ''), password))
@@ -5289,9 +5316,9 @@ def pack_ExcelDB_CharacterDialogSubtitleExcel(builder: flatbuffers.Builder, data
 
 def pack_ExcelDB_CharacterEngraveExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterEngrave") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     UnlockAllNode_val = data.get('UnlockAllNode', 0)
-    NodeTreeId_val = convert_int(data.get('NodeTreeId', 0), password)
+    NodeTreeId_val = convert_long(data.get('NodeTreeId', 0), password)
     ExcelDB.CharacterEngraveExcel.Start(builder)
     ExcelDB.CharacterEngraveExcel.AddIdField(builder, Id_val)
     ExcelDB.CharacterEngraveExcel.AddUnlockAllNodeField(builder, UnlockAllNode_val)
@@ -5300,9 +5327,9 @@ def pack_ExcelDB_CharacterEngraveExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_CharacterExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Character") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     DevName_off = builder.CreateString(encrypt_string(data.get('DevName', ''), password))
-    CostumeGroupId_val = convert_int(data.get('CostumeGroupId', 0), password)
+    CostumeGroupId_val = convert_long(data.get('CostumeGroupId', 0), password)
     IsPlayable_val = data.get('IsPlayable', 0)
     ProductionStep_val = convert_int(data.get('ProductionStep', 0), password)
     CollectionVisible_val = data.get('CollectionVisible', 0)
@@ -5330,10 +5357,10 @@ def pack_ExcelDB_CharacterExcel(builder: flatbuffers.Builder, data: dict, encryp
     StatLevelUpType_val = convert_int(data.get('StatLevelUpType', 0), password)
     SquadType_val = convert_int(data.get('SquadType', 0), password)
     Jumpable_val = data.get('Jumpable', 0)
-    PersonalityId_val = convert_int(data.get('PersonalityId', 0), password)
-    CharacterAIId_val = convert_int(data.get('CharacterAIId', 0), password)
-    ExternalBTId_val = convert_int(data.get('ExternalBTId', 0), password)
-    MainCombatStyleId_val = convert_int(data.get('MainCombatStyleId', 0), password)
+    PersonalityId_val = convert_long(data.get('PersonalityId', 0), password)
+    CharacterAIId_val = convert_long(data.get('CharacterAIId', 0), password)
+    ExternalBTId_val = convert_long(data.get('ExternalBTId', 0), password)
+    MainCombatStyleId_val = convert_long(data.get('MainCombatStyleId', 0), password)
     CombatStyleIndex_val = convert_int(data.get('CombatStyleIndex', 0), password)
     UseRepStyleOnCharacterGrowth_val = data.get('UseRepStyleOnCharacterGrowth', 0)
     ScenarioCharacter_off = builder.CreateString(encrypt_string(data.get('ScenarioCharacter', ''), password))
@@ -5348,8 +5375,8 @@ def pack_ExcelDB_CharacterExcel(builder: flatbuffers.Builder, data: dict, encryp
         EquipmentSlot_vec = builder.EndVector()
     WeaponLocalizeId_val = convert_uint(data.get('WeaponLocalizeId', 0), password)
     DisplayEnemyInfo_val = data.get('DisplayEnemyInfo', 0)
-    BodyRadius_val = convert_int(data.get('BodyRadius', 0), password)
-    RandomEffectRadius_val = convert_int(data.get('RandomEffectRadius', 0), password)
+    BodyRadius_val = convert_long(data.get('BodyRadius', 0), password)
+    RandomEffectRadius_val = convert_long(data.get('RandomEffectRadius', 0), password)
     TargetGuideScale_val = encrypt_float(data.get('TargetGuideScale', 0), password)
     HPBarHide_val = data.get('HPBarHide', 0)
     HpBarHeight_val = encrypt_float(data.get('HpBarHeight', 0), password)
@@ -5366,7 +5393,7 @@ def pack_ExcelDB_CharacterExcel(builder: flatbuffers.Builder, data: dict, encryp
     CanBattleItemMove_val = data.get('CanBattleItemMove', 0)
     IgnoreObstacle_val = data.get('IgnoreObstacle', 0)
     IsAirUnit_val = data.get('IsAirUnit', 0)
-    AirUnitHeight_val = convert_int(data.get('AirUnitHeight', 0), password)
+    AirUnitHeight_val = convert_long(data.get('AirUnitHeight', 0), password)
     Tags_vec = 0
     if 'Tags' in data:
         Tags_items = data['Tags']
@@ -5374,11 +5401,11 @@ def pack_ExcelDB_CharacterExcel(builder: flatbuffers.Builder, data: dict, encryp
         for item in reversed(Tags_items):
             builder.PrependInt32(convert_int(item, password))
         Tags_vec = builder.EndVector()
-    SecretStoneItemId_val = convert_int(data.get('SecretStoneItemId', 0), password)
+    SecretStoneItemId_val = convert_long(data.get('SecretStoneItemId', 0), password)
     SecretStoneItemAmount_val = convert_int(data.get('SecretStoneItemAmount', 0), password)
-    CharacterPieceItemId_val = convert_int(data.get('CharacterPieceItemId', 0), password)
+    CharacterPieceItemId_val = convert_long(data.get('CharacterPieceItemId', 0), password)
     CharacterPieceItemAmount_val = convert_int(data.get('CharacterPieceItemAmount', 0), password)
-    CombineRecipeId_val = convert_int(data.get('CombineRecipeId', 0), password)
+    CombineRecipeId_val = convert_long(data.get('CombineRecipeId', 0), password)
     ExcelDB.CharacterExcel.Start(builder)
     ExcelDB.CharacterExcel.AddIdField(builder, Id_val)
     ExcelDB.CharacterExcel.AddDevNameField(builder, DevName_off)
@@ -5451,14 +5478,14 @@ def pack_ExcelDB_CharacterExcel(builder: flatbuffers.Builder, data: dict, encryp
 
 def pack_ExcelDB_CharacterGearExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterGear") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
     StatLevelUpType_val = convert_int(data.get('StatLevelUpType', 0), password)
-    Tier_val = convert_int(data.get('Tier', 0), password)
-    NextTierEquipment_val = convert_int(data.get('NextTierEquipment', 0), password)
-    RecipeId_val = convert_int(data.get('RecipeId', 0), password)
-    OpenFavorLevel_val = convert_int(data.get('OpenFavorLevel', 0), password)
-    MaxLevel_val = convert_int(data.get('MaxLevel', 0), password)
+    Tier_val = convert_long(data.get('Tier', 0), password)
+    NextTierEquipment_val = convert_long(data.get('NextTierEquipment', 0), password)
+    RecipeId_val = convert_long(data.get('RecipeId', 0), password)
+    OpenFavorLevel_val = convert_long(data.get('OpenFavorLevel', 0), password)
+    MaxLevel_val = convert_long(data.get('MaxLevel', 0), password)
     LearnSkillSlot_off = builder.CreateString(encrypt_string(data.get('LearnSkillSlot', ''), password))
     StatType_vec = 0
     if 'StatType' in data:
@@ -5472,14 +5499,14 @@ def pack_ExcelDB_CharacterGearExcel(builder: flatbuffers.Builder, data: dict, en
         MinStatValue_items = data['MinStatValue']
         ExcelDB.CharacterGearExcel.StartMinStatValueFieldVector(builder, len(MinStatValue_items))
         for item in reversed(MinStatValue_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         MinStatValue_vec = builder.EndVector()
     MaxStatValue_vec = 0
     if 'MaxStatValue' in data:
         MaxStatValue_items = data['MaxStatValue']
         ExcelDB.CharacterGearExcel.StartMaxStatValueFieldVector(builder, len(MaxStatValue_items))
         for item in reversed(MaxStatValue_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         MaxStatValue_vec = builder.EndVector()
     Icon_off = builder.CreateString(encrypt_string(data.get('Icon', ''), password))
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
@@ -5516,14 +5543,14 @@ def pack_ExcelDB_CharacterGearLevelExcel(builder: flatbuffers.Builder, data: dic
         TierLevelExp_items = data['TierLevelExp']
         ExcelDB.CharacterGearLevelExcel.StartTierLevelExpFieldVector(builder, len(TierLevelExp_items))
         for item in reversed(TierLevelExp_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         TierLevelExp_vec = builder.EndVector()
     TotalExp_vec = 0
     if 'TotalExp' in data:
         TotalExp_items = data['TotalExp']
         ExcelDB.CharacterGearLevelExcel.StartTotalExpFieldVector(builder, len(TotalExp_items))
         for item in reversed(TotalExp_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         TotalExp_vec = builder.EndVector()
     ExcelDB.CharacterGearLevelExcel.Start(builder)
     ExcelDB.CharacterGearLevelExcel.AddLevelField(builder, Level_val)
@@ -5533,7 +5560,7 @@ def pack_ExcelDB_CharacterGearLevelExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_CharacterIllustCoordinateExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterIllustCoordinate") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     CharacterBodyCenterX_val = encrypt_float(data.get('CharacterBodyCenterX', 0), password)
     CharacterBodyCenterY_val = encrypt_float(data.get('CharacterBodyCenterY', 0), password)
     DefaultScale_val = encrypt_float(data.get('DefaultScale', 0), password)
@@ -5551,8 +5578,8 @@ def pack_ExcelDB_CharacterIllustCoordinateExcel(builder: flatbuffers.Builder, da
 def pack_ExcelDB_CharacterLevelExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterLevel") if encrypt else None
     Level_val = convert_int(data.get('Level', 0), password)
-    Exp_val = convert_int(data.get('Exp', 0), password)
-    TotalExp_val = convert_int(data.get('TotalExp', 0), password)
+    Exp_val = convert_long(data.get('Exp', 0), password)
+    TotalExp_val = convert_long(data.get('TotalExp', 0), password)
     ExcelDB.CharacterLevelExcel.Start(builder)
     ExcelDB.CharacterLevelExcel.AddLevelField(builder, Level_val)
     ExcelDB.CharacterLevelExcel.AddExpField(builder, Exp_val)
@@ -5561,11 +5588,11 @@ def pack_ExcelDB_CharacterLevelExcel(builder: flatbuffers.Builder, data: dict, e
 
 def pack_ExcelDB_CharacterLevelStatFactorExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterLevelStatFactor") if encrypt else None
-    Level_val = convert_int(data.get('Level', 0), password)
-    CriticalFactor_val = convert_int(data.get('CriticalFactor', 0), password)
-    StabilityFactor_val = convert_int(data.get('StabilityFactor', 0), password)
-    DefenceFactor_val = convert_int(data.get('DefenceFactor', 0), password)
-    AccuracyFactor_val = convert_int(data.get('AccuracyFactor', 0), password)
+    Level_val = convert_long(data.get('Level', 0), password)
+    CriticalFactor_val = convert_long(data.get('CriticalFactor', 0), password)
+    StabilityFactor_val = convert_long(data.get('StabilityFactor', 0), password)
+    DefenceFactor_val = convert_long(data.get('DefenceFactor', 0), password)
+    AccuracyFactor_val = convert_long(data.get('AccuracyFactor', 0), password)
     ExcelDB.CharacterLevelStatFactorExcel.Start(builder)
     ExcelDB.CharacterLevelStatFactorExcel.AddLevelField(builder, Level_val)
     ExcelDB.CharacterLevelStatFactorExcel.AddCriticalFactorField(builder, CriticalFactor_val)
@@ -5607,8 +5634,8 @@ def pack_ExcelDB_CharacterLeveladjustmentExcel(builder: flatbuffers.Builder, dat
 
 def pack_ExcelDB_CharacterPotentialExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterPotential") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    PotentialStatGroupId_val = convert_int(data.get('PotentialStatGroupId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    PotentialStatGroupId_val = convert_long(data.get('PotentialStatGroupId', 0), password)
     PotentialStatBonusRateType_val = convert_int(data.get('PotentialStatBonusRateType', 0), password)
     IsUnnecessaryStat_val = data.get('IsUnnecessaryStat', 0)
     ExcelDB.CharacterPotentialExcel.Start(builder)
@@ -5620,7 +5647,7 @@ def pack_ExcelDB_CharacterPotentialExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_CharacterPotentialRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterPotentialReward") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     RequirePotentialStatType_vec = 0
     if 'RequirePotentialStatType' in data:
         RequirePotentialStatType_items = data['RequirePotentialStatType']
@@ -5633,10 +5660,10 @@ def pack_ExcelDB_CharacterPotentialRewardExcel(builder: flatbuffers.Builder, dat
         RequirePotentialStatLevel_items = data['RequirePotentialStatLevel']
         ExcelDB.CharacterPotentialRewardExcel.StartRequirePotentialStatLevelFieldVector(builder, len(RequirePotentialStatLevel_items))
         for item in reversed(RequirePotentialStatLevel_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RequirePotentialStatLevel_vec = builder.EndVector()
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardId_val = convert_int(data.get('RewardId', 0), password)
+    RewardId_val = convert_long(data.get('RewardId', 0), password)
     RewardAmount_val = convert_int(data.get('RewardAmount', 0), password)
     ExcelDB.CharacterPotentialRewardExcel.Start(builder)
     ExcelDB.CharacterPotentialRewardExcel.AddIdField(builder, Id_val)
@@ -5649,10 +5676,10 @@ def pack_ExcelDB_CharacterPotentialRewardExcel(builder: flatbuffers.Builder, dat
 
 def pack_ExcelDB_CharacterPotentialStatExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterPotentialStat") if encrypt else None
-    PotentialStatGroupId_val = convert_int(data.get('PotentialStatGroupId', 0), password)
+    PotentialStatGroupId_val = convert_long(data.get('PotentialStatGroupId', 0), password)
     PotentialLevel_val = convert_int(data.get('PotentialLevel', 0), password)
-    RecipeId_val = convert_int(data.get('RecipeId', 0), password)
-    StatBonusRate_val = convert_int(data.get('StatBonusRate', 0), password)
+    RecipeId_val = convert_long(data.get('RecipeId', 0), password)
+    StatBonusRate_val = convert_long(data.get('StatBonusRate', 0), password)
     ExcelDB.CharacterPotentialStatExcel.Start(builder)
     ExcelDB.CharacterPotentialStatExcel.AddPotentialStatGroupIdField(builder, PotentialStatGroupId_val)
     ExcelDB.CharacterPotentialStatExcel.AddPotentialLevelField(builder, PotentialLevel_val)
@@ -5662,7 +5689,7 @@ def pack_ExcelDB_CharacterPotentialStatExcel(builder: flatbuffers.Builder, data:
 
 def pack_ExcelDB_CharacterSettingExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterSetting") if encrypt else None
-    CharacterSettingId_val = convert_int(data.get('CharacterSettingId', 0), password)
+    CharacterSettingId_val = convert_long(data.get('CharacterSettingId', 0), password)
     Level_val = convert_int(data.get('Level', 0), password)
     FavorRank_val = convert_int(data.get('FavorRank', 0), password)
     StarGrade_val = convert_int(data.get('StarGrade', 0), password)
@@ -5719,14 +5746,14 @@ def pack_ExcelDB_CharacterSettingExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_CharacterSkillListExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterSkillList") if encrypt else None
-    CharacterSkillListGroupId_val = convert_int(data.get('CharacterSkillListGroupId', 0), password)
+    CharacterSkillListGroupId_val = convert_long(data.get('CharacterSkillListGroupId', 0), password)
     MinimumGradeCharacterWeapon_val = convert_int(data.get('MinimumGradeCharacterWeapon', 0), password)
     MinimumTierCharacterGear_val = convert_int(data.get('MinimumTierCharacterGear', 0), password)
     FormIndex_val = convert_int(data.get('FormIndex', 0), password)
     IsRootMotion_val = data.get('IsRootMotion', 0)
     IsMoveLeftRight_val = data.get('IsMoveLeftRight', 0)
     UseRandomExSkillTimeline_val = data.get('UseRandomExSkillTimeline', 0)
-    TSAInteractionId_val = convert_int(data.get('TSAInteractionId', 0), password)
+    TSAInteractionId_val = convert_long(data.get('TSAInteractionId', 0), password)
     NormalSkillGroupId_vec = 0
     if 'NormalSkillGroupId' in data:
         NormalSkillGroupId_items = data['NormalSkillGroupId']
@@ -5839,103 +5866,103 @@ def pack_ExcelDB_CharacterSkillListExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_CharacterStatExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterStat") if encrypt else None
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
-    StabilityRate_val = convert_int(data.get('StabilityRate', 0), password)
-    StabilityPoint_val = convert_int(data.get('StabilityPoint', 0), password)
-    AttackPower1_val = convert_int(data.get('AttackPower1', 0), password)
-    AttackPower100_val = convert_int(data.get('AttackPower100', 0), password)
-    MaxHP1_val = convert_int(data.get('MaxHP1', 0), password)
-    MaxHP100_val = convert_int(data.get('MaxHP100', 0), password)
-    DefensePower1_val = convert_int(data.get('DefensePower1', 0), password)
-    DefensePower100_val = convert_int(data.get('DefensePower100', 0), password)
-    HealPower1_val = convert_int(data.get('HealPower1', 0), password)
-    HealPower100_val = convert_int(data.get('HealPower100', 0), password)
-    DodgePoint_val = convert_int(data.get('DodgePoint', 0), password)
-    AccuracyPoint_val = convert_int(data.get('AccuracyPoint', 0), password)
-    CriticalPoint_val = convert_int(data.get('CriticalPoint', 0), password)
-    CriticalResistPoint_val = convert_int(data.get('CriticalResistPoint', 0), password)
-    CriticalDamageRate_val = convert_int(data.get('CriticalDamageRate', 0), password)
-    CriticalDamageResistRate_val = convert_int(data.get('CriticalDamageResistRate', 0), password)
-    BlockRate_val = convert_int(data.get('BlockRate', 0), password)
-    HealEffectivenessRate_val = convert_int(data.get('HealEffectivenessRate', 0), password)
-    OppressionPower_val = convert_int(data.get('OppressionPower', 0), password)
-    OppressionResist_val = convert_int(data.get('OppressionResist', 0), password)
-    DefensePenetration1_val = convert_int(data.get('DefensePenetration1', 0), password)
-    DefensePenetration100_val = convert_int(data.get('DefensePenetration100', 0), password)
-    DefensePenetrationResist1_val = convert_int(data.get('DefensePenetrationResist1', 0), password)
-    DefensePenetrationResist100_val = convert_int(data.get('DefensePenetrationResist100', 0), password)
-    EnhanceExplosionRate_val = convert_int(data.get('EnhanceExplosionRate', 0), password)
-    EnhancePierceRate_val = convert_int(data.get('EnhancePierceRate', 0), password)
-    EnhanceMysticRate_val = convert_int(data.get('EnhanceMysticRate', 0), password)
-    EnhanceSonicRate_val = convert_int(data.get('EnhanceSonicRate', 0), password)
-    EnhanceChemicalRate_val = convert_int(data.get('EnhanceChemicalRate', 0), password)
-    EnhanceSiegeRate_val = convert_int(data.get('EnhanceSiegeRate', 0), password)
-    EnhanceNormalRate_val = convert_int(data.get('EnhanceNormalRate', 0), password)
-    EnhanceLightArmorRate_val = convert_int(data.get('EnhanceLightArmorRate', 0), password)
-    EnhanceHeavyArmorRate_val = convert_int(data.get('EnhanceHeavyArmorRate', 0), password)
-    EnhanceUnarmedRate_val = convert_int(data.get('EnhanceUnarmedRate', 0), password)
-    EnhanceElasticArmorRate_val = convert_int(data.get('EnhanceElasticArmorRate', 0), password)
-    EnhanceCompositeArmorRate_val = convert_int(data.get('EnhanceCompositeArmorRate', 0), password)
-    EnhanceStructureRate_val = convert_int(data.get('EnhanceStructureRate', 0), password)
-    EnhanceNormalArmorRate_val = convert_int(data.get('EnhanceNormalArmorRate', 0), password)
-    ExtendBuffDuration_val = convert_int(data.get('ExtendBuffDuration', 0), password)
-    ExtendDebuffDuration_val = convert_int(data.get('ExtendDebuffDuration', 0), password)
-    ExtendCrowdControlDuration_val = convert_int(data.get('ExtendCrowdControlDuration', 0), password)
-    AmmoCount_val = convert_int(data.get('AmmoCount', 0), password)
-    AmmoCost_val = convert_int(data.get('AmmoCost', 0), password)
-    IgnoreDelayCount_val = convert_int(data.get('IgnoreDelayCount', 0), password)
-    NormalAttackSpeed_val = convert_int(data.get('NormalAttackSpeed', 0), password)
-    Range_val = convert_int(data.get('Range', 0), password)
-    InitialRangeRate_val = convert_int(data.get('InitialRangeRate', 0), password)
-    MoveSpeed_val = convert_int(data.get('MoveSpeed', 0), password)
-    SightPoint_val = convert_int(data.get('SightPoint', 0), password)
-    ActiveGauge_val = convert_int(data.get('ActiveGauge', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
+    StabilityRate_val = convert_long(data.get('StabilityRate', 0), password)
+    StabilityPoint_val = convert_long(data.get('StabilityPoint', 0), password)
+    AttackPower1_val = convert_long(data.get('AttackPower1', 0), password)
+    AttackPower100_val = convert_long(data.get('AttackPower100', 0), password)
+    MaxHP1_val = convert_long(data.get('MaxHP1', 0), password)
+    MaxHP100_val = convert_long(data.get('MaxHP100', 0), password)
+    DefensePower1_val = convert_long(data.get('DefensePower1', 0), password)
+    DefensePower100_val = convert_long(data.get('DefensePower100', 0), password)
+    HealPower1_val = convert_long(data.get('HealPower1', 0), password)
+    HealPower100_val = convert_long(data.get('HealPower100', 0), password)
+    DodgePoint_val = convert_long(data.get('DodgePoint', 0), password)
+    AccuracyPoint_val = convert_long(data.get('AccuracyPoint', 0), password)
+    CriticalPoint_val = convert_long(data.get('CriticalPoint', 0), password)
+    CriticalResistPoint_val = convert_long(data.get('CriticalResistPoint', 0), password)
+    CriticalDamageRate_val = convert_long(data.get('CriticalDamageRate', 0), password)
+    CriticalDamageResistRate_val = convert_long(data.get('CriticalDamageResistRate', 0), password)
+    BlockRate_val = convert_long(data.get('BlockRate', 0), password)
+    HealEffectivenessRate_val = convert_long(data.get('HealEffectivenessRate', 0), password)
+    OppressionPower_val = convert_long(data.get('OppressionPower', 0), password)
+    OppressionResist_val = convert_long(data.get('OppressionResist', 0), password)
+    DefensePenetration1_val = convert_long(data.get('DefensePenetration1', 0), password)
+    DefensePenetration100_val = convert_long(data.get('DefensePenetration100', 0), password)
+    DefensePenetrationResist1_val = convert_long(data.get('DefensePenetrationResist1', 0), password)
+    DefensePenetrationResist100_val = convert_long(data.get('DefensePenetrationResist100', 0), password)
+    EnhanceExplosionRate_val = convert_long(data.get('EnhanceExplosionRate', 0), password)
+    EnhancePierceRate_val = convert_long(data.get('EnhancePierceRate', 0), password)
+    EnhanceMysticRate_val = convert_long(data.get('EnhanceMysticRate', 0), password)
+    EnhanceSonicRate_val = convert_long(data.get('EnhanceSonicRate', 0), password)
+    EnhanceChemicalRate_val = convert_long(data.get('EnhanceChemicalRate', 0), password)
+    EnhanceSiegeRate_val = convert_long(data.get('EnhanceSiegeRate', 0), password)
+    EnhanceNormalRate_val = convert_long(data.get('EnhanceNormalRate', 0), password)
+    EnhanceLightArmorRate_val = convert_long(data.get('EnhanceLightArmorRate', 0), password)
+    EnhanceHeavyArmorRate_val = convert_long(data.get('EnhanceHeavyArmorRate', 0), password)
+    EnhanceUnarmedRate_val = convert_long(data.get('EnhanceUnarmedRate', 0), password)
+    EnhanceElasticArmorRate_val = convert_long(data.get('EnhanceElasticArmorRate', 0), password)
+    EnhanceCompositeArmorRate_val = convert_long(data.get('EnhanceCompositeArmorRate', 0), password)
+    EnhanceStructureRate_val = convert_long(data.get('EnhanceStructureRate', 0), password)
+    EnhanceNormalArmorRate_val = convert_long(data.get('EnhanceNormalArmorRate', 0), password)
+    ExtendBuffDuration_val = convert_long(data.get('ExtendBuffDuration', 0), password)
+    ExtendDebuffDuration_val = convert_long(data.get('ExtendDebuffDuration', 0), password)
+    ExtendCrowdControlDuration_val = convert_long(data.get('ExtendCrowdControlDuration', 0), password)
+    AmmoCount_val = convert_long(data.get('AmmoCount', 0), password)
+    AmmoCost_val = convert_long(data.get('AmmoCost', 0), password)
+    IgnoreDelayCount_val = convert_long(data.get('IgnoreDelayCount', 0), password)
+    NormalAttackSpeed_val = convert_long(data.get('NormalAttackSpeed', 0), password)
+    Range_val = convert_long(data.get('Range', 0), password)
+    InitialRangeRate_val = convert_long(data.get('InitialRangeRate', 0), password)
+    MoveSpeed_val = convert_long(data.get('MoveSpeed', 0), password)
+    SightPoint_val = convert_long(data.get('SightPoint', 0), password)
+    ActiveGauge_val = convert_long(data.get('ActiveGauge', 0), password)
     GroggyGauge_val = convert_int(data.get('GroggyGauge', 0), password)
     GroggyTime_val = convert_int(data.get('GroggyTime', 0), password)
-    StrategyMobility_val = convert_int(data.get('StrategyMobility', 0), password)
-    ActionCount_val = convert_int(data.get('ActionCount', 0), password)
-    StrategySightRange_val = convert_int(data.get('StrategySightRange', 0), password)
-    DamageRatio_val = convert_int(data.get('DamageRatio', 0), password)
-    DamagedRatio_val = convert_int(data.get('DamagedRatio', 0), password)
-    DamageRatio2Increase_val = convert_int(data.get('DamageRatio2Increase', 0), password)
-    DamageRatio2Decrease_val = convert_int(data.get('DamageRatio2Decrease', 0), password)
-    DamagedRatio2Increase_val = convert_int(data.get('DamagedRatio2Increase', 0), password)
-    DamagedRatio2Decrease_val = convert_int(data.get('DamagedRatio2Decrease', 0), password)
-    ExDamagedRatioIncrease_val = convert_int(data.get('ExDamagedRatioIncrease', 0), password)
-    ExDamagedRatioDecrease_val = convert_int(data.get('ExDamagedRatioDecrease', 0), password)
-    EnhanceExDamageRate_val = convert_int(data.get('EnhanceExDamageRate', 0), password)
-    ReduceExDamagedRate_val = convert_int(data.get('ReduceExDamagedRate', 0), password)
-    EnhanceBasicsDamageRate_val = convert_int(data.get('EnhanceBasicsDamageRate', 0), password)
-    ReduceBasicsDamagedRate_val = convert_int(data.get('ReduceBasicsDamagedRate', 0), password)
-    EnhanceWeakDamageRate_val = convert_int(data.get('EnhanceWeakDamageRate', 0), password)
-    ReduceWeakDamagedRate_val = convert_int(data.get('ReduceWeakDamagedRate', 0), password)
-    EnhanceResistDamageRate_val = convert_int(data.get('EnhanceResistDamageRate', 0), password)
-    ReduceResistDamagedRate_val = convert_int(data.get('ReduceResistDamagedRate', 0), password)
-    WeakDamagedRatio_val = convert_int(data.get('WeakDamagedRatio', 0), password)
-    EffectiveDamagedRatio_val = convert_int(data.get('EffectiveDamagedRatio', 0), password)
-    NormalDamagedRatio_val = convert_int(data.get('NormalDamagedRatio', 0), password)
-    ResistDamagedRatio_val = convert_int(data.get('ResistDamagedRatio', 0), password)
-    AddDamageRatioSynergyBulletType_val = convert_int(data.get('AddDamageRatioSynergyBulletType', 0), password)
-    AddSummonedObstacleDamagedRatio_val = convert_int(data.get('AddSummonedObstacleDamagedRatio', 0), password)
-    DamagedRatioObstacle_val = convert_int(data.get('DamagedRatioObstacle', 0), password)
-    HealRate_val = convert_int(data.get('HealRate', 0), password)
-    HealLightArmorRate_val = convert_int(data.get('HealLightArmorRate', 0), password)
-    HealHeavyArmorRate_val = convert_int(data.get('HealHeavyArmorRate', 0), password)
-    HealUnarmedRate_val = convert_int(data.get('HealUnarmedRate', 0), password)
-    HealElasticArmorRate_val = convert_int(data.get('HealElasticArmorRate', 0), password)
-    HealNormalArmorRate_val = convert_int(data.get('HealNormalArmorRate', 0), password)
-    HealedExplosionRate_val = convert_int(data.get('HealedExplosionRate', 0), password)
-    HealedPierceRate_val = convert_int(data.get('HealedPierceRate', 0), password)
-    HealedMysticRate_val = convert_int(data.get('HealedMysticRate', 0), password)
-    HealedSonicRate_val = convert_int(data.get('HealedSonicRate', 0), password)
-    HealedNormalRate_val = convert_int(data.get('HealedNormalRate', 0), password)
-    AddStreetTerrainFactor_val = convert_int(data.get('AddStreetTerrainFactor', 0), password)
-    AddOutdoorTerrainFactor_val = convert_int(data.get('AddOutdoorTerrainFactor', 0), password)
-    AddIndoorTerrainFactor_val = convert_int(data.get('AddIndoorTerrainFactor', 0), password)
+    StrategyMobility_val = convert_long(data.get('StrategyMobility', 0), password)
+    ActionCount_val = convert_long(data.get('ActionCount', 0), password)
+    StrategySightRange_val = convert_long(data.get('StrategySightRange', 0), password)
+    DamageRatio_val = convert_long(data.get('DamageRatio', 0), password)
+    DamagedRatio_val = convert_long(data.get('DamagedRatio', 0), password)
+    DamageRatio2Increase_val = convert_long(data.get('DamageRatio2Increase', 0), password)
+    DamageRatio2Decrease_val = convert_long(data.get('DamageRatio2Decrease', 0), password)
+    DamagedRatio2Increase_val = convert_long(data.get('DamagedRatio2Increase', 0), password)
+    DamagedRatio2Decrease_val = convert_long(data.get('DamagedRatio2Decrease', 0), password)
+    ExDamagedRatioIncrease_val = convert_long(data.get('ExDamagedRatioIncrease', 0), password)
+    ExDamagedRatioDecrease_val = convert_long(data.get('ExDamagedRatioDecrease', 0), password)
+    EnhanceExDamageRate_val = convert_long(data.get('EnhanceExDamageRate', 0), password)
+    ReduceExDamagedRate_val = convert_long(data.get('ReduceExDamagedRate', 0), password)
+    EnhanceBasicsDamageRate_val = convert_long(data.get('EnhanceBasicsDamageRate', 0), password)
+    ReduceBasicsDamagedRate_val = convert_long(data.get('ReduceBasicsDamagedRate', 0), password)
+    EnhanceWeakDamageRate_val = convert_long(data.get('EnhanceWeakDamageRate', 0), password)
+    ReduceWeakDamagedRate_val = convert_long(data.get('ReduceWeakDamagedRate', 0), password)
+    EnhanceResistDamageRate_val = convert_long(data.get('EnhanceResistDamageRate', 0), password)
+    ReduceResistDamagedRate_val = convert_long(data.get('ReduceResistDamagedRate', 0), password)
+    WeakDamagedRatio_val = convert_long(data.get('WeakDamagedRatio', 0), password)
+    EffectiveDamagedRatio_val = convert_long(data.get('EffectiveDamagedRatio', 0), password)
+    NormalDamagedRatio_val = convert_long(data.get('NormalDamagedRatio', 0), password)
+    ResistDamagedRatio_val = convert_long(data.get('ResistDamagedRatio', 0), password)
+    AddDamageRatioSynergyBulletType_val = convert_long(data.get('AddDamageRatioSynergyBulletType', 0), password)
+    AddSummonedObstacleDamagedRatio_val = convert_long(data.get('AddSummonedObstacleDamagedRatio', 0), password)
+    DamagedRatioObstacle_val = convert_long(data.get('DamagedRatioObstacle', 0), password)
+    HealRate_val = convert_long(data.get('HealRate', 0), password)
+    HealLightArmorRate_val = convert_long(data.get('HealLightArmorRate', 0), password)
+    HealHeavyArmorRate_val = convert_long(data.get('HealHeavyArmorRate', 0), password)
+    HealUnarmedRate_val = convert_long(data.get('HealUnarmedRate', 0), password)
+    HealElasticArmorRate_val = convert_long(data.get('HealElasticArmorRate', 0), password)
+    HealNormalArmorRate_val = convert_long(data.get('HealNormalArmorRate', 0), password)
+    HealedExplosionRate_val = convert_long(data.get('HealedExplosionRate', 0), password)
+    HealedPierceRate_val = convert_long(data.get('HealedPierceRate', 0), password)
+    HealedMysticRate_val = convert_long(data.get('HealedMysticRate', 0), password)
+    HealedSonicRate_val = convert_long(data.get('HealedSonicRate', 0), password)
+    HealedNormalRate_val = convert_long(data.get('HealedNormalRate', 0), password)
+    AddStreetTerrainFactor_val = convert_long(data.get('AddStreetTerrainFactor', 0), password)
+    AddOutdoorTerrainFactor_val = convert_long(data.get('AddOutdoorTerrainFactor', 0), password)
+    AddIndoorTerrainFactor_val = convert_long(data.get('AddIndoorTerrainFactor', 0), password)
     StreetBattleAdaptation_val = convert_int(data.get('StreetBattleAdaptation', 0), password)
     OutdoorBattleAdaptation_val = convert_int(data.get('OutdoorBattleAdaptation', 0), password)
     IndoorBattleAdaptation_val = convert_int(data.get('IndoorBattleAdaptation', 0), password)
-    RegenCost_val = convert_int(data.get('RegenCost', 0), password)
+    RegenCost_val = convert_long(data.get('RegenCost', 0), password)
     ExcelDB.CharacterStatExcel.Start(builder)
     ExcelDB.CharacterStatExcel.AddCharacterIdField(builder, CharacterId_val)
     ExcelDB.CharacterStatExcel.AddStabilityRateField(builder, StabilityRate_val)
@@ -6038,13 +6065,13 @@ def pack_ExcelDB_CharacterStatExcel(builder: flatbuffers.Builder, data: dict, en
 
 def pack_ExcelDB_CharacterStatLimitExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterStatLimit") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     TacticEntityType_val = convert_int(data.get('TacticEntityType', 0), password)
     StatType_val = convert_int(data.get('StatType', 0), password)
-    StatMinValue_val = convert_int(data.get('StatMinValue', 0), password)
-    StatMaxValue_val = convert_int(data.get('StatMaxValue', 0), password)
-    StatRatioMinValue_val = convert_int(data.get('StatRatioMinValue', 0), password)
-    StatRatioMaxValue_val = convert_int(data.get('StatRatioMaxValue', 0), password)
+    StatMinValue_val = convert_long(data.get('StatMinValue', 0), password)
+    StatMaxValue_val = convert_long(data.get('StatMaxValue', 0), password)
+    StatRatioMinValue_val = convert_long(data.get('StatRatioMinValue', 0), password)
+    StatRatioMaxValue_val = convert_long(data.get('StatRatioMaxValue', 0), password)
     ExcelDB.CharacterStatLimitExcel.Start(builder)
     ExcelDB.CharacterStatLimitExcel.AddIdField(builder, Id_val)
     ExcelDB.CharacterStatLimitExcel.AddTacticEntityTypeField(builder, TacticEntityType_val)
@@ -6057,7 +6084,7 @@ def pack_ExcelDB_CharacterStatLimitExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_CharacterStatsDetailExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterStatsDetail") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     DetailShowStats_vec = 0
     if 'DetailShowStats' in data:
         DetailShowStats_items = data['DetailShowStats']
@@ -6093,7 +6120,7 @@ def pack_ExcelDB_CharacterStatsTransExcel(builder: flatbuffers.Builder, data: di
 
 def pack_ExcelDB_CharacterTranscendenceExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterTranscendence") if encrypt else None
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
     MaxFavorLevel_vec = 0
     if 'MaxFavorLevel' in data:
         MaxFavorLevel_items = data['MaxFavorLevel']
@@ -6106,28 +6133,28 @@ def pack_ExcelDB_CharacterTranscendenceExcel(builder: flatbuffers.Builder, data:
         StatBonusRateAttack_items = data['StatBonusRateAttack']
         ExcelDB.CharacterTranscendenceExcel.StartStatBonusRateAttackFieldVector(builder, len(StatBonusRateAttack_items))
         for item in reversed(StatBonusRateAttack_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         StatBonusRateAttack_vec = builder.EndVector()
     StatBonusRateHP_vec = 0
     if 'StatBonusRateHP' in data:
         StatBonusRateHP_items = data['StatBonusRateHP']
         ExcelDB.CharacterTranscendenceExcel.StartStatBonusRateHPFieldVector(builder, len(StatBonusRateHP_items))
         for item in reversed(StatBonusRateHP_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         StatBonusRateHP_vec = builder.EndVector()
     StatBonusRateHeal_vec = 0
     if 'StatBonusRateHeal' in data:
         StatBonusRateHeal_items = data['StatBonusRateHeal']
         ExcelDB.CharacterTranscendenceExcel.StartStatBonusRateHealFieldVector(builder, len(StatBonusRateHeal_items))
         for item in reversed(StatBonusRateHeal_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         StatBonusRateHeal_vec = builder.EndVector()
     RecipeId_vec = 0
     if 'RecipeId' in data:
         RecipeId_items = data['RecipeId']
         ExcelDB.CharacterTranscendenceExcel.StartRecipeIdFieldVector(builder, len(RecipeId_items))
         for item in reversed(RecipeId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RecipeId_vec = builder.EndVector()
     SkillSlotA_vec = 0
     if 'SkillSlotA' in data:
@@ -6175,34 +6202,34 @@ def pack_ExcelDB_CharacterTranscendenceExcel(builder: flatbuffers.Builder, data:
 
 def pack_ExcelDB_CharacterVictoryInteractionExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterVictoryInteraction") if encrypt else None
-    InteractionId_val = convert_int(data.get('InteractionId', 0), password)
+    InteractionId_val = convert_long(data.get('InteractionId', 0), password)
     OverrideIfEchelonExtension_val = data.get('OverrideIfEchelonExtension', 0)
-    CostumeId01_val = convert_int(data.get('CostumeId01', 0), password)
+    CostumeId01_val = convert_long(data.get('CostumeId01', 0), password)
     PositionIndex01_val = convert_int(data.get('PositionIndex01', 0), password)
     VictoryStartAnimationPath01_off = builder.CreateString(encrypt_string(data.get('VictoryStartAnimationPath01', ''), password))
     VictoryEndAnimationPath01_off = builder.CreateString(encrypt_string(data.get('VictoryEndAnimationPath01', ''), password))
     VoiceEvent01_val = convert_int(data.get('VoiceEvent01', 0), password)
-    CostumeId02_val = convert_int(data.get('CostumeId02', 0), password)
+    CostumeId02_val = convert_long(data.get('CostumeId02', 0), password)
     PositionIndex02_val = convert_int(data.get('PositionIndex02', 0), password)
     VictoryStartAnimationPath02_off = builder.CreateString(encrypt_string(data.get('VictoryStartAnimationPath02', ''), password))
     VictoryEndAnimationPath02_off = builder.CreateString(encrypt_string(data.get('VictoryEndAnimationPath02', ''), password))
     VoiceEvent02_val = convert_int(data.get('VoiceEvent02', 0), password)
-    CostumeId03_val = convert_int(data.get('CostumeId03', 0), password)
+    CostumeId03_val = convert_long(data.get('CostumeId03', 0), password)
     PositionIndex03_val = convert_int(data.get('PositionIndex03', 0), password)
     VictoryStartAnimationPath03_off = builder.CreateString(encrypt_string(data.get('VictoryStartAnimationPath03', ''), password))
     VictoryEndAnimationPath03_off = builder.CreateString(encrypt_string(data.get('VictoryEndAnimationPath03', ''), password))
     VoiceEvent03_val = convert_int(data.get('VoiceEvent03', 0), password)
-    CostumeId04_val = convert_int(data.get('CostumeId04', 0), password)
+    CostumeId04_val = convert_long(data.get('CostumeId04', 0), password)
     PositionIndex04_val = convert_int(data.get('PositionIndex04', 0), password)
     VictoryStartAnimationPath04_off = builder.CreateString(encrypt_string(data.get('VictoryStartAnimationPath04', ''), password))
     VictoryEndAnimationPath04_off = builder.CreateString(encrypt_string(data.get('VictoryEndAnimationPath04', ''), password))
     VoiceEvent04_val = convert_int(data.get('VoiceEvent04', 0), password)
-    CostumeId05_val = convert_int(data.get('CostumeId05', 0), password)
+    CostumeId05_val = convert_long(data.get('CostumeId05', 0), password)
     PositionIndex05_val = convert_int(data.get('PositionIndex05', 0), password)
     VictoryStartAnimationPath05_off = builder.CreateString(encrypt_string(data.get('VictoryStartAnimationPath05', ''), password))
     VictoryEndAnimationPath05_off = builder.CreateString(encrypt_string(data.get('VictoryEndAnimationPath05', ''), password))
     VoiceEvent05_val = convert_int(data.get('VoiceEvent05', 0), password)
-    CostumeId06_val = convert_int(data.get('CostumeId06', 0), password)
+    CostumeId06_val = convert_long(data.get('CostumeId06', 0), password)
     PositionIndex06_val = convert_int(data.get('PositionIndex06', 0), password)
     VictoryStartAnimationPath06_off = builder.CreateString(encrypt_string(data.get('VictoryStartAnimationPath06', ''), password))
     VictoryEndAnimationPath06_off = builder.CreateString(encrypt_string(data.get('VictoryEndAnimationPath06', ''), password))
@@ -6244,15 +6271,15 @@ def pack_ExcelDB_CharacterVictoryInteractionExcel(builder: flatbuffers.Builder, 
 
 def pack_ExcelDB_CharacterVoiceExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterVoice") if encrypt else None
-    CharacterVoiceUniqueId_val = convert_int(data.get('CharacterVoiceUniqueId', 0), password)
-    CharacterVoiceGroupId_val = convert_int(data.get('CharacterVoiceGroupId', 0), password)
+    CharacterVoiceUniqueId_val = convert_long(data.get('CharacterVoiceUniqueId', 0), password)
+    CharacterVoiceGroupId_val = convert_long(data.get('CharacterVoiceGroupId', 0), password)
     VoiceHash_val = convert_uint(data.get('VoiceHash', 0), password)
     OnlyOne_val = data.get('OnlyOne', 0)
     Priority_val = convert_int(data.get('Priority', 0), password)
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
     CollectionVisible_val = data.get('CollectionVisible', 0)
     CVCollectionType_val = convert_int(data.get('CVCollectionType', 0), password)
-    UnlockFavorRank_val = convert_int(data.get('UnlockFavorRank', 0), password)
+    UnlockFavorRank_val = convert_long(data.get('UnlockFavorRank', 0), password)
     LocalizeCVGroup_off = builder.CreateString(encrypt_string(data.get('LocalizeCVGroup', ''), password))
     Nation_vec = 0
     if 'Nation' in data:
@@ -6303,8 +6330,8 @@ def pack_ExcelDB_CharacterVoiceExcel(builder: flatbuffers.Builder, data: dict, e
 def pack_ExcelDB_CharacterVoiceSubtitleExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterVoiceSubtitle") if encrypt else None
     LocalizeCVGroup_off = builder.CreateString(encrypt_string(data.get('LocalizeCVGroup', ''), password))
-    CharacterVoiceGroupId_val = convert_int(data.get('CharacterVoiceGroupId', 0), password)
-    Duration_val = convert_int(data.get('Duration', 0), password)
+    CharacterVoiceGroupId_val = convert_long(data.get('CharacterVoiceGroupId', 0), password)
+    Duration_val = convert_long(data.get('Duration', 0), password)
     Separate_val = data.get('Separate', 0)
     LocalizeKR_off = builder.CreateString(encrypt_string(data.get('LocalizeKR', ''), password))
     LocalizeJP_off = builder.CreateString(encrypt_string(data.get('LocalizeJP', ''), password))
@@ -6319,16 +6346,16 @@ def pack_ExcelDB_CharacterVoiceSubtitleExcel(builder: flatbuffers.Builder, data:
 
 def pack_ExcelDB_CharacterWeaponExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterWeapon") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     ImagePath_off = builder.CreateString(encrypt_string(data.get('ImagePath', ''), password))
-    SetRecipe_val = convert_int(data.get('SetRecipe', 0), password)
+    SetRecipe_val = convert_long(data.get('SetRecipe', 0), password)
     StatLevelUpType_val = convert_int(data.get('StatLevelUpType', 0), password)
-    AttackPower_val = convert_int(data.get('AttackPower', 0), password)
-    AttackPower100_val = convert_int(data.get('AttackPower100', 0), password)
-    MaxHP_val = convert_int(data.get('MaxHP', 0), password)
-    MaxHP100_val = convert_int(data.get('MaxHP100', 0), password)
-    HealPower_val = convert_int(data.get('HealPower', 0), password)
-    HealPower100_val = convert_int(data.get('HealPower100', 0), password)
+    AttackPower_val = convert_long(data.get('AttackPower', 0), password)
+    AttackPower100_val = convert_long(data.get('AttackPower100', 0), password)
+    MaxHP_val = convert_long(data.get('MaxHP', 0), password)
+    MaxHP100_val = convert_long(data.get('MaxHP100', 0), password)
+    HealPower_val = convert_long(data.get('HealPower', 0), password)
+    HealPower100_val = convert_long(data.get('HealPower100', 0), password)
     Unlock_vec = 0
     if 'Unlock' in data:
         Unlock_items = data['Unlock']
@@ -6341,7 +6368,7 @@ def pack_ExcelDB_CharacterWeaponExcel(builder: flatbuffers.Builder, data: dict, 
         RecipeId_items = data['RecipeId']
         ExcelDB.CharacterWeaponExcel.StartRecipeIdFieldVector(builder, len(RecipeId_items))
         for item in reversed(RecipeId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RecipeId_vec = builder.EndVector()
     MaxLevel_vec = 0
     if 'MaxLevel' in data:
@@ -6370,7 +6397,7 @@ def pack_ExcelDB_CharacterWeaponExcel(builder: flatbuffers.Builder, data: dict, 
         StatValue_items = data['StatValue']
         ExcelDB.CharacterWeaponExcel.StartStatValueFieldVector(builder, len(StatValue_items))
         for item in reversed(StatValue_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         StatValue_vec = builder.EndVector()
     ExcelDB.CharacterWeaponExcel.Start(builder)
     ExcelDB.CharacterWeaponExcel.AddIdField(builder, Id_val)
@@ -6409,8 +6436,8 @@ def pack_ExcelDB_CharacterWeaponExpBonusExcel(builder: flatbuffers.Builder, data
 def pack_ExcelDB_CharacterWeaponLevelExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CharacterWeaponLevel") if encrypt else None
     Level_val = convert_int(data.get('Level', 0), password)
-    Exp_val = convert_int(data.get('Exp', 0), password)
-    TotalExp_val = convert_int(data.get('TotalExp', 0), password)
+    Exp_val = convert_long(data.get('Exp', 0), password)
+    TotalExp_val = convert_long(data.get('TotalExp', 0), password)
     ExcelDB.CharacterWeaponLevelExcel.Start(builder)
     ExcelDB.CharacterWeaponLevelExcel.AddLevelField(builder, Level_val)
     ExcelDB.CharacterWeaponLevelExcel.AddExpField(builder, Exp_val)
@@ -6419,7 +6446,7 @@ def pack_ExcelDB_CharacterWeaponLevelExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_CheatCodeListExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CheatCodeList") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     CheatCode_vec = 0
     if 'CheatCode' in data:
         CheatCode_items = data['CheatCode']
@@ -6446,7 +6473,7 @@ def pack_ExcelDB_CheatCodeListExcel(builder: flatbuffers.Builder, data: dict, en
 
 def pack_ExcelDB_ClanChattingEmojiExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ClanChattingEmoji") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     TabGroupId_val = convert_int(data.get('TabGroupId', 0), password)
     DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
     ImagePathKr_off = builder.CreateString(encrypt_string(data.get('ImagePathKr', ''), password))
@@ -6464,8 +6491,8 @@ def pack_ExcelDB_ClanRewardExcel(builder: flatbuffers.Builder, data: dict, encry
     ClanRewardType_val = convert_int(data.get('ClanRewardType', 0), password)
     EchelonType_val = convert_int(data.get('EchelonType', 0), password)
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardParcelId_val = convert_int(data.get('RewardParcelId', 0), password)
-    RewardParcelAmount_val = convert_int(data.get('RewardParcelAmount', 0), password)
+    RewardParcelId_val = convert_long(data.get('RewardParcelId', 0), password)
+    RewardParcelAmount_val = convert_long(data.get('RewardParcelAmount', 0), password)
     ExcelDB.ClanRewardExcel.Start(builder)
     ExcelDB.ClanRewardExcel.AddClanRewardTypeField(builder, ClanRewardType_val)
     ExcelDB.ClanRewardExcel.AddEchelonTypeField(builder, EchelonType_val)
@@ -6476,7 +6503,7 @@ def pack_ExcelDB_ClanRewardExcel(builder: flatbuffers.Builder, data: dict, encry
 
 def pack_ExcelDB_CombatEmojiExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("CombatEmoji") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     EmojiEvent_val = convert_int(data.get('EmojiEvent', 0), password)
     OrderOfPriority_val = convert_int(data.get('OrderOfPriority', 0), password)
     EmojiDuration_val = data.get('EmojiDuration', 0)
@@ -6497,10 +6524,10 @@ def pack_ExcelDB_CombatEmojiExcel(builder: flatbuffers.Builder, data: dict, encr
 
 def pack_ExcelDB_ConquestCalculateExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ConquestCalculate") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     CalculateConditionParcelType_val = convert_int(data.get('CalculateConditionParcelType', 0), password)
-    CalculateConditionParcelUniqueId_val = convert_int(data.get('CalculateConditionParcelUniqueId', 0), password)
-    CalculateConditionParcelAmount_val = convert_int(data.get('CalculateConditionParcelAmount', 0), password)
+    CalculateConditionParcelUniqueId_val = convert_long(data.get('CalculateConditionParcelUniqueId', 0), password)
+    CalculateConditionParcelAmount_val = convert_long(data.get('CalculateConditionParcelAmount', 0), password)
     ExcelDB.ConquestCalculateExcel.Start(builder)
     ExcelDB.ConquestCalculateExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.ConquestCalculateExcel.AddCalculateConditionParcelTypeField(builder, CalculateConditionParcelType_val)
@@ -6510,7 +6537,7 @@ def pack_ExcelDB_ConquestCalculateExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_ConquestCameraSettingExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ConquestCameraSetting") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     ConquestMapBoundaryOffsetLeft_val = encrypt_float(data.get('ConquestMapBoundaryOffsetLeft', 0), password)
     ConquestMapBoundaryOffsetRight_val = encrypt_float(data.get('ConquestMapBoundaryOffsetRight', 0), password)
     ConquestMapBoundaryOffsetTop_val = encrypt_float(data.get('ConquestMapBoundaryOffsetTop', 0), password)
@@ -6537,8 +6564,8 @@ def pack_ExcelDB_ConquestCameraSettingExcel(builder: flatbuffers.Builder, data: 
 
 def pack_ExcelDB_ConquestErosionExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ConquestErosion") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    Id_val = convert_int(data.get('Id', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     ErosionType_val = convert_int(data.get('ErosionType', 0), password)
     Phase_val = convert_int(data.get('Phase', 0), password)
     PhaseAlarm_val = data.get('PhaseAlarm', 0)
@@ -6574,9 +6601,9 @@ def pack_ExcelDB_ConquestErosionExcel(builder: flatbuffers.Builder, data: dict, 
             builder.PrependUOffsetTRelative(offset)
         PhaseBeforeExposeConditionParameter_vec = builder.EndVector()
     ErosionBattleConditionParcelType_val = convert_int(data.get('ErosionBattleConditionParcelType', 0), password)
-    ErosionBattleConditionParcelUniqueId_val = convert_int(data.get('ErosionBattleConditionParcelUniqueId', 0), password)
-    ErosionBattleConditionParcelAmount_val = convert_int(data.get('ErosionBattleConditionParcelAmount', 0), password)
-    ConquestRewardId_val = convert_int(data.get('ConquestRewardId', 0), password)
+    ErosionBattleConditionParcelUniqueId_val = convert_long(data.get('ErosionBattleConditionParcelUniqueId', 0), password)
+    ErosionBattleConditionParcelAmount_val = convert_long(data.get('ErosionBattleConditionParcelAmount', 0), password)
+    ConquestRewardId_val = convert_long(data.get('ConquestRewardId', 0), password)
     ExcelDB.ConquestErosionExcel.Start(builder)
     ExcelDB.ConquestErosionExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.ConquestErosionExcel.AddIdField(builder, Id_val)
@@ -6596,10 +6623,10 @@ def pack_ExcelDB_ConquestErosionExcel(builder: flatbuffers.Builder, data: dict, 
 
 def pack_ExcelDB_ConquestErosionUnitExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ConquestErosionUnit") if encrypt else None
-    TilePrefabId_val = convert_int(data.get('TilePrefabId', 0), password)
-    MassErosionUnitId_val = convert_int(data.get('MassErosionUnitId', 0), password)
+    TilePrefabId_val = convert_long(data.get('TilePrefabId', 0), password)
+    MassErosionUnitId_val = convert_long(data.get('MassErosionUnitId', 0), password)
     MassErosionUnitRotationY_val = encrypt_float(data.get('MassErosionUnitRotationY', 0), password)
-    IndividualErosionUnitId_val = convert_int(data.get('IndividualErosionUnitId', 0), password)
+    IndividualErosionUnitId_val = convert_long(data.get('IndividualErosionUnitId', 0), password)
     IndividualErosionUnitRotationY_val = encrypt_float(data.get('IndividualErosionUnitRotationY', 0), password)
     ExcelDB.ConquestErosionUnitExcel.Start(builder)
     ExcelDB.ConquestErosionUnitExcel.AddTilePrefabIdField(builder, TilePrefabId_val)
@@ -6611,8 +6638,8 @@ def pack_ExcelDB_ConquestErosionUnitExcel(builder: flatbuffers.Builder, data: di
 
 def pack_ExcelDB_ConquestEventExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ConquestEvent") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    MainStoryEventContentId_val = convert_int(data.get('MainStoryEventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    MainStoryEventContentId_val = convert_long(data.get('MainStoryEventContentId', 0), password)
     ConquestEventType_val = convert_int(data.get('ConquestEventType', 0), password)
     UseErosion_val = data.get('UseErosion', 0)
     UseUnexpectedEvent_val = data.get('UseUnexpectedEvent', 0)
@@ -6620,7 +6647,7 @@ def pack_ExcelDB_ConquestEventExcel(builder: flatbuffers.Builder, data: dict, en
     UseConquestObject_val = data.get('UseConquestObject', 0)
     EvnetMapGoalLocalize_off = builder.CreateString(encrypt_string(data.get('EvnetMapGoalLocalize', ''), password))
     EvnetMapNameLocalize_off = builder.CreateString(encrypt_string(data.get('EvnetMapNameLocalize', ''), password))
-    MapEnterScenarioGroupId_val = convert_int(data.get('MapEnterScenarioGroupId', 0), password)
+    MapEnterScenarioGroupId_val = convert_long(data.get('MapEnterScenarioGroupId', 0), password)
     EvnetScenarioBG_off = builder.CreateString(encrypt_string(data.get('EvnetScenarioBG', ''), password))
     ManageUnitChange_val = convert_int(data.get('ManageUnitChange', 0), password)
     AssistCount_val = convert_int(data.get('AssistCount', 0), password)
@@ -6636,7 +6663,7 @@ def pack_ExcelDB_ConquestEventExcel(builder: flatbuffers.Builder, data: dict, en
     LocalizeManage_off = builder.CreateString(encrypt_string(data.get('LocalizeManage', ''), password))
     LocalizeUpgrade_off = builder.CreateString(encrypt_string(data.get('LocalizeUpgrade', ''), password))
     LocalizeTreasureBox_off = builder.CreateString(encrypt_string(data.get('LocalizeTreasureBox', ''), password))
-    IndividualErosionDailyCount_val = convert_int(data.get('IndividualErosionDailyCount', 0), password)
+    IndividualErosionDailyCount_val = convert_long(data.get('IndividualErosionDailyCount', 0), password)
     ExcelDB.ConquestEventExcel.Start(builder)
     ExcelDB.ConquestEventExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.ConquestEventExcel.AddMainStoryEventContentIdField(builder, MainStoryEventContentId_val)
@@ -6668,7 +6695,7 @@ def pack_ExcelDB_ConquestEventExcel(builder: flatbuffers.Builder, data: dict, en
 
 def pack_ExcelDB_ConquestGroupBonusExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ConquestGroupBonus") if encrypt else None
-    ConquestBonusId_val = convert_int(data.get('ConquestBonusId', 0), password)
+    ConquestBonusId_val = convert_long(data.get('ConquestBonusId', 0), password)
     School_vec = 0
     if 'School' in data:
         School_items = data['School']
@@ -6689,7 +6716,7 @@ def pack_ExcelDB_ConquestGroupBonusExcel(builder: flatbuffers.Builder, data: dic
         BonusId_items = data['BonusId']
         ExcelDB.ConquestGroupBonusExcel.StartBonusIdFieldVector(builder, len(BonusId_items))
         for item in reversed(BonusId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         BonusId_vec = builder.EndVector()
     BonusCharacterCount1_vec = 0
     if 'BonusCharacterCount1' in data:
@@ -6703,7 +6730,7 @@ def pack_ExcelDB_ConquestGroupBonusExcel(builder: flatbuffers.Builder, data: dic
         BonusPercentage1_items = data['BonusPercentage1']
         ExcelDB.ConquestGroupBonusExcel.StartBonusPercentage1FieldVector(builder, len(BonusPercentage1_items))
         for item in reversed(BonusPercentage1_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         BonusPercentage1_vec = builder.EndVector()
     BonusCharacterCount2_vec = 0
     if 'BonusCharacterCount2' in data:
@@ -6717,7 +6744,7 @@ def pack_ExcelDB_ConquestGroupBonusExcel(builder: flatbuffers.Builder, data: dic
         BonusPercentage2_items = data['BonusPercentage2']
         ExcelDB.ConquestGroupBonusExcel.StartBonusPercentage2FieldVector(builder, len(BonusPercentage2_items))
         for item in reversed(BonusPercentage2_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         BonusPercentage2_vec = builder.EndVector()
     BonusCharacterCount3_vec = 0
     if 'BonusCharacterCount3' in data:
@@ -6731,7 +6758,7 @@ def pack_ExcelDB_ConquestGroupBonusExcel(builder: flatbuffers.Builder, data: dic
         BonusPercentage3_items = data['BonusPercentage3']
         ExcelDB.ConquestGroupBonusExcel.StartBonusPercentage3FieldVector(builder, len(BonusPercentage3_items))
         for item in reversed(BonusPercentage3_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         BonusPercentage3_vec = builder.EndVector()
     ExcelDB.ConquestGroupBonusExcel.Start(builder)
     ExcelDB.ConquestGroupBonusExcel.AddConquestBonusIdField(builder, ConquestBonusId_val)
@@ -6749,7 +6776,7 @@ def pack_ExcelDB_ConquestGroupBonusExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_ConquestGroupBuffExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ConquestGroupBuff") if encrypt else None
-    ConquestBuffId_val = convert_int(data.get('ConquestBuffId', 0), password)
+    ConquestBuffId_val = convert_long(data.get('ConquestBuffId', 0), password)
     School_vec = 0
     if 'School' in data:
         School_items = data['School']
@@ -6768,12 +6795,12 @@ def pack_ExcelDB_ConquestGroupBuffExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_ConquestMapExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ConquestMap") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     DevName_off = builder.CreateString(encrypt_string(data.get('DevName', ''), password))
     MapDifficulty_val = convert_int(data.get('MapDifficulty', 0), password)
     StepIndex_val = convert_int(data.get('StepIndex', 0), password)
     ConquestMap_off = builder.CreateString(encrypt_string(data.get('ConquestMap', ''), password))
-    StepEnterScenarioGroupId_val = convert_int(data.get('StepEnterScenarioGroupId', 0), password)
+    StepEnterScenarioGroupId_val = convert_long(data.get('StepEnterScenarioGroupId', 0), password)
     StepOpenConditionType_vec = 0
     if 'StepOpenConditionType' in data:
         StepOpenConditionType_items = data['StepOpenConditionType']
@@ -6793,7 +6820,7 @@ def pack_ExcelDB_ConquestMapExcel(builder: flatbuffers.Builder, data: dict, encr
     StepGoalLocalize_off = builder.CreateString(encrypt_string(data.get('StepGoalLocalize', ''), password))
     StepNameLocalize_off = builder.CreateString(encrypt_string(data.get('StepNameLocalize', ''), password))
     ConquestMapBG_off = builder.CreateString(encrypt_string(data.get('ConquestMapBG', ''), password))
-    CameraSettingId_val = convert_int(data.get('CameraSettingId', 0), password)
+    CameraSettingId_val = convert_long(data.get('CameraSettingId', 0), password)
     ExcelDB.ConquestMapExcel.Start(builder)
     ExcelDB.ConquestMapExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.ConquestMapExcel.AddDevNameField(builder, DevName_off)
@@ -6812,14 +6839,14 @@ def pack_ExcelDB_ConquestMapExcel(builder: flatbuffers.Builder, data: dict, encr
 
 def pack_ExcelDB_ConquestObjectExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ConquestObject") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     ConquestObjectType_val = convert_int(data.get('ConquestObjectType', 0), password)
     Key_val = convert_uint(data.get('Key', 0), password)
     Name_off = builder.CreateString(encrypt_string(data.get('Name', ''), password))
     PrefabName_off = builder.CreateString(encrypt_string(data.get('PrefabName', ''), password))
     ConquestRewardParcelType_val = convert_int(data.get('ConquestRewardParcelType', 0), password)
-    ConquestRewardID_val = convert_int(data.get('ConquestRewardID', 0), password)
+    ConquestRewardID_val = convert_long(data.get('ConquestRewardID', 0), password)
     ConquestRewardAmount_val = convert_int(data.get('ConquestRewardAmount', 0), password)
     Disposable_val = data.get('Disposable', 0)
     StepIndex_val = convert_int(data.get('StepIndex', 0), password)
@@ -6841,8 +6868,8 @@ def pack_ExcelDB_ConquestObjectExcel(builder: flatbuffers.Builder, data: dict, e
 
 def pack_ExcelDB_ConquestPlayGuideExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ConquestPlayGuide") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
     GuideTitle_off = builder.CreateString(encrypt_string(data.get('GuideTitle', ''), password))
     GuideImagePath_off = builder.CreateString(encrypt_string(data.get('GuideImagePath', ''), password))
@@ -6858,8 +6885,8 @@ def pack_ExcelDB_ConquestPlayGuideExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_ConquestProgressResourceExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ConquestProgressResource") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     Group_val = convert_int(data.get('Group', 0), password)
     ProgressResource_off = builder.CreateString(encrypt_string(data.get('ProgressResource', ''), password))
     VoiceId_vec = 0
@@ -6881,11 +6908,11 @@ def pack_ExcelDB_ConquestProgressResourceExcel(builder: flatbuffers.Builder, dat
 
 def pack_ExcelDB_ConquestRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ConquestReward") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     RewardTag_val = encrypt_float(data.get('RewardTag', 0), password)
     RewardProb_val = convert_int(data.get('RewardProb', 0), password)
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardId_val = convert_int(data.get('RewardId', 0), password)
+    RewardId_val = convert_long(data.get('RewardId', 0), password)
     RewardAmount_val = convert_int(data.get('RewardAmount', 0), password)
     IsDisplayed_val = data.get('IsDisplayed', 0)
     ExcelDB.ConquestRewardExcel.Start(builder)
@@ -6900,9 +6927,9 @@ def pack_ExcelDB_ConquestRewardExcel(builder: flatbuffers.Builder, data: dict, e
 
 def pack_ExcelDB_ConquestTileExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ConquestTile") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Name_off = builder.CreateString(encrypt_string(data.get('Name', ''), password))
-    EventId_val = convert_int(data.get('EventId', 0), password)
+    EventId_val = convert_long(data.get('EventId', 0), password)
     Step_val = convert_int(data.get('Step', 0), password)
     PrefabName_off = builder.CreateString(encrypt_string(data.get('PrefabName', ''), password))
     TileNameLocalize_off = builder.CreateString(encrypt_string(data.get('TileNameLocalize', ''), password))
@@ -6910,20 +6937,20 @@ def pack_ExcelDB_ConquestTileExcel(builder: flatbuffers.Builder, data: dict, enc
     Playable_val = data.get('Playable', 0)
     TileType_val = convert_int(data.get('TileType', 0), password)
     NotMapFog_val = data.get('NotMapFog', 0)
-    GroupBonusId_val = convert_int(data.get('GroupBonusId', 0), password)
+    GroupBonusId_val = convert_long(data.get('GroupBonusId', 0), password)
     ConquestCostType_val = convert_int(data.get('ConquestCostType', 0), password)
-    ConquestCostId_val = convert_int(data.get('ConquestCostId', 0), password)
+    ConquestCostId_val = convert_long(data.get('ConquestCostId', 0), password)
     ConquestCostAmount_val = convert_int(data.get('ConquestCostAmount', 0), password)
     ManageCostType_val = convert_int(data.get('ManageCostType', 0), password)
-    ManageCostId_val = convert_int(data.get('ManageCostId', 0), password)
+    ManageCostId_val = convert_long(data.get('ManageCostId', 0), password)
     ManageCostAmount_val = convert_int(data.get('ManageCostAmount', 0), password)
-    ConquestRewardId_val = convert_int(data.get('ConquestRewardId', 0), password)
-    MassErosionId_val = convert_int(data.get('MassErosionId', 0), password)
+    ConquestRewardId_val = convert_long(data.get('ConquestRewardId', 0), password)
+    MassErosionId_val = convert_long(data.get('MassErosionId', 0), password)
     Upgrade2CostType_val = convert_int(data.get('Upgrade2CostType', 0), password)
-    Upgrade2CostId_val = convert_int(data.get('Upgrade2CostId', 0), password)
+    Upgrade2CostId_val = convert_long(data.get('Upgrade2CostId', 0), password)
     Upgrade2CostAmount_val = convert_int(data.get('Upgrade2CostAmount', 0), password)
     Upgrade3CostType_val = convert_int(data.get('Upgrade3CostType', 0), password)
-    Upgrade3CostId_val = convert_int(data.get('Upgrade3CostId', 0), password)
+    Upgrade3CostId_val = convert_long(data.get('Upgrade3CostId', 0), password)
     Upgrade3CostAmount_val = convert_int(data.get('Upgrade3CostAmount', 0), password)
     ExcelDB.ConquestTileExcel.Start(builder)
     ExcelDB.ConquestTileExcel.AddIdField(builder, Id_val)
@@ -6955,10 +6982,10 @@ def pack_ExcelDB_ConquestTileExcel(builder: flatbuffers.Builder, data: dict, enc
 
 def pack_ExcelDB_ConquestUnexpectedEventExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ConquestUnexpectedEvent") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     UnexpectedEventConditionType_val = convert_int(data.get('UnexpectedEventConditionType', 0), password)
-    UnexpectedEventConditionUniqueId_val = convert_int(data.get('UnexpectedEventConditionUniqueId', 0), password)
-    UnexpectedEventConditionAmount_val = convert_int(data.get('UnexpectedEventConditionAmount', 0), password)
+    UnexpectedEventConditionUniqueId_val = convert_long(data.get('UnexpectedEventConditionUniqueId', 0), password)
+    UnexpectedEventConditionAmount_val = convert_long(data.get('UnexpectedEventConditionAmount', 0), password)
     UnexpectedEventOccurDailyLimitCount_val = convert_int(data.get('UnexpectedEventOccurDailyLimitCount', 0), password)
     UnitCountPerStep_val = convert_int(data.get('UnitCountPerStep', 0), password)
     UnexpectedEventPrefab_vec = 0
@@ -6974,7 +7001,7 @@ def pack_ExcelDB_ConquestUnexpectedEventExcel(builder: flatbuffers.Builder, data
         UnexpectedEventUnitId_items = data['UnexpectedEventUnitId']
         ExcelDB.ConquestUnexpectedEventExcel.StartUnexpectedEventUnitIdFieldVector(builder, len(UnexpectedEventUnitId_items))
         for item in reversed(UnexpectedEventUnitId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         UnexpectedEventUnitId_vec = builder.EndVector()
     ExcelDB.ConquestUnexpectedEventExcel.Start(builder)
     ExcelDB.ConquestUnexpectedEventExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -6989,7 +7016,7 @@ def pack_ExcelDB_ConquestUnexpectedEventExcel(builder: flatbuffers.Builder, data
 
 def pack_ExcelDB_ConquestUnitExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ConquestUnit") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Key_val = convert_uint(data.get('Key', 0), password)
     Name_off = builder.CreateString(encrypt_string(data.get('Name', ''), password))
     PrefabName_off = builder.CreateString(encrypt_string(data.get('PrefabName', ''), password))
@@ -7000,10 +7027,10 @@ def pack_ExcelDB_ConquestUnitExcel(builder: flatbuffers.Builder, data: dict, enc
     PointAnimation_off = builder.CreateString(encrypt_string(data.get('PointAnimation', ''), password))
     EnemyType_val = convert_int(data.get('EnemyType', 0), password)
     Team_val = convert_int(data.get('Team', 0), password)
-    UnitGroup_val = convert_int(data.get('UnitGroup', 0), password)
-    PrevUnitGroup_val = convert_int(data.get('PrevUnitGroup', 0), password)
-    BattleDuration_val = convert_int(data.get('BattleDuration', 0), password)
-    GroundId_val = convert_int(data.get('GroundId', 0), password)
+    UnitGroup_val = convert_long(data.get('UnitGroup', 0), password)
+    PrevUnitGroup_val = convert_long(data.get('PrevUnitGroup', 0), password)
+    BattleDuration_val = convert_long(data.get('BattleDuration', 0), password)
+    GroundId_val = convert_long(data.get('GroundId', 0), password)
     StarGoal_vec = 0
     if 'StarGoal' in data:
         StarGoal_items = data['StarGoal']
@@ -7018,20 +7045,20 @@ def pack_ExcelDB_ConquestUnitExcel(builder: flatbuffers.Builder, data: dict, enc
         for item in reversed(StarGoalAmount_items):
             builder.PrependInt32(convert_int(item, password))
         StarGoalAmount_vec = builder.EndVector()
-    GroupBuffId_val = convert_int(data.get('GroupBuffId', 0), password)
+    GroupBuffId_val = convert_long(data.get('GroupBuffId', 0), password)
     StageEnterCostType_val = convert_int(data.get('StageEnterCostType', 0), password)
-    StageEnterCostId_val = convert_int(data.get('StageEnterCostId', 0), password)
+    StageEnterCostId_val = convert_long(data.get('StageEnterCostId', 0), password)
     StageEnterCostAmount_val = convert_int(data.get('StageEnterCostAmount', 0), password)
     ManageEchelonStageEnterCostType_val = convert_int(data.get('ManageEchelonStageEnterCostType', 0), password)
-    ManageEchelonStageEnterCostId_val = convert_int(data.get('ManageEchelonStageEnterCostId', 0), password)
+    ManageEchelonStageEnterCostId_val = convert_long(data.get('ManageEchelonStageEnterCostId', 0), password)
     ManageEchelonStageEnterCostAmount_val = convert_int(data.get('ManageEchelonStageEnterCostAmount', 0), password)
-    EnterScenarioGroupId_val = convert_int(data.get('EnterScenarioGroupId', 0), password)
-    ClearScenarioGroupId_val = convert_int(data.get('ClearScenarioGroupId', 0), password)
-    ConquestRewardId_val = convert_int(data.get('ConquestRewardId', 0), password)
+    EnterScenarioGroupId_val = convert_long(data.get('EnterScenarioGroupId', 0), password)
+    ClearScenarioGroupId_val = convert_long(data.get('ClearScenarioGroupId', 0), password)
+    ConquestRewardId_val = convert_long(data.get('ConquestRewardId', 0), password)
     StageTopography_val = convert_int(data.get('StageTopography', 0), password)
     RecommandLevel_val = convert_int(data.get('RecommandLevel', 0), password)
-    TacticRewardExp_val = convert_int(data.get('TacticRewardExp', 0), password)
-    FixedEchelonId_val = convert_int(data.get('FixedEchelonId', 0), password)
+    TacticRewardExp_val = convert_long(data.get('TacticRewardExp', 0), password)
+    FixedEchelonId_val = convert_long(data.get('FixedEchelonId', 0), password)
     EchelonExtensionType_val = convert_int(data.get('EchelonExtensionType', 0), password)
     ExcelDB.ConquestUnitExcel.Start(builder)
     ExcelDB.ConquestUnitExcel.AddIdField(builder, Id_val)
@@ -7070,12 +7097,12 @@ def pack_ExcelDB_ConquestUnitExcel(builder: flatbuffers.Builder, data: dict, enc
 
 def pack_ExcelDB_ContentEnterCostReduceExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ContentEnterCostReduce") if encrypt else None
-    EnterCostReduceGroupId_val = convert_int(data.get('EnterCostReduceGroupId', 0), password)
+    EnterCostReduceGroupId_val = convert_long(data.get('EnterCostReduceGroupId', 0), password)
     ContentType_val = convert_int(data.get('ContentType', 0), password)
-    StageId_val = convert_int(data.get('StageId', 0), password)
+    StageId_val = convert_long(data.get('StageId', 0), password)
     ReduceEnterCostType_val = convert_int(data.get('ReduceEnterCostType', 0), password)
-    ReduceEnterCostId_val = convert_int(data.get('ReduceEnterCostId', 0), password)
-    ReduceAmount_val = convert_int(data.get('ReduceAmount', 0), password)
+    ReduceEnterCostId_val = convert_long(data.get('ReduceEnterCostId', 0), password)
+    ReduceAmount_val = convert_long(data.get('ReduceAmount', 0), password)
     ExcelDB.ContentEnterCostReduceExcel.Start(builder)
     ExcelDB.ContentEnterCostReduceExcel.AddEnterCostReduceGroupIdField(builder, EnterCostReduceGroupId_val)
     ExcelDB.ContentEnterCostReduceExcel.AddContentTypeField(builder, ContentType_val)
@@ -7091,7 +7118,7 @@ def pack_ExcelDB_ContentSpoilerPopupExcel(builder: flatbuffers.Builder, data: di
     SpoilerPopupTitle_val = convert_uint(data.get('SpoilerPopupTitle', 0), password)
     SpoilerPopupDescription_val = convert_uint(data.get('SpoilerPopupDescription', 0), password)
     PopupType_val = convert_int(data.get('PopupType', 0), password)
-    ConditionScenarioModeId_val = convert_int(data.get('ConditionScenarioModeId', 0), password)
+    ConditionScenarioModeId_val = convert_long(data.get('ConditionScenarioModeId', 0), password)
     ExcelDB.ContentSpoilerPopupExcel.Start(builder)
     ExcelDB.ContentSpoilerPopupExcel.AddContentTypeField(builder, ContentType_val)
     ExcelDB.ContentSpoilerPopupExcel.AddSpoilerPopupTitleField(builder, SpoilerPopupTitle_val)
@@ -7119,9 +7146,9 @@ def pack_ExcelDB_ContentsFeverExcel(builder: flatbuffers.Builder, data: dict, en
     password = create_key("ContentsFever") if encrypt else None
     ConditionContent_val = convert_int(data.get('ConditionContent', 0), password)
     SkillFeverCheckCondition_val = convert_int(data.get('SkillFeverCheckCondition', 0), password)
-    SkillCostFever_val = convert_int(data.get('SkillCostFever', 0), password)
-    FeverStartTime_val = convert_int(data.get('FeverStartTime', 0), password)
-    FeverDurationTime_val = convert_int(data.get('FeverDurationTime', 0), password)
+    SkillCostFever_val = convert_long(data.get('SkillCostFever', 0), password)
+    FeverStartTime_val = convert_long(data.get('FeverStartTime', 0), password)
+    FeverDurationTime_val = convert_long(data.get('FeverDurationTime', 0), password)
     ExcelDB.ContentsFeverExcel.Start(builder)
     ExcelDB.ContentsFeverExcel.AddConditionContentField(builder, ConditionContent_val)
     ExcelDB.ContentsFeverExcel.AddSkillFeverCheckConditionField(builder, SkillFeverCheckCondition_val)
@@ -7141,7 +7168,7 @@ def pack_ExcelDB_ContentsScenarioExcel(builder: flatbuffers.Builder, data: dict,
         ScenarioGroupId_items = data['ScenarioGroupId']
         ExcelDB.ContentsScenarioExcel.StartScenarioGroupIdFieldVector(builder, len(ScenarioGroupId_items))
         for item in reversed(ScenarioGroupId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ScenarioGroupId_vec = builder.EndVector()
     ExcelDB.ContentsScenarioExcel.Start(builder)
     ExcelDB.ContentsScenarioExcel.AddIdField(builder, Id_val)
@@ -7153,19 +7180,19 @@ def pack_ExcelDB_ContentsScenarioExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_ContentsShortcutExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ContentsShortcut") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     ContentType_val = convert_int(data.get('ContentType', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     ScenarioModeType_val = convert_int(data.get('ScenarioModeType', 0), password)
     ScenarioModeSubType_val = convert_int(data.get('ScenarioModeSubType', 0), password)
-    ScenarioModeVolume_val = convert_int(data.get('ScenarioModeVolume', 0), password)
-    ScenarioModeChapter_val = convert_int(data.get('ScenarioModeChapter', 0), password)
+    ScenarioModeVolume_val = convert_long(data.get('ScenarioModeVolume', 0), password)
+    ScenarioModeChapter_val = convert_long(data.get('ScenarioModeChapter', 0), password)
     ShortcutOpenTime_off = builder.CreateString(encrypt_string(data.get('ShortcutOpenTime', ''), password))
     ShortcutCloseTime_off = builder.CreateString(encrypt_string(data.get('ShortcutCloseTime', ''), password))
-    ConditionContentId_val = convert_int(data.get('ConditionContentId', 0), password)
+    ConditionContentId_val = convert_long(data.get('ConditionContentId', 0), password)
     ConquestMapDifficulty_val = convert_int(data.get('ConquestMapDifficulty', 0), password)
     ConquestStepIndex_val = convert_int(data.get('ConquestStepIndex', 0), password)
-    ShortcutContentId_val = convert_int(data.get('ShortcutContentId', 0), password)
+    ShortcutContentId_val = convert_long(data.get('ShortcutContentId', 0), password)
     ShortcutUIName_vec = 0
     if 'ShortcutUIName' in data:
         ShortcutUIName_items = data['ShortcutUIName']
@@ -7195,8 +7222,8 @@ def pack_ExcelDB_ContentsShortcutExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_CostumeExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Costume") if encrypt else None
-    CostumeGroupId_val = convert_int(data.get('CostumeGroupId', 0), password)
-    CostumeUniqueId_val = convert_int(data.get('CostumeUniqueId', 0), password)
+    CostumeGroupId_val = convert_long(data.get('CostumeGroupId', 0), password)
+    CostumeUniqueId_val = convert_long(data.get('CostumeUniqueId', 0), password)
     DevName_off = builder.CreateString(encrypt_string(data.get('DevName', ''), password))
     ProductionStep_val = convert_int(data.get('ProductionStep', 0), password)
     IsDefault_val = data.get('IsDefault', 0)
@@ -7205,7 +7232,7 @@ def pack_ExcelDB_CostumeExcel(builder: flatbuffers.Builder, data: dict, encrypt=
     CollectionVisibleStartDate_off = builder.CreateString(encrypt_string(data.get('CollectionVisibleStartDate', ''), password))
     CollectionVisibleEndDate_off = builder.CreateString(encrypt_string(data.get('CollectionVisibleEndDate', ''), password))
     Rarity_val = convert_int(data.get('Rarity', 0), password)
-    CharacterSkillListGroupId_val = convert_int(data.get('CharacterSkillListGroupId', 0), password)
+    CharacterSkillListGroupId_val = convert_long(data.get('CharacterSkillListGroupId', 0), password)
     SpineResourceName_off = builder.CreateString(encrypt_string(data.get('SpineResourceName', ''), password))
     CampaignCompleteAnimationName_off = builder.CreateString(encrypt_string(data.get('CampaignCompleteAnimationName', ''), password))
     CampaignFailAnimationName_off = builder.CreateString(encrypt_string(data.get('CampaignFailAnimationName', ''), password))
@@ -7243,7 +7270,7 @@ def pack_ExcelDB_CostumeExcel(builder: flatbuffers.Builder, data: dict, encrypt=
     AnimationSSR_off = builder.CreateString(encrypt_string(data.get('AnimationSSR', ''), password))
     EnterStrategyAnimationName_off = builder.CreateString(encrypt_string(data.get('EnterStrategyAnimationName', ''), password))
     AnimationValidator_val = data.get('AnimationValidator', 0)
-    CharacterVoiceGroupId_val = convert_int(data.get('CharacterVoiceGroupId', 0), password)
+    CharacterVoiceGroupId_val = convert_long(data.get('CharacterVoiceGroupId', 0), password)
     ShowObjectHpStatus_val = data.get('ShowObjectHpStatus', 0)
     ExcelDB.CostumeExcel.Start(builder)
     ExcelDB.CostumeExcel.AddCostumeGroupIdField(builder, CostumeGroupId_val)
@@ -7286,7 +7313,7 @@ def pack_ExcelDB_CostumeExcel(builder: flatbuffers.Builder, data: dict, encrypt=
 
 def pack_ExcelDB_CurrencyExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Currency") if encrypt else None
-    ID_val = convert_int(data.get('ID', 0), password)
+    ID_val = convert_long(data.get('ID', 0), password)
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
     CurrencyType_val = convert_int(data.get('CurrencyType', 0), password)
     CurrencyName_off = builder.CreateString(encrypt_string(data.get('CurrencyName', ''), password))
@@ -7296,25 +7323,25 @@ def pack_ExcelDB_CurrencyExcel(builder: flatbuffers.Builder, data: dict, encrypt
     AutoChargeAmount_val = convert_int(data.get('AutoChargeAmount', 0), password)
     CurrencyOverChargeType_val = convert_int(data.get('CurrencyOverChargeType', 0), password)
     CurrencyAdditionalChargeType_val = convert_int(data.get('CurrencyAdditionalChargeType', 0), password)
-    ChargeLimit_val = convert_int(data.get('ChargeLimit', 0), password)
-    OverChargeLimit_val = convert_int(data.get('OverChargeLimit', 0), password)
+    ChargeLimit_val = convert_long(data.get('ChargeLimit', 0), password)
+    OverChargeLimit_val = convert_long(data.get('OverChargeLimit', 0), password)
     SpriteName_off = builder.CreateString(encrypt_string(data.get('SpriteName', ''), password))
     DailyRefillType_val = convert_int(data.get('DailyRefillType', 0), password)
-    DailyRefillAmount_val = convert_int(data.get('DailyRefillAmount', 0), password)
+    DailyRefillAmount_val = convert_long(data.get('DailyRefillAmount', 0), password)
     DailyRefillTime_vec = 0
     if 'DailyRefillTime' in data:
         DailyRefillTime_items = data['DailyRefillTime']
         ExcelDB.CurrencyExcel.StartDailyRefillTimeFieldVector(builder, len(DailyRefillTime_items))
         for item in reversed(DailyRefillTime_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         DailyRefillTime_vec = builder.EndVector()
     ExpirationDateTime_off = builder.CreateString(encrypt_string(data.get('ExpirationDateTime', ''), password))
     ExpirationNotifyDateIn_val = convert_int(data.get('ExpirationNotifyDateIn', 0), password)
     ExpiryChangeParcelType_val = convert_int(data.get('ExpiryChangeParcelType', 0), password)
-    ExpiryChangeId_val = convert_int(data.get('ExpiryChangeId', 0), password)
-    ExpiryChangeAmount_val = convert_int(data.get('ExpiryChangeAmount', 0), password)
+    ExpiryChangeId_val = convert_long(data.get('ExpiryChangeId', 0), password)
+    ExpiryChangeAmount_val = convert_long(data.get('ExpiryChangeAmount', 0), password)
     ResetType_val = convert_int(data.get('ResetType', 0), password)
-    ResetAmount_val = convert_int(data.get('ResetAmount', 0), password)
+    ResetAmount_val = convert_long(data.get('ResetAmount', 0), password)
     ExcelDB.CurrencyExcel.Start(builder)
     ExcelDB.CurrencyExcel.AddIDField(builder, ID_val)
     ExcelDB.CurrencyExcel.AddLocalizeEtcIdField(builder, LocalizeEtcId_val)
@@ -7343,13 +7370,13 @@ def pack_ExcelDB_CurrencyExcel(builder: flatbuffers.Builder, data: dict, encrypt
 
 def pack_ExcelDB_DuplicateBonusExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("DuplicateBonus") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     ItemCategory_val = convert_int(data.get('ItemCategory', 0), password)
-    ItemId_val = convert_int(data.get('ItemId', 0), password)
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    ItemId_val = convert_long(data.get('ItemId', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardParcelId_val = convert_int(data.get('RewardParcelId', 0), password)
-    RewardParcelAmount_val = convert_int(data.get('RewardParcelAmount', 0), password)
+    RewardParcelId_val = convert_long(data.get('RewardParcelId', 0), password)
+    RewardParcelAmount_val = convert_long(data.get('RewardParcelAmount', 0), password)
     ExcelDB.DuplicateBonusExcel.Start(builder)
     ExcelDB.DuplicateBonusExcel.AddIdField(builder, Id_val)
     ExcelDB.DuplicateBonusExcel.AddItemCategoryField(builder, ItemCategory_val)
@@ -7362,21 +7389,21 @@ def pack_ExcelDB_DuplicateBonusExcel(builder: flatbuffers.Builder, data: dict, e
 
 def pack_ExcelDB_EchelonConstraintExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EchelonConstraint") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     IsWhiteList_val = data.get('IsWhiteList', 0)
     CharacterId_vec = 0
     if 'CharacterId' in data:
         CharacterId_items = data['CharacterId']
         ExcelDB.EchelonConstraintExcel.StartCharacterIdFieldVector(builder, len(CharacterId_items))
         for item in reversed(CharacterId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         CharacterId_vec = builder.EndVector()
     PersonalityId_vec = 0
     if 'PersonalityId' in data:
         PersonalityId_items = data['PersonalityId']
         ExcelDB.EchelonConstraintExcel.StartPersonalityIdFieldVector(builder, len(PersonalityId_items))
         for item in reversed(PersonalityId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         PersonalityId_vec = builder.EndVector()
     WeaponType_val = convert_int(data.get('WeaponType', 0), password)
     School_val = convert_int(data.get('School', 0), password)
@@ -7434,12 +7461,12 @@ def pack_ExcelDB_EchelonRecommendPresetExcel(builder: flatbuffers.Builder, data:
 
 def pack_ExcelDB_EliminateRaidRankingRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EliminateRaidRankingReward") if encrypt else None
-    RankingRewardGroupId_val = convert_int(data.get('RankingRewardGroupId', 0), password)
-    Id_val = convert_int(data.get('Id', 0), password)
-    RankStart_val = convert_int(data.get('RankStart', 0), password)
-    RankEnd_val = convert_int(data.get('RankEnd', 0), password)
-    PercentRankStart_val = convert_int(data.get('PercentRankStart', 0), password)
-    PercentRankEnd_val = convert_int(data.get('PercentRankEnd', 0), password)
+    RankingRewardGroupId_val = convert_long(data.get('RankingRewardGroupId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    RankStart_val = convert_long(data.get('RankStart', 0), password)
+    RankEnd_val = convert_long(data.get('RankEnd', 0), password)
+    PercentRankStart_val = convert_long(data.get('PercentRankStart', 0), password)
+    PercentRankEnd_val = convert_long(data.get('PercentRankEnd', 0), password)
     Tier_val = convert_int(data.get('Tier', 0), password)
     RewardParcelType_vec = 0
     if 'RewardParcelType' in data:
@@ -7453,14 +7480,14 @@ def pack_ExcelDB_EliminateRaidRankingRewardExcel(builder: flatbuffers.Builder, d
         RewardParcelUniqueId_items = data['RewardParcelUniqueId']
         ExcelDB.EliminateRaidRankingRewardExcel.StartRewardParcelUniqueIdFieldVector(builder, len(RewardParcelUniqueId_items))
         for item in reversed(RewardParcelUniqueId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelUniqueId_vec = builder.EndVector()
     RewardParcelAmount_vec = 0
     if 'RewardParcelAmount' in data:
         RewardParcelAmount_items = data['RewardParcelAmount']
         ExcelDB.EliminateRaidRankingRewardExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
         for item in reversed(RewardParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelAmount_vec = builder.EndVector()
     ExcelDB.EliminateRaidRankingRewardExcel.Start(builder)
     ExcelDB.EliminateRaidRankingRewardExcel.AddRankingRewardGroupIdField(builder, RankingRewardGroupId_val)
@@ -7477,8 +7504,8 @@ def pack_ExcelDB_EliminateRaidRankingRewardExcel(builder: flatbuffers.Builder, d
 
 def pack_ExcelDB_EliminateRaidSeasonManageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EliminateRaidSeasonManage") if encrypt else None
-    SeasonId_val = convert_int(data.get('SeasonId', 0), password)
-    SeasonDisplay_val = convert_int(data.get('SeasonDisplay', 0), password)
+    SeasonId_val = convert_long(data.get('SeasonId', 0), password)
+    SeasonDisplay_val = convert_long(data.get('SeasonDisplay', 0), password)
     SeasonStartData_off = builder.CreateString(encrypt_string(data.get('SeasonStartData', ''), password))
     EndNoteLabelStartDate_off = builder.CreateString(encrypt_string(data.get('EndNoteLabelStartDate', ''), password))
     SeasonEndData_off = builder.CreateString(encrypt_string(data.get('SeasonEndData', ''), password))
@@ -7488,29 +7515,29 @@ def pack_ExcelDB_EliminateRaidSeasonManageExcel(builder: flatbuffers.Builder, da
     OpenRaidBossGroup01_off = builder.CreateString(encrypt_string(data.get('OpenRaidBossGroup01', ''), password))
     OpenRaidBossGroup02_off = builder.CreateString(encrypt_string(data.get('OpenRaidBossGroup02', ''), password))
     OpenRaidBossGroup03_off = builder.CreateString(encrypt_string(data.get('OpenRaidBossGroup03', ''), password))
-    RankingRewardGroupId_val = convert_int(data.get('RankingRewardGroupId', 0), password)
+    RankingRewardGroupId_val = convert_long(data.get('RankingRewardGroupId', 0), password)
     MaxSeasonRewardGauage_val = convert_int(data.get('MaxSeasonRewardGauage', 0), password)
     StackedSeasonRewardGauge_vec = 0
     if 'StackedSeasonRewardGauge' in data:
         StackedSeasonRewardGauge_items = data['StackedSeasonRewardGauge']
         ExcelDB.EliminateRaidSeasonManageExcel.StartStackedSeasonRewardGaugeFieldVector(builder, len(StackedSeasonRewardGauge_items))
         for item in reversed(StackedSeasonRewardGauge_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         StackedSeasonRewardGauge_vec = builder.EndVector()
     SeasonRewardId_vec = 0
     if 'SeasonRewardId' in data:
         SeasonRewardId_items = data['SeasonRewardId']
         ExcelDB.EliminateRaidSeasonManageExcel.StartSeasonRewardIdFieldVector(builder, len(SeasonRewardId_items))
         for item in reversed(SeasonRewardId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         SeasonRewardId_vec = builder.EndVector()
-    LimitedRewardIdNormal_val = convert_int(data.get('LimitedRewardIdNormal', 0), password)
-    LimitedRewardIdHard_val = convert_int(data.get('LimitedRewardIdHard', 0), password)
-    LimitedRewardIdVeryhard_val = convert_int(data.get('LimitedRewardIdVeryhard', 0), password)
-    LimitedRewardIdHardcore_val = convert_int(data.get('LimitedRewardIdHardcore', 0), password)
-    LimitedRewardIdExtreme_val = convert_int(data.get('LimitedRewardIdExtreme', 0), password)
-    LimitedRewardIdInsane_val = convert_int(data.get('LimitedRewardIdInsane', 0), password)
-    LimitedRewardIdTorment_val = convert_int(data.get('LimitedRewardIdTorment', 0), password)
+    LimitedRewardIdNormal_val = convert_long(data.get('LimitedRewardIdNormal', 0), password)
+    LimitedRewardIdHard_val = convert_long(data.get('LimitedRewardIdHard', 0), password)
+    LimitedRewardIdVeryhard_val = convert_long(data.get('LimitedRewardIdVeryhard', 0), password)
+    LimitedRewardIdHardcore_val = convert_long(data.get('LimitedRewardIdHardcore', 0), password)
+    LimitedRewardIdExtreme_val = convert_long(data.get('LimitedRewardIdExtreme', 0), password)
+    LimitedRewardIdInsane_val = convert_long(data.get('LimitedRewardIdInsane', 0), password)
+    LimitedRewardIdTorment_val = convert_long(data.get('LimitedRewardIdTorment', 0), password)
     ExcelDB.EliminateRaidSeasonManageExcel.Start(builder)
     ExcelDB.EliminateRaidSeasonManageExcel.AddSeasonIdField(builder, SeasonId_val)
     ExcelDB.EliminateRaidSeasonManageExcel.AddSeasonDisplayField(builder, SeasonDisplay_val)
@@ -7538,41 +7565,41 @@ def pack_ExcelDB_EliminateRaidSeasonManageExcel(builder: flatbuffers.Builder, da
 
 def pack_ExcelDB_EliminateRaidStageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EliminateRaidStage") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     UseBossIndex_val = data.get('UseBossIndex', 0)
     UseBossAIPhaseSync_val = data.get('UseBossAIPhaseSync', 0)
     RaidBossGroup_off = builder.CreateString(encrypt_string(data.get('RaidBossGroup', ''), password))
     RaidEnterCostType_val = convert_int(data.get('RaidEnterCostType', 0), password)
-    RaidEnterCostId_val = convert_int(data.get('RaidEnterCostId', 0), password)
+    RaidEnterCostId_val = convert_long(data.get('RaidEnterCostId', 0), password)
     RaidEnterCostAmount_val = convert_int(data.get('RaidEnterCostAmount', 0), password)
     BossSpinePath_off = builder.CreateString(encrypt_string(data.get('BossSpinePath', ''), password))
     PortraitPath_off = builder.CreateString(encrypt_string(data.get('PortraitPath', ''), password))
     BGPath_off = builder.CreateString(encrypt_string(data.get('BGPath', ''), password))
-    RaidCharacterId_val = convert_int(data.get('RaidCharacterId', 0), password)
+    RaidCharacterId_val = convert_long(data.get('RaidCharacterId', 0), password)
     BossCharacterId_vec = 0
     if 'BossCharacterId' in data:
         BossCharacterId_items = data['BossCharacterId']
         ExcelDB.EliminateRaidStageExcel.StartBossCharacterIdFieldVector(builder, len(BossCharacterId_items))
         for item in reversed(BossCharacterId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         BossCharacterId_vec = builder.EndVector()
     Difficulty_val = convert_int(data.get('Difficulty', 0), password)
     IsOpen_val = data.get('IsOpen', 0)
-    MaxPlayerCount_val = convert_int(data.get('MaxPlayerCount', 0), password)
+    MaxPlayerCount_val = convert_long(data.get('MaxPlayerCount', 0), password)
     RaidRoomLifeTime_val = convert_int(data.get('RaidRoomLifeTime', 0), password)
     ExtraRoomLifeTime_val = convert_int(data.get('ExtraRoomLifeTime', 0), password)
-    BattleDuration_val = convert_int(data.get('BattleDuration', 0), password)
-    GroundId_val = convert_int(data.get('GroundId', 0), password)
+    BattleDuration_val = convert_long(data.get('BattleDuration', 0), password)
+    GroundId_val = convert_long(data.get('GroundId', 0), password)
     RaidBossGroupType_val = convert_int(data.get('RaidBossGroupType', 0), password)
     EnterTimeLine_off = builder.CreateString(encrypt_string(data.get('EnterTimeLine', ''), password))
     TacticEnvironment_val = convert_int(data.get('TacticEnvironment', 0), password)
-    DefaultClearScore_val = convert_int(data.get('DefaultClearScore', 0), password)
-    MaximumScore_val = convert_int(data.get('MaximumScore', 0), password)
-    PerSecondMinusScore_val = convert_int(data.get('PerSecondMinusScore', 0), password)
-    HPPercentScore_val = convert_int(data.get('HPPercentScore', 0), password)
-    MinimumAcquisitionScore_val = convert_int(data.get('MinimumAcquisitionScore', 0), password)
-    MaximumAcquisitionScore_val = convert_int(data.get('MaximumAcquisitionScore', 0), password)
-    RaidRewardGroupId_val = convert_int(data.get('RaidRewardGroupId', 0), password)
+    DefaultClearScore_val = convert_long(data.get('DefaultClearScore', 0), password)
+    MaximumScore_val = convert_long(data.get('MaximumScore', 0), password)
+    PerSecondMinusScore_val = convert_long(data.get('PerSecondMinusScore', 0), password)
+    HPPercentScore_val = convert_long(data.get('HPPercentScore', 0), password)
+    MinimumAcquisitionScore_val = convert_long(data.get('MinimumAcquisitionScore', 0), password)
+    MaximumAcquisitionScore_val = convert_long(data.get('MaximumAcquisitionScore', 0), password)
+    RaidRewardGroupId_val = convert_long(data.get('RaidRewardGroupId', 0), password)
     BattleReadyTimelinePath_vec = 0
     if 'BattleReadyTimelinePath' in data:
         BattleReadyTimelinePath_items = data['BattleReadyTimelinePath']
@@ -7597,7 +7624,7 @@ def pack_ExcelDB_EliminateRaidStageExcel(builder: flatbuffers.Builder, data: dic
         BattleReadyTimelinePhaseEnd_vec = builder.EndVector()
     VictoryTimelinePath_off = builder.CreateString(encrypt_string(data.get('VictoryTimelinePath', ''), password))
     PhaseChangeTimelinePath_off = builder.CreateString(encrypt_string(data.get('PhaseChangeTimelinePath', ''), password))
-    TimeLinePhase_val = convert_int(data.get('TimeLinePhase', 0), password)
+    TimeLinePhase_val = convert_long(data.get('TimeLinePhase', 0), password)
     EnterScenarioKey_val = convert_uint(data.get('EnterScenarioKey', 0), password)
     ClearScenarioKey_val = convert_uint(data.get('ClearScenarioKey', 0), password)
     ShowSkillCard_val = data.get('ShowSkillCard', 0)
@@ -7648,7 +7675,7 @@ def pack_ExcelDB_EliminateRaidStageExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_EliminateRaidStageLimitedRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EliminateRaidStageLimitedReward") if encrypt else None
-    LimitedRewardId_val = convert_int(data.get('LimitedRewardId', 0), password)
+    LimitedRewardId_val = convert_long(data.get('LimitedRewardId', 0), password)
     LimitedRewardParcelType_vec = 0
     if 'LimitedRewardParcelType' in data:
         LimitedRewardParcelType_items = data['LimitedRewardParcelType']
@@ -7661,14 +7688,14 @@ def pack_ExcelDB_EliminateRaidStageLimitedRewardExcel(builder: flatbuffers.Build
         LimitedRewardParcelUniqueId_items = data['LimitedRewardParcelUniqueId']
         ExcelDB.EliminateRaidStageLimitedRewardExcel.StartLimitedRewardParcelUniqueIdFieldVector(builder, len(LimitedRewardParcelUniqueId_items))
         for item in reversed(LimitedRewardParcelUniqueId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         LimitedRewardParcelUniqueId_vec = builder.EndVector()
     LimitedRewardAmount_vec = 0
     if 'LimitedRewardAmount' in data:
         LimitedRewardAmount_items = data['LimitedRewardAmount']
         ExcelDB.EliminateRaidStageLimitedRewardExcel.StartLimitedRewardAmountFieldVector(builder, len(LimitedRewardAmount_items))
         for item in reversed(LimitedRewardAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         LimitedRewardAmount_vec = builder.EndVector()
     ExcelDB.EliminateRaidStageLimitedRewardExcel.Start(builder)
     ExcelDB.EliminateRaidStageLimitedRewardExcel.AddLimitedRewardIdField(builder, LimitedRewardId_val)
@@ -7679,12 +7706,12 @@ def pack_ExcelDB_EliminateRaidStageLimitedRewardExcel(builder: flatbuffers.Build
 
 def pack_ExcelDB_EliminateRaidStageRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EliminateRaidStageReward") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     IsClearStageRewardHideInfo_val = data.get('IsClearStageRewardHideInfo', 0)
-    ClearStageRewardProb_val = convert_int(data.get('ClearStageRewardProb', 0), password)
+    ClearStageRewardProb_val = convert_long(data.get('ClearStageRewardProb', 0), password)
     ClearStageRewardParcelType_val = convert_int(data.get('ClearStageRewardParcelType', 0), password)
-    ClearStageRewardParcelUniqueID_val = convert_int(data.get('ClearStageRewardParcelUniqueID', 0), password)
-    ClearStageRewardAmount_val = convert_int(data.get('ClearStageRewardAmount', 0), password)
+    ClearStageRewardParcelUniqueID_val = convert_long(data.get('ClearStageRewardParcelUniqueID', 0), password)
+    ClearStageRewardAmount_val = convert_long(data.get('ClearStageRewardAmount', 0), password)
     ExcelDB.EliminateRaidStageRewardExcel.Start(builder)
     ExcelDB.EliminateRaidStageRewardExcel.AddGroupIdField(builder, GroupId_val)
     ExcelDB.EliminateRaidStageRewardExcel.AddIsClearStageRewardHideInfoField(builder, IsClearStageRewardHideInfo_val)
@@ -7696,7 +7723,7 @@ def pack_ExcelDB_EliminateRaidStageRewardExcel(builder: flatbuffers.Builder, dat
 
 def pack_ExcelDB_EliminateRaidStageSeasonRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EliminateRaidStageSeasonReward") if encrypt else None
-    SeasonRewardId_val = convert_int(data.get('SeasonRewardId', 0), password)
+    SeasonRewardId_val = convert_long(data.get('SeasonRewardId', 0), password)
     SeasonRewardParcelType_vec = 0
     if 'SeasonRewardParcelType' in data:
         SeasonRewardParcelType_items = data['SeasonRewardParcelType']
@@ -7709,14 +7736,14 @@ def pack_ExcelDB_EliminateRaidStageSeasonRewardExcel(builder: flatbuffers.Builde
         SeasonRewardParcelUniqueId_items = data['SeasonRewardParcelUniqueId']
         ExcelDB.EliminateRaidStageSeasonRewardExcel.StartSeasonRewardParcelUniqueIdFieldVector(builder, len(SeasonRewardParcelUniqueId_items))
         for item in reversed(SeasonRewardParcelUniqueId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         SeasonRewardParcelUniqueId_vec = builder.EndVector()
     SeasonRewardAmount_vec = 0
     if 'SeasonRewardAmount' in data:
         SeasonRewardAmount_items = data['SeasonRewardAmount']
         ExcelDB.EliminateRaidStageSeasonRewardExcel.StartSeasonRewardAmountFieldVector(builder, len(SeasonRewardAmount_items))
         for item in reversed(SeasonRewardAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         SeasonRewardAmount_vec = builder.EndVector()
     ExcelDB.EliminateRaidStageSeasonRewardExcel.Start(builder)
     ExcelDB.EliminateRaidStageSeasonRewardExcel.AddSeasonRewardIdField(builder, SeasonRewardId_val)
@@ -7727,13 +7754,13 @@ def pack_ExcelDB_EliminateRaidStageSeasonRewardExcel(builder: flatbuffers.Builde
 
 def pack_ExcelDB_EmblemExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Emblem") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Category_val = convert_int(data.get('Category', 0), password)
     Rarity_val = convert_int(data.get('Rarity', 0), password)
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
     LocalizeCodeId_val = convert_uint(data.get('LocalizeCodeId', 0), password)
-    UseAtLocalizeId_val = convert_int(data.get('UseAtLocalizeId', 0), password)
+    UseAtLocalizeId_val = convert_long(data.get('UseAtLocalizeId', 0), password)
     EmblemTextVisible_val = data.get('EmblemTextVisible', 0)
     IconPath_off = builder.CreateString(encrypt_string(data.get('IconPath', ''), password))
     EmblemIconPath_off = builder.CreateString(encrypt_string(data.get('EmblemIconPath', ''), password))
@@ -7747,8 +7774,8 @@ def pack_ExcelDB_EmblemExcel(builder: flatbuffers.Builder, data: dict, encrypt=T
     DisplayEndDate_off = builder.CreateString(encrypt_string(data.get('DisplayEndDate', ''), password))
     DislpayFavorLevel_val = convert_int(data.get('DislpayFavorLevel', 0), password)
     CheckPassType_val = convert_int(data.get('CheckPassType', 0), password)
-    EmblemParameter_val = convert_int(data.get('EmblemParameter', 0), password)
-    CheckPassCount_val = convert_int(data.get('CheckPassCount', 0), password)
+    EmblemParameter_val = convert_long(data.get('EmblemParameter', 0), password)
+    CheckPassCount_val = convert_long(data.get('CheckPassCount', 0), password)
     ExcelDB.EmblemExcel.Start(builder)
     ExcelDB.EmblemExcel.AddIdField(builder, Id_val)
     ExcelDB.EmblemExcel.AddCategoryField(builder, Category_val)
@@ -7776,7 +7803,7 @@ def pack_ExcelDB_EmblemExcel(builder: flatbuffers.Builder, data: dict, encrypt=T
 
 def pack_ExcelDB_EngraveInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EngraveInfo") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     EngraveStage_val = convert_int(data.get('EngraveStage', 0), password)
     BG_off = builder.CreateString(encrypt_string(data.get('BG', ''), password))
     Scenario_val = convert_uint(data.get('Scenario', 0), password)
@@ -7791,7 +7818,7 @@ def pack_ExcelDB_EngraveInfoExcel(builder: flatbuffers.Builder, data: dict, encr
 
 def pack_ExcelDB_EngraveTreeExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EngraveTree") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     NodeIndex_val = convert_int(data.get('NodeIndex', 0), password)
     NodeType_val = convert_int(data.get('NodeType', 0), password)
     IsUnlock_val = data.get('IsUnlock', 0)
@@ -7814,7 +7841,7 @@ def pack_ExcelDB_EngraveTreeExcel(builder: flatbuffers.Builder, data: dict, encr
     EngraveStage_val = convert_int(data.get('EngraveStage', 0), password)
     GradeType_val = convert_int(data.get('GradeType', 0), password)
     LocalizeEtcId_off = builder.CreateString(encrypt_string(data.get('LocalizeEtcId', ''), password))
-    Recipe_val = convert_int(data.get('Recipe', 0), password)
+    Recipe_val = convert_long(data.get('Recipe', 0), password)
     LearnSkillSlot_off = builder.CreateString(encrypt_string(data.get('LearnSkillSlot', ''), password))
     StatType_vec = 0
     if 'StatType' in data:
@@ -7828,7 +7855,7 @@ def pack_ExcelDB_EngraveTreeExcel(builder: flatbuffers.Builder, data: dict, encr
         StatValue_items = data['StatValue']
         ExcelDB.EngraveTreeExcel.StartStatValueFieldVector(builder, len(StatValue_items))
         for item in reversed(StatValue_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         StatValue_vec = builder.EndVector()
     ExcelDB.EngraveTreeExcel.Start(builder)
     ExcelDB.EngraveTreeExcel.AddIdField(builder, Id_val)
@@ -7850,9 +7877,9 @@ def pack_ExcelDB_EngraveTreeExcel(builder: flatbuffers.Builder, data: dict, encr
 
 def pack_ExcelDB_EquipmentChangePieceExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EquipmentChangePiece") if encrypt else None
-    EquipmentId_val = convert_int(data.get('EquipmentId', 0), password)
-    ChangeEquipmentId_val = convert_int(data.get('ChangeEquipmentId', 0), password)
-    ChangeAmount_val = convert_int(data.get('ChangeAmount', 0), password)
+    EquipmentId_val = convert_long(data.get('EquipmentId', 0), password)
+    ChangeEquipmentId_val = convert_long(data.get('ChangeEquipmentId', 0), password)
+    ChangeAmount_val = convert_long(data.get('ChangeAmount', 0), password)
     ExcelDB.EquipmentChangePieceExcel.Start(builder)
     ExcelDB.EquipmentChangePieceExcel.AddEquipmentIdField(builder, EquipmentId_val)
     ExcelDB.EquipmentChangePieceExcel.AddChangeEquipmentIdField(builder, ChangeEquipmentId_val)
@@ -7861,15 +7888,15 @@ def pack_ExcelDB_EquipmentChangePieceExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_EquipmentExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Equipment") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     EquipmentCategory_val = convert_int(data.get('EquipmentCategory', 0), password)
     Rarity_val = convert_int(data.get('Rarity', 0), password)
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
     Wear_val = data.get('Wear', 0)
     MaxLevel_val = convert_int(data.get('MaxLevel', 0), password)
     RecipeId_val = convert_int(data.get('RecipeId', 0), password)
-    TierInit_val = convert_int(data.get('TierInit', 0), password)
-    NextTierEquipment_val = convert_int(data.get('NextTierEquipment', 0), password)
+    TierInit_val = convert_long(data.get('TierInit', 0), password)
+    NextTierEquipment_val = convert_long(data.get('NextTierEquipment', 0), password)
     StackableMax_val = convert_int(data.get('StackableMax', 0), password)
     Icon_off = builder.CreateString(encrypt_string(data.get('Icon', ''), password))
     ImageName_off = builder.CreateString(encrypt_string(data.get('ImageName', ''), password))
@@ -7880,10 +7907,10 @@ def pack_ExcelDB_EquipmentExcel(builder: flatbuffers.Builder, data: dict, encryp
         for item in reversed(Tags_items):
             builder.PrependInt32(convert_int(item, password))
         Tags_vec = builder.EndVector()
-    CraftQualityTier0_val = convert_int(data.get('CraftQualityTier0', 0), password)
-    CraftQualityTier1_val = convert_int(data.get('CraftQualityTier1', 0), password)
-    CraftQualityTier2_val = convert_int(data.get('CraftQualityTier2', 0), password)
-    ShiftingCraftQuality_val = convert_int(data.get('ShiftingCraftQuality', 0), password)
+    CraftQualityTier0_val = convert_long(data.get('CraftQualityTier0', 0), password)
+    CraftQualityTier1_val = convert_long(data.get('CraftQualityTier1', 0), password)
+    CraftQualityTier2_val = convert_long(data.get('CraftQualityTier2', 0), password)
+    ShiftingCraftQuality_val = convert_long(data.get('ShiftingCraftQuality', 0), password)
     ShopCategory_vec = 0
     if 'ShopCategory' in data:
         ShopCategory_items = data['ShopCategory']
@@ -7891,8 +7918,8 @@ def pack_ExcelDB_EquipmentExcel(builder: flatbuffers.Builder, data: dict, encryp
         for item in reversed(ShopCategory_items):
             builder.PrependFloat32(encrypt_float(item, password))
         ShopCategory_vec = builder.EndVector()
-    ShortcutTypeId_val = convert_int(data.get('ShortcutTypeId', 0), password)
-    RedirectItemId_val = convert_int(data.get('RedirectItemId', 0), password)
+    ShortcutTypeId_val = convert_long(data.get('ShortcutTypeId', 0), password)
+    RedirectItemId_val = convert_long(data.get('RedirectItemId', 0), password)
     ExcelDB.EquipmentExcel.Start(builder)
     ExcelDB.EquipmentExcel.AddIdField(builder, Id_val)
     ExcelDB.EquipmentExcel.AddEquipmentCategoryField(builder, EquipmentCategory_val)
@@ -7924,14 +7951,14 @@ def pack_ExcelDB_EquipmentLevelExcel(builder: flatbuffers.Builder, data: dict, e
         TierLevelExp_items = data['TierLevelExp']
         ExcelDB.EquipmentLevelExcel.StartTierLevelExpFieldVector(builder, len(TierLevelExp_items))
         for item in reversed(TierLevelExp_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         TierLevelExp_vec = builder.EndVector()
     TotalExp_vec = 0
     if 'TotalExp' in data:
         TotalExp_items = data['TotalExp']
         ExcelDB.EquipmentLevelExcel.StartTotalExpFieldVector(builder, len(TotalExp_items))
         for item in reversed(TotalExp_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         TotalExp_vec = builder.EndVector()
     ExcelDB.EquipmentLevelExcel.Start(builder)
     ExcelDB.EquipmentLevelExcel.AddLevelField(builder, Level_val)
@@ -7941,7 +7968,7 @@ def pack_ExcelDB_EquipmentLevelExcel(builder: flatbuffers.Builder, data: dict, e
 
 def pack_ExcelDB_EquipmentStatExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EquipmentStat") if encrypt else None
-    EquipmentId_val = convert_int(data.get('EquipmentId', 0), password)
+    EquipmentId_val = convert_long(data.get('EquipmentId', 0), password)
     StatLevelUpType_val = convert_int(data.get('StatLevelUpType', 0), password)
     StatType_vec = 0
     if 'StatType' in data:
@@ -7955,21 +7982,21 @@ def pack_ExcelDB_EquipmentStatExcel(builder: flatbuffers.Builder, data: dict, en
         MinStat_items = data['MinStat']
         ExcelDB.EquipmentStatExcel.StartMinStatFieldVector(builder, len(MinStat_items))
         for item in reversed(MinStat_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         MinStat_vec = builder.EndVector()
     MaxStat_vec = 0
     if 'MaxStat' in data:
         MaxStat_items = data['MaxStat']
         ExcelDB.EquipmentStatExcel.StartMaxStatFieldVector(builder, len(MaxStat_items))
         for item in reversed(MaxStat_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         MaxStat_vec = builder.EndVector()
     LevelUpInsertLimit_val = convert_int(data.get('LevelUpInsertLimit', 0), password)
-    LevelUpFeedExp_val = convert_int(data.get('LevelUpFeedExp', 0), password)
+    LevelUpFeedExp_val = convert_long(data.get('LevelUpFeedExp', 0), password)
     LevelUpFeedCostCurrency_val = convert_int(data.get('LevelUpFeedCostCurrency', 0), password)
-    LevelUpFeedCostAmount_val = convert_int(data.get('LevelUpFeedCostAmount', 0), password)
+    LevelUpFeedCostAmount_val = convert_long(data.get('LevelUpFeedCostAmount', 0), password)
     EquipmentCategory_val = convert_int(data.get('EquipmentCategory', 0), password)
-    LevelUpFeedAddExp_val = convert_int(data.get('LevelUpFeedAddExp', 0), password)
+    LevelUpFeedAddExp_val = convert_long(data.get('LevelUpFeedAddExp', 0), password)
     DefaultMaxLevel_val = convert_int(data.get('DefaultMaxLevel', 0), password)
     TranscendenceMax_val = convert_int(data.get('TranscendenceMax', 0), password)
     DamageFactorGroupId_off = builder.CreateString(encrypt_string(data.get('DamageFactorGroupId', ''), password))
@@ -8001,7 +8028,7 @@ def pack_ExcelDB_EquipmentStatsDetailExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_EventContentArchiveBannerOffsetExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentArchiveBannerOffset") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     OffsetX_val = encrypt_float(data.get('OffsetX', 0), password)
     OffsetY_val = encrypt_float(data.get('OffsetY', 0), password)
     ScaleX_val = encrypt_float(data.get('ScaleX', 0), password)
@@ -8016,9 +8043,9 @@ def pack_ExcelDB_EventContentArchiveBannerOffsetExcel(builder: flatbuffers.Build
 
 def pack_ExcelDB_EventContentBoxGachaManageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentBoxGachaManage") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    Round_val = convert_int(data.get('Round', 0), password)
-    GoodsId_val = convert_int(data.get('GoodsId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    Round_val = convert_long(data.get('Round', 0), password)
+    GoodsId_val = convert_long(data.get('GoodsId', 0), password)
     IsLoop_val = data.get('IsLoop', 0)
     ExcelDB.EventContentBoxGachaManageExcel.Start(builder)
     ExcelDB.EventContentBoxGachaManageExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -8029,10 +8056,10 @@ def pack_ExcelDB_EventContentBoxGachaManageExcel(builder: flatbuffers.Builder, d
 
 def pack_ExcelDB_EventContentBoxGachaShopExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentBoxGachaShop") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
-    GroupElementAmount_val = convert_int(data.get('GroupElementAmount', 0), password)
-    Round_val = convert_int(data.get('Round', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
+    GroupElementAmount_val = convert_long(data.get('GroupElementAmount', 0), password)
+    Round_val = convert_long(data.get('Round', 0), password)
     IsLegacy_val = data.get('IsLegacy', 0)
     IsPrize_val = data.get('IsPrize', 0)
     GoodsId_vec = 0
@@ -8040,9 +8067,9 @@ def pack_ExcelDB_EventContentBoxGachaShopExcel(builder: flatbuffers.Builder, dat
         GoodsId_items = data['GoodsId']
         ExcelDB.EventContentBoxGachaShopExcel.StartGoodsIdFieldVector(builder, len(GoodsId_items))
         for item in reversed(GoodsId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         GoodsId_vec = builder.EndVector()
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
     ExcelDB.EventContentBoxGachaShopExcel.Start(builder)
     ExcelDB.EventContentBoxGachaShopExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.EventContentBoxGachaShopExcel.AddGroupIdField(builder, GroupId_val)
@@ -8056,7 +8083,7 @@ def pack_ExcelDB_EventContentBoxGachaShopExcel(builder: flatbuffers.Builder, dat
 
 def pack_ExcelDB_EventContentBuffExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentBuff") if encrypt else None
-    EventContentBuffId_val = convert_int(data.get('EventContentBuffId', 0), password)
+    EventContentBuffId_val = convert_long(data.get('EventContentBuffId', 0), password)
     IsBuff_val = data.get('IsBuff', 0)
     CharacterTag_val = convert_int(data.get('CharacterTag', 0), password)
     EnumType_val = convert_int(data.get('EnumType', 0), password)
@@ -8086,20 +8113,20 @@ def pack_ExcelDB_EventContentBuffExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_EventContentBuffGroupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentBuffGroup") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    BuffContentId_val = convert_int(data.get('BuffContentId', 0), password)
-    BuffGroupId_val = convert_int(data.get('BuffGroupId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    BuffContentId_val = convert_long(data.get('BuffContentId', 0), password)
+    BuffGroupId_val = convert_long(data.get('BuffGroupId', 0), password)
     BuffGroupNameLocalizeCodeId_off = builder.CreateString(encrypt_string(data.get('BuffGroupNameLocalizeCodeId', ''), password))
-    EventContentBuffId1_val = convert_int(data.get('EventContentBuffId1', 0), password)
+    EventContentBuffId1_val = convert_long(data.get('EventContentBuffId1', 0), password)
     BuffNameLocalizeCodeId1_off = builder.CreateString(encrypt_string(data.get('BuffNameLocalizeCodeId1', ''), password))
     BuffDescriptionIconPath1_off = builder.CreateString(encrypt_string(data.get('BuffDescriptionIconPath1', ''), password))
-    EventContentBuffId2_val = convert_int(data.get('EventContentBuffId2', 0), password)
+    EventContentBuffId2_val = convert_long(data.get('EventContentBuffId2', 0), password)
     BuffNameLocalizeCodeId2_off = builder.CreateString(encrypt_string(data.get('BuffNameLocalizeCodeId2', ''), password))
     BuffDescriptionIconPath2_off = builder.CreateString(encrypt_string(data.get('BuffDescriptionIconPath2', ''), password))
-    EventContentDebuffId_val = convert_int(data.get('EventContentDebuffId', 0), password)
+    EventContentDebuffId_val = convert_long(data.get('EventContentDebuffId', 0), password)
     DebuffNameLocalizeCodeId_off = builder.CreateString(encrypt_string(data.get('DebuffNameLocalizeCodeId', ''), password))
     DeBuffDescriptionIconPath_off = builder.CreateString(encrypt_string(data.get('DeBuffDescriptionIconPath', ''), password))
-    BuffGroupProb_val = convert_int(data.get('BuffGroupProb', 0), password)
+    BuffGroupProb_val = convert_long(data.get('BuffGroupProb', 0), password)
     ExcelDB.EventContentBuffGroupExcel.Start(builder)
     ExcelDB.EventContentBuffGroupExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.EventContentBuffGroupExcel.AddBuffContentIdField(builder, BuffContentId_val)
@@ -8120,7 +8147,7 @@ def pack_ExcelDB_EventContentBuffGroupExcel(builder: flatbuffers.Builder, data: 
 def pack_ExcelDB_EventContentCardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentCard") if encrypt else None
     CardGroupId_val = convert_int(data.get('CardGroupId', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
     IconPath_off = builder.CreateString(encrypt_string(data.get('IconPath', ''), password))
     BackIconPath_off = builder.CreateString(encrypt_string(data.get('BackIconPath', ''), password))
@@ -8136,7 +8163,7 @@ def pack_ExcelDB_EventContentCardExcel(builder: flatbuffers.Builder, data: dict,
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.EventContentCardExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     ExcelDB.EventContentCardExcel.Start(builder)
     ExcelDB.EventContentCardExcel.AddCardGroupIdField(builder, CardGroupId_val)
@@ -8150,10 +8177,10 @@ def pack_ExcelDB_EventContentCardExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_EventContentCardShopExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentCardShop") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    Id_val = convert_int(data.get('Id', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Rarity_val = convert_int(data.get('Rarity', 0), password)
-    CostGoodsId_val = convert_int(data.get('CostGoodsId', 0), password)
+    CostGoodsId_val = convert_long(data.get('CostGoodsId', 0), password)
     CardGroupId_val = convert_int(data.get('CardGroupId', 0), password)
     IsLegacy_val = data.get('IsLegacy', 0)
     RefreshGroup_val = convert_int(data.get('RefreshGroup', 0), password)
@@ -8171,14 +8198,14 @@ def pack_ExcelDB_EventContentCardShopExcel(builder: flatbuffers.Builder, data: d
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.EventContentCardShopExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardParcelAmount_vec = 0
     if 'RewardParcelAmount' in data:
         RewardParcelAmount_items = data['RewardParcelAmount']
         ExcelDB.EventContentCardShopExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
         for item in reversed(RewardParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelAmount_vec = builder.EndVector()
     ExcelDB.EventContentCardShopExcel.Start(builder)
     ExcelDB.EventContentCardShopExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -8197,7 +8224,7 @@ def pack_ExcelDB_EventContentCardShopExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_EventContentCardShopModifyExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentCardShopModify") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     UsePrefabName_off = builder.CreateString(encrypt_string(data.get('UsePrefabName', ''), password))
     ExcelDB.EventContentCardShopModifyExcel.Start(builder)
     ExcelDB.EventContentCardShopModifyExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -8206,14 +8233,14 @@ def pack_ExcelDB_EventContentCardShopModifyExcel(builder: flatbuffers.Builder, d
 
 def pack_ExcelDB_EventContentChangeExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentChange") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    ChangeCount_val = convert_int(data.get('ChangeCount', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    ChangeCount_val = convert_long(data.get('ChangeCount', 0), password)
     IsLast_val = data.get('IsLast', 0)
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardId_val = convert_int(data.get('RewardId', 0), password)
+    RewardId_val = convert_long(data.get('RewardId', 0), password)
     RewardAmount_val = convert_int(data.get('RewardAmount', 0), password)
     ChangeCostType_val = convert_int(data.get('ChangeCostType', 0), password)
-    ChangeCostId_val = convert_int(data.get('ChangeCostId', 0), password)
+    ChangeCostId_val = convert_long(data.get('ChangeCostId', 0), password)
     ChangeCostAmount_val = convert_int(data.get('ChangeCostAmount', 0), password)
     ExcelDB.EventContentChangeExcel.Start(builder)
     ExcelDB.EventContentChangeExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -8229,10 +8256,10 @@ def pack_ExcelDB_EventContentChangeExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_EventContentChangeScenarioExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentChangeScenario") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     ChangeType_val = convert_int(data.get('ChangeType', 0), password)
-    ChangeCount_val = convert_int(data.get('ChangeCount', 0), password)
-    ScenarioGroupId_val = convert_int(data.get('ScenarioGroupId', 0), password)
+    ChangeCount_val = convert_long(data.get('ChangeCount', 0), password)
+    ScenarioGroupId_val = convert_long(data.get('ScenarioGroupId', 0), password)
     ExcelDB.EventContentChangeScenarioExcel.Start(builder)
     ExcelDB.EventContentChangeScenarioExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.EventContentChangeScenarioExcel.AddChangeTypeField(builder, ChangeType_val)
@@ -8242,8 +8269,8 @@ def pack_ExcelDB_EventContentChangeScenarioExcel(builder: flatbuffers.Builder, d
 
 def pack_ExcelDB_EventContentCharacterBonusExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentCharacterBonus") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
     EventContentItemType_vec = 0
     if 'EventContentItemType' in data:
         EventContentItemType_items = data['EventContentItemType']
@@ -8256,7 +8283,7 @@ def pack_ExcelDB_EventContentCharacterBonusExcel(builder: flatbuffers.Builder, d
         BonusPercentage_items = data['BonusPercentage']
         ExcelDB.EventContentCharacterBonusExcel.StartBonusPercentageFieldVector(builder, len(BonusPercentage_items))
         for item in reversed(BonusPercentage_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         BonusPercentage_vec = builder.EndVector()
     ExcelDB.EventContentCharacterBonusExcel.Start(builder)
     ExcelDB.EventContentCharacterBonusExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -8267,8 +8294,8 @@ def pack_ExcelDB_EventContentCharacterBonusExcel(builder: flatbuffers.Builder, d
 
 def pack_ExcelDB_EventContentClueExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentClue") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    ClueId_val = convert_int(data.get('ClueId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    ClueId_val = convert_long(data.get('ClueId', 0), password)
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
     SlotClueImagePath_off = builder.CreateString(encrypt_string(data.get('SlotClueImagePath', ''), password))
     ClueImagePath_off = builder.CreateString(encrypt_string(data.get('ClueImagePath', ''), password))
@@ -8284,14 +8311,14 @@ def pack_ExcelDB_EventContentClueExcel(builder: flatbuffers.Builder, data: dict,
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.EventContentClueExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardParcelAmount_vec = 0
     if 'RewardParcelAmount' in data:
         RewardParcelAmount_items = data['RewardParcelAmount']
         ExcelDB.EventContentClueExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
         for item in reversed(RewardParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelAmount_vec = builder.EndVector()
     HintUse_val = data.get('HintUse', 0)
     Hintlocalizeid_val = convert_uint(data.get('Hintlocalizeid', 0), password)
@@ -8310,12 +8337,12 @@ def pack_ExcelDB_EventContentClueExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_EventContentClueSearchExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentClueSearch") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     TitleLocalize_val = convert_uint(data.get('TitleLocalize', 0), password)
-    SearchCostGoodsId_val = convert_int(data.get('SearchCostGoodsId', 0), password)
-    DeductionPointItemId_val = convert_int(data.get('DeductionPointItemId', 0), password)
-    InspirationConvertCount_val = convert_int(data.get('InspirationConvertCount', 0), password)
-    MaxSearchCount_val = convert_int(data.get('MaxSearchCount', 0), password)
+    SearchCostGoodsId_val = convert_long(data.get('SearchCostGoodsId', 0), password)
+    DeductionPointItemId_val = convert_long(data.get('DeductionPointItemId', 0), password)
+    InspirationConvertCount_val = convert_long(data.get('InspirationConvertCount', 0), password)
+    MaxSearchCount_val = convert_long(data.get('MaxSearchCount', 0), password)
     UsePrefabName_off = builder.CreateString(encrypt_string(data.get('UsePrefabName', ''), password))
     ClueBGImagePath_off = builder.CreateString(encrypt_string(data.get('ClueBGImagePath', ''), password))
     ExcelDB.EventContentClueSearchExcel.Start(builder)
@@ -8331,7 +8358,7 @@ def pack_ExcelDB_EventContentClueSearchExcel(builder: flatbuffers.Builder, data:
 
 def pack_ExcelDB_EventContentClueSearchRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentClueSearchReward") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     RewardParcelType_vec = 0
     if 'RewardParcelType' in data:
         RewardParcelType_items = data['RewardParcelType']
@@ -8344,14 +8371,14 @@ def pack_ExcelDB_EventContentClueSearchRewardExcel(builder: flatbuffers.Builder,
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.EventContentClueSearchRewardExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardParcelAmount_vec = 0
     if 'RewardParcelAmount' in data:
         RewardParcelAmount_items = data['RewardParcelAmount']
         ExcelDB.EventContentClueSearchRewardExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
         for item in reversed(RewardParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelAmount_vec = builder.EndVector()
     ExcelDB.EventContentClueSearchRewardExcel.Start(builder)
     ExcelDB.EventContentClueSearchRewardExcel.AddIdField(builder, Id_val)
@@ -8362,12 +8389,12 @@ def pack_ExcelDB_EventContentClueSearchRewardExcel(builder: flatbuffers.Builder,
 
 def pack_ExcelDB_EventContentClueSearchRoundExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentClueSearchRound") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    Round_val = convert_int(data.get('Round', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    Round_val = convert_long(data.get('Round', 0), password)
     IsLoop_val = data.get('IsLoop', 0)
     TargetImagePath_off = builder.CreateString(encrypt_string(data.get('TargetImagePath', ''), password))
     Localizeld_val = convert_uint(data.get('Localizeld', 0), password)
-    RewardId_val = convert_int(data.get('RewardId', 0), password)
+    RewardId_val = convert_long(data.get('RewardId', 0), password)
     ClueSlotNumber_vec = 0
     if 'ClueSlotNumber' in data:
         ClueSlotNumber_items = data['ClueSlotNumber']
@@ -8380,14 +8407,14 @@ def pack_ExcelDB_EventContentClueSearchRoundExcel(builder: flatbuffers.Builder, 
         ClueId_items = data['ClueId']
         ExcelDB.EventContentClueSearchRoundExcel.StartClueIdFieldVector(builder, len(ClueId_items))
         for item in reversed(ClueId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ClueId_vec = builder.EndVector()
     ClueCostAmount_vec = 0
     if 'ClueCostAmount' in data:
         ClueCostAmount_items = data['ClueCostAmount']
         ExcelDB.EventContentClueSearchRoundExcel.StartClueCostAmountFieldVector(builder, len(ClueCostAmount_items))
         for item in reversed(ClueCostAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ClueCostAmount_vec = builder.EndVector()
     HintlocalizeId_val = convert_uint(data.get('HintlocalizeId', 0), password)
     ClearlocalizeId_val = convert_uint(data.get('ClearlocalizeId', 0), password)
@@ -8409,19 +8436,19 @@ def pack_ExcelDB_EventContentClueSearchRoundExcel(builder: flatbuffers.Builder, 
 
 def pack_ExcelDB_EventContentCollectionExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentCollection") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     UnlockConditionType_val = convert_int(data.get('UnlockConditionType', 0), password)
     UnlockConditionParameter_vec = 0
     if 'UnlockConditionParameter' in data:
         UnlockConditionParameter_items = data['UnlockConditionParameter']
         ExcelDB.EventContentCollectionExcel.StartUnlockConditionParameterFieldVector(builder, len(UnlockConditionParameter_items))
         for item in reversed(UnlockConditionParameter_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         UnlockConditionParameter_vec = builder.EndVector()
     MultipleConditionCheckType_val = convert_int(data.get('MultipleConditionCheckType', 0), password)
-    UnlockConditionCount_val = convert_int(data.get('UnlockConditionCount', 0), password)
+    UnlockConditionCount_val = convert_long(data.get('UnlockConditionCount', 0), password)
     IsObject_val = data.get('IsObject', 0)
     IsObjectOnFullResource_val = data.get('IsObjectOnFullResource', 0)
     IsHorizon_val = data.get('IsHorizon', 0)
@@ -8452,8 +8479,8 @@ def pack_ExcelDB_EventContentCollectionExcel(builder: flatbuffers.Builder, data:
 
 def pack_ExcelDB_EventContentConcentrationCardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentConcentrationCard") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    CardId_val = convert_int(data.get('CardId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    CardId_val = convert_long(data.get('CardId', 0), password)
     Rarity_val = convert_int(data.get('Rarity', 0), password)
     ImagePath_off = builder.CreateString(encrypt_string(data.get('ImagePath', ''), password))
     ExcelDB.EventContentConcentrationCardExcel.Start(builder)
@@ -8465,8 +8492,8 @@ def pack_ExcelDB_EventContentConcentrationCardExcel(builder: flatbuffers.Builder
 
 def pack_ExcelDB_EventContentConcentrationExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentConcentration") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    CostGoodsId_val = convert_int(data.get('CostGoodsId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    CostGoodsId_val = convert_long(data.get('CostGoodsId', 0), password)
     MaxCardPairCount_val = convert_int(data.get('MaxCardPairCount', 0), password)
     MaxCardOpenCount_val = convert_int(data.get('MaxCardOpenCount', 0), password)
     InstantClearRound_val = convert_int(data.get('InstantClearRound', 0), password)
@@ -8484,8 +8511,8 @@ def pack_ExcelDB_EventContentConcentrationExcel(builder: flatbuffers.Builder, da
 
 def pack_ExcelDB_EventContentConcentrationRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentConcentrationReward") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     ConcentrationRewardType_val = convert_int(data.get('ConcentrationRewardType', 0), password)
     Rarity_val = convert_int(data.get('Rarity', 0), password)
     Round_val = convert_int(data.get('Round', 0), password)
@@ -8502,7 +8529,7 @@ def pack_ExcelDB_EventContentConcentrationRewardExcel(builder: flatbuffers.Build
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.EventContentConcentrationRewardExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardParcelAmount_vec = 0
     if 'RewardParcelAmount' in data:
@@ -8525,8 +8552,8 @@ def pack_ExcelDB_EventContentConcentrationRewardExcel(builder: flatbuffers.Build
 
 def pack_ExcelDB_EventContentConcentrationVoiceExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentConcentrationVoice") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     VoiceCondition_val = convert_int(data.get('VoiceCondition', 0), password)
     VoiceClip_val = convert_uint(data.get('VoiceClip', 0), password)
     ExcelDB.EventContentConcentrationVoiceExcel.Start(builder)
@@ -8538,9 +8565,9 @@ def pack_ExcelDB_EventContentConcentrationVoiceExcel(builder: flatbuffers.Builde
 
 def pack_ExcelDB_EventContentCurrencyItemExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentCurrencyItem") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     EventContentItemType_val = convert_int(data.get('EventContentItemType', 0), password)
-    ItemUniqueId_val = convert_int(data.get('ItemUniqueId', 0), password)
+    ItemUniqueId_val = convert_long(data.get('ItemUniqueId', 0), password)
     UseShortCutContentType_off = builder.CreateString(encrypt_string(data.get('UseShortCutContentType', ''), password))
     ExcelDB.EventContentCurrencyItemExcel.Start(builder)
     ExcelDB.EventContentCurrencyItemExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -8551,10 +8578,10 @@ def pack_ExcelDB_EventContentCurrencyItemExcel(builder: flatbuffers.Builder, dat
 
 def pack_ExcelDB_EventContentDebuffRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentDebuffReward") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    EventStageId_val = convert_int(data.get('EventStageId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    EventStageId_val = convert_long(data.get('EventStageId', 0), password)
     EventContentItemType_val = convert_int(data.get('EventContentItemType', 0), password)
-    RewardPercentage_val = convert_int(data.get('RewardPercentage', 0), password)
+    RewardPercentage_val = convert_long(data.get('RewardPercentage', 0), password)
     ExcelDB.EventContentDebuffRewardExcel.Start(builder)
     ExcelDB.EventContentDebuffRewardExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.EventContentDebuffRewardExcel.AddEventStageIdField(builder, EventStageId_val)
@@ -8564,7 +8591,7 @@ def pack_ExcelDB_EventContentDebuffRewardExcel(builder: flatbuffers.Builder, dat
 
 def pack_ExcelDB_EventContentDiceRaceEffectExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentDiceRaceEffect") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     EventContentDiceRaceResultType_val = convert_int(data.get('EventContentDiceRaceResultType', 0), password)
     IsDiceResult_val = data.get('IsDiceResult', 0)
     AniClip_off = builder.CreateString(encrypt_string(data.get('AniClip', ''), password))
@@ -8585,8 +8612,8 @@ def pack_ExcelDB_EventContentDiceRaceEffectExcel(builder: flatbuffers.Builder, d
 
 def pack_ExcelDB_EventContentDiceRaceExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentDiceRace") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    DiceCostGoodsId_val = convert_int(data.get('DiceCostGoodsId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    DiceCostGoodsId_val = convert_long(data.get('DiceCostGoodsId', 0), password)
     SkipableLap_val = convert_int(data.get('SkipableLap', 0), password)
     DiceRacePawnPrefab_off = builder.CreateString(encrypt_string(data.get('DiceRacePawnPrefab', ''), password))
     IsUsingFixedDice_val = data.get('IsUsingFixedDice', 0)
@@ -8618,8 +8645,8 @@ def pack_ExcelDB_EventContentDiceRaceExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_EventContentDiceRaceNodeExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentDiceRaceNode") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    NodeId_val = convert_int(data.get('NodeId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    NodeId_val = convert_long(data.get('NodeId', 0), password)
     EventContentDiceRaceNodeType_val = convert_int(data.get('EventContentDiceRaceNodeType', 0), password)
     MoveForwardTypeArg_val = convert_int(data.get('MoveForwardTypeArg', 0), password)
     RewardParcelType_vec = 0
@@ -8634,14 +8661,14 @@ def pack_ExcelDB_EventContentDiceRaceNodeExcel(builder: flatbuffers.Builder, dat
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.EventContentDiceRaceNodeExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardAmount_vec = 0
     if 'RewardAmount' in data:
         RewardAmount_items = data['RewardAmount']
         ExcelDB.EventContentDiceRaceNodeExcel.StartRewardAmountFieldVector(builder, len(RewardAmount_items))
         for item in reversed(RewardAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardAmount_vec = builder.EndVector()
     ExcelDB.EventContentDiceRaceNodeExcel.Start(builder)
     ExcelDB.EventContentDiceRaceNodeExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -8655,9 +8682,9 @@ def pack_ExcelDB_EventContentDiceRaceNodeExcel(builder: flatbuffers.Builder, dat
 
 def pack_ExcelDB_EventContentDiceRaceProbExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentDiceRaceProb") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     EventContentDiceRaceResultType_val = convert_int(data.get('EventContentDiceRaceResultType', 0), password)
-    CostItemId_val = convert_int(data.get('CostItemId', 0), password)
+    CostItemId_val = convert_long(data.get('CostItemId', 0), password)
     CostItemAmount_val = convert_int(data.get('CostItemAmount', 0), password)
     DiceResult_val = convert_int(data.get('DiceResult', 0), password)
     Prob_val = convert_int(data.get('Prob', 0), password)
@@ -8672,8 +8699,8 @@ def pack_ExcelDB_EventContentDiceRaceProbExcel(builder: flatbuffers.Builder, dat
 
 def pack_ExcelDB_EventContentDiceRaceTotalRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentDiceRaceTotalReward") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    RewardID_val = convert_int(data.get('RewardID', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    RewardID_val = convert_long(data.get('RewardID', 0), password)
     RequiredLapFinishCount_val = convert_int(data.get('RequiredLapFinishCount', 0), password)
     DisplayLapFinishCount_val = convert_int(data.get('DisplayLapFinishCount', 0), password)
     RewardParcelType_vec = 0
@@ -8688,14 +8715,14 @@ def pack_ExcelDB_EventContentDiceRaceTotalRewardExcel(builder: flatbuffers.Build
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.EventContentDiceRaceTotalRewardExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardParcelAmount_vec = 0
     if 'RewardParcelAmount' in data:
         RewardParcelAmount_items = data['RewardParcelAmount']
         ExcelDB.EventContentDiceRaceTotalRewardExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
         for item in reversed(RewardParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelAmount_vec = builder.EndVector()
     ExcelDB.EventContentDiceRaceTotalRewardExcel.Start(builder)
     ExcelDB.EventContentDiceRaceTotalRewardExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -8741,10 +8768,10 @@ def pack_ExcelDB_EventContentFortuneGachaModifyExcel(builder: flatbuffers.Builde
 
 def pack_ExcelDB_EventContentFortuneGachaShopExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentFortuneGachaShop") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    Id_val = convert_int(data.get('Id', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Grade_val = convert_int(data.get('Grade', 0), password)
-    CostGoodsId_val = convert_int(data.get('CostGoodsId', 0), password)
+    CostGoodsId_val = convert_long(data.get('CostGoodsId', 0), password)
     IsLegacy_val = data.get('IsLegacy', 0)
     FortuneGachaGroupId_val = convert_int(data.get('FortuneGachaGroupId', 0), password)
     Prob_val = convert_int(data.get('Prob', 0), password)
@@ -8762,14 +8789,14 @@ def pack_ExcelDB_EventContentFortuneGachaShopExcel(builder: flatbuffers.Builder,
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.EventContentFortuneGachaShopExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardParcelAmount_vec = 0
     if 'RewardParcelAmount' in data:
         RewardParcelAmount_items = data['RewardParcelAmount']
         ExcelDB.EventContentFortuneGachaShopExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
         for item in reversed(RewardParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelAmount_vec = builder.EndVector()
     ExcelDB.EventContentFortuneGachaShopExcel.Start(builder)
     ExcelDB.EventContentFortuneGachaShopExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -8788,7 +8815,7 @@ def pack_ExcelDB_EventContentFortuneGachaShopExcel(builder: flatbuffers.Builder,
 
 def pack_ExcelDB_EventContentLobbyMenuExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentLobbyMenu") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     EventContentType_val = convert_int(data.get('EventContentType', 0), password)
     IconSpriteName_off = builder.CreateString(encrypt_string(data.get('IconSpriteName', ''), password))
     ButtonText_off = builder.CreateString(encrypt_string(data.get('ButtonText', ''), password))
@@ -8809,18 +8836,18 @@ def pack_ExcelDB_EventContentLobbyMenuExcel(builder: flatbuffers.Builder, data: 
 
 def pack_ExcelDB_EventContentLocationExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentLocation") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    Id_val = convert_int(data.get('Id', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
     PrefabPath_off = builder.CreateString(encrypt_string(data.get('PrefabPath', ''), password))
     BGPath_off = builder.CreateString(encrypt_string(data.get('BGPath', ''), password))
     LocationResetScheduleCount_val = convert_int(data.get('LocationResetScheduleCount', 0), password)
     ScheduleEventPointCostParcelType_val = convert_int(data.get('ScheduleEventPointCostParcelType', 0), password)
-    ScheduleEventPointCostParcelId_val = convert_int(data.get('ScheduleEventPointCostParcelId', 0), password)
-    ScheduleEventPointCostParcelAmount_val = convert_int(data.get('ScheduleEventPointCostParcelAmount', 0), password)
+    ScheduleEventPointCostParcelId_val = convert_long(data.get('ScheduleEventPointCostParcelId', 0), password)
+    ScheduleEventPointCostParcelAmount_val = convert_long(data.get('ScheduleEventPointCostParcelAmount', 0), password)
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardParcelId_val = convert_int(data.get('RewardParcelId', 0), password)
-    InformationGroupId_val = convert_int(data.get('InformationGroupId', 0), password)
+    RewardParcelId_val = convert_long(data.get('RewardParcelId', 0), password)
+    InformationGroupId_val = convert_long(data.get('InformationGroupId', 0), password)
     ExcelDB.EventContentLocationExcel.Start(builder)
     ExcelDB.EventContentLocationExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.EventContentLocationExcel.AddIdField(builder, Id_val)
@@ -8839,9 +8866,9 @@ def pack_ExcelDB_EventContentLocationExcel(builder: flatbuffers.Builder, data: d
 def pack_ExcelDB_EventContentLocationRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentLocationReward") if encrypt else None
     Location_off = builder.CreateString(encrypt_string(data.get('Location', ''), password))
-    ScheduleGroupId_val = convert_int(data.get('ScheduleGroupId', 0), password)
-    OrderInGroup_val = convert_int(data.get('OrderInGroup', 0), password)
-    Id_val = convert_int(data.get('Id', 0), password)
+    ScheduleGroupId_val = convert_long(data.get('ScheduleGroupId', 0), password)
+    OrderInGroup_val = convert_long(data.get('OrderInGroup', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     ProgressTexture_off = builder.CreateString(encrypt_string(data.get('ProgressTexture', ''), password))
     VoiceId_vec = 0
     if 'VoiceId' in data:
@@ -8851,12 +8878,12 @@ def pack_ExcelDB_EventContentLocationRewardExcel(builder: flatbuffers.Builder, d
             builder.PrependUint32(convert_uint(item, password))
         VoiceId_vec = builder.EndVector()
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
-    LocationRank_val = convert_int(data.get('LocationRank', 0), password)
-    FavorExp_val = convert_int(data.get('FavorExp', 0), password)
-    SecretStoneAmount_val = convert_int(data.get('SecretStoneAmount', 0), password)
-    SecretStoneProb_val = convert_int(data.get('SecretStoneProb', 0), password)
-    ExtraFavorExp_val = convert_int(data.get('ExtraFavorExp', 0), password)
-    ExtraFavorExpProb_val = convert_int(data.get('ExtraFavorExpProb', 0), password)
+    LocationRank_val = convert_long(data.get('LocationRank', 0), password)
+    FavorExp_val = convert_long(data.get('FavorExp', 0), password)
+    SecretStoneAmount_val = convert_long(data.get('SecretStoneAmount', 0), password)
+    SecretStoneProb_val = convert_long(data.get('SecretStoneProb', 0), password)
+    ExtraFavorExp_val = convert_long(data.get('ExtraFavorExp', 0), password)
+    ExtraFavorExpProb_val = convert_long(data.get('ExtraFavorExpProb', 0), password)
     ExtraRewardParcelType_vec = 0
     if 'ExtraRewardParcelType' in data:
         ExtraRewardParcelType_items = data['ExtraRewardParcelType']
@@ -8869,21 +8896,21 @@ def pack_ExcelDB_EventContentLocationRewardExcel(builder: flatbuffers.Builder, d
         ExtraRewardParcelId_items = data['ExtraRewardParcelId']
         ExcelDB.EventContentLocationRewardExcel.StartExtraRewardParcelIdFieldVector(builder, len(ExtraRewardParcelId_items))
         for item in reversed(ExtraRewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ExtraRewardParcelId_vec = builder.EndVector()
     ExtraRewardAmount_vec = 0
     if 'ExtraRewardAmount' in data:
         ExtraRewardAmount_items = data['ExtraRewardAmount']
         ExcelDB.EventContentLocationRewardExcel.StartExtraRewardAmountFieldVector(builder, len(ExtraRewardAmount_items))
         for item in reversed(ExtraRewardAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ExtraRewardAmount_vec = builder.EndVector()
     ExtraRewardProb_vec = 0
     if 'ExtraRewardProb' in data:
         ExtraRewardProb_items = data['ExtraRewardProb']
         ExcelDB.EventContentLocationRewardExcel.StartExtraRewardProbFieldVector(builder, len(ExtraRewardProb_items))
         for item in reversed(ExtraRewardProb_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ExtraRewardProb_vec = builder.EndVector()
     IsExtraRewardDisplayed_vec = 0
     if 'IsExtraRewardDisplayed' in data:
@@ -8904,14 +8931,14 @@ def pack_ExcelDB_EventContentLocationRewardExcel(builder: flatbuffers.Builder, d
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.EventContentLocationRewardExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardAmount_vec = 0
     if 'RewardAmount' in data:
         RewardAmount_items = data['RewardAmount']
         ExcelDB.EventContentLocationRewardExcel.StartRewardAmountFieldVector(builder, len(RewardAmount_items))
         for item in reversed(RewardAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardAmount_vec = builder.EndVector()
     ExcelDB.EventContentLocationRewardExcel.Start(builder)
     ExcelDB.EventContentLocationRewardExcel.AddLocationField(builder, Location_off)
@@ -8939,17 +8966,17 @@ def pack_ExcelDB_EventContentLocationRewardExcel(builder: flatbuffers.Builder, d
 
 def pack_ExcelDB_EventContentMeetupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentMeetup") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
-    ConditionScenarioGroupId_val = convert_int(data.get('ConditionScenarioGroupId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
+    ConditionScenarioGroupId_val = convert_long(data.get('ConditionScenarioGroupId', 0), password)
     ConditionType_val = convert_int(data.get('ConditionType', 0), password)
     ConditionParameter_vec = 0
     if 'ConditionParameter' in data:
         ConditionParameter_items = data['ConditionParameter']
         ExcelDB.EventContentMeetupExcel.StartConditionParameterFieldVector(builder, len(ConditionParameter_items))
         for item in reversed(ConditionParameter_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ConditionParameter_vec = builder.EndVector()
     ConditionPrintType_val = convert_int(data.get('ConditionPrintType', 0), password)
     ExcelDB.EventContentMeetupExcel.Start(builder)
@@ -8964,9 +8991,9 @@ def pack_ExcelDB_EventContentMeetupExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_EventContentMeetupInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentMeetupInfo") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     CostParcelType_val = convert_int(data.get('CostParcelType', 0), password)
-    CostId_val = convert_int(data.get('CostId', 0), password)
+    CostId_val = convert_long(data.get('CostId', 0), password)
     CostAmount_val = convert_int(data.get('CostAmount', 0), password)
     ExcelDB.EventContentMeetupInfoExcel.Start(builder)
     ExcelDB.EventContentMeetupInfoExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -8990,9 +9017,9 @@ def pack_ExcelDB_EventContentMiniEventShortCutExcel(builder: flatbuffers.Builder
 
 def pack_ExcelDB_EventContentMiniEventTokenExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentMiniEventToken") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    ItemUniqueId_val = convert_int(data.get('ItemUniqueId', 0), password)
-    MaximumAmount_val = convert_int(data.get('MaximumAmount', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    ItemUniqueId_val = convert_long(data.get('ItemUniqueId', 0), password)
+    MaximumAmount_val = convert_long(data.get('MaximumAmount', 0), password)
     ExcelDB.EventContentMiniEventTokenExcel.Start(builder)
     ExcelDB.EventContentMiniEventTokenExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.EventContentMiniEventTokenExcel.AddItemUniqueIdField(builder, ItemUniqueId_val)
@@ -9001,9 +9028,9 @@ def pack_ExcelDB_EventContentMiniEventTokenExcel(builder: flatbuffers.Builder, d
 
 def pack_ExcelDB_EventContentMissionExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentMission") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     GroupName_off = builder.CreateString(encrypt_string(data.get('GroupName', ''), password))
     Category_val = convert_int(data.get('Category', 0), password)
     Description_val = convert_uint(data.get('Description', 0), password)
@@ -9011,16 +9038,16 @@ def pack_ExcelDB_EventContentMissionExcel(builder: flatbuffers.Builder, data: di
     ToastDisplayType_val = convert_int(data.get('ToastDisplayType', 0), password)
     ToastImagePath_off = builder.CreateString(encrypt_string(data.get('ToastImagePath', ''), password))
     ViewFlag_val = data.get('ViewFlag', 0)
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
     PreMissionId_vec = 0
     if 'PreMissionId' in data:
         PreMissionId_items = data['PreMissionId']
         ExcelDB.EventContentMissionExcel.StartPreMissionIdFieldVector(builder, len(PreMissionId_items))
         for item in reversed(PreMissionId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         PreMissionId_vec = builder.EndVector()
     TargetGroup_val = convert_int(data.get('TargetGroup', 0), password)
-    AccountLevel_val = convert_int(data.get('AccountLevel', 0), password)
+    AccountLevel_val = convert_long(data.get('AccountLevel', 0), password)
     ShortcutUI_vec = 0
     if 'ShortcutUI' in data:
         ShortcutUI_items = data['ShortcutUI']
@@ -9029,16 +9056,16 @@ def pack_ExcelDB_EventContentMissionExcel(builder: flatbuffers.Builder, data: di
         for offset in reversed(ShortcutUI_offsets):
             builder.PrependUOffsetTRelative(offset)
         ShortcutUI_vec = builder.EndVector()
-    ChallengeStageShortcut_val = convert_int(data.get('ChallengeStageShortcut', 0), password)
+    ChallengeStageShortcut_val = convert_long(data.get('ChallengeStageShortcut', 0), password)
     CompleteConditionType_val = convert_int(data.get('CompleteConditionType', 0), password)
     IsCompleteExtensionTime_val = data.get('IsCompleteExtensionTime', 0)
-    CompleteConditionCount_val = convert_int(data.get('CompleteConditionCount', 0), password)
+    CompleteConditionCount_val = convert_long(data.get('CompleteConditionCount', 0), password)
     CompleteConditionParameter_vec = 0
     if 'CompleteConditionParameter' in data:
         CompleteConditionParameter_items = data['CompleteConditionParameter']
         ExcelDB.EventContentMissionExcel.StartCompleteConditionParameterFieldVector(builder, len(CompleteConditionParameter_items))
         for item in reversed(CompleteConditionParameter_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         CompleteConditionParameter_vec = builder.EndVector()
     CompleteConditionParameterTag_vec = 0
     if 'CompleteConditionParameterTag' in data:
@@ -9053,9 +9080,9 @@ def pack_ExcelDB_EventContentMissionExcel(builder: flatbuffers.Builder, data: di
         CompleteConditionMissionId_items = data['CompleteConditionMissionId']
         ExcelDB.EventContentMissionExcel.StartCompleteConditionMissionIdFieldVector(builder, len(CompleteConditionMissionId_items))
         for item in reversed(CompleteConditionMissionId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         CompleteConditionMissionId_vec = builder.EndVector()
-    CompleteConditionMissionCount_val = convert_int(data.get('CompleteConditionMissionCount', 0), password)
+    CompleteConditionMissionCount_val = convert_long(data.get('CompleteConditionMissionCount', 0), password)
     MissionRewardParcelType_vec = 0
     if 'MissionRewardParcelType' in data:
         MissionRewardParcelType_items = data['MissionRewardParcelType']
@@ -9068,7 +9095,7 @@ def pack_ExcelDB_EventContentMissionExcel(builder: flatbuffers.Builder, data: di
         MissionRewardParcelId_items = data['MissionRewardParcelId']
         ExcelDB.EventContentMissionExcel.StartMissionRewardParcelIdFieldVector(builder, len(MissionRewardParcelId_items))
         for item in reversed(MissionRewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         MissionRewardParcelId_vec = builder.EndVector()
     MissionRewardAmount_vec = 0
     if 'MissionRewardAmount' in data:
@@ -9089,7 +9116,7 @@ def pack_ExcelDB_EventContentMissionExcel(builder: flatbuffers.Builder, data: di
         ConditionRewardParcelId_items = data['ConditionRewardParcelId']
         ExcelDB.EventContentMissionExcel.StartConditionRewardParcelIdFieldVector(builder, len(ConditionRewardParcelId_items))
         for item in reversed(ConditionRewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ConditionRewardParcelId_vec = builder.EndVector()
     ConditionRewardAmount_vec = 0
     if 'ConditionRewardAmount' in data:
@@ -9152,8 +9179,8 @@ def pack_ExcelDB_EventContentNotifyExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_EventContentPlayGuideExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentPlayGuide") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     IsPcBuild_val = data.get('IsPcBuild', 0)
     DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
     GuideTitle_off = builder.CreateString(encrypt_string(data.get('GuideTitle', ''), password))
@@ -9171,12 +9198,12 @@ def pack_ExcelDB_EventContentPlayGuideExcel(builder: flatbuffers.Builder, data: 
 
 def pack_ExcelDB_EventContentScenarioExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentScenario") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     ReturnScenarioPlay_val = data.get('ReturnScenarioPlay', 0)
     ReplayDisplayGroup_val = convert_int(data.get('ReplayDisplayGroup', 0), password)
-    Order_val = convert_int(data.get('Order', 0), password)
-    RecollectionNumber_val = convert_int(data.get('RecollectionNumber', 0), password)
+    Order_val = convert_long(data.get('Order', 0), password)
+    RecollectionNumber_val = convert_long(data.get('RecollectionNumber', 0), password)
     IsRecollection_val = data.get('IsRecollection', 0)
     IsMeetup_val = data.get('IsMeetup', 0)
     IsOmnibus_val = data.get('IsOmnibus', 0)
@@ -9185,12 +9212,12 @@ def pack_ExcelDB_EventContentScenarioExcel(builder: flatbuffers.Builder, data: d
         ScenarioGroupId_items = data['ScenarioGroupId']
         ExcelDB.EventContentScenarioExcel.StartScenarioGroupIdFieldVector(builder, len(ScenarioGroupId_items))
         for item in reversed(ScenarioGroupId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ScenarioGroupId_vec = builder.EndVector()
     ScenarioConditionType_val = convert_int(data.get('ScenarioConditionType', 0), password)
-    ConditionAmount_val = convert_int(data.get('ConditionAmount', 0), password)
-    ConditionEventContentId_val = convert_int(data.get('ConditionEventContentId', 0), password)
-    ClearedScenarioGroupId_val = convert_int(data.get('ClearedScenarioGroupId', 0), password)
+    ConditionAmount_val = convert_long(data.get('ConditionAmount', 0), password)
+    ConditionEventContentId_val = convert_long(data.get('ConditionEventContentId', 0), password)
+    ClearedScenarioGroupId_val = convert_long(data.get('ClearedScenarioGroupId', 0), password)
     RecollectionSummaryLocalizeScenarioId_val = convert_uint(data.get('RecollectionSummaryLocalizeScenarioId', 0), password)
     RecollectionResource_off = builder.CreateString(encrypt_string(data.get('RecollectionResource', ''), password))
     IsRecollectionHorizon_val = data.get('IsRecollectionHorizon', 0)
@@ -9206,7 +9233,7 @@ def pack_ExcelDB_EventContentScenarioExcel(builder: flatbuffers.Builder, data: d
         RewardId_items = data['RewardId']
         ExcelDB.EventContentScenarioExcel.StartRewardIdFieldVector(builder, len(RewardId_items))
         for item in reversed(RewardId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardId_vec = builder.EndVector()
     RewardAmount_vec = 0
     if 'RewardAmount' in data:
@@ -9240,8 +9267,8 @@ def pack_ExcelDB_EventContentScenarioExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_EventContentSeasonExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentSeason") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    OriginalEventContentId_val = convert_int(data.get('OriginalEventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    OriginalEventContentId_val = convert_long(data.get('OriginalEventContentId', 0), password)
     IsReturn_val = data.get('IsReturn', 0)
     Name_off = builder.CreateString(encrypt_string(data.get('Name', ''), password))
     EventContentType_val = convert_int(data.get('EventContentType', 0), password)
@@ -9251,29 +9278,29 @@ def pack_ExcelDB_EventContentSeasonExcel(builder: flatbuffers.Builder, data: dic
         EventCampaignStageId_items = data['EventCampaignStageId']
         ExcelDB.EventContentSeasonExcel.StartEventCampaignStageIdFieldVector(builder, len(EventCampaignStageId_items))
         for item in reversed(EventCampaignStageId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         EventCampaignStageId_vec = builder.EndVector()
     ScenarioModeId_vec = 0
     if 'ScenarioModeId' in data:
         ScenarioModeId_items = data['ScenarioModeId']
         ExcelDB.EventContentSeasonExcel.StartScenarioModeIdFieldVector(builder, len(ScenarioModeId_items))
         for item in reversed(ScenarioModeId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ScenarioModeId_vec = builder.EndVector()
     ScenarioGroupId_vec = 0
     if 'ScenarioGroupId' in data:
         ScenarioGroupId_items = data['ScenarioGroupId']
         ExcelDB.EventContentSeasonExcel.StartScenarioGroupIdFieldVector(builder, len(ScenarioGroupId_items))
         for item in reversed(ScenarioGroupId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ScenarioGroupId_vec = builder.EndVector()
     EventDisplay_val = data.get('EventDisplay', 0)
     IconOrder_val = convert_int(data.get('IconOrder', 0), password)
     SubEventType_val = convert_int(data.get('SubEventType', 0), password)
     SubEvent_val = data.get('SubEvent', 0)
-    EventItemId_val = convert_int(data.get('EventItemId', 0), password)
-    MainEventId_val = convert_int(data.get('MainEventId', 0), password)
-    EventChangeOpenCondition_val = convert_int(data.get('EventChangeOpenCondition', 0), password)
+    EventItemId_val = convert_long(data.get('EventItemId', 0), password)
+    MainEventId_val = convert_long(data.get('MainEventId', 0), password)
+    EventChangeOpenCondition_val = convert_long(data.get('EventChangeOpenCondition', 0), password)
     BeforehandExposedTime_off = builder.CreateString(encrypt_string(data.get('BeforehandExposedTime', ''), password))
     EventContentOpenTime_off = builder.CreateString(encrypt_string(data.get('EventContentOpenTime', ''), password))
     EventContentCloseNoteTime_off = builder.CreateString(encrypt_string(data.get('EventContentCloseNoteTime', ''), password))
@@ -9282,17 +9309,17 @@ def pack_ExcelDB_EventContentSeasonExcel(builder: flatbuffers.Builder, data: dic
     MainIconParcelPath_off = builder.CreateString(encrypt_string(data.get('MainIconParcelPath', ''), password))
     SubIconParcelPath_off = builder.CreateString(encrypt_string(data.get('SubIconParcelPath', ''), password))
     BeforehandBgImagePath_off = builder.CreateString(encrypt_string(data.get('BeforehandBgImagePath', ''), password))
-    MinigamePrologScenarioGroupId_val = convert_int(data.get('MinigamePrologScenarioGroupId', 0), password)
+    MinigamePrologScenarioGroupId_val = convert_long(data.get('MinigamePrologScenarioGroupId', 0), password)
     BeforehandScenarioGroupId_vec = 0
     if 'BeforehandScenarioGroupId' in data:
         BeforehandScenarioGroupId_items = data['BeforehandScenarioGroupId']
         ExcelDB.EventContentSeasonExcel.StartBeforehandScenarioGroupIdFieldVector(builder, len(BeforehandScenarioGroupId_items))
         for item in reversed(BeforehandScenarioGroupId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         BeforehandScenarioGroupId_vec = builder.EndVector()
     MainBannerImagePath_off = builder.CreateString(encrypt_string(data.get('MainBannerImagePath', ''), password))
     MainBgImagePath_off = builder.CreateString(encrypt_string(data.get('MainBgImagePath', ''), password))
-    ShiftTriggerStageId_val = convert_int(data.get('ShiftTriggerStageId', 0), password)
+    ShiftTriggerStageId_val = convert_long(data.get('ShiftTriggerStageId', 0), password)
     ShiftMainBgImagePath_off = builder.CreateString(encrypt_string(data.get('ShiftMainBgImagePath', ''), password))
     MinigameLobbyPrefabName_off = builder.CreateString(encrypt_string(data.get('MinigameLobbyPrefabName', ''), password))
     MinigameVictoryPrefabName_off = builder.CreateString(encrypt_string(data.get('MinigameVictoryPrefabName', ''), password))
@@ -9301,10 +9328,10 @@ def pack_ExcelDB_EventContentSeasonExcel(builder: flatbuffers.Builder, data: dic
     CardBgImagePath_off = builder.CreateString(encrypt_string(data.get('CardBgImagePath', ''), password))
     EventAssist_val = data.get('EventAssist', 0)
     EventContentReleaseType_val = convert_int(data.get('EventContentReleaseType', 0), password)
-    EventContentStageRewardIdPermanent_val = convert_int(data.get('EventContentStageRewardIdPermanent', 0), password)
+    EventContentStageRewardIdPermanent_val = convert_long(data.get('EventContentStageRewardIdPermanent', 0), password)
     RewardTagPermanent_val = encrypt_float(data.get('RewardTagPermanent', 0), password)
-    MiniEventShortCutScenarioModeId_val = convert_int(data.get('MiniEventShortCutScenarioModeId', 0), password)
-    ScenarioContentCollectionGroupId_val = convert_int(data.get('ScenarioContentCollectionGroupId', 0), password)
+    MiniEventShortCutScenarioModeId_val = convert_long(data.get('MiniEventShortCutScenarioModeId', 0), password)
+    ScenarioContentCollectionGroupId_val = convert_long(data.get('ScenarioContentCollectionGroupId', 0), password)
     ExcelDB.EventContentSeasonExcel.Start(builder)
     ExcelDB.EventContentSeasonExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.EventContentSeasonExcel.AddOriginalEventContentIdField(builder, OriginalEventContentId_val)
@@ -9351,8 +9378,8 @@ def pack_ExcelDB_EventContentSeasonExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_EventContentShopExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentShop") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    Id_val = convert_int(data.get('Id', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
     CategoryType_val = encrypt_float(data.get('CategoryType', 0), password)
     IsLegacy_val = data.get('IsLegacy', 0)
@@ -9361,13 +9388,13 @@ def pack_ExcelDB_EventContentShopExcel(builder: flatbuffers.Builder, data: dict,
         GoodsId_items = data['GoodsId']
         ExcelDB.EventContentShopExcel.StartGoodsIdFieldVector(builder, len(GoodsId_items))
         for item in reversed(GoodsId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         GoodsId_vec = builder.EndVector()
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
     SalePeriodFrom_off = builder.CreateString(encrypt_string(data.get('SalePeriodFrom', ''), password))
     SalePeriodTo_off = builder.CreateString(encrypt_string(data.get('SalePeriodTo', ''), password))
-    PurchaseCooltimeMin_val = convert_int(data.get('PurchaseCooltimeMin', 0), password)
-    PurchaseCountLimit_val = convert_int(data.get('PurchaseCountLimit', 0), password)
+    PurchaseCooltimeMin_val = convert_long(data.get('PurchaseCooltimeMin', 0), password)
+    PurchaseCountLimit_val = convert_long(data.get('PurchaseCountLimit', 0), password)
     PurchaseCountResetType_val = convert_int(data.get('PurchaseCountResetType', 0), password)
     BuyReportEventName_off = builder.CreateString(encrypt_string(data.get('BuyReportEventName', ''), password))
     RestrictBuyWhenInventoryFull_val = data.get('RestrictBuyWhenInventoryFull', 0)
@@ -9390,7 +9417,7 @@ def pack_ExcelDB_EventContentShopExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_EventContentShopInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentShopInfo") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     CategoryType_val = encrypt_float(data.get('CategoryType', 0), password)
     LocalizeCode_val = convert_uint(data.get('LocalizeCode', 0), password)
     CostParcelType_vec = 0
@@ -9405,18 +9432,18 @@ def pack_ExcelDB_EventContentShopInfoExcel(builder: flatbuffers.Builder, data: d
         CostParcelId_items = data['CostParcelId']
         ExcelDB.EventContentShopInfoExcel.StartCostParcelIdFieldVector(builder, len(CostParcelId_items))
         for item in reversed(CostParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         CostParcelId_vec = builder.EndVector()
     IsRefresh_val = data.get('IsRefresh', 0)
     IsSoldOutDimmed_val = data.get('IsSoldOutDimmed', 0)
-    AutoRefreshCoolTime_val = convert_int(data.get('AutoRefreshCoolTime', 0), password)
-    RefreshAbleCount_val = convert_int(data.get('RefreshAbleCount', 0), password)
+    AutoRefreshCoolTime_val = convert_long(data.get('AutoRefreshCoolTime', 0), password)
+    RefreshAbleCount_val = convert_long(data.get('RefreshAbleCount', 0), password)
     GoodsId_vec = 0
     if 'GoodsId' in data:
         GoodsId_items = data['GoodsId']
         ExcelDB.EventContentShopInfoExcel.StartGoodsIdFieldVector(builder, len(GoodsId_items))
         for item in reversed(GoodsId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         GoodsId_vec = builder.EndVector()
     OpenPeriodFrom_off = builder.CreateString(encrypt_string(data.get('OpenPeriodFrom', ''), password))
     OpenPeriodTo_off = builder.CreateString(encrypt_string(data.get('OpenPeriodTo', ''), password))
@@ -9439,12 +9466,12 @@ def pack_ExcelDB_EventContentShopInfoExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_EventContentShopRefreshExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentShopRefresh") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    Id_val = convert_int(data.get('Id', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
     IsLegacy_val = data.get('IsLegacy', 0)
-    GoodsId_val = convert_int(data.get('GoodsId', 0), password)
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    GoodsId_val = convert_long(data.get('GoodsId', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
     CategoryType_val = encrypt_float(data.get('CategoryType', 0), password)
     RefreshGroup_val = convert_int(data.get('RefreshGroup', 0), password)
     Prob_val = convert_int(data.get('Prob', 0), password)
@@ -9466,8 +9493,8 @@ def pack_ExcelDB_EventContentShopRefreshExcel(builder: flatbuffers.Builder, data
 
 def pack_ExcelDB_EventContentSpecialOperationsExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentSpecialOperations") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    PointItemId_val = convert_int(data.get('PointItemId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    PointItemId_val = convert_long(data.get('PointItemId', 0), password)
     ExcelDB.EventContentSpecialOperationsExcel.Start(builder)
     ExcelDB.EventContentSpecialOperationsExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.EventContentSpecialOperationsExcel.AddPointItemIdField(builder, PointItemId_val)
@@ -9475,9 +9502,9 @@ def pack_ExcelDB_EventContentSpecialOperationsExcel(builder: flatbuffers.Builder
 
 def pack_ExcelDB_EventContentSpineDialogOffsetExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentSpineDialogOffset") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     EventContentType_val = convert_int(data.get('EventContentType', 0), password)
-    CostumeUniqueId_val = convert_int(data.get('CostumeUniqueId', 0), password)
+    CostumeUniqueId_val = convert_long(data.get('CostumeUniqueId', 0), password)
     SpineOffsetX_val = encrypt_float(data.get('SpineOffsetX', 0), password)
     SpineOffsetY_val = encrypt_float(data.get('SpineOffsetY', 0), password)
     DialogOffsetX_val = encrypt_float(data.get('DialogOffsetX', 0), password)
@@ -9494,13 +9521,13 @@ def pack_ExcelDB_EventContentSpineDialogOffsetExcel(builder: flatbuffers.Builder
 
 def pack_ExcelDB_EventContentSpineDisplayPeriodExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentSpineDisplayPeriod") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     DialogCategory_val = convert_int(data.get('DialogCategory', 0), password)
-    CostumeUniqueId_val = convert_int(data.get('CostumeUniqueId', 0), password)
+    CostumeUniqueId_val = convert_long(data.get('CostumeUniqueId', 0), password)
     ShowPeriodFrom_off = builder.CreateString(encrypt_string(data.get('ShowPeriodFrom', ''), password))
     ShowPeriodTo_off = builder.CreateString(encrypt_string(data.get('ShowPeriodTo', ''), password))
-    ShowWorldRaidConditionIDFrom_val = convert_int(data.get('ShowWorldRaidConditionIDFrom', 0), password)
-    ShowWorldRaidConditionIDTo_val = convert_int(data.get('ShowWorldRaidConditionIDTo', 0), password)
+    ShowWorldRaidConditionIDFrom_val = convert_long(data.get('ShowWorldRaidConditionIDFrom', 0), password)
+    ShowWorldRaidConditionIDTo_val = convert_long(data.get('ShowWorldRaidConditionIDTo', 0), password)
     ExcelDB.EventContentSpineDisplayPeriodExcel.Start(builder)
     ExcelDB.EventContentSpineDisplayPeriodExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.EventContentSpineDisplayPeriodExcel.AddDialogCategoryField(builder, DialogCategory_val)
@@ -9513,11 +9540,11 @@ def pack_ExcelDB_EventContentSpineDisplayPeriodExcel(builder: flatbuffers.Builde
 
 def pack_ExcelDB_EventContentSpoilerPopupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentSpoilerPopup") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     SpoilerPopupTitle_val = convert_uint(data.get('SpoilerPopupTitle', 0), password)
     SpoilerPopupDescription_val = convert_uint(data.get('SpoilerPopupDescription', 0), password)
     PopupType_val = convert_int(data.get('PopupType', 0), password)
-    ConditionScenarioModeId_val = convert_int(data.get('ConditionScenarioModeId', 0), password)
+    ConditionScenarioModeId_val = convert_long(data.get('ConditionScenarioModeId', 0), password)
     ExcelDB.EventContentSpoilerPopupExcel.Start(builder)
     ExcelDB.EventContentSpoilerPopupExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.EventContentSpoilerPopupExcel.AddSpoilerPopupTitleField(builder, SpoilerPopupTitle_val)
@@ -9528,55 +9555,55 @@ def pack_ExcelDB_EventContentSpoilerPopupExcel(builder: flatbuffers.Builder, dat
 
 def pack_ExcelDB_EventContentStageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentStage") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Name_off = builder.CreateString(encrypt_string(data.get('Name', ''), password))
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     StageDifficulty_val = convert_int(data.get('StageDifficulty', 0), password)
     StageNumber_off = builder.CreateString(encrypt_string(data.get('StageNumber', ''), password))
     StageDisplay_val = convert_int(data.get('StageDisplay', 0), password)
-    PrevStageId_val = convert_int(data.get('PrevStageId', 0), password)
-    OpenDate_val = convert_int(data.get('OpenDate', 0), password)
-    OpenEventPoint_val = convert_int(data.get('OpenEventPoint', 0), password)
-    OpenConditionScenarioPermanentSubEventId_val = convert_int(data.get('OpenConditionScenarioPermanentSubEventId', 0), password)
-    PrevStageSubEventId_val = convert_int(data.get('PrevStageSubEventId', 0), password)
-    OpenConditionScenarioId_val = convert_int(data.get('OpenConditionScenarioId', 0), password)
+    PrevStageId_val = convert_long(data.get('PrevStageId', 0), password)
+    OpenDate_val = convert_long(data.get('OpenDate', 0), password)
+    OpenEventPoint_val = convert_long(data.get('OpenEventPoint', 0), password)
+    OpenConditionScenarioPermanentSubEventId_val = convert_long(data.get('OpenConditionScenarioPermanentSubEventId', 0), password)
+    PrevStageSubEventId_val = convert_long(data.get('PrevStageSubEventId', 0), password)
+    OpenConditionScenarioId_val = convert_long(data.get('OpenConditionScenarioId', 0), password)
     OpenConditionContentType_val = convert_int(data.get('OpenConditionContentType', 0), password)
-    OpenConditionContentId_val = convert_int(data.get('OpenConditionContentId', 0), password)
-    BattleDuration_val = convert_int(data.get('BattleDuration', 0), password)
+    OpenConditionContentId_val = convert_long(data.get('OpenConditionContentId', 0), password)
+    BattleDuration_val = convert_long(data.get('BattleDuration', 0), password)
     StageEnterCostType_val = convert_int(data.get('StageEnterCostType', 0), password)
-    StageEnterCostId_val = convert_int(data.get('StageEnterCostId', 0), password)
+    StageEnterCostId_val = convert_long(data.get('StageEnterCostId', 0), password)
     StageEnterCostAmount_val = convert_int(data.get('StageEnterCostAmount', 0), password)
     StageEnterEchelonCount_val = convert_int(data.get('StageEnterEchelonCount', 0), password)
-    StarConditionTacticRankSCount_val = convert_int(data.get('StarConditionTacticRankSCount', 0), password)
-    StarConditionTurnCount_val = convert_int(data.get('StarConditionTurnCount', 0), password)
+    StarConditionTacticRankSCount_val = convert_long(data.get('StarConditionTacticRankSCount', 0), password)
+    StarConditionTurnCount_val = convert_long(data.get('StarConditionTurnCount', 0), password)
     EnterScenarioGroupId_vec = 0
     if 'EnterScenarioGroupId' in data:
         EnterScenarioGroupId_items = data['EnterScenarioGroupId']
         ExcelDB.EventContentStageExcel.StartEnterScenarioGroupIdFieldVector(builder, len(EnterScenarioGroupId_items))
         for item in reversed(EnterScenarioGroupId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         EnterScenarioGroupId_vec = builder.EndVector()
     ClearScenarioGroupId_vec = 0
     if 'ClearScenarioGroupId' in data:
         ClearScenarioGroupId_items = data['ClearScenarioGroupId']
         ExcelDB.EventContentStageExcel.StartClearScenarioGroupIdFieldVector(builder, len(ClearScenarioGroupId_items))
         for item in reversed(ClearScenarioGroupId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ClearScenarioGroupId_vec = builder.EndVector()
     StrategyMap_off = builder.CreateString(encrypt_string(data.get('StrategyMap', ''), password))
     StrategyMapBG_off = builder.CreateString(encrypt_string(data.get('StrategyMapBG', ''), password))
-    EventContentStageRewardId_val = convert_int(data.get('EventContentStageRewardId', 0), password)
+    EventContentStageRewardId_val = convert_long(data.get('EventContentStageRewardId', 0), password)
     MaxTurn_val = convert_int(data.get('MaxTurn', 0), password)
     StageTopography_val = convert_int(data.get('StageTopography', 0), password)
     RecommandLevel_val = convert_int(data.get('RecommandLevel', 0), password)
-    BgmId_val = convert_int(data.get('BgmId', 0), password)
+    BgmId_val = convert_long(data.get('BgmId', 0), password)
     StrategyEnvironment_val = convert_int(data.get('StrategyEnvironment', 0), password)
-    GroundID_val = convert_int(data.get('GroundID', 0), password)
+    GroundID_val = convert_long(data.get('GroundID', 0), password)
     ContentType_val = convert_int(data.get('ContentType', 0), password)
-    BGMId_val = convert_int(data.get('BGMId', 0), password)
+    BGMId_val = convert_long(data.get('BGMId', 0), password)
     InstantClear_val = data.get('InstantClear', 0)
-    BuffContentId_val = convert_int(data.get('BuffContentId', 0), password)
-    FixedEchelonId_val = convert_int(data.get('FixedEchelonId', 0), password)
+    BuffContentId_val = convert_long(data.get('BuffContentId', 0), password)
+    FixedEchelonId_val = convert_long(data.get('FixedEchelonId', 0), password)
     ChallengeDisplay_val = data.get('ChallengeDisplay', 0)
     StarGoal_vec = 0
     if 'StarGoal' in data:
@@ -9645,11 +9672,11 @@ def pack_ExcelDB_EventContentStageExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_EventContentStageRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentStageReward") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     RewardTag_val = encrypt_float(data.get('RewardTag', 0), password)
     RewardProb_val = convert_int(data.get('RewardProb', 0), password)
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardId_val = convert_int(data.get('RewardId', 0), password)
+    RewardId_val = convert_long(data.get('RewardId', 0), password)
     RewardAmount_val = convert_int(data.get('RewardAmount', 0), password)
     IsDisplayed_val = data.get('IsDisplayed', 0)
     ExcelDB.EventContentStageRewardExcel.Start(builder)
@@ -9664,9 +9691,9 @@ def pack_ExcelDB_EventContentStageRewardExcel(builder: flatbuffers.Builder, data
 
 def pack_ExcelDB_EventContentStageTotalRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentStageTotalReward") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    RequiredEventItemAmount_val = convert_int(data.get('RequiredEventItemAmount', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    RequiredEventItemAmount_val = convert_long(data.get('RequiredEventItemAmount', 0), password)
     RewardParcelType_vec = 0
     if 'RewardParcelType' in data:
         RewardParcelType_items = data['RewardParcelType']
@@ -9679,14 +9706,14 @@ def pack_ExcelDB_EventContentStageTotalRewardExcel(builder: flatbuffers.Builder,
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.EventContentStageTotalRewardExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardParcelAmount_vec = 0
     if 'RewardParcelAmount' in data:
         RewardParcelAmount_items = data['RewardParcelAmount']
         ExcelDB.EventContentStageTotalRewardExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
         for item in reversed(RewardParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelAmount_vec = builder.EndVector()
     ExcelDB.EventContentStageTotalRewardExcel.Start(builder)
     ExcelDB.EventContentStageTotalRewardExcel.AddIdField(builder, Id_val)
@@ -9699,7 +9726,7 @@ def pack_ExcelDB_EventContentStageTotalRewardExcel(builder: flatbuffers.Builder,
 
 def pack_ExcelDB_EventContentTreasureCellRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentTreasureCellReward") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     LocalizeCodeID_off = builder.CreateString(encrypt_string(data.get('LocalizeCodeID', ''), password))
     RewardParcelType_vec = 0
     if 'RewardParcelType' in data:
@@ -9713,14 +9740,14 @@ def pack_ExcelDB_EventContentTreasureCellRewardExcel(builder: flatbuffers.Builde
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.EventContentTreasureCellRewardExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardParcelAmount_vec = 0
     if 'RewardParcelAmount' in data:
         RewardParcelAmount_items = data['RewardParcelAmount']
         ExcelDB.EventContentTreasureCellRewardExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
         for item in reversed(RewardParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelAmount_vec = builder.EndVector()
     ExcelDB.EventContentTreasureCellRewardExcel.Start(builder)
     ExcelDB.EventContentTreasureCellRewardExcel.AddIdField(builder, Id_val)
@@ -9732,7 +9759,7 @@ def pack_ExcelDB_EventContentTreasureCellRewardExcel(builder: flatbuffers.Builde
 
 def pack_ExcelDB_EventContentTreasureExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentTreasure") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     TitleLocalize_off = builder.CreateString(encrypt_string(data.get('TitleLocalize', ''), password))
     LoopRound_val = convert_int(data.get('LoopRound', 0), password)
     UsePrefabName_off = builder.CreateString(encrypt_string(data.get('UsePrefabName', ''), password))
@@ -9749,7 +9776,7 @@ def pack_ExcelDB_EventContentTreasureExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_EventContentTreasureRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentTreasureReward") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     LocalizeCodeID_off = builder.CreateString(encrypt_string(data.get('LocalizeCodeID', ''), password))
     CellUnderImageWidth_val = convert_int(data.get('CellUnderImageWidth', 0), password)
     CellUnderImageHeight_val = convert_int(data.get('CellUnderImageHeight', 0), password)
@@ -9766,14 +9793,14 @@ def pack_ExcelDB_EventContentTreasureRewardExcel(builder: flatbuffers.Builder, d
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.EventContentTreasureRewardExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardParcelAmount_vec = 0
     if 'RewardParcelAmount' in data:
         RewardParcelAmount_items = data['RewardParcelAmount']
         ExcelDB.EventContentTreasureRewardExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
         for item in reversed(RewardParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelAmount_vec = builder.EndVector()
     CellUnderImagePath_off = builder.CreateString(encrypt_string(data.get('CellUnderImagePath', ''), password))
     TreasureSmallImagePath_off = builder.CreateString(encrypt_string(data.get('TreasureSmallImagePath', ''), password))
@@ -9794,7 +9821,7 @@ def pack_ExcelDB_EventContentTreasureRewardExcel(builder: flatbuffers.Builder, d
 
 def pack_ExcelDB_EventContentTreasureRoundExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentTreasureRound") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     TreasureRound_val = convert_int(data.get('TreasureRound', 0), password)
     TreasureRoundSize_vec = 0
     if 'TreasureRoundSize' in data:
@@ -9804,14 +9831,14 @@ def pack_ExcelDB_EventContentTreasureRoundExcel(builder: flatbuffers.Builder, da
             builder.PrependInt32(convert_int(item, password))
         TreasureRoundSize_vec = builder.EndVector()
     CellVisualSortUnstructed_val = data.get('CellVisualSortUnstructed', 0)
-    CellCheckGoodsId_val = convert_int(data.get('CellCheckGoodsId', 0), password)
-    CellRewardId_val = convert_int(data.get('CellRewardId', 0), password)
+    CellCheckGoodsId_val = convert_long(data.get('CellCheckGoodsId', 0), password)
+    CellRewardId_val = convert_long(data.get('CellRewardId', 0), password)
     RewardID_vec = 0
     if 'RewardID' in data:
         RewardID_items = data['RewardID']
         ExcelDB.EventContentTreasureRoundExcel.StartRewardIDFieldVector(builder, len(RewardID_items))
         for item in reversed(RewardID_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardID_vec = builder.EndVector()
     RewardAmount_vec = 0
     if 'RewardAmount' in data:
@@ -9821,7 +9848,7 @@ def pack_ExcelDB_EventContentTreasureRoundExcel(builder: flatbuffers.Builder, da
             builder.PrependInt32(convert_int(item, password))
         RewardAmount_vec = builder.EndVector()
     TreasureCellImagePath_off = builder.CreateString(encrypt_string(data.get('TreasureCellImagePath', ''), password))
-    CertainOpenGoodsId_val = convert_int(data.get('CertainOpenGoodsId', 0), password)
+    CertainOpenGoodsId_val = convert_long(data.get('CertainOpenGoodsId', 0), password)
     CertainOpenChargeCount_val = convert_int(data.get('CertainOpenChargeCount', 0), password)
     ExcelDB.EventContentTreasureRoundExcel.Start(builder)
     ExcelDB.EventContentTreasureRoundExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -9839,20 +9866,20 @@ def pack_ExcelDB_EventContentTreasureRoundExcel(builder: flatbuffers.Builder, da
 
 def pack_ExcelDB_EventContentZoneExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentZone") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    OriginalZoneId_val = convert_int(data.get('OriginalZoneId', 0), password)
-    LocationId_val = convert_int(data.get('LocationId', 0), password)
-    LocationRank_val = convert_int(data.get('LocationRank', 0), password)
-    EventPointForLocationRank_val = convert_int(data.get('EventPointForLocationRank', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    OriginalZoneId_val = convert_long(data.get('OriginalZoneId', 0), password)
+    LocationId_val = convert_long(data.get('LocationId', 0), password)
+    LocationRank_val = convert_long(data.get('LocationRank', 0), password)
+    EventPointForLocationRank_val = convert_long(data.get('EventPointForLocationRank', 0), password)
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
     StudentVisitProb_vec = 0
     if 'StudentVisitProb' in data:
         StudentVisitProb_items = data['StudentVisitProb']
         ExcelDB.EventContentZoneExcel.StartStudentVisitProbFieldVector(builder, len(StudentVisitProb_items))
         for item in reversed(StudentVisitProb_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         StudentVisitProb_vec = builder.EndVector()
-    RewardGroupId_val = convert_int(data.get('RewardGroupId', 0), password)
+    RewardGroupId_val = convert_long(data.get('RewardGroupId', 0), password)
     Tags_vec = 0
     if 'Tags' in data:
         Tags_items = data['Tags']
@@ -9882,10 +9909,10 @@ def pack_ExcelDB_EventContentZoneExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_EventContentZoneVisitRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("EventContentZoneVisitReward") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    EventContentLocationId_val = convert_int(data.get('EventContentLocationId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    EventContentLocationId_val = convert_long(data.get('EventContentLocationId', 0), password)
     DevName_off = builder.CreateString(encrypt_string(data.get('DevName', ''), password))
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
     CharacterDevName_off = builder.CreateString(encrypt_string(data.get('CharacterDevName', ''), password))
     VisitRewardParcelType_vec = 0
     if 'VisitRewardParcelType' in data:
@@ -9899,21 +9926,21 @@ def pack_ExcelDB_EventContentZoneVisitRewardExcel(builder: flatbuffers.Builder, 
         VisitRewardParcelId_items = data['VisitRewardParcelId']
         ExcelDB.EventContentZoneVisitRewardExcel.StartVisitRewardParcelIdFieldVector(builder, len(VisitRewardParcelId_items))
         for item in reversed(VisitRewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         VisitRewardParcelId_vec = builder.EndVector()
     VisitRewardAmount_vec = 0
     if 'VisitRewardAmount' in data:
         VisitRewardAmount_items = data['VisitRewardAmount']
         ExcelDB.EventContentZoneVisitRewardExcel.StartVisitRewardAmountFieldVector(builder, len(VisitRewardAmount_items))
         for item in reversed(VisitRewardAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         VisitRewardAmount_vec = builder.EndVector()
     VisitRewardProb_vec = 0
     if 'VisitRewardProb' in data:
         VisitRewardProb_items = data['VisitRewardProb']
         ExcelDB.EventContentZoneVisitRewardExcel.StartVisitRewardProbFieldVector(builder, len(VisitRewardProb_items))
         for item in reversed(VisitRewardProb_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         VisitRewardProb_vec = builder.EndVector()
     ExcelDB.EventContentZoneVisitRewardExcel.Start(builder)
     ExcelDB.EventContentZoneVisitRewardExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -9929,11 +9956,11 @@ def pack_ExcelDB_EventContentZoneVisitRewardExcel(builder: flatbuffers.Builder, 
 
 def pack_ExcelDB_FarmingDungeonLocationManageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FarmingDungeonLocationManage") if encrypt else None
-    FarmingDungeonLocationId_val = convert_int(data.get('FarmingDungeonLocationId', 0), password)
+    FarmingDungeonLocationId_val = convert_long(data.get('FarmingDungeonLocationId', 0), password)
     ContentType_val = convert_int(data.get('ContentType', 0), password)
     WeekDungeonType_val = encrypt_float(data.get('WeekDungeonType', 0), password)
     SchoolDungeonType_val = convert_int(data.get('SchoolDungeonType', 0), password)
-    Order_val = convert_int(data.get('Order', 0), password)
+    Order_val = convert_long(data.get('Order', 0), password)
     OpenStartDateTime_off = builder.CreateString(encrypt_string(data.get('OpenStartDateTime', ''), password))
     OpenEndDateTime_off = builder.CreateString(encrypt_string(data.get('OpenEndDateTime', ''), password))
     LocationButtonImagePath_off = builder.CreateString(encrypt_string(data.get('LocationButtonImagePath', ''), password))
@@ -9954,52 +9981,52 @@ def pack_ExcelDB_FarmingDungeonLocationManageExcel(builder: flatbuffers.Builder,
 
 def pack_ExcelDB_FavorCollectionScoreBonusExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FavorCollectionScoreBonus") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    ScorePerOwnedStudent_val = convert_int(data.get('ScorePerOwnedStudent', 0), password)
-    ScorePerFavorRank_val = convert_int(data.get('ScorePerFavorRank', 0), password)
-    ScoreForRank20_val = convert_int(data.get('ScoreForRank20', 0), password)
-    ScoreForRank50_val = convert_int(data.get('ScoreForRank50', 0), password)
-    ScoreForRank75_val = convert_int(data.get('ScoreForRank75', 0), password)
-    ScoreForRank100_val = convert_int(data.get('ScoreForRank100', 0), password)
-    RequiredScore01_val = convert_int(data.get('RequiredScore01', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    ScorePerOwnedStudent_val = convert_long(data.get('ScorePerOwnedStudent', 0), password)
+    ScorePerFavorRank_val = convert_long(data.get('ScorePerFavorRank', 0), password)
+    ScoreForRank20_val = convert_long(data.get('ScoreForRank20', 0), password)
+    ScoreForRank50_val = convert_long(data.get('ScoreForRank50', 0), password)
+    ScoreForRank75_val = convert_long(data.get('ScoreForRank75', 0), password)
+    ScoreForRank100_val = convert_long(data.get('ScoreForRank100', 0), password)
+    RequiredScore01_val = convert_long(data.get('RequiredScore01', 0), password)
     AppliedSkillGroupId01_off = builder.CreateString(encrypt_string(data.get('AppliedSkillGroupId01', ''), password))
-    RequiredScore02_val = convert_int(data.get('RequiredScore02', 0), password)
+    RequiredScore02_val = convert_long(data.get('RequiredScore02', 0), password)
     AppliedSkillGroupId02_off = builder.CreateString(encrypt_string(data.get('AppliedSkillGroupId02', ''), password))
-    RequiredScore03_val = convert_int(data.get('RequiredScore03', 0), password)
+    RequiredScore03_val = convert_long(data.get('RequiredScore03', 0), password)
     AppliedSkillGroupId03_off = builder.CreateString(encrypt_string(data.get('AppliedSkillGroupId03', ''), password))
-    RequiredScore04_val = convert_int(data.get('RequiredScore04', 0), password)
+    RequiredScore04_val = convert_long(data.get('RequiredScore04', 0), password)
     AppliedSkillGroupId04_off = builder.CreateString(encrypt_string(data.get('AppliedSkillGroupId04', ''), password))
-    RequiredScore05_val = convert_int(data.get('RequiredScore05', 0), password)
+    RequiredScore05_val = convert_long(data.get('RequiredScore05', 0), password)
     AppliedSkillGroupId05_off = builder.CreateString(encrypt_string(data.get('AppliedSkillGroupId05', ''), password))
-    RequiredScore06_val = convert_int(data.get('RequiredScore06', 0), password)
+    RequiredScore06_val = convert_long(data.get('RequiredScore06', 0), password)
     AppliedSkillGroupId06_off = builder.CreateString(encrypt_string(data.get('AppliedSkillGroupId06', ''), password))
-    RequiredScore07_val = convert_int(data.get('RequiredScore07', 0), password)
+    RequiredScore07_val = convert_long(data.get('RequiredScore07', 0), password)
     AppliedSkillGroupId07_off = builder.CreateString(encrypt_string(data.get('AppliedSkillGroupId07', ''), password))
-    RequiredScore08_val = convert_int(data.get('RequiredScore08', 0), password)
+    RequiredScore08_val = convert_long(data.get('RequiredScore08', 0), password)
     AppliedSkillGroupId08_off = builder.CreateString(encrypt_string(data.get('AppliedSkillGroupId08', ''), password))
-    RequiredScore09_val = convert_int(data.get('RequiredScore09', 0), password)
+    RequiredScore09_val = convert_long(data.get('RequiredScore09', 0), password)
     AppliedSkillGroupId09_off = builder.CreateString(encrypt_string(data.get('AppliedSkillGroupId09', ''), password))
-    RequiredScore10_val = convert_int(data.get('RequiredScore10', 0), password)
+    RequiredScore10_val = convert_long(data.get('RequiredScore10', 0), password)
     AppliedSkillGroupId10_off = builder.CreateString(encrypt_string(data.get('AppliedSkillGroupId10', ''), password))
-    RequiredScore11_val = convert_int(data.get('RequiredScore11', 0), password)
+    RequiredScore11_val = convert_long(data.get('RequiredScore11', 0), password)
     AppliedSkillGroupId11_off = builder.CreateString(encrypt_string(data.get('AppliedSkillGroupId11', ''), password))
-    RequiredScore12_val = convert_int(data.get('RequiredScore12', 0), password)
+    RequiredScore12_val = convert_long(data.get('RequiredScore12', 0), password)
     AppliedSkillGroupId12_off = builder.CreateString(encrypt_string(data.get('AppliedSkillGroupId12', ''), password))
-    RequiredScore13_val = convert_int(data.get('RequiredScore13', 0), password)
+    RequiredScore13_val = convert_long(data.get('RequiredScore13', 0), password)
     AppliedSkillGroupId13_off = builder.CreateString(encrypt_string(data.get('AppliedSkillGroupId13', ''), password))
-    RequiredScore14_val = convert_int(data.get('RequiredScore14', 0), password)
+    RequiredScore14_val = convert_long(data.get('RequiredScore14', 0), password)
     AppliedSkillGroupId14_off = builder.CreateString(encrypt_string(data.get('AppliedSkillGroupId14', ''), password))
-    RequiredScore15_val = convert_int(data.get('RequiredScore15', 0), password)
+    RequiredScore15_val = convert_long(data.get('RequiredScore15', 0), password)
     AppliedSkillGroupId15_off = builder.CreateString(encrypt_string(data.get('AppliedSkillGroupId15', ''), password))
-    RequiredScore16_val = convert_int(data.get('RequiredScore16', 0), password)
+    RequiredScore16_val = convert_long(data.get('RequiredScore16', 0), password)
     AppliedSkillGroupId16_off = builder.CreateString(encrypt_string(data.get('AppliedSkillGroupId16', ''), password))
-    RequiredScore17_val = convert_int(data.get('RequiredScore17', 0), password)
+    RequiredScore17_val = convert_long(data.get('RequiredScore17', 0), password)
     AppliedSkillGroupId17_off = builder.CreateString(encrypt_string(data.get('AppliedSkillGroupId17', ''), password))
-    RequiredScore18_val = convert_int(data.get('RequiredScore18', 0), password)
+    RequiredScore18_val = convert_long(data.get('RequiredScore18', 0), password)
     AppliedSkillGroupId18_off = builder.CreateString(encrypt_string(data.get('AppliedSkillGroupId18', ''), password))
-    RequiredScore19_val = convert_int(data.get('RequiredScore19', 0), password)
+    RequiredScore19_val = convert_long(data.get('RequiredScore19', 0), password)
     AppliedSkillGroupId19_off = builder.CreateString(encrypt_string(data.get('AppliedSkillGroupId19', ''), password))
-    RequiredScore20_val = convert_int(data.get('RequiredScore20', 0), password)
+    RequiredScore20_val = convert_long(data.get('RequiredScore20', 0), password)
     AppliedSkillGroupId20_off = builder.CreateString(encrypt_string(data.get('AppliedSkillGroupId20', ''), password))
     ExcelDB.FavorCollectionScoreBonusExcel.Start(builder)
     ExcelDB.FavorCollectionScoreBonusExcel.AddIdField(builder, Id_val)
@@ -10053,13 +10080,13 @@ def pack_ExcelDB_FavorCollectionScoreBonusExcel(builder: flatbuffers.Builder, da
 
 def pack_ExcelDB_FavorLevelExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FavorLevel") if encrypt else None
-    Level_val = convert_int(data.get('Level', 0), password)
+    Level_val = convert_long(data.get('Level', 0), password)
     ExpType_vec = 0
     if 'ExpType' in data:
         ExpType_items = data['ExpType']
         ExcelDB.FavorLevelExcel.StartExpTypeFieldVector(builder, len(ExpType_items))
         for item in reversed(ExpType_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ExpType_vec = builder.EndVector()
     ExcelDB.FavorLevelExcel.Start(builder)
     ExcelDB.FavorLevelExcel.AddLevelField(builder, Level_val)
@@ -10068,8 +10095,8 @@ def pack_ExcelDB_FavorLevelExcel(builder: flatbuffers.Builder, data: dict, encry
 
 def pack_ExcelDB_FavorLevelRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FavorLevelReward") if encrypt else None
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
-    FavorLevel_val = convert_int(data.get('FavorLevel', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
+    FavorLevel_val = convert_long(data.get('FavorLevel', 0), password)
     StatType_vec = 0
     if 'StatType' in data:
         StatType_items = data['StatType']
@@ -10082,7 +10109,7 @@ def pack_ExcelDB_FavorLevelRewardExcel(builder: flatbuffers.Builder, data: dict,
         StatValue_items = data['StatValue']
         ExcelDB.FavorLevelRewardExcel.StartStatValueFieldVector(builder, len(StatValue_items))
         for item in reversed(StatValue_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         StatValue_vec = builder.EndVector()
     ExcelDB.FavorLevelRewardExcel.Start(builder)
     ExcelDB.FavorLevelRewardExcel.AddCharacterIdField(builder, CharacterId_val)
@@ -10093,10 +10120,10 @@ def pack_ExcelDB_FavorLevelRewardExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_FieldQuestGroupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FieldQuestGroup") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    SkipFromInteractionId_val = convert_int(data.get('SkipFromInteractionId', 0), password)
-    SkipToInteractionId_val = convert_int(data.get('SkipToInteractionId', 0), password)
-    NextSceneId_val = convert_int(data.get('NextSceneId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    SkipFromInteractionId_val = convert_long(data.get('SkipFromInteractionId', 0), password)
+    SkipToInteractionId_val = convert_long(data.get('SkipToInteractionId', 0), password)
+    NextSceneId_val = convert_long(data.get('NextSceneId', 0), password)
     SkipResultUI_val = data.get('SkipResultUI', 0)
     ExcelDB.FieldQuestGroupExcel.Start(builder)
     ExcelDB.FieldQuestGroupExcel.AddIdField(builder, Id_val)
@@ -10108,8 +10135,8 @@ def pack_ExcelDB_FieldQuestGroupExcel(builder: flatbuffers.Builder, data: dict, 
 
 def pack_ExcelDB_FieldSNSInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FieldSNSInfo") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    InteractionGroupId_val = convert_int(data.get('InteractionGroupId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    InteractionGroupId_val = convert_long(data.get('InteractionGroupId', 0), password)
     SNSStateType_val = convert_int(data.get('SNSStateType', 0), password)
     StateLocalizeKey_val = convert_uint(data.get('StateLocalizeKey', 0), password)
     DescLocalizeKey_val = convert_uint(data.get('DescLocalizeKey', 0), password)
@@ -10123,17 +10150,17 @@ def pack_ExcelDB_FieldSNSInfoExcel(builder: flatbuffers.Builder, data: dict, enc
 
 def pack_ExcelDB_FieldSNSPostExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FieldSNSPost") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    GroupInteractionId_val = convert_int(data.get('GroupInteractionId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    GroupInteractionId_val = convert_long(data.get('GroupInteractionId', 0), password)
     PostType_val = convert_int(data.get('PostType', 0), password)
-    SNSPostId_val = convert_int(data.get('SNSPostId', 0), password)
+    SNSPostId_val = convert_long(data.get('SNSPostId', 0), password)
     IsSequence_val = data.get('IsSequence', 0)
-    Order_val = convert_int(data.get('Order', 0), password)
-    DelayTime_val = convert_int(data.get('DelayTime', 0), password)
-    RepostMinNum_val = convert_int(data.get('RepostMinNum', 0), password)
-    RepostMaxNum_val = convert_int(data.get('RepostMaxNum', 0), password)
-    FavorMinNum_val = convert_int(data.get('FavorMinNum', 0), password)
-    FavorMaxNum_val = convert_int(data.get('FavorMaxNum', 0), password)
+    Order_val = convert_long(data.get('Order', 0), password)
+    DelayTime_val = convert_long(data.get('DelayTime', 0), password)
+    RepostMinNum_val = convert_long(data.get('RepostMinNum', 0), password)
+    RepostMaxNum_val = convert_long(data.get('RepostMaxNum', 0), password)
+    FavorMinNum_val = convert_long(data.get('FavorMinNum', 0), password)
+    FavorMaxNum_val = convert_long(data.get('FavorMaxNum', 0), password)
     ExcelDB.FieldSNSPostExcel.Start(builder)
     ExcelDB.FieldSNSPostExcel.AddIdField(builder, Id_val)
     ExcelDB.FieldSNSPostExcel.AddGroupInteractionIdField(builder, GroupInteractionId_val)
@@ -10150,9 +10177,9 @@ def pack_ExcelDB_FieldSNSPostExcel(builder: flatbuffers.Builder, data: dict, enc
 
 def pack_ExcelDB_FieldWarpExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FieldWarp") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
-    CurrentSceneId_val = convert_int(data.get('CurrentSceneId', 0), password)
-    ResultSceneId_val = convert_int(data.get('ResultSceneId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
+    CurrentSceneId_val = convert_long(data.get('CurrentSceneId', 0), password)
+    ResultSceneId_val = convert_long(data.get('ResultSceneId', 0), password)
     ResultSceneNameKey_val = convert_uint(data.get('ResultSceneNameKey', 0), password)
     ResultSceneImagePath_off = builder.CreateString(encrypt_string(data.get('ResultSceneImagePath', ''), password))
     ExcelDB.FieldWarpExcel.Start(builder)
@@ -10165,7 +10192,7 @@ def pack_ExcelDB_FieldWarpExcel(builder: flatbuffers.Builder, data: dict, encryp
 
 def pack_ExcelDB_FixedEchelonSettingExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FixedEchelonSetting") if encrypt else None
-    FixedEchelonID_val = convert_int(data.get('FixedEchelonID', 0), password)
+    FixedEchelonID_val = convert_long(data.get('FixedEchelonID', 0), password)
     EchelonSceneSkip_val = data.get('EchelonSceneSkip', 0)
     MainLeaderSlot_val = convert_int(data.get('MainLeaderSlot', 0), password)
     MainCharacterID_vec = 0
@@ -10173,7 +10200,7 @@ def pack_ExcelDB_FixedEchelonSettingExcel(builder: flatbuffers.Builder, data: di
         MainCharacterID_items = data['MainCharacterID']
         ExcelDB.FixedEchelonSettingExcel.StartMainCharacterIDFieldVector(builder, len(MainCharacterID_items))
         for item in reversed(MainCharacterID_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         MainCharacterID_vec = builder.EndVector()
     MainLevel_vec = 0
     if 'MainLevel' in data:
@@ -10278,7 +10305,7 @@ def pack_ExcelDB_FixedEchelonSettingExcel(builder: flatbuffers.Builder, data: di
         SupportCharacterID_items = data['SupportCharacterID']
         ExcelDB.FixedEchelonSettingExcel.StartSupportCharacterIDFieldVector(builder, len(SupportCharacterID_items))
         for item in reversed(SupportCharacterID_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         SupportCharacterID_vec = builder.EndVector()
     SupportLevel_vec = 0
     if 'SupportLevel' in data:
@@ -10378,7 +10405,7 @@ def pack_ExcelDB_FixedEchelonSettingExcel(builder: flatbuffers.Builder, data: di
         for item in reversed(SupportCharacterGearLevel_items):
             builder.PrependInt32(convert_int(item, password))
         SupportCharacterGearLevel_vec = builder.EndVector()
-    InteractionTSCharacterId_val = convert_int(data.get('InteractionTSCharacterId', 0), password)
+    InteractionTSCharacterId_val = convert_long(data.get('InteractionTSCharacterId', 0), password)
     ExcelDB.FixedEchelonSettingExcel.Start(builder)
     ExcelDB.FixedEchelonSettingExcel.AddFixedEchelonIDField(builder, FixedEchelonID_val)
     ExcelDB.FixedEchelonSettingExcel.AddEchelonSceneSkipField(builder, EchelonSceneSkip_val)
@@ -10418,15 +10445,15 @@ def pack_ExcelDB_FixedEchelonSettingExcel(builder: flatbuffers.Builder, data: di
 
 def pack_ExcelDB_FixedStrategyExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FixedStrategy") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    StageEnterEchelon01FixedEchelonId_val = convert_int(data.get('StageEnterEchelon01FixedEchelonId', 0), password)
-    StageEnterEchelon01Starttile_val = convert_int(data.get('StageEnterEchelon01Starttile', 0), password)
-    StageEnterEchelon02FixedEchelonId_val = convert_int(data.get('StageEnterEchelon02FixedEchelonId', 0), password)
-    StageEnterEchelon02Starttile_val = convert_int(data.get('StageEnterEchelon02Starttile', 0), password)
-    StageEnterEchelon03FixedEchelonId_val = convert_int(data.get('StageEnterEchelon03FixedEchelonId', 0), password)
-    StageEnterEchelon03Starttile_val = convert_int(data.get('StageEnterEchelon03Starttile', 0), password)
-    StageEnterEchelon04FixedEchelonId_val = convert_int(data.get('StageEnterEchelon04FixedEchelonId', 0), password)
-    StageEnterEchelon04Starttile_val = convert_int(data.get('StageEnterEchelon04Starttile', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    StageEnterEchelon01FixedEchelonId_val = convert_long(data.get('StageEnterEchelon01FixedEchelonId', 0), password)
+    StageEnterEchelon01Starttile_val = convert_long(data.get('StageEnterEchelon01Starttile', 0), password)
+    StageEnterEchelon02FixedEchelonId_val = convert_long(data.get('StageEnterEchelon02FixedEchelonId', 0), password)
+    StageEnterEchelon02Starttile_val = convert_long(data.get('StageEnterEchelon02Starttile', 0), password)
+    StageEnterEchelon03FixedEchelonId_val = convert_long(data.get('StageEnterEchelon03FixedEchelonId', 0), password)
+    StageEnterEchelon03Starttile_val = convert_long(data.get('StageEnterEchelon03Starttile', 0), password)
+    StageEnterEchelon04FixedEchelonId_val = convert_long(data.get('StageEnterEchelon04FixedEchelonId', 0), password)
+    StageEnterEchelon04Starttile_val = convert_long(data.get('StageEnterEchelon04Starttile', 0), password)
     ExcelDB.FixedStrategyExcel.Start(builder)
     ExcelDB.FixedStrategyExcel.AddIdField(builder, Id_val)
     ExcelDB.FixedStrategyExcel.AddStageEnterEchelon01FixedEchelonIdField(builder, StageEnterEchelon01FixedEchelonId_val)
@@ -10441,7 +10468,7 @@ def pack_ExcelDB_FixedStrategyExcel(builder: flatbuffers.Builder, data: dict, en
 
 def pack_ExcelDB_FloaterCommonExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FloaterCommon") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     TacticEntityType_val = convert_int(data.get('TacticEntityType', 0), password)
     FloaterOffsetPosX_val = convert_int(data.get('FloaterOffsetPosX', 0), password)
     FloaterOffsetPosY_val = convert_int(data.get('FloaterOffsetPosY', 0), password)
@@ -10460,8 +10487,8 @@ def pack_ExcelDB_FloaterCommonExcel(builder: flatbuffers.Builder, data: dict, en
 
 def pack_ExcelDB_FormationLocationExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FormationLocation") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    GroupID_val = convert_int(data.get('GroupID', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    GroupID_val = convert_long(data.get('GroupID', 0), password)
     SlotZ_vec = 0
     if 'SlotZ' in data:
         SlotZ_items = data['SlotZ']
@@ -10485,7 +10512,7 @@ def pack_ExcelDB_FormationLocationExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_FurnitureExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Furniture") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     ProductionStep_val = convert_int(data.get('ProductionStep', 0), password)
     Rarity_val = convert_int(data.get('Rarity', 0), password)
     Category_val = convert_int(data.get('Category', 0), password)
@@ -10493,7 +10520,7 @@ def pack_ExcelDB_FurnitureExcel(builder: flatbuffers.Builder, data: dict, encryp
     CheckFloorDecoration_val = data.get('CheckFloorDecoration', 0)
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
     StarGradeInit_val = convert_int(data.get('StarGradeInit', 0), password)
-    Tier_val = convert_int(data.get('Tier', 0), password)
+    Tier_val = convert_long(data.get('Tier', 0), password)
     Icon_off = builder.CreateString(encrypt_string(data.get('Icon', ''), password))
     SizeWidth_val = convert_int(data.get('SizeWidth', 0), password)
     SizeHeight_val = convert_int(data.get('SizeHeight', 0), password)
@@ -10506,12 +10533,12 @@ def pack_ExcelDB_FurnitureExcel(builder: flatbuffers.Builder, data: dict, encryp
     SubPrefab_off = builder.CreateString(encrypt_string(data.get('SubPrefab', ''), password))
     SubExpandPrefab_off = builder.CreateString(encrypt_string(data.get('SubExpandPrefab', ''), password))
     CornerPrefab_off = builder.CreateString(encrypt_string(data.get('CornerPrefab', ''), password))
-    StackableMax_val = convert_int(data.get('StackableMax', 0), password)
-    RecipeCraftId_val = convert_int(data.get('RecipeCraftId', 0), password)
-    SetGroudpId_val = convert_int(data.get('SetGroudpId', 0), password)
-    ComfortBonus_val = convert_int(data.get('ComfortBonus', 0), password)
-    VisitOperationType_val = convert_int(data.get('VisitOperationType', 0), password)
-    VisitBonusOperationType_val = convert_int(data.get('VisitBonusOperationType', 0), password)
+    StackableMax_val = convert_long(data.get('StackableMax', 0), password)
+    RecipeCraftId_val = convert_long(data.get('RecipeCraftId', 0), password)
+    SetGroudpId_val = convert_long(data.get('SetGroudpId', 0), password)
+    ComfortBonus_val = convert_long(data.get('ComfortBonus', 0), password)
+    VisitOperationType_val = convert_long(data.get('VisitOperationType', 0), password)
+    VisitBonusOperationType_val = convert_long(data.get('VisitBonusOperationType', 0), password)
     Tags_vec = 0
     if 'Tags' in data:
         Tags_items = data['Tags']
@@ -10519,22 +10546,22 @@ def pack_ExcelDB_FurnitureExcel(builder: flatbuffers.Builder, data: dict, encryp
         for item in reversed(Tags_items):
             builder.PrependInt32(convert_int(item, password))
         Tags_vec = builder.EndVector()
-    CraftQualityTier0_val = convert_int(data.get('CraftQualityTier0', 0), password)
-    CraftQualityTier1_val = convert_int(data.get('CraftQualityTier1', 0), password)
-    CraftQualityTier2_val = convert_int(data.get('CraftQualityTier2', 0), password)
-    ShiftingCraftQuality_val = convert_int(data.get('ShiftingCraftQuality', 0), password)
+    CraftQualityTier0_val = convert_long(data.get('CraftQualityTier0', 0), password)
+    CraftQualityTier1_val = convert_long(data.get('CraftQualityTier1', 0), password)
+    CraftQualityTier2_val = convert_long(data.get('CraftQualityTier2', 0), password)
+    ShiftingCraftQuality_val = convert_long(data.get('ShiftingCraftQuality', 0), password)
     FurnitureFunctionType_val = convert_int(data.get('FurnitureFunctionType', 0), password)
     FurnitureFunctionParameter_vec = 0
     if 'FurnitureFunctionParameter' in data:
         FurnitureFunctionParameter_items = data['FurnitureFunctionParameter']
         ExcelDB.FurnitureExcel.StartFurnitureFunctionParameterFieldVector(builder, len(FurnitureFunctionParameter_items))
         for item in reversed(FurnitureFunctionParameter_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         FurnitureFunctionParameter_vec = builder.EndVector()
-    VideoId_val = convert_int(data.get('VideoId', 0), password)
-    EventCollectionId_val = convert_int(data.get('EventCollectionId', 0), password)
-    FurnitureBubbleOffsetX_val = convert_int(data.get('FurnitureBubbleOffsetX', 0), password)
-    FurnitureBubbleOffsetY_val = convert_int(data.get('FurnitureBubbleOffsetY', 0), password)
+    VideoId_val = convert_long(data.get('VideoId', 0), password)
+    EventCollectionId_val = convert_long(data.get('EventCollectionId', 0), password)
+    FurnitureBubbleOffsetX_val = convert_long(data.get('FurnitureBubbleOffsetX', 0), password)
+    FurnitureBubbleOffsetY_val = convert_long(data.get('FurnitureBubbleOffsetY', 0), password)
     CafeCharacterStateReq_vec = 0
     if 'CafeCharacterStateReq' in data:
         CafeCharacterStateReq_items = data['CafeCharacterStateReq']
@@ -10616,7 +10643,7 @@ def pack_ExcelDB_FurnitureExcel(builder: flatbuffers.Builder, data: dict, encryp
 
 def pack_ExcelDB_FurnitureGroupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FurnitureGroup") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     GroupNameLocalize_val = convert_uint(data.get('GroupNameLocalize', 0), password)
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
     RequiredFurnitureCount_vec = 0
@@ -10631,7 +10658,7 @@ def pack_ExcelDB_FurnitureGroupExcel(builder: flatbuffers.Builder, data: dict, e
         ComfortBonus_items = data['ComfortBonus']
         ExcelDB.FurnitureGroupExcel.StartComfortBonusFieldVector(builder, len(ComfortBonus_items))
         for item in reversed(ComfortBonus_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ComfortBonus_vec = builder.EndVector()
     ExcelDB.FurnitureGroupExcel.Start(builder)
     ExcelDB.FurnitureGroupExcel.AddIdField(builder, Id_val)
@@ -10643,13 +10670,13 @@ def pack_ExcelDB_FurnitureGroupExcel(builder: flatbuffers.Builder, data: dict, e
 
 def pack_ExcelDB_FurnitureTemplateElementExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FurnitureTemplateElement") if encrypt else None
-    FurnitureTemplateId_val = convert_int(data.get('FurnitureTemplateId', 0), password)
-    FurnitureId_val = convert_int(data.get('FurnitureId', 0), password)
+    FurnitureTemplateId_val = convert_long(data.get('FurnitureTemplateId', 0), password)
+    FurnitureId_val = convert_long(data.get('FurnitureId', 0), password)
     Location_val = convert_int(data.get('Location', 0), password)
     PositionX_val = encrypt_float(data.get('PositionX', 0), password)
     PositionY_val = encrypt_float(data.get('PositionY', 0), password)
     Rotation_val = encrypt_float(data.get('Rotation', 0), password)
-    Order_val = convert_int(data.get('Order', 0), password)
+    Order_val = convert_long(data.get('Order', 0), password)
     ExcelDB.FurnitureTemplateElementExcel.Start(builder)
     ExcelDB.FurnitureTemplateElementExcel.AddFurnitureTemplateIdField(builder, FurnitureTemplateId_val)
     ExcelDB.FurnitureTemplateElementExcel.AddFurnitureIdField(builder, FurnitureId_val)
@@ -10662,7 +10689,7 @@ def pack_ExcelDB_FurnitureTemplateElementExcel(builder: flatbuffers.Builder, dat
 
 def pack_ExcelDB_FurnitureTemplateExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("FurnitureTemplate") if encrypt else None
-    FurnitureTemplateId_val = convert_int(data.get('FurnitureTemplateId', 0), password)
+    FurnitureTemplateId_val = convert_long(data.get('FurnitureTemplateId', 0), password)
     FunitureTemplateTitle_val = convert_uint(data.get('FunitureTemplateTitle', 0), password)
     ThumbnailImagePath_off = builder.CreateString(encrypt_string(data.get('ThumbnailImagePath', ''), password))
     ImagePath_off = builder.CreateString(encrypt_string(data.get('ImagePath', ''), password))
@@ -10675,13 +10702,13 @@ def pack_ExcelDB_FurnitureTemplateExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_GachaCombinedCostExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("GachaCombinedCost") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
-    Priority_val = convert_int(data.get('Priority', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
+    Priority_val = convert_long(data.get('Priority', 0), password)
     ConsumeGachaTicketType_val = convert_int(data.get('ConsumeGachaTicketType', 0), password)
-    ConsumeGachaTicketTypeAmount_val = convert_int(data.get('ConsumeGachaTicketTypeAmount', 0), password)
+    ConsumeGachaTicketTypeAmount_val = convert_long(data.get('ConsumeGachaTicketTypeAmount', 0), password)
     ConsumeParcelType_val = convert_int(data.get('ConsumeParcelType', 0), password)
-    ConsumeParcelId_val = convert_int(data.get('ConsumeParcelId', 0), password)
-    ConsumeParcelAmount_val = convert_int(data.get('ConsumeParcelAmount', 0), password)
+    ConsumeParcelId_val = convert_long(data.get('ConsumeParcelId', 0), password)
+    ConsumeParcelAmount_val = convert_long(data.get('ConsumeParcelAmount', 0), password)
     ExcelDB.GachaCombinedCostExcel.Start(builder)
     ExcelDB.GachaCombinedCostExcel.AddGroupIdField(builder, GroupId_val)
     ExcelDB.GachaCombinedCostExcel.AddPriorityField(builder, Priority_val)
@@ -10694,13 +10721,13 @@ def pack_ExcelDB_GachaCombinedCostExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_GachaCraftNodeExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("GachaCraftNode") if encrypt else None
-    ID_val = convert_int(data.get('ID', 0), password)
-    Tier_val = convert_int(data.get('Tier', 0), password)
+    ID_val = convert_long(data.get('ID', 0), password)
+    Tier_val = convert_long(data.get('Tier', 0), password)
     QuickCraftNodeDisplayOrder_val = convert_int(data.get('QuickCraftNodeDisplayOrder', 0), password)
-    NodeQuality_val = convert_int(data.get('NodeQuality', 0), password)
+    NodeQuality_val = convert_long(data.get('NodeQuality', 0), password)
     Icon_off = builder.CreateString(encrypt_string(data.get('Icon', ''), password))
     LocalizeKey_val = convert_uint(data.get('LocalizeKey', 0), password)
-    Property_val = convert_int(data.get('Property', 0), password)
+    Property_val = convert_long(data.get('Property', 0), password)
     ExcelDB.GachaCraftNodeExcel.Start(builder)
     ExcelDB.GachaCraftNodeExcel.AddIDField(builder, ID_val)
     ExcelDB.GachaCraftNodeExcel.AddTierField(builder, Tier_val)
@@ -10713,9 +10740,9 @@ def pack_ExcelDB_GachaCraftNodeExcel(builder: flatbuffers.Builder, data: dict, e
 
 def pack_ExcelDB_GachaCraftNodeGroupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("GachaCraftNodeGroup") if encrypt else None
-    NodeId_val = convert_int(data.get('NodeId', 0), password)
-    GachaGroupId_val = convert_int(data.get('GachaGroupId', 0), password)
-    ProbWeight_val = convert_int(data.get('ProbWeight', 0), password)
+    NodeId_val = convert_long(data.get('NodeId', 0), password)
+    GachaGroupId_val = convert_long(data.get('GachaGroupId', 0), password)
+    ProbWeight_val = convert_long(data.get('ProbWeight', 0), password)
     ExcelDB.GachaCraftNodeGroupExcel.Start(builder)
     ExcelDB.GachaCraftNodeGroupExcel.AddNodeIdField(builder, NodeId_val)
     ExcelDB.GachaCraftNodeGroupExcel.AddGachaGroupIdField(builder, GachaGroupId_val)
@@ -10739,10 +10766,10 @@ def pack_ExcelDB_GachaCraftOpenTagExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_GachaElementExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("GachaElement") if encrypt else None
-    ID_val = convert_int(data.get('ID', 0), password)
-    GachaGroupID_val = convert_int(data.get('GachaGroupID', 0), password)
+    ID_val = convert_long(data.get('ID', 0), password)
+    GachaGroupID_val = convert_long(data.get('GachaGroupID', 0), password)
     ParcelType_val = convert_int(data.get('ParcelType', 0), password)
-    ParcelID_val = convert_int(data.get('ParcelID', 0), password)
+    ParcelID_val = convert_long(data.get('ParcelID', 0), password)
     Rarity_val = convert_int(data.get('Rarity', 0), password)
     ParcelAmountMin_val = convert_int(data.get('ParcelAmountMin', 0), password)
     ParcelAmountMax_val = convert_int(data.get('ParcelAmountMax', 0), password)
@@ -10762,10 +10789,10 @@ def pack_ExcelDB_GachaElementExcel(builder: flatbuffers.Builder, data: dict, enc
 
 def pack_ExcelDB_GachaElementRecursiveExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("GachaElementRecursive") if encrypt else None
-    ID_val = convert_int(data.get('ID', 0), password)
-    GachaGroupID_val = convert_int(data.get('GachaGroupID', 0), password)
+    ID_val = convert_long(data.get('ID', 0), password)
+    GachaGroupID_val = convert_long(data.get('GachaGroupID', 0), password)
     ParcelType_val = convert_int(data.get('ParcelType', 0), password)
-    ParcelID_val = convert_int(data.get('ParcelID', 0), password)
+    ParcelID_val = convert_long(data.get('ParcelID', 0), password)
     ParcelAmountMin_val = convert_int(data.get('ParcelAmountMin', 0), password)
     ParcelAmountMax_val = convert_int(data.get('ParcelAmountMax', 0), password)
     Prob_val = convert_int(data.get('Prob', 0), password)
@@ -10783,7 +10810,7 @@ def pack_ExcelDB_GachaElementRecursiveExcel(builder: flatbuffers.Builder, data: 
 
 def pack_ExcelDB_GachaGroupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("GachaGroup") if encrypt else None
-    ID_val = convert_int(data.get('ID', 0), password)
+    ID_val = convert_long(data.get('ID', 0), password)
     NameKr_off = builder.CreateString(encrypt_string(data.get('NameKr', ''), password))
     IsRecursive_val = data.get('IsRecursive', 0)
     GroupType_val = convert_int(data.get('GroupType', 0), password)
@@ -10796,9 +10823,9 @@ def pack_ExcelDB_GachaGroupExcel(builder: flatbuffers.Builder, data: dict, encry
 
 def pack_ExcelDB_GachaSelectPickupGroupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("GachaSelectPickupGroup") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    GachaGroupId_val = convert_int(data.get('GachaGroupId', 0), password)
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    GachaGroupId_val = convert_long(data.get('GachaGroupId', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
     ExcelDB.GachaSelectPickupGroupExcel.Start(builder)
     ExcelDB.GachaSelectPickupGroupExcel.AddIdField(builder, Id_val)
     ExcelDB.GachaSelectPickupGroupExcel.AddGachaGroupIdField(builder, GachaGroupId_val)
@@ -10807,7 +10834,7 @@ def pack_ExcelDB_GachaSelectPickupGroupExcel(builder: flatbuffers.Builder, data:
 
 def pack_ExcelDB_GoodsExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Goods") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Type_val = convert_int(data.get('Type', 0), password)
     Rarity_val = convert_int(data.get('Rarity', 0), password)
     IconPath_off = builder.CreateString(encrypt_string(data.get('IconPath', ''), password))
@@ -10823,14 +10850,14 @@ def pack_ExcelDB_GoodsExcel(builder: flatbuffers.Builder, data: dict, encrypt=Tr
         ConsumeParcelId_items = data['ConsumeParcelId']
         ExcelDB.GoodsExcel.StartConsumeParcelIdFieldVector(builder, len(ConsumeParcelId_items))
         for item in reversed(ConsumeParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ConsumeParcelId_vec = builder.EndVector()
     ConsumeParcelAmount_vec = 0
     if 'ConsumeParcelAmount' in data:
         ConsumeParcelAmount_items = data['ConsumeParcelAmount']
         ExcelDB.GoodsExcel.StartConsumeParcelAmountFieldVector(builder, len(ConsumeParcelAmount_items))
         for item in reversed(ConsumeParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ConsumeParcelAmount_vec = builder.EndVector()
     ConsumeCondition_vec = 0
     if 'ConsumeCondition' in data:
@@ -10851,23 +10878,23 @@ def pack_ExcelDB_GoodsExcel(builder: flatbuffers.Builder, data: dict, encrypt=Tr
         ConsumeGachaTicketTypeAmount_items = data['ConsumeGachaTicketTypeAmount']
         ExcelDB.GoodsExcel.StartConsumeGachaTicketTypeAmountFieldVector(builder, len(ConsumeGachaTicketTypeAmount_items))
         for item in reversed(ConsumeGachaTicketTypeAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ConsumeGachaTicketTypeAmount_vec = builder.EndVector()
-    CombinedGachaCostId_val = convert_int(data.get('CombinedGachaCostId', 0), password)
+    CombinedGachaCostId_val = convert_long(data.get('CombinedGachaCostId', 0), password)
     ProductId_off = builder.CreateString(encrypt_string(data.get('ProductId', ''), password))
     ConsumeExtraStep_vec = 0
     if 'ConsumeExtraStep' in data:
         ConsumeExtraStep_items = data['ConsumeExtraStep']
         ExcelDB.GoodsExcel.StartConsumeExtraStepFieldVector(builder, len(ConsumeExtraStep_items))
         for item in reversed(ConsumeExtraStep_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ConsumeExtraStep_vec = builder.EndVector()
     ConsumeExtraAmount_vec = 0
     if 'ConsumeExtraAmount' in data:
         ConsumeExtraAmount_items = data['ConsumeExtraAmount']
         ExcelDB.GoodsExcel.StartConsumeExtraAmountFieldVector(builder, len(ConsumeExtraAmount_items))
         for item in reversed(ConsumeExtraAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ConsumeExtraAmount_vec = builder.EndVector()
     State_val = convert_int(data.get('State', 0), password)
     ParcelType_vec = 0
@@ -10882,14 +10909,14 @@ def pack_ExcelDB_GoodsExcel(builder: flatbuffers.Builder, data: dict, encrypt=Tr
         ParcelId_items = data['ParcelId']
         ExcelDB.GoodsExcel.StartParcelIdFieldVector(builder, len(ParcelId_items))
         for item in reversed(ParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ParcelId_vec = builder.EndVector()
     ParcelAmount_vec = 0
     if 'ParcelAmount' in data:
         ParcelAmount_items = data['ParcelAmount']
         ExcelDB.GoodsExcel.StartParcelAmountFieldVector(builder, len(ParcelAmount_items))
         for item in reversed(ParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ParcelAmount_vec = builder.EndVector()
     ExcelDB.GoodsExcel.Start(builder)
     ExcelDB.GoodsExcel.AddIdField(builder, Id_val)
@@ -10914,7 +10941,7 @@ def pack_ExcelDB_GoodsExcel(builder: flatbuffers.Builder, data: dict, encrypt=Tr
 
 def pack_ExcelDB_GroundExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Ground") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     StageFileName_vec = 0
     if 'StageFileName' in data:
         StageFileName_items = data['StageFileName']
@@ -10924,7 +10951,7 @@ def pack_ExcelDB_GroundExcel(builder: flatbuffers.Builder, data: dict, encrypt=T
             builder.PrependUOffsetTRelative(offset)
         StageFileName_vec = builder.EndVector()
     GroundSceneName_off = builder.CreateString(encrypt_string(data.get('GroundSceneName', ''), password))
-    FormationGroupId_val = convert_int(data.get('FormationGroupId', 0), password)
+    FormationGroupId_val = convert_long(data.get('FormationGroupId', 0), password)
     StageTopography_vec = 0
     if 'StageTopography' in data:
         StageTopography_items = data['StageTopography']
@@ -10935,36 +10962,36 @@ def pack_ExcelDB_GroundExcel(builder: flatbuffers.Builder, data: dict, encrypt=T
     EnemyBulletType_val = convert_int(data.get('EnemyBulletType', 0), password)
     EnemyArmorType_val = convert_int(data.get('EnemyArmorType', 0), password)
     EnemySubArmorType_val = convert_int(data.get('EnemySubArmorType', 0), password)
-    LevelNPC_val = convert_int(data.get('LevelNPC', 0), password)
-    LevelMinion_val = convert_int(data.get('LevelMinion', 0), password)
-    LevelElite_val = convert_int(data.get('LevelElite', 0), password)
-    LevelChampion_val = convert_int(data.get('LevelChampion', 0), password)
-    LevelBoss_val = convert_int(data.get('LevelBoss', 0), password)
-    ObstacleLevel_val = convert_int(data.get('ObstacleLevel', 0), password)
-    GradeNPC_val = convert_int(data.get('GradeNPC', 0), password)
-    GradeMinion_val = convert_int(data.get('GradeMinion', 0), password)
-    GradeElite_val = convert_int(data.get('GradeElite', 0), password)
-    GradeChampion_val = convert_int(data.get('GradeChampion', 0), password)
-    GradeBoss_val = convert_int(data.get('GradeBoss', 0), password)
-    PlayerSightPointAdd_val = convert_int(data.get('PlayerSightPointAdd', 0), password)
-    PlayerSightPointRate_val = convert_int(data.get('PlayerSightPointRate', 0), password)
-    PlayerAttackRangeAdd_val = convert_int(data.get('PlayerAttackRangeAdd', 0), password)
-    PlayerAttackRangeRate_val = convert_int(data.get('PlayerAttackRangeRate', 0), password)
-    EnemySightPointAdd_val = convert_int(data.get('EnemySightPointAdd', 0), password)
-    EnemySightPointRate_val = convert_int(data.get('EnemySightPointRate', 0), password)
-    EnemyAttackRangeAdd_val = convert_int(data.get('EnemyAttackRangeAdd', 0), password)
-    EnemyAttackRangeRate_val = convert_int(data.get('EnemyAttackRangeRate', 0), password)
-    PlayerSkillRangeAdd_val = convert_int(data.get('PlayerSkillRangeAdd', 0), password)
-    PlayerSkillRangeRate_val = convert_int(data.get('PlayerSkillRangeRate', 0), password)
-    EnemySkillRangeAdd_val = convert_int(data.get('EnemySkillRangeAdd', 0), password)
-    EnemySkillRangeRate_val = convert_int(data.get('EnemySkillRangeRate', 0), password)
-    PlayerMinimumPositionGapRate_val = convert_int(data.get('PlayerMinimumPositionGapRate', 0), password)
-    EnemyMinimumPositionGapRate_val = convert_int(data.get('EnemyMinimumPositionGapRate', 0), password)
+    LevelNPC_val = convert_long(data.get('LevelNPC', 0), password)
+    LevelMinion_val = convert_long(data.get('LevelMinion', 0), password)
+    LevelElite_val = convert_long(data.get('LevelElite', 0), password)
+    LevelChampion_val = convert_long(data.get('LevelChampion', 0), password)
+    LevelBoss_val = convert_long(data.get('LevelBoss', 0), password)
+    ObstacleLevel_val = convert_long(data.get('ObstacleLevel', 0), password)
+    GradeNPC_val = convert_long(data.get('GradeNPC', 0), password)
+    GradeMinion_val = convert_long(data.get('GradeMinion', 0), password)
+    GradeElite_val = convert_long(data.get('GradeElite', 0), password)
+    GradeChampion_val = convert_long(data.get('GradeChampion', 0), password)
+    GradeBoss_val = convert_long(data.get('GradeBoss', 0), password)
+    PlayerSightPointAdd_val = convert_long(data.get('PlayerSightPointAdd', 0), password)
+    PlayerSightPointRate_val = convert_long(data.get('PlayerSightPointRate', 0), password)
+    PlayerAttackRangeAdd_val = convert_long(data.get('PlayerAttackRangeAdd', 0), password)
+    PlayerAttackRangeRate_val = convert_long(data.get('PlayerAttackRangeRate', 0), password)
+    EnemySightPointAdd_val = convert_long(data.get('EnemySightPointAdd', 0), password)
+    EnemySightPointRate_val = convert_long(data.get('EnemySightPointRate', 0), password)
+    EnemyAttackRangeAdd_val = convert_long(data.get('EnemyAttackRangeAdd', 0), password)
+    EnemyAttackRangeRate_val = convert_long(data.get('EnemyAttackRangeRate', 0), password)
+    PlayerSkillRangeAdd_val = convert_long(data.get('PlayerSkillRangeAdd', 0), password)
+    PlayerSkillRangeRate_val = convert_long(data.get('PlayerSkillRangeRate', 0), password)
+    EnemySkillRangeAdd_val = convert_long(data.get('EnemySkillRangeAdd', 0), password)
+    EnemySkillRangeRate_val = convert_long(data.get('EnemySkillRangeRate', 0), password)
+    PlayerMinimumPositionGapRate_val = convert_long(data.get('PlayerMinimumPositionGapRate', 0), password)
+    EnemyMinimumPositionGapRate_val = convert_long(data.get('EnemyMinimumPositionGapRate', 0), password)
     PlayerSightRangeMax_val = data.get('PlayerSightRangeMax', 0)
     EnemySightRangeMax_val = data.get('EnemySightRangeMax', 0)
-    TSSAirUnitHeight_val = convert_int(data.get('TSSAirUnitHeight', 0), password)
+    TSSAirUnitHeight_val = convert_long(data.get('TSSAirUnitHeight', 0), password)
     IsPhaseBGM_val = data.get('IsPhaseBGM', 0)
-    BGMId_val = convert_int(data.get('BGMId', 0), password)
+    BGMId_val = convert_long(data.get('BGMId', 0), password)
     WarningUI_val = data.get('WarningUI', 0)
     TSSHatchOpen_val = data.get('TSSHatchOpen', 0)
     ForcedTacticSpeed_val = convert_int(data.get('ForcedTacticSpeed', 0), password)
@@ -10982,7 +11009,7 @@ def pack_ExcelDB_GroundExcel(builder: flatbuffers.Builder, data: dict, encrypt=T
     UIEmojiScale_val = encrypt_float(data.get('UIEmojiScale', 0), password)
     UISkillMainLogScale_val = encrypt_float(data.get('UISkillMainLogScale', 0), password)
     EffectCountLimit_val = convert_int(data.get('EffectCountLimit', 0), password)
-    CarrierSkillGroupId_val = convert_int(data.get('CarrierSkillGroupId', 0), password)
+    CarrierSkillGroupId_val = convert_long(data.get('CarrierSkillGroupId', 0), password)
     AllyPassiveSkillId_vec = 0
     if 'AllyPassiveSkillId' in data:
         AllyPassiveSkillId_items = data['AllyPassiveSkillId']
@@ -11080,9 +11107,9 @@ def pack_ExcelDB_GroundModuleRewardExcel(builder: flatbuffers.Builder, data: dic
     password = create_key("GroundModuleReward") if encrypt else None
     GroupId_val = convert_uint(data.get('GroupId', 0), password)
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardParcelId_val = convert_int(data.get('RewardParcelId', 0), password)
-    RewardParcelAmount_val = convert_int(data.get('RewardParcelAmount', 0), password)
-    RewardParcelProbability_val = convert_int(data.get('RewardParcelProbability', 0), password)
+    RewardParcelId_val = convert_long(data.get('RewardParcelId', 0), password)
+    RewardParcelAmount_val = convert_long(data.get('RewardParcelAmount', 0), password)
+    RewardParcelProbability_val = convert_long(data.get('RewardParcelProbability', 0), password)
     IsDisplayed_val = data.get('IsDisplayed', 0)
     DropItemModelPrefabPath_off = builder.CreateString(encrypt_string(data.get('DropItemModelPrefabPath', ''), password))
     ExcelDB.GroundModuleRewardExcel.Start(builder)
@@ -11097,9 +11124,9 @@ def pack_ExcelDB_GroundModuleRewardExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_GrowthScoreCalculationExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("GrowthScoreCalculation") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     IncludeGrowthFactor_val = convert_int(data.get('IncludeGrowthFactor', 0), password)
-    ConversionCoefficient_val = convert_int(data.get('ConversionCoefficient', 0), password)
+    ConversionCoefficient_val = convert_long(data.get('ConversionCoefficient', 0), password)
     ExcelDB.GrowthScoreCalculationExcel.Start(builder)
     ExcelDB.GrowthScoreCalculationExcel.AddIdField(builder, Id_val)
     ExcelDB.GrowthScoreCalculationExcel.AddIncludeGrowthFactorField(builder, IncludeGrowthFactor_val)
@@ -11108,17 +11135,17 @@ def pack_ExcelDB_GrowthScoreCalculationExcel(builder: flatbuffers.Builder, data:
 
 def pack_ExcelDB_GuideMissionExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("GuideMission") if encrypt else None
-    SeasonId_val = convert_int(data.get('SeasonId', 0), password)
-    Id_val = convert_int(data.get('Id', 0), password)
+    SeasonId_val = convert_long(data.get('SeasonId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Category_val = convert_int(data.get('Category', 0), password)
     IsLegacy_val = data.get('IsLegacy', 0)
-    TabNumber_val = convert_int(data.get('TabNumber', 0), password)
+    TabNumber_val = convert_long(data.get('TabNumber', 0), password)
     PreMissionId_vec = 0
     if 'PreMissionId' in data:
         PreMissionId_items = data['PreMissionId']
         ExcelDB.GuideMissionExcel.StartPreMissionIdFieldVector(builder, len(PreMissionId_items))
         for item in reversed(PreMissionId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         PreMissionId_vec = builder.EndVector()
     Description_val = convert_uint(data.get('Description', 0), password)
     ToastDisplayType_val = convert_int(data.get('ToastDisplayType', 0), password)
@@ -11132,13 +11159,13 @@ def pack_ExcelDB_GuideMissionExcel(builder: flatbuffers.Builder, data: dict, enc
             builder.PrependUOffsetTRelative(offset)
         ShortcutUI_vec = builder.EndVector()
     CompleteConditionType_val = convert_int(data.get('CompleteConditionType', 0), password)
-    CompleteConditionCount_val = convert_int(data.get('CompleteConditionCount', 0), password)
+    CompleteConditionCount_val = convert_long(data.get('CompleteConditionCount', 0), password)
     CompleteConditionParameter_vec = 0
     if 'CompleteConditionParameter' in data:
         CompleteConditionParameter_items = data['CompleteConditionParameter']
         ExcelDB.GuideMissionExcel.StartCompleteConditionParameterFieldVector(builder, len(CompleteConditionParameter_items))
         for item in reversed(CompleteConditionParameter_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         CompleteConditionParameter_vec = builder.EndVector()
     CompleteConditionParameterTag_vec = 0
     if 'CompleteConditionParameterTag' in data:
@@ -11160,7 +11187,7 @@ def pack_ExcelDB_GuideMissionExcel(builder: flatbuffers.Builder, data: dict, enc
         MissionRewardParcelId_items = data['MissionRewardParcelId']
         ExcelDB.GuideMissionExcel.StartMissionRewardParcelIdFieldVector(builder, len(MissionRewardParcelId_items))
         for item in reversed(MissionRewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         MissionRewardParcelId_vec = builder.EndVector()
     MissionRewardAmount_vec = 0
     if 'MissionRewardAmount' in data:
@@ -11192,13 +11219,13 @@ def pack_ExcelDB_GuideMissionExcel(builder: flatbuffers.Builder, data: dict, enc
 
 def pack_ExcelDB_GuideMissionOpenStageConditionExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("GuideMissionOpenStageCondition") if encrypt else None
-    SeasonId_val = convert_int(data.get('SeasonId', 0), password)
-    OrderNumber_val = convert_int(data.get('OrderNumber', 0), password)
+    SeasonId_val = convert_long(data.get('SeasonId', 0), password)
+    OrderNumber_val = convert_long(data.get('OrderNumber', 0), password)
     TabLocalizeCode_off = builder.CreateString(encrypt_string(data.get('TabLocalizeCode', ''), password))
-    ClearScenarioModeId_val = convert_int(data.get('ClearScenarioModeId', 0), password)
+    ClearScenarioModeId_val = convert_long(data.get('ClearScenarioModeId', 0), password)
     LockScenarioTextLocailzeCode_off = builder.CreateString(encrypt_string(data.get('LockScenarioTextLocailzeCode', ''), password))
     ShortcutScenarioUI_off = builder.CreateString(encrypt_string(data.get('ShortcutScenarioUI', ''), password))
-    ClearStageId_val = convert_int(data.get('ClearStageId', 0), password)
+    ClearStageId_val = convert_long(data.get('ClearStageId', 0), password)
     LockStageTextLocailzeCode_off = builder.CreateString(encrypt_string(data.get('LockStageTextLocailzeCode', ''), password))
     ShortcutStageUI_off = builder.CreateString(encrypt_string(data.get('ShortcutStageUI', ''), password))
     ExcelDB.GuideMissionOpenStageConditionExcel.Start(builder)
@@ -11215,7 +11242,7 @@ def pack_ExcelDB_GuideMissionOpenStageConditionExcel(builder: flatbuffers.Builde
 
 def pack_ExcelDB_GuideMissionSeasonExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("GuideMissionSeason") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     TitleLocalizeCode_off = builder.CreateString(encrypt_string(data.get('TitleLocalizeCode', ''), password))
     PermanentInfomationLocalizeCode_off = builder.CreateString(encrypt_string(data.get('PermanentInfomationLocalizeCode', ''), password))
     InfomationLocalizeCode_off = builder.CreateString(encrypt_string(data.get('InfomationLocalizeCode', ''), password))
@@ -11226,21 +11253,21 @@ def pack_ExcelDB_GuideMissionSeasonExcel(builder: flatbuffers.Builder, data: dic
     StartableEndDate_off = builder.CreateString(encrypt_string(data.get('StartableEndDate', ''), password))
     EndDate_off = builder.CreateString(encrypt_string(data.get('EndDate', ''), password))
     CloseBannerAfterCompletion_val = data.get('CloseBannerAfterCompletion', 0)
-    MaximumLoginCount_val = convert_int(data.get('MaximumLoginCount', 0), password)
-    ExpiryDate_val = convert_int(data.get('ExpiryDate', 0), password)
-    IconOrder_val = convert_int(data.get('IconOrder', 0), password)
-    SpineCharacterId_val = convert_int(data.get('SpineCharacterId', 0), password)
+    MaximumLoginCount_val = convert_long(data.get('MaximumLoginCount', 0), password)
+    ExpiryDate_val = convert_long(data.get('ExpiryDate', 0), password)
+    IconOrder_val = convert_long(data.get('IconOrder', 0), password)
+    SpineCharacterId_val = convert_long(data.get('SpineCharacterId', 0), password)
     RequirementParcelImage_off = builder.CreateString(encrypt_string(data.get('RequirementParcelImage', ''), password))
     RewardImage_off = builder.CreateString(encrypt_string(data.get('RewardImage', ''), password))
     LobbyBannerImage_off = builder.CreateString(encrypt_string(data.get('LobbyBannerImage', ''), password))
     BackgroundImage_off = builder.CreateString(encrypt_string(data.get('BackgroundImage', ''), password))
     TitleImage_off = builder.CreateString(encrypt_string(data.get('TitleImage', ''), password))
     RequirementParcelType_val = convert_int(data.get('RequirementParcelType', 0), password)
-    RequirementParcelId_val = convert_int(data.get('RequirementParcelId', 0), password)
+    RequirementParcelId_val = convert_long(data.get('RequirementParcelId', 0), password)
     RequirementParcelAmount_val = convert_int(data.get('RequirementParcelAmount', 0), password)
     TabType_val = convert_int(data.get('TabType', 0), password)
     IsPermanent_val = data.get('IsPermanent', 0)
-    PreSeasonId_val = convert_int(data.get('PreSeasonId', 0), password)
+    PreSeasonId_val = convert_long(data.get('PreSeasonId', 0), password)
     ExcelDB.GuideMissionSeasonExcel.Start(builder)
     ExcelDB.GuideMissionSeasonExcel.AddIdField(builder, Id_val)
     ExcelDB.GuideMissionSeasonExcel.AddTitleLocalizeCodeField(builder, TitleLocalizeCode_off)
@@ -11283,13 +11310,13 @@ def pack_ExcelDB_HpBarAbbreviationExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_IAWorldRaidStageRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("IAWorldRaidStageReward") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     IsClearStageRewardHideInfo_val = data.get('IsClearStageRewardHideInfo', 0)
-    ClearStageRewardProb_val = convert_int(data.get('ClearStageRewardProb', 0), password)
+    ClearStageRewardProb_val = convert_long(data.get('ClearStageRewardProb', 0), password)
     ClearStageRewardParcelType_val = convert_int(data.get('ClearStageRewardParcelType', 0), password)
-    ClearStageRewardParcelUniqueID_val = convert_int(data.get('ClearStageRewardParcelUniqueID', 0), password)
+    ClearStageRewardParcelUniqueID_val = convert_long(data.get('ClearStageRewardParcelUniqueID', 0), password)
     ClearStageRewardParcelUniqueName_off = builder.CreateString(encrypt_string(data.get('ClearStageRewardParcelUniqueName', ''), password))
-    ClearStageRewardAmount_val = convert_int(data.get('ClearStageRewardAmount', 0), password)
+    ClearStageRewardAmount_val = convert_long(data.get('ClearStageRewardAmount', 0), password)
     ExcelDB.IAWorldRaidStageRewardExcel.Start(builder)
     ExcelDB.IAWorldRaidStageRewardExcel.AddGroupIdField(builder, GroupId_val)
     ExcelDB.IAWorldRaidStageRewardExcel.AddIsClearStageRewardHideInfoField(builder, IsClearStageRewardHideInfo_val)
@@ -11302,9 +11329,9 @@ def pack_ExcelDB_IAWorldRaidStageRewardExcel(builder: flatbuffers.Builder, data:
 
 def pack_ExcelDB_IdCardBackgroundExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("IdCardBackground") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Rarity_val = convert_int(data.get('Rarity', 0), password)
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
     CollectionVisible_val = data.get('CollectionVisible', 0)
     IsDefault_val = data.get('IsDefault', 0)
     BgPath_off = builder.CreateString(encrypt_string(data.get('BgPath', ''), password))
@@ -11323,7 +11350,7 @@ def pack_ExcelDB_IdCardBackgroundExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_InformationExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Information") if encrypt else None
-    GroupID_val = convert_int(data.get('GroupID', 0), password)
+    GroupID_val = convert_long(data.get('GroupID', 0), password)
     PageName_off = builder.CreateString(encrypt_string(data.get('PageName', ''), password))
     IsPcBuild_val = data.get('IsPcBuild', 0)
     LocalizeCodeId_off = builder.CreateString(encrypt_string(data.get('LocalizeCodeId', ''), password))
@@ -11354,8 +11381,8 @@ def pack_ExcelDB_InformationExcel(builder: flatbuffers.Builder, data: dict, encr
 
 def pack_ExcelDB_InformationStrategyObjectExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("InformationStrategyObject") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    StageId_val = convert_int(data.get('StageId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    StageId_val = convert_long(data.get('StageId', 0), password)
     PageName_off = builder.CreateString(encrypt_string(data.get('PageName', ''), password))
     LocalizeCodeId_off = builder.CreateString(encrypt_string(data.get('LocalizeCodeId', ''), password))
     ExcelDB.InformationStrategyObjectExcel.Start(builder)
@@ -11367,7 +11394,7 @@ def pack_ExcelDB_InformationStrategyObjectExcel(builder: flatbuffers.Builder, da
 
 def pack_ExcelDB_InteractiveWorldRaidArcadeMachineExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("InteractiveWorldRaidArcadeMachine") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     MiniGameType_vec = 0
     if 'MiniGameType' in data:
         MiniGameType_items = data['MiniGameType']
@@ -11380,14 +11407,14 @@ def pack_ExcelDB_InteractiveWorldRaidArcadeMachineExcel(builder: flatbuffers.Bui
         MiniGameCostItemId_items = data['MiniGameCostItemId']
         ExcelDB.InteractiveWorldRaidArcadeMachineExcel.StartMiniGameCostItemIdFieldVector(builder, len(MiniGameCostItemId_items))
         for item in reversed(MiniGameCostItemId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         MiniGameCostItemId_vec = builder.EndVector()
     MiniGameCostItemAmount_vec = 0
     if 'MiniGameCostItemAmount' in data:
         MiniGameCostItemAmount_items = data['MiniGameCostItemAmount']
         ExcelDB.InteractiveWorldRaidArcadeMachineExcel.StartMiniGameCostItemAmountFieldVector(builder, len(MiniGameCostItemAmount_items))
         for item in reversed(MiniGameCostItemAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         MiniGameCostItemAmount_vec = builder.EndVector()
     MiniGameSoftLimitItemId_vec = 0
     if 'MiniGameSoftLimitItemId' in data:
@@ -11441,32 +11468,32 @@ def pack_ExcelDB_InteractiveWorldRaidArcadeMachineExcel(builder: flatbuffers.Bui
 
 def pack_ExcelDB_InteractiveWorldRaidBossGroupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("InteractiveWorldRaidBossGroup") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    WorldRaidBossGroupId_val = convert_int(data.get('WorldRaidBossGroupId', 0), password)
-    WorldBossHPLinkGroup_val = convert_int(data.get('WorldBossHPLinkGroup', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    WorldRaidBossGroupId_val = convert_long(data.get('WorldRaidBossGroupId', 0), password)
+    WorldBossHPLinkGroup_val = convert_long(data.get('WorldBossHPLinkGroup', 0), password)
     WorldBossName_off = builder.CreateString(encrypt_string(data.get('WorldBossName', ''), password))
     WorldBossPopupPortrait_off = builder.CreateString(encrypt_string(data.get('WorldBossPopupPortrait', ''), password))
     WorldBossPopupNameTexture_off = builder.CreateString(encrypt_string(data.get('WorldBossPopupNameTexture', ''), password))
     WorldBossPopupBG_off = builder.CreateString(encrypt_string(data.get('WorldBossPopupBG', ''), password))
     WorldBossParcelPortrait_off = builder.CreateString(encrypt_string(data.get('WorldBossParcelPortrait', ''), password))
     WorldBossListParcel_off = builder.CreateString(encrypt_string(data.get('WorldBossListParcel', ''), password))
-    WorldBossHP_val = convert_int(data.get('WorldBossHP', 0), password)
+    WorldBossHP_val = convert_long(data.get('WorldBossHP', 0), password)
     UIHideBeforeSpawn_val = data.get('UIHideBeforeSpawn', 0)
     HideAnotherBossKilled_val = data.get('HideAnotherBossKilled', 0)
-    WorldBossClearRewardGroupId_val = convert_int(data.get('WorldBossClearRewardGroupId', 0), password)
+    WorldBossClearRewardGroupId_val = convert_long(data.get('WorldBossClearRewardGroupId', 0), password)
     AnotherBossKilled_vec = 0
     if 'AnotherBossKilled' in data:
         AnotherBossKilled_items = data['AnotherBossKilled']
         ExcelDB.InteractiveWorldRaidBossGroupExcel.StartAnotherBossKilledFieldVector(builder, len(AnotherBossKilled_items))
         for item in reversed(AnotherBossKilled_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         AnotherBossKilled_vec = builder.EndVector()
-    EchelonConstraintGroupId_val = convert_int(data.get('EchelonConstraintGroupId', 0), password)
+    EchelonConstraintGroupId_val = convert_long(data.get('EchelonConstraintGroupId', 0), password)
     ExclusiveOperatorBossSpawn_off = builder.CreateString(encrypt_string(data.get('ExclusiveOperatorBossSpawn', ''), password))
     ExclusiveOperatorBossKill_off = builder.CreateString(encrypt_string(data.get('ExclusiveOperatorBossKill', ''), password))
     ExclusiveOperatorScenarioBattle_off = builder.CreateString(encrypt_string(data.get('ExclusiveOperatorScenarioBattle', ''), password))
     ExclusiveOperatorBossDamaged_off = builder.CreateString(encrypt_string(data.get('ExclusiveOperatorBossDamaged', ''), password))
-    BossGroupOpenCondition_val = convert_int(data.get('BossGroupOpenCondition', 0), password)
+    BossGroupOpenCondition_val = convert_long(data.get('BossGroupOpenCondition', 0), password)
     RaidScenarioBattleLocalizeKey_off = builder.CreateString(encrypt_string(data.get('RaidScenarioBattleLocalizeKey', ''), password))
     IsSeasonFinalBoss_val = data.get('IsSeasonFinalBoss', 0)
     ExcelDB.InteractiveWorldRaidBossGroupExcel.Start(builder)
@@ -11496,9 +11523,9 @@ def pack_ExcelDB_InteractiveWorldRaidBossGroupExcel(builder: flatbuffers.Builder
 
 def pack_ExcelDB_InteractiveWorldRaidCarrierExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("InteractiveWorldRaidCarrier") if encrypt else None
-    CarrierSkillListGroupId_val = convert_int(data.get('CarrierSkillListGroupId', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    CarrierSkillListGroupId_val = convert_long(data.get('CarrierSkillListGroupId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
     CharacterLevel_val = convert_int(data.get('CharacterLevel', 0), password)
     CharacterGrade_val = convert_int(data.get('CharacterGrade', 0), password)
     ExSkillGroupId_vec = 0
@@ -11615,27 +11642,27 @@ def pack_ExcelDB_InteractiveWorldRaidCarrierExcel(builder: flatbuffers.Builder, 
 
 def pack_ExcelDB_InteractiveWorldRaidCarrierMapExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("InteractiveWorldRaidCarrierMap") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    ConditionId_val = convert_int(data.get('ConditionId', 0), password)
-    WorldRaidSeasonId_val = convert_int(data.get('WorldRaidSeasonId', 0), password)
-    WorldRaidPhaseId_val = convert_int(data.get('WorldRaidPhaseId', 0), password)
-    ReplaySeasonGroupId_val = convert_int(data.get('ReplaySeasonGroupId', 0), password)
-    ReplaySeasonOriginalPhaseId_val = convert_int(data.get('ReplaySeasonOriginalPhaseId', 0), password)
-    RecentClearBossGroupId_val = convert_int(data.get('RecentClearBossGroupId', 0), password)
-    RecentClearEventStageId_val = convert_int(data.get('RecentClearEventStageId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    ConditionId_val = convert_long(data.get('ConditionId', 0), password)
+    WorldRaidSeasonId_val = convert_long(data.get('WorldRaidSeasonId', 0), password)
+    WorldRaidPhaseId_val = convert_long(data.get('WorldRaidPhaseId', 0), password)
+    ReplaySeasonGroupId_val = convert_long(data.get('ReplaySeasonGroupId', 0), password)
+    ReplaySeasonOriginalPhaseId_val = convert_long(data.get('ReplaySeasonOriginalPhaseId', 0), password)
+    RecentClearBossGroupId_val = convert_long(data.get('RecentClearBossGroupId', 0), password)
+    RecentClearEventStageId_val = convert_long(data.get('RecentClearEventStageId', 0), password)
     ChangeTarget_val = convert_int(data.get('ChangeTarget', 0), password)
-    Priority_val = convert_int(data.get('Priority', 0), password)
+    Priority_val = convert_long(data.get('Priority', 0), password)
     ArtLevelPath_off = builder.CreateString(encrypt_string(data.get('ArtLevelPath', ''), password))
     DesignLevelPath_off = builder.CreateString(encrypt_string(data.get('DesignLevelPath', ''), password))
-    BridgeBGM_val = convert_int(data.get('BridgeBGM', 0), password)
-    HangarBGM_val = convert_int(data.get('HangarBGM', 0), password)
-    LobbyBGM_val = convert_int(data.get('LobbyBGM', 0), password)
-    WorldMapBGM_val = convert_int(data.get('WorldMapBGM', 0), password)
-    InformationGroupIdWorldMap_val = convert_int(data.get('InformationGroupIdWorldMap', 0), password)
-    InformationGroupIdUCPopup_val = convert_int(data.get('InformationGroupIdUCPopup', 0), password)
-    InformationGroupIdBridge_val = convert_int(data.get('InformationGroupIdBridge', 0), password)
-    InformationGroupIdHangar_val = convert_int(data.get('InformationGroupIdHangar', 0), password)
-    InformationGroupIdLobby_val = convert_int(data.get('InformationGroupIdLobby', 0), password)
+    BridgeBGM_val = convert_long(data.get('BridgeBGM', 0), password)
+    HangarBGM_val = convert_long(data.get('HangarBGM', 0), password)
+    LobbyBGM_val = convert_long(data.get('LobbyBGM', 0), password)
+    WorldMapBGM_val = convert_long(data.get('WorldMapBGM', 0), password)
+    InformationGroupIdWorldMap_val = convert_long(data.get('InformationGroupIdWorldMap', 0), password)
+    InformationGroupIdUCPopup_val = convert_long(data.get('InformationGroupIdUCPopup', 0), password)
+    InformationGroupIdBridge_val = convert_long(data.get('InformationGroupIdBridge', 0), password)
+    InformationGroupIdHangar_val = convert_long(data.get('InformationGroupIdHangar', 0), password)
+    InformationGroupIdLobby_val = convert_long(data.get('InformationGroupIdLobby', 0), password)
     ExcelDB.InteractiveWorldRaidCarrierMapExcel.Start(builder)
     ExcelDB.InteractiveWorldRaidCarrierMapExcel.AddIdField(builder, Id_val)
     ExcelDB.InteractiveWorldRaidCarrierMapExcel.AddConditionIdField(builder, ConditionId_val)
@@ -11662,7 +11689,7 @@ def pack_ExcelDB_InteractiveWorldRaidCarrierMapExcel(builder: flatbuffers.Builde
 
 def pack_ExcelDB_InteractiveWorldRaidCarrierRecipeExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("InteractiveWorldRaidCarrierRecipe") if encrypt else None
-    SkillId_val = convert_int(data.get('SkillId', 0), password)
+    SkillId_val = convert_long(data.get('SkillId', 0), password)
     SkillSlot_off = builder.CreateString(encrypt_string(data.get('SkillSlot', ''), password))
     Level_val = convert_int(data.get('Level', 0), password)
     RecipeIngredientId_vec = 0
@@ -11670,7 +11697,7 @@ def pack_ExcelDB_InteractiveWorldRaidCarrierRecipeExcel(builder: flatbuffers.Bui
         RecipeIngredientId_items = data['RecipeIngredientId']
         ExcelDB.InteractiveWorldRaidCarrierRecipeExcel.StartRecipeIngredientIdFieldVector(builder, len(RecipeIngredientId_items))
         for item in reversed(RecipeIngredientId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RecipeIngredientId_vec = builder.EndVector()
     ExcelDB.InteractiveWorldRaidCarrierRecipeExcel.Start(builder)
     ExcelDB.InteractiveWorldRaidCarrierRecipeExcel.AddSkillIdField(builder, SkillId_val)
@@ -11681,12 +11708,12 @@ def pack_ExcelDB_InteractiveWorldRaidCarrierRecipeExcel(builder: flatbuffers.Bui
 
 def pack_ExcelDB_InteractiveWorldRaidConditionExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("InteractiveWorldRaidCondition") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    WorldRaidSeasonId_val = convert_int(data.get('WorldRaidSeasonId', 0), password)
-    WorldRaidPhaseId_val = convert_int(data.get('WorldRaidPhaseId', 0), password)
-    Priority_val = convert_int(data.get('Priority', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    WorldRaidSeasonId_val = convert_long(data.get('WorldRaidSeasonId', 0), password)
+    WorldRaidPhaseId_val = convert_long(data.get('WorldRaidPhaseId', 0), password)
+    Priority_val = convert_long(data.get('Priority', 0), password)
     MultipleConditionCheckType_val = convert_int(data.get('MultipleConditionCheckType', 0), password)
-    MultipleConditionCheckParameter_val = convert_int(data.get('MultipleConditionCheckParameter', 0), password)
+    MultipleConditionCheckParameter_val = convert_long(data.get('MultipleConditionCheckParameter', 0), password)
     ConditionType_vec = 0
     if 'ConditionType' in data:
         ConditionType_items = data['ConditionType']
@@ -11699,7 +11726,7 @@ def pack_ExcelDB_InteractiveWorldRaidConditionExcel(builder: flatbuffers.Builder
         ConditionValue_items = data['ConditionValue']
         ExcelDB.InteractiveWorldRaidConditionExcel.StartConditionValueFieldVector(builder, len(ConditionValue_items))
         for item in reversed(ConditionValue_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ConditionValue_vec = builder.EndVector()
     ExcelDB.InteractiveWorldRaidConditionExcel.Start(builder)
     ExcelDB.InteractiveWorldRaidConditionExcel.AddIdField(builder, Id_val)
@@ -11714,9 +11741,9 @@ def pack_ExcelDB_InteractiveWorldRaidConditionExcel(builder: flatbuffers.Builder
 
 def pack_ExcelDB_InteractiveWorldRaidSeasonManageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("InteractiveWorldRaidSeasonManage") if encrypt else None
-    SeasonId_val = convert_int(data.get('SeasonId', 0), password)
-    PhaseId_val = convert_int(data.get('PhaseId', 0), password)
-    PhaseStartCondition_val = convert_int(data.get('PhaseStartCondition', 0), password)
+    SeasonId_val = convert_long(data.get('SeasonId', 0), password)
+    PhaseId_val = convert_long(data.get('PhaseId', 0), password)
+    PhaseStartCondition_val = convert_long(data.get('PhaseStartCondition', 0), password)
     IsReplaySeason_val = data.get('IsReplaySeason', 0)
     EnterTicket_val = convert_int(data.get('EnterTicket', 0), password)
     PhaseStartTime_off = builder.CreateString(encrypt_string(data.get('PhaseStartTime', ''), password))
@@ -11725,8 +11752,8 @@ def pack_ExcelDB_InteractiveWorldRaidSeasonManageExcel(builder: flatbuffers.Buil
     WorldRaidLobbyBanner_off = builder.CreateString(encrypt_string(data.get('WorldRaidLobbyBanner', ''), password))
     WorldRaidLobbyBG_off = builder.CreateString(encrypt_string(data.get('WorldRaidLobbyBG', ''), password))
     WorldRaidLobbyBannerShow_val = data.get('WorldRaidLobbyBannerShow', 0)
-    SeasonOpenCondition_val = convert_int(data.get('SeasonOpenCondition', 0), password)
-    WorldRaidLobbyEnterScenario_val = convert_int(data.get('WorldRaidLobbyEnterScenario', 0), password)
+    SeasonOpenCondition_val = convert_long(data.get('SeasonOpenCondition', 0), password)
+    WorldRaidLobbyEnterScenario_val = convert_long(data.get('WorldRaidLobbyEnterScenario', 0), password)
     CanPlayNotSeasonTime_val = data.get('CanPlayNotSeasonTime', 0)
     WorldRaidUniqueThemeLobbyUI_val = data.get('WorldRaidUniqueThemeLobbyUI', 0)
     WorldRaidUniqueThemeName_off = builder.CreateString(encrypt_string(data.get('WorldRaidUniqueThemeName', ''), password))
@@ -11739,7 +11766,7 @@ def pack_ExcelDB_InteractiveWorldRaidSeasonManageExcel(builder: flatbuffers.Buil
         OpenRaidBossGroupId_items = data['OpenRaidBossGroupId']
         ExcelDB.InteractiveWorldRaidSeasonManageExcel.StartOpenRaidBossGroupIdFieldVector(builder, len(OpenRaidBossGroupId_items))
         for item in reversed(OpenRaidBossGroupId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         OpenRaidBossGroupId_vec = builder.EndVector()
     BossSpawnTime_vec = 0
     if 'BossSpawnTime' in data:
@@ -11762,16 +11789,16 @@ def pack_ExcelDB_InteractiveWorldRaidSeasonManageExcel(builder: flatbuffers.Buil
         ScenarioOutputConditionId_items = data['ScenarioOutputConditionId']
         ExcelDB.InteractiveWorldRaidSeasonManageExcel.StartScenarioOutputConditionIdFieldVector(builder, len(ScenarioOutputConditionId_items))
         for item in reversed(ScenarioOutputConditionId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ScenarioOutputConditionId_vec = builder.EndVector()
     ConditionScenarioGroupid_vec = 0
     if 'ConditionScenarioGroupid' in data:
         ConditionScenarioGroupid_items = data['ConditionScenarioGroupid']
         ExcelDB.InteractiveWorldRaidSeasonManageExcel.StartConditionScenarioGroupidFieldVector(builder, len(ConditionScenarioGroupid_items))
         for item in reversed(ConditionScenarioGroupid_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ConditionScenarioGroupid_vec = builder.EndVector()
-    CarrierSkillGroupId_val = convert_int(data.get('CarrierSkillGroupId', 0), password)
+    CarrierSkillGroupId_val = convert_long(data.get('CarrierSkillGroupId', 0), password)
     WorldRaidMapEnterOperator_off = builder.CreateString(encrypt_string(data.get('WorldRaidMapEnterOperator', ''), password))
     UseFavorRankBuff_val = data.get('UseFavorRankBuff', 0)
     ExcelDB.InteractiveWorldRaidSeasonManageExcel.Start(builder)
@@ -11807,7 +11834,7 @@ def pack_ExcelDB_InteractiveWorldRaidSeasonManageExcel(builder: flatbuffers.Buil
 
 def pack_ExcelDB_InteractiveWorldRaidSkillDescriptionListExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("InteractiveWorldRaidSkillDescriptionList") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     SkillParcelEchelonType_val = convert_int(data.get('SkillParcelEchelonType', 0), password)
     GlobalSkillGroupId_vec = 0
     if 'GlobalSkillGroupId' in data:
@@ -11822,7 +11849,7 @@ def pack_ExcelDB_InteractiveWorldRaidSkillDescriptionListExcel(builder: flatbuff
         GlobalSkillRemoveCondition_items = data['GlobalSkillRemoveCondition']
         ExcelDB.InteractiveWorldRaidSkillDescriptionListExcel.StartGlobalSkillRemoveConditionFieldVector(builder, len(GlobalSkillRemoveCondition_items))
         for item in reversed(GlobalSkillRemoveCondition_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         GlobalSkillRemoveCondition_vec = builder.EndVector()
     GlobalSkillShowSkillSlot_vec = 0
     if 'GlobalSkillShowSkillSlot' in data:
@@ -11874,30 +11901,30 @@ def pack_ExcelDB_InteractiveWorldRaidSkillDescriptionListExcel(builder: flatbuff
 
 def pack_ExcelDB_InteractiveWorldRaidStageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("InteractiveWorldRaidStage") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     UseBossIndex_val = data.get('UseBossIndex', 0)
     UseBossAIPhaseSync_val = data.get('UseBossAIPhaseSync', 0)
-    WorldRaidBossGroupId_val = convert_int(data.get('WorldRaidBossGroupId', 0), password)
+    WorldRaidBossGroupId_val = convert_long(data.get('WorldRaidBossGroupId', 0), password)
     PortraitPath_off = builder.CreateString(encrypt_string(data.get('PortraitPath', ''), password))
     BGPath_off = builder.CreateString(encrypt_string(data.get('BGPath', ''), password))
-    RaidSkillDescriptionListId_val = convert_int(data.get('RaidSkillDescriptionListId', 0), password)
-    RaidCharacterId_val = convert_int(data.get('RaidCharacterId', 0), password)
+    RaidSkillDescriptionListId_val = convert_long(data.get('RaidSkillDescriptionListId', 0), password)
+    RaidCharacterId_val = convert_long(data.get('RaidCharacterId', 0), password)
     BossCharacterId_vec = 0
     if 'BossCharacterId' in data:
         BossCharacterId_items = data['BossCharacterId']
         ExcelDB.InteractiveWorldRaidStageExcel.StartBossCharacterIdFieldVector(builder, len(BossCharacterId_items))
         for item in reversed(BossCharacterId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         BossCharacterId_vec = builder.EndVector()
-    AssistCharacterLimitCount_val = convert_int(data.get('AssistCharacterLimitCount', 0), password)
+    AssistCharacterLimitCount_val = convert_long(data.get('AssistCharacterLimitCount', 0), password)
     WorldRaidDifficulty_val = convert_int(data.get('WorldRaidDifficulty', 0), password)
     DifficultyOpenCondition_val = data.get('DifficultyOpenCondition', 0)
-    RaidEnterAmount_val = convert_int(data.get('RaidEnterAmount', 0), password)
-    ReEnterAmount_val = convert_int(data.get('ReEnterAmount', 0), password)
-    BattleDuration_val = convert_int(data.get('BattleDuration', 0), password)
-    GroundId_val = convert_int(data.get('GroundId', 0), password)
-    RaidBattleEndRewardGroupId_val = convert_int(data.get('RaidBattleEndRewardGroupId', 0), password)
-    RaidRewardGroupId_val = convert_int(data.get('RaidRewardGroupId', 0), password)
+    RaidEnterAmount_val = convert_long(data.get('RaidEnterAmount', 0), password)
+    ReEnterAmount_val = convert_long(data.get('ReEnterAmount', 0), password)
+    BattleDuration_val = convert_long(data.get('BattleDuration', 0), password)
+    GroundId_val = convert_long(data.get('GroundId', 0), password)
+    RaidBattleEndRewardGroupId_val = convert_long(data.get('RaidBattleEndRewardGroupId', 0), password)
+    RaidRewardGroupId_val = convert_long(data.get('RaidRewardGroupId', 0), password)
     BattleReadyTimelinePath_vec = 0
     if 'BattleReadyTimelinePath' in data:
         BattleReadyTimelinePath_items = data['BattleReadyTimelinePath']
@@ -11922,15 +11949,15 @@ def pack_ExcelDB_InteractiveWorldRaidStageExcel(builder: flatbuffers.Builder, da
         BattleReadyTimelinePhaseEnd_vec = builder.EndVector()
     VictoryTimelinePath_off = builder.CreateString(encrypt_string(data.get('VictoryTimelinePath', ''), password))
     PhaseChangeTimelinePath_off = builder.CreateString(encrypt_string(data.get('PhaseChangeTimelinePath', ''), password))
-    TimeLinePhase_val = convert_int(data.get('TimeLinePhase', 0), password)
-    EnterScenarioKey_val = convert_int(data.get('EnterScenarioKey', 0), password)
-    ClearScenarioKey_val = convert_int(data.get('ClearScenarioKey', 0), password)
+    TimeLinePhase_val = convert_long(data.get('TimeLinePhase', 0), password)
+    EnterScenarioKey_val = convert_long(data.get('EnterScenarioKey', 0), password)
+    ClearScenarioKey_val = convert_long(data.get('ClearScenarioKey', 0), password)
     UseFixedEchelon_val = data.get('UseFixedEchelon', 0)
-    FixedEchelonId_val = convert_int(data.get('FixedEchelonId', 0), password)
+    FixedEchelonId_val = convert_long(data.get('FixedEchelonId', 0), password)
     IsRaidScenarioBattle_val = data.get('IsRaidScenarioBattle', 0)
     ShowSkillCard_val = data.get('ShowSkillCard', 0)
     BossBGInfoKey_val = convert_uint(data.get('BossBGInfoKey', 0), password)
-    DamageToWorldBoss_val = convert_int(data.get('DamageToWorldBoss', 0), password)
+    DamageToWorldBoss_val = convert_long(data.get('DamageToWorldBoss', 0), password)
     AllyPassiveSkill_vec = 0
     if 'AllyPassiveSkill' in data:
         AllyPassiveSkill_items = data['AllyPassiveSkill']
@@ -11951,7 +11978,7 @@ def pack_ExcelDB_InteractiveWorldRaidStageExcel(builder: flatbuffers.Builder, da
         AllyPassiveSkillRemoveCondition_items = data['AllyPassiveSkillRemoveCondition']
         ExcelDB.InteractiveWorldRaidStageExcel.StartAllyPassiveSkillRemoveConditionFieldVector(builder, len(AllyPassiveSkillRemoveCondition_items))
         for item in reversed(AllyPassiveSkillRemoveCondition_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         AllyPassiveSkillRemoveCondition_vec = builder.EndVector()
     EnemyPassiveSkill_vec = 0
     if 'EnemyPassiveSkill' in data:
@@ -11973,7 +12000,7 @@ def pack_ExcelDB_InteractiveWorldRaidStageExcel(builder: flatbuffers.Builder, da
         EnemyPassiveSkillRemoveCondition_items = data['EnemyPassiveSkillRemoveCondition']
         ExcelDB.InteractiveWorldRaidStageExcel.StartEnemyPassiveSkillRemoveConditionFieldVector(builder, len(EnemyPassiveSkillRemoveCondition_items))
         for item in reversed(EnemyPassiveSkillRemoveCondition_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         EnemyPassiveSkillRemoveCondition_vec = builder.EndVector()
     SaveCurrentLocalBossHP_val = data.get('SaveCurrentLocalBossHP', 0)
     EchelonExtensionType_val = convert_int(data.get('EchelonExtensionType', 0), password)
@@ -12022,30 +12049,30 @@ def pack_ExcelDB_InteractiveWorldRaidStageExcel(builder: flatbuffers.Builder, da
 
 def pack_ExcelDB_InteractiveWorldRaidStatusPresetExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("InteractiveWorldRaidStatusPreset") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    WorldRaidSeasonId_val = convert_int(data.get('WorldRaidSeasonId', 0), password)
-    WorldRaidPhaseId_val = convert_int(data.get('WorldRaidPhaseId', 0), password)
-    ScenarioModeId_val = convert_int(data.get('ScenarioModeId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    WorldRaidSeasonId_val = convert_long(data.get('WorldRaidSeasonId', 0), password)
+    WorldRaidPhaseId_val = convert_long(data.get('WorldRaidPhaseId', 0), password)
+    ScenarioModeId_val = convert_long(data.get('ScenarioModeId', 0), password)
     IAWorldRaidGroupId_vec = 0
     if 'IAWorldRaidGroupId' in data:
         IAWorldRaidGroupId_items = data['IAWorldRaidGroupId']
         ExcelDB.InteractiveWorldRaidStatusPresetExcel.StartIAWorldRaidGroupIdFieldVector(builder, len(IAWorldRaidGroupId_items))
         for item in reversed(IAWorldRaidGroupId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         IAWorldRaidGroupId_vec = builder.EndVector()
     EventContentStageId_vec = 0
     if 'EventContentStageId' in data:
         EventContentStageId_items = data['EventContentStageId']
         ExcelDB.InteractiveWorldRaidStatusPresetExcel.StartEventContentStageIdFieldVector(builder, len(EventContentStageId_items))
         for item in reversed(EventContentStageId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         EventContentStageId_vec = builder.EndVector()
     EventContentScenarioId_vec = 0
     if 'EventContentScenarioId' in data:
         EventContentScenarioId_items = data['EventContentScenarioId']
         ExcelDB.InteractiveWorldRaidStatusPresetExcel.StartEventContentScenarioIdFieldVector(builder, len(EventContentScenarioId_items))
         for item in reversed(EventContentScenarioId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         EventContentScenarioId_vec = builder.EndVector()
     ExcelDB.InteractiveWorldRaidStatusPresetExcel.Start(builder)
     ExcelDB.InteractiveWorldRaidStatusPresetExcel.AddIdField(builder, Id_val)
@@ -12059,27 +12086,27 @@ def pack_ExcelDB_InteractiveWorldRaidStatusPresetExcel(builder: flatbuffers.Buil
 
 def pack_ExcelDB_ItemExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Item") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     Rarity_val = convert_int(data.get('Rarity', 0), password)
     ProductionStep_val = convert_int(data.get('ProductionStep', 0), password)
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
     ItemCategory_val = convert_int(data.get('ItemCategory', 0), password)
-    Quality_val = convert_int(data.get('Quality', 0), password)
+    Quality_val = convert_long(data.get('Quality', 0), password)
     Icon_off = builder.CreateString(encrypt_string(data.get('Icon', ''), password))
     SpriteName_off = builder.CreateString(encrypt_string(data.get('SpriteName', ''), password))
     StackableMax_val = convert_int(data.get('StackableMax', 0), password)
     StackableFunction_val = convert_int(data.get('StackableFunction', 0), password)
     ImmediateUse_val = data.get('ImmediateUse', 0)
     UsingResultParcelType_val = convert_int(data.get('UsingResultParcelType', 0), password)
-    UsingResultId_val = convert_int(data.get('UsingResultId', 0), password)
-    UsingResultAmount_val = convert_int(data.get('UsingResultAmount', 0), password)
+    UsingResultId_val = convert_long(data.get('UsingResultId', 0), password)
+    UsingResultAmount_val = convert_long(data.get('UsingResultAmount', 0), password)
     MailType_val = convert_int(data.get('MailType', 0), password)
     ExpiryChangeParcelType_val = convert_int(data.get('ExpiryChangeParcelType', 0), password)
-    ExpiryChangeId_val = convert_int(data.get('ExpiryChangeId', 0), password)
-    ExpiryChangeAmount_val = convert_int(data.get('ExpiryChangeAmount', 0), password)
+    ExpiryChangeId_val = convert_long(data.get('ExpiryChangeId', 0), password)
+    ExpiryChangeAmount_val = convert_long(data.get('ExpiryChangeAmount', 0), password)
     CanTierUpgrade_val = data.get('CanTierUpgrade', 0)
-    TierUpgradeRecipeCraftId_val = convert_int(data.get('TierUpgradeRecipeCraftId', 0), password)
+    TierUpgradeRecipeCraftId_val = convert_long(data.get('TierUpgradeRecipeCraftId', 0), password)
     Tags_vec = 0
     if 'Tags' in data:
         Tags_items = data['Tags']
@@ -12088,10 +12115,10 @@ def pack_ExcelDB_ItemExcel(builder: flatbuffers.Builder, data: dict, encrypt=Tru
             builder.PrependInt32(convert_int(item, password))
         Tags_vec = builder.EndVector()
     IsCollaboration_val = data.get('IsCollaboration', 0)
-    CraftQualityTier0_val = convert_int(data.get('CraftQualityTier0', 0), password)
-    CraftQualityTier1_val = convert_int(data.get('CraftQualityTier1', 0), password)
-    CraftQualityTier2_val = convert_int(data.get('CraftQualityTier2', 0), password)
-    ShiftingCraftQuality_val = convert_int(data.get('ShiftingCraftQuality', 0), password)
+    CraftQualityTier0_val = convert_long(data.get('CraftQualityTier0', 0), password)
+    CraftQualityTier1_val = convert_long(data.get('CraftQualityTier1', 0), password)
+    CraftQualityTier2_val = convert_long(data.get('CraftQualityTier2', 0), password)
+    ShiftingCraftQuality_val = convert_long(data.get('ShiftingCraftQuality', 0), password)
     MaxGiftTags_val = convert_int(data.get('MaxGiftTags', 0), password)
     ShopCategory_vec = 0
     if 'ShopCategory' in data:
@@ -12103,10 +12130,10 @@ def pack_ExcelDB_ItemExcel(builder: flatbuffers.Builder, data: dict, encrypt=Tru
     ExpirationDateTime_off = builder.CreateString(encrypt_string(data.get('ExpirationDateTime', ''), password))
     ExpirationNotifyDateIn_val = convert_int(data.get('ExpirationNotifyDateIn', 0), password)
     IsOverrideExpiration_val = data.get('IsOverrideExpiration', 0)
-    ShortcutTypeId_val = convert_int(data.get('ShortcutTypeId', 0), password)
+    ShortcutTypeId_val = convert_long(data.get('ShortcutTypeId', 0), password)
     GachaTicket_val = convert_int(data.get('GachaTicket', 0), password)
-    AlertPopupId_val = convert_int(data.get('AlertPopupId', 0), password)
-    ShiftingCraftRecipe_val = convert_int(data.get('ShiftingCraftRecipe', 0), password)
+    AlertPopupId_val = convert_long(data.get('AlertPopupId', 0), password)
+    ShiftingCraftRecipe_val = convert_long(data.get('ShiftingCraftRecipe', 0), password)
     ShowContents_val = data.get('ShowContents', 0)
     ExcelDB.ItemExcel.Start(builder)
     ExcelDB.ItemExcel.AddIdField(builder, Id_val)
@@ -12200,7 +12227,7 @@ def pack_ExcelDB_KeyMappingPopupExcel(builder: flatbuffers.Builder, data: dict, 
 
 def pack_ExcelDB_LevelExpMasterCoinExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("LevelExpMasterCoin") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     MinLevel_val = convert_int(data.get('MinLevel', 0), password)
     MaxLevel_val = convert_int(data.get('MaxLevel', 0), password)
     Ratio_val = convert_int(data.get('Ratio', 0), password)
@@ -12209,18 +12236,18 @@ def pack_ExcelDB_LevelExpMasterCoinExcel(builder: flatbuffers.Builder, data: dic
         ProductMonthlyId1_items = data['ProductMonthlyId1']
         ExcelDB.LevelExpMasterCoinExcel.StartProductMonthlyId1FieldVector(builder, len(ProductMonthlyId1_items))
         for item in reversed(ProductMonthlyId1_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ProductMonthlyId1_vec = builder.EndVector()
-    PlusMasterCoinRatio1_val = convert_int(data.get('PlusMasterCoinRatio1', 0), password)
+    PlusMasterCoinRatio1_val = convert_long(data.get('PlusMasterCoinRatio1', 0), password)
     PlusMasterCoinIconName1_off = builder.CreateString(encrypt_string(data.get('PlusMasterCoinIconName1', ''), password))
     ProductMonthlyId2_vec = 0
     if 'ProductMonthlyId2' in data:
         ProductMonthlyId2_items = data['ProductMonthlyId2']
         ExcelDB.LevelExpMasterCoinExcel.StartProductMonthlyId2FieldVector(builder, len(ProductMonthlyId2_items))
         for item in reversed(ProductMonthlyId2_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ProductMonthlyId2_vec = builder.EndVector()
-    PlusMasterCoinRatio2_val = convert_int(data.get('PlusMasterCoinRatio2', 0), password)
+    PlusMasterCoinRatio2_val = convert_long(data.get('PlusMasterCoinRatio2', 0), password)
     PlusMasterCoinIconName2_off = builder.CreateString(encrypt_string(data.get('PlusMasterCoinIconName2', ''), password))
     PlusMasterCoinIconName3_off = builder.CreateString(encrypt_string(data.get('PlusMasterCoinIconName3', ''), password))
     ExcelDB.LevelExpMasterCoinExcel.Start(builder)
@@ -12239,7 +12266,7 @@ def pack_ExcelDB_LevelExpMasterCoinExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_LoadingImageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("LoadingImage") if encrypt else None
-    ID_val = convert_int(data.get('ID', 0), password)
+    ID_val = convert_long(data.get('ID', 0), password)
     ImagePathKr_off = builder.CreateString(encrypt_string(data.get('ImagePathKr', ''), password))
     ImagePathJp_off = builder.CreateString(encrypt_string(data.get('ImagePathJp', ''), password))
     DisplayWeight_val = convert_int(data.get('DisplayWeight', 0), password)
@@ -12252,9 +12279,9 @@ def pack_ExcelDB_LoadingImageExcel(builder: flatbuffers.Builder, data: dict, enc
 
 def pack_ExcelDB_LocalizeCharProfileChangeExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("LocalizeCharProfileChange") if encrypt else None
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
-    ScenarioModeId_val = convert_int(data.get('ScenarioModeId', 0), password)
-    ChangeCharacterID_val = convert_int(data.get('ChangeCharacterID', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
+    ScenarioModeId_val = convert_long(data.get('ScenarioModeId', 0), password)
+    ChangeCharacterID_val = convert_long(data.get('ChangeCharacterID', 0), password)
     OverrideClub_val = data.get('OverrideClub', 0)
     ExcelDB.LocalizeCharProfileChangeExcel.Start(builder)
     ExcelDB.LocalizeCharProfileChangeExcel.AddCharacterIdField(builder, CharacterId_val)
@@ -12265,7 +12292,7 @@ def pack_ExcelDB_LocalizeCharProfileChangeExcel(builder: flatbuffers.Builder, da
 
 def pack_ExcelDB_LocalizeCharProfileExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("LocalizeCharProfile") if encrypt else None
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
     StatusMessageKr_off = builder.CreateString(encrypt_string(data.get('StatusMessageKr', ''), password))
     StatusMessageJp_off = builder.CreateString(encrypt_string(data.get('StatusMessageJp', ''), password))
     FullNameKr_off = builder.CreateString(encrypt_string(data.get('FullNameKr', ''), password))
@@ -12402,7 +12429,7 @@ def pack_ExcelDB_LocalizeExcel(builder: flatbuffers.Builder, data: dict, encrypt
 
 def pack_ExcelDB_LocalizeGachaShopExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("LocalizeGachaShop") if encrypt else None
-    GachaShopId_val = convert_int(data.get('GachaShopId', 0), password)
+    GachaShopId_val = convert_long(data.get('GachaShopId', 0), password)
     TabNameKr_off = builder.CreateString(encrypt_string(data.get('TabNameKr', ''), password))
     TabNameJp_off = builder.CreateString(encrypt_string(data.get('TabNameJp', ''), password))
     TitleNameKr_off = builder.CreateString(encrypt_string(data.get('TitleNameKr', ''), password))
@@ -12447,7 +12474,7 @@ def pack_ExcelDB_LocalizeSkillEffectExcel(builder: flatbuffers.Builder, data: di
         SharedCharacterParcels_items = data['SharedCharacterParcels']
         ExcelDB.LocalizeSkillEffectExcel.StartSharedCharacterParcelsFieldVector(builder, len(SharedCharacterParcels_items))
         for item in reversed(SharedCharacterParcels_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         SharedCharacterParcels_vec = builder.EndVector()
     TextFontSizeOverride_val = encrypt_float(data.get('TextFontSizeOverride', 0), password)
     ExcelDB.LocalizeSkillEffectExcel.Start(builder)
@@ -12564,15 +12591,15 @@ def pack_ExcelDB_LogicEffectCommonVisualExcel(builder: flatbuffers.Builder, data
 
 def pack_ExcelDB_MemoryLobbyExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MemoryLobby") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     ProductionStep_val = convert_int(data.get('ProductionStep', 0), password)
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
     PrefabName_off = builder.CreateString(encrypt_string(data.get('PrefabName', ''), password))
     MemoryLobbyCategory_val = convert_int(data.get('MemoryLobbyCategory', 0), password)
     SlotTextureName_off = builder.CreateString(encrypt_string(data.get('SlotTextureName', ''), password))
     RewardTextureName_off = builder.CreateString(encrypt_string(data.get('RewardTextureName', ''), password))
-    BGMId_val = convert_int(data.get('BGMId', 0), password)
+    BGMId_val = convert_long(data.get('BGMId', 0), password)
     AudioClipJp_off = builder.CreateString(encrypt_string(data.get('AudioClipJp', ''), password))
     AudioClipKr_off = builder.CreateString(encrypt_string(data.get('AudioClipKr', ''), password))
     ExcelDB.MemoryLobbyExcel.Start(builder)
@@ -12694,8 +12721,8 @@ def pack_ExcelDB_MiniGameAudioAnimatorExcel(builder: flatbuffers.Builder, data: 
 
 def pack_ExcelDB_MiniGameDefenseCharacterBanExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameDefenseCharacterBan") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
     ExcelDB.MiniGameDefenseCharacterBanExcel.Start(builder)
     ExcelDB.MiniGameDefenseCharacterBanExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.MiniGameDefenseCharacterBanExcel.AddCharacterIdField(builder, CharacterId_val)
@@ -12703,9 +12730,9 @@ def pack_ExcelDB_MiniGameDefenseCharacterBanExcel(builder: flatbuffers.Builder, 
 
 def pack_ExcelDB_MiniGameDefenseFixedPoolEchelonExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameDefenseFixedPoolEchelon") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
     ExcelDB.MiniGameDefenseFixedPoolEchelonExcel.Start(builder)
     ExcelDB.MiniGameDefenseFixedPoolEchelonExcel.AddUniqueIdField(builder, UniqueId_val)
     ExcelDB.MiniGameDefenseFixedPoolEchelonExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -12714,7 +12741,7 @@ def pack_ExcelDB_MiniGameDefenseFixedPoolEchelonExcel(builder: flatbuffers.Build
 
 def pack_ExcelDB_MiniGameDefenseFixedStatExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameDefenseFixedStat") if encrypt else None
-    MinigameDefenseFixedStatId_val = convert_int(data.get('MinigameDefenseFixedStatId', 0), password)
+    MinigameDefenseFixedStatId_val = convert_long(data.get('MinigameDefenseFixedStatId', 0), password)
     Level_val = convert_int(data.get('Level', 0), password)
     Grade_val = convert_int(data.get('Grade', 0), password)
     ExSkillLevel_val = convert_int(data.get('ExSkillLevel', 0), password)
@@ -12749,10 +12776,10 @@ def pack_ExcelDB_MiniGameDefenseFixedStatExcel(builder: flatbuffers.Builder, dat
 
 def pack_ExcelDB_MiniGameDefenseInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameDefenseInfo") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     DefenseBattleParcelType_val = convert_int(data.get('DefenseBattleParcelType', 0), password)
-    DefenseBattleParcelId_val = convert_int(data.get('DefenseBattleParcelId', 0), password)
-    DefenseBattleMultiplierMax_val = convert_int(data.get('DefenseBattleMultiplierMax', 0), password)
+    DefenseBattleParcelId_val = convert_long(data.get('DefenseBattleParcelId', 0), password)
+    DefenseBattleMultiplierMax_val = convert_long(data.get('DefenseBattleMultiplierMax', 0), password)
     DisableRootMotion_val = data.get('DisableRootMotion', 0)
     ExcelDB.MiniGameDefenseInfoExcel.Start(builder)
     ExcelDB.MiniGameDefenseInfoExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -12764,37 +12791,37 @@ def pack_ExcelDB_MiniGameDefenseInfoExcel(builder: flatbuffers.Builder, data: di
 
 def pack_ExcelDB_MiniGameDefenseStageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameDefenseStage") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Name_off = builder.CreateString(encrypt_string(data.get('Name', ''), password))
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     StageDifficulty_val = convert_int(data.get('StageDifficulty', 0), password)
     StageDifficultyLocalize_val = convert_uint(data.get('StageDifficultyLocalize', 0), password)
     StageNumber_val = convert_int(data.get('StageNumber', 0), password)
     StageDisplay_val = convert_int(data.get('StageDisplay', 0), password)
-    PrevStageId_val = convert_int(data.get('PrevStageId', 0), password)
+    PrevStageId_val = convert_long(data.get('PrevStageId', 0), password)
     EchelonExtensionType_val = convert_int(data.get('EchelonExtensionType', 0), password)
-    BattleDuration_val = convert_int(data.get('BattleDuration', 0), password)
+    BattleDuration_val = convert_long(data.get('BattleDuration', 0), password)
     StageEnterCostType_val = convert_int(data.get('StageEnterCostType', 0), password)
-    StageEnterCostId_val = convert_int(data.get('StageEnterCostId', 0), password)
+    StageEnterCostId_val = convert_long(data.get('StageEnterCostId', 0), password)
     StageEnterCostAmount_val = convert_int(data.get('StageEnterCostAmount', 0), password)
-    EventContentStageRewardId_val = convert_int(data.get('EventContentStageRewardId', 0), password)
+    EventContentStageRewardId_val = convert_long(data.get('EventContentStageRewardId', 0), password)
     EnterScenarioGroupId_vec = 0
     if 'EnterScenarioGroupId' in data:
         EnterScenarioGroupId_items = data['EnterScenarioGroupId']
         ExcelDB.MiniGameDefenseStageExcel.StartEnterScenarioGroupIdFieldVector(builder, len(EnterScenarioGroupId_items))
         for item in reversed(EnterScenarioGroupId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         EnterScenarioGroupId_vec = builder.EndVector()
     ClearScenarioGroupId_vec = 0
     if 'ClearScenarioGroupId' in data:
         ClearScenarioGroupId_items = data['ClearScenarioGroupId']
         ExcelDB.MiniGameDefenseStageExcel.StartClearScenarioGroupIdFieldVector(builder, len(ClearScenarioGroupId_items))
         for item in reversed(ClearScenarioGroupId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ClearScenarioGroupId_vec = builder.EndVector()
     StageTopography_val = convert_int(data.get('StageTopography', 0), password)
     RecommandLevel_val = convert_int(data.get('RecommandLevel', 0), password)
-    GroundID_val = convert_int(data.get('GroundID', 0), password)
+    GroundID_val = convert_long(data.get('GroundID', 0), password)
     ContentType_val = convert_int(data.get('ContentType', 0), password)
     StarGoal_vec = 0
     if 'StarGoal' in data:
@@ -12812,8 +12839,8 @@ def pack_ExcelDB_MiniGameDefenseStageExcel(builder: flatbuffers.Builder, data: d
         StarGoalAmount_vec = builder.EndVector()
     DefenseFormationBGPrefab_off = builder.CreateString(encrypt_string(data.get('DefenseFormationBGPrefab', ''), password))
     DefenseFormationBGPrefabScale_val = encrypt_float(data.get('DefenseFormationBGPrefabScale', 0), password)
-    FixedEchelon_val = convert_int(data.get('FixedEchelon', 0), password)
-    MininageDefenseFixedStatId_val = convert_int(data.get('MininageDefenseFixedStatId', 0), password)
+    FixedEchelon_val = convert_long(data.get('FixedEchelon', 0), password)
+    MininageDefenseFixedStatId_val = convert_long(data.get('MininageDefenseFixedStatId', 0), password)
     StageHint_val = convert_uint(data.get('StageHint', 0), password)
     ExcelDB.MiniGameDefenseStageExcel.Start(builder)
     ExcelDB.MiniGameDefenseStageExcel.AddIdField(builder, Id_val)
@@ -12847,9 +12874,9 @@ def pack_ExcelDB_MiniGameDefenseStageExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_MiniGameDreamCollectionScenarioExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameDreamCollectionScenario") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     IsSkip_val = data.get('IsSkip', 0)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     Parameter_vec = 0
     if 'Parameter' in data:
         Parameter_items = data['Parameter']
@@ -12862,9 +12889,9 @@ def pack_ExcelDB_MiniGameDreamCollectionScenarioExcel(builder: flatbuffers.Build
         ParameterAmount_items = data['ParameterAmount']
         ExcelDB.MiniGameDreamCollectionScenarioExcel.StartParameterAmountFieldVector(builder, len(ParameterAmount_items))
         for item in reversed(ParameterAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ParameterAmount_vec = builder.EndVector()
-    ScenarioGroupId_val = convert_int(data.get('ScenarioGroupId', 0), password)
+    ScenarioGroupId_val = convert_long(data.get('ScenarioGroupId', 0), password)
     ExcelDB.MiniGameDreamCollectionScenarioExcel.Start(builder)
     ExcelDB.MiniGameDreamCollectionScenarioExcel.AddIdField(builder, Id_val)
     ExcelDB.MiniGameDreamCollectionScenarioExcel.AddIsSkipField(builder, IsSkip_val)
@@ -12876,12 +12903,12 @@ def pack_ExcelDB_MiniGameDreamCollectionScenarioExcel(builder: flatbuffers.Build
 
 def pack_ExcelDB_MiniGameDreamDailyPointExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameDreamDailyPoint") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    TotalParameterMin_val = convert_int(data.get('TotalParameterMin', 0), password)
-    TotalParameterMax_val = convert_int(data.get('TotalParameterMax', 0), password)
-    DailyPointCoefficient_val = convert_int(data.get('DailyPointCoefficient', 0), password)
-    DailyPointCorrectionValue_val = convert_int(data.get('DailyPointCorrectionValue', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    TotalParameterMin_val = convert_long(data.get('TotalParameterMin', 0), password)
+    TotalParameterMax_val = convert_long(data.get('TotalParameterMax', 0), password)
+    DailyPointCoefficient_val = convert_long(data.get('DailyPointCoefficient', 0), password)
+    DailyPointCorrectionValue_val = convert_long(data.get('DailyPointCorrectionValue', 0), password)
     ExcelDB.MiniGameDreamDailyPointExcel.Start(builder)
     ExcelDB.MiniGameDreamDailyPointExcel.AddUniqueIdField(builder, UniqueId_val)
     ExcelDB.MiniGameDreamDailyPointExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -12893,11 +12920,11 @@ def pack_ExcelDB_MiniGameDreamDailyPointExcel(builder: flatbuffers.Builder, data
 
 def pack_ExcelDB_MiniGameDreamEndingExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameDreamEnding") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    EndingId_val = convert_int(data.get('EndingId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    EndingId_val = convert_long(data.get('EndingId', 0), password)
     DreamMakerEndingType_val = convert_int(data.get('DreamMakerEndingType', 0), password)
     Order_val = convert_int(data.get('Order', 0), password)
-    ScenarioGroupId_val = convert_int(data.get('ScenarioGroupId', 0), password)
+    ScenarioGroupId_val = convert_long(data.get('ScenarioGroupId', 0), password)
     EndingCondition_vec = 0
     if 'EndingCondition' in data:
         EndingCondition_items = data['EndingCondition']
@@ -12910,7 +12937,7 @@ def pack_ExcelDB_MiniGameDreamEndingExcel(builder: flatbuffers.Builder, data: di
         EndingConditionValue_items = data['EndingConditionValue']
         ExcelDB.MiniGameDreamEndingExcel.StartEndingConditionValueFieldVector(builder, len(EndingConditionValue_items))
         for item in reversed(EndingConditionValue_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         EndingConditionValue_vec = builder.EndVector()
     ExcelDB.MiniGameDreamEndingExcel.Start(builder)
     ExcelDB.MiniGameDreamEndingExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -12924,8 +12951,8 @@ def pack_ExcelDB_MiniGameDreamEndingExcel(builder: flatbuffers.Builder, data: di
 
 def pack_ExcelDB_MiniGameDreamEndingRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameDreamEndingReward") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    EndingId_val = convert_int(data.get('EndingId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    EndingId_val = convert_long(data.get('EndingId', 0), password)
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
     DreamMakerEndingRewardType_val = convert_int(data.get('DreamMakerEndingRewardType', 0), password)
     DreamMakerEndingType_val = convert_int(data.get('DreamMakerEndingType', 0), password)
@@ -12941,14 +12968,14 @@ def pack_ExcelDB_MiniGameDreamEndingRewardExcel(builder: flatbuffers.Builder, da
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.MiniGameDreamEndingRewardExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardParcelAmount_vec = 0
     if 'RewardParcelAmount' in data:
         RewardParcelAmount_items = data['RewardParcelAmount']
         ExcelDB.MiniGameDreamEndingRewardExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
         for item in reversed(RewardParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelAmount_vec = builder.EndVector()
     ExcelDB.MiniGameDreamEndingRewardExcel.Start(builder)
     ExcelDB.MiniGameDreamEndingRewardExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -12963,19 +12990,19 @@ def pack_ExcelDB_MiniGameDreamEndingRewardExcel(builder: flatbuffers.Builder, da
 
 def pack_ExcelDB_MiniGameDreamInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameDreamInfo") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     DreamMakerMultiplierCondition_val = convert_int(data.get('DreamMakerMultiplierCondition', 0), password)
-    DreamMakerMultiplierConditionValue_val = convert_int(data.get('DreamMakerMultiplierConditionValue', 0), password)
-    DreamMakerMultiplierMax_val = convert_int(data.get('DreamMakerMultiplierMax', 0), password)
-    DreamMakerDays_val = convert_int(data.get('DreamMakerDays', 0), password)
-    DreamMakerActionPoint_val = convert_int(data.get('DreamMakerActionPoint', 0), password)
+    DreamMakerMultiplierConditionValue_val = convert_long(data.get('DreamMakerMultiplierConditionValue', 0), password)
+    DreamMakerMultiplierMax_val = convert_long(data.get('DreamMakerMultiplierMax', 0), password)
+    DreamMakerDays_val = convert_long(data.get('DreamMakerDays', 0), password)
+    DreamMakerActionPoint_val = convert_long(data.get('DreamMakerActionPoint', 0), password)
     DreamMakerParcelType_val = convert_int(data.get('DreamMakerParcelType', 0), password)
-    DreamMakerParcelId_val = convert_int(data.get('DreamMakerParcelId', 0), password)
+    DreamMakerParcelId_val = convert_long(data.get('DreamMakerParcelId', 0), password)
     DreamMakerDailyPointParcelType_val = convert_int(data.get('DreamMakerDailyPointParcelType', 0), password)
-    DreamMakerDailyPointId_val = convert_int(data.get('DreamMakerDailyPointId', 0), password)
-    DreamMakerParameterTransfer_val = convert_int(data.get('DreamMakerParameterTransfer', 0), password)
-    ScheduleCostGoodsId_val = convert_int(data.get('ScheduleCostGoodsId', 0), password)
-    LobbyBGMChangeScenarioId_val = convert_int(data.get('LobbyBGMChangeScenarioId', 0), password)
+    DreamMakerDailyPointId_val = convert_long(data.get('DreamMakerDailyPointId', 0), password)
+    DreamMakerParameterTransfer_val = convert_long(data.get('DreamMakerParameterTransfer', 0), password)
+    ScheduleCostGoodsId_val = convert_long(data.get('ScheduleCostGoodsId', 0), password)
+    LobbyBGMChangeScenarioId_val = convert_long(data.get('LobbyBGMChangeScenarioId', 0), password)
     ExcelDB.MiniGameDreamInfoExcel.Start(builder)
     ExcelDB.MiniGameDreamInfoExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.MiniGameDreamInfoExcel.AddDreamMakerMultiplierConditionField(builder, DreamMakerMultiplierCondition_val)
@@ -12994,15 +13021,15 @@ def pack_ExcelDB_MiniGameDreamInfoExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_MiniGameDreamParameterExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameDreamParameter") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     ParameterType_val = convert_int(data.get('ParameterType', 0), password)
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
     IconPath_off = builder.CreateString(encrypt_string(data.get('IconPath', ''), password))
-    ParameterBase_val = convert_int(data.get('ParameterBase', 0), password)
-    ParameterBaseMax_val = convert_int(data.get('ParameterBaseMax', 0), password)
-    ParameterMin_val = convert_int(data.get('ParameterMin', 0), password)
-    ParameterMax_val = convert_int(data.get('ParameterMax', 0), password)
+    ParameterBase_val = convert_long(data.get('ParameterBase', 0), password)
+    ParameterBaseMax_val = convert_long(data.get('ParameterBaseMax', 0), password)
+    ParameterMin_val = convert_long(data.get('ParameterMin', 0), password)
+    ParameterMax_val = convert_long(data.get('ParameterMax', 0), password)
     ExcelDB.MiniGameDreamParameterExcel.Start(builder)
     ExcelDB.MiniGameDreamParameterExcel.AddIdField(builder, Id_val)
     ExcelDB.MiniGameDreamParameterExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -13017,9 +13044,9 @@ def pack_ExcelDB_MiniGameDreamParameterExcel(builder: flatbuffers.Builder, data:
 
 def pack_ExcelDB_MiniGameDreamReplayScenarioExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameDreamReplayScenario") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    ScenarioGroupId_val = convert_int(data.get('ScenarioGroupId', 0), password)
-    Order_val = convert_int(data.get('Order', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    ScenarioGroupId_val = convert_long(data.get('ScenarioGroupId', 0), password)
+    Order_val = convert_long(data.get('Order', 0), password)
     ReplaySummaryTitleLocalize_val = convert_uint(data.get('ReplaySummaryTitleLocalize', 0), password)
     ReplaySummaryLocalizeScenarioId_val = convert_uint(data.get('ReplaySummaryLocalizeScenarioId', 0), password)
     ReplayScenarioResource_off = builder.CreateString(encrypt_string(data.get('ReplayScenarioResource', ''), password))
@@ -13036,9 +13063,9 @@ def pack_ExcelDB_MiniGameDreamReplayScenarioExcel(builder: flatbuffers.Builder, 
 
 def pack_ExcelDB_MiniGameDreamScheduleExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameDreamSchedule") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    DreamMakerScheduleGroupId_val = convert_int(data.get('DreamMakerScheduleGroupId', 0), password)
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    DreamMakerScheduleGroupId_val = convert_long(data.get('DreamMakerScheduleGroupId', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
     IconPath_off = builder.CreateString(encrypt_string(data.get('IconPath', ''), password))
     LoadingResource01_off = builder.CreateString(encrypt_string(data.get('LoadingResource01', ''), password))
@@ -13057,10 +13084,10 @@ def pack_ExcelDB_MiniGameDreamScheduleExcel(builder: flatbuffers.Builder, data: 
 
 def pack_ExcelDB_MiniGameDreamScheduleResultExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameDreamScheduleResult") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     DreamMakerResult_val = convert_int(data.get('DreamMakerResult', 0), password)
-    DreamMakerScheduleGroup_val = convert_int(data.get('DreamMakerScheduleGroup', 0), password)
+    DreamMakerScheduleGroup_val = convert_long(data.get('DreamMakerScheduleGroup', 0), password)
     Prob_val = convert_int(data.get('Prob', 0), password)
     RewardParameter_vec = 0
     if 'RewardParameter' in data:
@@ -13081,11 +13108,11 @@ def pack_ExcelDB_MiniGameDreamScheduleResultExcel(builder: flatbuffers.Builder, 
         RewardParameterAmount_items = data['RewardParameterAmount']
         ExcelDB.MiniGameDreamScheduleResultExcel.StartRewardParameterAmountFieldVector(builder, len(RewardParameterAmount_items))
         for item in reversed(RewardParameterAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParameterAmount_vec = builder.EndVector()
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardParcelId_val = convert_int(data.get('RewardParcelId', 0), password)
-    RewardParcelAmount_val = convert_int(data.get('RewardParcelAmount', 0), password)
+    RewardParcelId_val = convert_long(data.get('RewardParcelId', 0), password)
+    RewardParcelAmount_val = convert_long(data.get('RewardParcelAmount', 0), password)
     ExcelDB.MiniGameDreamScheduleResultExcel.Start(builder)
     ExcelDB.MiniGameDreamScheduleResultExcel.AddIdField(builder, Id_val)
     ExcelDB.MiniGameDreamScheduleResultExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -13102,13 +13129,13 @@ def pack_ExcelDB_MiniGameDreamScheduleResultExcel(builder: flatbuffers.Builder, 
 
 def pack_ExcelDB_MiniGameDreamTimelineExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameDreamTimeline") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
-    DreamMakerDays_val = convert_int(data.get('DreamMakerDays', 0), password)
-    DreamMakerActionPoint_val = convert_int(data.get('DreamMakerActionPoint', 0), password)
-    EnterScenarioGroupId_val = convert_int(data.get('EnterScenarioGroupId', 0), password)
-    Bgm_val = convert_int(data.get('Bgm', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
+    DreamMakerDays_val = convert_long(data.get('DreamMakerDays', 0), password)
+    DreamMakerActionPoint_val = convert_long(data.get('DreamMakerActionPoint', 0), password)
+    EnterScenarioGroupId_val = convert_long(data.get('EnterScenarioGroupId', 0), password)
+    Bgm_val = convert_long(data.get('Bgm', 0), password)
     ArtLevelPath_off = builder.CreateString(encrypt_string(data.get('ArtLevelPath', ''), password))
     DesignLevelPath_off = builder.CreateString(encrypt_string(data.get('DesignLevelPath', ''), password))
     ExcelDB.MiniGameDreamTimelineExcel.Start(builder)
@@ -13125,9 +13152,9 @@ def pack_ExcelDB_MiniGameDreamTimelineExcel(builder: flatbuffers.Builder, data: 
 
 def pack_ExcelDB_MiniGameMissionExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameMission") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     GroupName_off = builder.CreateString(encrypt_string(data.get('GroupName', ''), password))
     Category_val = convert_int(data.get('Category', 0), password)
     Description_val = convert_uint(data.get('Description', 0), password)
@@ -13135,16 +13162,16 @@ def pack_ExcelDB_MiniGameMissionExcel(builder: flatbuffers.Builder, data: dict, 
     ToastDisplayType_val = convert_int(data.get('ToastDisplayType', 0), password)
     ToastImagePath_off = builder.CreateString(encrypt_string(data.get('ToastImagePath', ''), password))
     ViewFlag_val = data.get('ViewFlag', 0)
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
     PreMissionId_vec = 0
     if 'PreMissionId' in data:
         PreMissionId_items = data['PreMissionId']
         ExcelDB.MiniGameMissionExcel.StartPreMissionIdFieldVector(builder, len(PreMissionId_items))
         for item in reversed(PreMissionId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         PreMissionId_vec = builder.EndVector()
     TargetGroup_val = convert_int(data.get('TargetGroup', 0), password)
-    AccountLevel_val = convert_int(data.get('AccountLevel', 0), password)
+    AccountLevel_val = convert_long(data.get('AccountLevel', 0), password)
     ShortcutUI_vec = 0
     if 'ShortcutUI' in data:
         ShortcutUI_items = data['ShortcutUI']
@@ -13155,13 +13182,13 @@ def pack_ExcelDB_MiniGameMissionExcel(builder: flatbuffers.Builder, data: dict, 
         ShortcutUI_vec = builder.EndVector()
     CompleteConditionType_val = convert_int(data.get('CompleteConditionType', 0), password)
     IsCompleteExtensionTime_val = data.get('IsCompleteExtensionTime', 0)
-    CompleteConditionCount_val = convert_int(data.get('CompleteConditionCount', 0), password)
+    CompleteConditionCount_val = convert_long(data.get('CompleteConditionCount', 0), password)
     CompleteConditionParameter_vec = 0
     if 'CompleteConditionParameter' in data:
         CompleteConditionParameter_items = data['CompleteConditionParameter']
         ExcelDB.MiniGameMissionExcel.StartCompleteConditionParameterFieldVector(builder, len(CompleteConditionParameter_items))
         for item in reversed(CompleteConditionParameter_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         CompleteConditionParameter_vec = builder.EndVector()
     CompleteConditionParameterTag_vec = 0
     if 'CompleteConditionParameterTag' in data:
@@ -13176,9 +13203,9 @@ def pack_ExcelDB_MiniGameMissionExcel(builder: flatbuffers.Builder, data: dict, 
         CompleteConditionMissionId_items = data['CompleteConditionMissionId']
         ExcelDB.MiniGameMissionExcel.StartCompleteConditionMissionIdFieldVector(builder, len(CompleteConditionMissionId_items))
         for item in reversed(CompleteConditionMissionId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         CompleteConditionMissionId_vec = builder.EndVector()
-    CompleteConditionMissionCount_val = convert_int(data.get('CompleteConditionMissionCount', 0), password)
+    CompleteConditionMissionCount_val = convert_long(data.get('CompleteConditionMissionCount', 0), password)
     MissionRewardParcelType_vec = 0
     if 'MissionRewardParcelType' in data:
         MissionRewardParcelType_items = data['MissionRewardParcelType']
@@ -13191,7 +13218,7 @@ def pack_ExcelDB_MiniGameMissionExcel(builder: flatbuffers.Builder, data: dict, 
         MissionRewardParcelId_items = data['MissionRewardParcelId']
         ExcelDB.MiniGameMissionExcel.StartMissionRewardParcelIdFieldVector(builder, len(MissionRewardParcelId_items))
         for item in reversed(MissionRewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         MissionRewardParcelId_vec = builder.EndVector()
     MissionRewardAmount_vec = 0
     if 'MissionRewardAmount' in data:
@@ -13212,7 +13239,7 @@ def pack_ExcelDB_MiniGameMissionExcel(builder: flatbuffers.Builder, data: dict, 
         ConditionRewardParcelId_items = data['ConditionRewardParcelId']
         ExcelDB.MiniGameMissionExcel.StartConditionRewardParcelIdFieldVector(builder, len(ConditionRewardParcelId_items))
         for item in reversed(ConditionRewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ConditionRewardParcelId_vec = builder.EndVector()
     ConditionRewardAmount_vec = 0
     if 'ConditionRewardAmount' in data:
@@ -13255,8 +13282,8 @@ def pack_ExcelDB_MiniGameMissionExcel(builder: flatbuffers.Builder, data: dict, 
 
 def pack_ExcelDB_MiniGamePlayGuideExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGamePlayGuide") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     MiniGameType_val = convert_int(data.get('MiniGameType', 0), password)
     IsPcBuild_val = data.get('IsPcBuild', 0)
     DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
@@ -13276,11 +13303,11 @@ def pack_ExcelDB_MiniGamePlayGuideExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_MiniGameRhythmBgmExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameRhythmBgm") if encrypt else None
-    RhythmBgmId_val = convert_int(data.get('RhythmBgmId', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    RhythmBgmId_val = convert_long(data.get('RhythmBgmId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     StageSelectImagePath_off = builder.CreateString(encrypt_string(data.get('StageSelectImagePath', ''), password))
-    Bpm_val = convert_int(data.get('Bpm', 0), password)
-    Bgm_val = convert_int(data.get('Bgm', 0), password)
+    Bpm_val = convert_long(data.get('Bpm', 0), password)
+    Bgm_val = convert_long(data.get('Bgm', 0), password)
     BgmNameText_off = builder.CreateString(encrypt_string(data.get('BgmNameText', ''), password))
     BgmArtistText_off = builder.CreateString(encrypt_string(data.get('BgmArtistText', ''), password))
     HasLyricist_val = data.get('HasLyricist', 0)
@@ -13301,23 +13328,23 @@ def pack_ExcelDB_MiniGameRhythmBgmExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_MiniGameRhythmExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameRhythm") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
-    RhythmBgmId_val = convert_int(data.get('RhythmBgmId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
+    RhythmBgmId_val = convert_long(data.get('RhythmBgmId', 0), password)
     PresetName_off = builder.CreateString(encrypt_string(data.get('PresetName', ''), password))
     StageDifficulty_val = convert_int(data.get('StageDifficulty', 0), password)
     IsSpecial_val = data.get('IsSpecial', 0)
-    OpenStageScoreAmount_val = convert_int(data.get('OpenStageScoreAmount', 0), password)
-    MaxHp_val = convert_int(data.get('MaxHp', 0), password)
-    MissDamage_val = convert_int(data.get('MissDamage', 0), password)
-    CriticalHPRestoreValue_val = convert_int(data.get('CriticalHPRestoreValue', 0), password)
-    MaxScore_val = convert_int(data.get('MaxScore', 0), password)
-    FeverScoreRate_val = convert_int(data.get('FeverScoreRate', 0), password)
-    NoteScoreRate_val = convert_int(data.get('NoteScoreRate', 0), password)
-    ComboScoreRate_val = convert_int(data.get('ComboScoreRate', 0), password)
-    AttackScoreRate_val = convert_int(data.get('AttackScoreRate', 0), password)
+    OpenStageScoreAmount_val = convert_long(data.get('OpenStageScoreAmount', 0), password)
+    MaxHp_val = convert_long(data.get('MaxHp', 0), password)
+    MissDamage_val = convert_long(data.get('MissDamage', 0), password)
+    CriticalHPRestoreValue_val = convert_long(data.get('CriticalHPRestoreValue', 0), password)
+    MaxScore_val = convert_long(data.get('MaxScore', 0), password)
+    FeverScoreRate_val = convert_long(data.get('FeverScoreRate', 0), password)
+    NoteScoreRate_val = convert_long(data.get('NoteScoreRate', 0), password)
+    ComboScoreRate_val = convert_long(data.get('ComboScoreRate', 0), password)
+    AttackScoreRate_val = convert_long(data.get('AttackScoreRate', 0), password)
     FeverCriticalRate_val = encrypt_float(data.get('FeverCriticalRate', 0), password)
     FeverAttackRate_val = encrypt_float(data.get('FeverAttackRate', 0), password)
-    MaxHpScore_val = convert_int(data.get('MaxHpScore', 0), password)
+    MaxHpScore_val = convert_long(data.get('MaxHpScore', 0), password)
     RhythmFileName_off = builder.CreateString(encrypt_string(data.get('RhythmFileName', ''), password))
     ArtLevelSceneName_off = builder.CreateString(encrypt_string(data.get('ArtLevelSceneName', ''), password))
     ComboImagePath_off = builder.CreateString(encrypt_string(data.get('ComboImagePath', ''), password))
@@ -13346,11 +13373,11 @@ def pack_ExcelDB_MiniGameRhythmExcel(builder: flatbuffers.Builder, data: dict, e
 
 def pack_ExcelDB_MiniGameRoadPuzzleAdditionalRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameRoadPuzzleAdditionalReward") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardParcelId_val = convert_int(data.get('RewardParcelId', 0), password)
-    RewardParcelAmount_val = convert_int(data.get('RewardParcelAmount', 0), password)
+    RewardParcelId_val = convert_long(data.get('RewardParcelId', 0), password)
+    RewardParcelAmount_val = convert_long(data.get('RewardParcelAmount', 0), password)
     ExcelDB.MiniGameRoadPuzzleAdditionalRewardExcel.Start(builder)
     ExcelDB.MiniGameRoadPuzzleAdditionalRewardExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.MiniGameRoadPuzzleAdditionalRewardExcel.AddUniqueIdField(builder, UniqueId_val)
@@ -13361,11 +13388,11 @@ def pack_ExcelDB_MiniGameRoadPuzzleAdditionalRewardExcel(builder: flatbuffers.Bu
 
 def pack_ExcelDB_MiniGameRoadPuzzleInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameRoadPuzzleInfo") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     EventUseCostType_val = convert_int(data.get('EventUseCostType', 0), password)
-    EventUseCostId_val = convert_int(data.get('EventUseCostId', 0), password)
-    CostGoodsId_val = convert_int(data.get('CostGoodsId', 0), password)
-    RailSetRewardId_val = convert_int(data.get('RailSetRewardId', 0), password)
+    EventUseCostId_val = convert_long(data.get('EventUseCostId', 0), password)
+    CostGoodsId_val = convert_long(data.get('CostGoodsId', 0), password)
+    RailSetRewardId_val = convert_long(data.get('RailSetRewardId', 0), password)
     InstantClearRound_val = convert_int(data.get('InstantClearRound', 0), password)
     ExcelDB.MiniGameRoadPuzzleInfoExcel.Start(builder)
     ExcelDB.MiniGameRoadPuzzleInfoExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -13378,8 +13405,8 @@ def pack_ExcelDB_MiniGameRoadPuzzleInfoExcel(builder: flatbuffers.Builder, data:
 
 def pack_ExcelDB_MiniGameRoadPuzzleRailSetRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameRoadPuzzleRailSetReward") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     LocalizePrefabID_off = builder.CreateString(encrypt_string(data.get('LocalizePrefabID', ''), password))
     RewardParcelType_vec = 0
     if 'RewardParcelType' in data:
@@ -13393,14 +13420,14 @@ def pack_ExcelDB_MiniGameRoadPuzzleRailSetRewardExcel(builder: flatbuffers.Build
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.MiniGameRoadPuzzleRailSetRewardExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardParcelAmount_vec = 0
     if 'RewardParcelAmount' in data:
         RewardParcelAmount_items = data['RewardParcelAmount']
         ExcelDB.MiniGameRoadPuzzleRailSetRewardExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
         for item in reversed(RewardParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelAmount_vec = builder.EndVector()
     ExcelDB.MiniGameRoadPuzzleRailSetRewardExcel.Start(builder)
     ExcelDB.MiniGameRoadPuzzleRailSetRewardExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -13413,8 +13440,8 @@ def pack_ExcelDB_MiniGameRoadPuzzleRailSetRewardExcel(builder: flatbuffers.Build
 
 def pack_ExcelDB_MiniGameRoadPuzzleRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameRoadPuzzleReward") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     RewardParcelType_vec = 0
     if 'RewardParcelType' in data:
         RewardParcelType_items = data['RewardParcelType']
@@ -13427,14 +13454,14 @@ def pack_ExcelDB_MiniGameRoadPuzzleRewardExcel(builder: flatbuffers.Builder, dat
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.MiniGameRoadPuzzleRewardExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardParcelAmount_vec = 0
     if 'RewardParcelAmount' in data:
         RewardParcelAmount_items = data['RewardParcelAmount']
         ExcelDB.MiniGameRoadPuzzleRewardExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
         for item in reversed(RewardParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelAmount_vec = builder.EndVector()
     ExcelDB.MiniGameRoadPuzzleRewardExcel.Start(builder)
     ExcelDB.MiniGameRoadPuzzleRewardExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -13446,20 +13473,53 @@ def pack_ExcelDB_MiniGameRoadPuzzleRewardExcel(builder: flatbuffers.Builder, dat
 
 def pack_ExcelDB_MiniGameRoadPuzzleVoiceExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameRoadPuzzleVoice") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     VoiceCondition_val = convert_int(data.get('VoiceCondition', 0), password)
     VoiceClip_val = convert_uint(data.get('VoiceClip', 0), password)
+    SkillUniqueId_val = convert_long(data.get('SkillUniqueId', 0), password)
+    AnimationName_off = builder.CreateString(encrypt_string(data.get('AnimationName', ''), password))
+    LocalizeKR_off = builder.CreateString(encrypt_string(data.get('LocalizeKR', ''), password))
+    LocalizeJP_off = builder.CreateString(encrypt_string(data.get('LocalizeJP', ''), password))
+    Duration_val = convert_long(data.get('Duration', 0), password)
     ExcelDB.MiniGameRoadPuzzleVoiceExcel.Start(builder)
     ExcelDB.MiniGameRoadPuzzleVoiceExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.MiniGameRoadPuzzleVoiceExcel.AddUniqueIdField(builder, UniqueId_val)
     ExcelDB.MiniGameRoadPuzzleVoiceExcel.AddVoiceConditionField(builder, VoiceCondition_val)
     ExcelDB.MiniGameRoadPuzzleVoiceExcel.AddVoiceClipField(builder, VoiceClip_val)
+    ExcelDB.MiniGameRoadPuzzleVoiceExcel.AddSkillUniqueIdField(builder, SkillUniqueId_val)
+    ExcelDB.MiniGameRoadPuzzleVoiceExcel.AddAnimationNameField(builder, AnimationName_off)
+    ExcelDB.MiniGameRoadPuzzleVoiceExcel.AddLocalizeKRField(builder, LocalizeKR_off)
+    ExcelDB.MiniGameRoadPuzzleVoiceExcel.AddLocalizeJPField(builder, LocalizeJP_off)
+    ExcelDB.MiniGameRoadPuzzleVoiceExcel.AddDurationField(builder, Duration_val)
     return ExcelDB.MiniGameRoadPuzzleVoiceExcel.End(builder)
+
+def pack_ExcelDB_MiniGameRoadSkillExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
+    password = create_key("MiniGameRoadSkill") if encrypt else None
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
+    SkillType_val = convert_int(data.get('SkillType', 0), password)
+    UseCountPerRound_val = convert_int(data.get('UseCountPerRound', 0), password)
+    SpineResourceName_off = builder.CreateString(encrypt_string(data.get('SpineResourceName', ''), password))
+    SkillIcon_off = builder.CreateString(encrypt_string(data.get('SkillIcon', ''), password))
+    SkillName_val = convert_uint(data.get('SkillName', 0), password)
+    SkillDesc_val = convert_uint(data.get('SkillDesc', 0), password)
+    ExcelDB.MiniGameRoadSkillExcel.Start(builder)
+    ExcelDB.MiniGameRoadSkillExcel.AddEventContentIdField(builder, EventContentId_val)
+    ExcelDB.MiniGameRoadSkillExcel.AddUniqueIdField(builder, UniqueId_val)
+    ExcelDB.MiniGameRoadSkillExcel.AddGroupIdField(builder, GroupId_val)
+    ExcelDB.MiniGameRoadSkillExcel.AddSkillTypeField(builder, SkillType_val)
+    ExcelDB.MiniGameRoadSkillExcel.AddUseCountPerRoundField(builder, UseCountPerRound_val)
+    ExcelDB.MiniGameRoadSkillExcel.AddSpineResourceNameField(builder, SpineResourceName_off)
+    ExcelDB.MiniGameRoadSkillExcel.AddSkillIconField(builder, SkillIcon_off)
+    ExcelDB.MiniGameRoadSkillExcel.AddSkillNameField(builder, SkillName_val)
+    ExcelDB.MiniGameRoadSkillExcel.AddSkillDescField(builder, SkillDesc_val)
+    return ExcelDB.MiniGameRoadSkillExcel.End(builder)
 
 def pack_ExcelDB_MiniGameShootingCharacterExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameShootingCharacter") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     SpineResourceName_off = builder.CreateString(encrypt_string(data.get('SpineResourceName', ''), password))
     BodyRadius_val = encrypt_float(data.get('BodyRadius', 0), password)
     ModelPrefabName_off = builder.CreateString(encrypt_string(data.get('ModelPrefabName', ''), password))
@@ -13473,18 +13533,18 @@ def pack_ExcelDB_MiniGameShootingCharacterExcel(builder: flatbuffers.Builder, da
             builder.PrependUOffsetTRelative(offset)
         PublicSkillData_vec = builder.EndVector()
     DeathSkillData_off = builder.CreateString(encrypt_string(data.get('DeathSkillData', ''), password))
-    MaxHP_val = convert_int(data.get('MaxHP', 0), password)
-    AttackPower_val = convert_int(data.get('AttackPower', 0), password)
-    DefensePower_val = convert_int(data.get('DefensePower', 0), password)
-    CriticalRate_val = convert_int(data.get('CriticalRate', 0), password)
-    CriticalDamageRate_val = convert_int(data.get('CriticalDamageRate', 0), password)
-    AttackRange_val = convert_int(data.get('AttackRange', 0), password)
-    MoveSpeed_val = convert_int(data.get('MoveSpeed', 0), password)
-    ShotTime_val = convert_int(data.get('ShotTime', 0), password)
+    MaxHP_val = convert_long(data.get('MaxHP', 0), password)
+    AttackPower_val = convert_long(data.get('AttackPower', 0), password)
+    DefensePower_val = convert_long(data.get('DefensePower', 0), password)
+    CriticalRate_val = convert_long(data.get('CriticalRate', 0), password)
+    CriticalDamageRate_val = convert_long(data.get('CriticalDamageRate', 0), password)
+    AttackRange_val = convert_long(data.get('AttackRange', 0), password)
+    MoveSpeed_val = convert_long(data.get('MoveSpeed', 0), password)
+    ShotTime_val = convert_long(data.get('ShotTime', 0), password)
     IsBoss_val = data.get('IsBoss', 0)
     Scale_val = encrypt_float(data.get('Scale', 0), password)
     IgnoreObstacleCheck_val = data.get('IgnoreObstacleCheck', 0)
-    CharacterVoiceGroupId_val = convert_int(data.get('CharacterVoiceGroupId', 0), password)
+    CharacterVoiceGroupId_val = convert_long(data.get('CharacterVoiceGroupId', 0), password)
     ExcelDB.MiniGameShootingCharacterExcel.Start(builder)
     ExcelDB.MiniGameShootingCharacterExcel.AddUniqueIdField(builder, UniqueId_val)
     ExcelDB.MiniGameShootingCharacterExcel.AddSpineResourceNameField(builder, SpineResourceName_off)
@@ -13509,13 +13569,13 @@ def pack_ExcelDB_MiniGameShootingCharacterExcel(builder: flatbuffers.Builder, da
 
 def pack_ExcelDB_MiniGameShootingGeasExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameShootingGeas") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     GeasType_val = convert_int(data.get('GeasType', 0), password)
     Icon_off = builder.CreateString(encrypt_string(data.get('Icon', ''), password))
-    Probability_val = convert_int(data.get('Probability', 0), password)
+    Probability_val = convert_long(data.get('Probability', 0), password)
     MaxOverlapCount_val = convert_int(data.get('MaxOverlapCount', 0), password)
     GeasData_off = builder.CreateString(encrypt_string(data.get('GeasData', ''), password))
-    NeedGeasId_val = convert_int(data.get('NeedGeasId', 0), password)
+    NeedGeasId_val = convert_long(data.get('NeedGeasId', 0), password)
     HideInPausePopup_val = data.get('HideInPausePopup', 0)
     ExcelDB.MiniGameShootingGeasExcel.Start(builder)
     ExcelDB.MiniGameShootingGeasExcel.AddUniqueIdField(builder, UniqueId_val)
@@ -13530,23 +13590,23 @@ def pack_ExcelDB_MiniGameShootingGeasExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_MiniGameShootingStageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameShootingStage") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     BgmId_vec = 0
     if 'BgmId' in data:
         BgmId_items = data['BgmId']
         ExcelDB.MiniGameShootingStageExcel.StartBgmIdFieldVector(builder, len(BgmId_items))
         for item in reversed(BgmId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         BgmId_vec = builder.EndVector()
-    CostGoodsId_val = convert_int(data.get('CostGoodsId', 0), password)
+    CostGoodsId_val = convert_long(data.get('CostGoodsId', 0), password)
     Difficulty_val = convert_int(data.get('Difficulty', 0), password)
     DesignLevel_off = builder.CreateString(encrypt_string(data.get('DesignLevel', ''), password))
     ArtLevel_off = builder.CreateString(encrypt_string(data.get('ArtLevel', ''), password))
-    StartBattleDuration_val = convert_int(data.get('StartBattleDuration', 0), password)
-    DefaultBattleDuration_val = convert_int(data.get('DefaultBattleDuration', 0), password)
+    StartBattleDuration_val = convert_long(data.get('StartBattleDuration', 0), password)
+    DefaultBattleDuration_val = convert_long(data.get('DefaultBattleDuration', 0), password)
     DefaultLogicEffect_off = builder.CreateString(encrypt_string(data.get('DefaultLogicEffect', ''), password))
     CameraSizeRate_val = encrypt_float(data.get('CameraSizeRate', 0), password)
-    EventContentStageRewardId_val = convert_int(data.get('EventContentStageRewardId', 0), password)
+    EventContentStageRewardId_val = convert_long(data.get('EventContentStageRewardId', 0), password)
     ExcelDB.MiniGameShootingStageExcel.Start(builder)
     ExcelDB.MiniGameShootingStageExcel.AddUniqueIdField(builder, UniqueId_val)
     ExcelDB.MiniGameShootingStageExcel.AddBgmIdField(builder, BgmId_vec)
@@ -13563,9 +13623,9 @@ def pack_ExcelDB_MiniGameShootingStageExcel(builder: flatbuffers.Builder, data: 
 
 def pack_ExcelDB_MiniGameShootingStageRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameShootingStageReward") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
-    RewardId_val = convert_int(data.get('RewardId', 0), password)
-    ClearSection_val = convert_int(data.get('ClearSection', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
+    RewardId_val = convert_long(data.get('RewardId', 0), password)
+    ClearSection_val = convert_long(data.get('ClearSection', 0), password)
     RewardParcelType_vec = 0
     if 'RewardParcelType' in data:
         RewardParcelType_items = data['RewardParcelType']
@@ -13578,7 +13638,7 @@ def pack_ExcelDB_MiniGameShootingStageRewardExcel(builder: flatbuffers.Builder, 
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.MiniGameShootingStageRewardExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardParcelAmount_vec = 0
     if 'RewardParcelAmount' in data:
@@ -13598,7 +13658,7 @@ def pack_ExcelDB_MiniGameShootingStageRewardExcel(builder: flatbuffers.Builder, 
 
 def pack_ExcelDB_MiniGameTBGThemaRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameTBGThemaReward") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     ThemaRound_val = convert_int(data.get('ThemaRound', 0), password)
     ThemaUniqueId_val = convert_int(data.get('ThemaUniqueId', 0), password)
     IsLoop_val = data.get('IsLoop', 0)
@@ -13615,7 +13675,7 @@ def pack_ExcelDB_MiniGameTBGThemaRewardExcel(builder: flatbuffers.Builder, data:
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.MiniGameTBGThemaRewardExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardParcelAmount_vec = 0
     if 'RewardParcelAmount' in data:
@@ -13637,59 +13697,59 @@ def pack_ExcelDB_MiniGameTBGThemaRewardExcel(builder: flatbuffers.Builder, data:
 
 def pack_ExcelDB_MiniGameTankCharacterExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameTankCharacter") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
-    PrevGradeId_val = convert_int(data.get('PrevGradeId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
+    PrevGradeId_val = convert_long(data.get('PrevGradeId', 0), password)
     Playable_val = data.get('Playable', 0)
-    Grade_val = convert_int(data.get('Grade', 0), password)
+    Grade_val = convert_long(data.get('Grade', 0), password)
     TankName_val = convert_uint(data.get('TankName', 0), password)
     TeamName_val = convert_uint(data.get('TeamName', 0), password)
     ModelPrefabName_off = builder.CreateString(encrypt_string(data.get('ModelPrefabName', ''), password))
     IconResourceName_off = builder.CreateString(encrypt_string(data.get('IconResourceName', ''), password))
     HUDIconResourceName_off = builder.CreateString(encrypt_string(data.get('HUDIconResourceName', ''), password))
-    UnlockConditionStageId_val = convert_int(data.get('UnlockConditionStageId', 0), password)
+    UnlockConditionStageId_val = convert_long(data.get('UnlockConditionStageId', 0), password)
     UpgradeItemParcelType_val = convert_int(data.get('UpgradeItemParcelType', 0), password)
-    UpgradeItemParcelId_val = convert_int(data.get('UpgradeItemParcelId', 0), password)
-    UpgradeItemAmount_val = convert_int(data.get('UpgradeItemAmount', 0), password)
-    MaxHP_val = convert_int(data.get('MaxHP', 0), password)
-    AttackPower_val = convert_int(data.get('AttackPower', 0), password)
-    AttackCooltime_val = convert_int(data.get('AttackCooltime', 0), password)
+    UpgradeItemParcelId_val = convert_long(data.get('UpgradeItemParcelId', 0), password)
+    UpgradeItemAmount_val = convert_long(data.get('UpgradeItemAmount', 0), password)
+    MaxHP_val = convert_long(data.get('MaxHP', 0), password)
+    AttackPower_val = convert_long(data.get('AttackPower', 0), password)
+    AttackCooltime_val = convert_long(data.get('AttackCooltime', 0), password)
     DecelerationScale_val = encrypt_float(data.get('DecelerationScale', 0), password)
-    DecelerationCycle_val = convert_int(data.get('DecelerationCycle', 0), password)
-    DecelerationTime_val = convert_int(data.get('DecelerationTime', 0), password)
-    Acceleration_val = convert_int(data.get('Acceleration', 0), password)
-    MinSpeed_val = convert_int(data.get('MinSpeed', 0), password)
-    MaxSpeed_val = convert_int(data.get('MaxSpeed', 0), password)
-    DriftSpeed_val = convert_int(data.get('DriftSpeed', 0), password)
-    DashItemSpeed_val = convert_int(data.get('DashItemSpeed', 0), password)
-    PerfectStartDashSpeed_val = convert_int(data.get('PerfectStartDashSpeed', 0), password)
-    RivalDestroyDashSpeed_val = convert_int(data.get('RivalDestroyDashSpeed', 0), password)
-    RivalDestroyDashDuration_val = convert_int(data.get('RivalDestroyDashDuration', 0), password)
-    Cornering_val = convert_int(data.get('Cornering', 0), password)
-    MaxFuel_val = convert_int(data.get('MaxFuel', 0), password)
-    FuelReductionAmount_val = convert_int(data.get('FuelReductionAmount', 0), password)
-    FuelReductionRate_val = convert_int(data.get('FuelReductionRate', 0), password)
-    MinBossReactionTime_val = convert_int(data.get('MinBossReactionTime', 0), password)
-    MaxBossReactionTime_val = convert_int(data.get('MaxBossReactionTime', 0), password)
-    MinBossChaseTime_val = convert_int(data.get('MinBossChaseTime', 0), password)
-    MaxBossChaseTime_val = convert_int(data.get('MaxBossChaseTime', 0), password)
-    MinBossDelayTime_val = convert_int(data.get('MinBossDelayTime', 0), password)
-    MaxBossDelayTime_val = convert_int(data.get('MaxBossDelayTime', 0), password)
+    DecelerationCycle_val = convert_long(data.get('DecelerationCycle', 0), password)
+    DecelerationTime_val = convert_long(data.get('DecelerationTime', 0), password)
+    Acceleration_val = convert_long(data.get('Acceleration', 0), password)
+    MinSpeed_val = convert_long(data.get('MinSpeed', 0), password)
+    MaxSpeed_val = convert_long(data.get('MaxSpeed', 0), password)
+    DriftSpeed_val = convert_long(data.get('DriftSpeed', 0), password)
+    DashItemSpeed_val = convert_long(data.get('DashItemSpeed', 0), password)
+    PerfectStartDashSpeed_val = convert_long(data.get('PerfectStartDashSpeed', 0), password)
+    RivalDestroyDashSpeed_val = convert_long(data.get('RivalDestroyDashSpeed', 0), password)
+    RivalDestroyDashDuration_val = convert_long(data.get('RivalDestroyDashDuration', 0), password)
+    Cornering_val = convert_long(data.get('Cornering', 0), password)
+    MaxFuel_val = convert_long(data.get('MaxFuel', 0), password)
+    FuelReductionAmount_val = convert_long(data.get('FuelReductionAmount', 0), password)
+    FuelReductionRate_val = convert_long(data.get('FuelReductionRate', 0), password)
+    MinBossReactionTime_val = convert_long(data.get('MinBossReactionTime', 0), password)
+    MaxBossReactionTime_val = convert_long(data.get('MaxBossReactionTime', 0), password)
+    MinBossChaseTime_val = convert_long(data.get('MinBossChaseTime', 0), password)
+    MaxBossChaseTime_val = convert_long(data.get('MaxBossChaseTime', 0), password)
+    MinBossDelayTime_val = convert_long(data.get('MinBossDelayTime', 0), password)
+    MaxBossDelayTime_val = convert_long(data.get('MaxBossDelayTime', 0), password)
     NormalAttackSkillData_off = builder.CreateString(encrypt_string(data.get('NormalAttackSkillData', ''), password))
     PublicSkillBaseWeight_vec = 0
     if 'PublicSkillBaseWeight' in data:
         PublicSkillBaseWeight_items = data['PublicSkillBaseWeight']
         ExcelDB.MiniGameTankCharacterExcel.StartPublicSkillBaseWeightFieldVector(builder, len(PublicSkillBaseWeight_items))
         for item in reversed(PublicSkillBaseWeight_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         PublicSkillBaseWeight_vec = builder.EndVector()
     PublicSkillMaxConsecutive_vec = 0
     if 'PublicSkillMaxConsecutive' in data:
         PublicSkillMaxConsecutive_items = data['PublicSkillMaxConsecutive']
         ExcelDB.MiniGameTankCharacterExcel.StartPublicSkillMaxConsecutiveFieldVector(builder, len(PublicSkillMaxConsecutive_items))
         for item in reversed(PublicSkillMaxConsecutive_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         PublicSkillMaxConsecutive_vec = builder.EndVector()
     PublicSkillData_vec = 0
     if 'PublicSkillData' in data:
@@ -13747,8 +13807,8 @@ def pack_ExcelDB_MiniGameTankCharacterExcel(builder: flatbuffers.Builder, data: 
 
 def pack_ExcelDB_MiniGameTankItemExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameTankItem") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     ItemType_val = convert_int(data.get('ItemType', 0), password)
     ItemParameter_val = convert_int(data.get('ItemParameter', 0), password)
     SpawnLane_vec = 0
@@ -13770,44 +13830,44 @@ def pack_ExcelDB_MiniGameTankItemExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_MiniGameTankLevelExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameTankLevel") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    StageId_val = convert_int(data.get('StageId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    StageId_val = convert_long(data.get('StageId', 0), password)
     ArtLevel_off = builder.CreateString(encrypt_string(data.get('ArtLevel', ''), password))
-    BGMId_val = convert_int(data.get('BGMId', 0), password)
-    FirstPatternDistance_val = convert_int(data.get('FirstPatternDistance', 0), password)
-    GoalCreateDistance_val = convert_int(data.get('GoalCreateDistance', 0), password)
-    RivalRushDistance_val = convert_int(data.get('RivalRushDistance', 0), password)
+    BGMId_val = convert_long(data.get('BGMId', 0), password)
+    FirstPatternDistance_val = convert_long(data.get('FirstPatternDistance', 0), password)
+    GoalCreateDistance_val = convert_long(data.get('GoalCreateDistance', 0), password)
+    RivalRushDistance_val = convert_long(data.get('RivalRushDistance', 0), password)
     RivalCharacterId_vec = 0
     if 'RivalCharacterId' in data:
         RivalCharacterId_items = data['RivalCharacterId']
         ExcelDB.MiniGameTankLevelExcel.StartRivalCharacterIdFieldVector(builder, len(RivalCharacterId_items))
         for item in reversed(RivalCharacterId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RivalCharacterId_vec = builder.EndVector()
-    RivalVanishTime_val = convert_int(data.get('RivalVanishTime', 0), password)
-    RivalInterval_val = convert_int(data.get('RivalInterval', 0), password)
-    MinVerticalSpacing_val = convert_int(data.get('MinVerticalSpacing', 0), password)
-    MaxVerticalSpacing_val = convert_int(data.get('MaxVerticalSpacing', 0), password)
+    RivalVanishTime_val = convert_long(data.get('RivalVanishTime', 0), password)
+    RivalInterval_val = convert_long(data.get('RivalInterval', 0), password)
+    MinVerticalSpacing_val = convert_long(data.get('MinVerticalSpacing', 0), password)
+    MaxVerticalSpacing_val = convert_long(data.get('MaxVerticalSpacing', 0), password)
     ItemId_vec = 0
     if 'ItemId' in data:
         ItemId_items = data['ItemId']
         ExcelDB.MiniGameTankLevelExcel.StartItemIdFieldVector(builder, len(ItemId_items))
         for item in reversed(ItemId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ItemId_vec = builder.EndVector()
     ItemCreateDistance_vec = 0
     if 'ItemCreateDistance' in data:
         ItemCreateDistance_items = data['ItemCreateDistance']
         ExcelDB.MiniGameTankLevelExcel.StartItemCreateDistanceFieldVector(builder, len(ItemCreateDistance_items))
         for item in reversed(ItemCreateDistance_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ItemCreateDistance_vec = builder.EndVector()
     ItemInterval_vec = 0
     if 'ItemInterval' in data:
         ItemInterval_items = data['ItemInterval']
         ExcelDB.MiniGameTankLevelExcel.StartItemIntervalFieldVector(builder, len(ItemInterval_items))
         for item in reversed(ItemInterval_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ItemInterval_vec = builder.EndVector()
     ExcelDB.MiniGameTankLevelExcel.Start(builder)
     ExcelDB.MiniGameTankLevelExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -13829,13 +13889,13 @@ def pack_ExcelDB_MiniGameTankLevelExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_MiniGameTankObstacleExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameTankObstacle") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     PrefabName_off = builder.CreateString(encrypt_string(data.get('PrefabName', ''), password))
     ObstacleType_val = convert_int(data.get('ObstacleType', 0), password)
-    FallingScanDistance_val = convert_int(data.get('FallingScanDistance', 0), password)
-    FallingIndicatorDisplayTime_val = convert_int(data.get('FallingIndicatorDisplayTime', 0), password)
-    FallingTime_val = convert_int(data.get('FallingTime', 0), password)
+    FallingScanDistance_val = convert_long(data.get('FallingScanDistance', 0), password)
+    FallingIndicatorDisplayTime_val = convert_long(data.get('FallingIndicatorDisplayTime', 0), password)
+    FallingTime_val = convert_long(data.get('FallingTime', 0), password)
     ExcelDB.MiniGameTankObstacleExcel.Start(builder)
     ExcelDB.MiniGameTankObstacleExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.MiniGameTankObstacleExcel.AddUniqueIdField(builder, UniqueId_val)
@@ -13848,15 +13908,15 @@ def pack_ExcelDB_MiniGameTankObstacleExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_MiniGameTankPatternExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameTankPattern") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    StageId_val = convert_int(data.get('StageId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    StageId_val = convert_long(data.get('StageId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     Pattern_off = builder.CreateString(encrypt_string(data.get('Pattern', ''), password))
-    BaseWeight_val = convert_int(data.get('BaseWeight', 0), password)
-    MinReqSpeed_val = convert_int(data.get('MinReqSpeed', 0), password)
-    MaxReqSpeed_val = convert_int(data.get('MaxReqSpeed', 0), password)
+    BaseWeight_val = convert_long(data.get('BaseWeight', 0), password)
+    MinReqSpeed_val = convert_long(data.get('MinReqSpeed', 0), password)
+    MaxReqSpeed_val = convert_long(data.get('MaxReqSpeed', 0), password)
     MaxConsecutive_val = convert_int(data.get('MaxConsecutive', 0), password)
-    Spacing_val = convert_int(data.get('Spacing', 0), password)
+    Spacing_val = convert_long(data.get('Spacing', 0), password)
     ExcelDB.MiniGameTankPatternExcel.Start(builder)
     ExcelDB.MiniGameTankPatternExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.MiniGameTankPatternExcel.AddStageIdField(builder, StageId_val)
@@ -13871,19 +13931,19 @@ def pack_ExcelDB_MiniGameTankPatternExcel(builder: flatbuffers.Builder, data: di
 
 def pack_ExcelDB_MiniGameTankScoreExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameTankScore") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    DistanceScore_val = convert_int(data.get('DistanceScore', 0), password)
-    DestroyScore_val = convert_int(data.get('DestroyScore', 0), password)
-    MinComboValue_val = convert_int(data.get('MinComboValue', 0), password)
-    ComboStepInterval_val = convert_int(data.get('ComboStepInterval', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    DistanceScore_val = convert_long(data.get('DistanceScore', 0), password)
+    DestroyScore_val = convert_long(data.get('DestroyScore', 0), password)
+    MinComboValue_val = convert_long(data.get('MinComboValue', 0), password)
+    ComboStepInterval_val = convert_long(data.get('ComboStepInterval', 0), password)
     ComboMultiplier_val = encrypt_float(data.get('ComboMultiplier', 0), password)
     MaxComboMultiplier_val = encrypt_float(data.get('MaxComboMultiplier', 0), password)
-    ComboDuration_val = convert_int(data.get('ComboDuration', 0), password)
-    RivalDestroyScore_val = convert_int(data.get('RivalDestroyScore', 0), password)
-    BossTimeMaxScore_val = convert_int(data.get('BossTimeMaxScore', 0), password)
-    BossPerSecMinusScore_val = convert_int(data.get('BossPerSecMinusScore', 0), password)
-    BossHitScore_val = convert_int(data.get('BossHitScore', 0), password)
-    BossHitMinusScore_val = convert_int(data.get('BossHitMinusScore', 0), password)
+    ComboDuration_val = convert_long(data.get('ComboDuration', 0), password)
+    RivalDestroyScore_val = convert_long(data.get('RivalDestroyScore', 0), password)
+    BossTimeMaxScore_val = convert_long(data.get('BossTimeMaxScore', 0), password)
+    BossPerSecMinusScore_val = convert_long(data.get('BossPerSecMinusScore', 0), password)
+    BossHitScore_val = convert_long(data.get('BossHitScore', 0), password)
+    BossHitMinusScore_val = convert_long(data.get('BossHitMinusScore', 0), password)
     ExcelDB.MiniGameTankScoreExcel.Start(builder)
     ExcelDB.MiniGameTankScoreExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.MiniGameTankScoreExcel.AddDistanceScoreField(builder, DistanceScore_val)
@@ -13902,17 +13962,17 @@ def pack_ExcelDB_MiniGameTankScoreExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_MiniGameTankStageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameTankStage") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
-    StageNumber_val = convert_int(data.get('StageNumber', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
+    StageNumber_val = convert_long(data.get('StageNumber', 0), password)
     Name_val = convert_uint(data.get('Name', 0), password)
     StageType_val = convert_int(data.get('StageType', 0), password)
-    PrevStageId_val = convert_int(data.get('PrevStageId', 0), password)
-    StageDuration_val = convert_int(data.get('StageDuration', 0), password)
+    PrevStageId_val = convert_long(data.get('PrevStageId', 0), password)
+    StageDuration_val = convert_long(data.get('StageDuration', 0), password)
     CostParcelType_val = convert_int(data.get('CostParcelType', 0), password)
-    CostParcelId_val = convert_int(data.get('CostParcelId', 0), password)
+    CostParcelId_val = convert_long(data.get('CostParcelId', 0), password)
     CostParcelAmount_val = convert_int(data.get('CostParcelAmount', 0), password)
-    RewardGroupId_val = convert_int(data.get('RewardGroupId', 0), password)
+    RewardGroupId_val = convert_long(data.get('RewardGroupId', 0), password)
     StarGoal_vec = 0
     if 'StarGoal' in data:
         StarGoal_items = data['StarGoal']
@@ -13932,14 +13992,14 @@ def pack_ExcelDB_MiniGameTankStageExcel(builder: flatbuffers.Builder, data: dict
         BossEntryPlayerTankGroupIds_items = data['BossEntryPlayerTankGroupIds']
         ExcelDB.MiniGameTankStageExcel.StartBossEntryPlayerTankGroupIdsFieldVector(builder, len(BossEntryPlayerTankGroupIds_items))
         for item in reversed(BossEntryPlayerTankGroupIds_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         BossEntryPlayerTankGroupIds_vec = builder.EndVector()
     BossEntryBossGroupIds_vec = 0
     if 'BossEntryBossGroupIds' in data:
         BossEntryBossGroupIds_items = data['BossEntryBossGroupIds']
         ExcelDB.MiniGameTankStageExcel.StartBossEntryBossGroupIdsFieldVector(builder, len(BossEntryBossGroupIds_items))
         for item in reversed(BossEntryBossGroupIds_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         BossEntryBossGroupIds_vec = builder.EndVector()
     ExcelDB.MiniGameTankStageExcel.Start(builder)
     ExcelDB.MiniGameTankStageExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -13961,9 +14021,9 @@ def pack_ExcelDB_MiniGameTankStageExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_MiniGameTankVoiceExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MiniGameTankVoice") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    CharacterGroupId_val = convert_int(data.get('CharacterGroupId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    CharacterGroupId_val = convert_long(data.get('CharacterGroupId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     VoiceCondition_val = convert_int(data.get('VoiceCondition', 0), password)
     ChatBubbleType_val = convert_int(data.get('ChatBubbleType', 0), password)
     VoiceClip_val = convert_uint(data.get('VoiceClip', 0), password)
@@ -13984,7 +14044,7 @@ def pack_ExcelDB_MiniGameTankVoiceExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_MinigameCCGCardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameCCGCard") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Type_val = convert_int(data.get('Type', 0), password)
     IsDisposal_val = data.get('IsDisposal', 0)
     ActiveSkillId_val = convert_int(data.get('ActiveSkillId', 0), password)
@@ -14027,9 +14087,9 @@ def pack_ExcelDB_MinigameCCGCardExcel(builder: flatbuffers.Builder, data: dict, 
 
 def pack_ExcelDB_MinigameCCGCharacterExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameCCGCharacter") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Type_val = convert_int(data.get('Type', 0), password)
-    ActiveSkillId_val = convert_int(data.get('ActiveSkillId', 0), password)
+    ActiveSkillId_val = convert_long(data.get('ActiveSkillId', 0), password)
     ActiveSkillCost_val = convert_int(data.get('ActiveSkillCost', 0), password)
     ActiveSkilleCostVisible_val = data.get('ActiveSkilleCostVisible', 0)
     ActiveSkillCooldown_val = convert_int(data.get('ActiveSkillCooldown', 0), password)
@@ -14039,7 +14099,7 @@ def pack_ExcelDB_MinigameCCGCharacterExcel(builder: flatbuffers.Builder, data: d
         PassiveSkillId_items = data['PassiveSkillId']
         ExcelDB.MinigameCCGCharacterExcel.StartPassiveSkillIdFieldVector(builder, len(PassiveSkillId_items))
         for item in reversed(PassiveSkillId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         PassiveSkillId_vec = builder.EndVector()
     Name_val = convert_uint(data.get('Name', 0), password)
     Description_off = builder.CreateString(encrypt_string(data.get('Description', ''), password))
@@ -14070,11 +14130,11 @@ def pack_ExcelDB_MinigameCCGCharacterExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_MinigameCCGEnemyExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameCCGEnemy") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     CharacterType_val = convert_int(data.get('CharacterType', 0), password)
     Order_val = convert_int(data.get('Order', 0), password)
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
     ExcelDB.MinigameCCGEnemyExcel.Start(builder)
     ExcelDB.MinigameCCGEnemyExcel.AddIdField(builder, Id_val)
     ExcelDB.MinigameCCGEnemyExcel.AddGroupIdField(builder, GroupId_val)
@@ -14085,9 +14145,9 @@ def pack_ExcelDB_MinigameCCGEnemyExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_MinigameCCGEnemyGroupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameCCGEnemyGroup") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     EnemyAI_off = builder.CreateString(encrypt_string(data.get('EnemyAI', ''), password))
-    EnemyBGM_val = convert_int(data.get('EnemyBGM', 0), password)
+    EnemyBGM_val = convert_long(data.get('EnemyBGM', 0), password)
     LocalizeEnemyGroupName_val = convert_uint(data.get('LocalizeEnemyGroupName', 0), password)
     LocalizeEnemyGroupDesc_val = convert_uint(data.get('LocalizeEnemyGroupDesc', 0), password)
     ExcelDB.MinigameCCGEnemyGroupExcel.Start(builder)
@@ -14100,14 +14160,14 @@ def pack_ExcelDB_MinigameCCGEnemyGroupExcel(builder: flatbuffers.Builder, data: 
 
 def pack_ExcelDB_MinigameCCGInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameCCGInfo") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    CCGId_val = convert_int(data.get('CCGId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    CCGId_val = convert_long(data.get('CCGId', 0), password)
     CostParcelType_val = convert_int(data.get('CostParcelType', 0), password)
-    CostParcelId_val = convert_int(data.get('CostParcelId', 0), password)
+    CostParcelId_val = convert_long(data.get('CostParcelId', 0), password)
     CostParcelAmount_val = convert_int(data.get('CostParcelAmount', 0), password)
     CardBackPath_off = builder.CreateString(encrypt_string(data.get('CardBackPath', ''), password))
     PerkCostParcelType_val = convert_int(data.get('PerkCostParcelType', 0), password)
-    PerkCostParcelId_val = convert_int(data.get('PerkCostParcelId', 0), password)
+    PerkCostParcelId_val = convert_long(data.get('PerkCostParcelId', 0), password)
     ExcelDB.MinigameCCGInfoExcel.Start(builder)
     ExcelDB.MinigameCCGInfoExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.MinigameCCGInfoExcel.AddCCGIdField(builder, CCGId_val)
@@ -14121,11 +14181,11 @@ def pack_ExcelDB_MinigameCCGInfoExcel(builder: flatbuffers.Builder, data: dict, 
 
 def pack_ExcelDB_MinigameCCGLevelExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameCCGLevel") if encrypt else None
-    LevelId_val = convert_int(data.get('LevelId', 0), password)
-    CCGId_val = convert_int(data.get('CCGId', 0), password)
+    LevelId_val = convert_long(data.get('LevelId', 0), password)
+    CCGId_val = convert_long(data.get('CCGId', 0), password)
     FloorIndex_val = convert_int(data.get('FloorIndex', 0), password)
     BackgroundPath_off = builder.CreateString(encrypt_string(data.get('BackgroundPath', ''), password))
-    BGMId_val = convert_int(data.get('BGMId', 0), password)
+    BGMId_val = convert_long(data.get('BGMId', 0), password)
     ExcelDB.MinigameCCGLevelExcel.Start(builder)
     ExcelDB.MinigameCCGLevelExcel.AddLevelIdField(builder, LevelId_val)
     ExcelDB.MinigameCCGLevelExcel.AddCCGIdField(builder, CCGId_val)
@@ -14136,16 +14196,16 @@ def pack_ExcelDB_MinigameCCGLevelExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_MinigameCCGLevelNodeExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameCCGLevelNode") if encrypt else None
-    LevelId_val = convert_int(data.get('LevelId', 0), password)
-    NodeId_val = convert_int(data.get('NodeId', 0), password)
+    LevelId_val = convert_long(data.get('LevelId', 0), password)
+    NodeId_val = convert_long(data.get('NodeId', 0), password)
     NodeIcon_val = convert_int(data.get('NodeIcon', 0), password)
-    StageGroupId_val = convert_int(data.get('StageGroupId', 0), password)
+    StageGroupId_val = convert_long(data.get('StageGroupId', 0), password)
     NextNodeId_vec = 0
     if 'NextNodeId' in data:
         NextNodeId_items = data['NextNodeId']
         ExcelDB.MinigameCCGLevelNodeExcel.StartNextNodeIdFieldVector(builder, len(NextNodeId_items))
         for item in reversed(NextNodeId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         NextNodeId_vec = builder.EndVector()
     ExcelDB.MinigameCCGLevelNodeExcel.Start(builder)
     ExcelDB.MinigameCCGLevelNodeExcel.AddLevelIdField(builder, LevelId_val)
@@ -14157,14 +14217,14 @@ def pack_ExcelDB_MinigameCCGLevelNodeExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_MinigameCCGLevelStageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameCCGLevelStage") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     EnemyGroupId_vec = 0
     if 'EnemyGroupId' in data:
         EnemyGroupId_items = data['EnemyGroupId']
         ExcelDB.MinigameCCGLevelStageExcel.StartEnemyGroupIdFieldVector(builder, len(EnemyGroupId_items))
         for item in reversed(EnemyGroupId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         EnemyGroupId_vec = builder.EndVector()
     StageType_val = convert_int(data.get('StageType', 0), password)
     CampDiscardCardCount_val = convert_int(data.get('CampDiscardCardCount', 0), password)
@@ -14172,12 +14232,12 @@ def pack_ExcelDB_MinigameCCGLevelStageExcel(builder: flatbuffers.Builder, data: 
     CampBackgroundPath_off = builder.CreateString(encrypt_string(data.get('CampBackgroundPath', ''), password))
     RewardType_val = convert_int(data.get('RewardType', 0), password)
     RewardCount_val = convert_int(data.get('RewardCount', 0), password)
-    RewardCardGroupId_val = convert_int(data.get('RewardCardGroupId', 0), password)
-    CardRarityGroupId_val = convert_int(data.get('CardRarityGroupId', 0), password)
+    RewardCardGroupId_val = convert_long(data.get('RewardCardGroupId', 0), password)
+    CardRarityGroupId_val = convert_long(data.get('CardRarityGroupId', 0), password)
     IsSkipIntroScenario_val = data.get('IsSkipIntroScenario', 0)
-    IntroScenarioGroupId_val = convert_int(data.get('IntroScenarioGroupId', 0), password)
+    IntroScenarioGroupId_val = convert_long(data.get('IntroScenarioGroupId', 0), password)
     IsSkipOutroScenario_val = data.get('IsSkipOutroScenario', 0)
-    OutroScenarioGroupId_val = convert_int(data.get('OutroScenarioGroupId', 0), password)
+    OutroScenarioGroupId_val = convert_long(data.get('OutroScenarioGroupId', 0), password)
     ExcelDB.MinigameCCGLevelStageExcel.Start(builder)
     ExcelDB.MinigameCCGLevelStageExcel.AddIdField(builder, Id_val)
     ExcelDB.MinigameCCGLevelStageExcel.AddGroupIdField(builder, GroupId_val)
@@ -14198,7 +14258,7 @@ def pack_ExcelDB_MinigameCCGLevelStageExcel(builder: flatbuffers.Builder, data: 
 
 def pack_ExcelDB_MinigameCCGLogicEffectExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameCCGLogicEffect") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     DataLoadPath_off = builder.CreateString(encrypt_string(data.get('DataLoadPath', ''), password))
     Icon_off = builder.CreateString(encrypt_string(data.get('Icon', ''), password))
     ExcelDB.MinigameCCGLogicEffectExcel.Start(builder)
@@ -14209,11 +14269,11 @@ def pack_ExcelDB_MinigameCCGLogicEffectExcel(builder: flatbuffers.Builder, data:
 
 def pack_ExcelDB_MinigameCCGOpenDialogExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameCCGOpenDialog") if encrypt else None
-    DialogId_val = convert_int(data.get('DialogId', 0), password)
+    DialogId_val = convert_long(data.get('DialogId', 0), password)
     PlayOrder_val = convert_int(data.get('PlayOrder', 0), password)
-    ConditionCard_val = convert_int(data.get('ConditionCard', 0), password)
+    ConditionCard_val = convert_long(data.get('ConditionCard', 0), password)
     Dialog_val = convert_uint(data.get('Dialog', 0), password)
-    Duration_val = convert_int(data.get('Duration', 0), password)
+    Duration_val = convert_long(data.get('Duration', 0), password)
     Voice_val = convert_uint(data.get('Voice', 0), password)
     ExcelDB.MinigameCCGOpenDialogExcel.Start(builder)
     ExcelDB.MinigameCCGOpenDialogExcel.AddDialogIdField(builder, DialogId_val)
@@ -14226,8 +14286,8 @@ def pack_ExcelDB_MinigameCCGOpenDialogExcel(builder: flatbuffers.Builder, data: 
 
 def pack_ExcelDB_MinigameCCGPerkExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameCCGPerk") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    CCGId_val = convert_int(data.get('CCGId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    CCGId_val = convert_long(data.get('CCGId', 0), password)
     CostParcelAmount_val = convert_int(data.get('CostParcelAmount', 0), password)
     RerollPoint_val = convert_int(data.get('RerollPoint', 0), password)
     DiscardPoint_val = convert_int(data.get('DiscardPoint', 0), password)
@@ -14236,14 +14296,14 @@ def pack_ExcelDB_MinigameCCGPerkExcel(builder: flatbuffers.Builder, data: dict, 
         EnvironmentLogicEffectId_items = data['EnvironmentLogicEffectId']
         ExcelDB.MinigameCCGPerkExcel.StartEnvironmentLogicEffectIdFieldVector(builder, len(EnvironmentLogicEffectId_items))
         for item in reversed(EnvironmentLogicEffectId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         EnvironmentLogicEffectId_vec = builder.EndVector()
     RequiredPerkId_vec = 0
     if 'RequiredPerkId' in data:
         RequiredPerkId_items = data['RequiredPerkId']
         ExcelDB.MinigameCCGPerkExcel.StartRequiredPerkIdFieldVector(builder, len(RequiredPerkId_items))
         for item in reversed(RequiredPerkId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RequiredPerkId_vec = builder.EndVector()
     ShopOrder_val = convert_int(data.get('ShopOrder', 0), password)
     ShopIcon_off = builder.CreateString(encrypt_string(data.get('ShopIcon', ''), password))
@@ -14265,10 +14325,10 @@ def pack_ExcelDB_MinigameCCGPerkExcel(builder: flatbuffers.Builder, data: dict, 
 
 def pack_ExcelDB_MinigameCCGRewardCardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameCCGRewardCard") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     EntityType_val = convert_int(data.get('EntityType', 0), password)
-    CardId_val = convert_int(data.get('CardId', 0), password)
+    CardId_val = convert_long(data.get('CardId', 0), password)
     CardRarity_val = convert_int(data.get('CardRarity', 0), password)
     ExcelDB.MinigameCCGRewardCardExcel.Start(builder)
     ExcelDB.MinigameCCGRewardCardExcel.AddIdField(builder, Id_val)
@@ -14280,7 +14340,7 @@ def pack_ExcelDB_MinigameCCGRewardCardExcel(builder: flatbuffers.Builder, data: 
 
 def pack_ExcelDB_MinigameCCGRewardCardRateExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameCCGRewardCardRate") if encrypt else None
-    RarityGroupId_val = convert_int(data.get('RarityGroupId', 0), password)
+    RarityGroupId_val = convert_long(data.get('RarityGroupId', 0), password)
     CardRarity_val = convert_int(data.get('CardRarity', 0), password)
     Rate_val = convert_int(data.get('Rate', 0), password)
     ExcelDB.MinigameCCGRewardCardRateExcel.Start(builder)
@@ -14291,13 +14351,13 @@ def pack_ExcelDB_MinigameCCGRewardCardRateExcel(builder: flatbuffers.Builder, da
 
 def pack_ExcelDB_MinigameCCGRewardItemExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameCCGRewardItem") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    CCGId_val = convert_int(data.get('CCGId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    CCGId_val = convert_long(data.get('CCGId', 0), password)
     MinPoint_val = convert_int(data.get('MinPoint', 0), password)
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardParcelId_val = convert_int(data.get('RewardParcelId', 0), password)
+    RewardParcelId_val = convert_long(data.get('RewardParcelId', 0), password)
     RewardParcelAmount_val = convert_int(data.get('RewardParcelAmount', 0), password)
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
     ExcelDB.MinigameCCGRewardItemExcel.Start(builder)
     ExcelDB.MinigameCCGRewardItemExcel.AddIdField(builder, Id_val)
     ExcelDB.MinigameCCGRewardItemExcel.AddCCGIdField(builder, CCGId_val)
@@ -14310,7 +14370,7 @@ def pack_ExcelDB_MinigameCCGRewardItemExcel(builder: flatbuffers.Builder, data: 
 
 def pack_ExcelDB_MinigameCCGSkillExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameCCGSkill") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     SkillType_off = builder.CreateString(encrypt_string(data.get('SkillType', ''), password))
     DataLoadPath_off = builder.CreateString(encrypt_string(data.get('DataLoadPath', ''), password))
     Name_val = convert_uint(data.get('Name', 0), password)
@@ -14327,8 +14387,8 @@ def pack_ExcelDB_MinigameCCGSkillExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_MinigameCCGStartDeckCardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameCCGStartDeckCard") if encrypt else None
-    CCGId_val = convert_int(data.get('CCGId', 0), password)
-    CardId_val = convert_int(data.get('CardId', 0), password)
+    CCGId_val = convert_long(data.get('CCGId', 0), password)
+    CardId_val = convert_long(data.get('CardId', 0), password)
     ExcelDB.MinigameCCGStartDeckCardExcel.Start(builder)
     ExcelDB.MinigameCCGStartDeckCardExcel.AddCCGIdField(builder, CCGId_val)
     ExcelDB.MinigameCCGStartDeckCardExcel.AddCardIdField(builder, CardId_val)
@@ -14336,8 +14396,8 @@ def pack_ExcelDB_MinigameCCGStartDeckCardExcel(builder: flatbuffers.Builder, dat
 
 def pack_ExcelDB_MinigameCCGStartDeckCharacterExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameCCGStartDeckCharacter") if encrypt else None
-    CCGId_val = convert_int(data.get('CCGId', 0), password)
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    CCGId_val = convert_long(data.get('CCGId', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
     ExcelDB.MinigameCCGStartDeckCharacterExcel.Start(builder)
     ExcelDB.MinigameCCGStartDeckCharacterExcel.AddCCGIdField(builder, CCGId_val)
     ExcelDB.MinigameCCGStartDeckCharacterExcel.AddCharacterIdField(builder, CharacterId_val)
@@ -14345,8 +14405,8 @@ def pack_ExcelDB_MinigameCCGStartDeckCharacterExcel(builder: flatbuffers.Builder
 
 def pack_ExcelDB_MinigameDreamVoiceExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameDreamVoice") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     VoiceCondition_val = convert_int(data.get('VoiceCondition', 0), password)
     VoiceClip_val = convert_uint(data.get('VoiceClip', 0), password)
     ExcelDB.MinigameDreamVoiceExcel.Start(builder)
@@ -14358,12 +14418,12 @@ def pack_ExcelDB_MinigameDreamVoiceExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_MinigameJankenCharacterAiExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameJankenCharacterAi") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
-    Rock_val = convert_int(data.get('Rock', 0), password)
-    Scissor_val = convert_int(data.get('Scissor', 0), password)
-    Paper_val = convert_int(data.get('Paper', 0), password)
-    GroupChance_val = convert_int(data.get('GroupChance', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
+    Rock_val = convert_long(data.get('Rock', 0), password)
+    Scissor_val = convert_long(data.get('Scissor', 0), password)
+    Paper_val = convert_long(data.get('Paper', 0), password)
+    GroupChance_val = convert_long(data.get('GroupChance', 0), password)
     ExcelDB.MinigameJankenCharacterAiExcel.Start(builder)
     ExcelDB.MinigameJankenCharacterAiExcel.AddIdField(builder, Id_val)
     ExcelDB.MinigameJankenCharacterAiExcel.AddGroupIdField(builder, GroupId_val)
@@ -14375,9 +14435,9 @@ def pack_ExcelDB_MinigameJankenCharacterAiExcel(builder: flatbuffers.Builder, da
 
 def pack_ExcelDB_MinigameJankenCharacterExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameJankenCharacter") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     IsPlayable_val = data.get('IsPlayable', 0)
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
     IconResourceName_off = builder.CreateString(encrypt_string(data.get('IconResourceName', ''), password))
     IconDecoResourceName_off = builder.CreateString(encrypt_string(data.get('IconDecoResourceName', ''), password))
     NameTagResourceName_off = builder.CreateString(encrypt_string(data.get('NameTagResourceName', ''), password))
@@ -14386,18 +14446,18 @@ def pack_ExcelDB_MinigameJankenCharacterExcel(builder: flatbuffers.Builder, data
     SkillCardResourceName_off = builder.CreateString(encrypt_string(data.get('SkillCardResourceName', ''), password))
     LocalizeId_val = convert_uint(data.get('LocalizeId', 0), password)
     CharacterNameLocalizeId_val = convert_uint(data.get('CharacterNameLocalizeId', 0), password)
-    AttackPower_val = convert_int(data.get('AttackPower', 0), password)
-    HitPoint_val = convert_int(data.get('HitPoint', 0), password)
-    BlockPower_val = convert_int(data.get('BlockPower', 0), password)
-    JankenSkill_val = convert_int(data.get('JankenSkill', 0), password)
+    AttackPower_val = convert_long(data.get('AttackPower', 0), password)
+    HitPoint_val = convert_long(data.get('HitPoint', 0), password)
+    BlockPower_val = convert_long(data.get('BlockPower', 0), password)
+    JankenSkill_val = convert_long(data.get('JankenSkill', 0), password)
     IsBoss_val = data.get('IsBoss', 0)
     IsBossUnit_val = data.get('IsBossUnit', 0)
-    ATGGauge_val = convert_int(data.get('ATGGauge', 0), password)
+    ATGGauge_val = convert_long(data.get('ATGGauge', 0), password)
     ATGDmgBlock_val = encrypt_float(data.get('ATGDmgBlock', 0), password)
     ATGDmgHit_val = encrypt_float(data.get('ATGDmgHit', 0), password)
-    ATGLogicEffect_val = convert_int(data.get('ATGLogicEffect', 0), password)
+    ATGLogicEffect_val = convert_long(data.get('ATGLogicEffect', 0), password)
     ModelPrefabName_off = builder.CreateString(encrypt_string(data.get('ModelPrefabName', ''), password))
-    AiProfile_val = convert_int(data.get('AiProfile', 0), password)
+    AiProfile_val = convert_long(data.get('AiProfile', 0), password)
     ExcelDB.MinigameJankenCharacterExcel.Start(builder)
     ExcelDB.MinigameJankenCharacterExcel.AddIdField(builder, Id_val)
     ExcelDB.MinigameJankenCharacterExcel.AddIsPlayableField(builder, IsPlayable_val)
@@ -14426,11 +14486,11 @@ def pack_ExcelDB_MinigameJankenCharacterExcel(builder: flatbuffers.Builder, data
 
 def pack_ExcelDB_MinigameJankenCharacterSkillExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameJankenCharacterSkill") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     LocalizeId_val = convert_uint(data.get('LocalizeId', 0), password)
     DataLoadPath_off = builder.CreateString(encrypt_string(data.get('DataLoadPath', ''), password))
-    JankenLogicEffect_val = convert_int(data.get('JankenLogicEffect', 0), password)
-    SkillCost_val = convert_int(data.get('SkillCost', 0), password)
+    JankenLogicEffect_val = convert_long(data.get('JankenLogicEffect', 0), password)
+    SkillCost_val = convert_long(data.get('SkillCost', 0), password)
     OncePerMatch_val = data.get('OncePerMatch', 0)
     ExcelDB.MinigameJankenCharacterSkillExcel.Start(builder)
     ExcelDB.MinigameJankenCharacterSkillExcel.AddIdField(builder, Id_val)
@@ -14443,14 +14503,14 @@ def pack_ExcelDB_MinigameJankenCharacterSkillExcel(builder: flatbuffers.Builder,
 
 def pack_ExcelDB_MinigameJankenEquipmentExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameJankenEquipment") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    EquipmentGroup_val = convert_int(data.get('EquipmentGroup', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    EquipmentGroup_val = convert_long(data.get('EquipmentGroup', 0), password)
     Tier_val = convert_int(data.get('Tier', 0), password)
     LocalizeId_val = convert_uint(data.get('LocalizeId', 0), password)
-    UnlockConditionStage_val = convert_int(data.get('UnlockConditionStage', 0), password)
-    AttackPower_val = convert_int(data.get('AttackPower', 0), password)
-    HitPoint_val = convert_int(data.get('HitPoint', 0), password)
+    UnlockConditionStage_val = convert_long(data.get('UnlockConditionStage', 0), password)
+    AttackPower_val = convert_long(data.get('AttackPower', 0), password)
+    HitPoint_val = convert_long(data.get('HitPoint', 0), password)
     ModelPrefabName_off = builder.CreateString(encrypt_string(data.get('ModelPrefabName', ''), password))
     IconResourceName_off = builder.CreateString(encrypt_string(data.get('IconResourceName', ''), password))
     ExcelDB.MinigameJankenEquipmentExcel.Start(builder)
@@ -14468,10 +14528,10 @@ def pack_ExcelDB_MinigameJankenEquipmentExcel(builder: flatbuffers.Builder, data
 
 def pack_ExcelDB_MinigameJankenFixedEchelonSetExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameJankenFixedEchelonSet") if encrypt else None
-    FixedEchelonID_val = convert_int(data.get('FixedEchelonID', 0), password)
+    FixedEchelonID_val = convert_long(data.get('FixedEchelonID', 0), password)
     EchelonSceneSkip_val = data.get('EchelonSceneSkip', 0)
-    CharacterID_val = convert_int(data.get('CharacterID', 0), password)
-    EquipMentID_val = convert_int(data.get('EquipMentID', 0), password)
+    CharacterID_val = convert_long(data.get('CharacterID', 0), password)
+    EquipMentID_val = convert_long(data.get('EquipMentID', 0), password)
     ExcelDB.MinigameJankenFixedEchelonSetExcel.Start(builder)
     ExcelDB.MinigameJankenFixedEchelonSetExcel.AddFixedEchelonIDField(builder, FixedEchelonID_val)
     ExcelDB.MinigameJankenFixedEchelonSetExcel.AddEchelonSceneSkipField(builder, EchelonSceneSkip_val)
@@ -14481,20 +14541,20 @@ def pack_ExcelDB_MinigameJankenFixedEchelonSetExcel(builder: flatbuffers.Builder
 
 def pack_ExcelDB_MinigameJankenInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameJankenInfo") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     CostParcelType_val = convert_int(data.get('CostParcelType', 0), password)
-    CostParcelId_val = convert_int(data.get('CostParcelId', 0), password)
-    MultipleMax_val = convert_int(data.get('MultipleMax', 0), password)
+    CostParcelId_val = convert_long(data.get('CostParcelId', 0), password)
+    MultipleMax_val = convert_long(data.get('MultipleMax', 0), password)
     CostParcelEquipUpgradeType_val = convert_int(data.get('CostParcelEquipUpgradeType', 0), password)
-    CostParcelEquipUpgradeId_val = convert_int(data.get('CostParcelEquipUpgradeId', 0), password)
-    ChallengeMultipleUnlockScore_val = convert_int(data.get('ChallengeMultipleUnlockScore', 0), password)
-    NeedItemAmountT2_val = convert_int(data.get('NeedItemAmountT2', 0), password)
-    NeedItemAmountT3_val = convert_int(data.get('NeedItemAmountT3', 0), password)
-    NeedItemAmountT4_val = convert_int(data.get('NeedItemAmountT4', 0), password)
-    NeedItemAmountT5_val = convert_int(data.get('NeedItemAmountT5', 0), password)
+    CostParcelEquipUpgradeId_val = convert_long(data.get('CostParcelEquipUpgradeId', 0), password)
+    ChallengeMultipleUnlockScore_val = convert_long(data.get('ChallengeMultipleUnlockScore', 0), password)
+    NeedItemAmountT2_val = convert_long(data.get('NeedItemAmountT2', 0), password)
+    NeedItemAmountT3_val = convert_long(data.get('NeedItemAmountT3', 0), password)
+    NeedItemAmountT4_val = convert_long(data.get('NeedItemAmountT4', 0), password)
+    NeedItemAmountT5_val = convert_long(data.get('NeedItemAmountT5', 0), password)
     EquipmentMaxTier_val = convert_int(data.get('EquipmentMaxTier', 0), password)
-    BGMId_val = convert_int(data.get('BGMId', 0), password)
-    ScoreMaxStack_val = convert_int(data.get('ScoreMaxStack', 0), password)
+    BGMId_val = convert_long(data.get('BGMId', 0), password)
+    ScoreMaxStack_val = convert_long(data.get('ScoreMaxStack', 0), password)
     ExcelDB.MinigameJankenInfoExcel.Start(builder)
     ExcelDB.MinigameJankenInfoExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.MinigameJankenInfoExcel.AddCostParcelTypeField(builder, CostParcelType_val)
@@ -14514,7 +14574,7 @@ def pack_ExcelDB_MinigameJankenInfoExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_MinigameJankenLogicEffectExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameJankenLogicEffect") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Target_val = convert_uint(data.get('Target', 0), password)
     Path_off = builder.CreateString(encrypt_string(data.get('Path', ''), password))
     ExcelDB.MinigameJankenLogicEffectExcel.Start(builder)
@@ -14525,21 +14585,21 @@ def pack_ExcelDB_MinigameJankenLogicEffectExcel(builder: flatbuffers.Builder, da
 
 def pack_ExcelDB_MinigameJankenRewardScoreExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameJankenRewardScore") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     StackedScore_vec = 0
     if 'StackedScore' in data:
         StackedScore_items = data['StackedScore']
         ExcelDB.MinigameJankenRewardScoreExcel.StartStackedScoreFieldVector(builder, len(StackedScore_items))
         for item in reversed(StackedScore_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         StackedScore_vec = builder.EndVector()
     ScoreRewardId_vec = 0
     if 'ScoreRewardId' in data:
         ScoreRewardId_items = data['ScoreRewardId']
         ExcelDB.MinigameJankenRewardScoreExcel.StartScoreRewardIdFieldVector(builder, len(ScoreRewardId_items))
         for item in reversed(ScoreRewardId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ScoreRewardId_vec = builder.EndVector()
     ExcelDB.MinigameJankenRewardScoreExcel.Start(builder)
     ExcelDB.MinigameJankenRewardScoreExcel.AddIdField(builder, Id_val)
@@ -14550,8 +14610,8 @@ def pack_ExcelDB_MinigameJankenRewardScoreExcel(builder: flatbuffers.Builder, da
 
 def pack_ExcelDB_MinigameJankenRewardScoreItemExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameJankenRewardScoreItem") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     ParcelType_vec = 0
     if 'ParcelType' in data:
         ParcelType_items = data['ParcelType']
@@ -14564,14 +14624,14 @@ def pack_ExcelDB_MinigameJankenRewardScoreItemExcel(builder: flatbuffers.Builder
         ParcelUniqueId_items = data['ParcelUniqueId']
         ExcelDB.MinigameJankenRewardScoreItemExcel.StartParcelUniqueIdFieldVector(builder, len(ParcelUniqueId_items))
         for item in reversed(ParcelUniqueId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ParcelUniqueId_vec = builder.EndVector()
     Amount_vec = 0
     if 'Amount' in data:
         Amount_items = data['Amount']
         ExcelDB.MinigameJankenRewardScoreItemExcel.StartAmountFieldVector(builder, len(Amount_items))
         for item in reversed(Amount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         Amount_vec = builder.EndVector()
     ExcelDB.MinigameJankenRewardScoreItemExcel.Start(builder)
     ExcelDB.MinigameJankenRewardScoreItemExcel.AddIdField(builder, Id_val)
@@ -14583,23 +14643,23 @@ def pack_ExcelDB_MinigameJankenRewardScoreItemExcel(builder: flatbuffers.Builder
 
 def pack_ExcelDB_MinigameJankenStageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameJankenStage") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Name_off = builder.CreateString(encrypt_string(data.get('Name', ''), password))
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     JankenStageType_val = convert_int(data.get('JankenStageType', 0), password)
     StageTypeLocalize_val = convert_uint(data.get('StageTypeLocalize', 0), password)
     StageNumber_val = convert_int(data.get('StageNumber', 0), password)
     StageDisplay_val = convert_int(data.get('StageDisplay', 0), password)
-    PrevStageId_val = convert_int(data.get('PrevStageId', 0), password)
-    EnemyId_val = convert_int(data.get('EnemyId', 0), password)
+    PrevStageId_val = convert_long(data.get('PrevStageId', 0), password)
+    EnemyId_val = convert_long(data.get('EnemyId', 0), password)
     StageDiscription_val = convert_uint(data.get('StageDiscription', 0), password)
-    SKillCostEventChance_val = convert_int(data.get('SKillCostEventChance', 0), password)
+    SKillCostEventChance_val = convert_long(data.get('SKillCostEventChance', 0), password)
     StageEnterCostType_val = convert_int(data.get('StageEnterCostType', 0), password)
-    StageEnterCostId_val = convert_int(data.get('StageEnterCostId', 0), password)
-    StageEnterCostAmount_val = convert_int(data.get('StageEnterCostAmount', 0), password)
-    EventContentStageRewardId_val = convert_int(data.get('EventContentStageRewardId', 0), password)
-    EnterScenarioGroupId_val = convert_int(data.get('EnterScenarioGroupId', 0), password)
-    ClearScenarioGroupId_val = convert_int(data.get('ClearScenarioGroupId', 0), password)
+    StageEnterCostId_val = convert_long(data.get('StageEnterCostId', 0), password)
+    StageEnterCostAmount_val = convert_long(data.get('StageEnterCostAmount', 0), password)
+    EventContentStageRewardId_val = convert_long(data.get('EventContentStageRewardId', 0), password)
+    EnterScenarioGroupId_val = convert_long(data.get('EnterScenarioGroupId', 0), password)
+    ClearScenarioGroupId_val = convert_long(data.get('ClearScenarioGroupId', 0), password)
     StarGoal_vec = 0
     if 'StarGoal' in data:
         StarGoal_items = data['StarGoal']
@@ -14617,9 +14677,9 @@ def pack_ExcelDB_MinigameJankenStageExcel(builder: flatbuffers.Builder, data: di
     EnemyInfoImage_off = builder.CreateString(encrypt_string(data.get('EnemyInfoImage', ''), password))
     EnemyInfoDifficulty_val = convert_uint(data.get('EnemyInfoDifficulty', 0), password)
     StageIconName_off = builder.CreateString(encrypt_string(data.get('StageIconName', ''), password))
-    FixedEchelon_val = convert_int(data.get('FixedEchelon', 0), password)
-    Bgm_val = convert_int(data.get('Bgm', 0), password)
-    BgmClimax_val = convert_int(data.get('BgmClimax', 0), password)
+    FixedEchelon_val = convert_long(data.get('FixedEchelon', 0), password)
+    Bgm_val = convert_long(data.get('Bgm', 0), password)
+    BgmClimax_val = convert_long(data.get('BgmClimax', 0), password)
     ExcelDB.MinigameJankenStageExcel.Start(builder)
     ExcelDB.MinigameJankenStageExcel.AddIdField(builder, Id_val)
     ExcelDB.MinigameJankenStageExcel.AddNameField(builder, Name_off)
@@ -14650,13 +14710,13 @@ def pack_ExcelDB_MinigameJankenStageExcel(builder: flatbuffers.Builder, data: di
 
 def pack_ExcelDB_MinigameJankenVoiceExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameJankenVoice") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
-    CostumeUniqueId_val = convert_int(data.get('CostumeUniqueId', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
+    CostumeUniqueId_val = convert_long(data.get('CostumeUniqueId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     VoiceCondition_val = convert_int(data.get('VoiceCondition', 0), password)
     AnimationName_off = builder.CreateString(encrypt_string(data.get('AnimationName', ''), password))
-    Duration_val = convert_int(data.get('Duration', 0), password)
+    Duration_val = convert_long(data.get('Duration', 0), password)
     LocalizeKR_off = builder.CreateString(encrypt_string(data.get('LocalizeKR', ''), password))
     LocalizeJP_off = builder.CreateString(encrypt_string(data.get('LocalizeJP', ''), password))
     VoiceId_val = convert_uint(data.get('VoiceId', 0), password)
@@ -14675,32 +14735,34 @@ def pack_ExcelDB_MinigameJankenVoiceExcel(builder: flatbuffers.Builder, data: di
 
 def pack_ExcelDB_MinigameRoadPuzzleMapExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameRoadPuzzleMap") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
-    MapGroupId_val = convert_int(data.get('MapGroupId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
+    MapGroupId_val = convert_long(data.get('MapGroupId', 0), password)
     Map_off = builder.CreateString(encrypt_string(data.get('Map', ''), password))
     MapBG_off = builder.CreateString(encrypt_string(data.get('MapBG', ''), password))
-    BGMId_val = convert_int(data.get('BGMId', 0), password)
+    BGMId_val = convert_long(data.get('BGMId', 0), password)
+    SkillOpenRailCount_val = convert_long(data.get('SkillOpenRailCount', 0), password)
+    SkillGroupId_val = convert_long(data.get('SkillGroupId', 0), password)
     AvailableRailTile_vec = 0
     if 'AvailableRailTile' in data:
         AvailableRailTile_items = data['AvailableRailTile']
         ExcelDB.MinigameRoadPuzzleMapExcel.StartAvailableRailTileFieldVector(builder, len(AvailableRailTile_items))
         for item in reversed(AvailableRailTile_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         AvailableRailTile_vec = builder.EndVector()
     AvailableRailTileAmount_vec = 0
     if 'AvailableRailTileAmount' in data:
         AvailableRailTileAmount_items = data['AvailableRailTileAmount']
         ExcelDB.MinigameRoadPuzzleMapExcel.StartAvailableRailTileAmountFieldVector(builder, len(AvailableRailTileAmount_items))
         for item in reversed(AvailableRailTileAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         AvailableRailTileAmount_vec = builder.EndVector()
     OriginalTileCount_vec = 0
     if 'OriginalTileCount' in data:
         OriginalTileCount_items = data['OriginalTileCount']
         ExcelDB.MinigameRoadPuzzleMapExcel.StartOriginalTileCountFieldVector(builder, len(OriginalTileCount_items))
         for item in reversed(OriginalTileCount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         OriginalTileCount_vec = builder.EndVector()
     TrainSpeed_val = encrypt_float(data.get('TrainSpeed', 0), password)
     ExcelDB.MinigameRoadPuzzleMapExcel.Start(builder)
@@ -14710,6 +14772,8 @@ def pack_ExcelDB_MinigameRoadPuzzleMapExcel(builder: flatbuffers.Builder, data: 
     ExcelDB.MinigameRoadPuzzleMapExcel.AddMapField(builder, Map_off)
     ExcelDB.MinigameRoadPuzzleMapExcel.AddMapBGField(builder, MapBG_off)
     ExcelDB.MinigameRoadPuzzleMapExcel.AddBGMIdField(builder, BGMId_val)
+    ExcelDB.MinigameRoadPuzzleMapExcel.AddSkillOpenRailCountField(builder, SkillOpenRailCount_val)
+    ExcelDB.MinigameRoadPuzzleMapExcel.AddSkillGroupIdField(builder, SkillGroupId_val)
     ExcelDB.MinigameRoadPuzzleMapExcel.AddAvailableRailTileField(builder, AvailableRailTile_vec)
     ExcelDB.MinigameRoadPuzzleMapExcel.AddAvailableRailTileAmountField(builder, AvailableRailTileAmount_vec)
     ExcelDB.MinigameRoadPuzzleMapExcel.AddOriginalTileCountField(builder, OriginalTileCount_vec)
@@ -14718,8 +14782,8 @@ def pack_ExcelDB_MinigameRoadPuzzleMapExcel(builder: flatbuffers.Builder, data: 
 
 def pack_ExcelDB_MinigameRoadPuzzleMapTileExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameRoadPuzzleMapTile") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     PrefabName_off = builder.CreateString(encrypt_string(data.get('PrefabName', ''), password))
     MapTileType_val = convert_int(data.get('MapTileType', 0), password)
     ExcelDB.MinigameRoadPuzzleMapTileExcel.Start(builder)
@@ -14731,12 +14795,13 @@ def pack_ExcelDB_MinigameRoadPuzzleMapTileExcel(builder: flatbuffers.Builder, da
 
 def pack_ExcelDB_MinigameRoadPuzzleRailTileExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameRoadPuzzleRailTile") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     OriginalTile_val = data.get('OriginalTile', 0)
     PrefabName_off = builder.CreateString(encrypt_string(data.get('PrefabName', ''), password))
     RailTileType_val = convert_int(data.get('RailTileType', 0), password)
+    IsUniversal_val = data.get('IsUniversal', 0)
     ExcelDB.MinigameRoadPuzzleRailTileExcel.Start(builder)
     ExcelDB.MinigameRoadPuzzleRailTileExcel.AddEventContentIdField(builder, EventContentId_val)
     ExcelDB.MinigameRoadPuzzleRailTileExcel.AddUniqueIdField(builder, UniqueId_val)
@@ -14744,24 +14809,25 @@ def pack_ExcelDB_MinigameRoadPuzzleRailTileExcel(builder: flatbuffers.Builder, d
     ExcelDB.MinigameRoadPuzzleRailTileExcel.AddOriginalTileField(builder, OriginalTile_val)
     ExcelDB.MinigameRoadPuzzleRailTileExcel.AddPrefabNameField(builder, PrefabName_off)
     ExcelDB.MinigameRoadPuzzleRailTileExcel.AddRailTileTypeField(builder, RailTileType_val)
+    ExcelDB.MinigameRoadPuzzleRailTileExcel.AddIsUniversalField(builder, IsUniversal_val)
     return ExcelDB.MinigameRoadPuzzleRailTileExcel.End(builder)
 
 def pack_ExcelDB_MinigameRoadPuzzleRoadRoundExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameRoadPuzzleRoadRound") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     Round_val = convert_int(data.get('Round', 0), password)
     IsLoop_val = data.get('IsLoop', 0)
-    EnterScenarioGroupId_val = convert_int(data.get('EnterScenarioGroupId', 0), password)
-    EndScenarioGroupId_val = convert_int(data.get('EndScenarioGroupId', 0), password)
-    MapGroupId_val = convert_int(data.get('MapGroupId', 0), password)
-    RoundReward_val = convert_int(data.get('RoundReward', 0), password)
+    EnterScenarioGroupId_val = convert_long(data.get('EnterScenarioGroupId', 0), password)
+    EndScenarioGroupId_val = convert_long(data.get('EndScenarioGroupId', 0), password)
+    MapGroupId_val = convert_long(data.get('MapGroupId', 0), password)
+    RoundReward_val = convert_long(data.get('RoundReward', 0), password)
     AdditionalRewardID_vec = 0
     if 'AdditionalRewardID' in data:
         AdditionalRewardID_items = data['AdditionalRewardID']
         ExcelDB.MinigameRoadPuzzleRoadRoundExcel.StartAdditionalRewardIDFieldVector(builder, len(AdditionalRewardID_items))
         for item in reversed(AdditionalRewardID_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         AdditionalRewardID_vec = builder.EndVector()
     AdditionalRewardAmount_vec = 0
     if 'AdditionalRewardAmount' in data:
@@ -14785,8 +14851,8 @@ def pack_ExcelDB_MinigameRoadPuzzleRoadRoundExcel(builder: flatbuffers.Builder, 
 
 def pack_ExcelDB_MinigameTBGDiceExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameTBGDice") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     DiceGroup_val = convert_int(data.get('DiceGroup', 0), password)
     DiceResult_val = convert_int(data.get('DiceResult', 0), password)
     Prob_val = convert_int(data.get('Prob', 0), password)
@@ -14824,8 +14890,8 @@ def pack_ExcelDB_MinigameTBGDiceExcel(builder: flatbuffers.Builder, data: dict, 
 
 def pack_ExcelDB_MinigameTBGEncounterExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameTBGEncounter") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     AllThema_val = data.get('AllThema', 0)
     ThemaIndex_val = convert_int(data.get('ThemaIndex', 0), password)
     ThemaType_val = convert_int(data.get('ThemaType', 0), password)
@@ -14833,7 +14899,7 @@ def pack_ExcelDB_MinigameTBGEncounterExcel(builder: flatbuffers.Builder, data: d
     EnemyImagePath_off = builder.CreateString(encrypt_string(data.get('EnemyImagePath', ''), password))
     EnemyPrefabName_off = builder.CreateString(encrypt_string(data.get('EnemyPrefabName', ''), password))
     EnemyNameLocalize_off = builder.CreateString(encrypt_string(data.get('EnemyNameLocalize', ''), password))
-    OptionGroupId_val = convert_int(data.get('OptionGroupId', 0), password)
+    OptionGroupId_val = convert_long(data.get('OptionGroupId', 0), password)
     RewardHide_val = data.get('RewardHide', 0)
     EncounterTitleLocalize_off = builder.CreateString(encrypt_string(data.get('EncounterTitleLocalize', ''), password))
     StoryImagePath_off = builder.CreateString(encrypt_string(data.get('StoryImagePath', ''), password))
@@ -14875,12 +14941,12 @@ def pack_ExcelDB_MinigameTBGEncounterExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_MinigameTBGEncounterOptionExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameTBGEncounterOption") if encrypt else None
-    OptionGroupId_val = convert_int(data.get('OptionGroupId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    OptionGroupId_val = convert_long(data.get('OptionGroupId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     SlotIndex_val = convert_int(data.get('SlotIndex', 0), password)
     OptionTitleLocalize_off = builder.CreateString(encrypt_string(data.get('OptionTitleLocalize', ''), password))
     OptionSuccessLocalize_off = builder.CreateString(encrypt_string(data.get('OptionSuccessLocalize', ''), password))
-    OptionSuccessRewardGroupId_val = convert_int(data.get('OptionSuccessRewardGroupId', 0), password)
+    OptionSuccessRewardGroupId_val = convert_long(data.get('OptionSuccessRewardGroupId', 0), password)
     OptionSuccessOrHigherDiceCount_val = convert_int(data.get('OptionSuccessOrHigherDiceCount', 0), password)
     OptionGreatSuccessOrHigherDiceCount_val = convert_int(data.get('OptionGreatSuccessOrHigherDiceCount', 0), password)
     OptionFailLocalize_off = builder.CreateString(encrypt_string(data.get('OptionFailLocalize', ''), password))
@@ -14904,13 +14970,13 @@ def pack_ExcelDB_MinigameTBGEncounterOptionExcel(builder: flatbuffers.Builder, d
 
 def pack_ExcelDB_MinigameTBGEncounterRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameTBGEncounterReward") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     TBGOptionSuccessType_val = convert_int(data.get('TBGOptionSuccessType', 0), password)
-    Paremeter_val = convert_int(data.get('Paremeter', 0), password)
+    Paremeter_val = convert_long(data.get('Paremeter', 0), password)
     ParcelType_val = convert_int(data.get('ParcelType', 0), password)
-    ParcelId_val = convert_int(data.get('ParcelId', 0), password)
-    Amount_val = convert_int(data.get('Amount', 0), password)
+    ParcelId_val = convert_long(data.get('ParcelId', 0), password)
+    Amount_val = convert_long(data.get('Amount', 0), password)
     Prob_val = convert_int(data.get('Prob', 0), password)
     ExcelDB.MinigameTBGEncounterRewardExcel.Start(builder)
     ExcelDB.MinigameTBGEncounterRewardExcel.AddGroupIdField(builder, GroupId_val)
@@ -14925,7 +14991,7 @@ def pack_ExcelDB_MinigameTBGEncounterRewardExcel(builder: flatbuffers.Builder, d
 
 def pack_ExcelDB_MinigameTBGItemExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameTBGItem") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     ItemType_val = convert_int(data.get('ItemType', 0), password)
     TBGItemEffectType_val = convert_int(data.get('TBGItemEffectType', 0), password)
     ItemParameter_val = convert_int(data.get('ItemParameter', 0), password)
@@ -14950,14 +15016,14 @@ def pack_ExcelDB_MinigameTBGItemExcel(builder: flatbuffers.Builder, data: dict, 
 
 def pack_ExcelDB_MinigameTBGObjectExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameTBGObject") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     Key_off = builder.CreateString(encrypt_string(data.get('Key', ''), password))
     PrefabName_off = builder.CreateString(encrypt_string(data.get('PrefabName', ''), password))
     ObjectType_val = convert_int(data.get('ObjectType', 0), password)
     ObjectCostType_val = convert_int(data.get('ObjectCostType', 0), password)
-    ObjectCostId_val = convert_int(data.get('ObjectCostId', 0), password)
+    ObjectCostId_val = convert_long(data.get('ObjectCostId', 0), password)
     ObjectCostAmount_val = convert_int(data.get('ObjectCostAmount', 0), password)
-    SessionCostId_val = convert_int(data.get('SessionCostId', 0), password)
+    SessionCostId_val = convert_long(data.get('SessionCostId', 0), password)
     SessionCostAmount_val = convert_int(data.get('SessionCostAmount', 0), password)
     Disposable_val = data.get('Disposable', 0)
     ReEncounterCost_val = data.get('ReEncounterCost', 0)
@@ -14977,25 +15043,25 @@ def pack_ExcelDB_MinigameTBGObjectExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_MinigameTBGSeasonExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameTBGSeason") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     ItemSlot_val = convert_int(data.get('ItemSlot', 0), password)
     DefaultEchelonHp_val = convert_int(data.get('DefaultEchelonHp', 0), password)
-    DefaultItemDiceId_val = convert_int(data.get('DefaultItemDiceId', 0), password)
-    EchelonSlot1CharacterId_val = convert_int(data.get('EchelonSlot1CharacterId', 0), password)
-    EchelonSlot2CharacterId_val = convert_int(data.get('EchelonSlot2CharacterId', 0), password)
-    EchelonSlot3CharacterId_val = convert_int(data.get('EchelonSlot3CharacterId', 0), password)
-    EchelonSlot4CharacterId_val = convert_int(data.get('EchelonSlot4CharacterId', 0), password)
+    DefaultItemDiceId_val = convert_long(data.get('DefaultItemDiceId', 0), password)
+    EchelonSlot1CharacterId_val = convert_long(data.get('EchelonSlot1CharacterId', 0), password)
+    EchelonSlot2CharacterId_val = convert_long(data.get('EchelonSlot2CharacterId', 0), password)
+    EchelonSlot3CharacterId_val = convert_long(data.get('EchelonSlot3CharacterId', 0), password)
+    EchelonSlot4CharacterId_val = convert_long(data.get('EchelonSlot4CharacterId', 0), password)
     EchelonSlot1Portrait_off = builder.CreateString(encrypt_string(data.get('EchelonSlot1Portrait', ''), password))
     EchelonSlot2Portrait_off = builder.CreateString(encrypt_string(data.get('EchelonSlot2Portrait', ''), password))
     EchelonSlot3Portrait_off = builder.CreateString(encrypt_string(data.get('EchelonSlot3Portrait', ''), password))
     EchelonSlot4Portrait_off = builder.CreateString(encrypt_string(data.get('EchelonSlot4Portrait', ''), password))
     EventUseCostType_val = convert_int(data.get('EventUseCostType', 0), password)
-    EventUseCostId_val = convert_int(data.get('EventUseCostId', 0), password)
-    SessionUseCostId_val = convert_int(data.get('SessionUseCostId', 0), password)
+    EventUseCostId_val = convert_long(data.get('EventUseCostId', 0), password)
+    SessionUseCostId_val = convert_long(data.get('SessionUseCostId', 0), password)
     EchelonRevivalCostType_val = convert_int(data.get('EchelonRevivalCostType', 0), password)
-    EchelonRevivalCostId_val = convert_int(data.get('EchelonRevivalCostId', 0), password)
+    EchelonRevivalCostId_val = convert_long(data.get('EchelonRevivalCostId', 0), password)
     EchelonRevivalCostAmount_val = convert_int(data.get('EchelonRevivalCostAmount', 0), password)
-    EchelonRevivalSessionCostId_val = convert_int(data.get('EchelonRevivalSessionCostId', 0), password)
+    EchelonRevivalSessionCostId_val = convert_long(data.get('EchelonRevivalSessionCostId', 0), password)
     EchelonRevivalSessionCostAmount_val = convert_int(data.get('EchelonRevivalSessionCostAmount', 0), password)
     EnemyBossHP_val = convert_int(data.get('EnemyBossHP', 0), password)
     EnemyMinionHP_val = convert_int(data.get('EnemyMinionHP', 0), password)
@@ -15046,8 +15112,8 @@ def pack_ExcelDB_MinigameTBGSeasonExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_MinigameTBGThemaExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameTBGThema") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     ThemaIndex_val = convert_int(data.get('ThemaIndex', 0), password)
     ThemaType_val = convert_int(data.get('ThemaType', 0), password)
     ThemaMap_off = builder.CreateString(encrypt_string(data.get('ThemaMap', ''), password))
@@ -15070,9 +15136,9 @@ def pack_ExcelDB_MinigameTBGThemaExcel(builder: flatbuffers.Builder, data: dict,
     ThemaNameLocalize_off = builder.CreateString(encrypt_string(data.get('ThemaNameLocalize', ''), password))
     ThemaLoadingImage_off = builder.CreateString(encrypt_string(data.get('ThemaLoadingImage', ''), password))
     ThemaPlayerPrefab_off = builder.CreateString(encrypt_string(data.get('ThemaPlayerPrefab', ''), password))
-    ThemaLeaderId_val = convert_int(data.get('ThemaLeaderId', 0), password)
+    ThemaLeaderId_val = convert_long(data.get('ThemaLeaderId', 0), password)
     ThemaGoalLocalize_off = builder.CreateString(encrypt_string(data.get('ThemaGoalLocalize', ''), password))
-    InstantClearCostAmount_val = convert_int(data.get('InstantClearCostAmount', 0), password)
+    InstantClearCostAmount_val = convert_long(data.get('InstantClearCostAmount', 0), password)
     IsTutorial_val = data.get('IsTutorial', 0)
     ExcelDB.MinigameTBGThemaExcel.Start(builder)
     ExcelDB.MinigameTBGThemaExcel.AddEventContentIdField(builder, EventContentId_val)
@@ -15094,8 +15160,8 @@ def pack_ExcelDB_MinigameTBGThemaExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_MinigameTBGVoiceExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MinigameTBGVoice") if encrypt else None
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     VoiceCondition_val = convert_int(data.get('VoiceCondition', 0), password)
     VoiceId_val = convert_uint(data.get('VoiceId', 0), password)
     ExcelDB.MinigameTBGVoiceExcel.Start(builder)
@@ -15107,7 +15173,7 @@ def pack_ExcelDB_MinigameTBGVoiceExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_MissionEmergencyCompleteExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MissionEmergencyComplete") if encrypt else None
-    MissionId_val = convert_int(data.get('MissionId', 0), password)
+    MissionId_val = convert_long(data.get('MissionId', 0), password)
     EmergencyComplete_val = data.get('EmergencyComplete', 0)
     ExcelDB.MissionEmergencyCompleteExcel.Start(builder)
     ExcelDB.MissionEmergencyCompleteExcel.AddMissionIdField(builder, MissionId_val)
@@ -15116,7 +15182,7 @@ def pack_ExcelDB_MissionEmergencyCompleteExcel(builder: flatbuffers.Builder, dat
 
 def pack_ExcelDB_MissionExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Mission") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Category_val = convert_int(data.get('Category', 0), password)
     Description_val = convert_uint(data.get('Description', 0), password)
     ResetType_val = convert_int(data.get('ResetType', 0), password)
@@ -15126,19 +15192,19 @@ def pack_ExcelDB_MissionExcel(builder: flatbuffers.Builder, data: dict, encrypt=
     Limit_val = data.get('Limit', 0)
     StartDate_off = builder.CreateString(encrypt_string(data.get('StartDate', ''), password))
     EndDate_off = builder.CreateString(encrypt_string(data.get('EndDate', ''), password))
-    EndDay_val = convert_int(data.get('EndDay', 0), password)
+    EndDay_val = convert_long(data.get('EndDay', 0), password)
     StartableEndDate_off = builder.CreateString(encrypt_string(data.get('StartableEndDate', ''), password))
     DateAutoRefer_val = convert_int(data.get('DateAutoRefer', 0), password)
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
     PreMissionId_vec = 0
     if 'PreMissionId' in data:
         PreMissionId_items = data['PreMissionId']
         ExcelDB.MissionExcel.StartPreMissionIdFieldVector(builder, len(PreMissionId_items))
         for item in reversed(PreMissionId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         PreMissionId_vec = builder.EndVector()
     TargetGroup_val = convert_int(data.get('TargetGroup', 0), password)
-    AccountLevel_val = convert_int(data.get('AccountLevel', 0), password)
+    AccountLevel_val = convert_long(data.get('AccountLevel', 0), password)
     ContentTags_vec = 0
     if 'ContentTags' in data:
         ContentTags_items = data['ContentTags']
@@ -15154,15 +15220,15 @@ def pack_ExcelDB_MissionExcel(builder: flatbuffers.Builder, data: dict, encrypt=
         for offset in reversed(ShortcutUI_offsets):
             builder.PrependUOffsetTRelative(offset)
         ShortcutUI_vec = builder.EndVector()
-    ChallengeStageShortcut_val = convert_int(data.get('ChallengeStageShortcut', 0), password)
+    ChallengeStageShortcut_val = convert_long(data.get('ChallengeStageShortcut', 0), password)
     CompleteConditionType_val = convert_int(data.get('CompleteConditionType', 0), password)
-    CompleteConditionCount_val = convert_int(data.get('CompleteConditionCount', 0), password)
+    CompleteConditionCount_val = convert_long(data.get('CompleteConditionCount', 0), password)
     CompleteConditionParameter_vec = 0
     if 'CompleteConditionParameter' in data:
         CompleteConditionParameter_items = data['CompleteConditionParameter']
         ExcelDB.MissionExcel.StartCompleteConditionParameterFieldVector(builder, len(CompleteConditionParameter_items))
         for item in reversed(CompleteConditionParameter_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         CompleteConditionParameter_vec = builder.EndVector()
     CompleteConditionParameterTag_vec = 0
     if 'CompleteConditionParameterTag' in data:
@@ -15184,7 +15250,7 @@ def pack_ExcelDB_MissionExcel(builder: flatbuffers.Builder, data: dict, encrypt=
         MissionRewardParcelId_items = data['MissionRewardParcelId']
         ExcelDB.MissionExcel.StartMissionRewardParcelIdFieldVector(builder, len(MissionRewardParcelId_items))
         for item in reversed(MissionRewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         MissionRewardParcelId_vec = builder.EndVector()
     MissionRewardAmount_vec = 0
     if 'MissionRewardAmount' in data:
@@ -15226,14 +15292,14 @@ def pack_ExcelDB_MissionExcel(builder: flatbuffers.Builder, data: dict, encrypt=
 
 def pack_ExcelDB_MissionRetroactiveCheckExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MissionRetroactiveCheck") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     CheckStartDate_off = builder.CreateString(encrypt_string(data.get('CheckStartDate', ''), password))
     MissionId_vec = 0
     if 'MissionId' in data:
         MissionId_items = data['MissionId']
         ExcelDB.MissionRetroactiveCheckExcel.StartMissionIdFieldVector(builder, len(MissionId_items))
         for item in reversed(MissionId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         MissionId_vec = builder.EndVector()
     ExcelDB.MissionRetroactiveCheckExcel.Start(builder)
     ExcelDB.MissionRetroactiveCheckExcel.AddIdField(builder, Id_val)
@@ -15243,11 +15309,11 @@ def pack_ExcelDB_MissionRetroactiveCheckExcel(builder: flatbuffers.Builder, data
 
 def pack_ExcelDB_MomotalkScheduleSpoilerPopupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MomotalkScheduleSpoilerPopup") if encrypt else None
-    FavorScheduleId_val = convert_int(data.get('FavorScheduleId', 0), password)
+    FavorScheduleId_val = convert_long(data.get('FavorScheduleId', 0), password)
     SpoilerPopupTitle_val = convert_uint(data.get('SpoilerPopupTitle', 0), password)
     SpoilerPopupDescription_val = convert_uint(data.get('SpoilerPopupDescription', 0), password)
     PopupType_val = convert_int(data.get('PopupType', 0), password)
-    ConditionScenarioModeId_val = convert_int(data.get('ConditionScenarioModeId', 0), password)
+    ConditionScenarioModeId_val = convert_long(data.get('ConditionScenarioModeId', 0), password)
     ExcelDB.MomotalkScheduleSpoilerPopupExcel.Start(builder)
     ExcelDB.MomotalkScheduleSpoilerPopupExcel.AddFavorScheduleIdField(builder, FavorScheduleId_val)
     ExcelDB.MomotalkScheduleSpoilerPopupExcel.AddSpoilerPopupTitleField(builder, SpoilerPopupTitle_val)
@@ -15258,11 +15324,11 @@ def pack_ExcelDB_MomotalkScheduleSpoilerPopupExcel(builder: flatbuffers.Builder,
 
 def pack_ExcelDB_MultiFloorRaidRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MultiFloorRaidReward") if encrypt else None
-    RewardGroupId_val = convert_int(data.get('RewardGroupId', 0), password)
-    ClearStageRewardProb_val = convert_int(data.get('ClearStageRewardProb', 0), password)
+    RewardGroupId_val = convert_long(data.get('RewardGroupId', 0), password)
+    ClearStageRewardProb_val = convert_long(data.get('ClearStageRewardProb', 0), password)
     ClearStageRewardParcelType_val = convert_int(data.get('ClearStageRewardParcelType', 0), password)
-    ClearStageRewardParcelUniqueID_val = convert_int(data.get('ClearStageRewardParcelUniqueID', 0), password)
-    ClearStageRewardAmount_val = convert_int(data.get('ClearStageRewardAmount', 0), password)
+    ClearStageRewardParcelUniqueID_val = convert_long(data.get('ClearStageRewardParcelUniqueID', 0), password)
+    ClearStageRewardAmount_val = convert_long(data.get('ClearStageRewardAmount', 0), password)
     ExcelDB.MultiFloorRaidRewardExcel.Start(builder)
     ExcelDB.MultiFloorRaidRewardExcel.AddRewardGroupIdField(builder, RewardGroupId_val)
     ExcelDB.MultiFloorRaidRewardExcel.AddClearStageRewardProbField(builder, ClearStageRewardProb_val)
@@ -15273,7 +15339,7 @@ def pack_ExcelDB_MultiFloorRaidRewardExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_MultiFloorRaidSeasonManageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MultiFloorRaidSeasonManage") if encrypt else None
-    SeasonId_val = convert_int(data.get('SeasonId', 0), password)
+    SeasonId_val = convert_long(data.get('SeasonId', 0), password)
     LobbyEnterScenario_val = convert_uint(data.get('LobbyEnterScenario', 0), password)
     ShowLobbyBanner_val = data.get('ShowLobbyBanner', 0)
     SeasonStartDate_off = builder.CreateString(encrypt_string(data.get('SeasonStartDate', ''), password))
@@ -15302,38 +15368,38 @@ def pack_ExcelDB_MultiFloorRaidSeasonManageExcel(builder: flatbuffers.Builder, d
 
 def pack_ExcelDB_MultiFloorRaidStageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MultiFloorRaidStage") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     EchelonExtensionType_val = convert_int(data.get('EchelonExtensionType', 0), password)
     BossGroupId_off = builder.CreateString(encrypt_string(data.get('BossGroupId', ''), password))
     AssistSlot_val = convert_int(data.get('AssistSlot', 0), password)
-    StageOpenCondition_val = convert_int(data.get('StageOpenCondition', 0), password)
+    StageOpenCondition_val = convert_long(data.get('StageOpenCondition', 0), password)
     FloorListSection_val = data.get('FloorListSection', 0)
-    FloorListSectionOpenCondition_val = convert_int(data.get('FloorListSectionOpenCondition', 0), password)
+    FloorListSectionOpenCondition_val = convert_long(data.get('FloorListSectionOpenCondition', 0), password)
     FloorListSectionLabel_val = convert_uint(data.get('FloorListSectionLabel', 0), password)
     Difficulty_val = convert_int(data.get('Difficulty', 0), password)
     UseBossIndex_val = data.get('UseBossIndex', 0)
     UseBossAIPhaseSync_val = data.get('UseBossAIPhaseSync', 0)
     FloorListImgPath_off = builder.CreateString(encrypt_string(data.get('FloorListImgPath', ''), password))
     FloorImgPath_off = builder.CreateString(encrypt_string(data.get('FloorImgPath', ''), password))
-    RaidCharacterId_val = convert_int(data.get('RaidCharacterId', 0), password)
+    RaidCharacterId_val = convert_long(data.get('RaidCharacterId', 0), password)
     BossCharacterId_vec = 0
     if 'BossCharacterId' in data:
         BossCharacterId_items = data['BossCharacterId']
         ExcelDB.MultiFloorRaidStageExcel.StartBossCharacterIdFieldVector(builder, len(BossCharacterId_items))
         for item in reversed(BossCharacterId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         BossCharacterId_vec = builder.EndVector()
     StatChangeId_vec = 0
     if 'StatChangeId' in data:
         StatChangeId_items = data['StatChangeId']
         ExcelDB.MultiFloorRaidStageExcel.StartStatChangeIdFieldVector(builder, len(StatChangeId_items))
         for item in reversed(StatChangeId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         StatChangeId_vec = builder.EndVector()
-    BattleDuration_val = convert_int(data.get('BattleDuration', 0), password)
-    GroundId_val = convert_int(data.get('GroundId', 0), password)
-    RecommendLevel_val = convert_int(data.get('RecommendLevel', 0), password)
-    RewardGroupId_val = convert_int(data.get('RewardGroupId', 0), password)
+    BattleDuration_val = convert_long(data.get('BattleDuration', 0), password)
+    GroundId_val = convert_long(data.get('GroundId', 0), password)
+    RecommendLevel_val = convert_long(data.get('RecommendLevel', 0), password)
+    RewardGroupId_val = convert_long(data.get('RewardGroupId', 0), password)
     BattleReadyTimelinePath_vec = 0
     if 'BattleReadyTimelinePath' in data:
         BattleReadyTimelinePath_items = data['BattleReadyTimelinePath']
@@ -15388,7 +15454,7 @@ def pack_ExcelDB_MultiFloorRaidStageExcel(builder: flatbuffers.Builder, data: di
 
 def pack_ExcelDB_MultiFloorRaidStatChangeExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("MultiFloorRaidStatChange") if encrypt else None
-    StatChangeId_val = convert_int(data.get('StatChangeId', 0), password)
+    StatChangeId_val = convert_long(data.get('StatChangeId', 0), password)
     StatType_vec = 0
     if 'StatType' in data:
         StatType_items = data['StatType']
@@ -15401,21 +15467,21 @@ def pack_ExcelDB_MultiFloorRaidStatChangeExcel(builder: flatbuffers.Builder, dat
         StatAdd_items = data['StatAdd']
         ExcelDB.MultiFloorRaidStatChangeExcel.StartStatAddFieldVector(builder, len(StatAdd_items))
         for item in reversed(StatAdd_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         StatAdd_vec = builder.EndVector()
     StatMultiply_vec = 0
     if 'StatMultiply' in data:
         StatMultiply_items = data['StatMultiply']
         ExcelDB.MultiFloorRaidStatChangeExcel.StartStatMultiplyFieldVector(builder, len(StatMultiply_items))
         for item in reversed(StatMultiply_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         StatMultiply_vec = builder.EndVector()
     ApplyCharacterId_vec = 0
     if 'ApplyCharacterId' in data:
         ApplyCharacterId_items = data['ApplyCharacterId']
         ExcelDB.MultiFloorRaidStatChangeExcel.StartApplyCharacterIdFieldVector(builder, len(ApplyCharacterId_items))
         for item in reversed(ApplyCharacterId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ApplyCharacterId_vec = builder.EndVector()
     ExcelDB.MultiFloorRaidStatChangeExcel.Start(builder)
     ExcelDB.MultiFloorRaidStatChangeExcel.AddStatChangeIdField(builder, StatChangeId_val)
@@ -15442,29 +15508,29 @@ def pack_ExcelDB_ObstacleStatExcel(builder: flatbuffers.Builder, data: dict, enc
     password = create_key("ObstacleStat") if encrypt else None
     StringID_val = convert_uint(data.get('StringID', 0), password)
     Name_off = builder.CreateString(encrypt_string(data.get('Name', ''), password))
-    MaxHP1_val = convert_int(data.get('MaxHP1', 0), password)
-    MaxHP100_val = convert_int(data.get('MaxHP100', 0), password)
-    BlockRate_val = convert_int(data.get('BlockRate', 0), password)
-    Dodge_val = convert_int(data.get('Dodge', 0), password)
-    CanNotStandRange_val = convert_int(data.get('CanNotStandRange', 0), password)
+    MaxHP1_val = convert_long(data.get('MaxHP1', 0), password)
+    MaxHP100_val = convert_long(data.get('MaxHP100', 0), password)
+    BlockRate_val = convert_long(data.get('BlockRate', 0), password)
+    Dodge_val = convert_long(data.get('Dodge', 0), password)
+    CanNotStandRange_val = convert_long(data.get('CanNotStandRange', 0), password)
     HighlightFloaterHeight_val = encrypt_float(data.get('HighlightFloaterHeight', 0), password)
-    EnhanceLightArmorRate_val = convert_int(data.get('EnhanceLightArmorRate', 0), password)
-    EnhanceHeavyArmorRate_val = convert_int(data.get('EnhanceHeavyArmorRate', 0), password)
-    EnhanceUnarmedRate_val = convert_int(data.get('EnhanceUnarmedRate', 0), password)
-    EnhanceElasticArmorRate_val = convert_int(data.get('EnhanceElasticArmorRate', 0), password)
-    EnhanceCompositeArmorRate_val = convert_int(data.get('EnhanceCompositeArmorRate', 0), password)
-    EnhanceStructureRate_val = convert_int(data.get('EnhanceStructureRate', 0), password)
-    EnhanceNormalArmorRate_val = convert_int(data.get('EnhanceNormalArmorRate', 0), password)
-    ReduceExDamagedRate_val = convert_int(data.get('ReduceExDamagedRate', 0), password)
-    ReduceBasicsDamagedRate_val = convert_int(data.get('ReduceBasicsDamagedRate', 0), password)
-    ReduceWeakDamagedRate_val = convert_int(data.get('ReduceWeakDamagedRate', 0), password)
-    ReduceResistDamagedRate_val = convert_int(data.get('ReduceResistDamagedRate', 0), password)
-    AddSummonedObstacleDamagedRatio_val = convert_int(data.get('AddSummonedObstacleDamagedRatio', 0), password)
-    DamagedRatioObstacle_val = convert_int(data.get('DamagedRatioObstacle', 0), password)
-    WeakDamagedRatio_val = convert_int(data.get('WeakDamagedRatio', 0), password)
-    EffectiveDamagedRatio_val = convert_int(data.get('EffectiveDamagedRatio', 0), password)
-    NormalDamagedRatio_val = convert_int(data.get('NormalDamagedRatio', 0), password)
-    ResistDamagedRatio_val = convert_int(data.get('ResistDamagedRatio', 0), password)
+    EnhanceLightArmorRate_val = convert_long(data.get('EnhanceLightArmorRate', 0), password)
+    EnhanceHeavyArmorRate_val = convert_long(data.get('EnhanceHeavyArmorRate', 0), password)
+    EnhanceUnarmedRate_val = convert_long(data.get('EnhanceUnarmedRate', 0), password)
+    EnhanceElasticArmorRate_val = convert_long(data.get('EnhanceElasticArmorRate', 0), password)
+    EnhanceCompositeArmorRate_val = convert_long(data.get('EnhanceCompositeArmorRate', 0), password)
+    EnhanceStructureRate_val = convert_long(data.get('EnhanceStructureRate', 0), password)
+    EnhanceNormalArmorRate_val = convert_long(data.get('EnhanceNormalArmorRate', 0), password)
+    ReduceExDamagedRate_val = convert_long(data.get('ReduceExDamagedRate', 0), password)
+    ReduceBasicsDamagedRate_val = convert_long(data.get('ReduceBasicsDamagedRate', 0), password)
+    ReduceWeakDamagedRate_val = convert_long(data.get('ReduceWeakDamagedRate', 0), password)
+    ReduceResistDamagedRate_val = convert_long(data.get('ReduceResistDamagedRate', 0), password)
+    AddSummonedObstacleDamagedRatio_val = convert_long(data.get('AddSummonedObstacleDamagedRatio', 0), password)
+    DamagedRatioObstacle_val = convert_long(data.get('DamagedRatioObstacle', 0), password)
+    WeakDamagedRatio_val = convert_long(data.get('WeakDamagedRatio', 0), password)
+    EffectiveDamagedRatio_val = convert_long(data.get('EffectiveDamagedRatio', 0), password)
+    NormalDamagedRatio_val = convert_long(data.get('NormalDamagedRatio', 0), password)
+    ResistDamagedRatio_val = convert_long(data.get('ResistDamagedRatio', 0), password)
     ExcelDB.ObstacleStatExcel.Start(builder)
     ExcelDB.ObstacleStatExcel.AddStringIDField(builder, StringID_val)
     ExcelDB.ObstacleStatExcel.AddNameField(builder, Name_off)
@@ -15504,7 +15570,7 @@ def pack_ExcelDB_OpenConditionExcel(builder: flatbuffers.Builder, data: dict, en
         for offset in reversed(LockUI_offsets):
             builder.PrependUOffsetTRelative(offset)
         LockUI_vec = builder.EndVector()
-    ShortcutPopupPriority_val = convert_int(data.get('ShortcutPopupPriority', 0), password)
+    ShortcutPopupPriority_val = convert_long(data.get('ShortcutPopupPriority', 0), password)
     ShortcutUIName_vec = 0
     if 'ShortcutUIName' in data:
         ShortcutUIName_items = data['ShortcutUIName']
@@ -15516,17 +15582,17 @@ def pack_ExcelDB_OpenConditionExcel(builder: flatbuffers.Builder, data: dict, en
     ShortcutParam_val = convert_int(data.get('ShortcutParam', 0), password)
     Scene_off = builder.CreateString(encrypt_string(data.get('Scene', ''), password))
     HideWhenLocked_val = data.get('HideWhenLocked', 0)
-    AccountLevel_val = convert_int(data.get('AccountLevel', 0), password)
-    ScenarioModeId_val = convert_int(data.get('ScenarioModeId', 0), password)
-    CampaignStageId_val = convert_int(data.get('CampaignStageId', 0), password)
+    AccountLevel_val = convert_long(data.get('AccountLevel', 0), password)
+    ScenarioModeId_val = convert_long(data.get('ScenarioModeId', 0), password)
+    CampaignStageId_val = convert_long(data.get('CampaignStageId', 0), password)
     MultipleConditionCheckType_val = convert_int(data.get('MultipleConditionCheckType', 0), password)
     OpenDayOfWeek_val = convert_int(data.get('OpenDayOfWeek', 0), password)
-    OpenHour_val = convert_int(data.get('OpenHour', 0), password)
+    OpenHour_val = convert_long(data.get('OpenHour', 0), password)
     CloseDayOfWeek_val = convert_int(data.get('CloseDayOfWeek', 0), password)
-    CloseHour_val = convert_int(data.get('CloseHour', 0), password)
-    OpenedCafeId_val = convert_int(data.get('OpenedCafeId', 0), password)
-    CafeIdforCafeRank_val = convert_int(data.get('CafeIdforCafeRank', 0), password)
-    CafeRank_val = convert_int(data.get('CafeRank', 0), password)
+    CloseHour_val = convert_long(data.get('CloseHour', 0), password)
+    OpenedCafeId_val = convert_long(data.get('OpenedCafeId', 0), password)
+    CafeIdforCafeRank_val = convert_long(data.get('CafeIdforCafeRank', 0), password)
+    CafeRank_val = convert_long(data.get('CafeRank', 0), password)
     ContentsOpenShow_val = data.get('ContentsOpenShow', 0)
     ContentsOpenShortcutUI_off = builder.CreateString(encrypt_string(data.get('ContentsOpenShortcutUI', ''), password))
     ExcelDB.OpenConditionExcel.Start(builder)
@@ -15554,7 +15620,7 @@ def pack_ExcelDB_OpenConditionExcel(builder: flatbuffers.Builder, data: dict, en
 
 def pack_ExcelDB_OperatorExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Operator") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     GroupId_off = builder.CreateString(encrypt_string(data.get('GroupId', ''), password))
     OperatorCondition_val = convert_int(data.get('OperatorCondition', 0), password)
     OutputSequence_val = convert_int(data.get('OutputSequence', 0), password)
@@ -15592,14 +15658,14 @@ def pack_ExcelDB_OperatorExcel(builder: flatbuffers.Builder, data: dict, encrypt
 def pack_ExcelDB_ParcelAutoSynthExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ParcelAutoSynth") if encrypt else None
     RequireParcelType_val = convert_int(data.get('RequireParcelType', 0), password)
-    RequireParcelId_val = convert_int(data.get('RequireParcelId', 0), password)
-    RequireParcelAmount_val = convert_int(data.get('RequireParcelAmount', 0), password)
-    SynthStartAmount_val = convert_int(data.get('SynthStartAmount', 0), password)
-    SynthEndAmount_val = convert_int(data.get('SynthEndAmount', 0), password)
+    RequireParcelId_val = convert_long(data.get('RequireParcelId', 0), password)
+    RequireParcelAmount_val = convert_long(data.get('RequireParcelAmount', 0), password)
+    SynthStartAmount_val = convert_long(data.get('SynthStartAmount', 0), password)
+    SynthEndAmount_val = convert_long(data.get('SynthEndAmount', 0), password)
     SynthMaxItem_val = data.get('SynthMaxItem', 0)
     ResultParcelType_val = convert_int(data.get('ResultParcelType', 0), password)
-    ResultParcelId_val = convert_int(data.get('ResultParcelId', 0), password)
-    ResultParcelAmount_val = convert_int(data.get('ResultParcelAmount', 0), password)
+    ResultParcelId_val = convert_long(data.get('ResultParcelId', 0), password)
+    ResultParcelAmount_val = convert_long(data.get('ResultParcelAmount', 0), password)
     ExcelDB.ParcelAutoSynthExcel.Start(builder)
     ExcelDB.ParcelAutoSynthExcel.AddRequireParcelTypeField(builder, RequireParcelType_val)
     ExcelDB.ParcelAutoSynthExcel.AddRequireParcelIdField(builder, RequireParcelId_val)
@@ -15614,21 +15680,21 @@ def pack_ExcelDB_ParcelAutoSynthExcel(builder: flatbuffers.Builder, data: dict, 
 
 def pack_ExcelDB_PermanentMiniGameDefenseAutoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("PermanentMiniGameDefenseAuto") if encrypt else None
-    MiniGameDefenseStageId_val = convert_int(data.get('MiniGameDefenseStageId', 0), password)
-    MainLeaderSlot_val = convert_int(data.get('MainLeaderSlot', 0), password)
+    MiniGameDefenseStageId_val = convert_long(data.get('MiniGameDefenseStageId', 0), password)
+    MainLeaderSlot_val = convert_long(data.get('MainLeaderSlot', 0), password)
     MainCharacterId_vec = 0
     if 'MainCharacterId' in data:
         MainCharacterId_items = data['MainCharacterId']
         ExcelDB.PermanentMiniGameDefenseAutoExcel.StartMainCharacterIdFieldVector(builder, len(MainCharacterId_items))
         for item in reversed(MainCharacterId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         MainCharacterId_vec = builder.EndVector()
     SupportCharacterId_vec = 0
     if 'SupportCharacterId' in data:
         SupportCharacterId_items = data['SupportCharacterId']
         ExcelDB.PermanentMiniGameDefenseAutoExcel.StartSupportCharacterIdFieldVector(builder, len(SupportCharacterId_items))
         for item in reversed(SupportCharacterId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         SupportCharacterId_vec = builder.EndVector()
     ExcelDB.PermanentMiniGameDefenseAutoExcel.Start(builder)
     ExcelDB.PermanentMiniGameDefenseAutoExcel.AddMiniGameDefenseStageIdField(builder, MiniGameDefenseStageId_val)
@@ -15639,33 +15705,33 @@ def pack_ExcelDB_PermanentMiniGameDefenseAutoExcel(builder: flatbuffers.Builder,
 
 def pack_ExcelDB_PermanentMiniGameExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("PermanentMiniGame") if encrypt else None
-    EventContentGroupId_val = convert_int(data.get('EventContentGroupId', 0), password)
-    OriginalEventContentId_val = convert_int(data.get('OriginalEventContentId', 0), password)
-    PermanentEventContentId_val = convert_int(data.get('PermanentEventContentId', 0), password)
+    EventContentGroupId_val = convert_long(data.get('EventContentGroupId', 0), password)
+    OriginalEventContentId_val = convert_long(data.get('OriginalEventContentId', 0), password)
+    PermanentEventContentId_val = convert_long(data.get('PermanentEventContentId', 0), password)
     EventContentType_val = convert_int(data.get('EventContentType', 0), password)
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
-    ScoreRewardGroupId_val = convert_int(data.get('ScoreRewardGroupId', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
+    ScoreRewardGroupId_val = convert_long(data.get('ScoreRewardGroupId', 0), password)
     SessionCostCurrencyIcon_off = builder.CreateString(encrypt_string(data.get('SessionCostCurrencyIcon', ''), password))
     SessionCostLocalizeEtcId_val = convert_uint(data.get('SessionCostLocalizeEtcId', 0), password)
-    SessionCostId_val = convert_int(data.get('SessionCostId', 0), password)
+    SessionCostId_val = convert_long(data.get('SessionCostId', 0), password)
     SessionCostAmount_val = convert_int(data.get('SessionCostAmount', 0), password)
     MiniGameImage_off = builder.CreateString(encrypt_string(data.get('MiniGameImage', ''), password))
     MiniGameEnterButtonImage_off = builder.CreateString(encrypt_string(data.get('MiniGameEnterButtonImage', ''), password))
     LocalizeTitle_val = convert_uint(data.get('LocalizeTitle', 0), password)
     LocalizeDesc_val = convert_uint(data.get('LocalizeDesc', 0), password)
-    SpoilerConditionScenarioGroupId_val = convert_int(data.get('SpoilerConditionScenarioGroupId', 0), password)
+    SpoilerConditionScenarioGroupId_val = convert_long(data.get('SpoilerConditionScenarioGroupId', 0), password)
     SpoilerPopupTitle_val = convert_uint(data.get('SpoilerPopupTitle', 0), password)
     SpoilerPopupDescription_val = convert_uint(data.get('SpoilerPopupDescription', 0), password)
     RankName1_off = builder.CreateString(encrypt_string(data.get('RankName1', ''), password))
-    RankScore1_val = convert_int(data.get('RankScore1', 0), password)
+    RankScore1_val = convert_long(data.get('RankScore1', 0), password)
     RankName2_off = builder.CreateString(encrypt_string(data.get('RankName2', ''), password))
-    RankScore2_val = convert_int(data.get('RankScore2', 0), password)
+    RankScore2_val = convert_long(data.get('RankScore2', 0), password)
     RankName3_off = builder.CreateString(encrypt_string(data.get('RankName3', ''), password))
-    RankScore3_val = convert_int(data.get('RankScore3', 0), password)
+    RankScore3_val = convert_long(data.get('RankScore3', 0), password)
     RankName4_off = builder.CreateString(encrypt_string(data.get('RankName4', ''), password))
-    RankScore4_val = convert_int(data.get('RankScore4', 0), password)
+    RankScore4_val = convert_long(data.get('RankScore4', 0), password)
     RankName5_off = builder.CreateString(encrypt_string(data.get('RankName5', ''), password))
-    RankScore5_val = convert_int(data.get('RankScore5', 0), password)
+    RankScore5_val = convert_long(data.get('RankScore5', 0), password)
     ExcelDB.PermanentMiniGameExcel.Start(builder)
     ExcelDB.PermanentMiniGameExcel.AddEventContentGroupIdField(builder, EventContentGroupId_val)
     ExcelDB.PermanentMiniGameExcel.AddOriginalEventContentIdField(builder, OriginalEventContentId_val)
@@ -15698,12 +15764,12 @@ def pack_ExcelDB_PermanentMiniGameExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_PermanentMiniGameShootingScoreExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("PermanentMiniGameShootingScore") if encrypt else None
-    PermanentEventContentId_val = convert_int(data.get('PermanentEventContentId', 0), password)
-    DifficultyScoreNormal_val = convert_int(data.get('DifficultyScoreNormal', 0), password)
-    DifficultyScoreHard_val = convert_int(data.get('DifficultyScoreHard', 0), password)
-    DifficultyScoreFree_val = convert_int(data.get('DifficultyScoreFree', 0), password)
-    TimeMaxScore_val = convert_int(data.get('TimeMaxScore', 0), password)
-    PerSecMinusScore_val = convert_int(data.get('PerSecMinusScore', 0), password)
+    PermanentEventContentId_val = convert_long(data.get('PermanentEventContentId', 0), password)
+    DifficultyScoreNormal_val = convert_long(data.get('DifficultyScoreNormal', 0), password)
+    DifficultyScoreHard_val = convert_long(data.get('DifficultyScoreHard', 0), password)
+    DifficultyScoreFree_val = convert_long(data.get('DifficultyScoreFree', 0), password)
+    TimeMaxScore_val = convert_long(data.get('TimeMaxScore', 0), password)
+    PerSecMinusScore_val = convert_long(data.get('PerSecMinusScore', 0), password)
     ExcelDB.PermanentMiniGameShootingScoreExcel.Start(builder)
     ExcelDB.PermanentMiniGameShootingScoreExcel.AddPermanentEventContentIdField(builder, PermanentEventContentId_val)
     ExcelDB.PermanentMiniGameShootingScoreExcel.AddDifficultyScoreNormalField(builder, DifficultyScoreNormal_val)
@@ -15715,10 +15781,10 @@ def pack_ExcelDB_PermanentMiniGameShootingScoreExcel(builder: flatbuffers.Builde
 
 def pack_ExcelDB_PermanentMinigameScoreRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("PermanentMinigameScoreReward") if encrypt else None
-    ScoreRewardGroupId_val = convert_int(data.get('ScoreRewardGroupId', 0), password)
-    Id_val = convert_int(data.get('Id', 0), password)
-    ScoreStart_val = convert_int(data.get('ScoreStart', 0), password)
-    ScoreEnd_val = convert_int(data.get('ScoreEnd', 0), password)
+    ScoreRewardGroupId_val = convert_long(data.get('ScoreRewardGroupId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    ScoreStart_val = convert_long(data.get('ScoreStart', 0), password)
+    ScoreEnd_val = convert_long(data.get('ScoreEnd', 0), password)
     Tier_val = convert_int(data.get('Tier', 0), password)
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
     RewardParcelUniqueId_vec = 0
@@ -15726,14 +15792,14 @@ def pack_ExcelDB_PermanentMinigameScoreRewardExcel(builder: flatbuffers.Builder,
         RewardParcelUniqueId_items = data['RewardParcelUniqueId']
         ExcelDB.PermanentMinigameScoreRewardExcel.StartRewardParcelUniqueIdFieldVector(builder, len(RewardParcelUniqueId_items))
         for item in reversed(RewardParcelUniqueId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelUniqueId_vec = builder.EndVector()
     RewardParcelAmount_vec = 0
     if 'RewardParcelAmount' in data:
         RewardParcelAmount_items = data['RewardParcelAmount']
         ExcelDB.PermanentMinigameScoreRewardExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
         for item in reversed(RewardParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelAmount_vec = builder.EndVector()
     ExcelDB.PermanentMinigameScoreRewardExcel.Start(builder)
     ExcelDB.PermanentMinigameScoreRewardExcel.AddScoreRewardGroupIdField(builder, ScoreRewardGroupId_val)
@@ -15748,10 +15814,10 @@ def pack_ExcelDB_PermanentMinigameScoreRewardExcel(builder: flatbuffers.Builder,
 
 def pack_ExcelDB_PermanentMiniGameTBGScoreExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("PermanentMiniGameTBGScore") if encrypt else None
-    PermanentEventContentId_val = convert_int(data.get('PermanentEventContentId', 0), password)
-    AreaClearScore_val = convert_int(data.get('AreaClearScore', 0), password)
-    EncounterScore_val = convert_int(data.get('EncounterScore', 0), password)
-    HiddenBonus_val = convert_int(data.get('HiddenBonus', 0), password)
+    PermanentEventContentId_val = convert_long(data.get('PermanentEventContentId', 0), password)
+    AreaClearScore_val = convert_long(data.get('AreaClearScore', 0), password)
+    EncounterScore_val = convert_long(data.get('EncounterScore', 0), password)
+    HiddenBonus_val = convert_long(data.get('HiddenBonus', 0), password)
     ExcelDB.PermanentMiniGameTBGScoreExcel.Start(builder)
     ExcelDB.PermanentMiniGameTBGScoreExcel.AddPermanentEventContentIdField(builder, PermanentEventContentId_val)
     ExcelDB.PermanentMiniGameTBGScoreExcel.AddAreaClearScoreField(builder, AreaClearScore_val)
@@ -15788,7 +15854,7 @@ def pack_ExcelDB_PermanentRaidManageExcel(builder: flatbuffers.Builder, data: di
 
 def pack_ExcelDB_PersonalityExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Personality") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Name_off = builder.CreateString(encrypt_string(data.get('Name', ''), password))
     ExcelDB.PersonalityExcel.Start(builder)
     ExcelDB.PersonalityExcel.AddIdField(builder, Id_val)
@@ -15797,13 +15863,13 @@ def pack_ExcelDB_PersonalityExcel(builder: flatbuffers.Builder, data: dict, encr
 
 def pack_ExcelDB_PickupDuplicateBonusExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("PickupDuplicateBonus") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     ShopCategoryType_val = encrypt_float(data.get('ShopCategoryType', 0), password)
-    ShopId_val = convert_int(data.get('ShopId', 0), password)
-    PickupCharacterId_val = convert_int(data.get('PickupCharacterId', 0), password)
+    ShopId_val = convert_long(data.get('ShopId', 0), password)
+    PickupCharacterId_val = convert_long(data.get('PickupCharacterId', 0), password)
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardParcelId_val = convert_int(data.get('RewardParcelId', 0), password)
-    RewardParcelAmount_val = convert_int(data.get('RewardParcelAmount', 0), password)
+    RewardParcelId_val = convert_long(data.get('RewardParcelId', 0), password)
+    RewardParcelAmount_val = convert_long(data.get('RewardParcelAmount', 0), password)
     ExcelDB.PickupDuplicateBonusExcel.Start(builder)
     ExcelDB.PickupDuplicateBonusExcel.AddIdField(builder, Id_val)
     ExcelDB.PickupDuplicateBonusExcel.AddShopCategoryTypeField(builder, ShopCategoryType_val)
@@ -15816,19 +15882,19 @@ def pack_ExcelDB_PickupDuplicateBonusExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_PickupFirstGetBonus2Excel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("PickupFirstGetBonus2") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    ShopRecruitId_val = convert_int(data.get('ShopRecruitId', 0), password)
-    RecruitSellectionShopId_val = convert_int(data.get('RecruitSellectionShopId', 0), password)
-    PickupCharacterId_val = convert_int(data.get('PickupCharacterId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    ShopRecruitId_val = convert_long(data.get('ShopRecruitId', 0), password)
+    RecruitSellectionShopId_val = convert_long(data.get('RecruitSellectionShopId', 0), password)
+    PickupCharacterId_val = convert_long(data.get('PickupCharacterId', 0), password)
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardParcelId_val = convert_int(data.get('RewardParcelId', 0), password)
-    RewardParcelAmount_val = convert_int(data.get('RewardParcelAmount', 0), password)
+    RewardParcelId_val = convert_long(data.get('RewardParcelId', 0), password)
+    RewardParcelAmount_val = convert_long(data.get('RewardParcelAmount', 0), password)
     ShopCashIds_vec = 0
     if 'ShopCashIds' in data:
         ShopCashIds_items = data['ShopCashIds']
         ExcelDB.PickupFirstGetBonus2Excel.StartShopCashIdsFieldVector(builder, len(ShopCashIds_items))
         for item in reversed(ShopCashIds_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ShopCashIds_vec = builder.EndVector()
     ExcelDB.PickupFirstGetBonus2Excel.Start(builder)
     ExcelDB.PickupFirstGetBonus2Excel.AddIdField(builder, Id_val)
@@ -15843,18 +15909,18 @@ def pack_ExcelDB_PickupFirstGetBonus2Excel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_PickupFirstGetBonusExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("PickupFirstGetBonus") if encrypt else None
-    ShopRecruitId_val = convert_int(data.get('ShopRecruitId', 0), password)
-    RecruitSellectionShopId_val = convert_int(data.get('RecruitSellectionShopId', 0), password)
-    PickupCharacterId_val = convert_int(data.get('PickupCharacterId', 0), password)
+    ShopRecruitId_val = convert_long(data.get('ShopRecruitId', 0), password)
+    RecruitSellectionShopId_val = convert_long(data.get('RecruitSellectionShopId', 0), password)
+    PickupCharacterId_val = convert_long(data.get('PickupCharacterId', 0), password)
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardParcelId_val = convert_int(data.get('RewardParcelId', 0), password)
-    RewardParcelAmount_val = convert_int(data.get('RewardParcelAmount', 0), password)
+    RewardParcelId_val = convert_long(data.get('RewardParcelId', 0), password)
+    RewardParcelAmount_val = convert_long(data.get('RewardParcelAmount', 0), password)
     ShopCashIds_vec = 0
     if 'ShopCashIds' in data:
         ShopCashIds_items = data['ShopCashIds']
         ExcelDB.PickupFirstGetBonusExcel.StartShopCashIdsFieldVector(builder, len(ShopCashIds_items))
         for item in reversed(ShopCashIds_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ShopCashIds_vec = builder.EndVector()
     ExcelDB.PickupFirstGetBonusExcel.Start(builder)
     ExcelDB.PickupFirstGetBonusExcel.AddShopRecruitIdField(builder, ShopRecruitId_val)
@@ -15868,12 +15934,12 @@ def pack_ExcelDB_PickupFirstGetBonusExcel(builder: flatbuffers.Builder, data: di
 
 def pack_ExcelDB_PossessionCheckExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("PossessionCheck") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     DefaultParcelType_val = convert_int(data.get('DefaultParcelType', 0), password)
-    DefaultParcelId_val = convert_int(data.get('DefaultParcelId', 0), password)
+    DefaultParcelId_val = convert_long(data.get('DefaultParcelId', 0), password)
     DefaultParcelAmount_val = convert_int(data.get('DefaultParcelAmount', 0), password)
     ReplaceParcelType_val = convert_int(data.get('ReplaceParcelType', 0), password)
-    ReplaceParcelId_val = convert_int(data.get('ReplaceParcelId', 0), password)
+    ReplaceParcelId_val = convert_long(data.get('ReplaceParcelId', 0), password)
     ReplaceParcelAmount_val = convert_int(data.get('ReplaceParcelAmount', 0), password)
     ExcelDB.PossessionCheckExcel.Start(builder)
     ExcelDB.PossessionCheckExcel.AddUniqueIdField(builder, UniqueId_val)
@@ -15887,7 +15953,7 @@ def pack_ExcelDB_PossessionCheckExcel(builder: flatbuffers.Builder, data: dict, 
 
 def pack_ExcelDB_PresetCharacterGroupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("PresetCharacterGroup") if encrypt else None
-    PresetCharacterGroupId_val = convert_int(data.get('PresetCharacterGroupId', 0), password)
+    PresetCharacterGroupId_val = convert_long(data.get('PresetCharacterGroupId', 0), password)
     GetPresetType_off = builder.CreateString(encrypt_string(data.get('GetPresetType', ''), password))
     Level_val = convert_int(data.get('Level', 0), password)
     Exp_val = convert_int(data.get('Exp', 0), password)
@@ -15968,7 +16034,7 @@ def pack_ExcelDB_PresetCharacterGroupExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_PresetCharacterGroupSettingExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("PresetCharacterGroupSetting") if encrypt else None
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
     ArenaSimulatorFixed_val = data.get('ArenaSimulatorFixed', 0)
     PresetType_vec = 0
     if 'PresetType' in data:
@@ -15987,9 +16053,9 @@ def pack_ExcelDB_PresetCharacterGroupSettingExcel(builder: flatbuffers.Builder, 
 def pack_ExcelDB_PresetParcelsExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("PresetParcels") if encrypt else None
     ParcelType_val = convert_int(data.get('ParcelType', 0), password)
-    ParcelId_val = convert_int(data.get('ParcelId', 0), password)
-    PresetGroupId_val = convert_int(data.get('PresetGroupId', 0), password)
-    ParcelAmount_val = convert_int(data.get('ParcelAmount', 0), password)
+    ParcelId_val = convert_long(data.get('ParcelId', 0), password)
+    PresetGroupId_val = convert_long(data.get('PresetGroupId', 0), password)
+    ParcelAmount_val = convert_long(data.get('ParcelAmount', 0), password)
     ExcelDB.PresetParcelsExcel.Start(builder)
     ExcelDB.PresetParcelsExcel.AddParcelTypeField(builder, ParcelType_val)
     ExcelDB.PresetParcelsExcel.AddParcelIdField(builder, ParcelId_val)
@@ -15999,8 +16065,8 @@ def pack_ExcelDB_PresetParcelsExcel(builder: flatbuffers.Builder, data: dict, en
 
 def pack_ExcelDB_ProductAutoSelectionGroupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ProductAutoSelectionGroup") if encrypt else None
-    ProductAutoSelectionGroupId_val = convert_int(data.get('ProductAutoSelectionGroupId', 0), password)
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    ProductAutoSelectionGroupId_val = convert_long(data.get('ProductAutoSelectionGroupId', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
     RewardParcelType_vec = 0
     if 'RewardParcelType' in data:
         RewardParcelType_items = data['RewardParcelType']
@@ -16013,17 +16079,17 @@ def pack_ExcelDB_ProductAutoSelectionGroupExcel(builder: flatbuffers.Builder, da
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.ProductAutoSelectionGroupExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     ResultAmount_vec = 0
     if 'ResultAmount' in data:
         ResultAmount_items = data['ResultAmount']
         ExcelDB.ProductAutoSelectionGroupExcel.StartResultAmountFieldVector(builder, len(ResultAmount_items))
         for item in reversed(ResultAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ResultAmount_vec = builder.EndVector()
     ConditionParcelType_val = convert_int(data.get('ConditionParcelType', 0), password)
-    ConditionParcelId_val = convert_int(data.get('ConditionParcelId', 0), password)
+    ConditionParcelId_val = convert_long(data.get('ConditionParcelId', 0), password)
     ExcelDB.ProductAutoSelectionGroupExcel.Start(builder)
     ExcelDB.ProductAutoSelectionGroupExcel.AddProductAutoSelectionGroupIdField(builder, ProductAutoSelectionGroupId_val)
     ExcelDB.ProductAutoSelectionGroupExcel.AddCharacterIdField(builder, CharacterId_val)
@@ -16036,12 +16102,12 @@ def pack_ExcelDB_ProductAutoSelectionGroupExcel(builder: flatbuffers.Builder, da
 
 def pack_ExcelDB_ProductBattlePassExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ProductBattlePass") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     ProductId_off = builder.CreateString(encrypt_string(data.get('ProductId', ''), password))
     StoreType_val = convert_int(data.get('StoreType', 0), password)
-    Price_val = convert_int(data.get('Price', 0), password)
-    PurchaseCountLimit_val = convert_int(data.get('PurchaseCountLimit', 0), password)
-    BattlePassProductGroupId_val = convert_int(data.get('BattlePassProductGroupId', 0), password)
+    Price_val = convert_long(data.get('Price', 0), password)
+    PurchaseCountLimit_val = convert_long(data.get('PurchaseCountLimit', 0), password)
+    BattlePassProductGroupId_val = convert_long(data.get('BattlePassProductGroupId', 0), password)
     ParcelType_vec = 0
     if 'ParcelType' in data:
         ParcelType_items = data['ParcelType']
@@ -16054,14 +16120,14 @@ def pack_ExcelDB_ProductBattlePassExcel(builder: flatbuffers.Builder, data: dict
         ParcelId_items = data['ParcelId']
         ExcelDB.ProductBattlePassExcel.StartParcelIdFieldVector(builder, len(ParcelId_items))
         for item in reversed(ParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ParcelId_vec = builder.EndVector()
     ParcelAmount_vec = 0
     if 'ParcelAmount' in data:
         ParcelAmount_items = data['ParcelAmount']
         ExcelDB.ProductBattlePassExcel.StartParcelAmountFieldVector(builder, len(ParcelAmount_items))
         for item in reversed(ParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ParcelAmount_vec = builder.EndVector()
     ExcelDB.ProductBattlePassExcel.Start(builder)
     ExcelDB.ProductBattlePassExcel.AddIdField(builder, Id_val)
@@ -16077,12 +16143,12 @@ def pack_ExcelDB_ProductBattlePassExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_ProductDailyRecordExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ProductDailyRecord") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     ProductId_off = builder.CreateString(encrypt_string(data.get('ProductId', ''), password))
     StoreType_val = convert_int(data.get('StoreType', 0), password)
-    Price_val = convert_int(data.get('Price', 0), password)
-    PurchaseCountLimit_val = convert_int(data.get('PurchaseCountLimit', 0), password)
-    RewardId_val = convert_int(data.get('RewardId', 0), password)
+    Price_val = convert_long(data.get('Price', 0), password)
+    PurchaseCountLimit_val = convert_long(data.get('PurchaseCountLimit', 0), password)
+    RewardId_val = convert_long(data.get('RewardId', 0), password)
     ParcelType_vec = 0
     if 'ParcelType' in data:
         ParcelType_items = data['ParcelType']
@@ -16095,14 +16161,14 @@ def pack_ExcelDB_ProductDailyRecordExcel(builder: flatbuffers.Builder, data: dic
         ParcelId_items = data['ParcelId']
         ExcelDB.ProductDailyRecordExcel.StartParcelIdFieldVector(builder, len(ParcelId_items))
         for item in reversed(ParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ParcelId_vec = builder.EndVector()
     ParcelAmount_vec = 0
     if 'ParcelAmount' in data:
         ParcelAmount_items = data['ParcelAmount']
         ExcelDB.ProductDailyRecordExcel.StartParcelAmountFieldVector(builder, len(ParcelAmount_items))
         for item in reversed(ParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ParcelAmount_vec = builder.EndVector()
     TitleImagePath_off = builder.CreateString(encrypt_string(data.get('TitleImagePath', ''), password))
     ExcelDB.ProductDailyRecordExcel.Start(builder)
@@ -16120,7 +16186,7 @@ def pack_ExcelDB_ProductDailyRecordExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_ProductDailyRecordInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ProductDailyRecordInfo") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     DaySize_val = convert_int(data.get('DaySize', 0), password)
     ExpirationDate_off = builder.CreateString(encrypt_string(data.get('ExpirationDate', ''), password))
     ExcelDB.ProductDailyRecordInfoExcel.Start(builder)
@@ -16131,7 +16197,7 @@ def pack_ExcelDB_ProductDailyRecordInfoExcel(builder: flatbuffers.Builder, data:
 
 def pack_ExcelDB_ProductDailyRecordRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ProductDailyRecordReward") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Day_val = convert_int(data.get('Day', 0), password)
     RewardParcelType_vec = 0
     if 'RewardParcelType' in data:
@@ -16145,14 +16211,14 @@ def pack_ExcelDB_ProductDailyRecordRewardExcel(builder: flatbuffers.Builder, dat
         RewardId_items = data['RewardId']
         ExcelDB.ProductDailyRecordRewardExcel.StartRewardIdFieldVector(builder, len(RewardId_items))
         for item in reversed(RewardId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardId_vec = builder.EndVector()
     RewardAmount_vec = 0
     if 'RewardAmount' in data:
         RewardAmount_items = data['RewardAmount']
         ExcelDB.ProductDailyRecordRewardExcel.StartRewardAmountFieldVector(builder, len(RewardAmount_items))
         for item in reversed(RewardAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardAmount_vec = builder.EndVector()
     ExcelDB.ProductDailyRecordRewardExcel.Start(builder)
     ExcelDB.ProductDailyRecordRewardExcel.AddIdField(builder, Id_val)
@@ -16164,13 +16230,13 @@ def pack_ExcelDB_ProductDailyRecordRewardExcel(builder: flatbuffers.Builder, dat
 
 def pack_ExcelDB_ProductExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Product") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     ProductId_off = builder.CreateString(encrypt_string(data.get('ProductId', ''), password))
     StoreType_val = convert_int(data.get('StoreType', 0), password)
-    Price_val = convert_int(data.get('Price', 0), password)
+    Price_val = convert_long(data.get('Price', 0), password)
     PriceReference_off = builder.CreateString(encrypt_string(data.get('PriceReference', ''), password))
     PurchasePeriodType_val = convert_int(data.get('PurchasePeriodType', 0), password)
-    PurchasePeriodLimit_val = convert_int(data.get('PurchasePeriodLimit', 0), password)
+    PurchasePeriodLimit_val = convert_long(data.get('PurchasePeriodLimit', 0), password)
     ParcelType_vec = 0
     if 'ParcelType' in data:
         ParcelType_items = data['ParcelType']
@@ -16183,14 +16249,14 @@ def pack_ExcelDB_ProductExcel(builder: flatbuffers.Builder, data: dict, encrypt=
         ParcelId_items = data['ParcelId']
         ExcelDB.ProductExcel.StartParcelIdFieldVector(builder, len(ParcelId_items))
         for item in reversed(ParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ParcelId_vec = builder.EndVector()
     ParcelAmount_vec = 0
     if 'ParcelAmount' in data:
         ParcelAmount_items = data['ParcelAmount']
         ExcelDB.ProductExcel.StartParcelAmountFieldVector(builder, len(ParcelAmount_items))
         for item in reversed(ParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ParcelAmount_vec = builder.EndVector()
     ExcelDB.ProductExcel.Start(builder)
     ExcelDB.ProductExcel.AddIdField(builder, Id_val)
@@ -16207,15 +16273,15 @@ def pack_ExcelDB_ProductExcel(builder: flatbuffers.Builder, data: dict, encrypt=
 
 def pack_ExcelDB_ProductMonthlyExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ProductMonthly") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     ProductId_off = builder.CreateString(encrypt_string(data.get('ProductId', ''), password))
     StoreType_val = convert_int(data.get('StoreType', 0), password)
-    Price_val = convert_int(data.get('Price', 0), password)
+    Price_val = convert_long(data.get('Price', 0), password)
     PriceReference_off = builder.CreateString(encrypt_string(data.get('PriceReference', ''), password))
     ProductTagType_val = convert_int(data.get('ProductTagType', 0), password)
-    MonthlyDays_val = convert_int(data.get('MonthlyDays', 0), password)
+    MonthlyDays_val = convert_long(data.get('MonthlyDays', 0), password)
     UseMonthlyProductCheck_val = data.get('UseMonthlyProductCheck', 0)
-    PurchaseCountLimit_val = convert_int(data.get('PurchaseCountLimit', 0), password)
+    PurchaseCountLimit_val = convert_long(data.get('PurchaseCountLimit', 0), password)
     ParcelType_vec = 0
     if 'ParcelType' in data:
         ParcelType_items = data['ParcelType']
@@ -16228,16 +16294,16 @@ def pack_ExcelDB_ProductMonthlyExcel(builder: flatbuffers.Builder, data: dict, e
         ParcelId_items = data['ParcelId']
         ExcelDB.ProductMonthlyExcel.StartParcelIdFieldVector(builder, len(ParcelId_items))
         for item in reversed(ParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ParcelId_vec = builder.EndVector()
     ParcelAmount_vec = 0
     if 'ParcelAmount' in data:
         ParcelAmount_items = data['ParcelAmount']
         ExcelDB.ProductMonthlyExcel.StartParcelAmountFieldVector(builder, len(ParcelAmount_items))
         for item in reversed(ParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ParcelAmount_vec = builder.EndVector()
-    EnterCostReduceGroupId_val = convert_int(data.get('EnterCostReduceGroupId', 0), password)
+    EnterCostReduceGroupId_val = convert_long(data.get('EnterCostReduceGroupId', 0), password)
     DailyParcelType_vec = 0
     if 'DailyParcelType' in data:
         DailyParcelType_items = data['DailyParcelType']
@@ -16250,14 +16316,14 @@ def pack_ExcelDB_ProductMonthlyExcel(builder: flatbuffers.Builder, data: dict, e
         DailyParcelId_items = data['DailyParcelId']
         ExcelDB.ProductMonthlyExcel.StartDailyParcelIdFieldVector(builder, len(DailyParcelId_items))
         for item in reversed(DailyParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         DailyParcelId_vec = builder.EndVector()
     DailyParcelAmount_vec = 0
     if 'DailyParcelAmount' in data:
         DailyParcelAmount_items = data['DailyParcelAmount']
         ExcelDB.ProductMonthlyExcel.StartDailyParcelAmountFieldVector(builder, len(DailyParcelAmount_items))
         for item in reversed(DailyParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         DailyParcelAmount_vec = builder.EndVector()
     ExcelDB.ProductMonthlyExcel.Start(builder)
     ExcelDB.ProductMonthlyExcel.AddIdField(builder, Id_val)
@@ -16280,15 +16346,15 @@ def pack_ExcelDB_ProductMonthlyExcel(builder: flatbuffers.Builder, data: dict, e
 
 def pack_ExcelDB_ProductSelectExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ProductSelect") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     ProductSelectSubType_val = convert_int(data.get('ProductSelectSubType', 0), password)
     AutoSelectPopupType_val = convert_int(data.get('AutoSelectPopupType', 0), password)
     ProductId_off = builder.CreateString(encrypt_string(data.get('ProductId', ''), password))
     StoreType_val = convert_int(data.get('StoreType', 0), password)
-    Price_val = convert_int(data.get('Price', 0), password)
+    Price_val = convert_long(data.get('Price', 0), password)
     PriceReference_off = builder.CreateString(encrypt_string(data.get('PriceReference', ''), password))
     PurchasePeriodType_val = convert_int(data.get('PurchasePeriodType', 0), password)
-    PurchasePeriodLimit_val = convert_int(data.get('PurchasePeriodLimit', 0), password)
+    PurchasePeriodLimit_val = convert_long(data.get('PurchasePeriodLimit', 0), password)
     ParcelType_vec = 0
     if 'ParcelType' in data:
         ParcelType_items = data['ParcelType']
@@ -16301,21 +16367,21 @@ def pack_ExcelDB_ProductSelectExcel(builder: flatbuffers.Builder, data: dict, en
         ParcelId_items = data['ParcelId']
         ExcelDB.ProductSelectExcel.StartParcelIdFieldVector(builder, len(ParcelId_items))
         for item in reversed(ParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ParcelId_vec = builder.EndVector()
     ParcelAmount_vec = 0
     if 'ParcelAmount' in data:
         ParcelAmount_items = data['ParcelAmount']
         ExcelDB.ProductSelectExcel.StartParcelAmountFieldVector(builder, len(ParcelAmount_items))
         for item in reversed(ParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ParcelAmount_vec = builder.EndVector()
     ProductSelectionSlot_vec = 0
     if 'ProductSelectionSlot' in data:
         ProductSelectionSlot_items = data['ProductSelectionSlot']
         ExcelDB.ProductSelectExcel.StartProductSelectionSlotFieldVector(builder, len(ProductSelectionSlot_items))
         for item in reversed(ProductSelectionSlot_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ProductSelectionSlot_vec = builder.EndVector()
     ExcelDB.ProductSelectExcel.Start(builder)
     ExcelDB.ProductSelectExcel.AddIdField(builder, Id_val)
@@ -16335,14 +16401,14 @@ def pack_ExcelDB_ProductSelectExcel(builder: flatbuffers.Builder, data: dict, en
 
 def pack_ExcelDB_ProductSelectionGroupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ProductSelectionGroup") if encrypt else None
-    ProductSelectionGroupId_val = convert_int(data.get('ProductSelectionGroupId', 0), password)
-    ProductSelectionGroupComponentId_val = convert_int(data.get('ProductSelectionGroupComponentId', 0), password)
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    ProductSelectionGroupId_val = convert_long(data.get('ProductSelectionGroupId', 0), password)
+    ProductSelectionGroupComponentId_val = convert_long(data.get('ProductSelectionGroupComponentId', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
     ParcelType_val = convert_int(data.get('ParcelType', 0), password)
-    ParcelId_val = convert_int(data.get('ParcelId', 0), password)
-    ResultAmount_val = convert_int(data.get('ResultAmount', 0), password)
+    ParcelId_val = convert_long(data.get('ParcelId', 0), password)
+    ResultAmount_val = convert_long(data.get('ResultAmount', 0), password)
     ConditionParcelType_val = convert_int(data.get('ConditionParcelType', 0), password)
-    ConditionParcelId_val = convert_int(data.get('ConditionParcelId', 0), password)
+    ConditionParcelId_val = convert_long(data.get('ConditionParcelId', 0), password)
     ExcelDB.ProductSelectionGroupExcel.Start(builder)
     ExcelDB.ProductSelectionGroupExcel.AddProductSelectionGroupIdField(builder, ProductSelectionGroupId_val)
     ExcelDB.ProductSelectionGroupExcel.AddProductSelectionGroupComponentIdField(builder, ProductSelectionGroupComponentId_val)
@@ -16356,12 +16422,12 @@ def pack_ExcelDB_ProductSelectionGroupExcel(builder: flatbuffers.Builder, data: 
 
 def pack_ExcelDB_ProductStreakRecordExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ProductStreakRecord") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     ProductId_off = builder.CreateString(encrypt_string(data.get('ProductId', ''), password))
     StoreType_val = convert_int(data.get('StoreType', 0), password)
-    Price_val = convert_int(data.get('Price', 0), password)
-    PurchaseCountLimit_val = convert_int(data.get('PurchaseCountLimit', 0), password)
-    StreakRecordId_val = convert_int(data.get('StreakRecordId', 0), password)
+    Price_val = convert_long(data.get('Price', 0), password)
+    PurchaseCountLimit_val = convert_long(data.get('PurchaseCountLimit', 0), password)
+    StreakRecordId_val = convert_long(data.get('StreakRecordId', 0), password)
     ExcelDB.ProductStreakRecordExcel.Start(builder)
     ExcelDB.ProductStreakRecordExcel.AddIdField(builder, Id_val)
     ExcelDB.ProductStreakRecordExcel.AddProductIdField(builder, ProductId_off)
@@ -16373,7 +16439,7 @@ def pack_ExcelDB_ProductStreakRecordExcel(builder: flatbuffers.Builder, data: di
 
 def pack_ExcelDB_RaidContentPlayGuideExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("RaidContentPlayGuide") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     RaidBossGroupType_val = convert_int(data.get('RaidBossGroupType', 0), password)
     IsPCBuild_val = data.get('IsPCBuild', 0)
     DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
@@ -16392,12 +16458,12 @@ def pack_ExcelDB_RaidContentPlayGuideExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_RaidRankingRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("RaidRankingReward") if encrypt else None
-    RankingRewardGroupId_val = convert_int(data.get('RankingRewardGroupId', 0), password)
-    Id_val = convert_int(data.get('Id', 0), password)
-    RankStart_val = convert_int(data.get('RankStart', 0), password)
-    RankEnd_val = convert_int(data.get('RankEnd', 0), password)
-    PercentRankStart_val = convert_int(data.get('PercentRankStart', 0), password)
-    PercentRankEnd_val = convert_int(data.get('PercentRankEnd', 0), password)
+    RankingRewardGroupId_val = convert_long(data.get('RankingRewardGroupId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    RankStart_val = convert_long(data.get('RankStart', 0), password)
+    RankEnd_val = convert_long(data.get('RankEnd', 0), password)
+    PercentRankStart_val = convert_long(data.get('PercentRankStart', 0), password)
+    PercentRankEnd_val = convert_long(data.get('PercentRankEnd', 0), password)
     Tier_val = convert_int(data.get('Tier', 0), password)
     RewardParcelType_vec = 0
     if 'RewardParcelType' in data:
@@ -16411,14 +16477,14 @@ def pack_ExcelDB_RaidRankingRewardExcel(builder: flatbuffers.Builder, data: dict
         RewardParcelUniqueId_items = data['RewardParcelUniqueId']
         ExcelDB.RaidRankingRewardExcel.StartRewardParcelUniqueIdFieldVector(builder, len(RewardParcelUniqueId_items))
         for item in reversed(RewardParcelUniqueId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelUniqueId_vec = builder.EndVector()
     RewardParcelAmount_vec = 0
     if 'RewardParcelAmount' in data:
         RewardParcelAmount_items = data['RewardParcelAmount']
         ExcelDB.RaidRankingRewardExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
         for item in reversed(RewardParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelAmount_vec = builder.EndVector()
     ExcelDB.RaidRankingRewardExcel.Start(builder)
     ExcelDB.RaidRankingRewardExcel.AddRankingRewardGroupIdField(builder, RankingRewardGroupId_val)
@@ -16435,8 +16501,8 @@ def pack_ExcelDB_RaidRankingRewardExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_RaidSeasonManageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("RaidSeasonManage") if encrypt else None
-    SeasonId_val = convert_int(data.get('SeasonId', 0), password)
-    SeasonDisplay_val = convert_int(data.get('SeasonDisplay', 0), password)
+    SeasonId_val = convert_long(data.get('SeasonId', 0), password)
+    SeasonDisplay_val = convert_long(data.get('SeasonDisplay', 0), password)
     SeasonStartData_off = builder.CreateString(encrypt_string(data.get('SeasonStartData', ''), password))
     EndNoteLabelStartDate_off = builder.CreateString(encrypt_string(data.get('EndNoteLabelStartDate', ''), password))
     SeasonEndData_off = builder.CreateString(encrypt_string(data.get('SeasonEndData', ''), password))
@@ -16449,21 +16515,21 @@ def pack_ExcelDB_RaidSeasonManageExcel(builder: flatbuffers.Builder, data: dict,
         for offset in reversed(OpenRaidBossGroup_offsets):
             builder.PrependUOffsetTRelative(offset)
         OpenRaidBossGroup_vec = builder.EndVector()
-    RankingRewardGroupId_val = convert_int(data.get('RankingRewardGroupId', 0), password)
+    RankingRewardGroupId_val = convert_long(data.get('RankingRewardGroupId', 0), password)
     MaxSeasonRewardGauage_val = convert_int(data.get('MaxSeasonRewardGauage', 0), password)
     StackedSeasonRewardGauge_vec = 0
     if 'StackedSeasonRewardGauge' in data:
         StackedSeasonRewardGauge_items = data['StackedSeasonRewardGauge']
         ExcelDB.RaidSeasonManageExcel.StartStackedSeasonRewardGaugeFieldVector(builder, len(StackedSeasonRewardGauge_items))
         for item in reversed(StackedSeasonRewardGauge_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         StackedSeasonRewardGauge_vec = builder.EndVector()
     SeasonRewardId_vec = 0
     if 'SeasonRewardId' in data:
         SeasonRewardId_items = data['SeasonRewardId']
         ExcelDB.RaidSeasonManageExcel.StartSeasonRewardIdFieldVector(builder, len(SeasonRewardId_items))
         for item in reversed(SeasonRewardId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         SeasonRewardId_vec = builder.EndVector()
     ExcelDB.RaidSeasonManageExcel.Start(builder)
     ExcelDB.RaidSeasonManageExcel.AddSeasonIdField(builder, SeasonId_val)
@@ -16497,7 +16563,7 @@ def pack_ExcelDB_RaidSkillDescriptionListExcel(builder: flatbuffers.Builder, dat
         SkillUsePhase_items = data['SkillUsePhase']
         ExcelDB.RaidSkillDescriptionListExcel.StartSkillUsePhaseFieldVector(builder, len(SkillUsePhase_items))
         for item in reversed(SkillUsePhase_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         SkillUsePhase_vec = builder.EndVector()
     ShowSkillSlot_vec = 0
     if 'ShowSkillSlot' in data:
@@ -16525,37 +16591,37 @@ def pack_ExcelDB_RaidSkillDescriptionListExcel(builder: flatbuffers.Builder, dat
 
 def pack_ExcelDB_RaidStageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("RaidStage") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     UseBossIndex_val = data.get('UseBossIndex', 0)
     UseBossAIPhaseSync_val = data.get('UseBossAIPhaseSync', 0)
     RaidBossGroup_off = builder.CreateString(encrypt_string(data.get('RaidBossGroup', ''), password))
     PortraitPath_off = builder.CreateString(encrypt_string(data.get('PortraitPath', ''), password))
     BGPath_off = builder.CreateString(encrypt_string(data.get('BGPath', ''), password))
-    RaidCharacterId_val = convert_int(data.get('RaidCharacterId', 0), password)
+    RaidCharacterId_val = convert_long(data.get('RaidCharacterId', 0), password)
     BossCharacterId_vec = 0
     if 'BossCharacterId' in data:
         BossCharacterId_items = data['BossCharacterId']
         ExcelDB.RaidStageExcel.StartBossCharacterIdFieldVector(builder, len(BossCharacterId_items))
         for item in reversed(BossCharacterId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         BossCharacterId_vec = builder.EndVector()
     Difficulty_val = convert_int(data.get('Difficulty', 0), password)
     DifficultyOpenCondition_val = data.get('DifficultyOpenCondition', 0)
-    MaxPlayerCount_val = convert_int(data.get('MaxPlayerCount', 0), password)
+    MaxPlayerCount_val = convert_long(data.get('MaxPlayerCount', 0), password)
     RaidRoomLifeTime_val = convert_int(data.get('RaidRoomLifeTime', 0), password)
     ExtraRoomLifeTime_val = convert_int(data.get('ExtraRoomLifeTime', 0), password)
-    BattleDuration_val = convert_int(data.get('BattleDuration', 0), password)
-    GroundId_val = convert_int(data.get('GroundId', 0), password)
+    BattleDuration_val = convert_long(data.get('BattleDuration', 0), password)
+    GroundId_val = convert_long(data.get('GroundId', 0), password)
     RaidBossGroupType_val = convert_int(data.get('RaidBossGroupType', 0), password)
     EnterTimeLine_off = builder.CreateString(encrypt_string(data.get('EnterTimeLine', ''), password))
     TacticEnvironment_val = convert_int(data.get('TacticEnvironment', 0), password)
-    DefaultClearScore_val = convert_int(data.get('DefaultClearScore', 0), password)
-    MaximumScore_val = convert_int(data.get('MaximumScore', 0), password)
-    PerSecondMinusScore_val = convert_int(data.get('PerSecondMinusScore', 0), password)
-    HPPercentScore_val = convert_int(data.get('HPPercentScore', 0), password)
-    MinimumAcquisitionScore_val = convert_int(data.get('MinimumAcquisitionScore', 0), password)
-    MaximumAcquisitionScore_val = convert_int(data.get('MaximumAcquisitionScore', 0), password)
-    RaidRewardGroupId_val = convert_int(data.get('RaidRewardGroupId', 0), password)
+    DefaultClearScore_val = convert_long(data.get('DefaultClearScore', 0), password)
+    MaximumScore_val = convert_long(data.get('MaximumScore', 0), password)
+    PerSecondMinusScore_val = convert_long(data.get('PerSecondMinusScore', 0), password)
+    HPPercentScore_val = convert_long(data.get('HPPercentScore', 0), password)
+    MinimumAcquisitionScore_val = convert_long(data.get('MinimumAcquisitionScore', 0), password)
+    MaximumAcquisitionScore_val = convert_long(data.get('MaximumAcquisitionScore', 0), password)
+    RaidRewardGroupId_val = convert_long(data.get('RaidRewardGroupId', 0), password)
     BattleReadyTimelinePath_vec = 0
     if 'BattleReadyTimelinePath' in data:
         BattleReadyTimelinePath_items = data['BattleReadyTimelinePath']
@@ -16580,7 +16646,7 @@ def pack_ExcelDB_RaidStageExcel(builder: flatbuffers.Builder, data: dict, encryp
         BattleReadyTimelinePhaseEnd_vec = builder.EndVector()
     VictoryTimelinePath_off = builder.CreateString(encrypt_string(data.get('VictoryTimelinePath', ''), password))
     PhaseChangeTimelinePath_off = builder.CreateString(encrypt_string(data.get('PhaseChangeTimelinePath', ''), password))
-    TimeLinePhase_val = convert_int(data.get('TimeLinePhase', 0), password)
+    TimeLinePhase_val = convert_long(data.get('TimeLinePhase', 0), password)
     EnterScenarioKey_val = convert_uint(data.get('EnterScenarioKey', 0), password)
     ClearScenarioKey_val = convert_uint(data.get('ClearScenarioKey', 0), password)
     ShowSkillCard_val = data.get('ShowSkillCard', 0)
@@ -16627,12 +16693,12 @@ def pack_ExcelDB_RaidStageExcel(builder: flatbuffers.Builder, data: dict, encryp
 
 def pack_ExcelDB_RaidStageRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("RaidStageReward") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     IsClearStageRewardHideInfo_val = data.get('IsClearStageRewardHideInfo', 0)
-    ClearStageRewardProb_val = convert_int(data.get('ClearStageRewardProb', 0), password)
+    ClearStageRewardProb_val = convert_long(data.get('ClearStageRewardProb', 0), password)
     ClearStageRewardParcelType_val = convert_int(data.get('ClearStageRewardParcelType', 0), password)
-    ClearStageRewardParcelUniqueID_val = convert_int(data.get('ClearStageRewardParcelUniqueID', 0), password)
-    ClearStageRewardAmount_val = convert_int(data.get('ClearStageRewardAmount', 0), password)
+    ClearStageRewardParcelUniqueID_val = convert_long(data.get('ClearStageRewardParcelUniqueID', 0), password)
+    ClearStageRewardAmount_val = convert_long(data.get('ClearStageRewardAmount', 0), password)
     ExcelDB.RaidStageRewardExcel.Start(builder)
     ExcelDB.RaidStageRewardExcel.AddGroupIdField(builder, GroupId_val)
     ExcelDB.RaidStageRewardExcel.AddIsClearStageRewardHideInfoField(builder, IsClearStageRewardHideInfo_val)
@@ -16644,7 +16710,7 @@ def pack_ExcelDB_RaidStageRewardExcel(builder: flatbuffers.Builder, data: dict, 
 
 def pack_ExcelDB_RaidStageSeasonRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("RaidStageSeasonReward") if encrypt else None
-    SeasonRewardId_val = convert_int(data.get('SeasonRewardId', 0), password)
+    SeasonRewardId_val = convert_long(data.get('SeasonRewardId', 0), password)
     SeasonRewardParcelType_vec = 0
     if 'SeasonRewardParcelType' in data:
         SeasonRewardParcelType_items = data['SeasonRewardParcelType']
@@ -16657,14 +16723,14 @@ def pack_ExcelDB_RaidStageSeasonRewardExcel(builder: flatbuffers.Builder, data: 
         SeasonRewardParcelUniqueId_items = data['SeasonRewardParcelUniqueId']
         ExcelDB.RaidStageSeasonRewardExcel.StartSeasonRewardParcelUniqueIdFieldVector(builder, len(SeasonRewardParcelUniqueId_items))
         for item in reversed(SeasonRewardParcelUniqueId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         SeasonRewardParcelUniqueId_vec = builder.EndVector()
     SeasonRewardAmount_vec = 0
     if 'SeasonRewardAmount' in data:
         SeasonRewardAmount_items = data['SeasonRewardAmount']
         ExcelDB.RaidStageSeasonRewardExcel.StartSeasonRewardAmountFieldVector(builder, len(SeasonRewardAmount_items))
         for item in reversed(SeasonRewardAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         SeasonRewardAmount_vec = builder.EndVector()
     ExcelDB.RaidStageSeasonRewardExcel.Start(builder)
     ExcelDB.RaidStageSeasonRewardExcel.AddSeasonRewardIdField(builder, SeasonRewardId_val)
@@ -16675,10 +16741,10 @@ def pack_ExcelDB_RaidStageSeasonRewardExcel(builder: flatbuffers.Builder, data: 
 
 def pack_ExcelDB_RecipeExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Recipe") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     RecipeType_val = convert_int(data.get('RecipeType', 0), password)
-    RecipeIngredientId_val = convert_int(data.get('RecipeIngredientId', 0), password)
-    RecipeSelectionGroupId_val = convert_int(data.get('RecipeSelectionGroupId', 0), password)
+    RecipeIngredientId_val = convert_long(data.get('RecipeIngredientId', 0), password)
+    RecipeSelectionGroupId_val = convert_long(data.get('RecipeSelectionGroupId', 0), password)
     ParcelType_vec = 0
     if 'ParcelType' in data:
         ParcelType_items = data['ParcelType']
@@ -16691,21 +16757,21 @@ def pack_ExcelDB_RecipeExcel(builder: flatbuffers.Builder, data: dict, encrypt=T
         ParcelId_items = data['ParcelId']
         ExcelDB.RecipeExcel.StartParcelIdFieldVector(builder, len(ParcelId_items))
         for item in reversed(ParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ParcelId_vec = builder.EndVector()
     ResultAmountMin_vec = 0
     if 'ResultAmountMin' in data:
         ResultAmountMin_items = data['ResultAmountMin']
         ExcelDB.RecipeExcel.StartResultAmountMinFieldVector(builder, len(ResultAmountMin_items))
         for item in reversed(ResultAmountMin_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ResultAmountMin_vec = builder.EndVector()
     ResultAmountMax_vec = 0
     if 'ResultAmountMax' in data:
         ResultAmountMax_items = data['ResultAmountMax']
         ExcelDB.RecipeExcel.StartResultAmountMaxFieldVector(builder, len(ResultAmountMax_items))
         for item in reversed(ResultAmountMax_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ResultAmountMax_vec = builder.EndVector()
     ExcelDB.RecipeExcel.Start(builder)
     ExcelDB.RecipeExcel.AddIdField(builder, Id_val)
@@ -16720,7 +16786,7 @@ def pack_ExcelDB_RecipeExcel(builder: flatbuffers.Builder, data: dict, encrypt=T
 
 def pack_ExcelDB_RecipeIngredientExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("RecipeIngredient") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     RecipeType_val = convert_int(data.get('RecipeType', 0), password)
     CostParcelType_vec = 0
     if 'CostParcelType' in data:
@@ -16734,14 +16800,14 @@ def pack_ExcelDB_RecipeIngredientExcel(builder: flatbuffers.Builder, data: dict,
         CostId_items = data['CostId']
         ExcelDB.RecipeIngredientExcel.StartCostIdFieldVector(builder, len(CostId_items))
         for item in reversed(CostId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         CostId_vec = builder.EndVector()
     CostAmount_vec = 0
     if 'CostAmount' in data:
         CostAmount_items = data['CostAmount']
         ExcelDB.RecipeIngredientExcel.StartCostAmountFieldVector(builder, len(CostAmount_items))
         for item in reversed(CostAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         CostAmount_vec = builder.EndVector()
     IngredientParcelType_vec = 0
     if 'IngredientParcelType' in data:
@@ -16755,16 +16821,16 @@ def pack_ExcelDB_RecipeIngredientExcel(builder: flatbuffers.Builder, data: dict,
         IngredientId_items = data['IngredientId']
         ExcelDB.RecipeIngredientExcel.StartIngredientIdFieldVector(builder, len(IngredientId_items))
         for item in reversed(IngredientId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         IngredientId_vec = builder.EndVector()
     IngredientAmount_vec = 0
     if 'IngredientAmount' in data:
         IngredientAmount_items = data['IngredientAmount']
         ExcelDB.RecipeIngredientExcel.StartIngredientAmountFieldVector(builder, len(IngredientAmount_items))
         for item in reversed(IngredientAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         IngredientAmount_vec = builder.EndVector()
-    CostTimeInSecond_val = convert_int(data.get('CostTimeInSecond', 0), password)
+    CostTimeInSecond_val = convert_long(data.get('CostTimeInSecond', 0), password)
     ExcelDB.RecipeIngredientExcel.Start(builder)
     ExcelDB.RecipeIngredientExcel.AddIdField(builder, Id_val)
     ExcelDB.RecipeIngredientExcel.AddRecipeTypeField(builder, RecipeType_val)
@@ -16779,15 +16845,15 @@ def pack_ExcelDB_RecipeIngredientExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_RecipeSelectionAutoUseExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("RecipeSelectionAutoUse") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     ParcelType_val = convert_int(data.get('ParcelType', 0), password)
-    TargetItemId_val = convert_int(data.get('TargetItemId', 0), password)
+    TargetItemId_val = convert_long(data.get('TargetItemId', 0), password)
     Priority_vec = 0
     if 'Priority' in data:
         Priority_items = data['Priority']
         ExcelDB.RecipeSelectionAutoUseExcel.StartPriorityFieldVector(builder, len(Priority_items))
         for item in reversed(Priority_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         Priority_vec = builder.EndVector()
     ExcelDB.RecipeSelectionAutoUseExcel.Start(builder)
     ExcelDB.RecipeSelectionAutoUseExcel.AddIdField(builder, Id_val)
@@ -16798,12 +16864,12 @@ def pack_ExcelDB_RecipeSelectionAutoUseExcel(builder: flatbuffers.Builder, data:
 
 def pack_ExcelDB_RecipeSelectionGroupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("RecipeSelectionGroup") if encrypt else None
-    RecipeSelectionGroupId_val = convert_int(data.get('RecipeSelectionGroupId', 0), password)
-    RecipeSelectionGroupComponentId_val = convert_int(data.get('RecipeSelectionGroupComponentId', 0), password)
+    RecipeSelectionGroupId_val = convert_long(data.get('RecipeSelectionGroupId', 0), password)
+    RecipeSelectionGroupComponentId_val = convert_long(data.get('RecipeSelectionGroupComponentId', 0), password)
     ParcelType_val = convert_int(data.get('ParcelType', 0), password)
-    ParcelId_val = convert_int(data.get('ParcelId', 0), password)
-    ResultAmountMin_val = convert_int(data.get('ResultAmountMin', 0), password)
-    ResultAmountMax_val = convert_int(data.get('ResultAmountMax', 0), password)
+    ParcelId_val = convert_long(data.get('ParcelId', 0), password)
+    ResultAmountMin_val = convert_long(data.get('ResultAmountMin', 0), password)
+    ResultAmountMax_val = convert_long(data.get('ResultAmountMax', 0), password)
     ExcelDB.RecipeSelectionGroupExcel.Start(builder)
     ExcelDB.RecipeSelectionGroupExcel.AddRecipeSelectionGroupIdField(builder, RecipeSelectionGroupId_val)
     ExcelDB.RecipeSelectionGroupExcel.AddRecipeSelectionGroupComponentIdField(builder, RecipeSelectionGroupComponentId_val)
@@ -16815,9 +16881,9 @@ def pack_ExcelDB_RecipeSelectionGroupExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_SNSInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("SNSInfo") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    OpenScenarioModeId_val = convert_int(data.get('OpenScenarioModeId', 0), password)
-    CloseScenarioModeId_val = convert_int(data.get('CloseScenarioModeId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    OpenScenarioModeId_val = convert_long(data.get('OpenScenarioModeId', 0), password)
+    CloseScenarioModeId_val = convert_long(data.get('CloseScenarioModeId', 0), password)
     OpenTitleLocalizeKey_val = convert_uint(data.get('OpenTitleLocalizeKey', 0), password)
     CloseTitleLocalizeKey_val = convert_uint(data.get('CloseTitleLocalizeKey', 0), password)
     OpenDescLocalizeKey_val = convert_uint(data.get('OpenDescLocalizeKey', 0), password)
@@ -16834,11 +16900,11 @@ def pack_ExcelDB_SNSInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=
 
 def pack_ExcelDB_SNSPostExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("SNSPost") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    SNSInfoId_val = convert_int(data.get('SNSInfoId', 0), password)
-    MasterPostId_val = convert_int(data.get('MasterPostId', 0), password)
-    RepostSNSProfileId_val = convert_int(data.get('RepostSNSProfileId', 0), password)
-    SNSProfileId_val = convert_int(data.get('SNSProfileId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    SNSInfoId_val = convert_long(data.get('SNSInfoId', 0), password)
+    MasterPostId_val = convert_long(data.get('MasterPostId', 0), password)
+    RepostSNSProfileId_val = convert_long(data.get('RepostSNSProfileId', 0), password)
+    SNSProfileId_val = convert_long(data.get('SNSProfileId', 0), password)
     PostTextLocalizeKey_val = convert_uint(data.get('PostTextLocalizeKey', 0), password)
     PostImagePath_vec = 0
     if 'PostImagePath' in data:
@@ -16848,10 +16914,10 @@ def pack_ExcelDB_SNSPostExcel(builder: flatbuffers.Builder, data: dict, encrypt=
         for offset in reversed(PostImagePath_offsets):
             builder.PrependUOffsetTRelative(offset)
         PostImagePath_vec = builder.EndVector()
-    RepostMinNum_val = convert_int(data.get('RepostMinNum', 0), password)
-    RepostMaxNum_val = convert_int(data.get('RepostMaxNum', 0), password)
-    FavorMinNum_val = convert_int(data.get('FavorMinNum', 0), password)
-    FavorMaxNum_val = convert_int(data.get('FavorMaxNum', 0), password)
+    RepostMinNum_val = convert_long(data.get('RepostMinNum', 0), password)
+    RepostMaxNum_val = convert_long(data.get('RepostMaxNum', 0), password)
+    FavorMinNum_val = convert_long(data.get('FavorMinNum', 0), password)
+    FavorMaxNum_val = convert_long(data.get('FavorMaxNum', 0), password)
     ExcelDB.SNSPostExcel.Start(builder)
     ExcelDB.SNSPostExcel.AddIdField(builder, Id_val)
     ExcelDB.SNSPostExcel.AddSNSInfoIdField(builder, SNSInfoId_val)
@@ -16868,7 +16934,7 @@ def pack_ExcelDB_SNSPostExcel(builder: flatbuffers.Builder, data: dict, encrypt=
 
 def pack_ExcelDB_SNSProfileExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("SNSProfile") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     DevName_off = builder.CreateString(encrypt_string(data.get('DevName', ''), password))
     ProfileImagePath_off = builder.CreateString(encrypt_string(data.get('ProfileImagePath', ''), password))
     NameLocalizeKey_val = convert_uint(data.get('NameLocalizeKey', 0), password)
@@ -16889,9 +16955,9 @@ def pack_ExcelDB_ScenarioBGEffectExcel(builder: flatbuffers.Builder, data: dict,
     Effect_off = builder.CreateString(encrypt_string(data.get('Effect', ''), password))
     Effect2_off = builder.CreateString(encrypt_string(data.get('Effect2', ''), password))
     Scroll_val = convert_int(data.get('Scroll', 0), password)
-    ScrollTime_val = convert_int(data.get('ScrollTime', 0), password)
-    ScrollFrom_val = convert_int(data.get('ScrollFrom', 0), password)
-    ScrollTo_val = convert_int(data.get('ScrollTo', 0), password)
+    ScrollTime_val = convert_long(data.get('ScrollTime', 0), password)
+    ScrollFrom_val = convert_long(data.get('ScrollFrom', 0), password)
+    ScrollTo_val = convert_long(data.get('ScrollTo', 0), password)
     ExcelDB.ScenarioBGEffectExcel.Start(builder)
     ExcelDB.ScenarioBGEffectExcel.AddNameField(builder, Name_val)
     ExcelDB.ScenarioBGEffectExcel.AddEffectField(builder, Effect_off)
@@ -16978,18 +17044,18 @@ def pack_ExcelDB_ScenarioCharacterSituationSetExcel(builder: flatbuffers.Builder
 
 def pack_ExcelDB_ScenarioContentCollectionExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ScenarioContentCollection") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     UnlockConditionType_val = convert_int(data.get('UnlockConditionType', 0), password)
     UnlockConditionParameter_vec = 0
     if 'UnlockConditionParameter' in data:
         UnlockConditionParameter_items = data['UnlockConditionParameter']
         ExcelDB.ScenarioContentCollectionExcel.StartUnlockConditionParameterFieldVector(builder, len(UnlockConditionParameter_items))
         for item in reversed(UnlockConditionParameter_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         UnlockConditionParameter_vec = builder.EndVector()
     MultipleConditionCheckType_val = convert_int(data.get('MultipleConditionCheckType', 0), password)
-    UnlockConditionCount_val = convert_int(data.get('UnlockConditionCount', 0), password)
+    UnlockConditionCount_val = convert_long(data.get('UnlockConditionCount', 0), password)
     IsObject_val = data.get('IsObject', 0)
     IsHorizon_val = data.get('IsHorizon', 0)
     EmblemResource_off = builder.CreateString(encrypt_string(data.get('EmblemResource', ''), password))
@@ -17030,11 +17096,11 @@ def pack_ExcelDB_ScenarioEffectExcel(builder: flatbuffers.Builder, data: dict, e
 
 def pack_ExcelDB_ScenarioModeDigestExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ScenarioModeDigest") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    Series_val = convert_int(data.get('Series', 0), password)
-    Order_val = convert_int(data.get('Order', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    Series_val = convert_long(data.get('Series', 0), password)
+    Order_val = convert_long(data.get('Order', 0), password)
     ImagePath_off = builder.CreateString(encrypt_string(data.get('ImagePath', ''), password))
-    VideoId_val = convert_int(data.get('VideoId', 0), password)
+    VideoId_val = convert_long(data.get('VideoId', 0), password)
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
     ExcelDB.ScenarioModeDigestExcel.Start(builder)
     ExcelDB.ScenarioModeDigestExcel.AddIdField(builder, Id_val)
@@ -17047,57 +17113,57 @@ def pack_ExcelDB_ScenarioModeDigestExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_ScenarioModeExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ScenarioMode") if encrypt else None
-    ModeId_val = convert_int(data.get('ModeId', 0), password)
+    ModeId_val = convert_long(data.get('ModeId', 0), password)
     ModeType_val = convert_int(data.get('ModeType', 0), password)
     SubType_val = convert_int(data.get('SubType', 0), password)
     DisplayVolumeId_off = builder.CreateString(encrypt_string(data.get('DisplayVolumeId', ''), password))
-    VolumeId_val = convert_int(data.get('VolumeId', 0), password)
-    ChapterId_val = convert_int(data.get('ChapterId', 0), password)
-    EpisodeId_val = convert_int(data.get('EpisodeId', 0), password)
+    VolumeId_val = convert_long(data.get('VolumeId', 0), password)
+    ChapterId_val = convert_long(data.get('ChapterId', 0), password)
+    EpisodeId_val = convert_long(data.get('EpisodeId', 0), password)
     ExposedTime_off = builder.CreateString(encrypt_string(data.get('ExposedTime', ''), password))
     Hide_val = data.get('Hide', 0)
     Open_val = data.get('Open', 0)
     IsContinue_val = data.get('IsContinue', 0)
-    EpisodeContinueModeId_val = convert_int(data.get('EpisodeContinueModeId', 0), password)
+    EpisodeContinueModeId_val = convert_long(data.get('EpisodeContinueModeId', 0), password)
     FrontScenarioGroupId_vec = 0
     if 'FrontScenarioGroupId' in data:
         FrontScenarioGroupId_items = data['FrontScenarioGroupId']
         ExcelDB.ScenarioModeExcel.StartFrontScenarioGroupIdFieldVector(builder, len(FrontScenarioGroupId_items))
         for item in reversed(FrontScenarioGroupId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         FrontScenarioGroupId_vec = builder.EndVector()
-    StrategyId_val = convert_int(data.get('StrategyId', 0), password)
-    GroundId_val = convert_int(data.get('GroundId', 0), password)
+    StrategyId_val = convert_long(data.get('StrategyId', 0), password)
+    GroundId_val = convert_long(data.get('GroundId', 0), password)
     EchelonRecommendPresetId_val = convert_int(data.get('EchelonRecommendPresetId', 0), password)
     IsDefeatBattle_val = data.get('IsDefeatBattle', 0)
-    BattleDuration_val = convert_int(data.get('BattleDuration', 0), password)
-    FieldDateId_val = convert_int(data.get('FieldDateId', 0), password)
+    BattleDuration_val = convert_long(data.get('BattleDuration', 0), password)
+    FieldDateId_val = convert_long(data.get('FieldDateId', 0), password)
     BackScenarioGroupId_vec = 0
     if 'BackScenarioGroupId' in data:
         BackScenarioGroupId_items = data['BackScenarioGroupId']
         ExcelDB.ScenarioModeExcel.StartBackScenarioGroupIdFieldVector(builder, len(BackScenarioGroupId_items))
         for item in reversed(BackScenarioGroupId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         BackScenarioGroupId_vec = builder.EndVector()
     ClearedModeId_vec = 0
     if 'ClearedModeId' in data:
         ClearedModeId_items = data['ClearedModeId']
         ExcelDB.ScenarioModeExcel.StartClearedModeIdFieldVector(builder, len(ClearedModeId_items))
         for item in reversed(ClearedModeId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ClearedModeId_vec = builder.EndVector()
-    ScenarioModeRewardId_val = convert_int(data.get('ScenarioModeRewardId', 0), password)
+    ScenarioModeRewardId_val = convert_long(data.get('ScenarioModeRewardId', 0), password)
     IsScenarioSpecialReward_val = data.get('IsScenarioSpecialReward', 0)
     SpecialRewardPrefabName_off = builder.CreateString(encrypt_string(data.get('SpecialRewardPrefabName', ''), password))
     SpecialRewardLogOut_val = data.get('SpecialRewardLogOut', 0)
-    AccountLevelLimit_val = convert_int(data.get('AccountLevelLimit', 0), password)
-    ClearedStageId_val = convert_int(data.get('ClearedStageId', 0), password)
+    AccountLevelLimit_val = convert_long(data.get('AccountLevelLimit', 0), password)
+    ClearedStageId_val = convert_long(data.get('ClearedStageId', 0), password)
     NeedClub_val = convert_int(data.get('NeedClub', 0), password)
     NeedClubStudentCount_val = convert_int(data.get('NeedClubStudentCount', 0), password)
-    EventContentId_val = convert_int(data.get('EventContentId', 0), password)
+    EventContentId_val = convert_long(data.get('EventContentId', 0), password)
     EventContentType_val = convert_int(data.get('EventContentType', 0), password)
-    EventContentCondition_val = convert_int(data.get('EventContentCondition', 0), password)
-    EventContentConditionGroup_val = convert_int(data.get('EventContentConditionGroup', 0), password)
+    EventContentCondition_val = convert_long(data.get('EventContentCondition', 0), password)
+    EventContentConditionGroup_val = convert_long(data.get('EventContentConditionGroup', 0), password)
     MapDifficulty_val = convert_int(data.get('MapDifficulty', 0), password)
     StepIndex_val = convert_int(data.get('StepIndex', 0), password)
     RecommendLevel_val = convert_int(data.get('RecommendLevel', 0), password)
@@ -17105,10 +17171,10 @@ def pack_ExcelDB_ScenarioModeExcel(builder: flatbuffers.Builder, data: dict, enc
     EventBannerTitle_val = convert_uint(data.get('EventBannerTitle', 0), password)
     Lof_val = data.get('Lof', 0)
     StageTopography_val = convert_int(data.get('StageTopography', 0), password)
-    FixedEchelonId_val = convert_int(data.get('FixedEchelonId', 0), password)
+    FixedEchelonId_val = convert_long(data.get('FixedEchelonId', 0), password)
     CompleteReportEventName_off = builder.CreateString(encrypt_string(data.get('CompleteReportEventName', ''), password))
     EchelonExtensionType_val = convert_int(data.get('EchelonExtensionType', 0), password)
-    CollectionGroupId_val = convert_int(data.get('CollectionGroupId', 0), password)
+    CollectionGroupId_val = convert_long(data.get('CollectionGroupId', 0), password)
     ExcelDB.ScenarioModeExcel.Start(builder)
     ExcelDB.ScenarioModeExcel.AddModeIdField(builder, ModeId_val)
     ExcelDB.ScenarioModeExcel.AddModeTypeField(builder, ModeType_val)
@@ -17158,11 +17224,11 @@ def pack_ExcelDB_ScenarioModeExcel(builder: flatbuffers.Builder, data: dict, enc
 
 def pack_ExcelDB_ScenarioModeRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ScenarioModeReward") if encrypt else None
-    ScenarioModeRewardId_val = convert_int(data.get('ScenarioModeRewardId', 0), password)
+    ScenarioModeRewardId_val = convert_long(data.get('ScenarioModeRewardId', 0), password)
     RewardTag_val = encrypt_float(data.get('RewardTag', 0), password)
     RewardProb_val = convert_int(data.get('RewardProb', 0), password)
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardParcelId_val = convert_int(data.get('RewardParcelId', 0), password)
+    RewardParcelId_val = convert_long(data.get('RewardParcelId', 0), password)
     RewardParcelAmount_val = convert_int(data.get('RewardParcelAmount', 0), password)
     IsDisplayed_val = data.get('IsDisplayed', 0)
     ExcelDB.ScenarioModeRewardExcel.Start(builder)
@@ -17179,12 +17245,12 @@ def pack_ExcelDB_ScenarioModeSpoilerPopupExcel(builder: flatbuffers.Builder, dat
     password = create_key("ScenarioModeSpoilerPopup") if encrypt else None
     ModeType_val = convert_int(data.get('ModeType', 0), password)
     SubType_val = convert_int(data.get('SubType', 0), password)
-    VolumeId_val = convert_int(data.get('VolumeId', 0), password)
-    ChapterId_val = convert_int(data.get('ChapterId', 0), password)
+    VolumeId_val = convert_long(data.get('VolumeId', 0), password)
+    ChapterId_val = convert_long(data.get('ChapterId', 0), password)
     SpoilerPopupTitle_val = convert_uint(data.get('SpoilerPopupTitle', 0), password)
     SpoilerPopupDescription_val = convert_uint(data.get('SpoilerPopupDescription', 0), password)
     PopupType_val = convert_int(data.get('PopupType', 0), password)
-    ConditionScenarioModeId_val = convert_int(data.get('ConditionScenarioModeId', 0), password)
+    ConditionScenarioModeId_val = convert_long(data.get('ConditionScenarioModeId', 0), password)
     ExcelDB.ScenarioModeSpoilerPopupExcel.Start(builder)
     ExcelDB.ScenarioModeSpoilerPopupExcel.AddModeTypeField(builder, ModeType_val)
     ExcelDB.ScenarioModeSpoilerPopupExcel.AddSubTypeField(builder, SubType_val)
@@ -17198,12 +17264,12 @@ def pack_ExcelDB_ScenarioModeSpoilerPopupExcel(builder: flatbuffers.Builder, dat
 
 def pack_ExcelDB_ScenarioResourceInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ScenarioResourceInfo") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    ScenarioModeId_val = convert_int(data.get('ScenarioModeId', 0), password)
-    PriorityOrder_val = convert_int(data.get('PriorityOrder', 0), password)
-    PVDisplayOrder_val = convert_int(data.get('PVDisplayOrder', 0), password)
-    VideoId_val = convert_int(data.get('VideoId', 0), password)
-    BgmId_val = convert_int(data.get('BgmId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    ScenarioModeId_val = convert_long(data.get('ScenarioModeId', 0), password)
+    PriorityOrder_val = convert_long(data.get('PriorityOrder', 0), password)
+    PVDisplayOrder_val = convert_long(data.get('PVDisplayOrder', 0), password)
+    VideoId_val = convert_long(data.get('VideoId', 0), password)
+    BgmId_val = convert_long(data.get('BgmId', 0), password)
     AudioName_off = builder.CreateString(encrypt_string(data.get('AudioName', ''), password))
     SpinePath_off = builder.CreateString(encrypt_string(data.get('SpinePath', ''), password))
     Ratio_val = convert_int(data.get('Ratio', 0), password)
@@ -17216,7 +17282,7 @@ def pack_ExcelDB_ScenarioResourceInfoExcel(builder: flatbuffers.Builder, data: d
         AcademyLobbyCharacterId_items = data['AcademyLobbyCharacterId']
         ExcelDB.ScenarioResourceInfoExcel.StartAcademyLobbyCharacterIdFieldVector(builder, len(AcademyLobbyCharacterId_items))
         for item in reversed(AcademyLobbyCharacterId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         AcademyLobbyCharacterId_vec = builder.EndVector()
     SweepAnimation_vec = 0
     if 'SweepAnimation' in data:
@@ -17246,9 +17312,9 @@ def pack_ExcelDB_ScenarioResourceInfoExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_ScenarioScriptExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ScenarioScript") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
-    SelectionGroup_val = convert_int(data.get('SelectionGroup', 0), password)
-    BGMId_val = convert_int(data.get('BGMId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
+    SelectionGroup_val = convert_long(data.get('SelectionGroup', 0), password)
+    BGMId_val = convert_long(data.get('BGMId', 0), password)
     Sound_off = builder.CreateString(encrypt_string(data.get('Sound', ''), password))
     Transition_val = convert_uint(data.get('Transition', 0), password)
     BGName_val = convert_uint(data.get('BGName', 0), password)
@@ -17275,10 +17341,10 @@ def pack_ExcelDB_ScenarioTransitionExcel(builder: flatbuffers.Builder, data: dic
     password = create_key("ScenarioTransition") if encrypt else None
     Name_val = convert_uint(data.get('Name', 0), password)
     TransitionOut_off = builder.CreateString(encrypt_string(data.get('TransitionOut', ''), password))
-    TransitionOutDuration_val = convert_int(data.get('TransitionOutDuration', 0), password)
+    TransitionOutDuration_val = convert_long(data.get('TransitionOutDuration', 0), password)
     TransitionOutResource_off = builder.CreateString(encrypt_string(data.get('TransitionOutResource', ''), password))
     TransitionIn_off = builder.CreateString(encrypt_string(data.get('TransitionIn', ''), password))
-    TransitionInDuration_val = convert_int(data.get('TransitionInDuration', 0), password)
+    TransitionInDuration_val = convert_long(data.get('TransitionInDuration', 0), password)
     TransitionInResource_off = builder.CreateString(encrypt_string(data.get('TransitionInResource', ''), password))
     ExcelDB.ScenarioTransitionExcel.Start(builder)
     ExcelDB.ScenarioTransitionExcel.AddNameField(builder, Name_val)
@@ -17292,13 +17358,13 @@ def pack_ExcelDB_ScenarioTransitionExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_SchoolDungeonRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("SchoolDungeonReward") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     DungeonType_val = convert_int(data.get('DungeonType', 0), password)
     RewardTag_val = encrypt_float(data.get('RewardTag', 0), password)
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardParcelId_val = convert_int(data.get('RewardParcelId', 0), password)
-    RewardParcelAmount_val = convert_int(data.get('RewardParcelAmount', 0), password)
-    RewardParcelProbability_val = convert_int(data.get('RewardParcelProbability', 0), password)
+    RewardParcelId_val = convert_long(data.get('RewardParcelId', 0), password)
+    RewardParcelAmount_val = convert_long(data.get('RewardParcelAmount', 0), password)
+    RewardParcelProbability_val = convert_long(data.get('RewardParcelProbability', 0), password)
     IsDisplayed_val = data.get('IsDisplayed', 0)
     ExcelDB.SchoolDungeonRewardExcel.Start(builder)
     ExcelDB.SchoolDungeonRewardExcel.AddGroupIdField(builder, GroupId_val)
@@ -17313,11 +17379,11 @@ def pack_ExcelDB_SchoolDungeonRewardExcel(builder: flatbuffers.Builder, data: di
 
 def pack_ExcelDB_SchoolDungeonStageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("SchoolDungeonStage") if encrypt else None
-    StageId_val = convert_int(data.get('StageId', 0), password)
+    StageId_val = convert_long(data.get('StageId', 0), password)
     DungeonType_val = convert_int(data.get('DungeonType', 0), password)
     Difficulty_val = convert_int(data.get('Difficulty', 0), password)
-    BattleDuration_val = convert_int(data.get('BattleDuration', 0), password)
-    PrevStageId_val = convert_int(data.get('PrevStageId', 0), password)
+    BattleDuration_val = convert_long(data.get('BattleDuration', 0), password)
+    PrevStageId_val = convert_long(data.get('PrevStageId', 0), password)
     StageEnterCostType_vec = 0
     if 'StageEnterCostType' in data:
         StageEnterCostType_items = data['StageEnterCostType']
@@ -17330,21 +17396,21 @@ def pack_ExcelDB_SchoolDungeonStageExcel(builder: flatbuffers.Builder, data: dic
         StageEnterCostId_items = data['StageEnterCostId']
         ExcelDB.SchoolDungeonStageExcel.StartStageEnterCostIdFieldVector(builder, len(StageEnterCostId_items))
         for item in reversed(StageEnterCostId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         StageEnterCostId_vec = builder.EndVector()
     StageEnterCostAmount_vec = 0
     if 'StageEnterCostAmount' in data:
         StageEnterCostAmount_items = data['StageEnterCostAmount']
         ExcelDB.SchoolDungeonStageExcel.StartStageEnterCostAmountFieldVector(builder, len(StageEnterCostAmount_items))
         for item in reversed(StageEnterCostAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         StageEnterCostAmount_vec = builder.EndVector()
     StageEnterCostMinimumAmount_vec = 0
     if 'StageEnterCostMinimumAmount' in data:
         StageEnterCostMinimumAmount_items = data['StageEnterCostMinimumAmount']
         ExcelDB.SchoolDungeonStageExcel.StartStageEnterCostMinimumAmountFieldVector(builder, len(StageEnterCostMinimumAmount_items))
         for item in reversed(StageEnterCostMinimumAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         StageEnterCostMinimumAmount_vec = builder.EndVector()
     GroundId_val = convert_int(data.get('GroundId', 0), password)
     StarGoal_vec = 0
@@ -17362,9 +17428,9 @@ def pack_ExcelDB_SchoolDungeonStageExcel(builder: flatbuffers.Builder, data: dic
             builder.PrependInt32(convert_int(item, password))
         StarGoalAmount_vec = builder.EndVector()
     StageTopography_val = convert_int(data.get('StageTopography', 0), password)
-    RecommandLevel_val = convert_int(data.get('RecommandLevel', 0), password)
-    StageRewardId_val = convert_int(data.get('StageRewardId', 0), password)
-    PlayTimeLimitInSeconds_val = convert_int(data.get('PlayTimeLimitInSeconds', 0), password)
+    RecommandLevel_val = convert_long(data.get('RecommandLevel', 0), password)
+    StageRewardId_val = convert_long(data.get('StageRewardId', 0), password)
+    PlayTimeLimitInSeconds_val = convert_long(data.get('PlayTimeLimitInSeconds', 0), password)
     EchelonExtensionType_val = convert_int(data.get('EchelonExtensionType', 0), password)
     EchelonRecommendPresetId_val = convert_int(data.get('EchelonRecommendPresetId', 0), password)
     ExcelDB.SchoolDungeonStageExcel.Start(builder)
@@ -17390,15 +17456,15 @@ def pack_ExcelDB_SchoolDungeonStageExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_SeasonRecordInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("SeasonRecordInfo") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     TargetGroup_val = convert_int(data.get('TargetGroup', 0), password)
-    AccountLevelLimit_val = convert_int(data.get('AccountLevelLimit', 0), password)
+    AccountLevelLimit_val = convert_long(data.get('AccountLevelLimit', 0), password)
     Title_off = builder.CreateString(encrypt_string(data.get('Title', ''), password))
     StartDate_off = builder.CreateString(encrypt_string(data.get('StartDate', ''), password))
     EndDate_off = builder.CreateString(encrypt_string(data.get('EndDate', ''), password))
-    BasicRewardId_val = convert_int(data.get('BasicRewardId', 0), password)
-    AccumulatedRewardId_val = convert_int(data.get('AccumulatedRewardId', 0), password)
-    SupplementCost_val = convert_int(data.get('SupplementCost', 0), password)
+    BasicRewardId_val = convert_long(data.get('BasicRewardId', 0), password)
+    AccumulatedRewardId_val = convert_long(data.get('AccumulatedRewardId', 0), password)
+    SupplementCost_val = convert_long(data.get('SupplementCost', 0), password)
     TitleImagePath_off = builder.CreateString(encrypt_string(data.get('TitleImagePath', ''), password))
     ExcelDB.SeasonRecordInfoExcel.Start(builder)
     ExcelDB.SeasonRecordInfoExcel.AddIdField(builder, Id_val)
@@ -17415,7 +17481,7 @@ def pack_ExcelDB_SeasonRecordInfoExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_SeasonRecordRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("SeasonRecordReward") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     Day_val = convert_int(data.get('Day', 0), password)
     RewardParcelType_vec = 0
     if 'RewardParcelType' in data:
@@ -17429,14 +17495,14 @@ def pack_ExcelDB_SeasonRecordRewardExcel(builder: flatbuffers.Builder, data: dic
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.SeasonRecordRewardExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardAmount_vec = 0
     if 'RewardAmount' in data:
         RewardAmount_items = data['RewardAmount']
         ExcelDB.SeasonRecordRewardExcel.StartRewardAmountFieldVector(builder, len(RewardAmount_items))
         for item in reversed(RewardAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardAmount_vec = builder.EndVector()
     ExcelDB.SeasonRecordRewardExcel.Start(builder)
     ExcelDB.SeasonRecordRewardExcel.AddGroupIdField(builder, GroupId_val)
@@ -17450,7 +17516,7 @@ def pack_ExcelDB_ServiceActionExcel(builder: flatbuffers.Builder, data: dict, en
     password = create_key("ServiceAction") if encrypt else None
     ServiceActionType_val = convert_int(data.get('ServiceActionType', 0), password)
     IsLegacy_val = data.get('IsLegacy', 0)
-    GoodsId_val = convert_int(data.get('GoodsId', 0), password)
+    GoodsId_val = convert_long(data.get('GoodsId', 0), password)
     ExcelDB.ServiceActionExcel.Start(builder)
     ExcelDB.ServiceActionExcel.AddServiceActionTypeField(builder, ServiceActionType_val)
     ExcelDB.ServiceActionExcel.AddIsLegacyField(builder, IsLegacy_val)
@@ -17459,18 +17525,18 @@ def pack_ExcelDB_ServiceActionExcel(builder: flatbuffers.Builder, data: dict, en
 
 def pack_ExcelDB_ShiftingCraftRecipeExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ShiftingCraftRecipe") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
     NotificationId_val = convert_int(data.get('NotificationId', 0), password)
     ResultParcel_val = convert_int(data.get('ResultParcel', 0), password)
-    ResultId_val = convert_int(data.get('ResultId', 0), password)
-    ResultAmount_val = convert_int(data.get('ResultAmount', 0), password)
-    RequireItemId_val = convert_int(data.get('RequireItemId', 0), password)
-    RequireItemAmount_val = convert_int(data.get('RequireItemAmount', 0), password)
-    RequireGold_val = convert_int(data.get('RequireGold', 0), password)
+    ResultId_val = convert_long(data.get('ResultId', 0), password)
+    ResultAmount_val = convert_long(data.get('ResultAmount', 0), password)
+    RequireItemId_val = convert_long(data.get('RequireItemId', 0), password)
+    RequireItemAmount_val = convert_long(data.get('RequireItemAmount', 0), password)
+    RequireGold_val = convert_long(data.get('RequireGold', 0), password)
     AdditionalCostParcelType_val = convert_int(data.get('AdditionalCostParcelType', 0), password)
-    AdditionalCostParcelId_val = convert_int(data.get('AdditionalCostParcelId', 0), password)
-    AdditionalCostParcelAmount_val = convert_int(data.get('AdditionalCostParcelAmount', 0), password)
+    AdditionalCostParcelId_val = convert_long(data.get('AdditionalCostParcelId', 0), password)
+    AdditionalCostParcelAmount_val = convert_long(data.get('AdditionalCostParcelAmount', 0), password)
     IngredientTag_vec = 0
     if 'IngredientTag' in data:
         IngredientTag_items = data['IngredientTag']
@@ -17478,7 +17544,7 @@ def pack_ExcelDB_ShiftingCraftRecipeExcel(builder: flatbuffers.Builder, data: di
         for item in reversed(IngredientTag_items):
             builder.PrependInt32(convert_int(item, password))
         IngredientTag_vec = builder.EndVector()
-    IngredientExp_val = convert_int(data.get('IngredientExp', 0), password)
+    IngredientExp_val = convert_long(data.get('IngredientExp', 0), password)
     RecipeDisplayOptions_val = convert_int(data.get('RecipeDisplayOptions', 0), password)
     ExcelDB.ShiftingCraftRecipeExcel.Start(builder)
     ExcelDB.ShiftingCraftRecipeExcel.AddIdField(builder, Id_val)
@@ -17500,8 +17566,8 @@ def pack_ExcelDB_ShiftingCraftRecipeExcel(builder: flatbuffers.Builder, data: di
 
 def pack_ExcelDB_ShopCashExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ShopCash") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    CashProductId_val = convert_int(data.get('CashProductId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    CashProductId_val = convert_long(data.get('CashProductId', 0), password)
     PackageType_val = convert_int(data.get('PackageType', 0), password)
     TargetGroup_val = convert_int(data.get('TargetGroup', 0), password)
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
@@ -17509,20 +17575,20 @@ def pack_ExcelDB_ShopCashExcel(builder: flatbuffers.Builder, data: dict, encrypt
     UseMailParcel_val = data.get('UseMailParcel', 0)
     IconPath_off = builder.CreateString(encrypt_string(data.get('IconPath', ''), password))
     SubIconPath_off = builder.CreateString(encrypt_string(data.get('SubIconPath', ''), password))
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
-    RenewalDisplayOrder_val = convert_int(data.get('RenewalDisplayOrder', 0), password)
-    ShopCashStepupId_val = convert_int(data.get('ShopCashStepupId', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
+    RenewalDisplayOrder_val = convert_long(data.get('RenewalDisplayOrder', 0), password)
+    ShopCashStepupId_val = convert_long(data.get('ShopCashStepupId', 0), password)
     CategoryType_val = convert_int(data.get('CategoryType', 0), password)
     DisplayTag_val = convert_int(data.get('DisplayTag', 0), password)
     ProductSaleType_val = convert_int(data.get('ProductSaleType', 0), password)
     SalePeriodFrom_off = builder.CreateString(encrypt_string(data.get('SalePeriodFrom', ''), password))
     SalePeriodTo_off = builder.CreateString(encrypt_string(data.get('SalePeriodTo', ''), password))
-    ProductSaleDay_val = convert_int(data.get('ProductSaleDay', 0), password)
-    ProductSaleMilliSeconds_val = convert_int(data.get('ProductSaleMilliSeconds', 0), password)
+    ProductSaleDay_val = convert_long(data.get('ProductSaleDay', 0), password)
+    ProductSaleMilliSeconds_val = convert_long(data.get('ProductSaleMilliSeconds', 0), password)
     PeriodTag_val = data.get('PeriodTag', 0)
-    AccountLevelLimit_val = convert_int(data.get('AccountLevelLimit', 0), password)
+    AccountLevelLimit_val = convert_long(data.get('AccountLevelLimit', 0), password)
     AccountLevelHide_val = data.get('AccountLevelHide', 0)
-    ClearMissionLimit_val = convert_int(data.get('ClearMissionLimit', 0), password)
+    ClearMissionLimit_val = convert_long(data.get('ClearMissionLimit', 0), password)
     ClearMissionHide_val = data.get('ClearMissionHide', 0)
     PurchaseReportEventName_off = builder.CreateString(encrypt_string(data.get('PurchaseReportEventName', ''), password))
     RecommendIconPath_off = builder.CreateString(encrypt_string(data.get('RecommendIconPath', ''), password))
@@ -17559,9 +17625,9 @@ def pack_ExcelDB_ShopCashExcel(builder: flatbuffers.Builder, data: dict, encrypt
 
 def pack_ExcelDB_ShopCashPromotionPopupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ShopCashPromotionPopup") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     DevName_off = builder.CreateString(encrypt_string(data.get('DevName', ''), password))
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
     IllustOffsetX_val = encrypt_float(data.get('IllustOffsetX', 0), password)
     IllustOffsetY_val = encrypt_float(data.get('IllustOffsetY', 0), password)
     IllustScale_val = encrypt_float(data.get('IllustScale', 0), password)
@@ -17572,7 +17638,7 @@ def pack_ExcelDB_ShopCashPromotionPopupExcel(builder: flatbuffers.Builder, data:
         ShopCashIds_items = data['ShopCashIds']
         ExcelDB.ShopCashPromotionPopupExcel.StartShopCashIdsFieldVector(builder, len(ShopCashIds_items))
         for item in reversed(ShopCashIds_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ShopCashIds_vec = builder.EndVector()
     ExcelDB.ShopCashPromotionPopupExcel.Start(builder)
     ExcelDB.ShopCashPromotionPopupExcel.AddIdField(builder, Id_val)
@@ -17588,9 +17654,9 @@ def pack_ExcelDB_ShopCashPromotionPopupExcel(builder: flatbuffers.Builder, data:
 
 def pack_ExcelDB_ShopCashRecommendExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ShopCashRecommend") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     RecommendPageType_val = convert_int(data.get('RecommendPageType', 0), password)
-    ShopCashId_val = convert_int(data.get('ShopCashId', 0), password)
+    ShopCashId_val = convert_long(data.get('ShopCashId', 0), password)
     DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
     VisiblePeriodFrom_off = builder.CreateString(encrypt_string(data.get('VisiblePeriodFrom', ''), password))
     VisiblePeriodTo_off = builder.CreateString(encrypt_string(data.get('VisiblePeriodTo', ''), password))
@@ -17599,7 +17665,7 @@ def pack_ExcelDB_ShopCashRecommendExcel(builder: flatbuffers.Builder, data: dict
         VideoId_items = data['VideoId']
         ExcelDB.ShopCashRecommendExcel.StartVideoIdFieldVector(builder, len(VideoId_items))
         for item in reversed(VideoId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         VideoId_vec = builder.EndVector()
     ImagePath_off = builder.CreateString(encrypt_string(data.get('ImagePath', ''), password))
     InfoLocalizeCodeId_val = convert_uint(data.get('InfoLocalizeCodeId', 0), password)
@@ -17617,8 +17683,8 @@ def pack_ExcelDB_ShopCashRecommendExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_ShopCashScenarioResourceInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ShopCashScenarioResourceInfo") if encrypt else None
-    ScenarioResrouceInfoId_val = convert_int(data.get('ScenarioResrouceInfoId', 0), password)
-    ShopCashId_val = convert_int(data.get('ShopCashId', 0), password)
+    ScenarioResrouceInfoId_val = convert_long(data.get('ScenarioResrouceInfoId', 0), password)
+    ShopCashId_val = convert_long(data.get('ShopCashId', 0), password)
     IconPath_off = builder.CreateString(encrypt_string(data.get('IconPath', ''), password))
     RecommendIconPath_off = builder.CreateString(encrypt_string(data.get('RecommendIconPath', ''), password))
     RecommendPrefabPath_off = builder.CreateString(encrypt_string(data.get('RecommendPrefabPath', ''), password))
@@ -17632,7 +17698,7 @@ def pack_ExcelDB_ShopCashScenarioResourceInfoExcel(builder: flatbuffers.Builder,
 
 def pack_ExcelDB_ShopCashStepupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ShopCashStepup") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Step_val = convert_int(data.get('Step', 0), password)
     IsFreeProduct_val = data.get('IsFreeProduct', 0)
     ShopCashIds_vec = 0
@@ -17640,7 +17706,7 @@ def pack_ExcelDB_ShopCashStepupExcel(builder: flatbuffers.Builder, data: dict, e
         ShopCashIds_items = data['ShopCashIds']
         ExcelDB.ShopCashStepupExcel.StartShopCashIdsFieldVector(builder, len(ShopCashIds_items))
         for item in reversed(ShopCashIds_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ShopCashIds_vec = builder.EndVector()
     TargetGroup_val = convert_int(data.get('TargetGroup', 0), password)
     TitlePath_off = builder.CreateString(encrypt_string(data.get('TitlePath', ''), password))
@@ -17659,7 +17725,7 @@ def pack_ExcelDB_ShopCashStepupExcel(builder: flatbuffers.Builder, data: dict, e
     ProductSaleType_val = convert_int(data.get('ProductSaleType', 0), password)
     SalePeriodFrom_off = builder.CreateString(encrypt_string(data.get('SalePeriodFrom', ''), password))
     SalePeriodTo_off = builder.CreateString(encrypt_string(data.get('SalePeriodTo', ''), password))
-    ProductSaleDay_val = convert_int(data.get('ProductSaleDay', 0), password)
+    ProductSaleDay_val = convert_long(data.get('ProductSaleDay', 0), password)
     PeriodTag_val = data.get('PeriodTag', 0)
     ExcelDB.ShopCashStepupExcel.Start(builder)
     ExcelDB.ShopCashStepupExcel.AddIdField(builder, Id_val)
@@ -17682,7 +17748,7 @@ def pack_ExcelDB_ShopCashStepupExcel(builder: flatbuffers.Builder, data: dict, e
 
 def pack_ExcelDB_ShopCashTabGroupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ShopCashTabGroup") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     ProductGroupType_val = convert_int(data.get('ProductGroupType', 0), password)
     DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
     DisplayTag_val = convert_int(data.get('DisplayTag', 0), password)
@@ -17719,7 +17785,7 @@ def pack_ExcelDB_ShopCashTabGroupExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_ShopExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Shop") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
     CategoryType_val = encrypt_float(data.get('CategoryType', 0), password)
     IsLegacy_val = data.get('IsLegacy', 0)
@@ -17729,13 +17795,13 @@ def pack_ExcelDB_ShopExcel(builder: flatbuffers.Builder, data: dict, encrypt=Tru
         GoodsId_items = data['GoodsId']
         ExcelDB.ShopExcel.StartGoodsIdFieldVector(builder, len(GoodsId_items))
         for item in reversed(GoodsId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         GoodsId_vec = builder.EndVector()
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
     SalePeriodFrom_off = builder.CreateString(encrypt_string(data.get('SalePeriodFrom', ''), password))
     SalePeriodTo_off = builder.CreateString(encrypt_string(data.get('SalePeriodTo', ''), password))
-    PurchaseCooltimeMin_val = convert_int(data.get('PurchaseCooltimeMin', 0), password)
-    PurchaseCountLimit_val = convert_int(data.get('PurchaseCountLimit', 0), password)
+    PurchaseCooltimeMin_val = convert_long(data.get('PurchaseCooltimeMin', 0), password)
+    PurchaseCountLimit_val = convert_long(data.get('PurchaseCountLimit', 0), password)
     PurchaseCountResetType_val = convert_int(data.get('PurchaseCountResetType', 0), password)
     BuyReportEventName_off = builder.CreateString(encrypt_string(data.get('BuyReportEventName', ''), password))
     RestrictBuyWhenInventoryFull_val = data.get('RestrictBuyWhenInventoryFull', 0)
@@ -17762,12 +17828,12 @@ def pack_ExcelDB_ShopExcel(builder: flatbuffers.Builder, data: dict, encrypt=Tru
 
 def pack_ExcelDB_ShopFilterClassifiedExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ShopFilterClassified") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     CategoryType_val = encrypt_float(data.get('CategoryType', 0), password)
     ConsumeParcelType_val = convert_int(data.get('ConsumeParcelType', 0), password)
-    ConsumeParcelId_val = convert_int(data.get('ConsumeParcelId', 0), password)
+    ConsumeParcelId_val = convert_long(data.get('ConsumeParcelId', 0), password)
     ShopFilterType_val = encrypt_float(data.get('ShopFilterType', 0), password)
-    GoodsId_val = convert_int(data.get('GoodsId', 0), password)
+    GoodsId_val = convert_long(data.get('GoodsId', 0), password)
     ExcelDB.ShopFilterClassifiedExcel.Start(builder)
     ExcelDB.ShopFilterClassifiedExcel.AddIdField(builder, Id_val)
     ExcelDB.ShopFilterClassifiedExcel.AddCategoryTypeField(builder, CategoryType_val)
@@ -17779,7 +17845,7 @@ def pack_ExcelDB_ShopFilterClassifiedExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_ShopFreeRecruitExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ShopFreeRecruit") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     FreeRecruitPeriodFrom_off = builder.CreateString(encrypt_string(data.get('FreeRecruitPeriodFrom', ''), password))
     FreeRecruitPeriodTo_off = builder.CreateString(encrypt_string(data.get('FreeRecruitPeriodTo', ''), password))
     FreeRecruitType_val = convert_int(data.get('FreeRecruitType', 0), password)
@@ -17790,7 +17856,7 @@ def pack_ExcelDB_ShopFreeRecruitExcel(builder: flatbuffers.Builder, data: dict, 
         ShopRecruitId_items = data['ShopRecruitId']
         ExcelDB.ShopFreeRecruitExcel.StartShopRecruitIdFieldVector(builder, len(ShopRecruitId_items))
         for item in reversed(ShopRecruitId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ShopRecruitId_vec = builder.EndVector()
     ExcelDB.ShopFreeRecruitExcel.Start(builder)
     ExcelDB.ShopFreeRecruitExcel.AddIdField(builder, Id_val)
@@ -17804,8 +17870,8 @@ def pack_ExcelDB_ShopFreeRecruitExcel(builder: flatbuffers.Builder, data: dict, 
 
 def pack_ExcelDB_ShopFreeRecruitPeriodExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ShopFreeRecruitPeriod") if encrypt else None
-    ShopFreeRecruitId_val = convert_int(data.get('ShopFreeRecruitId', 0), password)
-    ShopFreeRecruitIntervalId_val = convert_int(data.get('ShopFreeRecruitIntervalId', 0), password)
+    ShopFreeRecruitId_val = convert_long(data.get('ShopFreeRecruitId', 0), password)
+    ShopFreeRecruitIntervalId_val = convert_long(data.get('ShopFreeRecruitIntervalId', 0), password)
     IntervalDate_off = builder.CreateString(encrypt_string(data.get('IntervalDate', ''), password))
     FreeRecruitCount_val = convert_int(data.get('FreeRecruitCount', 0), password)
     ExcelDB.ShopFreeRecruitPeriodExcel.Start(builder)
@@ -17832,25 +17898,25 @@ def pack_ExcelDB_ShopInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt
         CostParcelId_items = data['CostParcelId']
         ExcelDB.ShopInfoExcel.StartCostParcelIdFieldVector(builder, len(CostParcelId_items))
         for item in reversed(CostParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         CostParcelId_vec = builder.EndVector()
-    AutoRefreshCoolTime_val = convert_int(data.get('AutoRefreshCoolTime', 0), password)
+    AutoRefreshCoolTime_val = convert_long(data.get('AutoRefreshCoolTime', 0), password)
     ShopRefresherType_val = convert_int(data.get('ShopRefresherType', 0), password)
     ShopRefreshPeriodType_val = convert_int(data.get('ShopRefreshPeriodType', 0), password)
-    RefreshAbleCount_val = convert_int(data.get('RefreshAbleCount', 0), password)
+    RefreshAbleCount_val = convert_long(data.get('RefreshAbleCount', 0), password)
     GoodsId_vec = 0
     if 'GoodsId' in data:
         GoodsId_items = data['GoodsId']
         ExcelDB.ShopInfoExcel.StartGoodsIdFieldVector(builder, len(GoodsId_items))
         for item in reversed(GoodsId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         GoodsId_vec = builder.EndVector()
     OpenPeriodFrom_off = builder.CreateString(encrypt_string(data.get('OpenPeriodFrom', ''), password))
     OpenPeriodTo_off = builder.CreateString(encrypt_string(data.get('OpenPeriodTo', ''), password))
     RefreshPeriodBaseTime_off = builder.CreateString(encrypt_string(data.get('RefreshPeriodBaseTime', ''), password))
     ShopProductUpdateTime_off = builder.CreateString(encrypt_string(data.get('ShopProductUpdateTime', ''), password))
     DisplayParcelType_val = convert_int(data.get('DisplayParcelType', 0), password)
-    DisplayParcelId_val = convert_int(data.get('DisplayParcelId', 0), password)
+    DisplayParcelId_val = convert_long(data.get('DisplayParcelId', 0), password)
     IsShopVisible_val = data.get('IsShopVisible', 0)
     DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
     ShopUpdateDate_val = convert_int(data.get('ShopUpdateDate', 0), password)
@@ -17917,59 +17983,59 @@ def pack_ExcelDB_ShopRecruitDirectingExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_ShopRecruitExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ShopRecruit") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     CategoryType_val = encrypt_float(data.get('CategoryType', 0), password)
     IsLegacy_val = data.get('IsLegacy', 0)
-    OneGachaGoodsId_val = convert_int(data.get('OneGachaGoodsId', 0), password)
-    TenGachaGoodsId_val = convert_int(data.get('TenGachaGoodsId', 0), password)
-    WishListOneGachaGoodsId_val = convert_int(data.get('WishListOneGachaGoodsId', 0), password)
-    WishListTenGachaGoodsId_val = convert_int(data.get('WishListTenGachaGoodsId', 0), password)
+    OneGachaGoodsId_val = convert_long(data.get('OneGachaGoodsId', 0), password)
+    TenGachaGoodsId_val = convert_long(data.get('TenGachaGoodsId', 0), password)
+    WishListOneGachaGoodsId_val = convert_long(data.get('WishListOneGachaGoodsId', 0), password)
+    WishListTenGachaGoodsId_val = convert_long(data.get('WishListTenGachaGoodsId', 0), password)
     GoodsDevName_off = builder.CreateString(encrypt_string(data.get('GoodsDevName', ''), password))
     DisplayTag_val = convert_int(data.get('DisplayTag', 0), password)
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
     GachaBannerPath_off = builder.CreateString(encrypt_string(data.get('GachaBannerPath', ''), password))
     VideoId_vec = 0
     if 'VideoId' in data:
         VideoId_items = data['VideoId']
         ExcelDB.ShopRecruitExcel.StartVideoIdFieldVector(builder, len(VideoId_items))
         for item in reversed(VideoId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         VideoId_vec = builder.EndVector()
-    LinkedRobbyBannerId_val = convert_int(data.get('LinkedRobbyBannerId', 0), password)
+    LinkedRobbyBannerId_val = convert_long(data.get('LinkedRobbyBannerId', 0), password)
     InfoCharacterId_vec = 0
     if 'InfoCharacterId' in data:
         InfoCharacterId_items = data['InfoCharacterId']
         ExcelDB.ShopRecruitExcel.StartInfoCharacterIdFieldVector(builder, len(InfoCharacterId_items))
         for item in reversed(InfoCharacterId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         InfoCharacterId_vec = builder.EndVector()
     SalePeriodVisible_val = data.get('SalePeriodVisible', 0)
     SalePeriodFrom_off = builder.CreateString(encrypt_string(data.get('SalePeriodFrom', ''), password))
     SalePeriodTo_off = builder.CreateString(encrypt_string(data.get('SalePeriodTo', ''), password))
-    RecruitCoinId_val = convert_int(data.get('RecruitCoinId', 0), password)
-    RecruitSellectionShopId_val = convert_int(data.get('RecruitSellectionShopId', 0), password)
-    RecruitStackItemId_val = convert_int(data.get('RecruitStackItemId', 0), password)
-    RecruitMileageGroupId_val = convert_int(data.get('RecruitMileageGroupId', 0), password)
+    RecruitCoinId_val = convert_long(data.get('RecruitCoinId', 0), password)
+    RecruitSellectionShopId_val = convert_long(data.get('RecruitSellectionShopId', 0), password)
+    RecruitStackItemId_val = convert_long(data.get('RecruitStackItemId', 0), password)
+    RecruitMileageGroupId_val = convert_long(data.get('RecruitMileageGroupId', 0), password)
     MileageCountFreeRecruit_val = data.get('MileageCountFreeRecruit', 0)
-    PurchaseCooltimeMin_val = convert_int(data.get('PurchaseCooltimeMin', 0), password)
-    PurchaseCountLimit_val = convert_int(data.get('PurchaseCountLimit', 0), password)
+    PurchaseCooltimeMin_val = convert_long(data.get('PurchaseCooltimeMin', 0), password)
+    PurchaseCountLimit_val = convert_long(data.get('PurchaseCountLimit', 0), password)
     PurchaseCountResetType_val = convert_int(data.get('PurchaseCountResetType', 0), password)
-    SalePeriodDayParameter_val = convert_int(data.get('SalePeriodDayParameter', 0), password)
+    SalePeriodDayParameter_val = convert_long(data.get('SalePeriodDayParameter', 0), password)
     IsOverrideSalePeriodTo_val = data.get('IsOverrideSalePeriodTo', 0)
     IsNewbie_val = data.get('IsNewbie', 0)
     IsSelectRecruit_val = data.get('IsSelectRecruit', 0)
-    DirectPayInvisibleTokenId_val = convert_int(data.get('DirectPayInvisibleTokenId', 0), password)
+    DirectPayInvisibleTokenId_val = convert_long(data.get('DirectPayInvisibleTokenId', 0), password)
     DirectPayProductId_off = builder.CreateString(encrypt_string(data.get('DirectPayProductId', ''), password))
-    SelectAbleGachaGroupId_val = convert_int(data.get('SelectAbleGachaGroupId', 0), password)
-    MaxSelectCharacterNum_val = convert_int(data.get('MaxSelectCharacterNum', 0), password)
-    RecruitStackId_val = convert_int(data.get('RecruitStackId', 0), password)
-    HalfStackDisplayItemId_val = convert_int(data.get('HalfStackDisplayItemId', 0), password)
-    HalfStackGachaGroupId_val = convert_int(data.get('HalfStackGachaGroupId', 0), password)
-    FullStackGachaGroupId_val = convert_int(data.get('FullStackGachaGroupId', 0), password)
+    SelectAbleGachaGroupId_val = convert_long(data.get('SelectAbleGachaGroupId', 0), password)
+    MaxSelectCharacterNum_val = convert_long(data.get('MaxSelectCharacterNum', 0), password)
+    RecruitStackId_val = convert_long(data.get('RecruitStackId', 0), password)
+    HalfStackDisplayItemId_val = convert_long(data.get('HalfStackDisplayItemId', 0), password)
+    HalfStackGachaGroupId_val = convert_long(data.get('HalfStackGachaGroupId', 0), password)
+    FullStackGachaGroupId_val = convert_long(data.get('FullStackGachaGroupId', 0), password)
     WishListConfig_val = convert_int(data.get('WishListConfig', 0), password)
-    WishListHalfStackGachaGroupId_val = convert_int(data.get('WishListHalfStackGachaGroupId', 0), password)
-    WishListFullStackGachaGroupId_val = convert_int(data.get('WishListFullStackGachaGroupId', 0), password)
-    RecruitSeason_val = convert_int(data.get('RecruitSeason', 0), password)
+    WishListHalfStackGachaGroupId_val = convert_long(data.get('WishListHalfStackGachaGroupId', 0), password)
+    WishListFullStackGachaGroupId_val = convert_long(data.get('WishListFullStackGachaGroupId', 0), password)
+    RecruitSeason_val = convert_long(data.get('RecruitSeason', 0), password)
     ExcelDB.ShopRecruitExcel.Start(builder)
     ExcelDB.ShopRecruitExcel.AddIdField(builder, Id_val)
     ExcelDB.ShopRecruitExcel.AddCategoryTypeField(builder, CategoryType_val)
@@ -18016,11 +18082,11 @@ def pack_ExcelDB_ShopRecruitExcel(builder: flatbuffers.Builder, data: dict, encr
 
 def pack_ExcelDB_ShopRecruitMileageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ShopRecruitMileage") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    MileageGroupId_val = convert_int(data.get('MileageGroupId', 0), password)
-    MileageRewardGroupId_val = convert_int(data.get('MileageRewardGroupId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    MileageGroupId_val = convert_long(data.get('MileageGroupId', 0), password)
+    MileageRewardGroupId_val = convert_long(data.get('MileageRewardGroupId', 0), password)
     IsLoop_val = data.get('IsLoop', 0)
-    RequiredRecruitAmount_val = convert_int(data.get('RequiredRecruitAmount', 0), password)
+    RequiredRecruitAmount_val = convert_long(data.get('RequiredRecruitAmount', 0), password)
     RewardParcelType_vec = 0
     if 'RewardParcelType' in data:
         RewardParcelType_items = data['RewardParcelType']
@@ -18033,14 +18099,14 @@ def pack_ExcelDB_ShopRecruitMileageExcel(builder: flatbuffers.Builder, data: dic
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.ShopRecruitMileageExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardParcelAmount_vec = 0
     if 'RewardParcelAmount' in data:
         RewardParcelAmount_items = data['RewardParcelAmount']
         ExcelDB.ShopRecruitMileageExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
         for item in reversed(RewardParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelAmount_vec = builder.EndVector()
     ExcelDB.ShopRecruitMileageExcel.Start(builder)
     ExcelDB.ShopRecruitMileageExcel.AddIdField(builder, Id_val)
@@ -18055,9 +18121,9 @@ def pack_ExcelDB_ShopRecruitMileageExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_ShopRecruitSettingExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ShopRecruitSetting") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    RecruitChangeScenarioModeID_val = convert_int(data.get('RecruitChangeScenarioModeID', 0), password)
-    PriorityOrder_val = convert_int(data.get('PriorityOrder', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    RecruitChangeScenarioModeID_val = convert_long(data.get('RecruitChangeScenarioModeID', 0), password)
+    PriorityOrder_val = convert_long(data.get('PriorityOrder', 0), password)
     TogetherPercentage_val = convert_int(data.get('TogetherPercentage', 0), password)
     AnotherPercentage_val = convert_int(data.get('AnotherPercentage', 0), password)
     TwistPercentage_val = convert_int(data.get('TwistPercentage', 0), password)
@@ -18076,10 +18142,10 @@ def pack_ExcelDB_ShopRecruitSettingExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_ShopRecruitStackExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ShopRecruitStack") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    RecruitStackItemId_val = convert_int(data.get('RecruitStackItemId', 0), password)
-    HalfStack_val = convert_int(data.get('HalfStack', 0), password)
-    FullStack_val = convert_int(data.get('FullStack', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    RecruitStackItemId_val = convert_long(data.get('RecruitStackItemId', 0), password)
+    HalfStack_val = convert_long(data.get('HalfStack', 0), password)
+    FullStack_val = convert_long(data.get('FullStack', 0), password)
     StackColor_vec = 0
     if 'StackColor' in data:
         StackColor_items = data['StackColor']
@@ -18098,15 +18164,15 @@ def pack_ExcelDB_ShopRecruitStackExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_ShopRefreshExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ShopRefresh") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
     IsLegacy_val = data.get('IsLegacy', 0)
-    GoodsId_val = convert_int(data.get('GoodsId', 0), password)
+    GoodsId_val = convert_long(data.get('GoodsId', 0), password)
     IsBundle_val = data.get('IsBundle', 0)
     ShopPurchasePopupType_val = convert_int(data.get('ShopPurchasePopupType', 0), password)
-    VisibleAmount_val = convert_int(data.get('VisibleAmount', 0), password)
-    PurchaseCountLimit_val = convert_int(data.get('PurchaseCountLimit', 0), password)
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    VisibleAmount_val = convert_long(data.get('VisibleAmount', 0), password)
+    PurchaseCountLimit_val = convert_long(data.get('PurchaseCountLimit', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
     CategoryType_val = encrypt_float(data.get('CategoryType', 0), password)
     RefreshGroup_val = convert_int(data.get('RefreshGroup', 0), password)
     Prob_val = convert_int(data.get('Prob', 0), password)
@@ -18135,7 +18201,7 @@ def pack_ExcelDB_ShopRefreshExcel(builder: flatbuffers.Builder, data: dict, encr
 
 def pack_ExcelDB_ShopTabGroupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ShopTabGroup") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     ShopGroupType_val = convert_int(data.get('ShopGroupType', 0), password)
     DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
     ShopCategoryTypes_vec = 0
@@ -18154,7 +18220,7 @@ def pack_ExcelDB_ShopTabGroupExcel(builder: flatbuffers.Builder, data: dict, enc
 
 def pack_ExcelDB_ShortcutTypeExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("ShortcutType") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     IsAscending_val = data.get('IsAscending', 0)
     ContentType_vec = 0
     if 'ContentType' in data:
@@ -18171,7 +18237,7 @@ def pack_ExcelDB_ShortcutTypeExcel(builder: flatbuffers.Builder, data: dict, enc
 
 def pack_ExcelDB_SkillAdditionalTooltipExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("SkillAdditionalTooltip") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     AdditionalSkillGroupId_off = builder.CreateString(encrypt_string(data.get('AdditionalSkillGroupId', ''), password))
     ShowSkillSlot_off = builder.CreateString(encrypt_string(data.get('ShowSkillSlot', ''), password))
     DisplayIconBg_val = data.get('DisplayIconBg', 0)
@@ -18184,7 +18250,7 @@ def pack_ExcelDB_SkillAdditionalTooltipExcel(builder: flatbuffers.Builder, data:
 
 def pack_ExcelDB_SkillExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Skill") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     LocalizeSkillId_val = convert_uint(data.get('LocalizeSkillId', 0), password)
     GroupId_off = builder.CreateString(encrypt_string(data.get('GroupId', ''), password))
     SkillDataKey_off = builder.CreateString(encrypt_string(data.get('SkillDataKey', ''), password))
@@ -18205,13 +18271,13 @@ def pack_ExcelDB_SkillExcel(builder: flatbuffers.Builder, data: dict, encrypt=Tr
     NPCCoolTime_val = convert_int(data.get('NPCCoolTime', 0), password)
     UseAtg_val = convert_int(data.get('UseAtg', 0), password)
     RequireCharacterLevel_val = convert_int(data.get('RequireCharacterLevel', 0), password)
-    RequireLevelUpMaterial_val = convert_int(data.get('RequireLevelUpMaterial', 0), password)
+    RequireLevelUpMaterial_val = convert_long(data.get('RequireLevelUpMaterial', 0), password)
     IconName_off = builder.CreateString(encrypt_string(data.get('IconName', ''), password))
     IsShowInfo_val = data.get('IsShowInfo', 0)
     IsShowSpeechbubble_val = data.get('IsShowSpeechbubble', 0)
     PublicSpeechDuration_val = convert_int(data.get('PublicSpeechDuration', 0), password)
-    AdditionalToolTipId_val = convert_int(data.get('AdditionalToolTipId', 0), password)
-    SelectExSkillToolTipId_val = convert_int(data.get('SelectExSkillToolTipId', 0), password)
+    AdditionalToolTipId_val = convert_long(data.get('AdditionalToolTipId', 0), password)
+    SelectExSkillToolTipId_val = convert_long(data.get('SelectExSkillToolTipId', 0), password)
     TextureSkillCardForFormConversion_off = builder.CreateString(encrypt_string(data.get('TextureSkillCardForFormConversion', ''), password))
     SkillCardLabelPath_off = builder.CreateString(encrypt_string(data.get('SkillCardLabelPath', ''), password))
     SkillRemainCountOverride_off = builder.CreateString(encrypt_string(data.get('SkillRemainCountOverride', ''), password))
@@ -18257,7 +18323,7 @@ def pack_ExcelDB_SkillExcel(builder: flatbuffers.Builder, data: dict, encrypt=Tr
 
 def pack_ExcelDB_SkillSelectExTooltipExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("SkillSelectExTooltip") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     SelectableExSkillGroupId_off = builder.CreateString(encrypt_string(data.get('SelectableExSkillGroupId', ''), password))
     SkillUseConditionLocalizeId_off = builder.CreateString(encrypt_string(data.get('SkillUseConditionLocalizeId', ''), password))
     ExcelDB.SkillSelectExTooltipExcel.Start(builder)
@@ -18268,7 +18334,7 @@ def pack_ExcelDB_SkillSelectExTooltipExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_SoundUIExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("SoundUI") if encrypt else None
-    ID_val = convert_int(data.get('ID', 0), password)
+    ID_val = convert_long(data.get('ID', 0), password)
     SoundUniqueId_off = builder.CreateString(encrypt_string(data.get('SoundUniqueId', ''), password))
     Path_off = builder.CreateString(encrypt_string(data.get('Path', ''), password))
     ExcelDB.SoundUIExcel.Start(builder)
@@ -18288,13 +18354,13 @@ def pack_ExcelDB_SpineLipsyncExcel(builder: flatbuffers.Builder, data: dict, enc
 
 def pack_ExcelDB_StatLevelInterpolationExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("StatLevelInterpolation") if encrypt else None
-    Level_val = convert_int(data.get('Level', 0), password)
+    Level_val = convert_long(data.get('Level', 0), password)
     StatTypeIndex_vec = 0
     if 'StatTypeIndex' in data:
         StatTypeIndex_items = data['StatTypeIndex']
         ExcelDB.StatLevelInterpolationExcel.StartStatTypeIndexFieldVector(builder, len(StatTypeIndex_items))
         for item in reversed(StatTypeIndex_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         StatTypeIndex_vec = builder.EndVector()
     ExcelDB.StatLevelInterpolationExcel.Start(builder)
     ExcelDB.StatLevelInterpolationExcel.AddLevelField(builder, Level_val)
@@ -18303,13 +18369,13 @@ def pack_ExcelDB_StatLevelInterpolationExcel(builder: flatbuffers.Builder, data:
 
 def pack_ExcelDB_StickerGroupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("StickerGroup") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Layout_off = builder.CreateString(encrypt_string(data.get('Layout', ''), password))
     UniqueLayoutPath_off = builder.CreateString(encrypt_string(data.get('UniqueLayoutPath', ''), password))
     StickerGroupIconpath_off = builder.CreateString(encrypt_string(data.get('StickerGroupIconpath', ''), password))
-    PageCompleteSlot_val = convert_int(data.get('PageCompleteSlot', 0), password)
+    PageCompleteSlot_val = convert_long(data.get('PageCompleteSlot', 0), password)
     PageCompleteRewardParcelType_val = convert_int(data.get('PageCompleteRewardParcelType', 0), password)
-    PageCompleteRewardParcelId_val = convert_int(data.get('PageCompleteRewardParcelId', 0), password)
+    PageCompleteRewardParcelId_val = convert_long(data.get('PageCompleteRewardParcelId', 0), password)
     PageCompleteRewardAmount_val = convert_int(data.get('PageCompleteRewardAmount', 0), password)
     LocalizeTitle_val = convert_uint(data.get('LocalizeTitle', 0), password)
     LocalizeDescription_val = convert_uint(data.get('LocalizeDescription', 0), password)
@@ -18330,20 +18396,20 @@ def pack_ExcelDB_StickerGroupExcel(builder: flatbuffers.Builder, data: dict, enc
 
 def pack_ExcelDB_StickerPageContentExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("StickerPageContent") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    StickerGroupId_val = convert_int(data.get('StickerGroupId', 0), password)
-    StickerPageId_val = convert_int(data.get('StickerPageId', 0), password)
-    StickerSlot_val = convert_int(data.get('StickerSlot', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    StickerGroupId_val = convert_long(data.get('StickerGroupId', 0), password)
+    StickerPageId_val = convert_long(data.get('StickerPageId', 0), password)
+    StickerSlot_val = convert_long(data.get('StickerSlot', 0), password)
     StickerGetConditionType_val = convert_int(data.get('StickerGetConditionType', 0), password)
     StickerCheckPassType_val = convert_int(data.get('StickerCheckPassType', 0), password)
     GetStickerConditionType_val = convert_int(data.get('GetStickerConditionType', 0), password)
-    StickerGetConditionCount_val = convert_int(data.get('StickerGetConditionCount', 0), password)
+    StickerGetConditionCount_val = convert_long(data.get('StickerGetConditionCount', 0), password)
     StickerGetConditionParameter_vec = 0
     if 'StickerGetConditionParameter' in data:
         StickerGetConditionParameter_items = data['StickerGetConditionParameter']
         ExcelDB.StickerPageContentExcel.StartStickerGetConditionParameterFieldVector(builder, len(StickerGetConditionParameter_items))
         for item in reversed(StickerGetConditionParameter_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         StickerGetConditionParameter_vec = builder.EndVector()
     StickerGetConditionParameterTag_vec = 0
     if 'StickerGetConditionParameterTag' in data:
@@ -18375,19 +18441,19 @@ def pack_ExcelDB_StickerPageContentExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_StoryStrategyExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("StoryStrategy") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Name_off = builder.CreateString(encrypt_string(data.get('Name', ''), password))
     Localize_off = builder.CreateString(encrypt_string(data.get('Localize', ''), password))
     StageEnterEchelonCount_val = convert_int(data.get('StageEnterEchelonCount', 0), password)
-    BattleDuration_val = convert_int(data.get('BattleDuration', 0), password)
-    WhiteListId_val = convert_int(data.get('WhiteListId', 0), password)
+    BattleDuration_val = convert_long(data.get('BattleDuration', 0), password)
+    WhiteListId_val = convert_long(data.get('WhiteListId', 0), password)
     StrategyMap_off = builder.CreateString(encrypt_string(data.get('StrategyMap', ''), password))
     StrategyMapBG_off = builder.CreateString(encrypt_string(data.get('StrategyMapBG', ''), password))
     MaxTurn_val = convert_int(data.get('MaxTurn', 0), password)
     StageTopography_val = convert_int(data.get('StageTopography', 0), password)
     StrategyEnvironment_val = convert_int(data.get('StrategyEnvironment', 0), password)
     ContentType_val = convert_int(data.get('ContentType', 0), password)
-    BGMId_val = convert_int(data.get('BGMId', 0), password)
+    BGMId_val = convert_long(data.get('BGMId', 0), password)
     FirstClearReportEventName_off = builder.CreateString(encrypt_string(data.get('FirstClearReportEventName', ''), password))
     ExcelDB.StoryStrategyExcel.Start(builder)
     ExcelDB.StoryStrategyExcel.AddIdField(builder, Id_val)
@@ -18408,7 +18474,7 @@ def pack_ExcelDB_StoryStrategyExcel(builder: flatbuffers.Builder, data: dict, en
 
 def pack_ExcelDB_StrategyObjectBuffDefineExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("StrategyObjectBuffDefine") if encrypt else None
-    StrategyObjectBuffID_val = convert_int(data.get('StrategyObjectBuffID', 0), password)
+    StrategyObjectBuffID_val = convert_long(data.get('StrategyObjectBuffID', 0), password)
     StrategyObjectTurn_val = convert_int(data.get('StrategyObjectTurn', 0), password)
     SkillGroupId_off = builder.CreateString(encrypt_string(data.get('SkillGroupId', ''), password))
     LocalizeCodeId_val = convert_uint(data.get('LocalizeCodeId', 0), password)
@@ -18423,18 +18489,18 @@ def pack_ExcelDB_StrategyObjectBuffDefineExcel(builder: flatbuffers.Builder, dat
 
 def pack_ExcelDB_StreakRecordInfoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("StreakRecordInfo") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    DaySize_val = convert_int(data.get('DaySize', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    DaySize_val = convert_long(data.get('DaySize', 0), password)
     StartDate_off = builder.CreateString(encrypt_string(data.get('StartDate', ''), password))
     EndDate_off = builder.CreateString(encrypt_string(data.get('EndDate', ''), password))
-    FreeRewardGroupId_val = convert_int(data.get('FreeRewardGroupId', 0), password)
-    PurchaseRewardGroupId_val = convert_int(data.get('PurchaseRewardGroupId', 0), password)
+    FreeRewardGroupId_val = convert_long(data.get('FreeRewardGroupId', 0), password)
+    PurchaseRewardGroupId_val = convert_long(data.get('PurchaseRewardGroupId', 0), password)
     TitleImagePath_off = builder.CreateString(encrypt_string(data.get('TitleImagePath', ''), password))
     DecorationImagePath_off = builder.CreateString(encrypt_string(data.get('DecorationImagePath', ''), password))
     RestoreCostParcelType_val = convert_int(data.get('RestoreCostParcelType', 0), password)
-    RestoreCostParcelId_val = convert_int(data.get('RestoreCostParcelId', 0), password)
-    RestoreCostParcelAmount_val = convert_int(data.get('RestoreCostParcelAmount', 0), password)
-    CostIncreaseDayMax_val = convert_int(data.get('CostIncreaseDayMax', 0), password)
+    RestoreCostParcelId_val = convert_long(data.get('RestoreCostParcelId', 0), password)
+    RestoreCostParcelAmount_val = convert_long(data.get('RestoreCostParcelAmount', 0), password)
+    CostIncreaseDayMax_val = convert_long(data.get('CostIncreaseDayMax', 0), password)
     ExcelDB.StreakRecordInfoExcel.Start(builder)
     ExcelDB.StreakRecordInfoExcel.AddIdField(builder, Id_val)
     ExcelDB.StreakRecordInfoExcel.AddDaySizeField(builder, DaySize_val)
@@ -18452,7 +18518,7 @@ def pack_ExcelDB_StreakRecordInfoExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_StreakRecordRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("StreakRecordReward") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     Step_val = convert_int(data.get('Step', 0), password)
     StreakDay_val = convert_int(data.get('StreakDay', 0), password)
     RewardParcelType_vec = 0
@@ -18467,14 +18533,14 @@ def pack_ExcelDB_StreakRecordRewardExcel(builder: flatbuffers.Builder, data: dic
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.StreakRecordRewardExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardParcelAmount_vec = 0
     if 'RewardParcelAmount' in data:
         RewardParcelAmount_items = data['RewardParcelAmount']
         ExcelDB.StreakRecordRewardExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
         for item in reversed(RewardParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelAmount_vec = builder.EndVector()
     ExcelDB.StreakRecordRewardExcel.Start(builder)
     ExcelDB.StreakRecordRewardExcel.AddGroupIdField(builder, GroupId_val)
@@ -18487,9 +18553,9 @@ def pack_ExcelDB_StreakRecordRewardExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_StudentFrameExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("StudentFrame") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Category_val = convert_int(data.get('Category', 0), password)
-    DisplayOrder_val = convert_int(data.get('DisplayOrder', 0), password)
+    DisplayOrder_val = convert_long(data.get('DisplayOrder', 0), password)
     LocalizeEtcId_val = convert_uint(data.get('LocalizeEtcId', 0), password)
     IconPath_off = builder.CreateString(encrypt_string(data.get('IconPath', ''), password))
     FrameImagePath_off = builder.CreateString(encrypt_string(data.get('FrameImagePath', ''), password))
@@ -18500,8 +18566,8 @@ def pack_ExcelDB_StudentFrameExcel(builder: flatbuffers.Builder, data: dict, enc
     DisplayEndDate_off = builder.CreateString(encrypt_string(data.get('DisplayEndDate', ''), password))
     DislpayLevel_val = convert_int(data.get('DislpayLevel', 0), password)
     CheckPassType_val = convert_int(data.get('CheckPassType', 0), password)
-    FrameParameter_val = convert_int(data.get('FrameParameter', 0), password)
-    CheckPassCount_val = convert_int(data.get('CheckPassCount', 0), password)
+    FrameParameter_val = convert_long(data.get('FrameParameter', 0), password)
+    CheckPassCount_val = convert_long(data.get('CheckPassCount', 0), password)
     ExcelDB.StudentFrameExcel.Start(builder)
     ExcelDB.StudentFrameExcel.AddIdField(builder, Id_val)
     ExcelDB.StudentFrameExcel.AddCategoryField(builder, Category_val)
@@ -18523,14 +18589,14 @@ def pack_ExcelDB_StudentFrameExcel(builder: flatbuffers.Builder, data: dict, enc
 def pack_ExcelDB_SystemAssistSettingExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("SystemAssistSetting") if encrypt else None
     BattleType_val = convert_int(data.get('BattleType', 0), password)
-    StageId_val = convert_int(data.get('StageId', 0), password)
-    CharacterSettingId_val = convert_int(data.get('CharacterSettingId', 0), password)
+    StageId_val = convert_long(data.get('StageId', 0), password)
+    CharacterSettingId_val = convert_long(data.get('CharacterSettingId', 0), password)
     CharacterId_vec = 0
     if 'CharacterId' in data:
         CharacterId_items = data['CharacterId']
         ExcelDB.SystemAssistSettingExcel.StartCharacterIdFieldVector(builder, len(CharacterId_items))
         for item in reversed(CharacterId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         CharacterId_vec = builder.EndVector()
     ExcelDB.SystemAssistSettingExcel.Start(builder)
     ExcelDB.SystemAssistSettingExcel.AddBattleTypeField(builder, BattleType_val)
@@ -18553,7 +18619,7 @@ def pack_ExcelDB_TacticEntityEffectFilterExcel(builder: flatbuffers.Builder, dat
 def pack_ExcelDB_TacticSkipExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("TacticSkip") if encrypt else None
     LevelDiff_val = convert_int(data.get('LevelDiff', 0), password)
-    HPResult_val = convert_int(data.get('HPResult', 0), password)
+    HPResult_val = convert_long(data.get('HPResult', 0), password)
     ExcelDB.TacticSkipExcel.Start(builder)
     ExcelDB.TacticSkipExcel.AddLevelDiffField(builder, LevelDiff_val)
     ExcelDB.TacticSkipExcel.AddHPResultField(builder, HPResult_val)
@@ -18561,8 +18627,8 @@ def pack_ExcelDB_TacticSkipExcel(builder: flatbuffers.Builder, data: dict, encry
 
 def pack_ExcelDB_TacticalRelayCharacterBanExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("TacticalRelayCharacterBan") if encrypt else None
-    SeasonGroupId_val = convert_int(data.get('SeasonGroupId', 0), password)
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    SeasonGroupId_val = convert_long(data.get('SeasonGroupId', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
     ExcelDB.TacticalRelayCharacterBanExcel.Start(builder)
     ExcelDB.TacticalRelayCharacterBanExcel.AddSeasonGroupIdField(builder, SeasonGroupId_val)
     ExcelDB.TacticalRelayCharacterBanExcel.AddCharacterIdField(builder, CharacterId_val)
@@ -18570,12 +18636,12 @@ def pack_ExcelDB_TacticalRelayCharacterBanExcel(builder: flatbuffers.Builder, da
 
 def pack_ExcelDB_TacticalRelaySeasonManageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("TacticalRelaySeasonManage") if encrypt else None
-    SeasonId_val = convert_int(data.get('SeasonId', 0), password)
+    SeasonId_val = convert_long(data.get('SeasonId', 0), password)
     SeasonName_off = builder.CreateString(encrypt_string(data.get('SeasonName', ''), password))
     SeasonStartDate_off = builder.CreateString(encrypt_string(data.get('SeasonStartDate', ''), password))
     EndNoteLabelStartDate_off = builder.CreateString(encrypt_string(data.get('EndNoteLabelStartDate', ''), password))
     SeasonEndDate_off = builder.CreateString(encrypt_string(data.get('SeasonEndDate', ''), password))
-    PrevSeasonId_val = convert_int(data.get('PrevSeasonId', 0), password)
+    PrevSeasonId_val = convert_long(data.get('PrevSeasonId', 0), password)
     SeasonRankStillCounting_val = convert_int(data.get('SeasonRankStillCounting', 0), password)
     ExcelDB.TacticalRelaySeasonManageExcel.Start(builder)
     ExcelDB.TacticalRelaySeasonManageExcel.AddSeasonIdField(builder, SeasonId_val)
@@ -18589,9 +18655,9 @@ def pack_ExcelDB_TacticalRelaySeasonManageExcel(builder: flatbuffers.Builder, da
 
 def pack_ExcelDB_TacticalRelayStageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("TacticalRelayStage") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Name_off = builder.CreateString(encrypt_string(data.get('Name', ''), password))
-    SeasonId_val = convert_int(data.get('SeasonId', 0), password)
+    SeasonId_val = convert_long(data.get('SeasonId', 0), password)
     StageType_val = convert_int(data.get('StageType', 0), password)
     StageNumber_off = builder.CreateString(encrypt_string(data.get('StageNumber', ''), password))
     StageDifficulty_val = convert_int(data.get('StageDifficulty', 0), password)
@@ -18602,7 +18668,7 @@ def pack_ExcelDB_TacticalRelayStageExcel(builder: flatbuffers.Builder, data: dic
         for item in reversed(WavesPerSections_items):
             builder.PrependInt32(convert_int(item, password))
         WavesPerSections_vec = builder.EndVector()
-    BattleDuration_val = convert_int(data.get('BattleDuration', 0), password)
+    BattleDuration_val = convert_long(data.get('BattleDuration', 0), password)
     RecommandLevel_val = convert_int(data.get('RecommandLevel', 0), password)
     RecommandLevelGapForGuide_val = convert_int(data.get('RecommandLevelGapForGuide', 0), password)
     MinEquipmentTierForGuide_vec = 0
@@ -18610,35 +18676,31 @@ def pack_ExcelDB_TacticalRelayStageExcel(builder: flatbuffers.Builder, data: dic
         MinEquipmentTierForGuide_items = data['MinEquipmentTierForGuide']
         ExcelDB.TacticalRelayStageExcel.StartMinEquipmentTierForGuideFieldVector(builder, len(MinEquipmentTierForGuide_items))
         for item in reversed(MinEquipmentTierForGuide_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         MinEquipmentTierForGuide_vec = builder.EndVector()
     MinSkillLevelForGuide_vec = 0
     if 'MinSkillLevelForGuide' in data:
         MinSkillLevelForGuide_items = data['MinSkillLevelForGuide']
         ExcelDB.TacticalRelayStageExcel.StartMinSkillLevelForGuideFieldVector(builder, len(MinSkillLevelForGuide_items))
         for item in reversed(MinSkillLevelForGuide_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         MinSkillLevelForGuide_vec = builder.EndVector()
-    PrevStageId_val = convert_int(data.get('PrevStageId', 0), password)
-    GroundID_val = convert_int(data.get('GroundID', 0), password)
+    PrevStageId_val = convert_long(data.get('PrevStageId', 0), password)
+    GroundID_val = convert_long(data.get('GroundID', 0), password)
     StageTopography_val = convert_int(data.get('StageTopography', 0), password)
     EnemyArmorType_val = convert_int(data.get('EnemyArmorType', 0), password)
     EnemySubArmorType_val = convert_int(data.get('EnemySubArmorType', 0), password)
     StageEnterCostType_val = convert_int(data.get('StageEnterCostType', 0), password)
-    StageEnterCostId_val = convert_int(data.get('StageEnterCostId', 0), password)
+    StageEnterCostId_val = convert_long(data.get('StageEnterCostId', 0), password)
     StageEnterCostAmount_val = convert_int(data.get('StageEnterCostAmount', 0), password)
-    TacticRewardExp_val = convert_int(data.get('TacticRewardExp', 0), password)
-    StageRewardIdEgo_val = convert_int(data.get('StageRewardIdEgo', 0), password)
-    StageRewardIdConscious_val = convert_int(data.get('StageRewardIdConscious', 0), password)
-    StageRewardIdUnconscious_val = convert_int(data.get('StageRewardIdUnconscious', 0), password)
-    StageRewardLocalizePrefabId01_val = convert_uint(data.get('StageRewardLocalizePrefabId01', 0), password)
-    StageRewardLocalizePrefabId02_val = convert_uint(data.get('StageRewardLocalizePrefabId02', 0), password)
-    StageRewardLocalizePrefabId03_val = convert_uint(data.get('StageRewardLocalizePrefabId03', 0), password)
+    TacticRewardExp_val = convert_long(data.get('TacticRewardExp', 0), password)
+    StageRewardId_val = convert_long(data.get('StageRewardId', 0), password)
     EchelonCount_val = convert_int(data.get('EchelonCount', 0), password)
-    ApcSlotDefineId_val = convert_int(data.get('ApcSlotDefineId', 0), password)
-    FavorCollectionScoreBonusId_val = convert_int(data.get('FavorCollectionScoreBonusId', 0), password)
+    ApcSlotDefineId_val = convert_long(data.get('ApcSlotDefineId', 0), password)
+    FavorCollectionScoreBonusId_val = convert_long(data.get('FavorCollectionScoreBonusId', 0), password)
     EchelonExtensionType_val = convert_int(data.get('EchelonExtensionType', 0), password)
     AssistSlot_val = convert_int(data.get('AssistSlot', 0), password)
+    DungeonBgImagePath_off = builder.CreateString(encrypt_string(data.get('DungeonBgImagePath', ''), password))
     StageHint_val = convert_uint(data.get('StageHint', 0), password)
     WaveInfoTipIconPath_vec = 0
     if 'WaveInfoTipIconPath' in data:
@@ -18677,17 +18739,13 @@ def pack_ExcelDB_TacticalRelayStageExcel(builder: flatbuffers.Builder, data: dic
     ExcelDB.TacticalRelayStageExcel.AddStageEnterCostIdField(builder, StageEnterCostId_val)
     ExcelDB.TacticalRelayStageExcel.AddStageEnterCostAmountField(builder, StageEnterCostAmount_val)
     ExcelDB.TacticalRelayStageExcel.AddTacticRewardExpField(builder, TacticRewardExp_val)
-    ExcelDB.TacticalRelayStageExcel.AddStageRewardIdEgoField(builder, StageRewardIdEgo_val)
-    ExcelDB.TacticalRelayStageExcel.AddStageRewardIdConsciousField(builder, StageRewardIdConscious_val)
-    ExcelDB.TacticalRelayStageExcel.AddStageRewardIdUnconsciousField(builder, StageRewardIdUnconscious_val)
-    ExcelDB.TacticalRelayStageExcel.AddStageRewardLocalizePrefabId01Field(builder, StageRewardLocalizePrefabId01_val)
-    ExcelDB.TacticalRelayStageExcel.AddStageRewardLocalizePrefabId02Field(builder, StageRewardLocalizePrefabId02_val)
-    ExcelDB.TacticalRelayStageExcel.AddStageRewardLocalizePrefabId03Field(builder, StageRewardLocalizePrefabId03_val)
+    ExcelDB.TacticalRelayStageExcel.AddStageRewardIdField(builder, StageRewardId_val)
     ExcelDB.TacticalRelayStageExcel.AddEchelonCountField(builder, EchelonCount_val)
     ExcelDB.TacticalRelayStageExcel.AddApcSlotDefineIdField(builder, ApcSlotDefineId_val)
     ExcelDB.TacticalRelayStageExcel.AddFavorCollectionScoreBonusIdField(builder, FavorCollectionScoreBonusId_val)
     ExcelDB.TacticalRelayStageExcel.AddEchelonExtensionTypeField(builder, EchelonExtensionType_val)
     ExcelDB.TacticalRelayStageExcel.AddAssistSlotField(builder, AssistSlot_val)
+    ExcelDB.TacticalRelayStageExcel.AddDungeonBgImagePathField(builder, DungeonBgImagePath_off)
     ExcelDB.TacticalRelayStageExcel.AddStageHintField(builder, StageHint_val)
     ExcelDB.TacticalRelayStageExcel.AddWaveInfoTipIconPathField(builder, WaveInfoTipIconPath_vec)
     ExcelDB.TacticalRelayStageExcel.AddWaveInfoTipLocalizeEtcIdField(builder, WaveInfoTipLocalizeEtcId_vec)
@@ -18695,12 +18753,12 @@ def pack_ExcelDB_TacticalRelayStageExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_TacticalRelayStageRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("TacticalRelayStageReward") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     RewardTag_val = encrypt_float(data.get('RewardTag', 0), password)
     ClearWave_val = convert_int(data.get('ClearWave', 0), password)
     RewardProb_val = convert_int(data.get('RewardProb', 0), password)
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardId_val = convert_int(data.get('RewardId', 0), password)
+    RewardId_val = convert_long(data.get('RewardId', 0), password)
     RewardAmount_val = convert_int(data.get('RewardAmount', 0), password)
     IsDisplayed_val = data.get('IsDisplayed', 0)
     ExcelDB.TacticalRelayStageRewardExcel.Start(builder)
@@ -18716,28 +18774,28 @@ def pack_ExcelDB_TacticalRelayStageRewardExcel(builder: flatbuffers.Builder, dat
 
 def pack_ExcelDB_TacticalSupportSystemExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("TacticalSupportSystem") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    SummonedTime_val = convert_int(data.get('SummonedTime', 0), password)
-    DefaultPersonalityId_val = convert_int(data.get('DefaultPersonalityId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    SummonedTime_val = convert_long(data.get('SummonedTime', 0), password)
+    DefaultPersonalityId_val = convert_long(data.get('DefaultPersonalityId', 0), password)
     CanTargeting_val = data.get('CanTargeting', 0)
     CanCover_val = data.get('CanCover', 0)
     ObstacleUniqueName_off = builder.CreateString(encrypt_string(data.get('ObstacleUniqueName', ''), password))
-    ObstacleCoverRange_val = convert_int(data.get('ObstacleCoverRange', 0), password)
+    ObstacleCoverRange_val = convert_long(data.get('ObstacleCoverRange', 0), password)
     SummonSkilllGroupId_off = builder.CreateString(encrypt_string(data.get('SummonSkilllGroupId', ''), password))
-    CrashObstacleOBBWidth_val = convert_int(data.get('CrashObstacleOBBWidth', 0), password)
-    CrashObstacleOBBHeight_val = convert_int(data.get('CrashObstacleOBBHeight', 0), password)
+    CrashObstacleOBBWidth_val = convert_long(data.get('CrashObstacleOBBWidth', 0), password)
+    CrashObstacleOBBHeight_val = convert_long(data.get('CrashObstacleOBBHeight', 0), password)
     IsTSSBlockedNodeCheck_val = data.get('IsTSSBlockedNodeCheck', 0)
     NumberOfUses_val = convert_int(data.get('NumberOfUses', 0), password)
     InventoryOffsetX_val = encrypt_float(data.get('InventoryOffsetX', 0), password)
     InventoryOffsetY_val = encrypt_float(data.get('InventoryOffsetY', 0), password)
     InventoryOffsetZ_val = encrypt_float(data.get('InventoryOffsetZ', 0), password)
-    InteractionChar_val = convert_int(data.get('InteractionChar', 0), password)
-    CharacterInteractionStartDelay_val = convert_int(data.get('CharacterInteractionStartDelay', 0), password)
+    InteractionChar_val = convert_long(data.get('InteractionChar', 0), password)
+    CharacterInteractionStartDelay_val = convert_long(data.get('CharacterInteractionStartDelay', 0), password)
     GetOnStartEffectPath_off = builder.CreateString(encrypt_string(data.get('GetOnStartEffectPath', ''), password))
     GetOnEndEffectPath_off = builder.CreateString(encrypt_string(data.get('GetOnEndEffectPath', ''), password))
-    SummonerCharacterId_val = convert_int(data.get('SummonerCharacterId', 0), password)
+    SummonerCharacterId_val = convert_long(data.get('SummonerCharacterId', 0), password)
     InteractionFrame_val = convert_int(data.get('InteractionFrame', 0), password)
-    TSAInteractionAddDuration_val = convert_int(data.get('TSAInteractionAddDuration', 0), password)
+    TSAInteractionAddDuration_val = convert_long(data.get('TSAInteractionAddDuration', 0), password)
     InteractionStudentExSkillGroupId_off = builder.CreateString(encrypt_string(data.get('InteractionStudentExSkillGroupId', ''), password))
     InteractionSkillCardTexture_off = builder.CreateString(encrypt_string(data.get('InteractionSkillCardTexture', ''), password))
     InteractionSkillSpine_off = builder.CreateString(encrypt_string(data.get('InteractionSkillSpine', ''), password))
@@ -18777,11 +18835,11 @@ def pack_ExcelDB_TerrainAdaptationFactorExcel(builder: flatbuffers.Builder, data
     password = create_key("TerrainAdaptationFactor") if encrypt else None
     TerrainAdaptation_val = convert_int(data.get('TerrainAdaptation', 0), password)
     TerrainAdaptationStat_val = convert_int(data.get('TerrainAdaptationStat', 0), password)
-    ShotFactor_val = convert_int(data.get('ShotFactor', 0), password)
-    BlockFactor_val = convert_int(data.get('BlockFactor', 0), password)
-    AccuracyFactor_val = convert_int(data.get('AccuracyFactor', 0), password)
-    DodgeFactor_val = convert_int(data.get('DodgeFactor', 0), password)
-    AttackPowerFactor_val = convert_int(data.get('AttackPowerFactor', 0), password)
+    ShotFactor_val = convert_long(data.get('ShotFactor', 0), password)
+    BlockFactor_val = convert_long(data.get('BlockFactor', 0), password)
+    AccuracyFactor_val = convert_long(data.get('AccuracyFactor', 0), password)
+    DodgeFactor_val = convert_long(data.get('DodgeFactor', 0), password)
+    AttackPowerFactor_val = convert_long(data.get('AttackPowerFactor', 0), password)
     TerrainFactorDescription01_off = builder.CreateString(encrypt_string(data.get('TerrainFactorDescription01', ''), password))
     TerrainFactorDescription02_off = builder.CreateString(encrypt_string(data.get('TerrainFactorDescription02', ''), password))
     TerrainFactorDescription03_off = builder.CreateString(encrypt_string(data.get('TerrainFactorDescription03', ''), password))
@@ -18800,11 +18858,11 @@ def pack_ExcelDB_TerrainAdaptationFactorExcel(builder: flatbuffers.Builder, data
 
 def pack_ExcelDB_TimeAttackDungeonExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("TimeAttackDungeon") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     TimeAttackDungeonType_val = convert_int(data.get('TimeAttackDungeonType', 0), password)
     LocalizeEtcKey_val = convert_uint(data.get('LocalizeEtcKey', 0), password)
     IconPath_off = builder.CreateString(encrypt_string(data.get('IconPath', ''), password))
-    InformationGroupID_val = convert_int(data.get('InformationGroupID', 0), password)
+    InformationGroupID_val = convert_long(data.get('InformationGroupID', 0), password)
     ExcelDB.TimeAttackDungeonExcel.Start(builder)
     ExcelDB.TimeAttackDungeonExcel.AddIdField(builder, Id_val)
     ExcelDB.TimeAttackDungeonExcel.AddTimeAttackDungeonTypeField(builder, TimeAttackDungeonType_val)
@@ -18815,16 +18873,16 @@ def pack_ExcelDB_TimeAttackDungeonExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_TimeAttackDungeonGeasExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("TimeAttackDungeonGeas") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     TimeAttackDungeonType_val = convert_int(data.get('TimeAttackDungeonType', 0), password)
     LocalizeEtcKey_val = convert_uint(data.get('LocalizeEtcKey', 0), password)
-    BattleDuration_val = convert_int(data.get('BattleDuration', 0), password)
-    ClearDefaultPoint_val = convert_int(data.get('ClearDefaultPoint', 0), password)
-    ClearTimeWeightPoint_val = convert_int(data.get('ClearTimeWeightPoint', 0), password)
-    TimeWeightConst_val = convert_int(data.get('TimeWeightConst', 0), password)
+    BattleDuration_val = convert_long(data.get('BattleDuration', 0), password)
+    ClearDefaultPoint_val = convert_long(data.get('ClearDefaultPoint', 0), password)
+    ClearTimeWeightPoint_val = convert_long(data.get('ClearTimeWeightPoint', 0), password)
+    TimeWeightConst_val = convert_long(data.get('TimeWeightConst', 0), password)
     Difficulty_val = convert_int(data.get('Difficulty', 0), password)
     RecommandLevel_val = convert_int(data.get('RecommandLevel', 0), password)
-    GroundId_val = convert_int(data.get('GroundId', 0), password)
+    GroundId_val = convert_long(data.get('GroundId', 0), password)
     AllyPassiveSkillId_vec = 0
     if 'AllyPassiveSkillId' in data:
         AllyPassiveSkillId_items = data['AllyPassiveSkillId']
@@ -18891,8 +18949,8 @@ def pack_ExcelDB_TimeAttackDungeonGeasExcel(builder: flatbuffers.Builder, data: 
 
 def pack_ExcelDB_TimeAttackDungeonRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("TimeAttackDungeonReward") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    RewardMaxPoint_val = convert_int(data.get('RewardMaxPoint', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    RewardMaxPoint_val = convert_long(data.get('RewardMaxPoint', 0), password)
     RewardType_vec = 0
     if 'RewardType' in data:
         RewardType_items = data['RewardType']
@@ -18905,7 +18963,7 @@ def pack_ExcelDB_TimeAttackDungeonRewardExcel(builder: flatbuffers.Builder, data
         RewardMinPoint_items = data['RewardMinPoint']
         ExcelDB.TimeAttackDungeonRewardExcel.StartRewardMinPointFieldVector(builder, len(RewardMinPoint_items))
         for item in reversed(RewardMinPoint_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardMinPoint_vec = builder.EndVector()
     RewardParcelType_vec = 0
     if 'RewardParcelType' in data:
@@ -18919,21 +18977,21 @@ def pack_ExcelDB_TimeAttackDungeonRewardExcel(builder: flatbuffers.Builder, data
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.TimeAttackDungeonRewardExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardParcelDefaultAmount_vec = 0
     if 'RewardParcelDefaultAmount' in data:
         RewardParcelDefaultAmount_items = data['RewardParcelDefaultAmount']
         ExcelDB.TimeAttackDungeonRewardExcel.StartRewardParcelDefaultAmountFieldVector(builder, len(RewardParcelDefaultAmount_items))
         for item in reversed(RewardParcelDefaultAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelDefaultAmount_vec = builder.EndVector()
     RewardParcelMaxAmount_vec = 0
     if 'RewardParcelMaxAmount' in data:
         RewardParcelMaxAmount_items = data['RewardParcelMaxAmount']
         ExcelDB.TimeAttackDungeonRewardExcel.StartRewardParcelMaxAmountFieldVector(builder, len(RewardParcelMaxAmount_items))
         for item in reversed(RewardParcelMaxAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelMaxAmount_vec = builder.EndVector()
     ExcelDB.TimeAttackDungeonRewardExcel.Start(builder)
     ExcelDB.TimeAttackDungeonRewardExcel.AddIdField(builder, Id_val)
@@ -18948,21 +19006,21 @@ def pack_ExcelDB_TimeAttackDungeonRewardExcel(builder: flatbuffers.Builder, data
 
 def pack_ExcelDB_TimeAttackDungeonSeasonManageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("TimeAttackDungeonSeasonManage") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     StartDate_off = builder.CreateString(encrypt_string(data.get('StartDate', ''), password))
     EndNoteLabelStartDate_off = builder.CreateString(encrypt_string(data.get('EndNoteLabelStartDate', ''), password))
     EndDate_off = builder.CreateString(encrypt_string(data.get('EndDate', ''), password))
-    UISlot_val = convert_int(data.get('UISlot', 0), password)
-    DungeonId_val = convert_int(data.get('DungeonId', 0), password)
+    UISlot_val = convert_long(data.get('UISlot', 0), password)
+    DungeonId_val = convert_long(data.get('DungeonId', 0), password)
     DifficultyGeas_vec = 0
     if 'DifficultyGeas' in data:
         DifficultyGeas_items = data['DifficultyGeas']
         ExcelDB.TimeAttackDungeonSeasonManageExcel.StartDifficultyGeasFieldVector(builder, len(DifficultyGeas_items))
         for item in reversed(DifficultyGeas_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         DifficultyGeas_vec = builder.EndVector()
-    TimeAttackDungeonRewardId_val = convert_int(data.get('TimeAttackDungeonRewardId', 0), password)
-    RoomLifeTimeInSeconds_val = convert_int(data.get('RoomLifeTimeInSeconds', 0), password)
+    TimeAttackDungeonRewardId_val = convert_long(data.get('TimeAttackDungeonRewardId', 0), password)
+    RoomLifeTimeInSeconds_val = convert_long(data.get('RoomLifeTimeInSeconds', 0), password)
     ExcelDB.TimeAttackDungeonSeasonManageExcel.Start(builder)
     ExcelDB.TimeAttackDungeonSeasonManageExcel.AddIdField(builder, Id_val)
     ExcelDB.TimeAttackDungeonSeasonManageExcel.AddStartDateField(builder, StartDate_off)
@@ -18981,7 +19039,7 @@ def pack_ExcelDB_ToastExcel(builder: flatbuffers.Builder, data: dict, encrypt=Tr
     ToastType_val = convert_int(data.get('ToastType', 0), password)
     MissionId_val = convert_uint(data.get('MissionId', 0), password)
     TextId_val = convert_uint(data.get('TextId', 0), password)
-    LifeTime_val = convert_int(data.get('LifeTime', 0), password)
+    LifeTime_val = convert_long(data.get('LifeTime', 0), password)
     ExcelDB.ToastExcel.Start(builder)
     ExcelDB.ToastExcel.AddIdField(builder, Id_val)
     ExcelDB.ToastExcel.AddToastTypeField(builder, ToastType_val)
@@ -18992,14 +19050,14 @@ def pack_ExcelDB_ToastExcel(builder: flatbuffers.Builder, data: dict, encrypt=Tr
 
 def pack_ExcelDB_TrophyCollectionExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("TrophyCollection") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     LocalizeCodeId_val = convert_uint(data.get('LocalizeCodeId', 0), password)
     FurnitureId_vec = 0
     if 'FurnitureId' in data:
         FurnitureId_items = data['FurnitureId']
         ExcelDB.TrophyCollectionExcel.StartFurnitureIdFieldVector(builder, len(FurnitureId_items))
         for item in reversed(FurnitureId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         FurnitureId_vec = builder.EndVector()
     ExcelDB.TrophyCollectionExcel.Start(builder)
     ExcelDB.TrophyCollectionExcel.AddGroupIdField(builder, GroupId_val)
@@ -19009,7 +19067,7 @@ def pack_ExcelDB_TrophyCollectionExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_TutorialCharacterDialogExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("TutorialCharacterDialog") if encrypt else None
-    TalkId_val = convert_int(data.get('TalkId', 0), password)
+    TalkId_val = convert_long(data.get('TalkId', 0), password)
     AnimationName_off = builder.CreateString(encrypt_string(data.get('AnimationName', ''), password))
     LocalizeKR_off = builder.CreateString(encrypt_string(data.get('LocalizeKR', ''), password))
     LocalizeJP_off = builder.CreateString(encrypt_string(data.get('LocalizeJP', ''), password))
@@ -19024,11 +19082,11 @@ def pack_ExcelDB_TutorialCharacterDialogExcel(builder: flatbuffers.Builder, data
 
 def pack_ExcelDB_TutorialExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Tutorial") if encrypt else None
-    ID_val = convert_int(data.get('ID', 0), password)
+    ID_val = convert_long(data.get('ID', 0), password)
     CompletionReportEventName_off = builder.CreateString(encrypt_string(data.get('CompletionReportEventName', ''), password))
     CompulsoryTutorial_val = data.get('CompulsoryTutorial', 0)
     DescriptionTutorial_val = data.get('DescriptionTutorial', 0)
-    TutorialStageId_val = convert_int(data.get('TutorialStageId', 0), password)
+    TutorialStageId_val = convert_long(data.get('TutorialStageId', 0), password)
     UIName_vec = 0
     if 'UIName' in data:
         UIName_items = data['UIName']
@@ -19057,7 +19115,7 @@ def pack_ExcelDB_TutorialExcel(builder: flatbuffers.Builder, data: dict, encrypt
 
 def pack_ExcelDB_TutorialFailureImageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("TutorialFailureImage") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Contents_val = convert_int(data.get('Contents', 0), password)
     Type_off = builder.CreateString(encrypt_string(data.get('Type', ''), password))
     ImagePathKr_off = builder.CreateString(encrypt_string(data.get('ImagePathKr', ''), password))
@@ -19074,7 +19132,7 @@ def pack_ExcelDB_TutorialFailureImageExcel(builder: flatbuffers.Builder, data: d
 
 def pack_ExcelDB_UnderCoverStageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("UnderCoverStage") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     StageNameFile_off = builder.CreateString(encrypt_string(data.get('StageNameFile', ''), password))
     StageTryCount_val = convert_int(data.get('StageTryCount', 0), password)
     ApplySkip_val = data.get('ApplySkip', 0)
@@ -19095,7 +19153,7 @@ def pack_ExcelDB_UnderCoverStageExcel(builder: flatbuffers.Builder, data: dict, 
 
 def pack_ExcelDB_VideoExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Video") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Nation_vec = 0
     if 'Nation' in data:
         Nation_items = data['Nation']
@@ -19137,7 +19195,7 @@ def pack_ExcelDB_VideoExcel(builder: flatbuffers.Builder, data: dict, encrypt=Tr
 def pack_ExcelDB_VoiceCommonExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("VoiceCommon") if encrypt else None
     VoiceEvent_val = convert_int(data.get('VoiceEvent', 0), password)
-    Rate_val = convert_int(data.get('Rate', 0), password)
+    Rate_val = convert_long(data.get('Rate', 0), password)
     VoiceHash_vec = 0
     if 'VoiceHash' in data:
         VoiceHash_items = data['VoiceHash']
@@ -19153,7 +19211,7 @@ def pack_ExcelDB_VoiceCommonExcel(builder: flatbuffers.Builder, data: dict, encr
 
 def pack_ExcelDB_VoiceExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("Voice") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     Id_val = convert_uint(data.get('Id', 0), password)
     Nation_vec = 0
     if 'Nation' in data:
@@ -19208,9 +19266,9 @@ def pack_ExcelDB_VoiceLogicEffectExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_VoiceMailContentExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("VoiceMailContent") if encrypt else None
-    VoiceMailContentId_val = convert_int(data.get('VoiceMailContentId', 0), password)
-    VoiceMailId_val = convert_int(data.get('VoiceMailId', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    VoiceMailContentId_val = convert_long(data.get('VoiceMailContentId', 0), password)
+    VoiceMailId_val = convert_long(data.get('VoiceMailId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     LocalizeKR_off = builder.CreateString(encrypt_string(data.get('LocalizeKR', ''), password))
     LocalizeJP_off = builder.CreateString(encrypt_string(data.get('LocalizeJP', ''), password))
     VoiceId_off = builder.CreateString(encrypt_string(data.get('VoiceId', ''), password))
@@ -19225,7 +19283,7 @@ def pack_ExcelDB_VoiceMailContentExcel(builder: flatbuffers.Builder, data: dict,
 
 def pack_ExcelDB_VoiceMailContentRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("VoiceMailContentReward") if encrypt else None
-    VoiceMailRewardId_val = convert_int(data.get('VoiceMailRewardId', 0), password)
+    VoiceMailRewardId_val = convert_long(data.get('VoiceMailRewardId', 0), password)
     RewardParcelType_vec = 0
     if 'RewardParcelType' in data:
         RewardParcelType_items = data['RewardParcelType']
@@ -19238,14 +19296,14 @@ def pack_ExcelDB_VoiceMailContentRewardExcel(builder: flatbuffers.Builder, data:
         RewardParcelId_items = data['RewardParcelId']
         ExcelDB.VoiceMailContentRewardExcel.StartRewardParcelIdFieldVector(builder, len(RewardParcelId_items))
         for item in reversed(RewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelId_vec = builder.EndVector()
     RewardParcelAmount_vec = 0
     if 'RewardParcelAmount' in data:
         RewardParcelAmount_items = data['RewardParcelAmount']
         ExcelDB.VoiceMailContentRewardExcel.StartRewardParcelAmountFieldVector(builder, len(RewardParcelAmount_items))
         for item in reversed(RewardParcelAmount_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         RewardParcelAmount_vec = builder.EndVector()
     ExcelDB.VoiceMailContentRewardExcel.Start(builder)
     ExcelDB.VoiceMailContentRewardExcel.AddVoiceMailRewardIdField(builder, VoiceMailRewardId_val)
@@ -19256,19 +19314,19 @@ def pack_ExcelDB_VoiceMailContentRewardExcel(builder: flatbuffers.Builder, data:
 
 def pack_ExcelDB_VoiceMailExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("VoiceMail") if encrypt else None
-    VoiceMailId_val = convert_int(data.get('VoiceMailId', 0), password)
-    CharacterId_val = convert_int(data.get('CharacterId', 0), password)
+    VoiceMailId_val = convert_long(data.get('VoiceMailId', 0), password)
+    CharacterId_val = convert_long(data.get('CharacterId', 0), password)
     VoiceMailType_val = convert_int(data.get('VoiceMailType', 0), password)
-    UnlockFavorLevel_val = convert_int(data.get('UnlockFavorLevel', 0), password)
+    UnlockFavorLevel_val = convert_long(data.get('UnlockFavorLevel', 0), password)
     PreConditionVoiceMailId_vec = 0
     if 'PreConditionVoiceMailId' in data:
         PreConditionVoiceMailId_items = data['PreConditionVoiceMailId']
         ExcelDB.VoiceMailExcel.StartPreConditionVoiceMailIdFieldVector(builder, len(PreConditionVoiceMailId_items))
         for item in reversed(PreConditionVoiceMailId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         PreConditionVoiceMailId_vec = builder.EndVector()
-    VoiceMailRewardId_val = convert_int(data.get('VoiceMailRewardId', 0), password)
-    GroupDuration_val = convert_int(data.get('GroupDuration', 0), password)
+    VoiceMailRewardId_val = convert_long(data.get('VoiceMailRewardId', 0), password)
+    GroupDuration_val = convert_long(data.get('GroupDuration', 0), password)
     GroupVolumes_vec = 0
     if 'GroupVolumes' in data:
         GroupVolumes_items = data['GroupVolumes']
@@ -19289,9 +19347,9 @@ def pack_ExcelDB_VoiceMailExcel(builder: flatbuffers.Builder, data: dict, encryp
 
 def pack_ExcelDB_VoiceRoomExceptionExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("VoiceRoomException") if encrypt else None
-    CostumeUniqueId_val = convert_int(data.get('CostumeUniqueId', 0), password)
+    CostumeUniqueId_val = convert_long(data.get('CostumeUniqueId', 0), password)
     LinkedCharacterVoicePrintType_val = convert_int(data.get('LinkedCharacterVoicePrintType', 0), password)
-    LinkedCostumeUniqueId_val = convert_int(data.get('LinkedCostumeUniqueId', 0), password)
+    LinkedCostumeUniqueId_val = convert_long(data.get('LinkedCostumeUniqueId', 0), password)
     ExcelDB.VoiceRoomExceptionExcel.Start(builder)
     ExcelDB.VoiceRoomExceptionExcel.AddCostumeUniqueIdField(builder, CostumeUniqueId_val)
     ExcelDB.VoiceRoomExceptionExcel.AddLinkedCharacterVoicePrintTypeField(builder, LinkedCharacterVoicePrintType_val)
@@ -19300,7 +19358,7 @@ def pack_ExcelDB_VoiceRoomExceptionExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_VoiceSpineExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("VoiceSpine") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     Id_val = convert_uint(data.get('Id', 0), password)
     Nation_vec = 0
     if 'Nation' in data:
@@ -19334,7 +19392,7 @@ def pack_ExcelDB_VoiceSpineExcel(builder: flatbuffers.Builder, data: dict, encry
 
 def pack_ExcelDB_VoiceTimelineExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("VoiceTimeline") if encrypt else None
-    UniqueId_val = convert_int(data.get('UniqueId', 0), password)
+    UniqueId_val = convert_long(data.get('UniqueId', 0), password)
     Id_val = convert_uint(data.get('Id', 0), password)
     Nation_vec = 0
     if 'Nation' in data:
@@ -19368,11 +19426,11 @@ def pack_ExcelDB_VoiceTimelineExcel(builder: flatbuffers.Builder, data: dict, en
 
 def pack_ExcelDB_WeekDungeonExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("WeekDungeon") if encrypt else None
-    StageId_val = convert_int(data.get('StageId', 0), password)
+    StageId_val = convert_long(data.get('StageId', 0), password)
     WeekDungeonType_val = encrypt_float(data.get('WeekDungeonType', 0), password)
     Difficulty_val = convert_int(data.get('Difficulty', 0), password)
-    BattleDuration_val = convert_int(data.get('BattleDuration', 0), password)
-    PrevStageId_val = convert_int(data.get('PrevStageId', 0), password)
+    BattleDuration_val = convert_long(data.get('BattleDuration', 0), password)
+    PrevStageId_val = convert_long(data.get('PrevStageId', 0), password)
     StageEnterCostType_vec = 0
     if 'StageEnterCostType' in data:
         StageEnterCostType_items = data['StageEnterCostType']
@@ -19385,7 +19443,7 @@ def pack_ExcelDB_WeekDungeonExcel(builder: flatbuffers.Builder, data: dict, encr
         StageEnterCostId_items = data['StageEnterCostId']
         ExcelDB.WeekDungeonExcel.StartStageEnterCostIdFieldVector(builder, len(StageEnterCostId_items))
         for item in reversed(StageEnterCostId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         StageEnterCostId_vec = builder.EndVector()
     StageEnterCostAmount_vec = 0
     if 'StageEnterCostAmount' in data:
@@ -19410,17 +19468,17 @@ def pack_ExcelDB_WeekDungeonExcel(builder: flatbuffers.Builder, data: dict, encr
             builder.PrependInt32(convert_int(item, password))
         StarGoalAmount_vec = builder.EndVector()
     StageTopography_val = convert_int(data.get('StageTopography', 0), password)
-    RecommandLevel_val = convert_int(data.get('RecommandLevel', 0), password)
-    StageRewardId_val = convert_int(data.get('StageRewardId', 0), password)
-    PlayTimeLimitInSeconds_val = convert_int(data.get('PlayTimeLimitInSeconds', 0), password)
-    BattleRewardExp_val = convert_int(data.get('BattleRewardExp', 0), password)
-    BattleRewardPlayerExp_val = convert_int(data.get('BattleRewardPlayerExp', 0), password)
+    RecommandLevel_val = convert_long(data.get('RecommandLevel', 0), password)
+    StageRewardId_val = convert_long(data.get('StageRewardId', 0), password)
+    PlayTimeLimitInSeconds_val = convert_long(data.get('PlayTimeLimitInSeconds', 0), password)
+    BattleRewardExp_val = convert_long(data.get('BattleRewardExp', 0), password)
+    BattleRewardPlayerExp_val = convert_long(data.get('BattleRewardPlayerExp', 0), password)
     GroupBuffID_vec = 0
     if 'GroupBuffID' in data:
         GroupBuffID_items = data['GroupBuffID']
         ExcelDB.WeekDungeonExcel.StartGroupBuffIDFieldVector(builder, len(GroupBuffID_items))
         for item in reversed(GroupBuffID_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         GroupBuffID_vec = builder.EndVector()
     EchelonExtensionType_val = convert_int(data.get('EchelonExtensionType', 0), password)
     EchelonRecommendPresetId_val = convert_int(data.get('EchelonRecommendPresetId', 0), password)
@@ -19458,7 +19516,7 @@ def pack_ExcelDB_WeekDungeonExcel(builder: flatbuffers.Builder, data: dict, encr
 
 def pack_ExcelDB_WeekDungeonGroupBuffExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("WeekDungeonGroupBuff") if encrypt else None
-    WeekDungeonBuffId_val = convert_int(data.get('WeekDungeonBuffId', 0), password)
+    WeekDungeonBuffId_val = convert_long(data.get('WeekDungeonBuffId', 0), password)
     School_val = convert_int(data.get('School', 0), password)
     RecommandLocalizeEtcId_val = convert_uint(data.get('RecommandLocalizeEtcId', 0), password)
     FormationLocalizeEtcId_val = convert_uint(data.get('FormationLocalizeEtcId', 0), password)
@@ -19488,12 +19546,12 @@ def pack_ExcelDB_WeekDungeonOpenScheduleExcel(builder: flatbuffers.Builder, data
 
 def pack_ExcelDB_WeekDungeonRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("WeekDungeonReward") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     DungeonType_val = encrypt_float(data.get('DungeonType', 0), password)
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardParcelId_val = convert_int(data.get('RewardParcelId', 0), password)
-    RewardParcelAmount_val = convert_int(data.get('RewardParcelAmount', 0), password)
-    RewardParcelProbability_val = convert_int(data.get('RewardParcelProbability', 0), password)
+    RewardParcelId_val = convert_long(data.get('RewardParcelId', 0), password)
+    RewardParcelAmount_val = convert_long(data.get('RewardParcelAmount', 0), password)
+    RewardParcelProbability_val = convert_long(data.get('RewardParcelProbability', 0), password)
     IsDisplayed_val = data.get('IsDisplayed', 0)
     DropItemModelPrefabPath_off = builder.CreateString(encrypt_string(data.get('DropItemModelPrefabPath', ''), password))
     ExcelDB.WeekDungeonRewardExcel.Start(builder)
@@ -19509,13 +19567,13 @@ def pack_ExcelDB_WeekDungeonRewardExcel(builder: flatbuffers.Builder, data: dict
 
 def pack_ExcelDB_WelcomeCampaignAttendanceRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("WelcomeCampaignAttendanceReward") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    SeasonId_val = convert_int(data.get('SeasonId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    SeasonId_val = convert_long(data.get('SeasonId', 0), password)
     CountCheckType_val = convert_int(data.get('CountCheckType', 0), password)
-    Day_val = convert_int(data.get('Day', 0), password)
+    Day_val = convert_long(data.get('Day', 0), password)
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardId_val = convert_int(data.get('RewardId', 0), password)
-    RewardAmount_val = convert_int(data.get('RewardAmount', 0), password)
+    RewardId_val = convert_long(data.get('RewardId', 0), password)
+    RewardAmount_val = convert_long(data.get('RewardAmount', 0), password)
     ExcelDB.WelcomeCampaignAttendanceRewardExcel.Start(builder)
     ExcelDB.WelcomeCampaignAttendanceRewardExcel.AddIdField(builder, Id_val)
     ExcelDB.WelcomeCampaignAttendanceRewardExcel.AddSeasonIdField(builder, SeasonId_val)
@@ -19528,10 +19586,10 @@ def pack_ExcelDB_WelcomeCampaignAttendanceRewardExcel(builder: flatbuffers.Build
 
 def pack_ExcelDB_WelcomeCampaignEnterRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("WelcomeCampaignEnterReward") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     RewardParcelType_val = convert_int(data.get('RewardParcelType', 0), password)
-    RewardParcelUniqueID_val = convert_int(data.get('RewardParcelUniqueID', 0), password)
-    RewardAmount_val = convert_int(data.get('RewardAmount', 0), password)
+    RewardParcelUniqueID_val = convert_long(data.get('RewardParcelUniqueID', 0), password)
+    RewardAmount_val = convert_long(data.get('RewardAmount', 0), password)
     ExcelDB.WelcomeCampaignEnterRewardExcel.Start(builder)
     ExcelDB.WelcomeCampaignEnterRewardExcel.AddGroupIdField(builder, GroupId_val)
     ExcelDB.WelcomeCampaignEnterRewardExcel.AddRewardParcelTypeField(builder, RewardParcelType_val)
@@ -19541,8 +19599,8 @@ def pack_ExcelDB_WelcomeCampaignEnterRewardExcel(builder: flatbuffers.Builder, d
 
 def pack_ExcelDB_WelcomeCampaignMissionExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("WelcomeCampaignMission") if encrypt else None
-    SeasonId_val = convert_int(data.get('SeasonId', 0), password)
-    Id_val = convert_int(data.get('Id', 0), password)
+    SeasonId_val = convert_long(data.get('SeasonId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     Category_val = convert_int(data.get('Category', 0), password)
     IsLegacy_val = data.get('IsLegacy', 0)
     Day_val = convert_int(data.get('Day', 0), password)
@@ -19551,7 +19609,7 @@ def pack_ExcelDB_WelcomeCampaignMissionExcel(builder: flatbuffers.Builder, data:
         PreMissionId_items = data['PreMissionId']
         ExcelDB.WelcomeCampaignMissionExcel.StartPreMissionIdFieldVector(builder, len(PreMissionId_items))
         for item in reversed(PreMissionId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         PreMissionId_vec = builder.EndVector()
     Description_val = convert_uint(data.get('Description', 0), password)
     ToastDisplayType_val = convert_int(data.get('ToastDisplayType', 0), password)
@@ -19566,13 +19624,13 @@ def pack_ExcelDB_WelcomeCampaignMissionExcel(builder: flatbuffers.Builder, data:
         ShortcutUI_vec = builder.EndVector()
     CompleteConditionDayBlock_val = data.get('CompleteConditionDayBlock', 0)
     CompleteConditionType_val = convert_int(data.get('CompleteConditionType', 0), password)
-    CompleteConditionCount_val = convert_int(data.get('CompleteConditionCount', 0), password)
+    CompleteConditionCount_val = convert_long(data.get('CompleteConditionCount', 0), password)
     CompleteConditionParameter_vec = 0
     if 'CompleteConditionParameter' in data:
         CompleteConditionParameter_items = data['CompleteConditionParameter']
         ExcelDB.WelcomeCampaignMissionExcel.StartCompleteConditionParameterFieldVector(builder, len(CompleteConditionParameter_items))
         for item in reversed(CompleteConditionParameter_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         CompleteConditionParameter_vec = builder.EndVector()
     CompleteConditionParameterTag_vec = 0
     if 'CompleteConditionParameterTag' in data:
@@ -19594,7 +19652,7 @@ def pack_ExcelDB_WelcomeCampaignMissionExcel(builder: flatbuffers.Builder, data:
         MissionRewardParcelId_items = data['MissionRewardParcelId']
         ExcelDB.WelcomeCampaignMissionExcel.StartMissionRewardParcelIdFieldVector(builder, len(MissionRewardParcelId_items))
         for item in reversed(MissionRewardParcelId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         MissionRewardParcelId_vec = builder.EndVector()
     MissionRewardAmount_vec = 0
     if 'MissionRewardAmount' in data:
@@ -19628,7 +19686,7 @@ def pack_ExcelDB_WelcomeCampaignMissionExcel(builder: flatbuffers.Builder, data:
 def pack_ExcelDB_WelcomeCampaignRewardIncreaseExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("WelcomeCampaignRewardIncrease") if encrypt else None
     Id_val = convert_int(data.get('Id', 0), password)
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     LocalizeCodeId_val = convert_uint(data.get('LocalizeCodeId', 0), password)
     IconPath_off = builder.CreateString(encrypt_string(data.get('IconPath', ''), password))
     EventTargetType_val = convert_int(data.get('EventTargetType', 0), password)
@@ -19646,20 +19704,20 @@ def pack_ExcelDB_WelcomeCampaignRewardIncreaseExcel(builder: flatbuffers.Builder
 
 def pack_ExcelDB_WelcomeCampaignSeasonExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("WelcomeCampaignSeason") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     TitleLocalizeCode_val = convert_uint(data.get('TitleLocalizeCode', 0), password)
     TargetGroup_val = convert_int(data.get('TargetGroup', 0), password)
     ActiveOrder_val = convert_int(data.get('ActiveOrder', 0), password)
     StartDate_off = builder.CreateString(encrypt_string(data.get('StartDate', ''), password))
     EndDate_off = builder.CreateString(encrypt_string(data.get('EndDate', ''), password))
-    ExpiryDate_val = convert_int(data.get('ExpiryDate', 0), password)
+    ExpiryDate_val = convert_long(data.get('ExpiryDate', 0), password)
     EnterIconImage_off = builder.CreateString(encrypt_string(data.get('EnterIconImage', ''), password))
     BackgroundImage_off = builder.CreateString(encrypt_string(data.get('BackgroundImage', ''), password))
     TitleImage_off = builder.CreateString(encrypt_string(data.get('TitleImage', ''), password))
-    EnterRewardGroupId_val = convert_int(data.get('EnterRewardGroupId', 0), password)
-    RewardIncreaseId_val = convert_int(data.get('RewardIncreaseId', 0), password)
-    MaximumLoginCount_val = convert_int(data.get('MaximumLoginCount', 0), password)
-    AttendanceBookSize_val = convert_int(data.get('AttendanceBookSize', 0), password)
+    EnterRewardGroupId_val = convert_long(data.get('EnterRewardGroupId', 0), password)
+    RewardIncreaseId_val = convert_long(data.get('RewardIncreaseId', 0), password)
+    MaximumLoginCount_val = convert_long(data.get('MaximumLoginCount', 0), password)
+    AttendanceBookSize_val = convert_long(data.get('AttendanceBookSize', 0), password)
     ContinuousAttendance_val = data.get('ContinuousAttendance', 0)
     ExcelDB.WelcomeCampaignSeasonExcel.Start(builder)
     ExcelDB.WelcomeCampaignSeasonExcel.AddIdField(builder, Id_val)
@@ -19681,30 +19739,30 @@ def pack_ExcelDB_WelcomeCampaignSeasonExcel(builder: flatbuffers.Builder, data: 
 
 def pack_ExcelDB_WorldRaidBossGroupExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("WorldRaidBossGroup") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
-    WorldRaidBossGroupId_val = convert_int(data.get('WorldRaidBossGroupId', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
+    WorldRaidBossGroupId_val = convert_long(data.get('WorldRaidBossGroupId', 0), password)
     WorldBossName_off = builder.CreateString(encrypt_string(data.get('WorldBossName', ''), password))
     WorldBossPopupPortrait_off = builder.CreateString(encrypt_string(data.get('WorldBossPopupPortrait', ''), password))
     WorldBossPopupBG_off = builder.CreateString(encrypt_string(data.get('WorldBossPopupBG', ''), password))
     WorldBossParcelPortrait_off = builder.CreateString(encrypt_string(data.get('WorldBossParcelPortrait', ''), password))
     WorldBossListParcel_off = builder.CreateString(encrypt_string(data.get('WorldBossListParcel', ''), password))
-    WorldBossHP_val = convert_int(data.get('WorldBossHP', 0), password)
+    WorldBossHP_val = convert_long(data.get('WorldBossHP', 0), password)
     UIHideBeforeSpawn_val = data.get('UIHideBeforeSpawn', 0)
     HideAnotherBossKilled_val = data.get('HideAnotherBossKilled', 0)
-    WorldBossClearRewardGroupId_val = convert_int(data.get('WorldBossClearRewardGroupId', 0), password)
+    WorldBossClearRewardGroupId_val = convert_long(data.get('WorldBossClearRewardGroupId', 0), password)
     AnotherBossKilled_vec = 0
     if 'AnotherBossKilled' in data:
         AnotherBossKilled_items = data['AnotherBossKilled']
         ExcelDB.WorldRaidBossGroupExcel.StartAnotherBossKilledFieldVector(builder, len(AnotherBossKilled_items))
         for item in reversed(AnotherBossKilled_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         AnotherBossKilled_vec = builder.EndVector()
-    EchelonConstraintGroupId_val = convert_int(data.get('EchelonConstraintGroupId', 0), password)
+    EchelonConstraintGroupId_val = convert_long(data.get('EchelonConstraintGroupId', 0), password)
     ExclusiveOperatorBossSpawn_off = builder.CreateString(encrypt_string(data.get('ExclusiveOperatorBossSpawn', ''), password))
     ExclusiveOperatorBossKill_off = builder.CreateString(encrypt_string(data.get('ExclusiveOperatorBossKill', ''), password))
     ExclusiveOperatorScenarioBattle_off = builder.CreateString(encrypt_string(data.get('ExclusiveOperatorScenarioBattle', ''), password))
     ExclusiveOperatorBossDamaged_off = builder.CreateString(encrypt_string(data.get('ExclusiveOperatorBossDamaged', ''), password))
-    BossGroupOpenCondition_val = convert_int(data.get('BossGroupOpenCondition', 0), password)
+    BossGroupOpenCondition_val = convert_long(data.get('BossGroupOpenCondition', 0), password)
     ExcelDB.WorldRaidBossGroupExcel.Start(builder)
     ExcelDB.WorldRaidBossGroupExcel.AddIdField(builder, Id_val)
     ExcelDB.WorldRaidBossGroupExcel.AddWorldRaidBossGroupIdField(builder, WorldRaidBossGroupId_val)
@@ -19728,7 +19786,7 @@ def pack_ExcelDB_WorldRaidBossGroupExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_WorldRaidConditionExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("WorldRaidCondition") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     LockUI_vec = 0
     if 'LockUI' in data:
         LockUI_items = data['LockUI']
@@ -19738,20 +19796,20 @@ def pack_ExcelDB_WorldRaidConditionExcel(builder: flatbuffers.Builder, data: dic
             builder.PrependUOffsetTRelative(offset)
         LockUI_vec = builder.EndVector()
     HideWhenLocked_val = data.get('HideWhenLocked', 0)
-    AccountLevel_val = convert_int(data.get('AccountLevel', 0), password)
+    AccountLevel_val = convert_long(data.get('AccountLevel', 0), password)
     ScenarioModeId_vec = 0
     if 'ScenarioModeId' in data:
         ScenarioModeId_items = data['ScenarioModeId']
         ExcelDB.WorldRaidConditionExcel.StartScenarioModeIdFieldVector(builder, len(ScenarioModeId_items))
         for item in reversed(ScenarioModeId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ScenarioModeId_vec = builder.EndVector()
     CampaignStageID_vec = 0
     if 'CampaignStageID' in data:
         CampaignStageID_items = data['CampaignStageID']
         ExcelDB.WorldRaidConditionExcel.StartCampaignStageIDFieldVector(builder, len(CampaignStageID_items))
         for item in reversed(CampaignStageID_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         CampaignStageID_vec = builder.EndVector()
     MultipleConditionCheckType_val = convert_int(data.get('MultipleConditionCheckType', 0), password)
     AfterWhenDate_off = builder.CreateString(encrypt_string(data.get('AfterWhenDate', ''), password))
@@ -19760,7 +19818,7 @@ def pack_ExcelDB_WorldRaidConditionExcel(builder: flatbuffers.Builder, data: dic
         WorldRaidBossKill_items = data['WorldRaidBossKill']
         ExcelDB.WorldRaidConditionExcel.StartWorldRaidBossKillFieldVector(builder, len(WorldRaidBossKill_items))
         for item in reversed(WorldRaidBossKill_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         WorldRaidBossKill_vec = builder.EndVector()
     ExcelDB.WorldRaidConditionExcel.Start(builder)
     ExcelDB.WorldRaidConditionExcel.AddIdField(builder, Id_val)
@@ -19776,8 +19834,8 @@ def pack_ExcelDB_WorldRaidConditionExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_WorldRaidFavorBuffExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("WorldRaidFavorBuff") if encrypt else None
-    WorldRaidFavorRank_val = convert_int(data.get('WorldRaidFavorRank', 0), password)
-    WorldRaidFavorRankBonus_val = convert_int(data.get('WorldRaidFavorRankBonus', 0), password)
+    WorldRaidFavorRank_val = convert_long(data.get('WorldRaidFavorRank', 0), password)
+    WorldRaidFavorRankBonus_val = convert_long(data.get('WorldRaidFavorRankBonus', 0), password)
     ExcelDB.WorldRaidFavorBuffExcel.Start(builder)
     ExcelDB.WorldRaidFavorBuffExcel.AddWorldRaidFavorRankField(builder, WorldRaidFavorRank_val)
     ExcelDB.WorldRaidFavorBuffExcel.AddWorldRaidFavorRankBonusField(builder, WorldRaidFavorRankBonus_val)
@@ -19785,15 +19843,15 @@ def pack_ExcelDB_WorldRaidFavorBuffExcel(builder: flatbuffers.Builder, data: dic
 
 def pack_ExcelDB_WorldRaidSeasonManageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("WorldRaidSeasonManage") if encrypt else None
-    SeasonId_val = convert_int(data.get('SeasonId', 0), password)
-    PhaseId_val = convert_int(data.get('PhaseId', 0), password)
+    SeasonId_val = convert_long(data.get('SeasonId', 0), password)
+    PhaseId_val = convert_long(data.get('PhaseId', 0), password)
     EnterTicket_val = convert_int(data.get('EnterTicket', 0), password)
     WorldRaidLobbyScene_off = builder.CreateString(encrypt_string(data.get('WorldRaidLobbyScene', ''), password))
     WorldRaidLobbyBanner_off = builder.CreateString(encrypt_string(data.get('WorldRaidLobbyBanner', ''), password))
     WorldRaidLobbyBG_off = builder.CreateString(encrypt_string(data.get('WorldRaidLobbyBG', ''), password))
     WorldRaidLobbyBannerShow_val = data.get('WorldRaidLobbyBannerShow', 0)
-    SeasonOpenCondition_val = convert_int(data.get('SeasonOpenCondition', 0), password)
-    WorldRaidLobbyEnterScenario_val = convert_int(data.get('WorldRaidLobbyEnterScenario', 0), password)
+    SeasonOpenCondition_val = convert_long(data.get('SeasonOpenCondition', 0), password)
+    WorldRaidLobbyEnterScenario_val = convert_long(data.get('WorldRaidLobbyEnterScenario', 0), password)
     CanPlayNotSeasonTime_val = data.get('CanPlayNotSeasonTime', 0)
     WorldRaidUniqueThemeLobbyUI_val = data.get('WorldRaidUniqueThemeLobbyUI', 0)
     WorldRaidUniqueThemeName_off = builder.CreateString(encrypt_string(data.get('WorldRaidUniqueThemeName', ''), password))
@@ -19806,7 +19864,7 @@ def pack_ExcelDB_WorldRaidSeasonManageExcel(builder: flatbuffers.Builder, data: 
         OpenRaidBossGroupId_items = data['OpenRaidBossGroupId']
         ExcelDB.WorldRaidSeasonManageExcel.StartOpenRaidBossGroupIdFieldVector(builder, len(OpenRaidBossGroupId_items))
         for item in reversed(OpenRaidBossGroupId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         OpenRaidBossGroupId_vec = builder.EndVector()
     BossSpawnTime_vec = 0
     if 'BossSpawnTime' in data:
@@ -19829,14 +19887,14 @@ def pack_ExcelDB_WorldRaidSeasonManageExcel(builder: flatbuffers.Builder, data: 
         ScenarioOutputConditionId_items = data['ScenarioOutputConditionId']
         ExcelDB.WorldRaidSeasonManageExcel.StartScenarioOutputConditionIdFieldVector(builder, len(ScenarioOutputConditionId_items))
         for item in reversed(ScenarioOutputConditionId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ScenarioOutputConditionId_vec = builder.EndVector()
     ConditionScenarioGroupid_vec = 0
     if 'ConditionScenarioGroupid' in data:
         ConditionScenarioGroupid_items = data['ConditionScenarioGroupid']
         ExcelDB.WorldRaidSeasonManageExcel.StartConditionScenarioGroupidFieldVector(builder, len(ConditionScenarioGroupid_items))
         for item in reversed(ConditionScenarioGroupid_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         ConditionScenarioGroupid_vec = builder.EndVector()
     WorldRaidMapEnterOperator_off = builder.CreateString(encrypt_string(data.get('WorldRaidMapEnterOperator', ''), password))
     UseFavorRankBuff_val = data.get('UseFavorRankBuff', 0)
@@ -19868,29 +19926,29 @@ def pack_ExcelDB_WorldRaidSeasonManageExcel(builder: flatbuffers.Builder, data: 
 
 def pack_ExcelDB_WorldRaidStageExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("WorldRaidStage") if encrypt else None
-    Id_val = convert_int(data.get('Id', 0), password)
+    Id_val = convert_long(data.get('Id', 0), password)
     UseBossIndex_val = data.get('UseBossIndex', 0)
     UseBossAIPhaseSync_val = data.get('UseBossAIPhaseSync', 0)
-    WorldRaidBossGroupId_val = convert_int(data.get('WorldRaidBossGroupId', 0), password)
+    WorldRaidBossGroupId_val = convert_long(data.get('WorldRaidBossGroupId', 0), password)
     PortraitPath_off = builder.CreateString(encrypt_string(data.get('PortraitPath', ''), password))
     BGPath_off = builder.CreateString(encrypt_string(data.get('BGPath', ''), password))
-    RaidCharacterId_val = convert_int(data.get('RaidCharacterId', 0), password)
+    RaidCharacterId_val = convert_long(data.get('RaidCharacterId', 0), password)
     BossCharacterId_vec = 0
     if 'BossCharacterId' in data:
         BossCharacterId_items = data['BossCharacterId']
         ExcelDB.WorldRaidStageExcel.StartBossCharacterIdFieldVector(builder, len(BossCharacterId_items))
         for item in reversed(BossCharacterId_items):
-            builder.PrependInt32(convert_int(item, password))
+            builder.PrependInt64(convert_long(item, password))
         BossCharacterId_vec = builder.EndVector()
-    AssistCharacterLimitCount_val = convert_int(data.get('AssistCharacterLimitCount', 0), password)
+    AssistCharacterLimitCount_val = convert_long(data.get('AssistCharacterLimitCount', 0), password)
     WorldRaidDifficulty_val = convert_int(data.get('WorldRaidDifficulty', 0), password)
     DifficultyOpenCondition_val = data.get('DifficultyOpenCondition', 0)
-    RaidEnterAmount_val = convert_int(data.get('RaidEnterAmount', 0), password)
-    ReEnterAmount_val = convert_int(data.get('ReEnterAmount', 0), password)
-    BattleDuration_val = convert_int(data.get('BattleDuration', 0), password)
-    GroundId_val = convert_int(data.get('GroundId', 0), password)
-    RaidBattleEndRewardGroupId_val = convert_int(data.get('RaidBattleEndRewardGroupId', 0), password)
-    RaidRewardGroupId_val = convert_int(data.get('RaidRewardGroupId', 0), password)
+    RaidEnterAmount_val = convert_long(data.get('RaidEnterAmount', 0), password)
+    ReEnterAmount_val = convert_long(data.get('ReEnterAmount', 0), password)
+    BattleDuration_val = convert_long(data.get('BattleDuration', 0), password)
+    GroundId_val = convert_long(data.get('GroundId', 0), password)
+    RaidBattleEndRewardGroupId_val = convert_long(data.get('RaidBattleEndRewardGroupId', 0), password)
+    RaidRewardGroupId_val = convert_long(data.get('RaidRewardGroupId', 0), password)
     BattleReadyTimelinePath_vec = 0
     if 'BattleReadyTimelinePath' in data:
         BattleReadyTimelinePath_items = data['BattleReadyTimelinePath']
@@ -19915,15 +19973,15 @@ def pack_ExcelDB_WorldRaidStageExcel(builder: flatbuffers.Builder, data: dict, e
         BattleReadyTimelinePhaseEnd_vec = builder.EndVector()
     VictoryTimelinePath_off = builder.CreateString(encrypt_string(data.get('VictoryTimelinePath', ''), password))
     PhaseChangeTimelinePath_off = builder.CreateString(encrypt_string(data.get('PhaseChangeTimelinePath', ''), password))
-    TimeLinePhase_val = convert_int(data.get('TimeLinePhase', 0), password)
-    EnterScenarioKey_val = convert_int(data.get('EnterScenarioKey', 0), password)
-    ClearScenarioKey_val = convert_int(data.get('ClearScenarioKey', 0), password)
+    TimeLinePhase_val = convert_long(data.get('TimeLinePhase', 0), password)
+    EnterScenarioKey_val = convert_long(data.get('EnterScenarioKey', 0), password)
+    ClearScenarioKey_val = convert_long(data.get('ClearScenarioKey', 0), password)
     UseFixedEchelon_val = data.get('UseFixedEchelon', 0)
-    FixedEchelonId_val = convert_int(data.get('FixedEchelonId', 0), password)
+    FixedEchelonId_val = convert_long(data.get('FixedEchelonId', 0), password)
     IsRaidScenarioBattle_val = data.get('IsRaidScenarioBattle', 0)
     ShowSkillCard_val = data.get('ShowSkillCard', 0)
     BossBGInfoKey_val = convert_uint(data.get('BossBGInfoKey', 0), password)
-    DamageToWorldBoss_val = convert_int(data.get('DamageToWorldBoss', 0), password)
+    DamageToWorldBoss_val = convert_long(data.get('DamageToWorldBoss', 0), password)
     AllyPassiveSkill_vec = 0
     if 'AllyPassiveSkill' in data:
         AllyPassiveSkill_items = data['AllyPassiveSkill']
@@ -19981,12 +20039,12 @@ def pack_ExcelDB_WorldRaidStageExcel(builder: flatbuffers.Builder, data: dict, e
 
 def pack_ExcelDB_WorldRaidStageRewardExcel(builder: flatbuffers.Builder, data: dict, encrypt=True) -> int:
     password = create_key("WorldRaidStageReward") if encrypt else None
-    GroupId_val = convert_int(data.get('GroupId', 0), password)
+    GroupId_val = convert_long(data.get('GroupId', 0), password)
     IsClearStageRewardHideInfo_val = data.get('IsClearStageRewardHideInfo', 0)
-    ClearStageRewardProb_val = convert_int(data.get('ClearStageRewardProb', 0), password)
+    ClearStageRewardProb_val = convert_long(data.get('ClearStageRewardProb', 0), password)
     ClearStageRewardParcelType_val = convert_int(data.get('ClearStageRewardParcelType', 0), password)
-    ClearStageRewardParcelUniqueID_val = convert_int(data.get('ClearStageRewardParcelUniqueID', 0), password)
-    ClearStageRewardAmount_val = convert_int(data.get('ClearStageRewardAmount', 0), password)
+    ClearStageRewardParcelUniqueID_val = convert_long(data.get('ClearStageRewardParcelUniqueID', 0), password)
+    ClearStageRewardAmount_val = convert_long(data.get('ClearStageRewardAmount', 0), password)
     ExcelDB.WorldRaidStageRewardExcel.Start(builder)
     ExcelDB.WorldRaidStageRewardExcel.AddGroupIdField(builder, GroupId_val)
     ExcelDB.WorldRaidStageRewardExcel.AddIsClearStageRewardHideInfoField(builder, IsClearStageRewardHideInfo_val)
@@ -20745,6 +20803,16 @@ def pack_Excel_TacticTimeAttackSimulatorConfigExcelTable(builder: flatbuffers.Bu
     Excel.TacticTimeAttackSimulatorConfigExcelTable.Start(builder)
     Excel.TacticTimeAttackSimulatorConfigExcelTable.AddDataList(builder, data_list)
     return Excel.TacticTimeAttackSimulatorConfigExcelTable.End(builder)
+
+def pack_Excel_TacticalRelayEchelonBuffExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_Excel_TacticalRelayEchelonBuffExcel(builder, record, encrypt) for record in dump_list]
+    Excel.TacticalRelayEchelonBuffExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    Excel.TacticalRelayEchelonBuffExcelTable.Start(builder)
+    Excel.TacticalRelayEchelonBuffExcelTable.AddDataList(builder, data_list)
+    return Excel.TacticalRelayEchelonBuffExcelTable.End(builder)
 
 def pack_Excel_TagExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_Excel_TagExcel(builder, record, encrypt) for record in dump_list]
@@ -23555,6 +23623,16 @@ def pack_ExcelDB_MiniGameRoadPuzzleVoiceExcelTable(builder: flatbuffers.Builder,
     ExcelDB.MiniGameRoadPuzzleVoiceExcelTable.Start(builder)
     ExcelDB.MiniGameRoadPuzzleVoiceExcelTable.AddDataList(builder, data_list)
     return ExcelDB.MiniGameRoadPuzzleVoiceExcelTable.End(builder)
+
+def pack_ExcelDB_MiniGameRoadSkillExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
+    offsets = [pack_ExcelDB_MiniGameRoadSkillExcel(builder, record, encrypt) for record in dump_list]
+    ExcelDB.MiniGameRoadSkillExcelTable.StartDataListVector(builder, len(offsets))
+    for offset in reversed(offsets):
+        builder.PrependUOffsetTRelative(offset)
+    data_list = builder.EndVector()
+    ExcelDB.MiniGameRoadSkillExcelTable.Start(builder)
+    ExcelDB.MiniGameRoadSkillExcelTable.AddDataList(builder, data_list)
+    return ExcelDB.MiniGameRoadSkillExcelTable.End(builder)
 
 def pack_ExcelDB_MiniGameShootingCharacterExcelTable(builder: flatbuffers.Builder, dump_list: list, encrypt=True) -> int:
     offsets = [pack_ExcelDB_MiniGameShootingCharacterExcel(builder, record, encrypt) for record in dump_list]

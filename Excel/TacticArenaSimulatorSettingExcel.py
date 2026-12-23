@@ -28,14 +28,14 @@ class TacticArenaSimulatorSettingExcel(object):
     def OrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticArenaSimulatorSettingExcel
     def RepeatField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticArenaSimulatorSettingExcel
@@ -49,35 +49,35 @@ class TacticArenaSimulatorSettingExcel(object):
     def AttackerUserArenaGroupField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticArenaSimulatorSettingExcel
     def AttackerUserArenaRankField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticArenaSimulatorSettingExcel
     def AttackerPresetGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticArenaSimulatorSettingExcel
     def AttackerStrikerNumField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticArenaSimulatorSettingExcel
     def AttackerSpecialNumField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticArenaSimulatorSettingExcel
@@ -91,42 +91,42 @@ class TacticArenaSimulatorSettingExcel(object):
     def DefenderUserArenaGroupField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticArenaSimulatorSettingExcel
     def DefenderUserArenaRankField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticArenaSimulatorSettingExcel
     def DefenderPresetGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticArenaSimulatorSettingExcel
     def DefenderStrikerNumField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticArenaSimulatorSettingExcel
     def DefenderSpecialNumField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticArenaSimulatorSettingExcel
     def GroundIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def TacticArenaSimulatorSettingExcelStart(builder):
@@ -136,13 +136,13 @@ def Start(builder):
     TacticArenaSimulatorSettingExcelStart(builder)
 
 def TacticArenaSimulatorSettingExcelAddOrderField(builder, orderField):
-    builder.PrependInt32Slot(0, orderField, 0)
+    builder.PrependInt64Slot(0, orderField, 0)
 
 def AddOrderField(builder, orderField):
     TacticArenaSimulatorSettingExcelAddOrderField(builder, orderField)
 
 def TacticArenaSimulatorSettingExcelAddRepeatField(builder, repeatField):
-    builder.PrependInt32Slot(1, repeatField, 0)
+    builder.PrependInt64Slot(1, repeatField, 0)
 
 def AddRepeatField(builder, repeatField):
     TacticArenaSimulatorSettingExcelAddRepeatField(builder, repeatField)
@@ -154,31 +154,31 @@ def AddAttackerFromField(builder, attackerFromField):
     TacticArenaSimulatorSettingExcelAddAttackerFromField(builder, attackerFromField)
 
 def TacticArenaSimulatorSettingExcelAddAttackerUserArenaGroupField(builder, attackerUserArenaGroupField):
-    builder.PrependInt32Slot(3, attackerUserArenaGroupField, 0)
+    builder.PrependInt64Slot(3, attackerUserArenaGroupField, 0)
 
 def AddAttackerUserArenaGroupField(builder, attackerUserArenaGroupField):
     TacticArenaSimulatorSettingExcelAddAttackerUserArenaGroupField(builder, attackerUserArenaGroupField)
 
 def TacticArenaSimulatorSettingExcelAddAttackerUserArenaRankField(builder, attackerUserArenaRankField):
-    builder.PrependInt32Slot(4, attackerUserArenaRankField, 0)
+    builder.PrependInt64Slot(4, attackerUserArenaRankField, 0)
 
 def AddAttackerUserArenaRankField(builder, attackerUserArenaRankField):
     TacticArenaSimulatorSettingExcelAddAttackerUserArenaRankField(builder, attackerUserArenaRankField)
 
 def TacticArenaSimulatorSettingExcelAddAttackerPresetGroupIdField(builder, attackerPresetGroupIdField):
-    builder.PrependInt32Slot(5, attackerPresetGroupIdField, 0)
+    builder.PrependInt64Slot(5, attackerPresetGroupIdField, 0)
 
 def AddAttackerPresetGroupIdField(builder, attackerPresetGroupIdField):
     TacticArenaSimulatorSettingExcelAddAttackerPresetGroupIdField(builder, attackerPresetGroupIdField)
 
 def TacticArenaSimulatorSettingExcelAddAttackerStrikerNumField(builder, attackerStrikerNumField):
-    builder.PrependInt32Slot(6, attackerStrikerNumField, 0)
+    builder.PrependInt64Slot(6, attackerStrikerNumField, 0)
 
 def AddAttackerStrikerNumField(builder, attackerStrikerNumField):
     TacticArenaSimulatorSettingExcelAddAttackerStrikerNumField(builder, attackerStrikerNumField)
 
 def TacticArenaSimulatorSettingExcelAddAttackerSpecialNumField(builder, attackerSpecialNumField):
-    builder.PrependInt32Slot(7, attackerSpecialNumField, 0)
+    builder.PrependInt64Slot(7, attackerSpecialNumField, 0)
 
 def AddAttackerSpecialNumField(builder, attackerSpecialNumField):
     TacticArenaSimulatorSettingExcelAddAttackerSpecialNumField(builder, attackerSpecialNumField)
@@ -190,37 +190,37 @@ def AddDefenderFromField(builder, defenderFromField):
     TacticArenaSimulatorSettingExcelAddDefenderFromField(builder, defenderFromField)
 
 def TacticArenaSimulatorSettingExcelAddDefenderUserArenaGroupField(builder, defenderUserArenaGroupField):
-    builder.PrependInt32Slot(9, defenderUserArenaGroupField, 0)
+    builder.PrependInt64Slot(9, defenderUserArenaGroupField, 0)
 
 def AddDefenderUserArenaGroupField(builder, defenderUserArenaGroupField):
     TacticArenaSimulatorSettingExcelAddDefenderUserArenaGroupField(builder, defenderUserArenaGroupField)
 
 def TacticArenaSimulatorSettingExcelAddDefenderUserArenaRankField(builder, defenderUserArenaRankField):
-    builder.PrependInt32Slot(10, defenderUserArenaRankField, 0)
+    builder.PrependInt64Slot(10, defenderUserArenaRankField, 0)
 
 def AddDefenderUserArenaRankField(builder, defenderUserArenaRankField):
     TacticArenaSimulatorSettingExcelAddDefenderUserArenaRankField(builder, defenderUserArenaRankField)
 
 def TacticArenaSimulatorSettingExcelAddDefenderPresetGroupIdField(builder, defenderPresetGroupIdField):
-    builder.PrependInt32Slot(11, defenderPresetGroupIdField, 0)
+    builder.PrependInt64Slot(11, defenderPresetGroupIdField, 0)
 
 def AddDefenderPresetGroupIdField(builder, defenderPresetGroupIdField):
     TacticArenaSimulatorSettingExcelAddDefenderPresetGroupIdField(builder, defenderPresetGroupIdField)
 
 def TacticArenaSimulatorSettingExcelAddDefenderStrikerNumField(builder, defenderStrikerNumField):
-    builder.PrependInt32Slot(12, defenderStrikerNumField, 0)
+    builder.PrependInt64Slot(12, defenderStrikerNumField, 0)
 
 def AddDefenderStrikerNumField(builder, defenderStrikerNumField):
     TacticArenaSimulatorSettingExcelAddDefenderStrikerNumField(builder, defenderStrikerNumField)
 
 def TacticArenaSimulatorSettingExcelAddDefenderSpecialNumField(builder, defenderSpecialNumField):
-    builder.PrependInt32Slot(13, defenderSpecialNumField, 0)
+    builder.PrependInt64Slot(13, defenderSpecialNumField, 0)
 
 def AddDefenderSpecialNumField(builder, defenderSpecialNumField):
     TacticArenaSimulatorSettingExcelAddDefenderSpecialNumField(builder, defenderSpecialNumField)
 
 def TacticArenaSimulatorSettingExcelAddGroundIdField(builder, groundIdField):
-    builder.PrependInt32Slot(14, groundIdField, 0)
+    builder.PrependInt64Slot(14, groundIdField, 0)
 
 def AddGroundIdField(builder, groundIdField):
     TacticArenaSimulatorSettingExcelAddGroundIdField(builder, groundIdField)

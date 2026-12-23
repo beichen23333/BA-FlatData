@@ -28,14 +28,14 @@ class ShiftingCraftRecipeExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShiftingCraftRecipeExcel
     def DisplayOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShiftingCraftRecipeExcel
@@ -56,35 +56,35 @@ class ShiftingCraftRecipeExcel(object):
     def ResultIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShiftingCraftRecipeExcel
     def ResultAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShiftingCraftRecipeExcel
     def RequireItemIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShiftingCraftRecipeExcel
     def RequireItemAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShiftingCraftRecipeExcel
     def RequireGoldField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShiftingCraftRecipeExcel
@@ -98,14 +98,14 @@ class ShiftingCraftRecipeExcel(object):
     def AdditionalCostParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShiftingCraftRecipeExcel
     def AdditionalCostParcelAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShiftingCraftRecipeExcel
@@ -139,7 +139,7 @@ class ShiftingCraftRecipeExcel(object):
     def IngredientExpField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShiftingCraftRecipeExcel
@@ -156,13 +156,13 @@ def Start(builder):
     ShiftingCraftRecipeExcelStart(builder)
 
 def ShiftingCraftRecipeExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     ShiftingCraftRecipeExcelAddIdField(builder, idField)
 
 def ShiftingCraftRecipeExcelAddDisplayOrderField(builder, displayOrderField):
-    builder.PrependInt32Slot(1, displayOrderField, 0)
+    builder.PrependInt64Slot(1, displayOrderField, 0)
 
 def AddDisplayOrderField(builder, displayOrderField):
     ShiftingCraftRecipeExcelAddDisplayOrderField(builder, displayOrderField)
@@ -180,31 +180,31 @@ def AddResultParcelField(builder, resultParcelField):
     ShiftingCraftRecipeExcelAddResultParcelField(builder, resultParcelField)
 
 def ShiftingCraftRecipeExcelAddResultIdField(builder, resultIdField):
-    builder.PrependInt32Slot(4, resultIdField, 0)
+    builder.PrependInt64Slot(4, resultIdField, 0)
 
 def AddResultIdField(builder, resultIdField):
     ShiftingCraftRecipeExcelAddResultIdField(builder, resultIdField)
 
 def ShiftingCraftRecipeExcelAddResultAmountField(builder, resultAmountField):
-    builder.PrependInt32Slot(5, resultAmountField, 0)
+    builder.PrependInt64Slot(5, resultAmountField, 0)
 
 def AddResultAmountField(builder, resultAmountField):
     ShiftingCraftRecipeExcelAddResultAmountField(builder, resultAmountField)
 
 def ShiftingCraftRecipeExcelAddRequireItemIdField(builder, requireItemIdField):
-    builder.PrependInt32Slot(6, requireItemIdField, 0)
+    builder.PrependInt64Slot(6, requireItemIdField, 0)
 
 def AddRequireItemIdField(builder, requireItemIdField):
     ShiftingCraftRecipeExcelAddRequireItemIdField(builder, requireItemIdField)
 
 def ShiftingCraftRecipeExcelAddRequireItemAmountField(builder, requireItemAmountField):
-    builder.PrependInt32Slot(7, requireItemAmountField, 0)
+    builder.PrependInt64Slot(7, requireItemAmountField, 0)
 
 def AddRequireItemAmountField(builder, requireItemAmountField):
     ShiftingCraftRecipeExcelAddRequireItemAmountField(builder, requireItemAmountField)
 
 def ShiftingCraftRecipeExcelAddRequireGoldField(builder, requireGoldField):
-    builder.PrependInt32Slot(8, requireGoldField, 0)
+    builder.PrependInt64Slot(8, requireGoldField, 0)
 
 def AddRequireGoldField(builder, requireGoldField):
     ShiftingCraftRecipeExcelAddRequireGoldField(builder, requireGoldField)
@@ -216,13 +216,13 @@ def AddAdditionalCostParcelTypeField(builder, additionalCostParcelTypeField):
     ShiftingCraftRecipeExcelAddAdditionalCostParcelTypeField(builder, additionalCostParcelTypeField)
 
 def ShiftingCraftRecipeExcelAddAdditionalCostParcelIdField(builder, additionalCostParcelIdField):
-    builder.PrependInt32Slot(10, additionalCostParcelIdField, 0)
+    builder.PrependInt64Slot(10, additionalCostParcelIdField, 0)
 
 def AddAdditionalCostParcelIdField(builder, additionalCostParcelIdField):
     ShiftingCraftRecipeExcelAddAdditionalCostParcelIdField(builder, additionalCostParcelIdField)
 
 def ShiftingCraftRecipeExcelAddAdditionalCostParcelAmountField(builder, additionalCostParcelAmountField):
-    builder.PrependInt32Slot(11, additionalCostParcelAmountField, 0)
+    builder.PrependInt64Slot(11, additionalCostParcelAmountField, 0)
 
 def AddAdditionalCostParcelAmountField(builder, additionalCostParcelAmountField):
     ShiftingCraftRecipeExcelAddAdditionalCostParcelAmountField(builder, additionalCostParcelAmountField)
@@ -240,7 +240,7 @@ def StartIngredientTagFieldVector(builder, numElems: int) -> int:
     return ShiftingCraftRecipeExcelStartIngredientTagFieldVector(builder, numElems)
 
 def ShiftingCraftRecipeExcelAddIngredientExpField(builder, ingredientExpField):
-    builder.PrependInt32Slot(13, ingredientExpField, 0)
+    builder.PrependInt64Slot(13, ingredientExpField, 0)
 
 def AddIngredientExpField(builder, ingredientExpField):
     ShiftingCraftRecipeExcelAddIngredientExpField(builder, ingredientExpField)

@@ -28,7 +28,7 @@ class EmblemExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EmblemExcel
@@ -49,7 +49,7 @@ class EmblemExcel(object):
     def DisplayOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EmblemExcel
@@ -70,7 +70,7 @@ class EmblemExcel(object):
     def UseAtLocalizeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EmblemExcel
@@ -168,14 +168,14 @@ class EmblemExcel(object):
     def EmblemParameterField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EmblemExcel
     def CheckPassCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(46))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def EmblemExcelStart(builder):
@@ -185,7 +185,7 @@ def Start(builder):
     EmblemExcelStart(builder)
 
 def EmblemExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     EmblemExcelAddIdField(builder, idField)
@@ -203,7 +203,7 @@ def AddRarityField(builder, rarityField):
     EmblemExcelAddRarityField(builder, rarityField)
 
 def EmblemExcelAddDisplayOrderField(builder, displayOrderField):
-    builder.PrependInt32Slot(3, displayOrderField, 0)
+    builder.PrependInt64Slot(3, displayOrderField, 0)
 
 def AddDisplayOrderField(builder, displayOrderField):
     EmblemExcelAddDisplayOrderField(builder, displayOrderField)
@@ -221,7 +221,7 @@ def AddLocalizeCodeIdField(builder, localizeCodeIdField):
     EmblemExcelAddLocalizeCodeIdField(builder, localizeCodeIdField)
 
 def EmblemExcelAddUseAtLocalizeIdField(builder, useAtLocalizeIdField):
-    builder.PrependInt32Slot(6, useAtLocalizeIdField, 0)
+    builder.PrependInt64Slot(6, useAtLocalizeIdField, 0)
 
 def AddUseAtLocalizeIdField(builder, useAtLocalizeIdField):
     EmblemExcelAddUseAtLocalizeIdField(builder, useAtLocalizeIdField)
@@ -305,13 +305,13 @@ def AddCheckPassTypeField(builder, checkPassTypeField):
     EmblemExcelAddCheckPassTypeField(builder, checkPassTypeField)
 
 def EmblemExcelAddEmblemParameterField(builder, emblemParameterField):
-    builder.PrependInt32Slot(20, emblemParameterField, 0)
+    builder.PrependInt64Slot(20, emblemParameterField, 0)
 
 def AddEmblemParameterField(builder, emblemParameterField):
     EmblemExcelAddEmblemParameterField(builder, emblemParameterField)
 
 def EmblemExcelAddCheckPassCountField(builder, checkPassCountField):
-    builder.PrependInt32Slot(21, checkPassCountField, 0)
+    builder.PrependInt64Slot(21, checkPassCountField, 0)
 
 def AddCheckPassCountField(builder, checkPassCountField):
     EmblemExcelAddCheckPassCountField(builder, checkPassCountField)

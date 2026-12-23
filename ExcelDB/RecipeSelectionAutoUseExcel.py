@@ -28,7 +28,7 @@ class RecipeSelectionAutoUseExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # RecipeSelectionAutoUseExcel
@@ -42,7 +42,7 @@ class RecipeSelectionAutoUseExcel(object):
     def TargetItemIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # RecipeSelectionAutoUseExcel
@@ -50,14 +50,14 @@ class RecipeSelectionAutoUseExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # RecipeSelectionAutoUseExcel
     def PriorityFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # RecipeSelectionAutoUseExcel
@@ -79,7 +79,7 @@ def Start(builder):
     RecipeSelectionAutoUseExcelStart(builder)
 
 def RecipeSelectionAutoUseExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     RecipeSelectionAutoUseExcelAddIdField(builder, idField)
@@ -91,7 +91,7 @@ def AddParcelTypeField(builder, parcelTypeField):
     RecipeSelectionAutoUseExcelAddParcelTypeField(builder, parcelTypeField)
 
 def RecipeSelectionAutoUseExcelAddTargetItemIdField(builder, targetItemIdField):
-    builder.PrependInt32Slot(2, targetItemIdField, 0)
+    builder.PrependInt64Slot(2, targetItemIdField, 0)
 
 def AddTargetItemIdField(builder, targetItemIdField):
     RecipeSelectionAutoUseExcelAddTargetItemIdField(builder, targetItemIdField)
@@ -103,7 +103,7 @@ def AddPriorityField(builder, priorityField):
     RecipeSelectionAutoUseExcelAddPriorityField(builder, priorityField)
 
 def RecipeSelectionAutoUseExcelStartPriorityFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartPriorityFieldVector(builder, numElems: int) -> int:
     return RecipeSelectionAutoUseExcelStartPriorityFieldVector(builder, numElems)

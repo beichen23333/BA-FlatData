@@ -56,14 +56,14 @@ class ConstKeyMappingExcel(object):
     def PcInformationGroupIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstKeyMappingExcel
     def PcControllerInformationGroupIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstKeyMappingExcel
@@ -174,13 +174,13 @@ def AddTutorialDialogTouchKeyField(builder, tutorialDialogTouchKeyField):
     ConstKeyMappingExcelAddTutorialDialogTouchKeyField(builder, tutorialDialogTouchKeyField)
 
 def ConstKeyMappingExcelAddPcInformationGroupIDField(builder, pcInformationGroupIDField):
-    builder.PrependInt32Slot(4, pcInformationGroupIDField, 0)
+    builder.PrependInt64Slot(4, pcInformationGroupIDField, 0)
 
 def AddPcInformationGroupIDField(builder, pcInformationGroupIDField):
     ConstKeyMappingExcelAddPcInformationGroupIDField(builder, pcInformationGroupIDField)
 
 def ConstKeyMappingExcelAddPcControllerInformationGroupIDField(builder, pcControllerInformationGroupIDField):
-    builder.PrependInt32Slot(5, pcControllerInformationGroupIDField, 0)
+    builder.PrependInt64Slot(5, pcControllerInformationGroupIDField, 0)
 
 def AddPcControllerInformationGroupIDField(builder, pcControllerInformationGroupIDField):
     ConstKeyMappingExcelAddPcControllerInformationGroupIDField(builder, pcControllerInformationGroupIDField)

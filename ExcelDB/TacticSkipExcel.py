@@ -35,7 +35,7 @@ class TacticSkipExcel(object):
     def HPResultField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def TacticSkipExcelStart(builder):
@@ -51,7 +51,7 @@ def AddLevelDiffField(builder, levelDiffField):
     TacticSkipExcelAddLevelDiffField(builder, levelDiffField)
 
 def TacticSkipExcelAddHPResultField(builder, hPResultField):
-    builder.PrependInt32Slot(1, hPResultField, 0)
+    builder.PrependInt64Slot(1, hPResultField, 0)
 
 def AddHPResultField(builder, hPResultField):
     TacticSkipExcelAddHPResultField(builder, hPResultField)

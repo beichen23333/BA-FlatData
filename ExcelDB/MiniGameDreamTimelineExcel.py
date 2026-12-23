@@ -28,49 +28,49 @@ class MiniGameDreamTimelineExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamTimelineExcel
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamTimelineExcel
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamTimelineExcel
     def DreamMakerDaysField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamTimelineExcel
     def DreamMakerActionPointField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamTimelineExcel
     def EnterScenarioGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamTimelineExcel
     def BgmField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamTimelineExcel
@@ -94,43 +94,43 @@ def Start(builder):
     MiniGameDreamTimelineExcelStart(builder)
 
 def MiniGameDreamTimelineExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     MiniGameDreamTimelineExcelAddIdField(builder, idField)
 
 def MiniGameDreamTimelineExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(1, eventContentIdField, 0)
+    builder.PrependInt64Slot(1, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MiniGameDreamTimelineExcelAddEventContentIdField(builder, eventContentIdField)
 
 def MiniGameDreamTimelineExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(2, groupIdField, 0)
+    builder.PrependInt64Slot(2, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     MiniGameDreamTimelineExcelAddGroupIdField(builder, groupIdField)
 
 def MiniGameDreamTimelineExcelAddDreamMakerDaysField(builder, dreamMakerDaysField):
-    builder.PrependInt32Slot(3, dreamMakerDaysField, 0)
+    builder.PrependInt64Slot(3, dreamMakerDaysField, 0)
 
 def AddDreamMakerDaysField(builder, dreamMakerDaysField):
     MiniGameDreamTimelineExcelAddDreamMakerDaysField(builder, dreamMakerDaysField)
 
 def MiniGameDreamTimelineExcelAddDreamMakerActionPointField(builder, dreamMakerActionPointField):
-    builder.PrependInt32Slot(4, dreamMakerActionPointField, 0)
+    builder.PrependInt64Slot(4, dreamMakerActionPointField, 0)
 
 def AddDreamMakerActionPointField(builder, dreamMakerActionPointField):
     MiniGameDreamTimelineExcelAddDreamMakerActionPointField(builder, dreamMakerActionPointField)
 
 def MiniGameDreamTimelineExcelAddEnterScenarioGroupIdField(builder, enterScenarioGroupIdField):
-    builder.PrependInt32Slot(5, enterScenarioGroupIdField, 0)
+    builder.PrependInt64Slot(5, enterScenarioGroupIdField, 0)
 
 def AddEnterScenarioGroupIdField(builder, enterScenarioGroupIdField):
     MiniGameDreamTimelineExcelAddEnterScenarioGroupIdField(builder, enterScenarioGroupIdField)
 
 def MiniGameDreamTimelineExcelAddBgmField(builder, bgmField):
-    builder.PrependInt32Slot(6, bgmField, 0)
+    builder.PrependInt64Slot(6, bgmField, 0)
 
 def AddBgmField(builder, bgmField):
     MiniGameDreamTimelineExcelAddBgmField(builder, bgmField)

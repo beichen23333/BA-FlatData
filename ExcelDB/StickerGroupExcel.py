@@ -28,7 +28,7 @@ class StickerGroupExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # StickerGroupExcel
@@ -56,7 +56,7 @@ class StickerGroupExcel(object):
     def PageCompleteSlotField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # StickerGroupExcel
@@ -70,7 +70,7 @@ class StickerGroupExcel(object):
     def PageCompleteRewardParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # StickerGroupExcel
@@ -108,7 +108,7 @@ def Start(builder):
     StickerGroupExcelStart(builder)
 
 def StickerGroupExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     StickerGroupExcelAddIdField(builder, idField)
@@ -132,7 +132,7 @@ def AddStickerGroupIconpathField(builder, stickerGroupIconpathField):
     StickerGroupExcelAddStickerGroupIconpathField(builder, stickerGroupIconpathField)
 
 def StickerGroupExcelAddPageCompleteSlotField(builder, pageCompleteSlotField):
-    builder.PrependInt32Slot(4, pageCompleteSlotField, 0)
+    builder.PrependInt64Slot(4, pageCompleteSlotField, 0)
 
 def AddPageCompleteSlotField(builder, pageCompleteSlotField):
     StickerGroupExcelAddPageCompleteSlotField(builder, pageCompleteSlotField)
@@ -144,7 +144,7 @@ def AddPageCompleteRewardParcelTypeField(builder, pageCompleteRewardParcelTypeFi
     StickerGroupExcelAddPageCompleteRewardParcelTypeField(builder, pageCompleteRewardParcelTypeField)
 
 def StickerGroupExcelAddPageCompleteRewardParcelIdField(builder, pageCompleteRewardParcelIdField):
-    builder.PrependInt32Slot(6, pageCompleteRewardParcelIdField, 0)
+    builder.PrependInt64Slot(6, pageCompleteRewardParcelIdField, 0)
 
 def AddPageCompleteRewardParcelIdField(builder, pageCompleteRewardParcelIdField):
     StickerGroupExcelAddPageCompleteRewardParcelIdField(builder, pageCompleteRewardParcelIdField)

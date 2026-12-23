@@ -28,28 +28,28 @@ class AcademyFavorScheduleExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyFavorScheduleExcel
     def CharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyFavorScheduleExcel
     def ScheduleGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyFavorScheduleExcel
     def OrderInGroupField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyFavorScheduleExcel
@@ -70,21 +70,21 @@ class AcademyFavorScheduleExcel(object):
     def FavorRankField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyFavorScheduleExcel
     def SecretStoneAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyFavorScheduleExcel
     def ScenarioSriptGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyFavorScheduleExcel
@@ -119,14 +119,14 @@ class AcademyFavorScheduleExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # AcademyFavorScheduleExcel
     def RewardParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # AcademyFavorScheduleExcel
@@ -146,14 +146,14 @@ class AcademyFavorScheduleExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # AcademyFavorScheduleExcel
     def RewardAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # AcademyFavorScheduleExcel
@@ -175,25 +175,25 @@ def Start(builder):
     AcademyFavorScheduleExcelStart(builder)
 
 def AcademyFavorScheduleExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     AcademyFavorScheduleExcelAddIdField(builder, idField)
 
 def AcademyFavorScheduleExcelAddCharacterIdField(builder, characterIdField):
-    builder.PrependInt32Slot(1, characterIdField, 0)
+    builder.PrependInt64Slot(1, characterIdField, 0)
 
 def AddCharacterIdField(builder, characterIdField):
     AcademyFavorScheduleExcelAddCharacterIdField(builder, characterIdField)
 
 def AcademyFavorScheduleExcelAddScheduleGroupIdField(builder, scheduleGroupIdField):
-    builder.PrependInt32Slot(2, scheduleGroupIdField, 0)
+    builder.PrependInt64Slot(2, scheduleGroupIdField, 0)
 
 def AddScheduleGroupIdField(builder, scheduleGroupIdField):
     AcademyFavorScheduleExcelAddScheduleGroupIdField(builder, scheduleGroupIdField)
 
 def AcademyFavorScheduleExcelAddOrderInGroupField(builder, orderInGroupField):
-    builder.PrependInt32Slot(3, orderInGroupField, 0)
+    builder.PrependInt64Slot(3, orderInGroupField, 0)
 
 def AddOrderInGroupField(builder, orderInGroupField):
     AcademyFavorScheduleExcelAddOrderInGroupField(builder, orderInGroupField)
@@ -211,19 +211,19 @@ def AddLocalizeScenarioIdField(builder, localizeScenarioIdField):
     AcademyFavorScheduleExcelAddLocalizeScenarioIdField(builder, localizeScenarioIdField)
 
 def AcademyFavorScheduleExcelAddFavorRankField(builder, favorRankField):
-    builder.PrependInt32Slot(6, favorRankField, 0)
+    builder.PrependInt64Slot(6, favorRankField, 0)
 
 def AddFavorRankField(builder, favorRankField):
     AcademyFavorScheduleExcelAddFavorRankField(builder, favorRankField)
 
 def AcademyFavorScheduleExcelAddSecretStoneAmountField(builder, secretStoneAmountField):
-    builder.PrependInt32Slot(7, secretStoneAmountField, 0)
+    builder.PrependInt64Slot(7, secretStoneAmountField, 0)
 
 def AddSecretStoneAmountField(builder, secretStoneAmountField):
     AcademyFavorScheduleExcelAddSecretStoneAmountField(builder, secretStoneAmountField)
 
 def AcademyFavorScheduleExcelAddScenarioSriptGroupIdField(builder, scenarioSriptGroupIdField):
-    builder.PrependInt32Slot(8, scenarioSriptGroupIdField, 0)
+    builder.PrependInt64Slot(8, scenarioSriptGroupIdField, 0)
 
 def AddScenarioSriptGroupIdField(builder, scenarioSriptGroupIdField):
     AcademyFavorScheduleExcelAddScenarioSriptGroupIdField(builder, scenarioSriptGroupIdField)
@@ -247,7 +247,7 @@ def AddRewardParcelIdField(builder, rewardParcelIdField):
     AcademyFavorScheduleExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def AcademyFavorScheduleExcelStartRewardParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelIdFieldVector(builder, numElems: int) -> int:
     return AcademyFavorScheduleExcelStartRewardParcelIdFieldVector(builder, numElems)
@@ -259,7 +259,7 @@ def AddRewardAmountField(builder, rewardAmountField):
     AcademyFavorScheduleExcelAddRewardAmountField(builder, rewardAmountField)
 
 def AcademyFavorScheduleExcelStartRewardAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardAmountFieldVector(builder, numElems: int) -> int:
     return AcademyFavorScheduleExcelStartRewardAmountFieldVector(builder, numElems)

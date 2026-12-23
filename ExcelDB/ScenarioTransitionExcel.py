@@ -42,7 +42,7 @@ class ScenarioTransitionExcel(object):
     def TransitionOutDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioTransitionExcel
@@ -63,7 +63,7 @@ class ScenarioTransitionExcel(object):
     def TransitionInDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioTransitionExcel
@@ -92,7 +92,7 @@ def AddTransitionOutField(builder, transitionOutField):
     ScenarioTransitionExcelAddTransitionOutField(builder, transitionOutField)
 
 def ScenarioTransitionExcelAddTransitionOutDurationField(builder, transitionOutDurationField):
-    builder.PrependInt32Slot(2, transitionOutDurationField, 0)
+    builder.PrependInt64Slot(2, transitionOutDurationField, 0)
 
 def AddTransitionOutDurationField(builder, transitionOutDurationField):
     ScenarioTransitionExcelAddTransitionOutDurationField(builder, transitionOutDurationField)
@@ -110,7 +110,7 @@ def AddTransitionInField(builder, transitionInField):
     ScenarioTransitionExcelAddTransitionInField(builder, transitionInField)
 
 def ScenarioTransitionExcelAddTransitionInDurationField(builder, transitionInDurationField):
-    builder.PrependInt32Slot(5, transitionInDurationField, 0)
+    builder.PrependInt64Slot(5, transitionInDurationField, 0)
 
 def AddTransitionInDurationField(builder, transitionInDurationField):
     ScenarioTransitionExcelAddTransitionInDurationField(builder, transitionInDurationField)

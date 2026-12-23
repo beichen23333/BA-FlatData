@@ -28,7 +28,7 @@ class AssistSlotExcel(object):
     def SlotIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AssistSlotExcel
@@ -42,42 +42,42 @@ class AssistSlotExcel(object):
     def SlotNumberField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AssistSlotExcel
     def AssistTermRewardPeriodFromSecField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AssistSlotExcel
     def AssistRewardLimitField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AssistSlotExcel
     def AssistRentRewardDailyMaxCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AssistSlotExcel
     def AssistRentalFeeAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AssistSlotExcel
     def AssistRentalFeeAmountStrangerField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def AssistSlotExcelStart(builder):
@@ -87,7 +87,7 @@ def Start(builder):
     AssistSlotExcelStart(builder)
 
 def AssistSlotExcelAddSlotIdField(builder, slotIdField):
-    builder.PrependInt32Slot(0, slotIdField, 0)
+    builder.PrependInt64Slot(0, slotIdField, 0)
 
 def AddSlotIdField(builder, slotIdField):
     AssistSlotExcelAddSlotIdField(builder, slotIdField)
@@ -99,37 +99,37 @@ def AddEchelonTypeField(builder, echelonTypeField):
     AssistSlotExcelAddEchelonTypeField(builder, echelonTypeField)
 
 def AssistSlotExcelAddSlotNumberField(builder, slotNumberField):
-    builder.PrependInt32Slot(2, slotNumberField, 0)
+    builder.PrependInt64Slot(2, slotNumberField, 0)
 
 def AddSlotNumberField(builder, slotNumberField):
     AssistSlotExcelAddSlotNumberField(builder, slotNumberField)
 
 def AssistSlotExcelAddAssistTermRewardPeriodFromSecField(builder, assistTermRewardPeriodFromSecField):
-    builder.PrependInt32Slot(3, assistTermRewardPeriodFromSecField, 0)
+    builder.PrependInt64Slot(3, assistTermRewardPeriodFromSecField, 0)
 
 def AddAssistTermRewardPeriodFromSecField(builder, assistTermRewardPeriodFromSecField):
     AssistSlotExcelAddAssistTermRewardPeriodFromSecField(builder, assistTermRewardPeriodFromSecField)
 
 def AssistSlotExcelAddAssistRewardLimitField(builder, assistRewardLimitField):
-    builder.PrependInt32Slot(4, assistRewardLimitField, 0)
+    builder.PrependInt64Slot(4, assistRewardLimitField, 0)
 
 def AddAssistRewardLimitField(builder, assistRewardLimitField):
     AssistSlotExcelAddAssistRewardLimitField(builder, assistRewardLimitField)
 
 def AssistSlotExcelAddAssistRentRewardDailyMaxCountField(builder, assistRentRewardDailyMaxCountField):
-    builder.PrependInt32Slot(5, assistRentRewardDailyMaxCountField, 0)
+    builder.PrependInt64Slot(5, assistRentRewardDailyMaxCountField, 0)
 
 def AddAssistRentRewardDailyMaxCountField(builder, assistRentRewardDailyMaxCountField):
     AssistSlotExcelAddAssistRentRewardDailyMaxCountField(builder, assistRentRewardDailyMaxCountField)
 
 def AssistSlotExcelAddAssistRentalFeeAmountField(builder, assistRentalFeeAmountField):
-    builder.PrependInt32Slot(6, assistRentalFeeAmountField, 0)
+    builder.PrependInt64Slot(6, assistRentalFeeAmountField, 0)
 
 def AddAssistRentalFeeAmountField(builder, assistRentalFeeAmountField):
     AssistSlotExcelAddAssistRentalFeeAmountField(builder, assistRentalFeeAmountField)
 
 def AssistSlotExcelAddAssistRentalFeeAmountStrangerField(builder, assistRentalFeeAmountStrangerField):
-    builder.PrependInt32Slot(7, assistRentalFeeAmountStrangerField, 0)
+    builder.PrependInt64Slot(7, assistRentalFeeAmountStrangerField, 0)
 
 def AddAssistRentalFeeAmountStrangerField(builder, assistRentalFeeAmountStrangerField):
     AssistSlotExcelAddAssistRentalFeeAmountStrangerField(builder, assistRentalFeeAmountStrangerField)

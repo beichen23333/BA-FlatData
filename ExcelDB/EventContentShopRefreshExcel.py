@@ -28,14 +28,14 @@ class EventContentShopRefreshExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentShopRefreshExcel
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentShopRefreshExcel
@@ -56,14 +56,14 @@ class EventContentShopRefreshExcel(object):
     def GoodsIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentShopRefreshExcel
     def DisplayOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentShopRefreshExcel
@@ -108,13 +108,13 @@ def Start(builder):
     EventContentShopRefreshExcelStart(builder)
 
 def EventContentShopRefreshExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentShopRefreshExcelAddEventContentIdField(builder, eventContentIdField)
 
 def EventContentShopRefreshExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(1, idField, 0)
+    builder.PrependInt64Slot(1, idField, 0)
 
 def AddIdField(builder, idField):
     EventContentShopRefreshExcelAddIdField(builder, idField)
@@ -132,13 +132,13 @@ def AddIsLegacyField(builder, isLegacyField):
     EventContentShopRefreshExcelAddIsLegacyField(builder, isLegacyField)
 
 def EventContentShopRefreshExcelAddGoodsIdField(builder, goodsIdField):
-    builder.PrependInt32Slot(4, goodsIdField, 0)
+    builder.PrependInt64Slot(4, goodsIdField, 0)
 
 def AddGoodsIdField(builder, goodsIdField):
     EventContentShopRefreshExcelAddGoodsIdField(builder, goodsIdField)
 
 def EventContentShopRefreshExcelAddDisplayOrderField(builder, displayOrderField):
-    builder.PrependInt32Slot(5, displayOrderField, 0)
+    builder.PrependInt64Slot(5, displayOrderField, 0)
 
 def AddDisplayOrderField(builder, displayOrderField):
     EventContentShopRefreshExcelAddDisplayOrderField(builder, displayOrderField)

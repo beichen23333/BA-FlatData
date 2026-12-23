@@ -28,14 +28,14 @@ class EventContentChangeExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentChangeExcel
     def ChangeCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentChangeExcel
@@ -56,7 +56,7 @@ class EventContentChangeExcel(object):
     def RewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentChangeExcel
@@ -77,7 +77,7 @@ class EventContentChangeExcel(object):
     def ChangeCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentChangeExcel
@@ -94,13 +94,13 @@ def Start(builder):
     EventContentChangeExcelStart(builder)
 
 def EventContentChangeExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentChangeExcelAddEventContentIdField(builder, eventContentIdField)
 
 def EventContentChangeExcelAddChangeCountField(builder, changeCountField):
-    builder.PrependInt32Slot(1, changeCountField, 0)
+    builder.PrependInt64Slot(1, changeCountField, 0)
 
 def AddChangeCountField(builder, changeCountField):
     EventContentChangeExcelAddChangeCountField(builder, changeCountField)
@@ -118,7 +118,7 @@ def AddRewardParcelTypeField(builder, rewardParcelTypeField):
     EventContentChangeExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
 
 def EventContentChangeExcelAddRewardIdField(builder, rewardIdField):
-    builder.PrependInt32Slot(4, rewardIdField, 0)
+    builder.PrependInt64Slot(4, rewardIdField, 0)
 
 def AddRewardIdField(builder, rewardIdField):
     EventContentChangeExcelAddRewardIdField(builder, rewardIdField)
@@ -136,7 +136,7 @@ def AddChangeCostTypeField(builder, changeCostTypeField):
     EventContentChangeExcelAddChangeCostTypeField(builder, changeCostTypeField)
 
 def EventContentChangeExcelAddChangeCostIdField(builder, changeCostIdField):
-    builder.PrependInt32Slot(7, changeCostIdField, 0)
+    builder.PrependInt64Slot(7, changeCostIdField, 0)
 
 def AddChangeCostIdField(builder, changeCostIdField):
     EventContentChangeExcelAddChangeCostIdField(builder, changeCostIdField)

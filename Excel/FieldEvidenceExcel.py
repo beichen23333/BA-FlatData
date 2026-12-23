@@ -28,14 +28,14 @@ class FieldEvidenceExcel(object):
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldEvidenceExcel
     def SeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldEvidenceExcel
@@ -73,13 +73,13 @@ def Start(builder):
     FieldEvidenceExcelStart(builder)
 
 def FieldEvidenceExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(0, uniqueIdField, 0)
+    builder.PrependInt64Slot(0, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     FieldEvidenceExcelAddUniqueIdField(builder, uniqueIdField)
 
 def FieldEvidenceExcelAddSeasonIdField(builder, seasonIdField):
-    builder.PrependInt32Slot(1, seasonIdField, 0)
+    builder.PrependInt64Slot(1, seasonIdField, 0)
 
 def AddSeasonIdField(builder, seasonIdField):
     FieldEvidenceExcelAddSeasonIdField(builder, seasonIdField)

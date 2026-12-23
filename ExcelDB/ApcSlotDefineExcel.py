@@ -28,7 +28,7 @@ class ApcSlotDefineExcel(object):
     def ApcSlotDefineIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ApcSlotDefineExcel
@@ -206,7 +206,7 @@ class ApcSlotDefineExcel(object):
     def ApcSynergyIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ApcSlotDefineExcel
@@ -227,14 +227,14 @@ class ApcSlotDefineExcel(object):
     def StatAdd01Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ApcSlotDefineExcel
     def StatMultiply01Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ApcSlotDefineExcel
@@ -248,14 +248,14 @@ class ApcSlotDefineExcel(object):
     def StatAdd02Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ApcSlotDefineExcel
     def StatMultiply02Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(46))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ApcSlotDefineExcel
@@ -269,14 +269,14 @@ class ApcSlotDefineExcel(object):
     def StatAdd03Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(50))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ApcSlotDefineExcel
     def StatMultiply03Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(52))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def ApcSlotDefineExcelStart(builder):
@@ -286,7 +286,7 @@ def Start(builder):
     ApcSlotDefineExcelStart(builder)
 
 def ApcSlotDefineExcelAddApcSlotDefineIdField(builder, apcSlotDefineIdField):
-    builder.PrependInt32Slot(0, apcSlotDefineIdField, 0)
+    builder.PrependInt64Slot(0, apcSlotDefineIdField, 0)
 
 def AddApcSlotDefineIdField(builder, apcSlotDefineIdField):
     ApcSlotDefineExcelAddApcSlotDefineIdField(builder, apcSlotDefineIdField)
@@ -394,7 +394,7 @@ def AddApcSlotCooltime04Field(builder, apcSlotCooltime04Field):
     ApcSlotDefineExcelAddApcSlotCooltime04Field(builder, apcSlotCooltime04Field)
 
 def ApcSlotDefineExcelAddApcSynergyIdField(builder, apcSynergyIdField):
-    builder.PrependInt32Slot(14, apcSynergyIdField, 0)
+    builder.PrependInt64Slot(14, apcSynergyIdField, 0)
 
 def AddApcSynergyIdField(builder, apcSynergyIdField):
     ApcSlotDefineExcelAddApcSynergyIdField(builder, apcSynergyIdField)
@@ -412,13 +412,13 @@ def AddStatType01Field(builder, statType01Field):
     ApcSlotDefineExcelAddStatType01Field(builder, statType01Field)
 
 def ApcSlotDefineExcelAddStatAdd01Field(builder, statAdd01Field):
-    builder.PrependInt32Slot(17, statAdd01Field, 0)
+    builder.PrependInt64Slot(17, statAdd01Field, 0)
 
 def AddStatAdd01Field(builder, statAdd01Field):
     ApcSlotDefineExcelAddStatAdd01Field(builder, statAdd01Field)
 
 def ApcSlotDefineExcelAddStatMultiply01Field(builder, statMultiply01Field):
-    builder.PrependInt32Slot(18, statMultiply01Field, 0)
+    builder.PrependInt64Slot(18, statMultiply01Field, 0)
 
 def AddStatMultiply01Field(builder, statMultiply01Field):
     ApcSlotDefineExcelAddStatMultiply01Field(builder, statMultiply01Field)
@@ -430,13 +430,13 @@ def AddStatType02Field(builder, statType02Field):
     ApcSlotDefineExcelAddStatType02Field(builder, statType02Field)
 
 def ApcSlotDefineExcelAddStatAdd02Field(builder, statAdd02Field):
-    builder.PrependInt32Slot(20, statAdd02Field, 0)
+    builder.PrependInt64Slot(20, statAdd02Field, 0)
 
 def AddStatAdd02Field(builder, statAdd02Field):
     ApcSlotDefineExcelAddStatAdd02Field(builder, statAdd02Field)
 
 def ApcSlotDefineExcelAddStatMultiply02Field(builder, statMultiply02Field):
-    builder.PrependInt32Slot(21, statMultiply02Field, 0)
+    builder.PrependInt64Slot(21, statMultiply02Field, 0)
 
 def AddStatMultiply02Field(builder, statMultiply02Field):
     ApcSlotDefineExcelAddStatMultiply02Field(builder, statMultiply02Field)
@@ -448,13 +448,13 @@ def AddStatType03Field(builder, statType03Field):
     ApcSlotDefineExcelAddStatType03Field(builder, statType03Field)
 
 def ApcSlotDefineExcelAddStatAdd03Field(builder, statAdd03Field):
-    builder.PrependInt32Slot(23, statAdd03Field, 0)
+    builder.PrependInt64Slot(23, statAdd03Field, 0)
 
 def AddStatAdd03Field(builder, statAdd03Field):
     ApcSlotDefineExcelAddStatAdd03Field(builder, statAdd03Field)
 
 def ApcSlotDefineExcelAddStatMultiply03Field(builder, statMultiply03Field):
-    builder.PrependInt32Slot(24, statMultiply03Field, 0)
+    builder.PrependInt64Slot(24, statMultiply03Field, 0)
 
 def AddStatMultiply03Field(builder, statMultiply03Field):
     ApcSlotDefineExcelAddStatMultiply03Field(builder, statMultiply03Field)

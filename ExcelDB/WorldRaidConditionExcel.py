@@ -28,7 +28,7 @@ class WorldRaidConditionExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WorldRaidConditionExcel
@@ -62,7 +62,7 @@ class WorldRaidConditionExcel(object):
     def AccountLevelField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WorldRaidConditionExcel
@@ -70,14 +70,14 @@ class WorldRaidConditionExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # WorldRaidConditionExcel
     def ScenarioModeIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # WorldRaidConditionExcel
@@ -97,14 +97,14 @@ class WorldRaidConditionExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # WorldRaidConditionExcel
     def CampaignStageIDFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # WorldRaidConditionExcel
@@ -138,14 +138,14 @@ class WorldRaidConditionExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # WorldRaidConditionExcel
     def WorldRaidBossKillFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # WorldRaidConditionExcel
@@ -167,7 +167,7 @@ def Start(builder):
     WorldRaidConditionExcelStart(builder)
 
 def WorldRaidConditionExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     WorldRaidConditionExcelAddIdField(builder, idField)
@@ -191,7 +191,7 @@ def AddHideWhenLockedField(builder, hideWhenLockedField):
     WorldRaidConditionExcelAddHideWhenLockedField(builder, hideWhenLockedField)
 
 def WorldRaidConditionExcelAddAccountLevelField(builder, accountLevelField):
-    builder.PrependInt32Slot(3, accountLevelField, 0)
+    builder.PrependInt64Slot(3, accountLevelField, 0)
 
 def AddAccountLevelField(builder, accountLevelField):
     WorldRaidConditionExcelAddAccountLevelField(builder, accountLevelField)
@@ -203,7 +203,7 @@ def AddScenarioModeIdField(builder, scenarioModeIdField):
     WorldRaidConditionExcelAddScenarioModeIdField(builder, scenarioModeIdField)
 
 def WorldRaidConditionExcelStartScenarioModeIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartScenarioModeIdFieldVector(builder, numElems: int) -> int:
     return WorldRaidConditionExcelStartScenarioModeIdFieldVector(builder, numElems)
@@ -215,7 +215,7 @@ def AddCampaignStageIDField(builder, campaignStageIDField):
     WorldRaidConditionExcelAddCampaignStageIDField(builder, campaignStageIDField)
 
 def WorldRaidConditionExcelStartCampaignStageIDFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartCampaignStageIDFieldVector(builder, numElems: int) -> int:
     return WorldRaidConditionExcelStartCampaignStageIDFieldVector(builder, numElems)
@@ -239,7 +239,7 @@ def AddWorldRaidBossKillField(builder, worldRaidBossKillField):
     WorldRaidConditionExcelAddWorldRaidBossKillField(builder, worldRaidBossKillField)
 
 def WorldRaidConditionExcelStartWorldRaidBossKillFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartWorldRaidBossKillFieldVector(builder, numElems: int) -> int:
     return WorldRaidConditionExcelStartWorldRaidBossKillFieldVector(builder, numElems)

@@ -28,14 +28,14 @@ class MiniGameTankObstacleExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankObstacleExcel
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankObstacleExcel
@@ -56,21 +56,21 @@ class MiniGameTankObstacleExcel(object):
     def FallingScanDistanceField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankObstacleExcel
     def FallingIndicatorDisplayTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankObstacleExcel
     def FallingTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def MiniGameTankObstacleExcelStart(builder):
@@ -80,13 +80,13 @@ def Start(builder):
     MiniGameTankObstacleExcelStart(builder)
 
 def MiniGameTankObstacleExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MiniGameTankObstacleExcelAddEventContentIdField(builder, eventContentIdField)
 
 def MiniGameTankObstacleExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(1, uniqueIdField, 0)
+    builder.PrependInt64Slot(1, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     MiniGameTankObstacleExcelAddUniqueIdField(builder, uniqueIdField)
@@ -104,19 +104,19 @@ def AddObstacleTypeField(builder, obstacleTypeField):
     MiniGameTankObstacleExcelAddObstacleTypeField(builder, obstacleTypeField)
 
 def MiniGameTankObstacleExcelAddFallingScanDistanceField(builder, fallingScanDistanceField):
-    builder.PrependInt32Slot(4, fallingScanDistanceField, 0)
+    builder.PrependInt64Slot(4, fallingScanDistanceField, 0)
 
 def AddFallingScanDistanceField(builder, fallingScanDistanceField):
     MiniGameTankObstacleExcelAddFallingScanDistanceField(builder, fallingScanDistanceField)
 
 def MiniGameTankObstacleExcelAddFallingIndicatorDisplayTimeField(builder, fallingIndicatorDisplayTimeField):
-    builder.PrependInt32Slot(5, fallingIndicatorDisplayTimeField, 0)
+    builder.PrependInt64Slot(5, fallingIndicatorDisplayTimeField, 0)
 
 def AddFallingIndicatorDisplayTimeField(builder, fallingIndicatorDisplayTimeField):
     MiniGameTankObstacleExcelAddFallingIndicatorDisplayTimeField(builder, fallingIndicatorDisplayTimeField)
 
 def MiniGameTankObstacleExcelAddFallingTimeField(builder, fallingTimeField):
-    builder.PrependInt32Slot(6, fallingTimeField, 0)
+    builder.PrependInt64Slot(6, fallingTimeField, 0)
 
 def AddFallingTimeField(builder, fallingTimeField):
     MiniGameTankObstacleExcelAddFallingTimeField(builder, fallingTimeField)

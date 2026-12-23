@@ -28,21 +28,21 @@ class AcademyZoneExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyZoneExcel
     def LocationIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyZoneExcel
     def LocationRankForUnlockField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyZoneExcel
@@ -57,14 +57,14 @@ class AcademyZoneExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # AcademyZoneExcel
     def StudentVisitProbFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # AcademyZoneExcel
@@ -83,7 +83,7 @@ class AcademyZoneExcel(object):
     def RewardGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyZoneExcel
@@ -120,19 +120,19 @@ def Start(builder):
     AcademyZoneExcelStart(builder)
 
 def AcademyZoneExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     AcademyZoneExcelAddIdField(builder, idField)
 
 def AcademyZoneExcelAddLocationIdField(builder, locationIdField):
-    builder.PrependInt32Slot(1, locationIdField, 0)
+    builder.PrependInt64Slot(1, locationIdField, 0)
 
 def AddLocationIdField(builder, locationIdField):
     AcademyZoneExcelAddLocationIdField(builder, locationIdField)
 
 def AcademyZoneExcelAddLocationRankForUnlockField(builder, locationRankForUnlockField):
-    builder.PrependInt32Slot(2, locationRankForUnlockField, 0)
+    builder.PrependInt64Slot(2, locationRankForUnlockField, 0)
 
 def AddLocationRankForUnlockField(builder, locationRankForUnlockField):
     AcademyZoneExcelAddLocationRankForUnlockField(builder, locationRankForUnlockField)
@@ -150,13 +150,13 @@ def AddStudentVisitProbField(builder, studentVisitProbField):
     AcademyZoneExcelAddStudentVisitProbField(builder, studentVisitProbField)
 
 def AcademyZoneExcelStartStudentVisitProbFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartStudentVisitProbFieldVector(builder, numElems: int) -> int:
     return AcademyZoneExcelStartStudentVisitProbFieldVector(builder, numElems)
 
 def AcademyZoneExcelAddRewardGroupIdField(builder, rewardGroupIdField):
-    builder.PrependInt32Slot(5, rewardGroupIdField, 0)
+    builder.PrependInt64Slot(5, rewardGroupIdField, 0)
 
 def AddRewardGroupIdField(builder, rewardGroupIdField):
     AcademyZoneExcelAddRewardGroupIdField(builder, rewardGroupIdField)

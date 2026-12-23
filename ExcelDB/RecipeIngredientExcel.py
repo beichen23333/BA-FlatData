@@ -28,7 +28,7 @@ class RecipeIngredientExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # RecipeIngredientExcel
@@ -70,14 +70,14 @@ class RecipeIngredientExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # RecipeIngredientExcel
     def CostIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # RecipeIngredientExcel
@@ -97,14 +97,14 @@ class RecipeIngredientExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # RecipeIngredientExcel
     def CostAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # RecipeIngredientExcel
@@ -151,14 +151,14 @@ class RecipeIngredientExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # RecipeIngredientExcel
     def IngredientIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # RecipeIngredientExcel
@@ -178,14 +178,14 @@ class RecipeIngredientExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # RecipeIngredientExcel
     def IngredientAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # RecipeIngredientExcel
@@ -204,7 +204,7 @@ class RecipeIngredientExcel(object):
     def CostTimeInSecondField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def RecipeIngredientExcelStart(builder):
@@ -214,7 +214,7 @@ def Start(builder):
     RecipeIngredientExcelStart(builder)
 
 def RecipeIngredientExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     RecipeIngredientExcelAddIdField(builder, idField)
@@ -244,7 +244,7 @@ def AddCostIdField(builder, costIdField):
     RecipeIngredientExcelAddCostIdField(builder, costIdField)
 
 def RecipeIngredientExcelStartCostIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartCostIdFieldVector(builder, numElems: int) -> int:
     return RecipeIngredientExcelStartCostIdFieldVector(builder, numElems)
@@ -256,7 +256,7 @@ def AddCostAmountField(builder, costAmountField):
     RecipeIngredientExcelAddCostAmountField(builder, costAmountField)
 
 def RecipeIngredientExcelStartCostAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartCostAmountFieldVector(builder, numElems: int) -> int:
     return RecipeIngredientExcelStartCostAmountFieldVector(builder, numElems)
@@ -280,7 +280,7 @@ def AddIngredientIdField(builder, ingredientIdField):
     RecipeIngredientExcelAddIngredientIdField(builder, ingredientIdField)
 
 def RecipeIngredientExcelStartIngredientIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartIngredientIdFieldVector(builder, numElems: int) -> int:
     return RecipeIngredientExcelStartIngredientIdFieldVector(builder, numElems)
@@ -292,13 +292,13 @@ def AddIngredientAmountField(builder, ingredientAmountField):
     RecipeIngredientExcelAddIngredientAmountField(builder, ingredientAmountField)
 
 def RecipeIngredientExcelStartIngredientAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartIngredientAmountFieldVector(builder, numElems: int) -> int:
     return RecipeIngredientExcelStartIngredientAmountFieldVector(builder, numElems)
 
 def RecipeIngredientExcelAddCostTimeInSecondField(builder, costTimeInSecondField):
-    builder.PrependInt32Slot(8, costTimeInSecondField, 0)
+    builder.PrependInt64Slot(8, costTimeInSecondField, 0)
 
 def AddCostTimeInSecondField(builder, costTimeInSecondField):
     RecipeIngredientExcelAddCostTimeInSecondField(builder, costTimeInSecondField)

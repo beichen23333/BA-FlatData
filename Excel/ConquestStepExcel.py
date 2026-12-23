@@ -28,7 +28,7 @@ class ConquestStepExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestStepExcel
@@ -56,7 +56,7 @@ class ConquestStepExcel(object):
     def StepEnterScenarioGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestStepExcel
@@ -70,14 +70,14 @@ class ConquestStepExcel(object):
     def StepEnterItemUniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestStepExcel
     def StepEnterItemAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestStepExcel
@@ -85,14 +85,14 @@ class ConquestStepExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ConquestStepExcel
     def UnexpectedEventUnitIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ConquestStepExcel
@@ -118,7 +118,7 @@ class ConquestStepExcel(object):
     def TreasureBoxObjectIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestStepExcel
@@ -135,7 +135,7 @@ def Start(builder):
     ConquestStepExcelStart(builder)
 
 def ConquestStepExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     ConquestStepExcelAddEventContentIdField(builder, eventContentIdField)
@@ -159,7 +159,7 @@ def AddStepGoalLocalizeField(builder, stepGoalLocalizeField):
     ConquestStepExcelAddStepGoalLocalizeField(builder, stepGoalLocalizeField)
 
 def ConquestStepExcelAddStepEnterScenarioGroupIdField(builder, stepEnterScenarioGroupIdField):
-    builder.PrependInt32Slot(4, stepEnterScenarioGroupIdField, 0)
+    builder.PrependInt64Slot(4, stepEnterScenarioGroupIdField, 0)
 
 def AddStepEnterScenarioGroupIdField(builder, stepEnterScenarioGroupIdField):
     ConquestStepExcelAddStepEnterScenarioGroupIdField(builder, stepEnterScenarioGroupIdField)
@@ -171,13 +171,13 @@ def AddStepEnterItemTypeField(builder, stepEnterItemTypeField):
     ConquestStepExcelAddStepEnterItemTypeField(builder, stepEnterItemTypeField)
 
 def ConquestStepExcelAddStepEnterItemUniqueIdField(builder, stepEnterItemUniqueIdField):
-    builder.PrependInt32Slot(6, stepEnterItemUniqueIdField, 0)
+    builder.PrependInt64Slot(6, stepEnterItemUniqueIdField, 0)
 
 def AddStepEnterItemUniqueIdField(builder, stepEnterItemUniqueIdField):
     ConquestStepExcelAddStepEnterItemUniqueIdField(builder, stepEnterItemUniqueIdField)
 
 def ConquestStepExcelAddStepEnterItemAmountField(builder, stepEnterItemAmountField):
-    builder.PrependInt32Slot(7, stepEnterItemAmountField, 0)
+    builder.PrependInt64Slot(7, stepEnterItemAmountField, 0)
 
 def AddStepEnterItemAmountField(builder, stepEnterItemAmountField):
     ConquestStepExcelAddStepEnterItemAmountField(builder, stepEnterItemAmountField)
@@ -189,7 +189,7 @@ def AddUnexpectedEventUnitIdField(builder, unexpectedEventUnitIdField):
     ConquestStepExcelAddUnexpectedEventUnitIdField(builder, unexpectedEventUnitIdField)
 
 def ConquestStepExcelStartUnexpectedEventUnitIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartUnexpectedEventUnitIdFieldVector(builder, numElems: int) -> int:
     return ConquestStepExcelStartUnexpectedEventUnitIdFieldVector(builder, numElems)
@@ -201,7 +201,7 @@ def AddUnexpectedEventPrefabField(builder, unexpectedEventPrefabField):
     ConquestStepExcelAddUnexpectedEventPrefabField(builder, unexpectedEventPrefabField)
 
 def ConquestStepExcelAddTreasureBoxObjectIdField(builder, treasureBoxObjectIdField):
-    builder.PrependInt32Slot(10, treasureBoxObjectIdField, 0)
+    builder.PrependInt64Slot(10, treasureBoxObjectIdField, 0)
 
 def AddTreasureBoxObjectIdField(builder, treasureBoxObjectIdField):
     ConquestStepExcelAddTreasureBoxObjectIdField(builder, treasureBoxObjectIdField)

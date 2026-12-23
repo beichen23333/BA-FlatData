@@ -28,7 +28,7 @@ class TimeAttackDungeonGeasExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TimeAttackDungeonGeasExcel
@@ -49,28 +49,28 @@ class TimeAttackDungeonGeasExcel(object):
     def BattleDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TimeAttackDungeonGeasExcel
     def ClearDefaultPointField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TimeAttackDungeonGeasExcel
     def ClearTimeWeightPointField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TimeAttackDungeonGeasExcel
     def TimeWeightConstField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TimeAttackDungeonGeasExcel
@@ -91,7 +91,7 @@ class TimeAttackDungeonGeasExcel(object):
     def GroundIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TimeAttackDungeonGeasExcel
@@ -242,7 +242,7 @@ def Start(builder):
     TimeAttackDungeonGeasExcelStart(builder)
 
 def TimeAttackDungeonGeasExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     TimeAttackDungeonGeasExcelAddIdField(builder, idField)
@@ -260,25 +260,25 @@ def AddLocalizeEtcKeyField(builder, localizeEtcKeyField):
     TimeAttackDungeonGeasExcelAddLocalizeEtcKeyField(builder, localizeEtcKeyField)
 
 def TimeAttackDungeonGeasExcelAddBattleDurationField(builder, battleDurationField):
-    builder.PrependInt32Slot(3, battleDurationField, 0)
+    builder.PrependInt64Slot(3, battleDurationField, 0)
 
 def AddBattleDurationField(builder, battleDurationField):
     TimeAttackDungeonGeasExcelAddBattleDurationField(builder, battleDurationField)
 
 def TimeAttackDungeonGeasExcelAddClearDefaultPointField(builder, clearDefaultPointField):
-    builder.PrependInt32Slot(4, clearDefaultPointField, 0)
+    builder.PrependInt64Slot(4, clearDefaultPointField, 0)
 
 def AddClearDefaultPointField(builder, clearDefaultPointField):
     TimeAttackDungeonGeasExcelAddClearDefaultPointField(builder, clearDefaultPointField)
 
 def TimeAttackDungeonGeasExcelAddClearTimeWeightPointField(builder, clearTimeWeightPointField):
-    builder.PrependInt32Slot(5, clearTimeWeightPointField, 0)
+    builder.PrependInt64Slot(5, clearTimeWeightPointField, 0)
 
 def AddClearTimeWeightPointField(builder, clearTimeWeightPointField):
     TimeAttackDungeonGeasExcelAddClearTimeWeightPointField(builder, clearTimeWeightPointField)
 
 def TimeAttackDungeonGeasExcelAddTimeWeightConstField(builder, timeWeightConstField):
-    builder.PrependInt32Slot(6, timeWeightConstField, 0)
+    builder.PrependInt64Slot(6, timeWeightConstField, 0)
 
 def AddTimeWeightConstField(builder, timeWeightConstField):
     TimeAttackDungeonGeasExcelAddTimeWeightConstField(builder, timeWeightConstField)
@@ -296,7 +296,7 @@ def AddRecommandLevelField(builder, recommandLevelField):
     TimeAttackDungeonGeasExcelAddRecommandLevelField(builder, recommandLevelField)
 
 def TimeAttackDungeonGeasExcelAddGroundIdField(builder, groundIdField):
-    builder.PrependInt32Slot(9, groundIdField, 0)
+    builder.PrependInt64Slot(9, groundIdField, 0)
 
 def AddGroundIdField(builder, groundIdField):
     TimeAttackDungeonGeasExcelAddGroundIdField(builder, groundIdField)

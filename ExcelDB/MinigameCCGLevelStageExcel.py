@@ -28,14 +28,14 @@ class MinigameCCGLevelStageExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameCCGLevelStageExcel
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameCCGLevelStageExcel
@@ -43,14 +43,14 @@ class MinigameCCGLevelStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MinigameCCGLevelStageExcel
     def EnemyGroupIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MinigameCCGLevelStageExcel
@@ -111,14 +111,14 @@ class MinigameCCGLevelStageExcel(object):
     def RewardCardGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameCCGLevelStageExcel
     def CardRarityGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameCCGLevelStageExcel
@@ -132,7 +132,7 @@ class MinigameCCGLevelStageExcel(object):
     def IntroScenarioGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameCCGLevelStageExcel
@@ -146,7 +146,7 @@ class MinigameCCGLevelStageExcel(object):
     def OutroScenarioGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def MinigameCCGLevelStageExcelStart(builder):
@@ -156,13 +156,13 @@ def Start(builder):
     MinigameCCGLevelStageExcelStart(builder)
 
 def MinigameCCGLevelStageExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     MinigameCCGLevelStageExcelAddIdField(builder, idField)
 
 def MinigameCCGLevelStageExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(1, groupIdField, 0)
+    builder.PrependInt64Slot(1, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     MinigameCCGLevelStageExcelAddGroupIdField(builder, groupIdField)
@@ -174,7 +174,7 @@ def AddEnemyGroupIdField(builder, enemyGroupIdField):
     MinigameCCGLevelStageExcelAddEnemyGroupIdField(builder, enemyGroupIdField)
 
 def MinigameCCGLevelStageExcelStartEnemyGroupIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartEnemyGroupIdFieldVector(builder, numElems: int) -> int:
     return MinigameCCGLevelStageExcelStartEnemyGroupIdFieldVector(builder, numElems)
@@ -216,13 +216,13 @@ def AddRewardCountField(builder, rewardCountField):
     MinigameCCGLevelStageExcelAddRewardCountField(builder, rewardCountField)
 
 def MinigameCCGLevelStageExcelAddRewardCardGroupIdField(builder, rewardCardGroupIdField):
-    builder.PrependInt32Slot(9, rewardCardGroupIdField, 0)
+    builder.PrependInt64Slot(9, rewardCardGroupIdField, 0)
 
 def AddRewardCardGroupIdField(builder, rewardCardGroupIdField):
     MinigameCCGLevelStageExcelAddRewardCardGroupIdField(builder, rewardCardGroupIdField)
 
 def MinigameCCGLevelStageExcelAddCardRarityGroupIdField(builder, cardRarityGroupIdField):
-    builder.PrependInt32Slot(10, cardRarityGroupIdField, 0)
+    builder.PrependInt64Slot(10, cardRarityGroupIdField, 0)
 
 def AddCardRarityGroupIdField(builder, cardRarityGroupIdField):
     MinigameCCGLevelStageExcelAddCardRarityGroupIdField(builder, cardRarityGroupIdField)
@@ -234,7 +234,7 @@ def AddIsSkipIntroScenarioField(builder, isSkipIntroScenarioField):
     MinigameCCGLevelStageExcelAddIsSkipIntroScenarioField(builder, isSkipIntroScenarioField)
 
 def MinigameCCGLevelStageExcelAddIntroScenarioGroupIdField(builder, introScenarioGroupIdField):
-    builder.PrependInt32Slot(12, introScenarioGroupIdField, 0)
+    builder.PrependInt64Slot(12, introScenarioGroupIdField, 0)
 
 def AddIntroScenarioGroupIdField(builder, introScenarioGroupIdField):
     MinigameCCGLevelStageExcelAddIntroScenarioGroupIdField(builder, introScenarioGroupIdField)
@@ -246,7 +246,7 @@ def AddIsSkipOutroScenarioField(builder, isSkipOutroScenarioField):
     MinigameCCGLevelStageExcelAddIsSkipOutroScenarioField(builder, isSkipOutroScenarioField)
 
 def MinigameCCGLevelStageExcelAddOutroScenarioGroupIdField(builder, outroScenarioGroupIdField):
-    builder.PrependInt32Slot(14, outroScenarioGroupIdField, 0)
+    builder.PrependInt64Slot(14, outroScenarioGroupIdField, 0)
 
 def AddOutroScenarioGroupIdField(builder, outroScenarioGroupIdField):
     MinigameCCGLevelStageExcelAddOutroScenarioGroupIdField(builder, outroScenarioGroupIdField)

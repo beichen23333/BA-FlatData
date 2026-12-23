@@ -28,56 +28,56 @@ class InteractiveWorldRaidCarrierMapExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidCarrierMapExcel
     def ConditionIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidCarrierMapExcel
     def WorldRaidSeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidCarrierMapExcel
     def WorldRaidPhaseIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidCarrierMapExcel
     def ReplaySeasonGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidCarrierMapExcel
     def ReplaySeasonOriginalPhaseIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidCarrierMapExcel
     def RecentClearBossGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidCarrierMapExcel
     def RecentClearEventStageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidCarrierMapExcel
@@ -91,7 +91,7 @@ class InteractiveWorldRaidCarrierMapExcel(object):
     def PriorityField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidCarrierMapExcel
@@ -112,63 +112,63 @@ class InteractiveWorldRaidCarrierMapExcel(object):
     def BridgeBGMField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidCarrierMapExcel
     def HangarBGMField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidCarrierMapExcel
     def LobbyBGMField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidCarrierMapExcel
     def WorldMapBGMField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidCarrierMapExcel
     def InformationGroupIdWorldMapField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidCarrierMapExcel
     def InformationGroupIdUCPopupField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidCarrierMapExcel
     def InformationGroupIdBridgeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidCarrierMapExcel
     def InformationGroupIdHangarField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(42))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidCarrierMapExcel
     def InformationGroupIdLobbyField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def InteractiveWorldRaidCarrierMapExcelStart(builder):
@@ -178,49 +178,49 @@ def Start(builder):
     InteractiveWorldRaidCarrierMapExcelStart(builder)
 
 def InteractiveWorldRaidCarrierMapExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     InteractiveWorldRaidCarrierMapExcelAddIdField(builder, idField)
 
 def InteractiveWorldRaidCarrierMapExcelAddConditionIdField(builder, conditionIdField):
-    builder.PrependInt32Slot(1, conditionIdField, 0)
+    builder.PrependInt64Slot(1, conditionIdField, 0)
 
 def AddConditionIdField(builder, conditionIdField):
     InteractiveWorldRaidCarrierMapExcelAddConditionIdField(builder, conditionIdField)
 
 def InteractiveWorldRaidCarrierMapExcelAddWorldRaidSeasonIdField(builder, worldRaidSeasonIdField):
-    builder.PrependInt32Slot(2, worldRaidSeasonIdField, 0)
+    builder.PrependInt64Slot(2, worldRaidSeasonIdField, 0)
 
 def AddWorldRaidSeasonIdField(builder, worldRaidSeasonIdField):
     InteractiveWorldRaidCarrierMapExcelAddWorldRaidSeasonIdField(builder, worldRaidSeasonIdField)
 
 def InteractiveWorldRaidCarrierMapExcelAddWorldRaidPhaseIdField(builder, worldRaidPhaseIdField):
-    builder.PrependInt32Slot(3, worldRaidPhaseIdField, 0)
+    builder.PrependInt64Slot(3, worldRaidPhaseIdField, 0)
 
 def AddWorldRaidPhaseIdField(builder, worldRaidPhaseIdField):
     InteractiveWorldRaidCarrierMapExcelAddWorldRaidPhaseIdField(builder, worldRaidPhaseIdField)
 
 def InteractiveWorldRaidCarrierMapExcelAddReplaySeasonGroupIdField(builder, replaySeasonGroupIdField):
-    builder.PrependInt32Slot(4, replaySeasonGroupIdField, 0)
+    builder.PrependInt64Slot(4, replaySeasonGroupIdField, 0)
 
 def AddReplaySeasonGroupIdField(builder, replaySeasonGroupIdField):
     InteractiveWorldRaidCarrierMapExcelAddReplaySeasonGroupIdField(builder, replaySeasonGroupIdField)
 
 def InteractiveWorldRaidCarrierMapExcelAddReplaySeasonOriginalPhaseIdField(builder, replaySeasonOriginalPhaseIdField):
-    builder.PrependInt32Slot(5, replaySeasonOriginalPhaseIdField, 0)
+    builder.PrependInt64Slot(5, replaySeasonOriginalPhaseIdField, 0)
 
 def AddReplaySeasonOriginalPhaseIdField(builder, replaySeasonOriginalPhaseIdField):
     InteractiveWorldRaidCarrierMapExcelAddReplaySeasonOriginalPhaseIdField(builder, replaySeasonOriginalPhaseIdField)
 
 def InteractiveWorldRaidCarrierMapExcelAddRecentClearBossGroupIdField(builder, recentClearBossGroupIdField):
-    builder.PrependInt32Slot(6, recentClearBossGroupIdField, 0)
+    builder.PrependInt64Slot(6, recentClearBossGroupIdField, 0)
 
 def AddRecentClearBossGroupIdField(builder, recentClearBossGroupIdField):
     InteractiveWorldRaidCarrierMapExcelAddRecentClearBossGroupIdField(builder, recentClearBossGroupIdField)
 
 def InteractiveWorldRaidCarrierMapExcelAddRecentClearEventStageIdField(builder, recentClearEventStageIdField):
-    builder.PrependInt32Slot(7, recentClearEventStageIdField, 0)
+    builder.PrependInt64Slot(7, recentClearEventStageIdField, 0)
 
 def AddRecentClearEventStageIdField(builder, recentClearEventStageIdField):
     InteractiveWorldRaidCarrierMapExcelAddRecentClearEventStageIdField(builder, recentClearEventStageIdField)
@@ -232,7 +232,7 @@ def AddChangeTargetField(builder, changeTargetField):
     InteractiveWorldRaidCarrierMapExcelAddChangeTargetField(builder, changeTargetField)
 
 def InteractiveWorldRaidCarrierMapExcelAddPriorityField(builder, priorityField):
-    builder.PrependInt32Slot(9, priorityField, 0)
+    builder.PrependInt64Slot(9, priorityField, 0)
 
 def AddPriorityField(builder, priorityField):
     InteractiveWorldRaidCarrierMapExcelAddPriorityField(builder, priorityField)
@@ -250,55 +250,55 @@ def AddDesignLevelPathField(builder, designLevelPathField):
     InteractiveWorldRaidCarrierMapExcelAddDesignLevelPathField(builder, designLevelPathField)
 
 def InteractiveWorldRaidCarrierMapExcelAddBridgeBGMField(builder, bridgeBGMField):
-    builder.PrependInt32Slot(12, bridgeBGMField, 0)
+    builder.PrependInt64Slot(12, bridgeBGMField, 0)
 
 def AddBridgeBGMField(builder, bridgeBGMField):
     InteractiveWorldRaidCarrierMapExcelAddBridgeBGMField(builder, bridgeBGMField)
 
 def InteractiveWorldRaidCarrierMapExcelAddHangarBGMField(builder, hangarBGMField):
-    builder.PrependInt32Slot(13, hangarBGMField, 0)
+    builder.PrependInt64Slot(13, hangarBGMField, 0)
 
 def AddHangarBGMField(builder, hangarBGMField):
     InteractiveWorldRaidCarrierMapExcelAddHangarBGMField(builder, hangarBGMField)
 
 def InteractiveWorldRaidCarrierMapExcelAddLobbyBGMField(builder, lobbyBGMField):
-    builder.PrependInt32Slot(14, lobbyBGMField, 0)
+    builder.PrependInt64Slot(14, lobbyBGMField, 0)
 
 def AddLobbyBGMField(builder, lobbyBGMField):
     InteractiveWorldRaidCarrierMapExcelAddLobbyBGMField(builder, lobbyBGMField)
 
 def InteractiveWorldRaidCarrierMapExcelAddWorldMapBGMField(builder, worldMapBGMField):
-    builder.PrependInt32Slot(15, worldMapBGMField, 0)
+    builder.PrependInt64Slot(15, worldMapBGMField, 0)
 
 def AddWorldMapBGMField(builder, worldMapBGMField):
     InteractiveWorldRaidCarrierMapExcelAddWorldMapBGMField(builder, worldMapBGMField)
 
 def InteractiveWorldRaidCarrierMapExcelAddInformationGroupIdWorldMapField(builder, informationGroupIdWorldMapField):
-    builder.PrependInt32Slot(16, informationGroupIdWorldMapField, 0)
+    builder.PrependInt64Slot(16, informationGroupIdWorldMapField, 0)
 
 def AddInformationGroupIdWorldMapField(builder, informationGroupIdWorldMapField):
     InteractiveWorldRaidCarrierMapExcelAddInformationGroupIdWorldMapField(builder, informationGroupIdWorldMapField)
 
 def InteractiveWorldRaidCarrierMapExcelAddInformationGroupIdUCPopupField(builder, informationGroupIdUCPopupField):
-    builder.PrependInt32Slot(17, informationGroupIdUCPopupField, 0)
+    builder.PrependInt64Slot(17, informationGroupIdUCPopupField, 0)
 
 def AddInformationGroupIdUCPopupField(builder, informationGroupIdUCPopupField):
     InteractiveWorldRaidCarrierMapExcelAddInformationGroupIdUCPopupField(builder, informationGroupIdUCPopupField)
 
 def InteractiveWorldRaidCarrierMapExcelAddInformationGroupIdBridgeField(builder, informationGroupIdBridgeField):
-    builder.PrependInt32Slot(18, informationGroupIdBridgeField, 0)
+    builder.PrependInt64Slot(18, informationGroupIdBridgeField, 0)
 
 def AddInformationGroupIdBridgeField(builder, informationGroupIdBridgeField):
     InteractiveWorldRaidCarrierMapExcelAddInformationGroupIdBridgeField(builder, informationGroupIdBridgeField)
 
 def InteractiveWorldRaidCarrierMapExcelAddInformationGroupIdHangarField(builder, informationGroupIdHangarField):
-    builder.PrependInt32Slot(19, informationGroupIdHangarField, 0)
+    builder.PrependInt64Slot(19, informationGroupIdHangarField, 0)
 
 def AddInformationGroupIdHangarField(builder, informationGroupIdHangarField):
     InteractiveWorldRaidCarrierMapExcelAddInformationGroupIdHangarField(builder, informationGroupIdHangarField)
 
 def InteractiveWorldRaidCarrierMapExcelAddInformationGroupIdLobbyField(builder, informationGroupIdLobbyField):
-    builder.PrependInt32Slot(20, informationGroupIdLobbyField, 0)
+    builder.PrependInt64Slot(20, informationGroupIdLobbyField, 0)
 
 def AddInformationGroupIdLobbyField(builder, informationGroupIdLobbyField):
     InteractiveWorldRaidCarrierMapExcelAddInformationGroupIdLobbyField(builder, informationGroupIdLobbyField)

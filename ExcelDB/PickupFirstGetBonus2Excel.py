@@ -28,28 +28,28 @@ class PickupFirstGetBonus2Excel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PickupFirstGetBonus2Excel
     def ShopRecruitIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PickupFirstGetBonus2Excel
     def RecruitSellectionShopIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PickupFirstGetBonus2Excel
     def PickupCharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PickupFirstGetBonus2Excel
@@ -63,14 +63,14 @@ class PickupFirstGetBonus2Excel(object):
     def RewardParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PickupFirstGetBonus2Excel
     def RewardParcelAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PickupFirstGetBonus2Excel
@@ -78,14 +78,14 @@ class PickupFirstGetBonus2Excel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # PickupFirstGetBonus2Excel
     def ShopCashIdsFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # PickupFirstGetBonus2Excel
@@ -107,25 +107,25 @@ def Start(builder):
     PickupFirstGetBonus2ExcelStart(builder)
 
 def PickupFirstGetBonus2ExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     PickupFirstGetBonus2ExcelAddIdField(builder, idField)
 
 def PickupFirstGetBonus2ExcelAddShopRecruitIdField(builder, shopRecruitIdField):
-    builder.PrependInt32Slot(1, shopRecruitIdField, 0)
+    builder.PrependInt64Slot(1, shopRecruitIdField, 0)
 
 def AddShopRecruitIdField(builder, shopRecruitIdField):
     PickupFirstGetBonus2ExcelAddShopRecruitIdField(builder, shopRecruitIdField)
 
 def PickupFirstGetBonus2ExcelAddRecruitSellectionShopIdField(builder, recruitSellectionShopIdField):
-    builder.PrependInt32Slot(2, recruitSellectionShopIdField, 0)
+    builder.PrependInt64Slot(2, recruitSellectionShopIdField, 0)
 
 def AddRecruitSellectionShopIdField(builder, recruitSellectionShopIdField):
     PickupFirstGetBonus2ExcelAddRecruitSellectionShopIdField(builder, recruitSellectionShopIdField)
 
 def PickupFirstGetBonus2ExcelAddPickupCharacterIdField(builder, pickupCharacterIdField):
-    builder.PrependInt32Slot(3, pickupCharacterIdField, 0)
+    builder.PrependInt64Slot(3, pickupCharacterIdField, 0)
 
 def AddPickupCharacterIdField(builder, pickupCharacterIdField):
     PickupFirstGetBonus2ExcelAddPickupCharacterIdField(builder, pickupCharacterIdField)
@@ -137,13 +137,13 @@ def AddRewardParcelTypeField(builder, rewardParcelTypeField):
     PickupFirstGetBonus2ExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
 
 def PickupFirstGetBonus2ExcelAddRewardParcelIdField(builder, rewardParcelIdField):
-    builder.PrependInt32Slot(5, rewardParcelIdField, 0)
+    builder.PrependInt64Slot(5, rewardParcelIdField, 0)
 
 def AddRewardParcelIdField(builder, rewardParcelIdField):
     PickupFirstGetBonus2ExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def PickupFirstGetBonus2ExcelAddRewardParcelAmountField(builder, rewardParcelAmountField):
-    builder.PrependInt32Slot(6, rewardParcelAmountField, 0)
+    builder.PrependInt64Slot(6, rewardParcelAmountField, 0)
 
 def AddRewardParcelAmountField(builder, rewardParcelAmountField):
     PickupFirstGetBonus2ExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)
@@ -155,7 +155,7 @@ def AddShopCashIdsField(builder, shopCashIdsField):
     PickupFirstGetBonus2ExcelAddShopCashIdsField(builder, shopCashIdsField)
 
 def PickupFirstGetBonus2ExcelStartShopCashIdsFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartShopCashIdsFieldVector(builder, numElems: int) -> int:
     return PickupFirstGetBonus2ExcelStartShopCashIdsFieldVector(builder, numElems)

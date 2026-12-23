@@ -28,14 +28,14 @@ class ShopCashExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopCashExcel
     def CashProductIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopCashExcel
@@ -91,21 +91,21 @@ class ShopCashExcel(object):
     def DisplayOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopCashExcel
     def RenewalDisplayOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopCashExcel
     def ShopCashStepupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopCashExcel
@@ -147,14 +147,14 @@ class ShopCashExcel(object):
     def ProductSaleDayField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopCashExcel
     def ProductSaleMilliSecondsField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopCashExcel
@@ -168,7 +168,7 @@ class ShopCashExcel(object):
     def AccountLevelLimitField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopCashExcel
@@ -182,7 +182,7 @@ class ShopCashExcel(object):
     def ClearMissionLimitField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopCashExcel
@@ -220,13 +220,13 @@ def Start(builder):
     ShopCashExcelStart(builder)
 
 def ShopCashExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     ShopCashExcelAddIdField(builder, idField)
 
 def ShopCashExcelAddCashProductIdField(builder, cashProductIdField):
-    builder.PrependInt32Slot(1, cashProductIdField, 0)
+    builder.PrependInt64Slot(1, cashProductIdField, 0)
 
 def AddCashProductIdField(builder, cashProductIdField):
     ShopCashExcelAddCashProductIdField(builder, cashProductIdField)
@@ -274,19 +274,19 @@ def AddSubIconPathField(builder, subIconPathField):
     ShopCashExcelAddSubIconPathField(builder, subIconPathField)
 
 def ShopCashExcelAddDisplayOrderField(builder, displayOrderField):
-    builder.PrependInt32Slot(9, displayOrderField, 0)
+    builder.PrependInt64Slot(9, displayOrderField, 0)
 
 def AddDisplayOrderField(builder, displayOrderField):
     ShopCashExcelAddDisplayOrderField(builder, displayOrderField)
 
 def ShopCashExcelAddRenewalDisplayOrderField(builder, renewalDisplayOrderField):
-    builder.PrependInt32Slot(10, renewalDisplayOrderField, 0)
+    builder.PrependInt64Slot(10, renewalDisplayOrderField, 0)
 
 def AddRenewalDisplayOrderField(builder, renewalDisplayOrderField):
     ShopCashExcelAddRenewalDisplayOrderField(builder, renewalDisplayOrderField)
 
 def ShopCashExcelAddShopCashStepupIdField(builder, shopCashStepupIdField):
-    builder.PrependInt32Slot(11, shopCashStepupIdField, 0)
+    builder.PrependInt64Slot(11, shopCashStepupIdField, 0)
 
 def AddShopCashStepupIdField(builder, shopCashStepupIdField):
     ShopCashExcelAddShopCashStepupIdField(builder, shopCashStepupIdField)
@@ -322,13 +322,13 @@ def AddSalePeriodToField(builder, salePeriodToField):
     ShopCashExcelAddSalePeriodToField(builder, salePeriodToField)
 
 def ShopCashExcelAddProductSaleDayField(builder, productSaleDayField):
-    builder.PrependInt32Slot(17, productSaleDayField, 0)
+    builder.PrependInt64Slot(17, productSaleDayField, 0)
 
 def AddProductSaleDayField(builder, productSaleDayField):
     ShopCashExcelAddProductSaleDayField(builder, productSaleDayField)
 
 def ShopCashExcelAddProductSaleMilliSecondsField(builder, productSaleMilliSecondsField):
-    builder.PrependInt32Slot(18, productSaleMilliSecondsField, 0)
+    builder.PrependInt64Slot(18, productSaleMilliSecondsField, 0)
 
 def AddProductSaleMilliSecondsField(builder, productSaleMilliSecondsField):
     ShopCashExcelAddProductSaleMilliSecondsField(builder, productSaleMilliSecondsField)
@@ -340,7 +340,7 @@ def AddPeriodTagField(builder, periodTagField):
     ShopCashExcelAddPeriodTagField(builder, periodTagField)
 
 def ShopCashExcelAddAccountLevelLimitField(builder, accountLevelLimitField):
-    builder.PrependInt32Slot(20, accountLevelLimitField, 0)
+    builder.PrependInt64Slot(20, accountLevelLimitField, 0)
 
 def AddAccountLevelLimitField(builder, accountLevelLimitField):
     ShopCashExcelAddAccountLevelLimitField(builder, accountLevelLimitField)
@@ -352,7 +352,7 @@ def AddAccountLevelHideField(builder, accountLevelHideField):
     ShopCashExcelAddAccountLevelHideField(builder, accountLevelHideField)
 
 def ShopCashExcelAddClearMissionLimitField(builder, clearMissionLimitField):
-    builder.PrependInt32Slot(22, clearMissionLimitField, 0)
+    builder.PrependInt64Slot(22, clearMissionLimitField, 0)
 
 def AddClearMissionLimitField(builder, clearMissionLimitField):
     ShopCashExcelAddClearMissionLimitField(builder, clearMissionLimitField)

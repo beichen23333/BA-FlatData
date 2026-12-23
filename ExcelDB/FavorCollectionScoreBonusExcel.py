@@ -28,56 +28,56 @@ class FavorCollectionScoreBonusExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
     def ScorePerOwnedStudentField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
     def ScorePerFavorRankField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
     def ScoreForRank20Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
     def ScoreForRank50Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
     def ScoreForRank75Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
     def ScoreForRank100Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
     def RequiredScore01Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
@@ -91,7 +91,7 @@ class FavorCollectionScoreBonusExcel(object):
     def RequiredScore02Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
@@ -105,7 +105,7 @@ class FavorCollectionScoreBonusExcel(object):
     def RequiredScore03Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
@@ -119,7 +119,7 @@ class FavorCollectionScoreBonusExcel(object):
     def RequiredScore04Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
@@ -133,7 +133,7 @@ class FavorCollectionScoreBonusExcel(object):
     def RequiredScore05Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
@@ -147,7 +147,7 @@ class FavorCollectionScoreBonusExcel(object):
     def RequiredScore06Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
@@ -161,7 +161,7 @@ class FavorCollectionScoreBonusExcel(object):
     def RequiredScore07Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(42))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
@@ -175,7 +175,7 @@ class FavorCollectionScoreBonusExcel(object):
     def RequiredScore08Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(46))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
@@ -189,7 +189,7 @@ class FavorCollectionScoreBonusExcel(object):
     def RequiredScore09Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(50))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
@@ -203,7 +203,7 @@ class FavorCollectionScoreBonusExcel(object):
     def RequiredScore10Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(54))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
@@ -217,7 +217,7 @@ class FavorCollectionScoreBonusExcel(object):
     def RequiredScore11Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(58))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
@@ -231,7 +231,7 @@ class FavorCollectionScoreBonusExcel(object):
     def RequiredScore12Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(62))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
@@ -245,7 +245,7 @@ class FavorCollectionScoreBonusExcel(object):
     def RequiredScore13Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(66))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
@@ -259,7 +259,7 @@ class FavorCollectionScoreBonusExcel(object):
     def RequiredScore14Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(70))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
@@ -273,7 +273,7 @@ class FavorCollectionScoreBonusExcel(object):
     def RequiredScore15Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(74))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
@@ -287,7 +287,7 @@ class FavorCollectionScoreBonusExcel(object):
     def RequiredScore16Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(78))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
@@ -301,7 +301,7 @@ class FavorCollectionScoreBonusExcel(object):
     def RequiredScore17Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(82))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
@@ -315,7 +315,7 @@ class FavorCollectionScoreBonusExcel(object):
     def RequiredScore18Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(86))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
@@ -329,7 +329,7 @@ class FavorCollectionScoreBonusExcel(object):
     def RequiredScore19Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(90))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
@@ -343,7 +343,7 @@ class FavorCollectionScoreBonusExcel(object):
     def RequiredScore20Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(94))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FavorCollectionScoreBonusExcel
@@ -360,49 +360,49 @@ def Start(builder):
     FavorCollectionScoreBonusExcelStart(builder)
 
 def FavorCollectionScoreBonusExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     FavorCollectionScoreBonusExcelAddIdField(builder, idField)
 
 def FavorCollectionScoreBonusExcelAddScorePerOwnedStudentField(builder, scorePerOwnedStudentField):
-    builder.PrependInt32Slot(1, scorePerOwnedStudentField, 0)
+    builder.PrependInt64Slot(1, scorePerOwnedStudentField, 0)
 
 def AddScorePerOwnedStudentField(builder, scorePerOwnedStudentField):
     FavorCollectionScoreBonusExcelAddScorePerOwnedStudentField(builder, scorePerOwnedStudentField)
 
 def FavorCollectionScoreBonusExcelAddScorePerFavorRankField(builder, scorePerFavorRankField):
-    builder.PrependInt32Slot(2, scorePerFavorRankField, 0)
+    builder.PrependInt64Slot(2, scorePerFavorRankField, 0)
 
 def AddScorePerFavorRankField(builder, scorePerFavorRankField):
     FavorCollectionScoreBonusExcelAddScorePerFavorRankField(builder, scorePerFavorRankField)
 
 def FavorCollectionScoreBonusExcelAddScoreForRank20Field(builder, scoreForRank20Field):
-    builder.PrependInt32Slot(3, scoreForRank20Field, 0)
+    builder.PrependInt64Slot(3, scoreForRank20Field, 0)
 
 def AddScoreForRank20Field(builder, scoreForRank20Field):
     FavorCollectionScoreBonusExcelAddScoreForRank20Field(builder, scoreForRank20Field)
 
 def FavorCollectionScoreBonusExcelAddScoreForRank50Field(builder, scoreForRank50Field):
-    builder.PrependInt32Slot(4, scoreForRank50Field, 0)
+    builder.PrependInt64Slot(4, scoreForRank50Field, 0)
 
 def AddScoreForRank50Field(builder, scoreForRank50Field):
     FavorCollectionScoreBonusExcelAddScoreForRank50Field(builder, scoreForRank50Field)
 
 def FavorCollectionScoreBonusExcelAddScoreForRank75Field(builder, scoreForRank75Field):
-    builder.PrependInt32Slot(5, scoreForRank75Field, 0)
+    builder.PrependInt64Slot(5, scoreForRank75Field, 0)
 
 def AddScoreForRank75Field(builder, scoreForRank75Field):
     FavorCollectionScoreBonusExcelAddScoreForRank75Field(builder, scoreForRank75Field)
 
 def FavorCollectionScoreBonusExcelAddScoreForRank100Field(builder, scoreForRank100Field):
-    builder.PrependInt32Slot(6, scoreForRank100Field, 0)
+    builder.PrependInt64Slot(6, scoreForRank100Field, 0)
 
 def AddScoreForRank100Field(builder, scoreForRank100Field):
     FavorCollectionScoreBonusExcelAddScoreForRank100Field(builder, scoreForRank100Field)
 
 def FavorCollectionScoreBonusExcelAddRequiredScore01Field(builder, requiredScore01Field):
-    builder.PrependInt32Slot(7, requiredScore01Field, 0)
+    builder.PrependInt64Slot(7, requiredScore01Field, 0)
 
 def AddRequiredScore01Field(builder, requiredScore01Field):
     FavorCollectionScoreBonusExcelAddRequiredScore01Field(builder, requiredScore01Field)
@@ -414,7 +414,7 @@ def AddAppliedSkillGroupId01Field(builder, appliedSkillGroupId01Field):
     FavorCollectionScoreBonusExcelAddAppliedSkillGroupId01Field(builder, appliedSkillGroupId01Field)
 
 def FavorCollectionScoreBonusExcelAddRequiredScore02Field(builder, requiredScore02Field):
-    builder.PrependInt32Slot(9, requiredScore02Field, 0)
+    builder.PrependInt64Slot(9, requiredScore02Field, 0)
 
 def AddRequiredScore02Field(builder, requiredScore02Field):
     FavorCollectionScoreBonusExcelAddRequiredScore02Field(builder, requiredScore02Field)
@@ -426,7 +426,7 @@ def AddAppliedSkillGroupId02Field(builder, appliedSkillGroupId02Field):
     FavorCollectionScoreBonusExcelAddAppliedSkillGroupId02Field(builder, appliedSkillGroupId02Field)
 
 def FavorCollectionScoreBonusExcelAddRequiredScore03Field(builder, requiredScore03Field):
-    builder.PrependInt32Slot(11, requiredScore03Field, 0)
+    builder.PrependInt64Slot(11, requiredScore03Field, 0)
 
 def AddRequiredScore03Field(builder, requiredScore03Field):
     FavorCollectionScoreBonusExcelAddRequiredScore03Field(builder, requiredScore03Field)
@@ -438,7 +438,7 @@ def AddAppliedSkillGroupId03Field(builder, appliedSkillGroupId03Field):
     FavorCollectionScoreBonusExcelAddAppliedSkillGroupId03Field(builder, appliedSkillGroupId03Field)
 
 def FavorCollectionScoreBonusExcelAddRequiredScore04Field(builder, requiredScore04Field):
-    builder.PrependInt32Slot(13, requiredScore04Field, 0)
+    builder.PrependInt64Slot(13, requiredScore04Field, 0)
 
 def AddRequiredScore04Field(builder, requiredScore04Field):
     FavorCollectionScoreBonusExcelAddRequiredScore04Field(builder, requiredScore04Field)
@@ -450,7 +450,7 @@ def AddAppliedSkillGroupId04Field(builder, appliedSkillGroupId04Field):
     FavorCollectionScoreBonusExcelAddAppliedSkillGroupId04Field(builder, appliedSkillGroupId04Field)
 
 def FavorCollectionScoreBonusExcelAddRequiredScore05Field(builder, requiredScore05Field):
-    builder.PrependInt32Slot(15, requiredScore05Field, 0)
+    builder.PrependInt64Slot(15, requiredScore05Field, 0)
 
 def AddRequiredScore05Field(builder, requiredScore05Field):
     FavorCollectionScoreBonusExcelAddRequiredScore05Field(builder, requiredScore05Field)
@@ -462,7 +462,7 @@ def AddAppliedSkillGroupId05Field(builder, appliedSkillGroupId05Field):
     FavorCollectionScoreBonusExcelAddAppliedSkillGroupId05Field(builder, appliedSkillGroupId05Field)
 
 def FavorCollectionScoreBonusExcelAddRequiredScore06Field(builder, requiredScore06Field):
-    builder.PrependInt32Slot(17, requiredScore06Field, 0)
+    builder.PrependInt64Slot(17, requiredScore06Field, 0)
 
 def AddRequiredScore06Field(builder, requiredScore06Field):
     FavorCollectionScoreBonusExcelAddRequiredScore06Field(builder, requiredScore06Field)
@@ -474,7 +474,7 @@ def AddAppliedSkillGroupId06Field(builder, appliedSkillGroupId06Field):
     FavorCollectionScoreBonusExcelAddAppliedSkillGroupId06Field(builder, appliedSkillGroupId06Field)
 
 def FavorCollectionScoreBonusExcelAddRequiredScore07Field(builder, requiredScore07Field):
-    builder.PrependInt32Slot(19, requiredScore07Field, 0)
+    builder.PrependInt64Slot(19, requiredScore07Field, 0)
 
 def AddRequiredScore07Field(builder, requiredScore07Field):
     FavorCollectionScoreBonusExcelAddRequiredScore07Field(builder, requiredScore07Field)
@@ -486,7 +486,7 @@ def AddAppliedSkillGroupId07Field(builder, appliedSkillGroupId07Field):
     FavorCollectionScoreBonusExcelAddAppliedSkillGroupId07Field(builder, appliedSkillGroupId07Field)
 
 def FavorCollectionScoreBonusExcelAddRequiredScore08Field(builder, requiredScore08Field):
-    builder.PrependInt32Slot(21, requiredScore08Field, 0)
+    builder.PrependInt64Slot(21, requiredScore08Field, 0)
 
 def AddRequiredScore08Field(builder, requiredScore08Field):
     FavorCollectionScoreBonusExcelAddRequiredScore08Field(builder, requiredScore08Field)
@@ -498,7 +498,7 @@ def AddAppliedSkillGroupId08Field(builder, appliedSkillGroupId08Field):
     FavorCollectionScoreBonusExcelAddAppliedSkillGroupId08Field(builder, appliedSkillGroupId08Field)
 
 def FavorCollectionScoreBonusExcelAddRequiredScore09Field(builder, requiredScore09Field):
-    builder.PrependInt32Slot(23, requiredScore09Field, 0)
+    builder.PrependInt64Slot(23, requiredScore09Field, 0)
 
 def AddRequiredScore09Field(builder, requiredScore09Field):
     FavorCollectionScoreBonusExcelAddRequiredScore09Field(builder, requiredScore09Field)
@@ -510,7 +510,7 @@ def AddAppliedSkillGroupId09Field(builder, appliedSkillGroupId09Field):
     FavorCollectionScoreBonusExcelAddAppliedSkillGroupId09Field(builder, appliedSkillGroupId09Field)
 
 def FavorCollectionScoreBonusExcelAddRequiredScore10Field(builder, requiredScore10Field):
-    builder.PrependInt32Slot(25, requiredScore10Field, 0)
+    builder.PrependInt64Slot(25, requiredScore10Field, 0)
 
 def AddRequiredScore10Field(builder, requiredScore10Field):
     FavorCollectionScoreBonusExcelAddRequiredScore10Field(builder, requiredScore10Field)
@@ -522,7 +522,7 @@ def AddAppliedSkillGroupId10Field(builder, appliedSkillGroupId10Field):
     FavorCollectionScoreBonusExcelAddAppliedSkillGroupId10Field(builder, appliedSkillGroupId10Field)
 
 def FavorCollectionScoreBonusExcelAddRequiredScore11Field(builder, requiredScore11Field):
-    builder.PrependInt32Slot(27, requiredScore11Field, 0)
+    builder.PrependInt64Slot(27, requiredScore11Field, 0)
 
 def AddRequiredScore11Field(builder, requiredScore11Field):
     FavorCollectionScoreBonusExcelAddRequiredScore11Field(builder, requiredScore11Field)
@@ -534,7 +534,7 @@ def AddAppliedSkillGroupId11Field(builder, appliedSkillGroupId11Field):
     FavorCollectionScoreBonusExcelAddAppliedSkillGroupId11Field(builder, appliedSkillGroupId11Field)
 
 def FavorCollectionScoreBonusExcelAddRequiredScore12Field(builder, requiredScore12Field):
-    builder.PrependInt32Slot(29, requiredScore12Field, 0)
+    builder.PrependInt64Slot(29, requiredScore12Field, 0)
 
 def AddRequiredScore12Field(builder, requiredScore12Field):
     FavorCollectionScoreBonusExcelAddRequiredScore12Field(builder, requiredScore12Field)
@@ -546,7 +546,7 @@ def AddAppliedSkillGroupId12Field(builder, appliedSkillGroupId12Field):
     FavorCollectionScoreBonusExcelAddAppliedSkillGroupId12Field(builder, appliedSkillGroupId12Field)
 
 def FavorCollectionScoreBonusExcelAddRequiredScore13Field(builder, requiredScore13Field):
-    builder.PrependInt32Slot(31, requiredScore13Field, 0)
+    builder.PrependInt64Slot(31, requiredScore13Field, 0)
 
 def AddRequiredScore13Field(builder, requiredScore13Field):
     FavorCollectionScoreBonusExcelAddRequiredScore13Field(builder, requiredScore13Field)
@@ -558,7 +558,7 @@ def AddAppliedSkillGroupId13Field(builder, appliedSkillGroupId13Field):
     FavorCollectionScoreBonusExcelAddAppliedSkillGroupId13Field(builder, appliedSkillGroupId13Field)
 
 def FavorCollectionScoreBonusExcelAddRequiredScore14Field(builder, requiredScore14Field):
-    builder.PrependInt32Slot(33, requiredScore14Field, 0)
+    builder.PrependInt64Slot(33, requiredScore14Field, 0)
 
 def AddRequiredScore14Field(builder, requiredScore14Field):
     FavorCollectionScoreBonusExcelAddRequiredScore14Field(builder, requiredScore14Field)
@@ -570,7 +570,7 @@ def AddAppliedSkillGroupId14Field(builder, appliedSkillGroupId14Field):
     FavorCollectionScoreBonusExcelAddAppliedSkillGroupId14Field(builder, appliedSkillGroupId14Field)
 
 def FavorCollectionScoreBonusExcelAddRequiredScore15Field(builder, requiredScore15Field):
-    builder.PrependInt32Slot(35, requiredScore15Field, 0)
+    builder.PrependInt64Slot(35, requiredScore15Field, 0)
 
 def AddRequiredScore15Field(builder, requiredScore15Field):
     FavorCollectionScoreBonusExcelAddRequiredScore15Field(builder, requiredScore15Field)
@@ -582,7 +582,7 @@ def AddAppliedSkillGroupId15Field(builder, appliedSkillGroupId15Field):
     FavorCollectionScoreBonusExcelAddAppliedSkillGroupId15Field(builder, appliedSkillGroupId15Field)
 
 def FavorCollectionScoreBonusExcelAddRequiredScore16Field(builder, requiredScore16Field):
-    builder.PrependInt32Slot(37, requiredScore16Field, 0)
+    builder.PrependInt64Slot(37, requiredScore16Field, 0)
 
 def AddRequiredScore16Field(builder, requiredScore16Field):
     FavorCollectionScoreBonusExcelAddRequiredScore16Field(builder, requiredScore16Field)
@@ -594,7 +594,7 @@ def AddAppliedSkillGroupId16Field(builder, appliedSkillGroupId16Field):
     FavorCollectionScoreBonusExcelAddAppliedSkillGroupId16Field(builder, appliedSkillGroupId16Field)
 
 def FavorCollectionScoreBonusExcelAddRequiredScore17Field(builder, requiredScore17Field):
-    builder.PrependInt32Slot(39, requiredScore17Field, 0)
+    builder.PrependInt64Slot(39, requiredScore17Field, 0)
 
 def AddRequiredScore17Field(builder, requiredScore17Field):
     FavorCollectionScoreBonusExcelAddRequiredScore17Field(builder, requiredScore17Field)
@@ -606,7 +606,7 @@ def AddAppliedSkillGroupId17Field(builder, appliedSkillGroupId17Field):
     FavorCollectionScoreBonusExcelAddAppliedSkillGroupId17Field(builder, appliedSkillGroupId17Field)
 
 def FavorCollectionScoreBonusExcelAddRequiredScore18Field(builder, requiredScore18Field):
-    builder.PrependInt32Slot(41, requiredScore18Field, 0)
+    builder.PrependInt64Slot(41, requiredScore18Field, 0)
 
 def AddRequiredScore18Field(builder, requiredScore18Field):
     FavorCollectionScoreBonusExcelAddRequiredScore18Field(builder, requiredScore18Field)
@@ -618,7 +618,7 @@ def AddAppliedSkillGroupId18Field(builder, appliedSkillGroupId18Field):
     FavorCollectionScoreBonusExcelAddAppliedSkillGroupId18Field(builder, appliedSkillGroupId18Field)
 
 def FavorCollectionScoreBonusExcelAddRequiredScore19Field(builder, requiredScore19Field):
-    builder.PrependInt32Slot(43, requiredScore19Field, 0)
+    builder.PrependInt64Slot(43, requiredScore19Field, 0)
 
 def AddRequiredScore19Field(builder, requiredScore19Field):
     FavorCollectionScoreBonusExcelAddRequiredScore19Field(builder, requiredScore19Field)
@@ -630,7 +630,7 @@ def AddAppliedSkillGroupId19Field(builder, appliedSkillGroupId19Field):
     FavorCollectionScoreBonusExcelAddAppliedSkillGroupId19Field(builder, appliedSkillGroupId19Field)
 
 def FavorCollectionScoreBonusExcelAddRequiredScore20Field(builder, requiredScore20Field):
-    builder.PrependInt32Slot(45, requiredScore20Field, 0)
+    builder.PrependInt64Slot(45, requiredScore20Field, 0)
 
 def AddRequiredScore20Field(builder, requiredScore20Field):
     FavorCollectionScoreBonusExcelAddRequiredScore20Field(builder, requiredScore20Field)

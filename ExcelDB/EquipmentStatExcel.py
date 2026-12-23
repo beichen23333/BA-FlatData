@@ -28,7 +28,7 @@ class EquipmentStatExcel(object):
     def EquipmentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EquipmentStatExcel
@@ -70,14 +70,14 @@ class EquipmentStatExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EquipmentStatExcel
     def MinStatFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EquipmentStatExcel
@@ -97,14 +97,14 @@ class EquipmentStatExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EquipmentStatExcel
     def MaxStatFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EquipmentStatExcel
@@ -130,7 +130,7 @@ class EquipmentStatExcel(object):
     def LevelUpFeedExpField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EquipmentStatExcel
@@ -144,7 +144,7 @@ class EquipmentStatExcel(object):
     def LevelUpFeedCostAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EquipmentStatExcel
@@ -158,7 +158,7 @@ class EquipmentStatExcel(object):
     def LevelUpFeedAddExpField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EquipmentStatExcel
@@ -189,7 +189,7 @@ def Start(builder):
     EquipmentStatExcelStart(builder)
 
 def EquipmentStatExcelAddEquipmentIdField(builder, equipmentIdField):
-    builder.PrependInt32Slot(0, equipmentIdField, 0)
+    builder.PrependInt64Slot(0, equipmentIdField, 0)
 
 def AddEquipmentIdField(builder, equipmentIdField):
     EquipmentStatExcelAddEquipmentIdField(builder, equipmentIdField)
@@ -219,7 +219,7 @@ def AddMinStatField(builder, minStatField):
     EquipmentStatExcelAddMinStatField(builder, minStatField)
 
 def EquipmentStatExcelStartMinStatFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartMinStatFieldVector(builder, numElems: int) -> int:
     return EquipmentStatExcelStartMinStatFieldVector(builder, numElems)
@@ -231,7 +231,7 @@ def AddMaxStatField(builder, maxStatField):
     EquipmentStatExcelAddMaxStatField(builder, maxStatField)
 
 def EquipmentStatExcelStartMaxStatFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartMaxStatFieldVector(builder, numElems: int) -> int:
     return EquipmentStatExcelStartMaxStatFieldVector(builder, numElems)
@@ -243,7 +243,7 @@ def AddLevelUpInsertLimitField(builder, levelUpInsertLimitField):
     EquipmentStatExcelAddLevelUpInsertLimitField(builder, levelUpInsertLimitField)
 
 def EquipmentStatExcelAddLevelUpFeedExpField(builder, levelUpFeedExpField):
-    builder.PrependInt32Slot(6, levelUpFeedExpField, 0)
+    builder.PrependInt64Slot(6, levelUpFeedExpField, 0)
 
 def AddLevelUpFeedExpField(builder, levelUpFeedExpField):
     EquipmentStatExcelAddLevelUpFeedExpField(builder, levelUpFeedExpField)
@@ -255,7 +255,7 @@ def AddLevelUpFeedCostCurrencyField(builder, levelUpFeedCostCurrencyField):
     EquipmentStatExcelAddLevelUpFeedCostCurrencyField(builder, levelUpFeedCostCurrencyField)
 
 def EquipmentStatExcelAddLevelUpFeedCostAmountField(builder, levelUpFeedCostAmountField):
-    builder.PrependInt32Slot(8, levelUpFeedCostAmountField, 0)
+    builder.PrependInt64Slot(8, levelUpFeedCostAmountField, 0)
 
 def AddLevelUpFeedCostAmountField(builder, levelUpFeedCostAmountField):
     EquipmentStatExcelAddLevelUpFeedCostAmountField(builder, levelUpFeedCostAmountField)
@@ -267,7 +267,7 @@ def AddEquipmentCategoryField(builder, equipmentCategoryField):
     EquipmentStatExcelAddEquipmentCategoryField(builder, equipmentCategoryField)
 
 def EquipmentStatExcelAddLevelUpFeedAddExpField(builder, levelUpFeedAddExpField):
-    builder.PrependInt32Slot(10, levelUpFeedAddExpField, 0)
+    builder.PrependInt64Slot(10, levelUpFeedAddExpField, 0)
 
 def AddLevelUpFeedAddExpField(builder, levelUpFeedAddExpField):
     EquipmentStatExcelAddLevelUpFeedAddExpField(builder, levelUpFeedAddExpField)

@@ -28,7 +28,7 @@ class CharacterDialogEmojiExcel(object):
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogEmojiExcel
@@ -49,7 +49,7 @@ class CharacterDialogEmojiExcel(object):
     def DurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogEmojiExcel
@@ -80,7 +80,7 @@ def Start(builder):
     CharacterDialogEmojiExcelStart(builder)
 
 def CharacterDialogEmojiExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(0, groupIdField, 0)
+    builder.PrependInt64Slot(0, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     CharacterDialogEmojiExcelAddGroupIdField(builder, groupIdField)
@@ -98,7 +98,7 @@ def AddDialogTypeField(builder, dialogTypeField):
     CharacterDialogEmojiExcelAddDialogTypeField(builder, dialogTypeField)
 
 def CharacterDialogEmojiExcelAddDurationField(builder, durationField):
-    builder.PrependInt32Slot(3, durationField, 0)
+    builder.PrependInt64Slot(3, durationField, 0)
 
 def AddDurationField(builder, durationField):
     CharacterDialogEmojiExcelAddDurationField(builder, durationField)

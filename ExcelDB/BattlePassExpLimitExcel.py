@@ -28,7 +28,7 @@ class BattlePassExpLimitExcel(object):
     def BattlePassIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassExpLimitExcel
@@ -49,7 +49,7 @@ class BattlePassExpLimitExcel(object):
     def ExpLimitAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def BattlePassExpLimitExcelStart(builder):
@@ -59,7 +59,7 @@ def Start(builder):
     BattlePassExpLimitExcelStart(builder)
 
 def BattlePassExpLimitExcelAddBattlePassIdField(builder, battlePassIdField):
-    builder.PrependInt32Slot(0, battlePassIdField, 0)
+    builder.PrependInt64Slot(0, battlePassIdField, 0)
 
 def AddBattlePassIdField(builder, battlePassIdField):
     BattlePassExpLimitExcelAddBattlePassIdField(builder, battlePassIdField)
@@ -77,7 +77,7 @@ def AddLimitEndTimeField(builder, limitEndTimeField):
     BattlePassExpLimitExcelAddLimitEndTimeField(builder, limitEndTimeField)
 
 def BattlePassExpLimitExcelAddExpLimitAmountField(builder, expLimitAmountField):
-    builder.PrependInt32Slot(3, expLimitAmountField, 0)
+    builder.PrependInt64Slot(3, expLimitAmountField, 0)
 
 def AddExpLimitAmountField(builder, expLimitAmountField):
     BattlePassExpLimitExcelAddExpLimitAmountField(builder, expLimitAmountField)

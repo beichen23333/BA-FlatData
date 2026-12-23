@@ -28,7 +28,7 @@ class ShopRefreshExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRefreshExcel
@@ -49,7 +49,7 @@ class ShopRefreshExcel(object):
     def GoodsIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRefreshExcel
@@ -70,21 +70,21 @@ class ShopRefreshExcel(object):
     def VisibleAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRefreshExcel
     def PurchaseCountLimitField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRefreshExcel
     def DisplayOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRefreshExcel
@@ -143,7 +143,7 @@ def Start(builder):
     ShopRefreshExcelStart(builder)
 
 def ShopRefreshExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     ShopRefreshExcelAddIdField(builder, idField)
@@ -161,7 +161,7 @@ def AddIsLegacyField(builder, isLegacyField):
     ShopRefreshExcelAddIsLegacyField(builder, isLegacyField)
 
 def ShopRefreshExcelAddGoodsIdField(builder, goodsIdField):
-    builder.PrependInt32Slot(3, goodsIdField, 0)
+    builder.PrependInt64Slot(3, goodsIdField, 0)
 
 def AddGoodsIdField(builder, goodsIdField):
     ShopRefreshExcelAddGoodsIdField(builder, goodsIdField)
@@ -179,19 +179,19 @@ def AddShopPurchasePopupTypeField(builder, shopPurchasePopupTypeField):
     ShopRefreshExcelAddShopPurchasePopupTypeField(builder, shopPurchasePopupTypeField)
 
 def ShopRefreshExcelAddVisibleAmountField(builder, visibleAmountField):
-    builder.PrependInt32Slot(6, visibleAmountField, 0)
+    builder.PrependInt64Slot(6, visibleAmountField, 0)
 
 def AddVisibleAmountField(builder, visibleAmountField):
     ShopRefreshExcelAddVisibleAmountField(builder, visibleAmountField)
 
 def ShopRefreshExcelAddPurchaseCountLimitField(builder, purchaseCountLimitField):
-    builder.PrependInt32Slot(7, purchaseCountLimitField, 0)
+    builder.PrependInt64Slot(7, purchaseCountLimitField, 0)
 
 def AddPurchaseCountLimitField(builder, purchaseCountLimitField):
     ShopRefreshExcelAddPurchaseCountLimitField(builder, purchaseCountLimitField)
 
 def ShopRefreshExcelAddDisplayOrderField(builder, displayOrderField):
-    builder.PrependInt32Slot(8, displayOrderField, 0)
+    builder.PrependInt64Slot(8, displayOrderField, 0)
 
 def AddDisplayOrderField(builder, displayOrderField):
     ShopRefreshExcelAddDisplayOrderField(builder, displayOrderField)

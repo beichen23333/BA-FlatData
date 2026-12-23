@@ -28,28 +28,28 @@ class InteractiveWorldRaidConditionExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidConditionExcel
     def WorldRaidSeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidConditionExcel
     def WorldRaidPhaseIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidConditionExcel
     def PriorityField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidConditionExcel
@@ -63,7 +63,7 @@ class InteractiveWorldRaidConditionExcel(object):
     def MultipleConditionCheckParameterField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidConditionExcel
@@ -98,14 +98,14 @@ class InteractiveWorldRaidConditionExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # InteractiveWorldRaidConditionExcel
     def ConditionValueFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # InteractiveWorldRaidConditionExcel
@@ -127,25 +127,25 @@ def Start(builder):
     InteractiveWorldRaidConditionExcelStart(builder)
 
 def InteractiveWorldRaidConditionExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     InteractiveWorldRaidConditionExcelAddIdField(builder, idField)
 
 def InteractiveWorldRaidConditionExcelAddWorldRaidSeasonIdField(builder, worldRaidSeasonIdField):
-    builder.PrependInt32Slot(1, worldRaidSeasonIdField, 0)
+    builder.PrependInt64Slot(1, worldRaidSeasonIdField, 0)
 
 def AddWorldRaidSeasonIdField(builder, worldRaidSeasonIdField):
     InteractiveWorldRaidConditionExcelAddWorldRaidSeasonIdField(builder, worldRaidSeasonIdField)
 
 def InteractiveWorldRaidConditionExcelAddWorldRaidPhaseIdField(builder, worldRaidPhaseIdField):
-    builder.PrependInt32Slot(2, worldRaidPhaseIdField, 0)
+    builder.PrependInt64Slot(2, worldRaidPhaseIdField, 0)
 
 def AddWorldRaidPhaseIdField(builder, worldRaidPhaseIdField):
     InteractiveWorldRaidConditionExcelAddWorldRaidPhaseIdField(builder, worldRaidPhaseIdField)
 
 def InteractiveWorldRaidConditionExcelAddPriorityField(builder, priorityField):
-    builder.PrependInt32Slot(3, priorityField, 0)
+    builder.PrependInt64Slot(3, priorityField, 0)
 
 def AddPriorityField(builder, priorityField):
     InteractiveWorldRaidConditionExcelAddPriorityField(builder, priorityField)
@@ -157,7 +157,7 @@ def AddMultipleConditionCheckTypeField(builder, multipleConditionCheckTypeField)
     InteractiveWorldRaidConditionExcelAddMultipleConditionCheckTypeField(builder, multipleConditionCheckTypeField)
 
 def InteractiveWorldRaidConditionExcelAddMultipleConditionCheckParameterField(builder, multipleConditionCheckParameterField):
-    builder.PrependInt32Slot(5, multipleConditionCheckParameterField, 0)
+    builder.PrependInt64Slot(5, multipleConditionCheckParameterField, 0)
 
 def AddMultipleConditionCheckParameterField(builder, multipleConditionCheckParameterField):
     InteractiveWorldRaidConditionExcelAddMultipleConditionCheckParameterField(builder, multipleConditionCheckParameterField)
@@ -181,7 +181,7 @@ def AddConditionValueField(builder, conditionValueField):
     InteractiveWorldRaidConditionExcelAddConditionValueField(builder, conditionValueField)
 
 def InteractiveWorldRaidConditionExcelStartConditionValueFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartConditionValueFieldVector(builder, numElems: int) -> int:
     return InteractiveWorldRaidConditionExcelStartConditionValueFieldVector(builder, numElems)

@@ -28,21 +28,21 @@ class AcademyMessangerExcel(object):
     def MessageGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyMessangerExcel
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyMessangerExcel
     def CharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyMessangerExcel
@@ -56,42 +56,42 @@ class AcademyMessangerExcel(object):
     def ConditionValueField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyMessangerExcel
     def PreConditionGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyMessangerExcel
     def PreConditionFavorScheduleIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyMessangerExcel
     def FavorScheduleIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyMessangerExcel
     def NextGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyMessangerExcel
     def FeedbackTimeMillisecField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyMessangerExcel
@@ -129,19 +129,19 @@ def Start(builder):
     AcademyMessangerExcelStart(builder)
 
 def AcademyMessangerExcelAddMessageGroupIdField(builder, messageGroupIdField):
-    builder.PrependInt32Slot(0, messageGroupIdField, 0)
+    builder.PrependInt64Slot(0, messageGroupIdField, 0)
 
 def AddMessageGroupIdField(builder, messageGroupIdField):
     AcademyMessangerExcelAddMessageGroupIdField(builder, messageGroupIdField)
 
 def AcademyMessangerExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(1, idField, 0)
+    builder.PrependInt64Slot(1, idField, 0)
 
 def AddIdField(builder, idField):
     AcademyMessangerExcelAddIdField(builder, idField)
 
 def AcademyMessangerExcelAddCharacterIdField(builder, characterIdField):
-    builder.PrependInt32Slot(2, characterIdField, 0)
+    builder.PrependInt64Slot(2, characterIdField, 0)
 
 def AddCharacterIdField(builder, characterIdField):
     AcademyMessangerExcelAddCharacterIdField(builder, characterIdField)
@@ -153,37 +153,37 @@ def AddMessageConditionField(builder, messageConditionField):
     AcademyMessangerExcelAddMessageConditionField(builder, messageConditionField)
 
 def AcademyMessangerExcelAddConditionValueField(builder, conditionValueField):
-    builder.PrependInt32Slot(4, conditionValueField, 0)
+    builder.PrependInt64Slot(4, conditionValueField, 0)
 
 def AddConditionValueField(builder, conditionValueField):
     AcademyMessangerExcelAddConditionValueField(builder, conditionValueField)
 
 def AcademyMessangerExcelAddPreConditionGroupIdField(builder, preConditionGroupIdField):
-    builder.PrependInt32Slot(5, preConditionGroupIdField, 0)
+    builder.PrependInt64Slot(5, preConditionGroupIdField, 0)
 
 def AddPreConditionGroupIdField(builder, preConditionGroupIdField):
     AcademyMessangerExcelAddPreConditionGroupIdField(builder, preConditionGroupIdField)
 
 def AcademyMessangerExcelAddPreConditionFavorScheduleIdField(builder, preConditionFavorScheduleIdField):
-    builder.PrependInt32Slot(6, preConditionFavorScheduleIdField, 0)
+    builder.PrependInt64Slot(6, preConditionFavorScheduleIdField, 0)
 
 def AddPreConditionFavorScheduleIdField(builder, preConditionFavorScheduleIdField):
     AcademyMessangerExcelAddPreConditionFavorScheduleIdField(builder, preConditionFavorScheduleIdField)
 
 def AcademyMessangerExcelAddFavorScheduleIdField(builder, favorScheduleIdField):
-    builder.PrependInt32Slot(7, favorScheduleIdField, 0)
+    builder.PrependInt64Slot(7, favorScheduleIdField, 0)
 
 def AddFavorScheduleIdField(builder, favorScheduleIdField):
     AcademyMessangerExcelAddFavorScheduleIdField(builder, favorScheduleIdField)
 
 def AcademyMessangerExcelAddNextGroupIdField(builder, nextGroupIdField):
-    builder.PrependInt32Slot(8, nextGroupIdField, 0)
+    builder.PrependInt64Slot(8, nextGroupIdField, 0)
 
 def AddNextGroupIdField(builder, nextGroupIdField):
     AcademyMessangerExcelAddNextGroupIdField(builder, nextGroupIdField)
 
 def AcademyMessangerExcelAddFeedbackTimeMillisecField(builder, feedbackTimeMillisecField):
-    builder.PrependInt32Slot(9, feedbackTimeMillisecField, 0)
+    builder.PrependInt64Slot(9, feedbackTimeMillisecField, 0)
 
 def AddFeedbackTimeMillisecField(builder, feedbackTimeMillisecField):
     AcademyMessangerExcelAddFeedbackTimeMillisecField(builder, feedbackTimeMillisecField)

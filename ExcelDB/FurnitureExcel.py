@@ -28,7 +28,7 @@ class FurnitureExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FurnitureExcel
@@ -84,7 +84,7 @@ class FurnitureExcel(object):
     def TierField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FurnitureExcel
@@ -175,42 +175,42 @@ class FurnitureExcel(object):
     def StackableMaxField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(46))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FurnitureExcel
     def RecipeCraftIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FurnitureExcel
     def SetGroudpIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(50))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FurnitureExcel
     def ComfortBonusField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(52))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FurnitureExcel
     def VisitOperationTypeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(54))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FurnitureExcel
     def VisitBonusOperationTypeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(56))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FurnitureExcel
@@ -244,28 +244,28 @@ class FurnitureExcel(object):
     def CraftQualityTier0Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(60))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FurnitureExcel
     def CraftQualityTier1Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(62))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FurnitureExcel
     def CraftQualityTier2Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(64))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FurnitureExcel
     def ShiftingCraftQualityField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(66))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FurnitureExcel
@@ -280,14 +280,14 @@ class FurnitureExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(70))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # FurnitureExcel
     def FurnitureFunctionParameterFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(70))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # FurnitureExcel
@@ -306,28 +306,28 @@ class FurnitureExcel(object):
     def VideoIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(72))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FurnitureExcel
     def EventCollectionIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(74))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FurnitureExcel
     def FurnitureBubbleOffsetXField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(76))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FurnitureExcel
     def FurnitureBubbleOffsetYField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(78))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FurnitureExcel
@@ -424,7 +424,7 @@ def Start(builder):
     FurnitureExcelStart(builder)
 
 def FurnitureExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     FurnitureExcelAddIdField(builder, idField)
@@ -472,7 +472,7 @@ def AddStarGradeInitField(builder, starGradeInitField):
     FurnitureExcelAddStarGradeInitField(builder, starGradeInitField)
 
 def FurnitureExcelAddTierField(builder, tierField):
-    builder.PrependInt32Slot(8, tierField, 0)
+    builder.PrependInt64Slot(8, tierField, 0)
 
 def AddTierField(builder, tierField):
     FurnitureExcelAddTierField(builder, tierField)
@@ -550,37 +550,37 @@ def AddCornerPrefabField(builder, cornerPrefabField):
     FurnitureExcelAddCornerPrefabField(builder, cornerPrefabField)
 
 def FurnitureExcelAddStackableMaxField(builder, stackableMaxField):
-    builder.PrependInt32Slot(21, stackableMaxField, 0)
+    builder.PrependInt64Slot(21, stackableMaxField, 0)
 
 def AddStackableMaxField(builder, stackableMaxField):
     FurnitureExcelAddStackableMaxField(builder, stackableMaxField)
 
 def FurnitureExcelAddRecipeCraftIdField(builder, recipeCraftIdField):
-    builder.PrependInt32Slot(22, recipeCraftIdField, 0)
+    builder.PrependInt64Slot(22, recipeCraftIdField, 0)
 
 def AddRecipeCraftIdField(builder, recipeCraftIdField):
     FurnitureExcelAddRecipeCraftIdField(builder, recipeCraftIdField)
 
 def FurnitureExcelAddSetGroudpIdField(builder, setGroudpIdField):
-    builder.PrependInt32Slot(23, setGroudpIdField, 0)
+    builder.PrependInt64Slot(23, setGroudpIdField, 0)
 
 def AddSetGroudpIdField(builder, setGroudpIdField):
     FurnitureExcelAddSetGroudpIdField(builder, setGroudpIdField)
 
 def FurnitureExcelAddComfortBonusField(builder, comfortBonusField):
-    builder.PrependInt32Slot(24, comfortBonusField, 0)
+    builder.PrependInt64Slot(24, comfortBonusField, 0)
 
 def AddComfortBonusField(builder, comfortBonusField):
     FurnitureExcelAddComfortBonusField(builder, comfortBonusField)
 
 def FurnitureExcelAddVisitOperationTypeField(builder, visitOperationTypeField):
-    builder.PrependInt32Slot(25, visitOperationTypeField, 0)
+    builder.PrependInt64Slot(25, visitOperationTypeField, 0)
 
 def AddVisitOperationTypeField(builder, visitOperationTypeField):
     FurnitureExcelAddVisitOperationTypeField(builder, visitOperationTypeField)
 
 def FurnitureExcelAddVisitBonusOperationTypeField(builder, visitBonusOperationTypeField):
-    builder.PrependInt32Slot(26, visitBonusOperationTypeField, 0)
+    builder.PrependInt64Slot(26, visitBonusOperationTypeField, 0)
 
 def AddVisitBonusOperationTypeField(builder, visitBonusOperationTypeField):
     FurnitureExcelAddVisitBonusOperationTypeField(builder, visitBonusOperationTypeField)
@@ -598,25 +598,25 @@ def StartTagsFieldVector(builder, numElems: int) -> int:
     return FurnitureExcelStartTagsFieldVector(builder, numElems)
 
 def FurnitureExcelAddCraftQualityTier0Field(builder, craftQualityTier0Field):
-    builder.PrependInt32Slot(28, craftQualityTier0Field, 0)
+    builder.PrependInt64Slot(28, craftQualityTier0Field, 0)
 
 def AddCraftQualityTier0Field(builder, craftQualityTier0Field):
     FurnitureExcelAddCraftQualityTier0Field(builder, craftQualityTier0Field)
 
 def FurnitureExcelAddCraftQualityTier1Field(builder, craftQualityTier1Field):
-    builder.PrependInt32Slot(29, craftQualityTier1Field, 0)
+    builder.PrependInt64Slot(29, craftQualityTier1Field, 0)
 
 def AddCraftQualityTier1Field(builder, craftQualityTier1Field):
     FurnitureExcelAddCraftQualityTier1Field(builder, craftQualityTier1Field)
 
 def FurnitureExcelAddCraftQualityTier2Field(builder, craftQualityTier2Field):
-    builder.PrependInt32Slot(30, craftQualityTier2Field, 0)
+    builder.PrependInt64Slot(30, craftQualityTier2Field, 0)
 
 def AddCraftQualityTier2Field(builder, craftQualityTier2Field):
     FurnitureExcelAddCraftQualityTier2Field(builder, craftQualityTier2Field)
 
 def FurnitureExcelAddShiftingCraftQualityField(builder, shiftingCraftQualityField):
-    builder.PrependInt32Slot(31, shiftingCraftQualityField, 0)
+    builder.PrependInt64Slot(31, shiftingCraftQualityField, 0)
 
 def AddShiftingCraftQualityField(builder, shiftingCraftQualityField):
     FurnitureExcelAddShiftingCraftQualityField(builder, shiftingCraftQualityField)
@@ -634,31 +634,31 @@ def AddFurnitureFunctionParameterField(builder, furnitureFunctionParameterField)
     FurnitureExcelAddFurnitureFunctionParameterField(builder, furnitureFunctionParameterField)
 
 def FurnitureExcelStartFurnitureFunctionParameterFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartFurnitureFunctionParameterFieldVector(builder, numElems: int) -> int:
     return FurnitureExcelStartFurnitureFunctionParameterFieldVector(builder, numElems)
 
 def FurnitureExcelAddVideoIdField(builder, videoIdField):
-    builder.PrependInt32Slot(34, videoIdField, 0)
+    builder.PrependInt64Slot(34, videoIdField, 0)
 
 def AddVideoIdField(builder, videoIdField):
     FurnitureExcelAddVideoIdField(builder, videoIdField)
 
 def FurnitureExcelAddEventCollectionIdField(builder, eventCollectionIdField):
-    builder.PrependInt32Slot(35, eventCollectionIdField, 0)
+    builder.PrependInt64Slot(35, eventCollectionIdField, 0)
 
 def AddEventCollectionIdField(builder, eventCollectionIdField):
     FurnitureExcelAddEventCollectionIdField(builder, eventCollectionIdField)
 
 def FurnitureExcelAddFurnitureBubbleOffsetXField(builder, furnitureBubbleOffsetXField):
-    builder.PrependInt32Slot(36, furnitureBubbleOffsetXField, 0)
+    builder.PrependInt64Slot(36, furnitureBubbleOffsetXField, 0)
 
 def AddFurnitureBubbleOffsetXField(builder, furnitureBubbleOffsetXField):
     FurnitureExcelAddFurnitureBubbleOffsetXField(builder, furnitureBubbleOffsetXField)
 
 def FurnitureExcelAddFurnitureBubbleOffsetYField(builder, furnitureBubbleOffsetYField):
-    builder.PrependInt32Slot(37, furnitureBubbleOffsetYField, 0)
+    builder.PrependInt64Slot(37, furnitureBubbleOffsetYField, 0)
 
 def AddFurnitureBubbleOffsetYField(builder, furnitureBubbleOffsetYField):
     FurnitureExcelAddFurnitureBubbleOffsetYField(builder, furnitureBubbleOffsetYField)

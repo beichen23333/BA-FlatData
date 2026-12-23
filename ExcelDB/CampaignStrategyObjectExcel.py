@@ -28,7 +28,7 @@ class CampaignStrategyObjectExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CampaignStrategyObjectExcel
@@ -70,7 +70,7 @@ class CampaignStrategyObjectExcel(object):
     def StrategyRewardIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CampaignStrategyObjectExcel
@@ -91,7 +91,7 @@ class CampaignStrategyObjectExcel(object):
     def StrategySightRangeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CampaignStrategyObjectExcel
@@ -136,7 +136,7 @@ def Start(builder):
     CampaignStrategyObjectExcelStart(builder)
 
 def CampaignStrategyObjectExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     CampaignStrategyObjectExcelAddIdField(builder, idField)
@@ -172,7 +172,7 @@ def AddStrategyRewardParcelTypeField(builder, strategyRewardParcelTypeField):
     CampaignStrategyObjectExcelAddStrategyRewardParcelTypeField(builder, strategyRewardParcelTypeField)
 
 def CampaignStrategyObjectExcelAddStrategyRewardIDField(builder, strategyRewardIDField):
-    builder.PrependInt32Slot(6, strategyRewardIDField, 0)
+    builder.PrependInt64Slot(6, strategyRewardIDField, 0)
 
 def AddStrategyRewardIDField(builder, strategyRewardIDField):
     CampaignStrategyObjectExcelAddStrategyRewardIDField(builder, strategyRewardIDField)
@@ -190,7 +190,7 @@ def AddStrategyRewardAmountField(builder, strategyRewardAmountField):
     CampaignStrategyObjectExcelAddStrategyRewardAmountField(builder, strategyRewardAmountField)
 
 def CampaignStrategyObjectExcelAddStrategySightRangeField(builder, strategySightRangeField):
-    builder.PrependInt32Slot(9, strategySightRangeField, 0)
+    builder.PrependInt64Slot(9, strategySightRangeField, 0)
 
 def AddStrategySightRangeField(builder, strategySightRangeField):
     CampaignStrategyObjectExcelAddStrategySightRangeField(builder, strategySightRangeField)

@@ -28,21 +28,21 @@ class MiniGameTankStageExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankStageExcel
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankStageExcel
     def StageNumberField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankStageExcel
@@ -63,14 +63,14 @@ class MiniGameTankStageExcel(object):
     def PrevStageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankStageExcel
     def StageDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankStageExcel
@@ -84,7 +84,7 @@ class MiniGameTankStageExcel(object):
     def CostParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankStageExcel
@@ -98,7 +98,7 @@ class MiniGameTankStageExcel(object):
     def RewardGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankStageExcel
@@ -160,14 +160,14 @@ class MiniGameTankStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MiniGameTankStageExcel
     def BossEntryPlayerTankGroupIdsFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MiniGameTankStageExcel
@@ -187,14 +187,14 @@ class MiniGameTankStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MiniGameTankStageExcel
     def BossEntryBossGroupIdsFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MiniGameTankStageExcel
@@ -216,19 +216,19 @@ def Start(builder):
     MiniGameTankStageExcelStart(builder)
 
 def MiniGameTankStageExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MiniGameTankStageExcelAddEventContentIdField(builder, eventContentIdField)
 
 def MiniGameTankStageExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(1, uniqueIdField, 0)
+    builder.PrependInt64Slot(1, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     MiniGameTankStageExcelAddUniqueIdField(builder, uniqueIdField)
 
 def MiniGameTankStageExcelAddStageNumberField(builder, stageNumberField):
-    builder.PrependInt32Slot(2, stageNumberField, 0)
+    builder.PrependInt64Slot(2, stageNumberField, 0)
 
 def AddStageNumberField(builder, stageNumberField):
     MiniGameTankStageExcelAddStageNumberField(builder, stageNumberField)
@@ -246,13 +246,13 @@ def AddStageTypeField(builder, stageTypeField):
     MiniGameTankStageExcelAddStageTypeField(builder, stageTypeField)
 
 def MiniGameTankStageExcelAddPrevStageIdField(builder, prevStageIdField):
-    builder.PrependInt32Slot(5, prevStageIdField, 0)
+    builder.PrependInt64Slot(5, prevStageIdField, 0)
 
 def AddPrevStageIdField(builder, prevStageIdField):
     MiniGameTankStageExcelAddPrevStageIdField(builder, prevStageIdField)
 
 def MiniGameTankStageExcelAddStageDurationField(builder, stageDurationField):
-    builder.PrependInt32Slot(6, stageDurationField, 0)
+    builder.PrependInt64Slot(6, stageDurationField, 0)
 
 def AddStageDurationField(builder, stageDurationField):
     MiniGameTankStageExcelAddStageDurationField(builder, stageDurationField)
@@ -264,7 +264,7 @@ def AddCostParcelTypeField(builder, costParcelTypeField):
     MiniGameTankStageExcelAddCostParcelTypeField(builder, costParcelTypeField)
 
 def MiniGameTankStageExcelAddCostParcelIdField(builder, costParcelIdField):
-    builder.PrependInt32Slot(8, costParcelIdField, 0)
+    builder.PrependInt64Slot(8, costParcelIdField, 0)
 
 def AddCostParcelIdField(builder, costParcelIdField):
     MiniGameTankStageExcelAddCostParcelIdField(builder, costParcelIdField)
@@ -276,7 +276,7 @@ def AddCostParcelAmountField(builder, costParcelAmountField):
     MiniGameTankStageExcelAddCostParcelAmountField(builder, costParcelAmountField)
 
 def MiniGameTankStageExcelAddRewardGroupIdField(builder, rewardGroupIdField):
-    builder.PrependInt32Slot(10, rewardGroupIdField, 0)
+    builder.PrependInt64Slot(10, rewardGroupIdField, 0)
 
 def AddRewardGroupIdField(builder, rewardGroupIdField):
     MiniGameTankStageExcelAddRewardGroupIdField(builder, rewardGroupIdField)
@@ -312,7 +312,7 @@ def AddBossEntryPlayerTankGroupIdsField(builder, bossEntryPlayerTankGroupIdsFiel
     MiniGameTankStageExcelAddBossEntryPlayerTankGroupIdsField(builder, bossEntryPlayerTankGroupIdsField)
 
 def MiniGameTankStageExcelStartBossEntryPlayerTankGroupIdsFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartBossEntryPlayerTankGroupIdsFieldVector(builder, numElems: int) -> int:
     return MiniGameTankStageExcelStartBossEntryPlayerTankGroupIdsFieldVector(builder, numElems)
@@ -324,7 +324,7 @@ def AddBossEntryBossGroupIdsField(builder, bossEntryBossGroupIdsField):
     MiniGameTankStageExcelAddBossEntryBossGroupIdsField(builder, bossEntryBossGroupIdsField)
 
 def MiniGameTankStageExcelStartBossEntryBossGroupIdsFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartBossEntryBossGroupIdsFieldVector(builder, numElems: int) -> int:
     return MiniGameTankStageExcelStartBossEntryBossGroupIdsFieldVector(builder, numElems)

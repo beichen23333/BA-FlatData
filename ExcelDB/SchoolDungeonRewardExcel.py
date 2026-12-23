@@ -28,7 +28,7 @@ class SchoolDungeonRewardExcel(object):
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SchoolDungeonRewardExcel
@@ -56,21 +56,21 @@ class SchoolDungeonRewardExcel(object):
     def RewardParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SchoolDungeonRewardExcel
     def RewardParcelAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SchoolDungeonRewardExcel
     def RewardParcelProbabilityField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SchoolDungeonRewardExcel
@@ -87,7 +87,7 @@ def Start(builder):
     SchoolDungeonRewardExcelStart(builder)
 
 def SchoolDungeonRewardExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(0, groupIdField, 0)
+    builder.PrependInt64Slot(0, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     SchoolDungeonRewardExcelAddGroupIdField(builder, groupIdField)
@@ -111,19 +111,19 @@ def AddRewardParcelTypeField(builder, rewardParcelTypeField):
     SchoolDungeonRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
 
 def SchoolDungeonRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField):
-    builder.PrependInt32Slot(4, rewardParcelIdField, 0)
+    builder.PrependInt64Slot(4, rewardParcelIdField, 0)
 
 def AddRewardParcelIdField(builder, rewardParcelIdField):
     SchoolDungeonRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def SchoolDungeonRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField):
-    builder.PrependInt32Slot(5, rewardParcelAmountField, 0)
+    builder.PrependInt64Slot(5, rewardParcelAmountField, 0)
 
 def AddRewardParcelAmountField(builder, rewardParcelAmountField):
     SchoolDungeonRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)
 
 def SchoolDungeonRewardExcelAddRewardParcelProbabilityField(builder, rewardParcelProbabilityField):
-    builder.PrependInt32Slot(6, rewardParcelProbabilityField, 0)
+    builder.PrependInt64Slot(6, rewardParcelProbabilityField, 0)
 
 def AddRewardParcelProbabilityField(builder, rewardParcelProbabilityField):
     SchoolDungeonRewardExcelAddRewardParcelProbabilityField(builder, rewardParcelProbabilityField)

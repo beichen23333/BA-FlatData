@@ -28,21 +28,21 @@ class ArenaMapExcel(object):
     def ArenaSeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ArenaMapExcel
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ArenaMapExcel
     def TerrainTypeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ArenaMapExcel
@@ -63,7 +63,7 @@ class ArenaMapExcel(object):
     def GroundGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ArenaMapExcel
@@ -77,21 +77,21 @@ class ArenaMapExcel(object):
     def StartRankField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ArenaMapExcel
     def EndRankField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ArenaMapExcel
     def GroundIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def ArenaMapExcelStart(builder):
@@ -101,19 +101,19 @@ def Start(builder):
     ArenaMapExcelStart(builder)
 
 def ArenaMapExcelAddArenaSeasonIdField(builder, arenaSeasonIdField):
-    builder.PrependInt32Slot(0, arenaSeasonIdField, 0)
+    builder.PrependInt64Slot(0, arenaSeasonIdField, 0)
 
 def AddArenaSeasonIdField(builder, arenaSeasonIdField):
     ArenaMapExcelAddArenaSeasonIdField(builder, arenaSeasonIdField)
 
 def ArenaMapExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(1, uniqueIdField, 0)
+    builder.PrependInt64Slot(1, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     ArenaMapExcelAddUniqueIdField(builder, uniqueIdField)
 
 def ArenaMapExcelAddTerrainTypeField(builder, terrainTypeField):
-    builder.PrependInt32Slot(2, terrainTypeField, 0)
+    builder.PrependInt64Slot(2, terrainTypeField, 0)
 
 def AddTerrainTypeField(builder, terrainTypeField):
     ArenaMapExcelAddTerrainTypeField(builder, terrainTypeField)
@@ -131,7 +131,7 @@ def AddImagePathField(builder, imagePathField):
     ArenaMapExcelAddImagePathField(builder, imagePathField)
 
 def ArenaMapExcelAddGroundGroupIdField(builder, groundGroupIdField):
-    builder.PrependInt32Slot(5, groundGroupIdField, 0)
+    builder.PrependInt64Slot(5, groundGroupIdField, 0)
 
 def AddGroundGroupIdField(builder, groundGroupIdField):
     ArenaMapExcelAddGroundGroupIdField(builder, groundGroupIdField)
@@ -143,19 +143,19 @@ def AddGroundGroupNameLocalizeKeyField(builder, groundGroupNameLocalizeKeyField)
     ArenaMapExcelAddGroundGroupNameLocalizeKeyField(builder, groundGroupNameLocalizeKeyField)
 
 def ArenaMapExcelAddStartRankField(builder, startRankField):
-    builder.PrependInt32Slot(7, startRankField, 0)
+    builder.PrependInt64Slot(7, startRankField, 0)
 
 def AddStartRankField(builder, startRankField):
     ArenaMapExcelAddStartRankField(builder, startRankField)
 
 def ArenaMapExcelAddEndRankField(builder, endRankField):
-    builder.PrependInt32Slot(8, endRankField, 0)
+    builder.PrependInt64Slot(8, endRankField, 0)
 
 def AddEndRankField(builder, endRankField):
     ArenaMapExcelAddEndRankField(builder, endRankField)
 
 def ArenaMapExcelAddGroundIdField(builder, groundIdField):
-    builder.PrependInt32Slot(9, groundIdField, 0)
+    builder.PrependInt64Slot(9, groundIdField, 0)
 
 def AddGroundIdField(builder, groundIdField):
     ArenaMapExcelAddGroundIdField(builder, groundIdField)

@@ -28,28 +28,28 @@ class ShopRecruitStackExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitStackExcel
     def RecruitStackItemIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitStackExcel
     def HalfStackField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitStackExcel
     def FullStackField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitStackExcel
@@ -79,25 +79,25 @@ def Start(builder):
     ShopRecruitStackExcelStart(builder)
 
 def ShopRecruitStackExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     ShopRecruitStackExcelAddIdField(builder, idField)
 
 def ShopRecruitStackExcelAddRecruitStackItemIdField(builder, recruitStackItemIdField):
-    builder.PrependInt32Slot(1, recruitStackItemIdField, 0)
+    builder.PrependInt64Slot(1, recruitStackItemIdField, 0)
 
 def AddRecruitStackItemIdField(builder, recruitStackItemIdField):
     ShopRecruitStackExcelAddRecruitStackItemIdField(builder, recruitStackItemIdField)
 
 def ShopRecruitStackExcelAddHalfStackField(builder, halfStackField):
-    builder.PrependInt32Slot(2, halfStackField, 0)
+    builder.PrependInt64Slot(2, halfStackField, 0)
 
 def AddHalfStackField(builder, halfStackField):
     ShopRecruitStackExcelAddHalfStackField(builder, halfStackField)
 
 def ShopRecruitStackExcelAddFullStackField(builder, fullStackField):
-    builder.PrependInt32Slot(3, fullStackField, 0)
+    builder.PrependInt64Slot(3, fullStackField, 0)
 
 def AddFullStackField(builder, fullStackField):
     ShopRecruitStackExcelAddFullStackField(builder, fullStackField)

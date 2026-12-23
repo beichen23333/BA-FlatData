@@ -28,21 +28,21 @@ class ShopRecruitSettingExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitSettingExcel
     def RecruitChangeScenarioModeIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitSettingExcel
     def PriorityOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitSettingExcel
@@ -87,19 +87,19 @@ def Start(builder):
     ShopRecruitSettingExcelStart(builder)
 
 def ShopRecruitSettingExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     ShopRecruitSettingExcelAddIdField(builder, idField)
 
 def ShopRecruitSettingExcelAddRecruitChangeScenarioModeIDField(builder, recruitChangeScenarioModeIDField):
-    builder.PrependInt32Slot(1, recruitChangeScenarioModeIDField, 0)
+    builder.PrependInt64Slot(1, recruitChangeScenarioModeIDField, 0)
 
 def AddRecruitChangeScenarioModeIDField(builder, recruitChangeScenarioModeIDField):
     ShopRecruitSettingExcelAddRecruitChangeScenarioModeIDField(builder, recruitChangeScenarioModeIDField)
 
 def ShopRecruitSettingExcelAddPriorityOrderField(builder, priorityOrderField):
-    builder.PrependInt32Slot(2, priorityOrderField, 0)
+    builder.PrependInt64Slot(2, priorityOrderField, 0)
 
 def AddPriorityOrderField(builder, priorityOrderField):
     ShopRecruitSettingExcelAddPriorityOrderField(builder, priorityOrderField)

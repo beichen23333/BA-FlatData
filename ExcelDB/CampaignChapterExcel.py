@@ -28,7 +28,7 @@ class CampaignChapterExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CampaignChapterExcel
@@ -56,7 +56,7 @@ class CampaignChapterExcel(object):
     def OrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CampaignChapterExcel
@@ -64,14 +64,14 @@ class CampaignChapterExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # CampaignChapterExcel
     def PreChapterIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # CampaignChapterExcel
@@ -90,21 +90,21 @@ class CampaignChapterExcel(object):
     def ChapterRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CampaignChapterExcel
     def ChapterHardRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CampaignChapterExcel
     def ChapterVeryHardRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CampaignChapterExcel
@@ -112,14 +112,14 @@ class CampaignChapterExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # CampaignChapterExcel
     def NormalCampaignStageIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # CampaignChapterExcel
@@ -139,14 +139,14 @@ class CampaignChapterExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # CampaignChapterExcel
     def NormalExtraStageIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # CampaignChapterExcel
@@ -166,14 +166,14 @@ class CampaignChapterExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # CampaignChapterExcel
     def HardCampaignStageIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # CampaignChapterExcel
@@ -193,14 +193,14 @@ class CampaignChapterExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # CampaignChapterExcel
     def VeryHardCampaignStageIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # CampaignChapterExcel
@@ -229,7 +229,7 @@ def Start(builder):
     CampaignChapterExcelStart(builder)
 
 def CampaignChapterExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     CampaignChapterExcelAddIdField(builder, idField)
@@ -253,7 +253,7 @@ def AddHardImagePathField(builder, hardImagePathField):
     CampaignChapterExcelAddHardImagePathField(builder, hardImagePathField)
 
 def CampaignChapterExcelAddOrderField(builder, orderField):
-    builder.PrependInt32Slot(4, orderField, 0)
+    builder.PrependInt64Slot(4, orderField, 0)
 
 def AddOrderField(builder, orderField):
     CampaignChapterExcelAddOrderField(builder, orderField)
@@ -265,25 +265,25 @@ def AddPreChapterIdField(builder, preChapterIdField):
     CampaignChapterExcelAddPreChapterIdField(builder, preChapterIdField)
 
 def CampaignChapterExcelStartPreChapterIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartPreChapterIdFieldVector(builder, numElems: int) -> int:
     return CampaignChapterExcelStartPreChapterIdFieldVector(builder, numElems)
 
 def CampaignChapterExcelAddChapterRewardIdField(builder, chapterRewardIdField):
-    builder.PrependInt32Slot(6, chapterRewardIdField, 0)
+    builder.PrependInt64Slot(6, chapterRewardIdField, 0)
 
 def AddChapterRewardIdField(builder, chapterRewardIdField):
     CampaignChapterExcelAddChapterRewardIdField(builder, chapterRewardIdField)
 
 def CampaignChapterExcelAddChapterHardRewardIdField(builder, chapterHardRewardIdField):
-    builder.PrependInt32Slot(7, chapterHardRewardIdField, 0)
+    builder.PrependInt64Slot(7, chapterHardRewardIdField, 0)
 
 def AddChapterHardRewardIdField(builder, chapterHardRewardIdField):
     CampaignChapterExcelAddChapterHardRewardIdField(builder, chapterHardRewardIdField)
 
 def CampaignChapterExcelAddChapterVeryHardRewardIdField(builder, chapterVeryHardRewardIdField):
-    builder.PrependInt32Slot(8, chapterVeryHardRewardIdField, 0)
+    builder.PrependInt64Slot(8, chapterVeryHardRewardIdField, 0)
 
 def AddChapterVeryHardRewardIdField(builder, chapterVeryHardRewardIdField):
     CampaignChapterExcelAddChapterVeryHardRewardIdField(builder, chapterVeryHardRewardIdField)
@@ -295,7 +295,7 @@ def AddNormalCampaignStageIdField(builder, normalCampaignStageIdField):
     CampaignChapterExcelAddNormalCampaignStageIdField(builder, normalCampaignStageIdField)
 
 def CampaignChapterExcelStartNormalCampaignStageIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartNormalCampaignStageIdFieldVector(builder, numElems: int) -> int:
     return CampaignChapterExcelStartNormalCampaignStageIdFieldVector(builder, numElems)
@@ -307,7 +307,7 @@ def AddNormalExtraStageIdField(builder, normalExtraStageIdField):
     CampaignChapterExcelAddNormalExtraStageIdField(builder, normalExtraStageIdField)
 
 def CampaignChapterExcelStartNormalExtraStageIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartNormalExtraStageIdFieldVector(builder, numElems: int) -> int:
     return CampaignChapterExcelStartNormalExtraStageIdFieldVector(builder, numElems)
@@ -319,7 +319,7 @@ def AddHardCampaignStageIdField(builder, hardCampaignStageIdField):
     CampaignChapterExcelAddHardCampaignStageIdField(builder, hardCampaignStageIdField)
 
 def CampaignChapterExcelStartHardCampaignStageIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartHardCampaignStageIdFieldVector(builder, numElems: int) -> int:
     return CampaignChapterExcelStartHardCampaignStageIdFieldVector(builder, numElems)
@@ -331,7 +331,7 @@ def AddVeryHardCampaignStageIdField(builder, veryHardCampaignStageIdField):
     CampaignChapterExcelAddVeryHardCampaignStageIdField(builder, veryHardCampaignStageIdField)
 
 def CampaignChapterExcelStartVeryHardCampaignStageIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartVeryHardCampaignStageIdFieldVector(builder, numElems: int) -> int:
     return CampaignChapterExcelStartVeryHardCampaignStageIdFieldVector(builder, numElems)

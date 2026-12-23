@@ -28,7 +28,7 @@ class StudentFrameExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # StudentFrameExcel
@@ -42,7 +42,7 @@ class StudentFrameExcel(object):
     def DisplayOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # StudentFrameExcel
@@ -119,14 +119,14 @@ class StudentFrameExcel(object):
     def FrameParameterField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # StudentFrameExcel
     def CheckPassCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def StudentFrameExcelStart(builder):
@@ -136,7 +136,7 @@ def Start(builder):
     StudentFrameExcelStart(builder)
 
 def StudentFrameExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     StudentFrameExcelAddIdField(builder, idField)
@@ -148,7 +148,7 @@ def AddCategoryField(builder, categoryField):
     StudentFrameExcelAddCategoryField(builder, categoryField)
 
 def StudentFrameExcelAddDisplayOrderField(builder, displayOrderField):
-    builder.PrependInt32Slot(2, displayOrderField, 0)
+    builder.PrependInt64Slot(2, displayOrderField, 0)
 
 def AddDisplayOrderField(builder, displayOrderField):
     StudentFrameExcelAddDisplayOrderField(builder, displayOrderField)
@@ -214,13 +214,13 @@ def AddCheckPassTypeField(builder, checkPassTypeField):
     StudentFrameExcelAddCheckPassTypeField(builder, checkPassTypeField)
 
 def StudentFrameExcelAddFrameParameterField(builder, frameParameterField):
-    builder.PrependInt32Slot(13, frameParameterField, 0)
+    builder.PrependInt64Slot(13, frameParameterField, 0)
 
 def AddFrameParameterField(builder, frameParameterField):
     StudentFrameExcelAddFrameParameterField(builder, frameParameterField)
 
 def StudentFrameExcelAddCheckPassCountField(builder, checkPassCountField):
-    builder.PrependInt32Slot(14, checkPassCountField, 0)
+    builder.PrependInt64Slot(14, checkPassCountField, 0)
 
 def AddCheckPassCountField(builder, checkPassCountField):
     StudentFrameExcelAddCheckPassCountField(builder, checkPassCountField)

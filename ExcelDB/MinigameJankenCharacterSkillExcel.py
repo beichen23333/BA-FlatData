@@ -28,7 +28,7 @@ class MinigameJankenCharacterSkillExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenCharacterSkillExcel
@@ -49,14 +49,14 @@ class MinigameJankenCharacterSkillExcel(object):
     def JankenLogicEffectField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenCharacterSkillExcel
     def SkillCostField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenCharacterSkillExcel
@@ -73,7 +73,7 @@ def Start(builder):
     MinigameJankenCharacterSkillExcelStart(builder)
 
 def MinigameJankenCharacterSkillExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     MinigameJankenCharacterSkillExcelAddIdField(builder, idField)
@@ -91,13 +91,13 @@ def AddDataLoadPathField(builder, dataLoadPathField):
     MinigameJankenCharacterSkillExcelAddDataLoadPathField(builder, dataLoadPathField)
 
 def MinigameJankenCharacterSkillExcelAddJankenLogicEffectField(builder, jankenLogicEffectField):
-    builder.PrependInt32Slot(3, jankenLogicEffectField, 0)
+    builder.PrependInt64Slot(3, jankenLogicEffectField, 0)
 
 def AddJankenLogicEffectField(builder, jankenLogicEffectField):
     MinigameJankenCharacterSkillExcelAddJankenLogicEffectField(builder, jankenLogicEffectField)
 
 def MinigameJankenCharacterSkillExcelAddSkillCostField(builder, skillCostField):
-    builder.PrependInt32Slot(4, skillCostField, 0)
+    builder.PrependInt64Slot(4, skillCostField, 0)
 
 def AddSkillCostField(builder, skillCostField):
     MinigameJankenCharacterSkillExcelAddSkillCostField(builder, skillCostField)

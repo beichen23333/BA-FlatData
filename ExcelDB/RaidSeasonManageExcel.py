@@ -28,14 +28,14 @@ class RaidSeasonManageExcel(object):
     def SeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # RaidSeasonManageExcel
     def SeasonDisplayField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # RaidSeasonManageExcel
@@ -90,7 +90,7 @@ class RaidSeasonManageExcel(object):
     def RankingRewardGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # RaidSeasonManageExcel
@@ -105,14 +105,14 @@ class RaidSeasonManageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # RaidSeasonManageExcel
     def StackedSeasonRewardGaugeFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # RaidSeasonManageExcel
@@ -132,14 +132,14 @@ class RaidSeasonManageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # RaidSeasonManageExcel
     def SeasonRewardIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # RaidSeasonManageExcel
@@ -161,13 +161,13 @@ def Start(builder):
     RaidSeasonManageExcelStart(builder)
 
 def RaidSeasonManageExcelAddSeasonIdField(builder, seasonIdField):
-    builder.PrependInt32Slot(0, seasonIdField, 0)
+    builder.PrependInt64Slot(0, seasonIdField, 0)
 
 def AddSeasonIdField(builder, seasonIdField):
     RaidSeasonManageExcelAddSeasonIdField(builder, seasonIdField)
 
 def RaidSeasonManageExcelAddSeasonDisplayField(builder, seasonDisplayField):
-    builder.PrependInt32Slot(1, seasonDisplayField, 0)
+    builder.PrependInt64Slot(1, seasonDisplayField, 0)
 
 def AddSeasonDisplayField(builder, seasonDisplayField):
     RaidSeasonManageExcelAddSeasonDisplayField(builder, seasonDisplayField)
@@ -209,7 +209,7 @@ def StartOpenRaidBossGroupFieldVector(builder, numElems: int) -> int:
     return RaidSeasonManageExcelStartOpenRaidBossGroupFieldVector(builder, numElems)
 
 def RaidSeasonManageExcelAddRankingRewardGroupIdField(builder, rankingRewardGroupIdField):
-    builder.PrependInt32Slot(7, rankingRewardGroupIdField, 0)
+    builder.PrependInt64Slot(7, rankingRewardGroupIdField, 0)
 
 def AddRankingRewardGroupIdField(builder, rankingRewardGroupIdField):
     RaidSeasonManageExcelAddRankingRewardGroupIdField(builder, rankingRewardGroupIdField)
@@ -227,7 +227,7 @@ def AddStackedSeasonRewardGaugeField(builder, stackedSeasonRewardGaugeField):
     RaidSeasonManageExcelAddStackedSeasonRewardGaugeField(builder, stackedSeasonRewardGaugeField)
 
 def RaidSeasonManageExcelStartStackedSeasonRewardGaugeFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartStackedSeasonRewardGaugeFieldVector(builder, numElems: int) -> int:
     return RaidSeasonManageExcelStartStackedSeasonRewardGaugeFieldVector(builder, numElems)
@@ -239,7 +239,7 @@ def AddSeasonRewardIdField(builder, seasonRewardIdField):
     RaidSeasonManageExcelAddSeasonRewardIdField(builder, seasonRewardIdField)
 
 def RaidSeasonManageExcelStartSeasonRewardIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartSeasonRewardIdFieldVector(builder, numElems: int) -> int:
     return RaidSeasonManageExcelStartSeasonRewardIdFieldVector(builder, numElems)

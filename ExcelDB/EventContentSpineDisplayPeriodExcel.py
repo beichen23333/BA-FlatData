@@ -28,7 +28,7 @@ class EventContentSpineDisplayPeriodExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentSpineDisplayPeriodExcel
@@ -42,7 +42,7 @@ class EventContentSpineDisplayPeriodExcel(object):
     def CostumeUniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentSpineDisplayPeriodExcel
@@ -63,14 +63,14 @@ class EventContentSpineDisplayPeriodExcel(object):
     def ShowWorldRaidConditionIDFromField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentSpineDisplayPeriodExcel
     def ShowWorldRaidConditionIDToField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def EventContentSpineDisplayPeriodExcelStart(builder):
@@ -80,7 +80,7 @@ def Start(builder):
     EventContentSpineDisplayPeriodExcelStart(builder)
 
 def EventContentSpineDisplayPeriodExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentSpineDisplayPeriodExcelAddEventContentIdField(builder, eventContentIdField)
@@ -92,7 +92,7 @@ def AddDialogCategoryField(builder, dialogCategoryField):
     EventContentSpineDisplayPeriodExcelAddDialogCategoryField(builder, dialogCategoryField)
 
 def EventContentSpineDisplayPeriodExcelAddCostumeUniqueIdField(builder, costumeUniqueIdField):
-    builder.PrependInt32Slot(2, costumeUniqueIdField, 0)
+    builder.PrependInt64Slot(2, costumeUniqueIdField, 0)
 
 def AddCostumeUniqueIdField(builder, costumeUniqueIdField):
     EventContentSpineDisplayPeriodExcelAddCostumeUniqueIdField(builder, costumeUniqueIdField)
@@ -110,13 +110,13 @@ def AddShowPeriodToField(builder, showPeriodToField):
     EventContentSpineDisplayPeriodExcelAddShowPeriodToField(builder, showPeriodToField)
 
 def EventContentSpineDisplayPeriodExcelAddShowWorldRaidConditionIDFromField(builder, showWorldRaidConditionIDFromField):
-    builder.PrependInt32Slot(5, showWorldRaidConditionIDFromField, 0)
+    builder.PrependInt64Slot(5, showWorldRaidConditionIDFromField, 0)
 
 def AddShowWorldRaidConditionIDFromField(builder, showWorldRaidConditionIDFromField):
     EventContentSpineDisplayPeriodExcelAddShowWorldRaidConditionIDFromField(builder, showWorldRaidConditionIDFromField)
 
 def EventContentSpineDisplayPeriodExcelAddShowWorldRaidConditionIDToField(builder, showWorldRaidConditionIDToField):
-    builder.PrependInt32Slot(6, showWorldRaidConditionIDToField, 0)
+    builder.PrependInt64Slot(6, showWorldRaidConditionIDToField, 0)
 
 def AddShowWorldRaidConditionIDToField(builder, showWorldRaidConditionIDToField):
     EventContentSpineDisplayPeriodExcelAddShowWorldRaidConditionIDToField(builder, showWorldRaidConditionIDToField)

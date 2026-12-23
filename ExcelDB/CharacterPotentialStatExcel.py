@@ -28,7 +28,7 @@ class CharacterPotentialStatExcel(object):
     def PotentialStatGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterPotentialStatExcel
@@ -42,14 +42,14 @@ class CharacterPotentialStatExcel(object):
     def RecipeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterPotentialStatExcel
     def StatBonusRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def CharacterPotentialStatExcelStart(builder):
@@ -59,7 +59,7 @@ def Start(builder):
     CharacterPotentialStatExcelStart(builder)
 
 def CharacterPotentialStatExcelAddPotentialStatGroupIdField(builder, potentialStatGroupIdField):
-    builder.PrependInt32Slot(0, potentialStatGroupIdField, 0)
+    builder.PrependInt64Slot(0, potentialStatGroupIdField, 0)
 
 def AddPotentialStatGroupIdField(builder, potentialStatGroupIdField):
     CharacterPotentialStatExcelAddPotentialStatGroupIdField(builder, potentialStatGroupIdField)
@@ -71,13 +71,13 @@ def AddPotentialLevelField(builder, potentialLevelField):
     CharacterPotentialStatExcelAddPotentialLevelField(builder, potentialLevelField)
 
 def CharacterPotentialStatExcelAddRecipeIdField(builder, recipeIdField):
-    builder.PrependInt32Slot(2, recipeIdField, 0)
+    builder.PrependInt64Slot(2, recipeIdField, 0)
 
 def AddRecipeIdField(builder, recipeIdField):
     CharacterPotentialStatExcelAddRecipeIdField(builder, recipeIdField)
 
 def CharacterPotentialStatExcelAddStatBonusRateField(builder, statBonusRateField):
-    builder.PrependInt32Slot(3, statBonusRateField, 0)
+    builder.PrependInt64Slot(3, statBonusRateField, 0)
 
 def AddStatBonusRateField(builder, statBonusRateField):
     CharacterPotentialStatExcelAddStatBonusRateField(builder, statBonusRateField)

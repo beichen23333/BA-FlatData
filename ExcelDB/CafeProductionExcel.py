@@ -28,14 +28,14 @@ class CafeProductionExcel(object):
     def CafeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CafeProductionExcel
     def RankField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CafeProductionExcel
@@ -49,28 +49,28 @@ class CafeProductionExcel(object):
     def CafeProductionParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CafeProductionExcel
     def ParcelProductionCoefficientField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CafeProductionExcel
     def ParcelProductionCorrectionValueField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CafeProductionExcel
     def ParcelStorageMaxField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def CafeProductionExcelStart(builder):
@@ -80,13 +80,13 @@ def Start(builder):
     CafeProductionExcelStart(builder)
 
 def CafeProductionExcelAddCafeIdField(builder, cafeIdField):
-    builder.PrependInt32Slot(0, cafeIdField, 0)
+    builder.PrependInt64Slot(0, cafeIdField, 0)
 
 def AddCafeIdField(builder, cafeIdField):
     CafeProductionExcelAddCafeIdField(builder, cafeIdField)
 
 def CafeProductionExcelAddRankField(builder, rankField):
-    builder.PrependInt32Slot(1, rankField, 0)
+    builder.PrependInt64Slot(1, rankField, 0)
 
 def AddRankField(builder, rankField):
     CafeProductionExcelAddRankField(builder, rankField)
@@ -98,25 +98,25 @@ def AddCafeProductionParcelTypeField(builder, cafeProductionParcelTypeField):
     CafeProductionExcelAddCafeProductionParcelTypeField(builder, cafeProductionParcelTypeField)
 
 def CafeProductionExcelAddCafeProductionParcelIdField(builder, cafeProductionParcelIdField):
-    builder.PrependInt32Slot(3, cafeProductionParcelIdField, 0)
+    builder.PrependInt64Slot(3, cafeProductionParcelIdField, 0)
 
 def AddCafeProductionParcelIdField(builder, cafeProductionParcelIdField):
     CafeProductionExcelAddCafeProductionParcelIdField(builder, cafeProductionParcelIdField)
 
 def CafeProductionExcelAddParcelProductionCoefficientField(builder, parcelProductionCoefficientField):
-    builder.PrependInt32Slot(4, parcelProductionCoefficientField, 0)
+    builder.PrependInt64Slot(4, parcelProductionCoefficientField, 0)
 
 def AddParcelProductionCoefficientField(builder, parcelProductionCoefficientField):
     CafeProductionExcelAddParcelProductionCoefficientField(builder, parcelProductionCoefficientField)
 
 def CafeProductionExcelAddParcelProductionCorrectionValueField(builder, parcelProductionCorrectionValueField):
-    builder.PrependInt32Slot(5, parcelProductionCorrectionValueField, 0)
+    builder.PrependInt64Slot(5, parcelProductionCorrectionValueField, 0)
 
 def AddParcelProductionCorrectionValueField(builder, parcelProductionCorrectionValueField):
     CafeProductionExcelAddParcelProductionCorrectionValueField(builder, parcelProductionCorrectionValueField)
 
 def CafeProductionExcelAddParcelStorageMaxField(builder, parcelStorageMaxField):
-    builder.PrependInt32Slot(6, parcelStorageMaxField, 0)
+    builder.PrependInt64Slot(6, parcelStorageMaxField, 0)
 
 def AddParcelStorageMaxField(builder, parcelStorageMaxField):
     CafeProductionExcelAddParcelStorageMaxField(builder, parcelStorageMaxField)

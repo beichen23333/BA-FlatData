@@ -35,21 +35,21 @@ class EventContentLocationRewardExcel(object):
     def ScheduleGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentLocationRewardExcel
     def OrderInGroupField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentLocationRewardExcel
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentLocationRewardExcel
@@ -97,42 +97,42 @@ class EventContentLocationRewardExcel(object):
     def LocationRankField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentLocationRewardExcel
     def FavorExpField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentLocationRewardExcel
     def SecretStoneAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentLocationRewardExcel
     def SecretStoneProbField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentLocationRewardExcel
     def ExtraFavorExpField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentLocationRewardExcel
     def ExtraFavorExpProbField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentLocationRewardExcel
@@ -167,14 +167,14 @@ class EventContentLocationRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EventContentLocationRewardExcel
     def ExtraRewardParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EventContentLocationRewardExcel
@@ -194,14 +194,14 @@ class EventContentLocationRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EventContentLocationRewardExcel
     def ExtraRewardAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EventContentLocationRewardExcel
@@ -221,14 +221,14 @@ class EventContentLocationRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EventContentLocationRewardExcel
     def ExtraRewardProbFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EventContentLocationRewardExcel
@@ -302,14 +302,14 @@ class EventContentLocationRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(42))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EventContentLocationRewardExcel
     def RewardParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(42))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EventContentLocationRewardExcel
@@ -329,14 +329,14 @@ class EventContentLocationRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EventContentLocationRewardExcel
     def RewardAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EventContentLocationRewardExcel
@@ -364,19 +364,19 @@ def AddLocationField(builder, locationField):
     EventContentLocationRewardExcelAddLocationField(builder, locationField)
 
 def EventContentLocationRewardExcelAddScheduleGroupIdField(builder, scheduleGroupIdField):
-    builder.PrependInt32Slot(1, scheduleGroupIdField, 0)
+    builder.PrependInt64Slot(1, scheduleGroupIdField, 0)
 
 def AddScheduleGroupIdField(builder, scheduleGroupIdField):
     EventContentLocationRewardExcelAddScheduleGroupIdField(builder, scheduleGroupIdField)
 
 def EventContentLocationRewardExcelAddOrderInGroupField(builder, orderInGroupField):
-    builder.PrependInt32Slot(2, orderInGroupField, 0)
+    builder.PrependInt64Slot(2, orderInGroupField, 0)
 
 def AddOrderInGroupField(builder, orderInGroupField):
     EventContentLocationRewardExcelAddOrderInGroupField(builder, orderInGroupField)
 
 def EventContentLocationRewardExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(3, idField, 0)
+    builder.PrependInt64Slot(3, idField, 0)
 
 def AddIdField(builder, idField):
     EventContentLocationRewardExcelAddIdField(builder, idField)
@@ -406,37 +406,37 @@ def AddLocalizeEtcIdField(builder, localizeEtcIdField):
     EventContentLocationRewardExcelAddLocalizeEtcIdField(builder, localizeEtcIdField)
 
 def EventContentLocationRewardExcelAddLocationRankField(builder, locationRankField):
-    builder.PrependInt32Slot(7, locationRankField, 0)
+    builder.PrependInt64Slot(7, locationRankField, 0)
 
 def AddLocationRankField(builder, locationRankField):
     EventContentLocationRewardExcelAddLocationRankField(builder, locationRankField)
 
 def EventContentLocationRewardExcelAddFavorExpField(builder, favorExpField):
-    builder.PrependInt32Slot(8, favorExpField, 0)
+    builder.PrependInt64Slot(8, favorExpField, 0)
 
 def AddFavorExpField(builder, favorExpField):
     EventContentLocationRewardExcelAddFavorExpField(builder, favorExpField)
 
 def EventContentLocationRewardExcelAddSecretStoneAmountField(builder, secretStoneAmountField):
-    builder.PrependInt32Slot(9, secretStoneAmountField, 0)
+    builder.PrependInt64Slot(9, secretStoneAmountField, 0)
 
 def AddSecretStoneAmountField(builder, secretStoneAmountField):
     EventContentLocationRewardExcelAddSecretStoneAmountField(builder, secretStoneAmountField)
 
 def EventContentLocationRewardExcelAddSecretStoneProbField(builder, secretStoneProbField):
-    builder.PrependInt32Slot(10, secretStoneProbField, 0)
+    builder.PrependInt64Slot(10, secretStoneProbField, 0)
 
 def AddSecretStoneProbField(builder, secretStoneProbField):
     EventContentLocationRewardExcelAddSecretStoneProbField(builder, secretStoneProbField)
 
 def EventContentLocationRewardExcelAddExtraFavorExpField(builder, extraFavorExpField):
-    builder.PrependInt32Slot(11, extraFavorExpField, 0)
+    builder.PrependInt64Slot(11, extraFavorExpField, 0)
 
 def AddExtraFavorExpField(builder, extraFavorExpField):
     EventContentLocationRewardExcelAddExtraFavorExpField(builder, extraFavorExpField)
 
 def EventContentLocationRewardExcelAddExtraFavorExpProbField(builder, extraFavorExpProbField):
-    builder.PrependInt32Slot(12, extraFavorExpProbField, 0)
+    builder.PrependInt64Slot(12, extraFavorExpProbField, 0)
 
 def AddExtraFavorExpProbField(builder, extraFavorExpProbField):
     EventContentLocationRewardExcelAddExtraFavorExpProbField(builder, extraFavorExpProbField)
@@ -460,7 +460,7 @@ def AddExtraRewardParcelIdField(builder, extraRewardParcelIdField):
     EventContentLocationRewardExcelAddExtraRewardParcelIdField(builder, extraRewardParcelIdField)
 
 def EventContentLocationRewardExcelStartExtraRewardParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartExtraRewardParcelIdFieldVector(builder, numElems: int) -> int:
     return EventContentLocationRewardExcelStartExtraRewardParcelIdFieldVector(builder, numElems)
@@ -472,7 +472,7 @@ def AddExtraRewardAmountField(builder, extraRewardAmountField):
     EventContentLocationRewardExcelAddExtraRewardAmountField(builder, extraRewardAmountField)
 
 def EventContentLocationRewardExcelStartExtraRewardAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartExtraRewardAmountFieldVector(builder, numElems: int) -> int:
     return EventContentLocationRewardExcelStartExtraRewardAmountFieldVector(builder, numElems)
@@ -484,7 +484,7 @@ def AddExtraRewardProbField(builder, extraRewardProbField):
     EventContentLocationRewardExcelAddExtraRewardProbField(builder, extraRewardProbField)
 
 def EventContentLocationRewardExcelStartExtraRewardProbFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartExtraRewardProbFieldVector(builder, numElems: int) -> int:
     return EventContentLocationRewardExcelStartExtraRewardProbFieldVector(builder, numElems)
@@ -520,7 +520,7 @@ def AddRewardParcelIdField(builder, rewardParcelIdField):
     EventContentLocationRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def EventContentLocationRewardExcelStartRewardParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelIdFieldVector(builder, numElems: int) -> int:
     return EventContentLocationRewardExcelStartRewardParcelIdFieldVector(builder, numElems)
@@ -532,7 +532,7 @@ def AddRewardAmountField(builder, rewardAmountField):
     EventContentLocationRewardExcelAddRewardAmountField(builder, rewardAmountField)
 
 def EventContentLocationRewardExcelStartRewardAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardAmountFieldVector(builder, numElems: int) -> int:
     return EventContentLocationRewardExcelStartRewardAmountFieldVector(builder, numElems)

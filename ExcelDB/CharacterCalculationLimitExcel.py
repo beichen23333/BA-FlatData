@@ -28,7 +28,7 @@ class CharacterCalculationLimitExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterCalculationLimitExcel
@@ -49,14 +49,14 @@ class CharacterCalculationLimitExcel(object):
     def MinValueField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterCalculationLimitExcel
     def MaxValueField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterCalculationLimitExcel
@@ -64,14 +64,14 @@ class CharacterCalculationLimitExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # CharacterCalculationLimitExcel
     def LimitStartValueFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # CharacterCalculationLimitExcel
@@ -91,14 +91,14 @@ class CharacterCalculationLimitExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # CharacterCalculationLimitExcel
     def DecreaseRateFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # CharacterCalculationLimitExcel
@@ -120,7 +120,7 @@ def Start(builder):
     CharacterCalculationLimitExcelStart(builder)
 
 def CharacterCalculationLimitExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     CharacterCalculationLimitExcelAddIdField(builder, idField)
@@ -138,13 +138,13 @@ def AddCalculationValueField(builder, calculationValueField):
     CharacterCalculationLimitExcelAddCalculationValueField(builder, calculationValueField)
 
 def CharacterCalculationLimitExcelAddMinValueField(builder, minValueField):
-    builder.PrependInt32Slot(3, minValueField, 0)
+    builder.PrependInt64Slot(3, minValueField, 0)
 
 def AddMinValueField(builder, minValueField):
     CharacterCalculationLimitExcelAddMinValueField(builder, minValueField)
 
 def CharacterCalculationLimitExcelAddMaxValueField(builder, maxValueField):
-    builder.PrependInt32Slot(4, maxValueField, 0)
+    builder.PrependInt64Slot(4, maxValueField, 0)
 
 def AddMaxValueField(builder, maxValueField):
     CharacterCalculationLimitExcelAddMaxValueField(builder, maxValueField)
@@ -156,7 +156,7 @@ def AddLimitStartValueField(builder, limitStartValueField):
     CharacterCalculationLimitExcelAddLimitStartValueField(builder, limitStartValueField)
 
 def CharacterCalculationLimitExcelStartLimitStartValueFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartLimitStartValueFieldVector(builder, numElems: int) -> int:
     return CharacterCalculationLimitExcelStartLimitStartValueFieldVector(builder, numElems)
@@ -168,7 +168,7 @@ def AddDecreaseRateField(builder, decreaseRateField):
     CharacterCalculationLimitExcelAddDecreaseRateField(builder, decreaseRateField)
 
 def CharacterCalculationLimitExcelStartDecreaseRateFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartDecreaseRateFieldVector(builder, numElems: int) -> int:
     return CharacterCalculationLimitExcelStartDecreaseRateFieldVector(builder, numElems)

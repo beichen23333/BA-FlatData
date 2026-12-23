@@ -28,28 +28,28 @@ class CharacterDialogEventExcel(object):
     def CostumeUniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogEventExcel
     def OriginalCharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogEventExcel
     def DisplayOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogEventExcel
     def EventIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogEventExcel
@@ -84,14 +84,14 @@ class CharacterDialogEventExcel(object):
     def DialogConditionDetailValueField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogEventExcel
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogEventExcel
@@ -112,7 +112,7 @@ class CharacterDialogEventExcel(object):
     def DurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogEventExcel
@@ -188,14 +188,14 @@ class CharacterDialogEventExcel(object):
     def UnlockEventSeasonField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogEventExcel
     def ScenarioGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(46))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogEventExcel
@@ -219,25 +219,25 @@ def Start(builder):
     CharacterDialogEventExcelStart(builder)
 
 def CharacterDialogEventExcelAddCostumeUniqueIdField(builder, costumeUniqueIdField):
-    builder.PrependInt32Slot(0, costumeUniqueIdField, 0)
+    builder.PrependInt64Slot(0, costumeUniqueIdField, 0)
 
 def AddCostumeUniqueIdField(builder, costumeUniqueIdField):
     CharacterDialogEventExcelAddCostumeUniqueIdField(builder, costumeUniqueIdField)
 
 def CharacterDialogEventExcelAddOriginalCharacterIdField(builder, originalCharacterIdField):
-    builder.PrependInt32Slot(1, originalCharacterIdField, 0)
+    builder.PrependInt64Slot(1, originalCharacterIdField, 0)
 
 def AddOriginalCharacterIdField(builder, originalCharacterIdField):
     CharacterDialogEventExcelAddOriginalCharacterIdField(builder, originalCharacterIdField)
 
 def CharacterDialogEventExcelAddDisplayOrderField(builder, displayOrderField):
-    builder.PrependInt32Slot(2, displayOrderField, 0)
+    builder.PrependInt64Slot(2, displayOrderField, 0)
 
 def AddDisplayOrderField(builder, displayOrderField):
     CharacterDialogEventExcelAddDisplayOrderField(builder, displayOrderField)
 
 def CharacterDialogEventExcelAddEventIDField(builder, eventIDField):
-    builder.PrependInt32Slot(3, eventIDField, 0)
+    builder.PrependInt64Slot(3, eventIDField, 0)
 
 def AddEventIDField(builder, eventIDField):
     CharacterDialogEventExcelAddEventIDField(builder, eventIDField)
@@ -267,13 +267,13 @@ def AddDialogConditionDetailField(builder, dialogConditionDetailField):
     CharacterDialogEventExcelAddDialogConditionDetailField(builder, dialogConditionDetailField)
 
 def CharacterDialogEventExcelAddDialogConditionDetailValueField(builder, dialogConditionDetailValueField):
-    builder.PrependInt32Slot(8, dialogConditionDetailValueField, 0)
+    builder.PrependInt64Slot(8, dialogConditionDetailValueField, 0)
 
 def AddDialogConditionDetailValueField(builder, dialogConditionDetailValueField):
     CharacterDialogEventExcelAddDialogConditionDetailValueField(builder, dialogConditionDetailValueField)
 
 def CharacterDialogEventExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(9, groupIdField, 0)
+    builder.PrependInt64Slot(9, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     CharacterDialogEventExcelAddGroupIdField(builder, groupIdField)
@@ -291,7 +291,7 @@ def AddActionNameField(builder, actionNameField):
     CharacterDialogEventExcelAddActionNameField(builder, actionNameField)
 
 def CharacterDialogEventExcelAddDurationField(builder, durationField):
-    builder.PrependInt32Slot(12, durationField, 0)
+    builder.PrependInt64Slot(12, durationField, 0)
 
 def AddDurationField(builder, durationField):
     CharacterDialogEventExcelAddDurationField(builder, durationField)
@@ -345,13 +345,13 @@ def AddCVUnlockScenarioTypeField(builder, cVUnlockScenarioTypeField):
     CharacterDialogEventExcelAddCVUnlockScenarioTypeField(builder, cVUnlockScenarioTypeField)
 
 def CharacterDialogEventExcelAddUnlockEventSeasonField(builder, unlockEventSeasonField):
-    builder.PrependInt32Slot(20, unlockEventSeasonField, 0)
+    builder.PrependInt64Slot(20, unlockEventSeasonField, 0)
 
 def AddUnlockEventSeasonField(builder, unlockEventSeasonField):
     CharacterDialogEventExcelAddUnlockEventSeasonField(builder, unlockEventSeasonField)
 
 def CharacterDialogEventExcelAddScenarioGroupIdField(builder, scenarioGroupIdField):
-    builder.PrependInt32Slot(21, scenarioGroupIdField, 0)
+    builder.PrependInt64Slot(21, scenarioGroupIdField, 0)
 
 def AddScenarioGroupIdField(builder, scenarioGroupIdField):
     CharacterDialogEventExcelAddScenarioGroupIdField(builder, scenarioGroupIdField)

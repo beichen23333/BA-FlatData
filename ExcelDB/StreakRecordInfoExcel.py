@@ -28,14 +28,14 @@ class StreakRecordInfoExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # StreakRecordInfoExcel
     def DaySizeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # StreakRecordInfoExcel
@@ -56,14 +56,14 @@ class StreakRecordInfoExcel(object):
     def FreeRewardGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # StreakRecordInfoExcel
     def PurchaseRewardGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # StreakRecordInfoExcel
@@ -91,21 +91,21 @@ class StreakRecordInfoExcel(object):
     def RestoreCostParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # StreakRecordInfoExcel
     def RestoreCostParcelAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # StreakRecordInfoExcel
     def CostIncreaseDayMaxField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def StreakRecordInfoExcelStart(builder):
@@ -115,13 +115,13 @@ def Start(builder):
     StreakRecordInfoExcelStart(builder)
 
 def StreakRecordInfoExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     StreakRecordInfoExcelAddIdField(builder, idField)
 
 def StreakRecordInfoExcelAddDaySizeField(builder, daySizeField):
-    builder.PrependInt32Slot(1, daySizeField, 0)
+    builder.PrependInt64Slot(1, daySizeField, 0)
 
 def AddDaySizeField(builder, daySizeField):
     StreakRecordInfoExcelAddDaySizeField(builder, daySizeField)
@@ -139,13 +139,13 @@ def AddEndDateField(builder, endDateField):
     StreakRecordInfoExcelAddEndDateField(builder, endDateField)
 
 def StreakRecordInfoExcelAddFreeRewardGroupIdField(builder, freeRewardGroupIdField):
-    builder.PrependInt32Slot(4, freeRewardGroupIdField, 0)
+    builder.PrependInt64Slot(4, freeRewardGroupIdField, 0)
 
 def AddFreeRewardGroupIdField(builder, freeRewardGroupIdField):
     StreakRecordInfoExcelAddFreeRewardGroupIdField(builder, freeRewardGroupIdField)
 
 def StreakRecordInfoExcelAddPurchaseRewardGroupIdField(builder, purchaseRewardGroupIdField):
-    builder.PrependInt32Slot(5, purchaseRewardGroupIdField, 0)
+    builder.PrependInt64Slot(5, purchaseRewardGroupIdField, 0)
 
 def AddPurchaseRewardGroupIdField(builder, purchaseRewardGroupIdField):
     StreakRecordInfoExcelAddPurchaseRewardGroupIdField(builder, purchaseRewardGroupIdField)
@@ -169,19 +169,19 @@ def AddRestoreCostParcelTypeField(builder, restoreCostParcelTypeField):
     StreakRecordInfoExcelAddRestoreCostParcelTypeField(builder, restoreCostParcelTypeField)
 
 def StreakRecordInfoExcelAddRestoreCostParcelIdField(builder, restoreCostParcelIdField):
-    builder.PrependInt32Slot(9, restoreCostParcelIdField, 0)
+    builder.PrependInt64Slot(9, restoreCostParcelIdField, 0)
 
 def AddRestoreCostParcelIdField(builder, restoreCostParcelIdField):
     StreakRecordInfoExcelAddRestoreCostParcelIdField(builder, restoreCostParcelIdField)
 
 def StreakRecordInfoExcelAddRestoreCostParcelAmountField(builder, restoreCostParcelAmountField):
-    builder.PrependInt32Slot(10, restoreCostParcelAmountField, 0)
+    builder.PrependInt64Slot(10, restoreCostParcelAmountField, 0)
 
 def AddRestoreCostParcelAmountField(builder, restoreCostParcelAmountField):
     StreakRecordInfoExcelAddRestoreCostParcelAmountField(builder, restoreCostParcelAmountField)
 
 def StreakRecordInfoExcelAddCostIncreaseDayMaxField(builder, costIncreaseDayMaxField):
-    builder.PrependInt32Slot(11, costIncreaseDayMaxField, 0)
+    builder.PrependInt64Slot(11, costIncreaseDayMaxField, 0)
 
 def AddCostIncreaseDayMaxField(builder, costIncreaseDayMaxField):
     StreakRecordInfoExcelAddCostIncreaseDayMaxField(builder, costIncreaseDayMaxField)

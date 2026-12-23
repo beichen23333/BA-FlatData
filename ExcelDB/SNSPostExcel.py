@@ -28,35 +28,35 @@ class SNSPostExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SNSPostExcel
     def SNSInfoIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SNSPostExcel
     def MasterPostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SNSPostExcel
     def RepostSNSProfileIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SNSPostExcel
     def SNSProfileIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SNSPostExcel
@@ -90,28 +90,28 @@ class SNSPostExcel(object):
     def RepostMinNumField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SNSPostExcel
     def RepostMaxNumField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SNSPostExcel
     def FavorMinNumField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SNSPostExcel
     def FavorMaxNumField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def SNSPostExcelStart(builder):
@@ -121,31 +121,31 @@ def Start(builder):
     SNSPostExcelStart(builder)
 
 def SNSPostExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     SNSPostExcelAddIdField(builder, idField)
 
 def SNSPostExcelAddSNSInfoIdField(builder, sNSInfoIdField):
-    builder.PrependInt32Slot(1, sNSInfoIdField, 0)
+    builder.PrependInt64Slot(1, sNSInfoIdField, 0)
 
 def AddSNSInfoIdField(builder, sNSInfoIdField):
     SNSPostExcelAddSNSInfoIdField(builder, sNSInfoIdField)
 
 def SNSPostExcelAddMasterPostIdField(builder, masterPostIdField):
-    builder.PrependInt32Slot(2, masterPostIdField, 0)
+    builder.PrependInt64Slot(2, masterPostIdField, 0)
 
 def AddMasterPostIdField(builder, masterPostIdField):
     SNSPostExcelAddMasterPostIdField(builder, masterPostIdField)
 
 def SNSPostExcelAddRepostSNSProfileIdField(builder, repostSNSProfileIdField):
-    builder.PrependInt32Slot(3, repostSNSProfileIdField, 0)
+    builder.PrependInt64Slot(3, repostSNSProfileIdField, 0)
 
 def AddRepostSNSProfileIdField(builder, repostSNSProfileIdField):
     SNSPostExcelAddRepostSNSProfileIdField(builder, repostSNSProfileIdField)
 
 def SNSPostExcelAddSNSProfileIdField(builder, sNSProfileIdField):
-    builder.PrependInt32Slot(4, sNSProfileIdField, 0)
+    builder.PrependInt64Slot(4, sNSProfileIdField, 0)
 
 def AddSNSProfileIdField(builder, sNSProfileIdField):
     SNSPostExcelAddSNSProfileIdField(builder, sNSProfileIdField)
@@ -169,25 +169,25 @@ def StartPostImagePathFieldVector(builder, numElems: int) -> int:
     return SNSPostExcelStartPostImagePathFieldVector(builder, numElems)
 
 def SNSPostExcelAddRepostMinNumField(builder, repostMinNumField):
-    builder.PrependInt32Slot(7, repostMinNumField, 0)
+    builder.PrependInt64Slot(7, repostMinNumField, 0)
 
 def AddRepostMinNumField(builder, repostMinNumField):
     SNSPostExcelAddRepostMinNumField(builder, repostMinNumField)
 
 def SNSPostExcelAddRepostMaxNumField(builder, repostMaxNumField):
-    builder.PrependInt32Slot(8, repostMaxNumField, 0)
+    builder.PrependInt64Slot(8, repostMaxNumField, 0)
 
 def AddRepostMaxNumField(builder, repostMaxNumField):
     SNSPostExcelAddRepostMaxNumField(builder, repostMaxNumField)
 
 def SNSPostExcelAddFavorMinNumField(builder, favorMinNumField):
-    builder.PrependInt32Slot(9, favorMinNumField, 0)
+    builder.PrependInt64Slot(9, favorMinNumField, 0)
 
 def AddFavorMinNumField(builder, favorMinNumField):
     SNSPostExcelAddFavorMinNumField(builder, favorMinNumField)
 
 def SNSPostExcelAddFavorMaxNumField(builder, favorMaxNumField):
-    builder.PrependInt32Slot(10, favorMaxNumField, 0)
+    builder.PrependInt64Slot(10, favorMaxNumField, 0)
 
 def AddFavorMaxNumField(builder, favorMaxNumField):
     SNSPostExcelAddFavorMaxNumField(builder, favorMaxNumField)

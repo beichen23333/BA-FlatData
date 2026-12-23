@@ -28,7 +28,7 @@ class CharacterStatLimitExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatLimitExcel
@@ -49,28 +49,28 @@ class CharacterStatLimitExcel(object):
     def StatMinValueField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatLimitExcel
     def StatMaxValueField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatLimitExcel
     def StatRatioMinValueField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatLimitExcel
     def StatRatioMaxValueField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def CharacterStatLimitExcelStart(builder):
@@ -80,7 +80,7 @@ def Start(builder):
     CharacterStatLimitExcelStart(builder)
 
 def CharacterStatLimitExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     CharacterStatLimitExcelAddIdField(builder, idField)
@@ -98,25 +98,25 @@ def AddStatTypeField(builder, statTypeField):
     CharacterStatLimitExcelAddStatTypeField(builder, statTypeField)
 
 def CharacterStatLimitExcelAddStatMinValueField(builder, statMinValueField):
-    builder.PrependInt32Slot(3, statMinValueField, 0)
+    builder.PrependInt64Slot(3, statMinValueField, 0)
 
 def AddStatMinValueField(builder, statMinValueField):
     CharacterStatLimitExcelAddStatMinValueField(builder, statMinValueField)
 
 def CharacterStatLimitExcelAddStatMaxValueField(builder, statMaxValueField):
-    builder.PrependInt32Slot(4, statMaxValueField, 0)
+    builder.PrependInt64Slot(4, statMaxValueField, 0)
 
 def AddStatMaxValueField(builder, statMaxValueField):
     CharacterStatLimitExcelAddStatMaxValueField(builder, statMaxValueField)
 
 def CharacterStatLimitExcelAddStatRatioMinValueField(builder, statRatioMinValueField):
-    builder.PrependInt32Slot(5, statRatioMinValueField, 0)
+    builder.PrependInt64Slot(5, statRatioMinValueField, 0)
 
 def AddStatRatioMinValueField(builder, statRatioMinValueField):
     CharacterStatLimitExcelAddStatRatioMinValueField(builder, statRatioMinValueField)
 
 def CharacterStatLimitExcelAddStatRatioMaxValueField(builder, statRatioMaxValueField):
-    builder.PrependInt32Slot(6, statRatioMaxValueField, 0)
+    builder.PrependInt64Slot(6, statRatioMaxValueField, 0)
 
 def AddStatRatioMaxValueField(builder, statRatioMaxValueField):
     CharacterStatLimitExcelAddStatRatioMaxValueField(builder, statRatioMaxValueField)

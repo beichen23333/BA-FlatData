@@ -28,28 +28,28 @@ class MiniGameTankCharacterExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def PrevGradeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
@@ -63,7 +63,7 @@ class MiniGameTankCharacterExcel(object):
     def GradeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
@@ -105,7 +105,7 @@ class MiniGameTankCharacterExcel(object):
     def UnlockConditionStageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
@@ -119,35 +119,35 @@ class MiniGameTankCharacterExcel(object):
     def UpgradeItemParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def UpgradeItemAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def MaxHPField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def AttackPowerField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def AttackCooltimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
@@ -161,140 +161,140 @@ class MiniGameTankCharacterExcel(object):
     def DecelerationCycleField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(42))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def DecelerationTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def AccelerationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(46))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def MinSpeedField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def MaxSpeedField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(50))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def DriftSpeedField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(52))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def DashItemSpeedField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(54))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def PerfectStartDashSpeedField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(56))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def RivalDestroyDashSpeedField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(58))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def RivalDestroyDashDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(60))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def CorneringField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(62))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def MaxFuelField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(64))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def FuelReductionAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(66))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def FuelReductionRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(68))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def MinBossReactionTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(70))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def MaxBossReactionTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(72))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def MinBossChaseTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(74))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def MaxBossChaseTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(76))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def MinBossDelayTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(78))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
     def MaxBossDelayTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(80))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankCharacterExcel
@@ -309,14 +309,14 @@ class MiniGameTankCharacterExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(84))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MiniGameTankCharacterExcel
     def PublicSkillBaseWeightFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(84))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MiniGameTankCharacterExcel
@@ -336,14 +336,14 @@ class MiniGameTankCharacterExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(86))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MiniGameTankCharacterExcel
     def PublicSkillMaxConsecutiveFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(86))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MiniGameTankCharacterExcel
@@ -385,25 +385,25 @@ def Start(builder):
     MiniGameTankCharacterExcelStart(builder)
 
 def MiniGameTankCharacterExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MiniGameTankCharacterExcelAddEventContentIdField(builder, eventContentIdField)
 
 def MiniGameTankCharacterExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(1, groupIdField, 0)
+    builder.PrependInt64Slot(1, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     MiniGameTankCharacterExcelAddGroupIdField(builder, groupIdField)
 
 def MiniGameTankCharacterExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(2, uniqueIdField, 0)
+    builder.PrependInt64Slot(2, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     MiniGameTankCharacterExcelAddUniqueIdField(builder, uniqueIdField)
 
 def MiniGameTankCharacterExcelAddPrevGradeIdField(builder, prevGradeIdField):
-    builder.PrependInt32Slot(3, prevGradeIdField, 0)
+    builder.PrependInt64Slot(3, prevGradeIdField, 0)
 
 def AddPrevGradeIdField(builder, prevGradeIdField):
     MiniGameTankCharacterExcelAddPrevGradeIdField(builder, prevGradeIdField)
@@ -415,7 +415,7 @@ def AddPlayableField(builder, playableField):
     MiniGameTankCharacterExcelAddPlayableField(builder, playableField)
 
 def MiniGameTankCharacterExcelAddGradeField(builder, gradeField):
-    builder.PrependInt32Slot(5, gradeField, 0)
+    builder.PrependInt64Slot(5, gradeField, 0)
 
 def AddGradeField(builder, gradeField):
     MiniGameTankCharacterExcelAddGradeField(builder, gradeField)
@@ -451,7 +451,7 @@ def AddHUDIconResourceNameField(builder, hUDIconResourceNameField):
     MiniGameTankCharacterExcelAddHUDIconResourceNameField(builder, hUDIconResourceNameField)
 
 def MiniGameTankCharacterExcelAddUnlockConditionStageIdField(builder, unlockConditionStageIdField):
-    builder.PrependInt32Slot(11, unlockConditionStageIdField, 0)
+    builder.PrependInt64Slot(11, unlockConditionStageIdField, 0)
 
 def AddUnlockConditionStageIdField(builder, unlockConditionStageIdField):
     MiniGameTankCharacterExcelAddUnlockConditionStageIdField(builder, unlockConditionStageIdField)
@@ -463,31 +463,31 @@ def AddUpgradeItemParcelTypeField(builder, upgradeItemParcelTypeField):
     MiniGameTankCharacterExcelAddUpgradeItemParcelTypeField(builder, upgradeItemParcelTypeField)
 
 def MiniGameTankCharacterExcelAddUpgradeItemParcelIdField(builder, upgradeItemParcelIdField):
-    builder.PrependInt32Slot(13, upgradeItemParcelIdField, 0)
+    builder.PrependInt64Slot(13, upgradeItemParcelIdField, 0)
 
 def AddUpgradeItemParcelIdField(builder, upgradeItemParcelIdField):
     MiniGameTankCharacterExcelAddUpgradeItemParcelIdField(builder, upgradeItemParcelIdField)
 
 def MiniGameTankCharacterExcelAddUpgradeItemAmountField(builder, upgradeItemAmountField):
-    builder.PrependInt32Slot(14, upgradeItemAmountField, 0)
+    builder.PrependInt64Slot(14, upgradeItemAmountField, 0)
 
 def AddUpgradeItemAmountField(builder, upgradeItemAmountField):
     MiniGameTankCharacterExcelAddUpgradeItemAmountField(builder, upgradeItemAmountField)
 
 def MiniGameTankCharacterExcelAddMaxHPField(builder, maxHPField):
-    builder.PrependInt32Slot(15, maxHPField, 0)
+    builder.PrependInt64Slot(15, maxHPField, 0)
 
 def AddMaxHPField(builder, maxHPField):
     MiniGameTankCharacterExcelAddMaxHPField(builder, maxHPField)
 
 def MiniGameTankCharacterExcelAddAttackPowerField(builder, attackPowerField):
-    builder.PrependInt32Slot(16, attackPowerField, 0)
+    builder.PrependInt64Slot(16, attackPowerField, 0)
 
 def AddAttackPowerField(builder, attackPowerField):
     MiniGameTankCharacterExcelAddAttackPowerField(builder, attackPowerField)
 
 def MiniGameTankCharacterExcelAddAttackCooltimeField(builder, attackCooltimeField):
-    builder.PrependInt32Slot(17, attackCooltimeField, 0)
+    builder.PrependInt64Slot(17, attackCooltimeField, 0)
 
 def AddAttackCooltimeField(builder, attackCooltimeField):
     MiniGameTankCharacterExcelAddAttackCooltimeField(builder, attackCooltimeField)
@@ -499,121 +499,121 @@ def AddDecelerationScaleField(builder, decelerationScaleField):
     MiniGameTankCharacterExcelAddDecelerationScaleField(builder, decelerationScaleField)
 
 def MiniGameTankCharacterExcelAddDecelerationCycleField(builder, decelerationCycleField):
-    builder.PrependInt32Slot(19, decelerationCycleField, 0)
+    builder.PrependInt64Slot(19, decelerationCycleField, 0)
 
 def AddDecelerationCycleField(builder, decelerationCycleField):
     MiniGameTankCharacterExcelAddDecelerationCycleField(builder, decelerationCycleField)
 
 def MiniGameTankCharacterExcelAddDecelerationTimeField(builder, decelerationTimeField):
-    builder.PrependInt32Slot(20, decelerationTimeField, 0)
+    builder.PrependInt64Slot(20, decelerationTimeField, 0)
 
 def AddDecelerationTimeField(builder, decelerationTimeField):
     MiniGameTankCharacterExcelAddDecelerationTimeField(builder, decelerationTimeField)
 
 def MiniGameTankCharacterExcelAddAccelerationField(builder, accelerationField):
-    builder.PrependInt32Slot(21, accelerationField, 0)
+    builder.PrependInt64Slot(21, accelerationField, 0)
 
 def AddAccelerationField(builder, accelerationField):
     MiniGameTankCharacterExcelAddAccelerationField(builder, accelerationField)
 
 def MiniGameTankCharacterExcelAddMinSpeedField(builder, minSpeedField):
-    builder.PrependInt32Slot(22, minSpeedField, 0)
+    builder.PrependInt64Slot(22, minSpeedField, 0)
 
 def AddMinSpeedField(builder, minSpeedField):
     MiniGameTankCharacterExcelAddMinSpeedField(builder, minSpeedField)
 
 def MiniGameTankCharacterExcelAddMaxSpeedField(builder, maxSpeedField):
-    builder.PrependInt32Slot(23, maxSpeedField, 0)
+    builder.PrependInt64Slot(23, maxSpeedField, 0)
 
 def AddMaxSpeedField(builder, maxSpeedField):
     MiniGameTankCharacterExcelAddMaxSpeedField(builder, maxSpeedField)
 
 def MiniGameTankCharacterExcelAddDriftSpeedField(builder, driftSpeedField):
-    builder.PrependInt32Slot(24, driftSpeedField, 0)
+    builder.PrependInt64Slot(24, driftSpeedField, 0)
 
 def AddDriftSpeedField(builder, driftSpeedField):
     MiniGameTankCharacterExcelAddDriftSpeedField(builder, driftSpeedField)
 
 def MiniGameTankCharacterExcelAddDashItemSpeedField(builder, dashItemSpeedField):
-    builder.PrependInt32Slot(25, dashItemSpeedField, 0)
+    builder.PrependInt64Slot(25, dashItemSpeedField, 0)
 
 def AddDashItemSpeedField(builder, dashItemSpeedField):
     MiniGameTankCharacterExcelAddDashItemSpeedField(builder, dashItemSpeedField)
 
 def MiniGameTankCharacterExcelAddPerfectStartDashSpeedField(builder, perfectStartDashSpeedField):
-    builder.PrependInt32Slot(26, perfectStartDashSpeedField, 0)
+    builder.PrependInt64Slot(26, perfectStartDashSpeedField, 0)
 
 def AddPerfectStartDashSpeedField(builder, perfectStartDashSpeedField):
     MiniGameTankCharacterExcelAddPerfectStartDashSpeedField(builder, perfectStartDashSpeedField)
 
 def MiniGameTankCharacterExcelAddRivalDestroyDashSpeedField(builder, rivalDestroyDashSpeedField):
-    builder.PrependInt32Slot(27, rivalDestroyDashSpeedField, 0)
+    builder.PrependInt64Slot(27, rivalDestroyDashSpeedField, 0)
 
 def AddRivalDestroyDashSpeedField(builder, rivalDestroyDashSpeedField):
     MiniGameTankCharacterExcelAddRivalDestroyDashSpeedField(builder, rivalDestroyDashSpeedField)
 
 def MiniGameTankCharacterExcelAddRivalDestroyDashDurationField(builder, rivalDestroyDashDurationField):
-    builder.PrependInt32Slot(28, rivalDestroyDashDurationField, 0)
+    builder.PrependInt64Slot(28, rivalDestroyDashDurationField, 0)
 
 def AddRivalDestroyDashDurationField(builder, rivalDestroyDashDurationField):
     MiniGameTankCharacterExcelAddRivalDestroyDashDurationField(builder, rivalDestroyDashDurationField)
 
 def MiniGameTankCharacterExcelAddCorneringField(builder, corneringField):
-    builder.PrependInt32Slot(29, corneringField, 0)
+    builder.PrependInt64Slot(29, corneringField, 0)
 
 def AddCorneringField(builder, corneringField):
     MiniGameTankCharacterExcelAddCorneringField(builder, corneringField)
 
 def MiniGameTankCharacterExcelAddMaxFuelField(builder, maxFuelField):
-    builder.PrependInt32Slot(30, maxFuelField, 0)
+    builder.PrependInt64Slot(30, maxFuelField, 0)
 
 def AddMaxFuelField(builder, maxFuelField):
     MiniGameTankCharacterExcelAddMaxFuelField(builder, maxFuelField)
 
 def MiniGameTankCharacterExcelAddFuelReductionAmountField(builder, fuelReductionAmountField):
-    builder.PrependInt32Slot(31, fuelReductionAmountField, 0)
+    builder.PrependInt64Slot(31, fuelReductionAmountField, 0)
 
 def AddFuelReductionAmountField(builder, fuelReductionAmountField):
     MiniGameTankCharacterExcelAddFuelReductionAmountField(builder, fuelReductionAmountField)
 
 def MiniGameTankCharacterExcelAddFuelReductionRateField(builder, fuelReductionRateField):
-    builder.PrependInt32Slot(32, fuelReductionRateField, 0)
+    builder.PrependInt64Slot(32, fuelReductionRateField, 0)
 
 def AddFuelReductionRateField(builder, fuelReductionRateField):
     MiniGameTankCharacterExcelAddFuelReductionRateField(builder, fuelReductionRateField)
 
 def MiniGameTankCharacterExcelAddMinBossReactionTimeField(builder, minBossReactionTimeField):
-    builder.PrependInt32Slot(33, minBossReactionTimeField, 0)
+    builder.PrependInt64Slot(33, minBossReactionTimeField, 0)
 
 def AddMinBossReactionTimeField(builder, minBossReactionTimeField):
     MiniGameTankCharacterExcelAddMinBossReactionTimeField(builder, minBossReactionTimeField)
 
 def MiniGameTankCharacterExcelAddMaxBossReactionTimeField(builder, maxBossReactionTimeField):
-    builder.PrependInt32Slot(34, maxBossReactionTimeField, 0)
+    builder.PrependInt64Slot(34, maxBossReactionTimeField, 0)
 
 def AddMaxBossReactionTimeField(builder, maxBossReactionTimeField):
     MiniGameTankCharacterExcelAddMaxBossReactionTimeField(builder, maxBossReactionTimeField)
 
 def MiniGameTankCharacterExcelAddMinBossChaseTimeField(builder, minBossChaseTimeField):
-    builder.PrependInt32Slot(35, minBossChaseTimeField, 0)
+    builder.PrependInt64Slot(35, minBossChaseTimeField, 0)
 
 def AddMinBossChaseTimeField(builder, minBossChaseTimeField):
     MiniGameTankCharacterExcelAddMinBossChaseTimeField(builder, minBossChaseTimeField)
 
 def MiniGameTankCharacterExcelAddMaxBossChaseTimeField(builder, maxBossChaseTimeField):
-    builder.PrependInt32Slot(36, maxBossChaseTimeField, 0)
+    builder.PrependInt64Slot(36, maxBossChaseTimeField, 0)
 
 def AddMaxBossChaseTimeField(builder, maxBossChaseTimeField):
     MiniGameTankCharacterExcelAddMaxBossChaseTimeField(builder, maxBossChaseTimeField)
 
 def MiniGameTankCharacterExcelAddMinBossDelayTimeField(builder, minBossDelayTimeField):
-    builder.PrependInt32Slot(37, minBossDelayTimeField, 0)
+    builder.PrependInt64Slot(37, minBossDelayTimeField, 0)
 
 def AddMinBossDelayTimeField(builder, minBossDelayTimeField):
     MiniGameTankCharacterExcelAddMinBossDelayTimeField(builder, minBossDelayTimeField)
 
 def MiniGameTankCharacterExcelAddMaxBossDelayTimeField(builder, maxBossDelayTimeField):
-    builder.PrependInt32Slot(38, maxBossDelayTimeField, 0)
+    builder.PrependInt64Slot(38, maxBossDelayTimeField, 0)
 
 def AddMaxBossDelayTimeField(builder, maxBossDelayTimeField):
     MiniGameTankCharacterExcelAddMaxBossDelayTimeField(builder, maxBossDelayTimeField)
@@ -631,7 +631,7 @@ def AddPublicSkillBaseWeightField(builder, publicSkillBaseWeightField):
     MiniGameTankCharacterExcelAddPublicSkillBaseWeightField(builder, publicSkillBaseWeightField)
 
 def MiniGameTankCharacterExcelStartPublicSkillBaseWeightFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartPublicSkillBaseWeightFieldVector(builder, numElems: int) -> int:
     return MiniGameTankCharacterExcelStartPublicSkillBaseWeightFieldVector(builder, numElems)
@@ -643,7 +643,7 @@ def AddPublicSkillMaxConsecutiveField(builder, publicSkillMaxConsecutiveField):
     MiniGameTankCharacterExcelAddPublicSkillMaxConsecutiveField(builder, publicSkillMaxConsecutiveField)
 
 def MiniGameTankCharacterExcelStartPublicSkillMaxConsecutiveFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartPublicSkillMaxConsecutiveFieldVector(builder, numElems: int) -> int:
     return MiniGameTankCharacterExcelStartPublicSkillMaxConsecutiveFieldVector(builder, numElems)

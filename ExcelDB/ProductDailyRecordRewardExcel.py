@@ -28,7 +28,7 @@ class ProductDailyRecordRewardExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ProductDailyRecordRewardExcel
@@ -70,14 +70,14 @@ class ProductDailyRecordRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ProductDailyRecordRewardExcel
     def RewardIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ProductDailyRecordRewardExcel
@@ -97,14 +97,14 @@ class ProductDailyRecordRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ProductDailyRecordRewardExcel
     def RewardAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ProductDailyRecordRewardExcel
@@ -126,7 +126,7 @@ def Start(builder):
     ProductDailyRecordRewardExcelStart(builder)
 
 def ProductDailyRecordRewardExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     ProductDailyRecordRewardExcelAddIdField(builder, idField)
@@ -156,7 +156,7 @@ def AddRewardIdField(builder, rewardIdField):
     ProductDailyRecordRewardExcelAddRewardIdField(builder, rewardIdField)
 
 def ProductDailyRecordRewardExcelStartRewardIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardIdFieldVector(builder, numElems: int) -> int:
     return ProductDailyRecordRewardExcelStartRewardIdFieldVector(builder, numElems)
@@ -168,7 +168,7 @@ def AddRewardAmountField(builder, rewardAmountField):
     ProductDailyRecordRewardExcelAddRewardAmountField(builder, rewardAmountField)
 
 def ProductDailyRecordRewardExcelStartRewardAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardAmountFieldVector(builder, numElems: int) -> int:
     return ProductDailyRecordRewardExcelStartRewardAmountFieldVector(builder, numElems)

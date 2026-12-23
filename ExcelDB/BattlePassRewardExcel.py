@@ -28,21 +28,21 @@ class BattlePassRewardExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassRewardExcel
     def RewardGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassRewardExcel
     def LevelField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassRewardExcel
@@ -56,14 +56,14 @@ class BattlePassRewardExcel(object):
     def RewardParcelUniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassRewardExcel
     def RewardParcelAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def BattlePassRewardExcelStart(builder):
@@ -73,19 +73,19 @@ def Start(builder):
     BattlePassRewardExcelStart(builder)
 
 def BattlePassRewardExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     BattlePassRewardExcelAddIdField(builder, idField)
 
 def BattlePassRewardExcelAddRewardGroupIdField(builder, rewardGroupIdField):
-    builder.PrependInt32Slot(1, rewardGroupIdField, 0)
+    builder.PrependInt64Slot(1, rewardGroupIdField, 0)
 
 def AddRewardGroupIdField(builder, rewardGroupIdField):
     BattlePassRewardExcelAddRewardGroupIdField(builder, rewardGroupIdField)
 
 def BattlePassRewardExcelAddLevelField(builder, levelField):
-    builder.PrependInt32Slot(2, levelField, 0)
+    builder.PrependInt64Slot(2, levelField, 0)
 
 def AddLevelField(builder, levelField):
     BattlePassRewardExcelAddLevelField(builder, levelField)
@@ -97,13 +97,13 @@ def AddRewardParcelTypeField(builder, rewardParcelTypeField):
     BattlePassRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
 
 def BattlePassRewardExcelAddRewardParcelUniqueIdField(builder, rewardParcelUniqueIdField):
-    builder.PrependInt32Slot(4, rewardParcelUniqueIdField, 0)
+    builder.PrependInt64Slot(4, rewardParcelUniqueIdField, 0)
 
 def AddRewardParcelUniqueIdField(builder, rewardParcelUniqueIdField):
     BattlePassRewardExcelAddRewardParcelUniqueIdField(builder, rewardParcelUniqueIdField)
 
 def BattlePassRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField):
-    builder.PrependInt32Slot(5, rewardParcelAmountField, 0)
+    builder.PrependInt64Slot(5, rewardParcelAmountField, 0)
 
 def AddRewardParcelAmountField(builder, rewardParcelAmountField):
     BattlePassRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)

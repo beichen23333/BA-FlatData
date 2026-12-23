@@ -28,14 +28,14 @@ class ScenarioContentCollectionExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioContentCollectionExcel
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioContentCollectionExcel
@@ -50,14 +50,14 @@ class ScenarioContentCollectionExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ScenarioContentCollectionExcel
     def UnlockConditionParameterFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ScenarioContentCollectionExcel
@@ -83,7 +83,7 @@ class ScenarioContentCollectionExcel(object):
     def UnlockConditionCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioContentCollectionExcel
@@ -163,13 +163,13 @@ def Start(builder):
     ScenarioContentCollectionExcelStart(builder)
 
 def ScenarioContentCollectionExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     ScenarioContentCollectionExcelAddIdField(builder, idField)
 
 def ScenarioContentCollectionExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(1, groupIdField, 0)
+    builder.PrependInt64Slot(1, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     ScenarioContentCollectionExcelAddGroupIdField(builder, groupIdField)
@@ -187,7 +187,7 @@ def AddUnlockConditionParameterField(builder, unlockConditionParameterField):
     ScenarioContentCollectionExcelAddUnlockConditionParameterField(builder, unlockConditionParameterField)
 
 def ScenarioContentCollectionExcelStartUnlockConditionParameterFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartUnlockConditionParameterFieldVector(builder, numElems: int) -> int:
     return ScenarioContentCollectionExcelStartUnlockConditionParameterFieldVector(builder, numElems)
@@ -199,7 +199,7 @@ def AddMultipleConditionCheckTypeField(builder, multipleConditionCheckTypeField)
     ScenarioContentCollectionExcelAddMultipleConditionCheckTypeField(builder, multipleConditionCheckTypeField)
 
 def ScenarioContentCollectionExcelAddUnlockConditionCountField(builder, unlockConditionCountField):
-    builder.PrependInt32Slot(5, unlockConditionCountField, 0)
+    builder.PrependInt64Slot(5, unlockConditionCountField, 0)
 
 def AddUnlockConditionCountField(builder, unlockConditionCountField):
     ScenarioContentCollectionExcelAddUnlockConditionCountField(builder, unlockConditionCountField)

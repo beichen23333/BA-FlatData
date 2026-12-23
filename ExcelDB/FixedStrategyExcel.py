@@ -28,63 +28,63 @@ class FixedStrategyExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FixedStrategyExcel
     def StageEnterEchelon01FixedEchelonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FixedStrategyExcel
     def StageEnterEchelon01StarttileField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FixedStrategyExcel
     def StageEnterEchelon02FixedEchelonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FixedStrategyExcel
     def StageEnterEchelon02StarttileField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FixedStrategyExcel
     def StageEnterEchelon03FixedEchelonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FixedStrategyExcel
     def StageEnterEchelon03StarttileField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FixedStrategyExcel
     def StageEnterEchelon04FixedEchelonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FixedStrategyExcel
     def StageEnterEchelon04StarttileField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def FixedStrategyExcelStart(builder):
@@ -94,55 +94,55 @@ def Start(builder):
     FixedStrategyExcelStart(builder)
 
 def FixedStrategyExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     FixedStrategyExcelAddIdField(builder, idField)
 
 def FixedStrategyExcelAddStageEnterEchelon01FixedEchelonIdField(builder, stageEnterEchelon01FixedEchelonIdField):
-    builder.PrependInt32Slot(1, stageEnterEchelon01FixedEchelonIdField, 0)
+    builder.PrependInt64Slot(1, stageEnterEchelon01FixedEchelonIdField, 0)
 
 def AddStageEnterEchelon01FixedEchelonIdField(builder, stageEnterEchelon01FixedEchelonIdField):
     FixedStrategyExcelAddStageEnterEchelon01FixedEchelonIdField(builder, stageEnterEchelon01FixedEchelonIdField)
 
 def FixedStrategyExcelAddStageEnterEchelon01StarttileField(builder, stageEnterEchelon01StarttileField):
-    builder.PrependInt32Slot(2, stageEnterEchelon01StarttileField, 0)
+    builder.PrependInt64Slot(2, stageEnterEchelon01StarttileField, 0)
 
 def AddStageEnterEchelon01StarttileField(builder, stageEnterEchelon01StarttileField):
     FixedStrategyExcelAddStageEnterEchelon01StarttileField(builder, stageEnterEchelon01StarttileField)
 
 def FixedStrategyExcelAddStageEnterEchelon02FixedEchelonIdField(builder, stageEnterEchelon02FixedEchelonIdField):
-    builder.PrependInt32Slot(3, stageEnterEchelon02FixedEchelonIdField, 0)
+    builder.PrependInt64Slot(3, stageEnterEchelon02FixedEchelonIdField, 0)
 
 def AddStageEnterEchelon02FixedEchelonIdField(builder, stageEnterEchelon02FixedEchelonIdField):
     FixedStrategyExcelAddStageEnterEchelon02FixedEchelonIdField(builder, stageEnterEchelon02FixedEchelonIdField)
 
 def FixedStrategyExcelAddStageEnterEchelon02StarttileField(builder, stageEnterEchelon02StarttileField):
-    builder.PrependInt32Slot(4, stageEnterEchelon02StarttileField, 0)
+    builder.PrependInt64Slot(4, stageEnterEchelon02StarttileField, 0)
 
 def AddStageEnterEchelon02StarttileField(builder, stageEnterEchelon02StarttileField):
     FixedStrategyExcelAddStageEnterEchelon02StarttileField(builder, stageEnterEchelon02StarttileField)
 
 def FixedStrategyExcelAddStageEnterEchelon03FixedEchelonIdField(builder, stageEnterEchelon03FixedEchelonIdField):
-    builder.PrependInt32Slot(5, stageEnterEchelon03FixedEchelonIdField, 0)
+    builder.PrependInt64Slot(5, stageEnterEchelon03FixedEchelonIdField, 0)
 
 def AddStageEnterEchelon03FixedEchelonIdField(builder, stageEnterEchelon03FixedEchelonIdField):
     FixedStrategyExcelAddStageEnterEchelon03FixedEchelonIdField(builder, stageEnterEchelon03FixedEchelonIdField)
 
 def FixedStrategyExcelAddStageEnterEchelon03StarttileField(builder, stageEnterEchelon03StarttileField):
-    builder.PrependInt32Slot(6, stageEnterEchelon03StarttileField, 0)
+    builder.PrependInt64Slot(6, stageEnterEchelon03StarttileField, 0)
 
 def AddStageEnterEchelon03StarttileField(builder, stageEnterEchelon03StarttileField):
     FixedStrategyExcelAddStageEnterEchelon03StarttileField(builder, stageEnterEchelon03StarttileField)
 
 def FixedStrategyExcelAddStageEnterEchelon04FixedEchelonIdField(builder, stageEnterEchelon04FixedEchelonIdField):
-    builder.PrependInt32Slot(7, stageEnterEchelon04FixedEchelonIdField, 0)
+    builder.PrependInt64Slot(7, stageEnterEchelon04FixedEchelonIdField, 0)
 
 def AddStageEnterEchelon04FixedEchelonIdField(builder, stageEnterEchelon04FixedEchelonIdField):
     FixedStrategyExcelAddStageEnterEchelon04FixedEchelonIdField(builder, stageEnterEchelon04FixedEchelonIdField)
 
 def FixedStrategyExcelAddStageEnterEchelon04StarttileField(builder, stageEnterEchelon04StarttileField):
-    builder.PrependInt32Slot(8, stageEnterEchelon04StarttileField, 0)
+    builder.PrependInt64Slot(8, stageEnterEchelon04StarttileField, 0)
 
 def AddStageEnterEchelon04StarttileField(builder, stageEnterEchelon04StarttileField):
     FixedStrategyExcelAddStageEnterEchelon04StarttileField(builder, stageEnterEchelon04StarttileField)

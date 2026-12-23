@@ -28,7 +28,7 @@ class MinigameJankenFixedEchelonSetExcel(object):
     def FixedEchelonIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenFixedEchelonSetExcel
@@ -42,14 +42,14 @@ class MinigameJankenFixedEchelonSetExcel(object):
     def CharacterIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenFixedEchelonSetExcel
     def EquipMentIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def MinigameJankenFixedEchelonSetExcelStart(builder):
@@ -59,7 +59,7 @@ def Start(builder):
     MinigameJankenFixedEchelonSetExcelStart(builder)
 
 def MinigameJankenFixedEchelonSetExcelAddFixedEchelonIDField(builder, fixedEchelonIDField):
-    builder.PrependInt32Slot(0, fixedEchelonIDField, 0)
+    builder.PrependInt64Slot(0, fixedEchelonIDField, 0)
 
 def AddFixedEchelonIDField(builder, fixedEchelonIDField):
     MinigameJankenFixedEchelonSetExcelAddFixedEchelonIDField(builder, fixedEchelonIDField)
@@ -71,13 +71,13 @@ def AddEchelonSceneSkipField(builder, echelonSceneSkipField):
     MinigameJankenFixedEchelonSetExcelAddEchelonSceneSkipField(builder, echelonSceneSkipField)
 
 def MinigameJankenFixedEchelonSetExcelAddCharacterIDField(builder, characterIDField):
-    builder.PrependInt32Slot(2, characterIDField, 0)
+    builder.PrependInt64Slot(2, characterIDField, 0)
 
 def AddCharacterIDField(builder, characterIDField):
     MinigameJankenFixedEchelonSetExcelAddCharacterIDField(builder, characterIDField)
 
 def MinigameJankenFixedEchelonSetExcelAddEquipMentIDField(builder, equipMentIDField):
-    builder.PrependInt32Slot(3, equipMentIDField, 0)
+    builder.PrependInt64Slot(3, equipMentIDField, 0)
 
 def AddEquipMentIDField(builder, equipMentIDField):
     MinigameJankenFixedEchelonSetExcelAddEquipMentIDField(builder, equipMentIDField)

@@ -28,21 +28,21 @@ class MiniGameMissionExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameMissionExcel
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameMissionExcel
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameMissionExcel
@@ -98,7 +98,7 @@ class MiniGameMissionExcel(object):
     def DisplayOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameMissionExcel
@@ -106,14 +106,14 @@ class MiniGameMissionExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MiniGameMissionExcel
     def PreMissionIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MiniGameMissionExcel
@@ -139,7 +139,7 @@ class MiniGameMissionExcel(object):
     def AccountLevelField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameMissionExcel
@@ -180,7 +180,7 @@ class MiniGameMissionExcel(object):
     def CompleteConditionCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameMissionExcel
@@ -188,14 +188,14 @@ class MiniGameMissionExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MiniGameMissionExcel
     def CompleteConditionParameterFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MiniGameMissionExcel
@@ -249,14 +249,14 @@ class MiniGameMissionExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(46))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MiniGameMissionExcel
     def CompleteConditionMissionIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(46))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MiniGameMissionExcel
@@ -275,7 +275,7 @@ class MiniGameMissionExcel(object):
     def CompleteConditionMissionCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameMissionExcel
@@ -310,14 +310,14 @@ class MiniGameMissionExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(52))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MiniGameMissionExcel
     def MissionRewardParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(52))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MiniGameMissionExcel
@@ -391,14 +391,14 @@ class MiniGameMissionExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(58))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MiniGameMissionExcel
     def ConditionRewardParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(58))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MiniGameMissionExcel
@@ -447,19 +447,19 @@ def Start(builder):
     MiniGameMissionExcelStart(builder)
 
 def MiniGameMissionExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     MiniGameMissionExcelAddIdField(builder, idField)
 
 def MiniGameMissionExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(1, eventContentIdField, 0)
+    builder.PrependInt64Slot(1, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MiniGameMissionExcelAddEventContentIdField(builder, eventContentIdField)
 
 def MiniGameMissionExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(2, groupIdField, 0)
+    builder.PrependInt64Slot(2, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     MiniGameMissionExcelAddGroupIdField(builder, groupIdField)
@@ -507,7 +507,7 @@ def AddViewFlagField(builder, viewFlagField):
     MiniGameMissionExcelAddViewFlagField(builder, viewFlagField)
 
 def MiniGameMissionExcelAddDisplayOrderField(builder, displayOrderField):
-    builder.PrependInt32Slot(10, displayOrderField, 0)
+    builder.PrependInt64Slot(10, displayOrderField, 0)
 
 def AddDisplayOrderField(builder, displayOrderField):
     MiniGameMissionExcelAddDisplayOrderField(builder, displayOrderField)
@@ -519,7 +519,7 @@ def AddPreMissionIdField(builder, preMissionIdField):
     MiniGameMissionExcelAddPreMissionIdField(builder, preMissionIdField)
 
 def MiniGameMissionExcelStartPreMissionIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartPreMissionIdFieldVector(builder, numElems: int) -> int:
     return MiniGameMissionExcelStartPreMissionIdFieldVector(builder, numElems)
@@ -531,7 +531,7 @@ def AddTargetGroupField(builder, targetGroupField):
     MiniGameMissionExcelAddTargetGroupField(builder, targetGroupField)
 
 def MiniGameMissionExcelAddAccountLevelField(builder, accountLevelField):
-    builder.PrependInt32Slot(13, accountLevelField, 0)
+    builder.PrependInt64Slot(13, accountLevelField, 0)
 
 def AddAccountLevelField(builder, accountLevelField):
     MiniGameMissionExcelAddAccountLevelField(builder, accountLevelField)
@@ -561,7 +561,7 @@ def AddIsCompleteExtensionTimeField(builder, isCompleteExtensionTimeField):
     MiniGameMissionExcelAddIsCompleteExtensionTimeField(builder, isCompleteExtensionTimeField)
 
 def MiniGameMissionExcelAddCompleteConditionCountField(builder, completeConditionCountField):
-    builder.PrependInt32Slot(17, completeConditionCountField, 0)
+    builder.PrependInt64Slot(17, completeConditionCountField, 0)
 
 def AddCompleteConditionCountField(builder, completeConditionCountField):
     MiniGameMissionExcelAddCompleteConditionCountField(builder, completeConditionCountField)
@@ -573,7 +573,7 @@ def AddCompleteConditionParameterField(builder, completeConditionParameterField)
     MiniGameMissionExcelAddCompleteConditionParameterField(builder, completeConditionParameterField)
 
 def MiniGameMissionExcelStartCompleteConditionParameterFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartCompleteConditionParameterFieldVector(builder, numElems: int) -> int:
     return MiniGameMissionExcelStartCompleteConditionParameterFieldVector(builder, numElems)
@@ -603,13 +603,13 @@ def AddCompleteConditionMissionIdField(builder, completeConditionMissionIdField)
     MiniGameMissionExcelAddCompleteConditionMissionIdField(builder, completeConditionMissionIdField)
 
 def MiniGameMissionExcelStartCompleteConditionMissionIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartCompleteConditionMissionIdFieldVector(builder, numElems: int) -> int:
     return MiniGameMissionExcelStartCompleteConditionMissionIdFieldVector(builder, numElems)
 
 def MiniGameMissionExcelAddCompleteConditionMissionCountField(builder, completeConditionMissionCountField):
-    builder.PrependInt32Slot(22, completeConditionMissionCountField, 0)
+    builder.PrependInt64Slot(22, completeConditionMissionCountField, 0)
 
 def AddCompleteConditionMissionCountField(builder, completeConditionMissionCountField):
     MiniGameMissionExcelAddCompleteConditionMissionCountField(builder, completeConditionMissionCountField)
@@ -633,7 +633,7 @@ def AddMissionRewardParcelIdField(builder, missionRewardParcelIdField):
     MiniGameMissionExcelAddMissionRewardParcelIdField(builder, missionRewardParcelIdField)
 
 def MiniGameMissionExcelStartMissionRewardParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartMissionRewardParcelIdFieldVector(builder, numElems: int) -> int:
     return MiniGameMissionExcelStartMissionRewardParcelIdFieldVector(builder, numElems)
@@ -669,7 +669,7 @@ def AddConditionRewardParcelIdField(builder, conditionRewardParcelIdField):
     MiniGameMissionExcelAddConditionRewardParcelIdField(builder, conditionRewardParcelIdField)
 
 def MiniGameMissionExcelStartConditionRewardParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartConditionRewardParcelIdFieldVector(builder, numElems: int) -> int:
     return MiniGameMissionExcelStartConditionRewardParcelIdFieldVector(builder, numElems)

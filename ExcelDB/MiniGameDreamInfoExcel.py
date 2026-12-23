@@ -28,7 +28,7 @@ class MiniGameDreamInfoExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamInfoExcel
@@ -42,28 +42,28 @@ class MiniGameDreamInfoExcel(object):
     def DreamMakerMultiplierConditionValueField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamInfoExcel
     def DreamMakerMultiplierMaxField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamInfoExcel
     def DreamMakerDaysField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamInfoExcel
     def DreamMakerActionPointField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamInfoExcel
@@ -77,7 +77,7 @@ class MiniGameDreamInfoExcel(object):
     def DreamMakerParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamInfoExcel
@@ -91,28 +91,28 @@ class MiniGameDreamInfoExcel(object):
     def DreamMakerDailyPointIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamInfoExcel
     def DreamMakerParameterTransferField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamInfoExcel
     def ScheduleCostGoodsIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamInfoExcel
     def LobbyBGMChangeScenarioIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def MiniGameDreamInfoExcelStart(builder):
@@ -122,7 +122,7 @@ def Start(builder):
     MiniGameDreamInfoExcelStart(builder)
 
 def MiniGameDreamInfoExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MiniGameDreamInfoExcelAddEventContentIdField(builder, eventContentIdField)
@@ -134,25 +134,25 @@ def AddDreamMakerMultiplierConditionField(builder, dreamMakerMultiplierCondition
     MiniGameDreamInfoExcelAddDreamMakerMultiplierConditionField(builder, dreamMakerMultiplierConditionField)
 
 def MiniGameDreamInfoExcelAddDreamMakerMultiplierConditionValueField(builder, dreamMakerMultiplierConditionValueField):
-    builder.PrependInt32Slot(2, dreamMakerMultiplierConditionValueField, 0)
+    builder.PrependInt64Slot(2, dreamMakerMultiplierConditionValueField, 0)
 
 def AddDreamMakerMultiplierConditionValueField(builder, dreamMakerMultiplierConditionValueField):
     MiniGameDreamInfoExcelAddDreamMakerMultiplierConditionValueField(builder, dreamMakerMultiplierConditionValueField)
 
 def MiniGameDreamInfoExcelAddDreamMakerMultiplierMaxField(builder, dreamMakerMultiplierMaxField):
-    builder.PrependInt32Slot(3, dreamMakerMultiplierMaxField, 0)
+    builder.PrependInt64Slot(3, dreamMakerMultiplierMaxField, 0)
 
 def AddDreamMakerMultiplierMaxField(builder, dreamMakerMultiplierMaxField):
     MiniGameDreamInfoExcelAddDreamMakerMultiplierMaxField(builder, dreamMakerMultiplierMaxField)
 
 def MiniGameDreamInfoExcelAddDreamMakerDaysField(builder, dreamMakerDaysField):
-    builder.PrependInt32Slot(4, dreamMakerDaysField, 0)
+    builder.PrependInt64Slot(4, dreamMakerDaysField, 0)
 
 def AddDreamMakerDaysField(builder, dreamMakerDaysField):
     MiniGameDreamInfoExcelAddDreamMakerDaysField(builder, dreamMakerDaysField)
 
 def MiniGameDreamInfoExcelAddDreamMakerActionPointField(builder, dreamMakerActionPointField):
-    builder.PrependInt32Slot(5, dreamMakerActionPointField, 0)
+    builder.PrependInt64Slot(5, dreamMakerActionPointField, 0)
 
 def AddDreamMakerActionPointField(builder, dreamMakerActionPointField):
     MiniGameDreamInfoExcelAddDreamMakerActionPointField(builder, dreamMakerActionPointField)
@@ -164,7 +164,7 @@ def AddDreamMakerParcelTypeField(builder, dreamMakerParcelTypeField):
     MiniGameDreamInfoExcelAddDreamMakerParcelTypeField(builder, dreamMakerParcelTypeField)
 
 def MiniGameDreamInfoExcelAddDreamMakerParcelIdField(builder, dreamMakerParcelIdField):
-    builder.PrependInt32Slot(7, dreamMakerParcelIdField, 0)
+    builder.PrependInt64Slot(7, dreamMakerParcelIdField, 0)
 
 def AddDreamMakerParcelIdField(builder, dreamMakerParcelIdField):
     MiniGameDreamInfoExcelAddDreamMakerParcelIdField(builder, dreamMakerParcelIdField)
@@ -176,25 +176,25 @@ def AddDreamMakerDailyPointParcelTypeField(builder, dreamMakerDailyPointParcelTy
     MiniGameDreamInfoExcelAddDreamMakerDailyPointParcelTypeField(builder, dreamMakerDailyPointParcelTypeField)
 
 def MiniGameDreamInfoExcelAddDreamMakerDailyPointIdField(builder, dreamMakerDailyPointIdField):
-    builder.PrependInt32Slot(9, dreamMakerDailyPointIdField, 0)
+    builder.PrependInt64Slot(9, dreamMakerDailyPointIdField, 0)
 
 def AddDreamMakerDailyPointIdField(builder, dreamMakerDailyPointIdField):
     MiniGameDreamInfoExcelAddDreamMakerDailyPointIdField(builder, dreamMakerDailyPointIdField)
 
 def MiniGameDreamInfoExcelAddDreamMakerParameterTransferField(builder, dreamMakerParameterTransferField):
-    builder.PrependInt32Slot(10, dreamMakerParameterTransferField, 0)
+    builder.PrependInt64Slot(10, dreamMakerParameterTransferField, 0)
 
 def AddDreamMakerParameterTransferField(builder, dreamMakerParameterTransferField):
     MiniGameDreamInfoExcelAddDreamMakerParameterTransferField(builder, dreamMakerParameterTransferField)
 
 def MiniGameDreamInfoExcelAddScheduleCostGoodsIdField(builder, scheduleCostGoodsIdField):
-    builder.PrependInt32Slot(11, scheduleCostGoodsIdField, 0)
+    builder.PrependInt64Slot(11, scheduleCostGoodsIdField, 0)
 
 def AddScheduleCostGoodsIdField(builder, scheduleCostGoodsIdField):
     MiniGameDreamInfoExcelAddScheduleCostGoodsIdField(builder, scheduleCostGoodsIdField)
 
 def MiniGameDreamInfoExcelAddLobbyBGMChangeScenarioIdField(builder, lobbyBGMChangeScenarioIdField):
-    builder.PrependInt32Slot(12, lobbyBGMChangeScenarioIdField, 0)
+    builder.PrependInt64Slot(12, lobbyBGMChangeScenarioIdField, 0)
 
 def AddLobbyBGMChangeScenarioIdField(builder, lobbyBGMChangeScenarioIdField):
     MiniGameDreamInfoExcelAddLobbyBGMChangeScenarioIdField(builder, lobbyBGMChangeScenarioIdField)

@@ -28,7 +28,7 @@ class CharacterSkillListExcel(object):
     def CharacterSkillListGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterSkillListExcel
@@ -77,7 +77,7 @@ class CharacterSkillListExcel(object):
     def TSAInteractionIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterSkillListExcel
@@ -328,7 +328,7 @@ def Start(builder):
     CharacterSkillListExcelStart(builder)
 
 def CharacterSkillListExcelAddCharacterSkillListGroupIdField(builder, characterSkillListGroupIdField):
-    builder.PrependInt32Slot(0, characterSkillListGroupIdField, 0)
+    builder.PrependInt64Slot(0, characterSkillListGroupIdField, 0)
 
 def AddCharacterSkillListGroupIdField(builder, characterSkillListGroupIdField):
     CharacterSkillListExcelAddCharacterSkillListGroupIdField(builder, characterSkillListGroupIdField)
@@ -370,7 +370,7 @@ def AddUseRandomExSkillTimelineField(builder, useRandomExSkillTimelineField):
     CharacterSkillListExcelAddUseRandomExSkillTimelineField(builder, useRandomExSkillTimelineField)
 
 def CharacterSkillListExcelAddTSAInteractionIdField(builder, tSAInteractionIdField):
-    builder.PrependInt32Slot(7, tSAInteractionIdField, 0)
+    builder.PrependInt64Slot(7, tSAInteractionIdField, 0)
 
 def AddTSAInteractionIdField(builder, tSAInteractionIdField):
     CharacterSkillListExcelAddTSAInteractionIdField(builder, tSAInteractionIdField)

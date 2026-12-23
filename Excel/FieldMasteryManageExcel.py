@@ -28,7 +28,7 @@ class FieldMasteryManageExcel(object):
     def FieldSeasonField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldMasteryManageExcel
@@ -49,7 +49,7 @@ class FieldMasteryManageExcel(object):
     def LevelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def FieldMasteryManageExcelStart(builder):
@@ -59,7 +59,7 @@ def Start(builder):
     FieldMasteryManageExcelStart(builder)
 
 def FieldMasteryManageExcelAddFieldSeasonField(builder, fieldSeasonField):
-    builder.PrependInt32Slot(0, fieldSeasonField, 0)
+    builder.PrependInt64Slot(0, fieldSeasonField, 0)
 
 def AddFieldSeasonField(builder, fieldSeasonField):
     FieldMasteryManageExcelAddFieldSeasonField(builder, fieldSeasonField)
@@ -77,7 +77,7 @@ def AddImagePathField(builder, imagePathField):
     FieldMasteryManageExcelAddImagePathField(builder, imagePathField)
 
 def FieldMasteryManageExcelAddLevelIdField(builder, levelIdField):
-    builder.PrependInt32Slot(3, levelIdField, 0)
+    builder.PrependInt64Slot(3, levelIdField, 0)
 
 def AddLevelIdField(builder, levelIdField):
     FieldMasteryManageExcelAddLevelIdField(builder, levelIdField)

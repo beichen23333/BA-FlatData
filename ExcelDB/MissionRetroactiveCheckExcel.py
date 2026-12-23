@@ -28,7 +28,7 @@ class MissionRetroactiveCheckExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MissionRetroactiveCheckExcel
@@ -43,14 +43,14 @@ class MissionRetroactiveCheckExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MissionRetroactiveCheckExcel
     def MissionIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MissionRetroactiveCheckExcel
@@ -72,7 +72,7 @@ def Start(builder):
     MissionRetroactiveCheckExcelStart(builder)
 
 def MissionRetroactiveCheckExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     MissionRetroactiveCheckExcelAddIdField(builder, idField)
@@ -90,7 +90,7 @@ def AddMissionIdField(builder, missionIdField):
     MissionRetroactiveCheckExcelAddMissionIdField(builder, missionIdField)
 
 def MissionRetroactiveCheckExcelStartMissionIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartMissionIdFieldVector(builder, numElems: int) -> int:
     return MissionRetroactiveCheckExcelStartMissionIdFieldVector(builder, numElems)

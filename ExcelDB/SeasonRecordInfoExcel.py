@@ -28,7 +28,7 @@ class SeasonRecordInfoExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SeasonRecordInfoExcel
@@ -42,7 +42,7 @@ class SeasonRecordInfoExcel(object):
     def AccountLevelLimitField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SeasonRecordInfoExcel
@@ -70,21 +70,21 @@ class SeasonRecordInfoExcel(object):
     def BasicRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SeasonRecordInfoExcel
     def AccumulatedRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SeasonRecordInfoExcel
     def SupplementCostField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SeasonRecordInfoExcel
@@ -101,7 +101,7 @@ def Start(builder):
     SeasonRecordInfoExcelStart(builder)
 
 def SeasonRecordInfoExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     SeasonRecordInfoExcelAddIdField(builder, idField)
@@ -113,7 +113,7 @@ def AddTargetGroupField(builder, targetGroupField):
     SeasonRecordInfoExcelAddTargetGroupField(builder, targetGroupField)
 
 def SeasonRecordInfoExcelAddAccountLevelLimitField(builder, accountLevelLimitField):
-    builder.PrependInt32Slot(2, accountLevelLimitField, 0)
+    builder.PrependInt64Slot(2, accountLevelLimitField, 0)
 
 def AddAccountLevelLimitField(builder, accountLevelLimitField):
     SeasonRecordInfoExcelAddAccountLevelLimitField(builder, accountLevelLimitField)
@@ -137,19 +137,19 @@ def AddEndDateField(builder, endDateField):
     SeasonRecordInfoExcelAddEndDateField(builder, endDateField)
 
 def SeasonRecordInfoExcelAddBasicRewardIdField(builder, basicRewardIdField):
-    builder.PrependInt32Slot(6, basicRewardIdField, 0)
+    builder.PrependInt64Slot(6, basicRewardIdField, 0)
 
 def AddBasicRewardIdField(builder, basicRewardIdField):
     SeasonRecordInfoExcelAddBasicRewardIdField(builder, basicRewardIdField)
 
 def SeasonRecordInfoExcelAddAccumulatedRewardIdField(builder, accumulatedRewardIdField):
-    builder.PrependInt32Slot(7, accumulatedRewardIdField, 0)
+    builder.PrependInt64Slot(7, accumulatedRewardIdField, 0)
 
 def AddAccumulatedRewardIdField(builder, accumulatedRewardIdField):
     SeasonRecordInfoExcelAddAccumulatedRewardIdField(builder, accumulatedRewardIdField)
 
 def SeasonRecordInfoExcelAddSupplementCostField(builder, supplementCostField):
-    builder.PrependInt32Slot(8, supplementCostField, 0)
+    builder.PrependInt64Slot(8, supplementCostField, 0)
 
 def AddSupplementCostField(builder, supplementCostField):
     SeasonRecordInfoExcelAddSupplementCostField(builder, supplementCostField)

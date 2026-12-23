@@ -35,14 +35,14 @@ class CharacterWeaponLevelExcel(object):
     def ExpField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterWeaponLevelExcel
     def TotalExpField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def CharacterWeaponLevelExcelStart(builder):
@@ -58,13 +58,13 @@ def AddLevelField(builder, levelField):
     CharacterWeaponLevelExcelAddLevelField(builder, levelField)
 
 def CharacterWeaponLevelExcelAddExpField(builder, expField):
-    builder.PrependInt32Slot(1, expField, 0)
+    builder.PrependInt64Slot(1, expField, 0)
 
 def AddExpField(builder, expField):
     CharacterWeaponLevelExcelAddExpField(builder, expField)
 
 def CharacterWeaponLevelExcelAddTotalExpField(builder, totalExpField):
-    builder.PrependInt32Slot(2, totalExpField, 0)
+    builder.PrependInt64Slot(2, totalExpField, 0)
 
 def AddTotalExpField(builder, totalExpField):
     CharacterWeaponLevelExcelAddTotalExpField(builder, totalExpField)

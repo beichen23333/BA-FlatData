@@ -28,7 +28,7 @@ class WeekDungeonFindGiftRewardExcel(object):
     def StageRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WeekDungeonFindGiftRewardExcel
@@ -70,14 +70,14 @@ class WeekDungeonFindGiftRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # WeekDungeonFindGiftRewardExcel
     def RewardParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # WeekDungeonFindGiftRewardExcel
@@ -97,14 +97,14 @@ class WeekDungeonFindGiftRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # WeekDungeonFindGiftRewardExcel
     def RewardParcelAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # WeekDungeonFindGiftRewardExcel
@@ -124,14 +124,14 @@ class WeekDungeonFindGiftRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # WeekDungeonFindGiftRewardExcel
     def RewardParcelProbabilityFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # WeekDungeonFindGiftRewardExcel
@@ -173,7 +173,7 @@ def Start(builder):
     WeekDungeonFindGiftRewardExcelStart(builder)
 
 def WeekDungeonFindGiftRewardExcelAddStageRewardIdField(builder, stageRewardIdField):
-    builder.PrependInt32Slot(0, stageRewardIdField, 0)
+    builder.PrependInt64Slot(0, stageRewardIdField, 0)
 
 def AddStageRewardIdField(builder, stageRewardIdField):
     WeekDungeonFindGiftRewardExcelAddStageRewardIdField(builder, stageRewardIdField)
@@ -203,7 +203,7 @@ def AddRewardParcelIdField(builder, rewardParcelIdField):
     WeekDungeonFindGiftRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def WeekDungeonFindGiftRewardExcelStartRewardParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelIdFieldVector(builder, numElems: int) -> int:
     return WeekDungeonFindGiftRewardExcelStartRewardParcelIdFieldVector(builder, numElems)
@@ -215,7 +215,7 @@ def AddRewardParcelAmountField(builder, rewardParcelAmountField):
     WeekDungeonFindGiftRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)
 
 def WeekDungeonFindGiftRewardExcelStartRewardParcelAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelAmountFieldVector(builder, numElems: int) -> int:
     return WeekDungeonFindGiftRewardExcelStartRewardParcelAmountFieldVector(builder, numElems)
@@ -227,7 +227,7 @@ def AddRewardParcelProbabilityField(builder, rewardParcelProbabilityField):
     WeekDungeonFindGiftRewardExcelAddRewardParcelProbabilityField(builder, rewardParcelProbabilityField)
 
 def WeekDungeonFindGiftRewardExcelStartRewardParcelProbabilityFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelProbabilityFieldVector(builder, numElems: int) -> int:
     return WeekDungeonFindGiftRewardExcelStartRewardParcelProbabilityFieldVector(builder, numElems)

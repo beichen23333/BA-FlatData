@@ -28,14 +28,14 @@ class MiniGameDreamEndingRewardExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamEndingRewardExcel
     def EndingIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamEndingRewardExcel
@@ -91,14 +91,14 @@ class MiniGameDreamEndingRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MiniGameDreamEndingRewardExcel
     def RewardParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MiniGameDreamEndingRewardExcel
@@ -118,14 +118,14 @@ class MiniGameDreamEndingRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MiniGameDreamEndingRewardExcel
     def RewardParcelAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MiniGameDreamEndingRewardExcel
@@ -147,13 +147,13 @@ def Start(builder):
     MiniGameDreamEndingRewardExcelStart(builder)
 
 def MiniGameDreamEndingRewardExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MiniGameDreamEndingRewardExcelAddEventContentIdField(builder, eventContentIdField)
 
 def MiniGameDreamEndingRewardExcelAddEndingIdField(builder, endingIdField):
-    builder.PrependInt32Slot(1, endingIdField, 0)
+    builder.PrependInt64Slot(1, endingIdField, 0)
 
 def AddEndingIdField(builder, endingIdField):
     MiniGameDreamEndingRewardExcelAddEndingIdField(builder, endingIdField)
@@ -195,7 +195,7 @@ def AddRewardParcelIdField(builder, rewardParcelIdField):
     MiniGameDreamEndingRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def MiniGameDreamEndingRewardExcelStartRewardParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelIdFieldVector(builder, numElems: int) -> int:
     return MiniGameDreamEndingRewardExcelStartRewardParcelIdFieldVector(builder, numElems)
@@ -207,7 +207,7 @@ def AddRewardParcelAmountField(builder, rewardParcelAmountField):
     MiniGameDreamEndingRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)
 
 def MiniGameDreamEndingRewardExcelStartRewardParcelAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelAmountFieldVector(builder, numElems: int) -> int:
     return MiniGameDreamEndingRewardExcelStartRewardParcelAmountFieldVector(builder, numElems)

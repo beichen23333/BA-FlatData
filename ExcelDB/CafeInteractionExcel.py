@@ -28,7 +28,7 @@ class CafeInteractionExcel(object):
     def CharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CafeInteractionExcel
@@ -84,14 +84,14 @@ class CafeInteractionExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # CafeInteractionExcel
     def BubbleDurationFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # CafeInteractionExcel
@@ -117,14 +117,14 @@ class CafeInteractionExcel(object):
     def FavorEmoticonRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CafeInteractionExcel
     def FavorEmoticonRewardAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CafeInteractionExcel
@@ -154,7 +154,7 @@ def Start(builder):
     CafeInteractionExcelStart(builder)
 
 def CafeInteractionExcelAddCharacterIdField(builder, characterIdField):
-    builder.PrependInt32Slot(0, characterIdField, 0)
+    builder.PrependInt64Slot(0, characterIdField, 0)
 
 def AddCharacterIdField(builder, characterIdField):
     CafeInteractionExcelAddCharacterIdField(builder, characterIdField)
@@ -196,7 +196,7 @@ def AddBubbleDurationField(builder, bubbleDurationField):
     CafeInteractionExcelAddBubbleDurationField(builder, bubbleDurationField)
 
 def CafeInteractionExcelStartBubbleDurationFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartBubbleDurationFieldVector(builder, numElems: int) -> int:
     return CafeInteractionExcelStartBubbleDurationFieldVector(builder, numElems)
@@ -208,13 +208,13 @@ def AddFavorEmoticonRewardParcelTypeField(builder, favorEmoticonRewardParcelType
     CafeInteractionExcelAddFavorEmoticonRewardParcelTypeField(builder, favorEmoticonRewardParcelTypeField)
 
 def CafeInteractionExcelAddFavorEmoticonRewardIdField(builder, favorEmoticonRewardIdField):
-    builder.PrependInt32Slot(7, favorEmoticonRewardIdField, 0)
+    builder.PrependInt64Slot(7, favorEmoticonRewardIdField, 0)
 
 def AddFavorEmoticonRewardIdField(builder, favorEmoticonRewardIdField):
     CafeInteractionExcelAddFavorEmoticonRewardIdField(builder, favorEmoticonRewardIdField)
 
 def CafeInteractionExcelAddFavorEmoticonRewardAmountField(builder, favorEmoticonRewardAmountField):
-    builder.PrependInt32Slot(8, favorEmoticonRewardAmountField, 0)
+    builder.PrependInt64Slot(8, favorEmoticonRewardAmountField, 0)
 
 def AddFavorEmoticonRewardAmountField(builder, favorEmoticonRewardAmountField):
     CafeInteractionExcelAddFavorEmoticonRewardAmountField(builder, favorEmoticonRewardAmountField)

@@ -28,14 +28,14 @@ class CharacterVoiceExcel(object):
     def CharacterVoiceUniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterVoiceExcel
     def CharacterVoiceGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterVoiceExcel
@@ -63,7 +63,7 @@ class CharacterVoiceExcel(object):
     def DisplayOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterVoiceExcel
@@ -84,7 +84,7 @@ class CharacterVoiceExcel(object):
     def UnlockFavorRankField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterVoiceExcel
@@ -202,13 +202,13 @@ def Start(builder):
     CharacterVoiceExcelStart(builder)
 
 def CharacterVoiceExcelAddCharacterVoiceUniqueIdField(builder, characterVoiceUniqueIdField):
-    builder.PrependInt32Slot(0, characterVoiceUniqueIdField, 0)
+    builder.PrependInt64Slot(0, characterVoiceUniqueIdField, 0)
 
 def AddCharacterVoiceUniqueIdField(builder, characterVoiceUniqueIdField):
     CharacterVoiceExcelAddCharacterVoiceUniqueIdField(builder, characterVoiceUniqueIdField)
 
 def CharacterVoiceExcelAddCharacterVoiceGroupIdField(builder, characterVoiceGroupIdField):
-    builder.PrependInt32Slot(1, characterVoiceGroupIdField, 0)
+    builder.PrependInt64Slot(1, characterVoiceGroupIdField, 0)
 
 def AddCharacterVoiceGroupIdField(builder, characterVoiceGroupIdField):
     CharacterVoiceExcelAddCharacterVoiceGroupIdField(builder, characterVoiceGroupIdField)
@@ -232,7 +232,7 @@ def AddPriorityField(builder, priorityField):
     CharacterVoiceExcelAddPriorityField(builder, priorityField)
 
 def CharacterVoiceExcelAddDisplayOrderField(builder, displayOrderField):
-    builder.PrependInt32Slot(5, displayOrderField, 0)
+    builder.PrependInt64Slot(5, displayOrderField, 0)
 
 def AddDisplayOrderField(builder, displayOrderField):
     CharacterVoiceExcelAddDisplayOrderField(builder, displayOrderField)
@@ -250,7 +250,7 @@ def AddCVCollectionTypeField(builder, cVCollectionTypeField):
     CharacterVoiceExcelAddCVCollectionTypeField(builder, cVCollectionTypeField)
 
 def CharacterVoiceExcelAddUnlockFavorRankField(builder, unlockFavorRankField):
-    builder.PrependInt32Slot(8, unlockFavorRankField, 0)
+    builder.PrependInt64Slot(8, unlockFavorRankField, 0)
 
 def AddUnlockFavorRankField(builder, unlockFavorRankField):
     CharacterVoiceExcelAddUnlockFavorRankField(builder, unlockFavorRankField)

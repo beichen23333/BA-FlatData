@@ -28,7 +28,7 @@ class EventContentMeetupInfoExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentMeetupInfoExcel
@@ -42,7 +42,7 @@ class EventContentMeetupInfoExcel(object):
     def CostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentMeetupInfoExcel
@@ -59,7 +59,7 @@ def Start(builder):
     EventContentMeetupInfoExcelStart(builder)
 
 def EventContentMeetupInfoExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentMeetupInfoExcelAddEventContentIdField(builder, eventContentIdField)
@@ -71,7 +71,7 @@ def AddCostParcelTypeField(builder, costParcelTypeField):
     EventContentMeetupInfoExcelAddCostParcelTypeField(builder, costParcelTypeField)
 
 def EventContentMeetupInfoExcelAddCostIdField(builder, costIdField):
-    builder.PrependInt32Slot(2, costIdField, 0)
+    builder.PrependInt64Slot(2, costIdField, 0)
 
 def AddCostIdField(builder, costIdField):
     EventContentMeetupInfoExcelAddCostIdField(builder, costIdField)

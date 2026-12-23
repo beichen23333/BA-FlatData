@@ -35,7 +35,7 @@ class DefaultEchelonExcel(object):
     def LeaderIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # DefaultEchelonExcel
@@ -43,14 +43,14 @@ class DefaultEchelonExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # DefaultEchelonExcel
     def MainIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # DefaultEchelonExcel
@@ -70,14 +70,14 @@ class DefaultEchelonExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # DefaultEchelonExcel
     def SupportIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # DefaultEchelonExcel
@@ -96,7 +96,7 @@ class DefaultEchelonExcel(object):
     def TssIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def DefaultEchelonExcelStart(builder):
@@ -112,7 +112,7 @@ def AddEchlonIdField(builder, echlonIdField):
     DefaultEchelonExcelAddEchlonIdField(builder, echlonIdField)
 
 def DefaultEchelonExcelAddLeaderIdField(builder, leaderIdField):
-    builder.PrependInt32Slot(1, leaderIdField, 0)
+    builder.PrependInt64Slot(1, leaderIdField, 0)
 
 def AddLeaderIdField(builder, leaderIdField):
     DefaultEchelonExcelAddLeaderIdField(builder, leaderIdField)
@@ -124,7 +124,7 @@ def AddMainIdField(builder, mainIdField):
     DefaultEchelonExcelAddMainIdField(builder, mainIdField)
 
 def DefaultEchelonExcelStartMainIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartMainIdFieldVector(builder, numElems: int) -> int:
     return DefaultEchelonExcelStartMainIdFieldVector(builder, numElems)
@@ -136,13 +136,13 @@ def AddSupportIdField(builder, supportIdField):
     DefaultEchelonExcelAddSupportIdField(builder, supportIdField)
 
 def DefaultEchelonExcelStartSupportIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartSupportIdFieldVector(builder, numElems: int) -> int:
     return DefaultEchelonExcelStartSupportIdFieldVector(builder, numElems)
 
 def DefaultEchelonExcelAddTssIdField(builder, tssIdField):
-    builder.PrependInt32Slot(4, tssIdField, 0)
+    builder.PrependInt64Slot(4, tssIdField, 0)
 
 def AddTssIdField(builder, tssIdField):
     DefaultEchelonExcelAddTssIdField(builder, tssIdField)

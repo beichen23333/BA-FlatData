@@ -28,28 +28,28 @@ class ArenaLevelSectionExcel(object):
     def ArenaSeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ArenaLevelSectionExcel
     def StartLevelField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ArenaLevelSectionExcel
     def LastLevelField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ArenaLevelSectionExcel
     def UserCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def ArenaLevelSectionExcelStart(builder):
@@ -59,25 +59,25 @@ def Start(builder):
     ArenaLevelSectionExcelStart(builder)
 
 def ArenaLevelSectionExcelAddArenaSeasonIdField(builder, arenaSeasonIdField):
-    builder.PrependInt32Slot(0, arenaSeasonIdField, 0)
+    builder.PrependInt64Slot(0, arenaSeasonIdField, 0)
 
 def AddArenaSeasonIdField(builder, arenaSeasonIdField):
     ArenaLevelSectionExcelAddArenaSeasonIdField(builder, arenaSeasonIdField)
 
 def ArenaLevelSectionExcelAddStartLevelField(builder, startLevelField):
-    builder.PrependInt32Slot(1, startLevelField, 0)
+    builder.PrependInt64Slot(1, startLevelField, 0)
 
 def AddStartLevelField(builder, startLevelField):
     ArenaLevelSectionExcelAddStartLevelField(builder, startLevelField)
 
 def ArenaLevelSectionExcelAddLastLevelField(builder, lastLevelField):
-    builder.PrependInt32Slot(2, lastLevelField, 0)
+    builder.PrependInt64Slot(2, lastLevelField, 0)
 
 def AddLastLevelField(builder, lastLevelField):
     ArenaLevelSectionExcelAddLastLevelField(builder, lastLevelField)
 
 def ArenaLevelSectionExcelAddUserCountField(builder, userCountField):
-    builder.PrependInt32Slot(3, userCountField, 0)
+    builder.PrependInt64Slot(3, userCountField, 0)
 
 def AddUserCountField(builder, userCountField):
     ArenaLevelSectionExcelAddUserCountField(builder, userCountField)

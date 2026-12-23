@@ -35,28 +35,28 @@ class BGMUIExcel(object):
     def BGMIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BGMUIExcel
     def BGMId2ndField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BGMUIExcel
     def BGMId3rdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BGMUIExcel
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def BGMUIExcelStart(builder):
@@ -72,25 +72,25 @@ def AddUIPrefabField(builder, uIPrefabField):
     BGMUIExcelAddUIPrefabField(builder, uIPrefabField)
 
 def BGMUIExcelAddBGMIdField(builder, bGMIdField):
-    builder.PrependInt32Slot(1, bGMIdField, 0)
+    builder.PrependInt64Slot(1, bGMIdField, 0)
 
 def AddBGMIdField(builder, bGMIdField):
     BGMUIExcelAddBGMIdField(builder, bGMIdField)
 
 def BGMUIExcelAddBGMId2ndField(builder, bGMId2ndField):
-    builder.PrependInt32Slot(2, bGMId2ndField, 0)
+    builder.PrependInt64Slot(2, bGMId2ndField, 0)
 
 def AddBGMId2ndField(builder, bGMId2ndField):
     BGMUIExcelAddBGMId2ndField(builder, bGMId2ndField)
 
 def BGMUIExcelAddBGMId3rdField(builder, bGMId3rdField):
-    builder.PrependInt32Slot(3, bGMId3rdField, 0)
+    builder.PrependInt64Slot(3, bGMId3rdField, 0)
 
 def AddBGMId3rdField(builder, bGMId3rdField):
     BGMUIExcelAddBGMId3rdField(builder, bGMId3rdField)
 
 def BGMUIExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(4, eventContentIdField, 0)
+    builder.PrependInt64Slot(4, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     BGMUIExcelAddEventContentIdField(builder, eventContentIdField)

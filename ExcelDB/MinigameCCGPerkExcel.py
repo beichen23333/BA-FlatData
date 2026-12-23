@@ -28,14 +28,14 @@ class MinigameCCGPerkExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameCCGPerkExcel
     def CCGIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameCCGPerkExcel
@@ -64,14 +64,14 @@ class MinigameCCGPerkExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MinigameCCGPerkExcel
     def EnvironmentLogicEffectIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MinigameCCGPerkExcel
@@ -91,14 +91,14 @@ class MinigameCCGPerkExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MinigameCCGPerkExcel
     def RequiredPerkIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MinigameCCGPerkExcel
@@ -148,13 +148,13 @@ def Start(builder):
     MinigameCCGPerkExcelStart(builder)
 
 def MinigameCCGPerkExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     MinigameCCGPerkExcelAddIdField(builder, idField)
 
 def MinigameCCGPerkExcelAddCCGIdField(builder, cCGIdField):
-    builder.PrependInt32Slot(1, cCGIdField, 0)
+    builder.PrependInt64Slot(1, cCGIdField, 0)
 
 def AddCCGIdField(builder, cCGIdField):
     MinigameCCGPerkExcelAddCCGIdField(builder, cCGIdField)
@@ -184,7 +184,7 @@ def AddEnvironmentLogicEffectIdField(builder, environmentLogicEffectIdField):
     MinigameCCGPerkExcelAddEnvironmentLogicEffectIdField(builder, environmentLogicEffectIdField)
 
 def MinigameCCGPerkExcelStartEnvironmentLogicEffectIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartEnvironmentLogicEffectIdFieldVector(builder, numElems: int) -> int:
     return MinigameCCGPerkExcelStartEnvironmentLogicEffectIdFieldVector(builder, numElems)
@@ -196,7 +196,7 @@ def AddRequiredPerkIdField(builder, requiredPerkIdField):
     MinigameCCGPerkExcelAddRequiredPerkIdField(builder, requiredPerkIdField)
 
 def MinigameCCGPerkExcelStartRequiredPerkIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRequiredPerkIdFieldVector(builder, numElems: int) -> int:
     return MinigameCCGPerkExcelStartRequiredPerkIdFieldVector(builder, numElems)

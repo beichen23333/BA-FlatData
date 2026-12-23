@@ -28,7 +28,7 @@ class MiniGameDefenseInfoExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDefenseInfoExcel
@@ -42,14 +42,14 @@ class MiniGameDefenseInfoExcel(object):
     def DefenseBattleParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDefenseInfoExcel
     def DefenseBattleMultiplierMaxField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDefenseInfoExcel
@@ -66,7 +66,7 @@ def Start(builder):
     MiniGameDefenseInfoExcelStart(builder)
 
 def MiniGameDefenseInfoExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MiniGameDefenseInfoExcelAddEventContentIdField(builder, eventContentIdField)
@@ -78,13 +78,13 @@ def AddDefenseBattleParcelTypeField(builder, defenseBattleParcelTypeField):
     MiniGameDefenseInfoExcelAddDefenseBattleParcelTypeField(builder, defenseBattleParcelTypeField)
 
 def MiniGameDefenseInfoExcelAddDefenseBattleParcelIdField(builder, defenseBattleParcelIdField):
-    builder.PrependInt32Slot(2, defenseBattleParcelIdField, 0)
+    builder.PrependInt64Slot(2, defenseBattleParcelIdField, 0)
 
 def AddDefenseBattleParcelIdField(builder, defenseBattleParcelIdField):
     MiniGameDefenseInfoExcelAddDefenseBattleParcelIdField(builder, defenseBattleParcelIdField)
 
 def MiniGameDefenseInfoExcelAddDefenseBattleMultiplierMaxField(builder, defenseBattleMultiplierMaxField):
-    builder.PrependInt32Slot(3, defenseBattleMultiplierMaxField, 0)
+    builder.PrependInt64Slot(3, defenseBattleMultiplierMaxField, 0)
 
 def AddDefenseBattleMultiplierMaxField(builder, defenseBattleMultiplierMaxField):
     MiniGameDefenseInfoExcelAddDefenseBattleMultiplierMaxField(builder, defenseBattleMultiplierMaxField)

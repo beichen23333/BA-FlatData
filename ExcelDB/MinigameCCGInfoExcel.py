@@ -28,14 +28,14 @@ class MinigameCCGInfoExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameCCGInfoExcel
     def CCGIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameCCGInfoExcel
@@ -49,7 +49,7 @@ class MinigameCCGInfoExcel(object):
     def CostParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameCCGInfoExcel
@@ -77,7 +77,7 @@ class MinigameCCGInfoExcel(object):
     def PerkCostParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def MinigameCCGInfoExcelStart(builder):
@@ -87,13 +87,13 @@ def Start(builder):
     MinigameCCGInfoExcelStart(builder)
 
 def MinigameCCGInfoExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MinigameCCGInfoExcelAddEventContentIdField(builder, eventContentIdField)
 
 def MinigameCCGInfoExcelAddCCGIdField(builder, cCGIdField):
-    builder.PrependInt32Slot(1, cCGIdField, 0)
+    builder.PrependInt64Slot(1, cCGIdField, 0)
 
 def AddCCGIdField(builder, cCGIdField):
     MinigameCCGInfoExcelAddCCGIdField(builder, cCGIdField)
@@ -105,7 +105,7 @@ def AddCostParcelTypeField(builder, costParcelTypeField):
     MinigameCCGInfoExcelAddCostParcelTypeField(builder, costParcelTypeField)
 
 def MinigameCCGInfoExcelAddCostParcelIdField(builder, costParcelIdField):
-    builder.PrependInt32Slot(3, costParcelIdField, 0)
+    builder.PrependInt64Slot(3, costParcelIdField, 0)
 
 def AddCostParcelIdField(builder, costParcelIdField):
     MinigameCCGInfoExcelAddCostParcelIdField(builder, costParcelIdField)
@@ -129,7 +129,7 @@ def AddPerkCostParcelTypeField(builder, perkCostParcelTypeField):
     MinigameCCGInfoExcelAddPerkCostParcelTypeField(builder, perkCostParcelTypeField)
 
 def MinigameCCGInfoExcelAddPerkCostParcelIdField(builder, perkCostParcelIdField):
-    builder.PrependInt32Slot(7, perkCostParcelIdField, 0)
+    builder.PrependInt64Slot(7, perkCostParcelIdField, 0)
 
 def AddPerkCostParcelIdField(builder, perkCostParcelIdField):
     MinigameCCGInfoExcelAddPerkCostParcelIdField(builder, perkCostParcelIdField)

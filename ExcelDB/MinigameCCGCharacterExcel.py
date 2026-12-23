@@ -28,7 +28,7 @@ class MinigameCCGCharacterExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameCCGCharacterExcel
@@ -42,7 +42,7 @@ class MinigameCCGCharacterExcel(object):
     def ActiveSkillIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameCCGCharacterExcel
@@ -78,14 +78,14 @@ class MinigameCCGCharacterExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MinigameCCGCharacterExcel
     def PassiveSkillIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MinigameCCGCharacterExcel
@@ -162,7 +162,7 @@ def Start(builder):
     MinigameCCGCharacterExcelStart(builder)
 
 def MinigameCCGCharacterExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     MinigameCCGCharacterExcelAddIdField(builder, idField)
@@ -174,7 +174,7 @@ def AddTypeField(builder, typeField):
     MinigameCCGCharacterExcelAddTypeField(builder, typeField)
 
 def MinigameCCGCharacterExcelAddActiveSkillIdField(builder, activeSkillIdField):
-    builder.PrependInt32Slot(2, activeSkillIdField, 0)
+    builder.PrependInt64Slot(2, activeSkillIdField, 0)
 
 def AddActiveSkillIdField(builder, activeSkillIdField):
     MinigameCCGCharacterExcelAddActiveSkillIdField(builder, activeSkillIdField)
@@ -210,7 +210,7 @@ def AddPassiveSkillIdField(builder, passiveSkillIdField):
     MinigameCCGCharacterExcelAddPassiveSkillIdField(builder, passiveSkillIdField)
 
 def MinigameCCGCharacterExcelStartPassiveSkillIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartPassiveSkillIdFieldVector(builder, numElems: int) -> int:
     return MinigameCCGCharacterExcelStartPassiveSkillIdFieldVector(builder, numElems)

@@ -28,7 +28,7 @@ class EquipmentExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EquipmentExcel
@@ -77,14 +77,14 @@ class EquipmentExcel(object):
     def TierInitField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EquipmentExcel
     def NextTierEquipmentField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EquipmentExcel
@@ -139,28 +139,28 @@ class EquipmentExcel(object):
     def CraftQualityTier0Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EquipmentExcel
     def CraftQualityTier1Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EquipmentExcel
     def CraftQualityTier2Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EquipmentExcel
     def ShiftingCraftQualityField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EquipmentExcel
@@ -194,14 +194,14 @@ class EquipmentExcel(object):
     def ShortcutTypeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EquipmentExcel
     def RedirectItemIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(42))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def EquipmentExcelStart(builder):
@@ -211,7 +211,7 @@ def Start(builder):
     EquipmentExcelStart(builder)
 
 def EquipmentExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     EquipmentExcelAddIdField(builder, idField)
@@ -253,13 +253,13 @@ def AddRecipeIdField(builder, recipeIdField):
     EquipmentExcelAddRecipeIdField(builder, recipeIdField)
 
 def EquipmentExcelAddTierInitField(builder, tierInitField):
-    builder.PrependInt32Slot(7, tierInitField, 0)
+    builder.PrependInt64Slot(7, tierInitField, 0)
 
 def AddTierInitField(builder, tierInitField):
     EquipmentExcelAddTierInitField(builder, tierInitField)
 
 def EquipmentExcelAddNextTierEquipmentField(builder, nextTierEquipmentField):
-    builder.PrependInt32Slot(8, nextTierEquipmentField, 0)
+    builder.PrependInt64Slot(8, nextTierEquipmentField, 0)
 
 def AddNextTierEquipmentField(builder, nextTierEquipmentField):
     EquipmentExcelAddNextTierEquipmentField(builder, nextTierEquipmentField)
@@ -295,25 +295,25 @@ def StartTagsFieldVector(builder, numElems: int) -> int:
     return EquipmentExcelStartTagsFieldVector(builder, numElems)
 
 def EquipmentExcelAddCraftQualityTier0Field(builder, craftQualityTier0Field):
-    builder.PrependInt32Slot(13, craftQualityTier0Field, 0)
+    builder.PrependInt64Slot(13, craftQualityTier0Field, 0)
 
 def AddCraftQualityTier0Field(builder, craftQualityTier0Field):
     EquipmentExcelAddCraftQualityTier0Field(builder, craftQualityTier0Field)
 
 def EquipmentExcelAddCraftQualityTier1Field(builder, craftQualityTier1Field):
-    builder.PrependInt32Slot(14, craftQualityTier1Field, 0)
+    builder.PrependInt64Slot(14, craftQualityTier1Field, 0)
 
 def AddCraftQualityTier1Field(builder, craftQualityTier1Field):
     EquipmentExcelAddCraftQualityTier1Field(builder, craftQualityTier1Field)
 
 def EquipmentExcelAddCraftQualityTier2Field(builder, craftQualityTier2Field):
-    builder.PrependInt32Slot(15, craftQualityTier2Field, 0)
+    builder.PrependInt64Slot(15, craftQualityTier2Field, 0)
 
 def AddCraftQualityTier2Field(builder, craftQualityTier2Field):
     EquipmentExcelAddCraftQualityTier2Field(builder, craftQualityTier2Field)
 
 def EquipmentExcelAddShiftingCraftQualityField(builder, shiftingCraftQualityField):
-    builder.PrependInt32Slot(16, shiftingCraftQualityField, 0)
+    builder.PrependInt64Slot(16, shiftingCraftQualityField, 0)
 
 def AddShiftingCraftQualityField(builder, shiftingCraftQualityField):
     EquipmentExcelAddShiftingCraftQualityField(builder, shiftingCraftQualityField)
@@ -331,13 +331,13 @@ def StartShopCategoryFieldVector(builder, numElems: int) -> int:
     return EquipmentExcelStartShopCategoryFieldVector(builder, numElems)
 
 def EquipmentExcelAddShortcutTypeIdField(builder, shortcutTypeIdField):
-    builder.PrependInt32Slot(18, shortcutTypeIdField, 0)
+    builder.PrependInt64Slot(18, shortcutTypeIdField, 0)
 
 def AddShortcutTypeIdField(builder, shortcutTypeIdField):
     EquipmentExcelAddShortcutTypeIdField(builder, shortcutTypeIdField)
 
 def EquipmentExcelAddRedirectItemIdField(builder, redirectItemIdField):
-    builder.PrependInt32Slot(19, redirectItemIdField, 0)
+    builder.PrependInt64Slot(19, redirectItemIdField, 0)
 
 def AddRedirectItemIdField(builder, redirectItemIdField):
     EquipmentExcelAddRedirectItemIdField(builder, redirectItemIdField)

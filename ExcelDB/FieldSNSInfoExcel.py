@@ -28,14 +28,14 @@ class FieldSNSInfoExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldSNSInfoExcel
     def InteractionGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldSNSInfoExcel
@@ -66,13 +66,13 @@ def Start(builder):
     FieldSNSInfoExcelStart(builder)
 
 def FieldSNSInfoExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     FieldSNSInfoExcelAddIdField(builder, idField)
 
 def FieldSNSInfoExcelAddInteractionGroupIdField(builder, interactionGroupIdField):
-    builder.PrependInt32Slot(1, interactionGroupIdField, 0)
+    builder.PrependInt64Slot(1, interactionGroupIdField, 0)
 
 def AddInteractionGroupIdField(builder, interactionGroupIdField):
     FieldSNSInfoExcelAddInteractionGroupIdField(builder, interactionGroupIdField)

@@ -28,7 +28,7 @@ class ProductMonthlyExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ProductMonthlyExcel
@@ -49,7 +49,7 @@ class ProductMonthlyExcel(object):
     def PriceField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ProductMonthlyExcel
@@ -70,7 +70,7 @@ class ProductMonthlyExcel(object):
     def MonthlyDaysField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ProductMonthlyExcel
@@ -84,7 +84,7 @@ class ProductMonthlyExcel(object):
     def PurchaseCountLimitField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ProductMonthlyExcel
@@ -119,14 +119,14 @@ class ProductMonthlyExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ProductMonthlyExcel
     def ParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ProductMonthlyExcel
@@ -146,14 +146,14 @@ class ProductMonthlyExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ProductMonthlyExcel
     def ParcelAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ProductMonthlyExcel
@@ -172,7 +172,7 @@ class ProductMonthlyExcel(object):
     def EnterCostReduceGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ProductMonthlyExcel
@@ -207,14 +207,14 @@ class ProductMonthlyExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ProductMonthlyExcel
     def DailyParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ProductMonthlyExcel
@@ -234,14 +234,14 @@ class ProductMonthlyExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ProductMonthlyExcel
     def DailyParcelAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ProductMonthlyExcel
@@ -263,7 +263,7 @@ def Start(builder):
     ProductMonthlyExcelStart(builder)
 
 def ProductMonthlyExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     ProductMonthlyExcelAddIdField(builder, idField)
@@ -281,7 +281,7 @@ def AddStoreTypeField(builder, storeTypeField):
     ProductMonthlyExcelAddStoreTypeField(builder, storeTypeField)
 
 def ProductMonthlyExcelAddPriceField(builder, priceField):
-    builder.PrependInt32Slot(3, priceField, 0)
+    builder.PrependInt64Slot(3, priceField, 0)
 
 def AddPriceField(builder, priceField):
     ProductMonthlyExcelAddPriceField(builder, priceField)
@@ -299,7 +299,7 @@ def AddProductTagTypeField(builder, productTagTypeField):
     ProductMonthlyExcelAddProductTagTypeField(builder, productTagTypeField)
 
 def ProductMonthlyExcelAddMonthlyDaysField(builder, monthlyDaysField):
-    builder.PrependInt32Slot(6, monthlyDaysField, 0)
+    builder.PrependInt64Slot(6, monthlyDaysField, 0)
 
 def AddMonthlyDaysField(builder, monthlyDaysField):
     ProductMonthlyExcelAddMonthlyDaysField(builder, monthlyDaysField)
@@ -311,7 +311,7 @@ def AddUseMonthlyProductCheckField(builder, useMonthlyProductCheckField):
     ProductMonthlyExcelAddUseMonthlyProductCheckField(builder, useMonthlyProductCheckField)
 
 def ProductMonthlyExcelAddPurchaseCountLimitField(builder, purchaseCountLimitField):
-    builder.PrependInt32Slot(8, purchaseCountLimitField, 0)
+    builder.PrependInt64Slot(8, purchaseCountLimitField, 0)
 
 def AddPurchaseCountLimitField(builder, purchaseCountLimitField):
     ProductMonthlyExcelAddPurchaseCountLimitField(builder, purchaseCountLimitField)
@@ -335,7 +335,7 @@ def AddParcelIdField(builder, parcelIdField):
     ProductMonthlyExcelAddParcelIdField(builder, parcelIdField)
 
 def ProductMonthlyExcelStartParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartParcelIdFieldVector(builder, numElems: int) -> int:
     return ProductMonthlyExcelStartParcelIdFieldVector(builder, numElems)
@@ -347,13 +347,13 @@ def AddParcelAmountField(builder, parcelAmountField):
     ProductMonthlyExcelAddParcelAmountField(builder, parcelAmountField)
 
 def ProductMonthlyExcelStartParcelAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartParcelAmountFieldVector(builder, numElems: int) -> int:
     return ProductMonthlyExcelStartParcelAmountFieldVector(builder, numElems)
 
 def ProductMonthlyExcelAddEnterCostReduceGroupIdField(builder, enterCostReduceGroupIdField):
-    builder.PrependInt32Slot(12, enterCostReduceGroupIdField, 0)
+    builder.PrependInt64Slot(12, enterCostReduceGroupIdField, 0)
 
 def AddEnterCostReduceGroupIdField(builder, enterCostReduceGroupIdField):
     ProductMonthlyExcelAddEnterCostReduceGroupIdField(builder, enterCostReduceGroupIdField)
@@ -377,7 +377,7 @@ def AddDailyParcelIdField(builder, dailyParcelIdField):
     ProductMonthlyExcelAddDailyParcelIdField(builder, dailyParcelIdField)
 
 def ProductMonthlyExcelStartDailyParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartDailyParcelIdFieldVector(builder, numElems: int) -> int:
     return ProductMonthlyExcelStartDailyParcelIdFieldVector(builder, numElems)
@@ -389,7 +389,7 @@ def AddDailyParcelAmountField(builder, dailyParcelAmountField):
     ProductMonthlyExcelAddDailyParcelAmountField(builder, dailyParcelAmountField)
 
 def ProductMonthlyExcelStartDailyParcelAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartDailyParcelAmountFieldVector(builder, numElems: int) -> int:
     return ProductMonthlyExcelStartDailyParcelAmountFieldVector(builder, numElems)

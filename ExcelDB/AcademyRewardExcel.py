@@ -35,21 +35,21 @@ class AcademyRewardExcel(object):
     def ScheduleGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyRewardExcel
     def OrderInGroupField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyRewardExcel
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyRewardExcel
@@ -70,42 +70,42 @@ class AcademyRewardExcel(object):
     def LocationRankField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyRewardExcel
     def FavorExpField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyRewardExcel
     def SecretStoneAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyRewardExcel
     def SecretStoneProbField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyRewardExcel
     def ExtraFavorExpField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyRewardExcel
     def ExtraFavorExpProbField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyRewardExcel
@@ -140,14 +140,14 @@ class AcademyRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # AcademyRewardExcel
     def ExtraRewardParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # AcademyRewardExcel
@@ -167,14 +167,14 @@ class AcademyRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # AcademyRewardExcel
     def ExtraRewardAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # AcademyRewardExcel
@@ -194,14 +194,14 @@ class AcademyRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # AcademyRewardExcel
     def ExtraRewardProbFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # AcademyRewardExcel
@@ -275,14 +275,14 @@ class AcademyRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # AcademyRewardExcel
     def RewardParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # AcademyRewardExcel
@@ -302,14 +302,14 @@ class AcademyRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(42))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # AcademyRewardExcel
     def RewardAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(42))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # AcademyRewardExcel
@@ -337,19 +337,19 @@ def AddLocationField(builder, locationField):
     AcademyRewardExcelAddLocationField(builder, locationField)
 
 def AcademyRewardExcelAddScheduleGroupIdField(builder, scheduleGroupIdField):
-    builder.PrependInt32Slot(1, scheduleGroupIdField, 0)
+    builder.PrependInt64Slot(1, scheduleGroupIdField, 0)
 
 def AddScheduleGroupIdField(builder, scheduleGroupIdField):
     AcademyRewardExcelAddScheduleGroupIdField(builder, scheduleGroupIdField)
 
 def AcademyRewardExcelAddOrderInGroupField(builder, orderInGroupField):
-    builder.PrependInt32Slot(2, orderInGroupField, 0)
+    builder.PrependInt64Slot(2, orderInGroupField, 0)
 
 def AddOrderInGroupField(builder, orderInGroupField):
     AcademyRewardExcelAddOrderInGroupField(builder, orderInGroupField)
 
 def AcademyRewardExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(3, idField, 0)
+    builder.PrependInt64Slot(3, idField, 0)
 
 def AddIdField(builder, idField):
     AcademyRewardExcelAddIdField(builder, idField)
@@ -367,37 +367,37 @@ def AddLocalizeEtcIdField(builder, localizeEtcIdField):
     AcademyRewardExcelAddLocalizeEtcIdField(builder, localizeEtcIdField)
 
 def AcademyRewardExcelAddLocationRankField(builder, locationRankField):
-    builder.PrependInt32Slot(6, locationRankField, 0)
+    builder.PrependInt64Slot(6, locationRankField, 0)
 
 def AddLocationRankField(builder, locationRankField):
     AcademyRewardExcelAddLocationRankField(builder, locationRankField)
 
 def AcademyRewardExcelAddFavorExpField(builder, favorExpField):
-    builder.PrependInt32Slot(7, favorExpField, 0)
+    builder.PrependInt64Slot(7, favorExpField, 0)
 
 def AddFavorExpField(builder, favorExpField):
     AcademyRewardExcelAddFavorExpField(builder, favorExpField)
 
 def AcademyRewardExcelAddSecretStoneAmountField(builder, secretStoneAmountField):
-    builder.PrependInt32Slot(8, secretStoneAmountField, 0)
+    builder.PrependInt64Slot(8, secretStoneAmountField, 0)
 
 def AddSecretStoneAmountField(builder, secretStoneAmountField):
     AcademyRewardExcelAddSecretStoneAmountField(builder, secretStoneAmountField)
 
 def AcademyRewardExcelAddSecretStoneProbField(builder, secretStoneProbField):
-    builder.PrependInt32Slot(9, secretStoneProbField, 0)
+    builder.PrependInt64Slot(9, secretStoneProbField, 0)
 
 def AddSecretStoneProbField(builder, secretStoneProbField):
     AcademyRewardExcelAddSecretStoneProbField(builder, secretStoneProbField)
 
 def AcademyRewardExcelAddExtraFavorExpField(builder, extraFavorExpField):
-    builder.PrependInt32Slot(10, extraFavorExpField, 0)
+    builder.PrependInt64Slot(10, extraFavorExpField, 0)
 
 def AddExtraFavorExpField(builder, extraFavorExpField):
     AcademyRewardExcelAddExtraFavorExpField(builder, extraFavorExpField)
 
 def AcademyRewardExcelAddExtraFavorExpProbField(builder, extraFavorExpProbField):
-    builder.PrependInt32Slot(11, extraFavorExpProbField, 0)
+    builder.PrependInt64Slot(11, extraFavorExpProbField, 0)
 
 def AddExtraFavorExpProbField(builder, extraFavorExpProbField):
     AcademyRewardExcelAddExtraFavorExpProbField(builder, extraFavorExpProbField)
@@ -421,7 +421,7 @@ def AddExtraRewardParcelIdField(builder, extraRewardParcelIdField):
     AcademyRewardExcelAddExtraRewardParcelIdField(builder, extraRewardParcelIdField)
 
 def AcademyRewardExcelStartExtraRewardParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartExtraRewardParcelIdFieldVector(builder, numElems: int) -> int:
     return AcademyRewardExcelStartExtraRewardParcelIdFieldVector(builder, numElems)
@@ -433,7 +433,7 @@ def AddExtraRewardAmountField(builder, extraRewardAmountField):
     AcademyRewardExcelAddExtraRewardAmountField(builder, extraRewardAmountField)
 
 def AcademyRewardExcelStartExtraRewardAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartExtraRewardAmountFieldVector(builder, numElems: int) -> int:
     return AcademyRewardExcelStartExtraRewardAmountFieldVector(builder, numElems)
@@ -445,7 +445,7 @@ def AddExtraRewardProbField(builder, extraRewardProbField):
     AcademyRewardExcelAddExtraRewardProbField(builder, extraRewardProbField)
 
 def AcademyRewardExcelStartExtraRewardProbFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartExtraRewardProbFieldVector(builder, numElems: int) -> int:
     return AcademyRewardExcelStartExtraRewardProbFieldVector(builder, numElems)
@@ -481,7 +481,7 @@ def AddRewardParcelIdField(builder, rewardParcelIdField):
     AcademyRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def AcademyRewardExcelStartRewardParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelIdFieldVector(builder, numElems: int) -> int:
     return AcademyRewardExcelStartRewardParcelIdFieldVector(builder, numElems)
@@ -493,7 +493,7 @@ def AddRewardAmountField(builder, rewardAmountField):
     AcademyRewardExcelAddRewardAmountField(builder, rewardAmountField)
 
 def AcademyRewardExcelStartRewardAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardAmountFieldVector(builder, numElems: int) -> int:
     return AcademyRewardExcelStartRewardAmountFieldVector(builder, numElems)

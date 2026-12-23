@@ -28,7 +28,7 @@ class IdCardBackgroundExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # IdCardBackgroundExcel
@@ -42,7 +42,7 @@ class IdCardBackgroundExcel(object):
     def DisplayOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # IdCardBackgroundExcel
@@ -87,7 +87,7 @@ def Start(builder):
     IdCardBackgroundExcelStart(builder)
 
 def IdCardBackgroundExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     IdCardBackgroundExcelAddIdField(builder, idField)
@@ -99,7 +99,7 @@ def AddRarityField(builder, rarityField):
     IdCardBackgroundExcelAddRarityField(builder, rarityField)
 
 def IdCardBackgroundExcelAddDisplayOrderField(builder, displayOrderField):
-    builder.PrependInt32Slot(2, displayOrderField, 0)
+    builder.PrependInt64Slot(2, displayOrderField, 0)
 
 def AddDisplayOrderField(builder, displayOrderField):
     IdCardBackgroundExcelAddDisplayOrderField(builder, displayOrderField)

@@ -28,21 +28,21 @@ class EquipmentChangePieceExcel(object):
     def EquipmentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EquipmentChangePieceExcel
     def ChangeEquipmentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EquipmentChangePieceExcel
     def ChangeAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def EquipmentChangePieceExcelStart(builder):
@@ -52,19 +52,19 @@ def Start(builder):
     EquipmentChangePieceExcelStart(builder)
 
 def EquipmentChangePieceExcelAddEquipmentIdField(builder, equipmentIdField):
-    builder.PrependInt32Slot(0, equipmentIdField, 0)
+    builder.PrependInt64Slot(0, equipmentIdField, 0)
 
 def AddEquipmentIdField(builder, equipmentIdField):
     EquipmentChangePieceExcelAddEquipmentIdField(builder, equipmentIdField)
 
 def EquipmentChangePieceExcelAddChangeEquipmentIdField(builder, changeEquipmentIdField):
-    builder.PrependInt32Slot(1, changeEquipmentIdField, 0)
+    builder.PrependInt64Slot(1, changeEquipmentIdField, 0)
 
 def AddChangeEquipmentIdField(builder, changeEquipmentIdField):
     EquipmentChangePieceExcelAddChangeEquipmentIdField(builder, changeEquipmentIdField)
 
 def EquipmentChangePieceExcelAddChangeAmountField(builder, changeAmountField):
-    builder.PrependInt32Slot(2, changeAmountField, 0)
+    builder.PrependInt64Slot(2, changeAmountField, 0)
 
 def AddChangeAmountField(builder, changeAmountField):
     EquipmentChangePieceExcelAddChangeAmountField(builder, changeAmountField)

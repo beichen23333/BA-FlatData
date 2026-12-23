@@ -28,7 +28,7 @@ class MinigameJankenStageExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenStageExcel
@@ -42,7 +42,7 @@ class MinigameJankenStageExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenStageExcel
@@ -77,14 +77,14 @@ class MinigameJankenStageExcel(object):
     def PrevStageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenStageExcel
     def EnemyIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenStageExcel
@@ -98,7 +98,7 @@ class MinigameJankenStageExcel(object):
     def SKillCostEventChanceField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenStageExcel
@@ -112,35 +112,35 @@ class MinigameJankenStageExcel(object):
     def StageEnterCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenStageExcel
     def StageEnterCostAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenStageExcel
     def EventContentStageRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenStageExcel
     def EnterScenarioGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenStageExcel
     def ClearScenarioGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenStageExcel
@@ -222,21 +222,21 @@ class MinigameJankenStageExcel(object):
     def FixedEchelonField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenStageExcel
     def BgmField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(50))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenStageExcel
     def BgmClimaxField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(52))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def MinigameJankenStageExcelStart(builder):
@@ -246,7 +246,7 @@ def Start(builder):
     MinigameJankenStageExcelStart(builder)
 
 def MinigameJankenStageExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     MinigameJankenStageExcelAddIdField(builder, idField)
@@ -258,7 +258,7 @@ def AddNameField(builder, nameField):
     MinigameJankenStageExcelAddNameField(builder, nameField)
 
 def MinigameJankenStageExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(2, eventContentIdField, 0)
+    builder.PrependInt64Slot(2, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MinigameJankenStageExcelAddEventContentIdField(builder, eventContentIdField)
@@ -288,13 +288,13 @@ def AddStageDisplayField(builder, stageDisplayField):
     MinigameJankenStageExcelAddStageDisplayField(builder, stageDisplayField)
 
 def MinigameJankenStageExcelAddPrevStageIdField(builder, prevStageIdField):
-    builder.PrependInt32Slot(7, prevStageIdField, 0)
+    builder.PrependInt64Slot(7, prevStageIdField, 0)
 
 def AddPrevStageIdField(builder, prevStageIdField):
     MinigameJankenStageExcelAddPrevStageIdField(builder, prevStageIdField)
 
 def MinigameJankenStageExcelAddEnemyIdField(builder, enemyIdField):
-    builder.PrependInt32Slot(8, enemyIdField, 0)
+    builder.PrependInt64Slot(8, enemyIdField, 0)
 
 def AddEnemyIdField(builder, enemyIdField):
     MinigameJankenStageExcelAddEnemyIdField(builder, enemyIdField)
@@ -306,7 +306,7 @@ def AddStageDiscriptionField(builder, stageDiscriptionField):
     MinigameJankenStageExcelAddStageDiscriptionField(builder, stageDiscriptionField)
 
 def MinigameJankenStageExcelAddSKillCostEventChanceField(builder, sKillCostEventChanceField):
-    builder.PrependInt32Slot(10, sKillCostEventChanceField, 0)
+    builder.PrependInt64Slot(10, sKillCostEventChanceField, 0)
 
 def AddSKillCostEventChanceField(builder, sKillCostEventChanceField):
     MinigameJankenStageExcelAddSKillCostEventChanceField(builder, sKillCostEventChanceField)
@@ -318,31 +318,31 @@ def AddStageEnterCostTypeField(builder, stageEnterCostTypeField):
     MinigameJankenStageExcelAddStageEnterCostTypeField(builder, stageEnterCostTypeField)
 
 def MinigameJankenStageExcelAddStageEnterCostIdField(builder, stageEnterCostIdField):
-    builder.PrependInt32Slot(12, stageEnterCostIdField, 0)
+    builder.PrependInt64Slot(12, stageEnterCostIdField, 0)
 
 def AddStageEnterCostIdField(builder, stageEnterCostIdField):
     MinigameJankenStageExcelAddStageEnterCostIdField(builder, stageEnterCostIdField)
 
 def MinigameJankenStageExcelAddStageEnterCostAmountField(builder, stageEnterCostAmountField):
-    builder.PrependInt32Slot(13, stageEnterCostAmountField, 0)
+    builder.PrependInt64Slot(13, stageEnterCostAmountField, 0)
 
 def AddStageEnterCostAmountField(builder, stageEnterCostAmountField):
     MinigameJankenStageExcelAddStageEnterCostAmountField(builder, stageEnterCostAmountField)
 
 def MinigameJankenStageExcelAddEventContentStageRewardIdField(builder, eventContentStageRewardIdField):
-    builder.PrependInt32Slot(14, eventContentStageRewardIdField, 0)
+    builder.PrependInt64Slot(14, eventContentStageRewardIdField, 0)
 
 def AddEventContentStageRewardIdField(builder, eventContentStageRewardIdField):
     MinigameJankenStageExcelAddEventContentStageRewardIdField(builder, eventContentStageRewardIdField)
 
 def MinigameJankenStageExcelAddEnterScenarioGroupIdField(builder, enterScenarioGroupIdField):
-    builder.PrependInt32Slot(15, enterScenarioGroupIdField, 0)
+    builder.PrependInt64Slot(15, enterScenarioGroupIdField, 0)
 
 def AddEnterScenarioGroupIdField(builder, enterScenarioGroupIdField):
     MinigameJankenStageExcelAddEnterScenarioGroupIdField(builder, enterScenarioGroupIdField)
 
 def MinigameJankenStageExcelAddClearScenarioGroupIdField(builder, clearScenarioGroupIdField):
-    builder.PrependInt32Slot(16, clearScenarioGroupIdField, 0)
+    builder.PrependInt64Slot(16, clearScenarioGroupIdField, 0)
 
 def AddClearScenarioGroupIdField(builder, clearScenarioGroupIdField):
     MinigameJankenStageExcelAddClearScenarioGroupIdField(builder, clearScenarioGroupIdField)
@@ -390,19 +390,19 @@ def AddStageIconNameField(builder, stageIconNameField):
     MinigameJankenStageExcelAddStageIconNameField(builder, stageIconNameField)
 
 def MinigameJankenStageExcelAddFixedEchelonField(builder, fixedEchelonField):
-    builder.PrependInt32Slot(22, fixedEchelonField, 0)
+    builder.PrependInt64Slot(22, fixedEchelonField, 0)
 
 def AddFixedEchelonField(builder, fixedEchelonField):
     MinigameJankenStageExcelAddFixedEchelonField(builder, fixedEchelonField)
 
 def MinigameJankenStageExcelAddBgmField(builder, bgmField):
-    builder.PrependInt32Slot(23, bgmField, 0)
+    builder.PrependInt64Slot(23, bgmField, 0)
 
 def AddBgmField(builder, bgmField):
     MinigameJankenStageExcelAddBgmField(builder, bgmField)
 
 def MinigameJankenStageExcelAddBgmClimaxField(builder, bgmClimaxField):
-    builder.PrependInt32Slot(24, bgmClimaxField, 0)
+    builder.PrependInt64Slot(24, bgmClimaxField, 0)
 
 def AddBgmClimaxField(builder, bgmClimaxField):
     MinigameJankenStageExcelAddBgmClimaxField(builder, bgmClimaxField)

@@ -75,14 +75,14 @@ table BattleExcel {
 }
 
 table BossPhaseExcel {
-    id_field:int;
-    a_i_phase_field:int;
+    id_field:long;
+    a_i_phase_field:long;
     normal_attack_skill_unique_name_field:string;
     use_ex_skill_field:[bool];
 }
 
 table BuffParticleExcel {
-    unique_id_field:int;
+    unique_id_field:long;
     unique_name_field:string;
     buff_type_field:string;
     buff_name_field:string;
@@ -90,21 +90,21 @@ table BuffParticleExcel {
 }
 
 table CharacterDialogEmojiExcel {
-    group_id_field:int;
+    group_id_field:long;
     target_index_field:int;
     dialog_type_field:string;
-    duration_field:int;
+    duration_field:long;
     hide_u_i_field:bool;
     localize_k_r_field:string;
     localize_j_p_field:string;
 }
 
 table CharacterDialogFieldExcel {
-    group_id_field:int;
+    group_id_field:long;
     phase_field:int;
     target_index_field:int;
     dialog_type_field:FieldDialogType;
-    duration_field:int;
+    duration_field:long;
     motion_name_field:string;
     is_interaction_dialog_field:bool;
     hide_u_i_field:bool;
@@ -114,57 +114,57 @@ table CharacterDialogFieldExcel {
 
 table ClearDeckRuleExcel {
     content_type_field:ContentType;
-    size_limit_field:int;
+    size_limit_field:long;
 }
 
 table ConquestStepExcel {
-    event_content_id_field:int;
+    event_content_id_field:long;
     map_difficulty_field:StageDifficulty;
     step_field:int;
     step_goal_localize_field:string;
-    step_enter_scenario_group_id_field:int;
+    step_enter_scenario_group_id_field:long;
     step_enter_item_type_field:ParcelType;
-    step_enter_item_unique_id_field:int;
-    step_enter_item_amount_field:int;
-    unexpected_event_unit_id_field:[int];
+    step_enter_item_unique_id_field:long;
+    step_enter_item_amount_field:long;
+    unexpected_event_unit_id_field:[long];
     unexpected_event_prefab_field:string;
-    treasure_box_object_id_field:int;
+    treasure_box_object_id_field:long;
     treasure_box_count_per_step_open_field:int;
 }
 
 table ConstArenaExcel {
-    attack_cool_time_field:int;
-    battle_duration_field:int;
-    defense_cool_time_field:int;
-    t_s_s_start_cool_time_field:int;
-    end_alarm_field:int;
-    time_reward_max_amount_field:int;
+    attack_cool_time_field:long;
+    battle_duration_field:long;
+    defense_cool_time_field:long;
+    t_s_s_start_cool_time_field:long;
+    end_alarm_field:long;
+    time_reward_max_amount_field:long;
     enter_cost_type_field:ParcelType;
-    enter_cost_id_field:int;
-    ticket_cost_field:int;
+    enter_cost_id_field:long;
+    ticket_cost_field:long;
     daily_reward_reset_time_field:string;
     open_scenario_id_field:string;
-    character_slot_hide_rank_field:[int];
-    map_slot_hide_rank_field:int;
-    relative_opponent_rank_start_field:[int];
-    relative_opponent_rank_end_field:[int];
+    character_slot_hide_rank_field:[long];
+    map_slot_hide_rank_field:long;
+    relative_opponent_rank_start_field:[long];
+    relative_opponent_rank_end_field:[long];
     modified_stat_type_field:[StatType];
-    stat_mul_factor_field:[int];
-    stat_sum_factor_field:[int];
+    stat_mul_factor_field:[long];
+    stat_sum_factor_field:[long];
     n_p_c_name_field:[string];
-    n_p_c_main_character_count_field:int;
-    n_p_c_support_character_count_field:int;
-    n_p_c_character_skill_level_field:int;
-    time_span_in_days_for_battle_history_field:int;
+    n_p_c_main_character_count_field:long;
+    n_p_c_support_character_count_field:long;
+    n_p_c_character_skill_level_field:long;
+    time_span_in_days_for_battle_history_field:long;
     hidden_character_image_path_field:string;
-    defense_victory_reward_max_count_field:int;
-    top_ranker_count_limit_field:int;
-    auto_refresh_interval_milli_seconds_field:int;
-    echelon_setting_interval_milli_seconds_field:int;
-    skip_allowed_time_milli_seconds_field:int;
+    defense_victory_reward_max_count_field:long;
+    top_ranker_count_limit_field:long;
+    auto_refresh_interval_milli_seconds_field:long;
+    echelon_setting_interval_milli_seconds_field:long;
+    skip_allowed_time_milli_seconds_field:long;
     show_season_change_info_start_time_field:string;
     show_season_change_info_end_time_field:string;
-    show_season_id_field:int;
+    show_season_id_field:long;
     arena_history_query_limit_days_field:int;
 }
 
@@ -190,76 +190,76 @@ table ConstCombatExcel {
     public_speech_bubble_offset_y_field:float;
     public_speech_bubble_offset_z_field:float;
     show_raid_list_count_field:int;
-    max_raid_ticket_count_field:int;
-    max_raid_boss_skill_slot_field:int;
+    max_raid_ticket_count_field:long;
+    max_raid_boss_skill_slot_field:long;
     engage_timeline_path_field:string;
     engage_with_supporter_timeline_path_field:string;
     victory_timeline_path_field:string;
-    time_limit_alarm_field:int;
+    time_limit_alarm_field:long;
     echelon_max_common_cost_field:int;
     echelon_init_common_cost_field:int;
-    skill_slot_cool_time_field:int;
-    enemy_regen_cost_field:int;
-    champion_regen_cost_field:int;
-    player_regen_cost_delay_field:int;
-    player_auto_use_start_delay_field:int;
-    crowd_control_factor_field:int;
+    skill_slot_cool_time_field:long;
+    enemy_regen_cost_field:long;
+    champion_regen_cost_field:long;
+    player_regen_cost_delay_field:long;
+    player_auto_use_start_delay_field:long;
+    crowd_control_factor_field:long;
     raid_open_scenario_id_field:string;
     eliminate_raid_open_scenario_id_field:string;
-    defence_const_a_field:int;
-    defence_const_b_field:int;
-    defence_const_c_field:int;
-    defence_const_d_field:int;
-    accuracy_const_a_field:int;
-    accuracy_const_b_field:int;
-    accuracy_const_c_field:int;
-    accuracy_const_d_field:int;
-    critical_const_a_field:int;
-    critical_const_b_field:int;
-    critical_const_c_field:int;
-    critical_const_d_field:int;
+    defence_const_a_field:long;
+    defence_const_b_field:long;
+    defence_const_c_field:long;
+    defence_const_d_field:long;
+    accuracy_const_a_field:long;
+    accuracy_const_b_field:long;
+    accuracy_const_c_field:long;
+    accuracy_const_d_field:long;
+    critical_const_a_field:long;
+    critical_const_b_field:long;
+    critical_const_c_field:long;
+    critical_const_d_field:long;
     max_group_buff_level_field:int;
     emoji_default_time_field:int;
-    time_line_action_rotate_speed_field:int;
-    body_rotate_speed_field:int;
-    normal_time_scale_field:int;
-    fast_time_scale_field:int;
-    bullet_time_scale_field:int;
-    u_i_display_delay_after_skill_cut_in_field:int;
+    time_line_action_rotate_speed_field:long;
+    body_rotate_speed_field:long;
+    normal_time_scale_field:long;
+    fast_time_scale_field:long;
+    bullet_time_scale_field:long;
+    u_i_display_delay_after_skill_cut_in_field:long;
     use_initial_range_for_cover_move_field:bool;
-    slow_time_scale_field:int;
+    slow_time_scale_field:long;
     aim_i_k_min_degree_field:float;
     aim_i_k_max_degree_field:float;
     minimum_clear_time_field:int;
     minimum_clear_level_gap_field:int;
     check_cheater_max_use_cost_non_arena_field:int;
     check_cheater_max_use_cost_arena_field:int;
-    allowed_max_time_scale_field:int;
-    random_animation_output_field:int;
-    summoned_teleport_distance_field:int;
+    allowed_max_time_scale_field:long;
+    random_animation_output_field:long;
+    summoned_teleport_distance_field:long;
     arena_minimum_clear_time_field:int;
-    w_o_r_l_d_b_o_s_s_b_a_t_t_l_e_l_i_t_t_l_e_field:int;
-    w_o_r_l_d_b_o_s_s_b_a_t_t_l_e_m_i_d_d_l_e_field:int;
-    w_o_r_l_d_b_o_s_s_b_a_t_t_l_e_h_i_g_h_field:int;
-    w_o_r_l_d_b_o_s_s_b_a_t_t_l_e_v_e_r_y_h_i_g_h_field:int;
-    world_raid_auto_sync_term_second_field:int;
-    world_raid_boss_hp_decrease_term_field:int;
-    world_raid_boss_parcel_reaction_delay_field:int;
-    raid_ranking_jump_minimum_waiting_time_field:int;
+    w_o_r_l_d_b_o_s_s_b_a_t_t_l_e_l_i_t_t_l_e_field:long;
+    w_o_r_l_d_b_o_s_s_b_a_t_t_l_e_m_i_d_d_l_e_field:long;
+    w_o_r_l_d_b_o_s_s_b_a_t_t_l_e_h_i_g_h_field:long;
+    w_o_r_l_d_b_o_s_s_b_a_t_t_l_e_v_e_r_y_h_i_g_h_field:long;
+    world_raid_auto_sync_term_second_field:long;
+    world_raid_boss_hp_decrease_term_field:long;
+    world_raid_boss_parcel_reaction_delay_field:long;
+    raid_ranking_jump_minimum_waiting_time_field:long;
     effect_teleport_distance_field:float;
-    aura_exit_threshold_margin_field:int;
-    t_s_a_interaction_damage_factor_field:int;
-    victory_interaction_rate_field:int;
+    aura_exit_threshold_margin_field:long;
+    t_s_a_interaction_damage_factor_field:long;
+    victory_interaction_rate_field:long;
     echelon_extension_engage_timeline_path_field:string;
     echelon_extension_engage_with_supporter_timeline_path_field:string;
     echelon_extension_victory_timeline_path_field:string;
     echelon_extension_echelon_max_common_cost_field:int;
-    echelon_max_overload_cost_field:int;
-    echelon_extension_max_overload_cost_field:int;
+    echelon_max_overload_cost_field:long;
+    echelon_extension_max_overload_cost_field:long;
     echelon_extension_echelon_init_common_cost_field:int;
-    echelon_extension_cost_regen_ratio_field:int;
-    echelon_overload_cost_regen_ratio_field:int;
-    echelon_extension_overload_cost_regen_ratio_field:int;
+    echelon_extension_cost_regen_ratio_field:long;
+    echelon_overload_cost_regen_ratio_field:long;
+    echelon_extension_overload_cost_regen_ratio_field:long;
     check_cheater_max_use_cost_multi_floor_raid_field:int;
     excessive_touch_check_time_field:float;
     excessive_touch_check_count_field:int;
@@ -276,12 +276,12 @@ table ConstCommonExcel {
     hard_adventure_play_count_recover_daily_number_field:int;
     hard_stage_count_field:int;
     tactic_rank_clear_time_field:int;
-    base_time_scale_field:int;
-    academy_favor_zone_id_field:int;
+    base_time_scale_field:long;
+    academy_favor_zone_id_field:long;
     cafe_preset_slot_count_field:int;
-    cafe_monologue_interval_millisec_field:int;
-    cafe_monologue_default_duration_field:int;
-    cafe_bubble_idle_duration_milli_sec_field:int;
+    cafe_monologue_interval_millisec_field:long;
+    cafe_monologue_default_duration_field:long;
+    cafe_bubble_idle_duration_milli_sec_field:long;
     find_gift_time_limit_field:int;
     cafe_auto_charge_period_in_msc_field:int;
     cafe_production_decimal_position_field:int;
@@ -309,7 +309,7 @@ table ConstCommonExcel {
     craft_ticket_item_unique_id_field:int;
     craft_ticket_consume_amount_field:int;
     academy_enter_cost_type_field:ParcelType;
-    academy_enter_cost_id_field:int;
+    academy_enter_cost_id_field:long;
     academy_ticket_cost_field:int;
     massanger_message_expire_day_field:int;
     craft_leaf_node_generate_lv1_count_field:int;
@@ -318,29 +318,29 @@ table ConstCommonExcel {
     beforehand_gacha_shop_id_field:int;
     tutorial_gacha_goods_id_field:int;
     equipment_slot_open_level_field:[int];
-    join_or_create_clan_cool_time_from_hour_field:int;
-    clan_max_member_field:int;
-    clan_search_result_count_field:int;
-    clan_max_applicant_field:int;
+    join_or_create_clan_cool_time_from_hour_field:long;
+    clan_max_member_field:long;
+    clan_search_result_count_field:long;
+    clan_max_applicant_field:long;
     clan_kick_history_max_field:int;
-    clan_rejoin_cool_time_from_second_field:int;
+    clan_rejoin_cool_time_from_second_field:long;
     clan_word_balloon_max_character_field:int;
-    call_name_rename_cool_time_from_hour_field:int;
-    call_name_minimum_length_field:int;
-    call_name_maximum_length_field:int;
-    lobby_to_screen_mode_wait_time_field:int;
-    screenshot_to_lobby_button_hide_delay_field:int;
-    prologue_scenario_i_d01_field:int;
-    prologue_scenario_i_d02_field:int;
-    tutorial_hard_stage11_field:int;
-    tutorial_speed_button_stage_field:int;
-    tutorial_character_default_count_field:int;
+    call_name_rename_cool_time_from_hour_field:long;
+    call_name_minimum_length_field:long;
+    call_name_maximum_length_field:long;
+    lobby_to_screen_mode_wait_time_field:long;
+    screenshot_to_lobby_button_hide_delay_field:long;
+    prologue_scenario_i_d01_field:long;
+    prologue_scenario_i_d02_field:long;
+    tutorial_hard_stage11_field:long;
+    tutorial_speed_button_stage_field:long;
+    tutorial_character_default_count_field:long;
     tutorial_shop_category_type_field:float;
-    adventure_strategy_play_time_limit_in_seconds_field:int;
-    week_dungoen_tactic_play_time_limit_in_seconds_field:int;
-    raid_tactic_play_time_limit_in_seconds_field:int;
-    raid_opponent_list_amount_field:int;
-    craft_base_gold_required_field:[int];
+    adventure_strategy_play_time_limit_in_seconds_field:long;
+    week_dungoen_tactic_play_time_limit_in_seconds_field:long;
+    raid_tactic_play_time_limit_in_seconds_field:long;
+    raid_opponent_list_amount_field:long;
+    craft_base_gold_required_field:[long];
     post_expired_day_attendance_field:int;
     post_expired_day_inventory_overflow_field:int;
     post_expired_day_game_manager_field:int;
@@ -358,36 +358,36 @@ table ConstCommonExcel {
     extra_passive_skill_level_max_field:int;
     account_comment_max_length_field:int;
     cafe_summon_cool_time_from_hour_field:int;
-    limited_stage_daily_clear_count_field:int;
-    limited_stage_entry_time_limit_field:int;
-    limited_stage_entry_time_buffer_field:int;
-    limited_stage_point_amount_field:int;
-    limited_stage_point_per_ap_min_field:int;
-    limited_stage_point_per_ap_max_field:int;
+    limited_stage_daily_clear_count_field:long;
+    limited_stage_entry_time_limit_field:long;
+    limited_stage_entry_time_buffer_field:long;
+    limited_stage_point_amount_field:long;
+    limited_stage_point_per_ap_min_field:long;
+    limited_stage_point_per_ap_max_field:long;
     account_link_reward_field:int;
     monthly_product_check_days_field:int;
     weapon_lv_up_coefficient_field:int;
     show_raid_my_list_count_field:int;
     raid_enter_cost_type_field:ParcelType;
-    raid_enter_cost_id_field:int;
-    raid_ticket_cost_field:int;
+    raid_enter_cost_id_field:long;
+    raid_ticket_cost_field:long;
     time_attack_dungeon_scenario_id_field:string;
     time_attack_dungoen_play_count_per_ticket_field:int;
     time_attack_dungeon_enter_cost_type_field:ParcelType;
-    time_attack_dungeon_enter_cost_id_field:int;
-    time_attack_dungeon_enter_cost_field:int;
-    clan_leader_transfer_last_login_limit_field:int;
+    time_attack_dungeon_enter_cost_id_field:long;
+    time_attack_dungeon_enter_cost_field:long;
+    clan_leader_transfer_last_login_limit_field:long;
     monthly_product_repurchase_popup_limit_field:int;
     common_favor_item_tags_field:[Tag];
-    max_ap_master_coin_per_week_field:int;
-    plus_max_ap_master_coin_per_week_product_monthly_id1_field:[int];
-    plus_max_ap_master_coin_per_week1_field:int;
-    plus_max_ap_master_coin_per_week_product_monthly_id2_field:[int];
-    plus_max_ap_master_coin_per_week2_field:int;
-    craft_open_exp_tier1_field:int;
-    craft_open_exp_tier2_field:int;
-    craft_open_exp_tier3_field:int;
-    character_equipment_gear_slot_field:int;
+    max_ap_master_coin_per_week_field:long;
+    plus_max_ap_master_coin_per_week_product_monthly_id1_field:[long];
+    plus_max_ap_master_coin_per_week1_field:long;
+    plus_max_ap_master_coin_per_week_product_monthly_id2_field:[long];
+    plus_max_ap_master_coin_per_week2_field:long;
+    craft_open_exp_tier1_field:long;
+    craft_open_exp_tier2_field:long;
+    craft_open_exp_tier3_field:long;
+    character_equipment_gear_slot_field:long;
     birth_day_d_day_field:int;
     recommended_friends_lv_difference_limit_field:int;
     d_dos_detect_count_field:int;
@@ -396,11 +396,11 @@ table ConstCommonExcel {
     max_friends_request_field:int;
     friends_search_request_count_field:int;
     friends_max_applicant_field:int;
-    id_card_default_character_id_field:int;
-    id_card_default_bg_id_field:int;
-    world_raid_gem_enter_cost_field:int;
-    world_raid_gem_enter_amout_field:int;
-    friend_id_card_comment_max_length_field:int;
+    id_card_default_character_id_field:long;
+    id_card_default_bg_id_field:long;
+    world_raid_gem_enter_cost_field:long;
+    world_raid_gem_enter_amout_field:long;
+    friend_id_card_comment_max_length_field:long;
     formation_preset_number_of_echelon_tab_field:int;
     formation_preset_number_of_echelon_field:int;
     formation_preset_recent_number_of_echelon_field:int;
@@ -413,12 +413,12 @@ table ConstCommonExcel {
     beforehand_gacha_count_field:int;
     beforehand_gacha_group_id_field:int;
     renewal_display_order_day_field:int;
-    emblem_default_id_field:int;
-    student_frame_default_id_field:int;
+    emblem_default_id_field:long;
+    student_frame_default_id_field:long;
     birthday_mail_start_date_field:string;
     birthday_mail_remain_date_field:int;
     birthday_mail_parcel_type_field:ParcelType;
-    birthday_mail_parcel_id_field:int;
+    birthday_mail_parcel_id_field:long;
     birthday_mail_parcel_amount_field:int;
     clear_deck_average_deck_count_field:int;
     clear_deck_world_raid_save_condition_coefficient_field:int;
@@ -431,7 +431,7 @@ table ConstCommonExcel {
     assist_stranger_min_level_field:int;
     assist_stranger_max_level_field:int;
     max_blocked_user_count_field:int;
-    cafe_random_visit_min_comfort_bonus_field:int;
+    cafe_random_visit_min_comfort_bonus_field:long;
     cafe_random_visit_min_last_login_field:int;
     cafe_travel_sync_interval_by_millisec_field:int;
     rank_bracket_percentage1_field:int;
@@ -442,7 +442,7 @@ table ConstCommonExcel {
     rank_bracket_percentage6_field:int;
     rank_bracket_percentage7_field:int;
     expiry_battle_pass_item_receive_day_field:int;
-    battle_pass_flavor_text_idle_duration_milli_sec_field:int;
+    battle_pass_flavor_text_idle_duration_milli_sec_field:long;
     battle_pass_end_imminent_day_field:int;
     battle_pass_exp_icon_path_field:string;
     cafe_camera_drag_threshold_field:float;
@@ -450,9 +450,9 @@ table ConstCommonExcel {
     auto_craft_preset_count_limit_field:int;
     auto_craft_node_select_count_field:int;
     craft_preset_name_max_length_field:int;
-    selection_wait_time_field:int;
-    reward_wait_time_field:int;
-    episode_continue_wait_time_field:int;
+    selection_wait_time_field:long;
+    reward_wait_time_field:long;
+    episode_continue_wait_time_field:long;
     scenario_auto_delay_millisec_long_field:float;
     scenario_auto_delay_millisec_field:float;
     scenario_auto_delay_millisec_short_field:float;
@@ -498,20 +498,23 @@ table ConstContentsExcel {
     character_usage_min_account_sample_count_field:int;
     character_usage_raw_data_retention_in_days_field:int;
     character_usage_aggregate_cycle_in_hours_field:int;
-    voice_mail_character_cool_time_day_field:int;
+    voice_mail_character_cool_time_day_field:long;
     permanent_mini_game_initials_field:string;
+    voice_mail_bgm_volume_percent_field:int;
+    voice_mail_voice_volume_percent_field:int;
+    voice_mail_s_f_x_volume_percent_field:int;
 }
 
 table ConstEventCommonExcel {
     event_content_hard_stage_count_field:int;
-    event_strategy_play_time_limit_in_seconds_field:int;
-    sub_event_change_limit_seconds_field:int;
+    event_strategy_play_time_limit_in_seconds_field:long;
+    sub_event_change_limit_seconds_field:long;
     sub_event_instant_clear_field:bool;
-    card_shop_prob_weight_count_field:int;
+    card_shop_prob_weight_count_field:long;
     card_shop_prob_weight_rarity_field:Rarity;
     meetup_scenario_replay_resource_field:string;
     meetup_scenario_replay_title_localize_field:string;
-    special_operaction_collection_group_id_field:int;
+    special_operaction_collection_group_id_field:long;
     treasure_normal_variation_amount_field:int;
     treasure_loop_variation_amount_field:int;
     treasure_limit_variation_loop_count_field:int;
@@ -532,8 +535,8 @@ table ConstKeyMappingExcel {
     scroll_wheel_factor_field:float;
     remove_keycode_word_field:string;
     tutorial_dialog_touch_key_field:string;
-    pc_information_group_i_d_field:int;
-    pc_controller_information_group_i_d_field:int;
+    pc_information_group_i_d_field:long;
+    pc_controller_information_group_i_d_field:long;
     controller_cursor_factor_slow_field:int;
     controller_cursor_factor_field:int;
     controller_cursor_factor_fast_field:int;
@@ -548,14 +551,14 @@ table ConstKeyMappingExcel {
 }
 
 table ConstMiniGameShootingExcel {
-    normal_stage_id_field:int;
+    normal_stage_id_field:long;
     normal_section_count_field:int;
-    hard_stage_id_field:int;
+    hard_stage_id_field:long;
     hard_section_count_field:int;
-    free_stage_id_field:int;
+    free_stage_id_field:long;
     free_section_count_field:int;
-    player_character_id_field:[int];
-    hidden_player_character_id_field:int;
+    player_character_id_field:[long];
+    hidden_player_character_id_field:long;
     camera_smooth_time_field:float;
     spawn_effect_path_field:string;
     wait_time_after_spawn_field:float;
@@ -563,23 +566,23 @@ table ConstMiniGameShootingExcel {
 }
 
 table ConstMiniGameTankExcel {
-    start_count_duration_field:int;
-    perfect_start_duration_field:int;
-    first_pattern_trigger_offset_field:int;
-    rival_spawn_offset_field:int;
-    boss_spawn_offset_field:int;
-    appear_surplus_speed_field:int;
-    distance_to_player_field:int;
-    disappear_accelerate_value_field:int;
-    disappear_duration_field:int;
-    adjust_accelerate_time_field:int;
-    obstacle_check_interval_field:int;
-    projectile_speed_field:int;
-    projectile_extinct_time_field:int;
-    boss_stage_speed_field:int;
+    start_count_duration_field:long;
+    perfect_start_duration_field:long;
+    first_pattern_trigger_offset_field:long;
+    rival_spawn_offset_field:long;
+    boss_spawn_offset_field:long;
+    appear_surplus_speed_field:long;
+    distance_to_player_field:long;
+    disappear_accelerate_value_field:long;
+    disappear_duration_field:long;
+    adjust_accelerate_time_field:long;
+    obstacle_check_interval_field:long;
+    projectile_speed_field:long;
+    projectile_extinct_time_field:long;
+    boss_stage_speed_field:long;
     combo_voice_play_interval_field:int;
-    speed_effect_threshold1_field:int;
-    speed_effect_threshold2_field:int;
+    speed_effect_threshold1_field:long;
+    speed_effect_threshold2_field:long;
     speed_visual_multiplier_field:float;
 }
 
@@ -685,9 +688,9 @@ table ConstStrategyExcel {
     camera_zoom_min_field:float;
     camera_zoom_default_field:float;
     heal_cost_type_field:CurrencyTypes;
-    heal_cost_amount_field:[int];
+    heal_cost_amount_field:[long];
     can_heal_hp_rate_field:int;
-    play_time_limit_in_seconds_field:int;
+    play_time_limit_in_seconds_field:long;
     adventure_echelon_count_field:int;
     raid_echelon_count_field:int;
     default_echelon_count_field:int;
@@ -707,15 +710,15 @@ table ConstStrategyExcel {
 }
 
 table CouponStuffExcel {
-    stuff_id_field:int;
+    stuff_id_field:long;
     parcel_type_field:ParcelType;
-    parcel_id_field:int;
+    parcel_id_field:long;
     limit_amount_field:int;
     coupon_stuff_name_localize_key_field:string;
 }
 
 table DefaultCharacterExcel {
-    character_id_field:int;
+    character_id_field:long;
     favorite_character_field:bool;
     level_field:int;
     exp_field:int;
@@ -731,14 +734,14 @@ table DefaultCharacterExcel {
 
 table DefaultEchelonExcel {
     echlon_id_field:int;
-    leader_id_field:int;
-    main_id_field:[int];
-    support_id_field:[int];
-    tss_id_field:int;
+    leader_id_field:long;
+    main_id_field:[long];
+    support_id_field:[long];
+    tss_id_field:long;
 }
 
 table DefaultFurnitureExcel {
-    id_field:int;
+    id_field:long;
     location_field:FurnitureLocation;
     position_x_field:float;
     position_y_field:float;
@@ -746,60 +749,60 @@ table DefaultFurnitureExcel {
 }
 
 table DefaultMailExcel {
-    id_field:int;
+    id_field:long;
     localize_code_id_field:uint;
     mail_type_field:MailType;
     mail_send_period_from_field:string;
     mail_send_period_to_field:string;
     reward_parcel_type_field:[ParcelType];
-    reward_parcel_id_field:[int];
-    reward_parcel_amount_field:[int];
+    reward_parcel_id_field:[long];
+    reward_parcel_amount_field:[long];
 }
 
 table DefaultParcelExcel {
     parcel_type_field:ParcelType;
-    parcel_id_field:int;
-    parcel_amount_field:int;
+    parcel_id_field:long;
+    parcel_amount_field:long;
 }
 
 table EmoticonSpecialExcel {
-    unique_id_field:int;
-    character_unique_id_field:int;
+    unique_id_field:long;
+    character_unique_id_field:long;
     random_field:string;
 }
 
 table EventContentBoxGachaElementExcel {
-    event_content_id_field:int;
-    id_field:int;
-    round_field:int;
-    group_id_field:int;
+    event_content_id_field:long;
+    id_field:long;
+    round_field:long;
+    group_id_field:long;
 }
 
 table EventContentExcel {
-    id_field:int;
+    id_field:long;
     dev_name_field:string;
-    event_content_id_field:int;
+    event_content_id_field:long;
     bg_image_path_field:string;
 }
 
 table FieldContentStageExcel {
-    id_field:int;
-    season_id_field:int;
-    area_id_field:int;
-    group_id_field:int;
+    id_field:long;
+    season_id_field:long;
+    area_id_field:long;
+    group_id_field:long;
     stage_difficulty_field:StageDifficulty;
-    prev_stage_id_field:int;
+    prev_stage_id_field:long;
     name_field:string;
-    battle_duration_field:int;
+    battle_duration_field:long;
     stage_enter_cost_type_field:ParcelType;
-    stage_enter_cost_id_field:int;
+    stage_enter_cost_id_field:long;
     stage_enter_cost_amount_field:int;
     stage_topography_field:StageTopography;
     recommand_level_field:int;
-    ground_i_d_field:int;
-    b_g_m_id_field:int;
+    ground_i_d_field:long;
+    b_g_m_id_field:long;
     instant_clear_field:bool;
-    fixed_echelon_id_field:int;
+    fixed_echelon_id_field:long;
     skip_formation_settings_field:bool;
     daily_last_play_field:bool;
     star_goal_field:[StarGoalType];
@@ -807,35 +810,35 @@ table FieldContentStageExcel {
 }
 
 table FieldContentStageRewardExcel {
-    group_id_field:int;
+    group_id_field:long;
     reward_tag_field:float;
     reward_prob_field:int;
     reward_parcel_type_field:ParcelType;
-    reward_id_field:int;
+    reward_id_field:long;
     reward_amount_field:int;
     is_displayed_field:bool;
 }
 
 table FieldCurtainCallFreeModeExcel {
-    unique_id_field:int;
-    open_date_field:int;
-    set_field_date_i_d_field:int;
-    set_field_quest_open_date_field:int;
+    unique_id_field:long;
+    open_date_field:long;
+    set_field_date_i_d_field:long;
+    set_field_quest_open_date_field:long;
 }
 
 table FieldDateExcel {
-    season_id_field:int;
-    unique_id_field:int;
-    open_date_field:int;
+    season_id_field:long;
+    unique_id_field:long;
+    open_date_field:long;
     date_localize_key_field:string;
-    entry_scene_id_field:int;
+    entry_scene_id_field:long;
     start_condition_type_field:FieldConditionType;
-    start_condition_id_field:int;
+    start_condition_id_field:long;
     end_condition_type_field:FieldConditionType;
-    end_condition_id_field:int;
+    end_condition_id_field:long;
     end_ready_condition_type_field:FieldConditionType;
-    end_ready_condition_id_field:int;
-    open_condition_stage_field:int;
+    end_ready_condition_id_field:long;
+    open_condition_stage_field:long;
     character_icon_path_field:string;
     date_result_b_g_path_field:string;
     date_result_spine_path_field:string;
@@ -843,8 +846,8 @@ table FieldDateExcel {
 }
 
 table FieldEvidenceExcel {
-    unique_id_field:int;
-    season_id_field:int;
+    unique_id_field:long;
+    season_id_field:long;
     name_localize_key_field:string;
     description_localize_key_field:string;
     detail_localize_key_field:string;
@@ -869,49 +872,49 @@ table FieldInteractionExcel {
 }
 
 table FieldKeywordExcel {
-    unique_id_field:int;
-    season_id_field:int;
+    unique_id_field:long;
+    season_id_field:long;
     name_localize_key_field:string;
     description_localize_key_field:string;
     image_path_field:string;
 }
 
 table FieldMasteryExcel {
-    unique_id_field:int;
-    season_id_field:int;
+    unique_id_field:long;
+    season_id_field:long;
     order_field:int;
-    exp_amount_field:int;
+    exp_amount_field:long;
     token_type_field:ParcelType;
-    token_id_field:int;
-    token_requirement_field:int;
+    token_id_field:long;
+    token_requirement_field:long;
     accomplishment_condition_type_field:FieldConditionType;
-    accomplishment_condition_id_field:int;
+    accomplishment_condition_id_field:long;
 }
 
 table FieldMasteryLevelExcel {
     level_field:int;
-    id_field:[int];
-    exp_field:[int];
-    total_exp_field:[int];
-    reward_id_field:[int];
+    id_field:[long];
+    exp_field:[long];
+    total_exp_field:[long];
+    reward_id_field:[long];
 }
 
 table FieldMasteryManageExcel {
-    field_season_field:int;
+    field_season_field:long;
     localize_etc_field:uint;
     image_path_field:string;
-    level_id_field:int;
+    level_id_field:long;
 }
 
 table FieldQuestExcel {
-    field_season_id_field:int;
-    unique_id_field:int;
+    field_season_id_field:long;
+    unique_id_field:long;
     is_daily_field:bool;
-    field_date_id_field:int;
-    opendate_field:int;
-    quest_group_id_field:int;
+    field_date_id_field:long;
+    opendate_field:long;
+    quest_group_id_field:long;
     asset_path_field:string;
-    reward_id_field:int;
+    reward_id_field:long;
     prob_field:int;
     quest_nam_key_field:uint;
     quest_desc_key_field:uint;
@@ -941,15 +944,15 @@ table FieldSceneExcel {
 }
 
 table FieldSeasonExcel {
-    unique_id_field:int;
+    unique_id_field:long;
     field_content_type_field:FieldContentType;
-    event_content_id_field:int;
-    entry_date_id_field:int;
-    instant_entry_date_id_field:int;
+    event_content_id_field:long;
+    entry_date_id_field:long;
+    instant_entry_date_id_field:long;
     start_date_field:string;
     end_date_field:string;
-    lobby_b_g_m_change_stage_id_field:int;
-    field_prefab_control_i_d_field:int;
+    lobby_b_g_m_change_stage_id_field:long;
+    field_prefab_control_i_d_field:long;
     field_get_keyword_call_dialog_enum_field:FieldDialogType;
     mastery_image_path_field:string;
     field_lobby_title_image_path_field:string;
@@ -957,45 +960,45 @@ table FieldSeasonExcel {
 }
 
 table FieldStoryStageExcel {
-    id_field:int;
-    season_id_field:int;
+    id_field:long;
+    season_id_field:long;
     name_field:string;
-    battle_duration_field:int;
+    battle_duration_field:long;
     stage_topography_field:StageTopography;
     recommand_level_field:int;
-    ground_i_d_field:int;
-    b_g_m_id_field:int;
-    fixed_echelon_id_field:int;
+    ground_i_d_field:long;
+    b_g_m_id_field:long;
+    fixed_echelon_id_field:long;
     skip_formation_settings_field:bool;
 }
 
 table FieldTutorialExcel {
-    season_id_field:int;
+    season_id_field:long;
     tutorial_type_field:[FieldTutorialType];
     condition_type_field:[FieldConditionType];
-    condition_id_field:[int];
+    condition_id_field:[long];
 }
 
 table FieldWorldMapZoneExcel {
-    id_field:int;
+    id_field:long;
     group_id_field:int;
     date_field:int;
     open_condition_type_field:FieldConditionType;
-    open_condition_id_field:int;
+    open_condition_id_field:long;
     close_condition_type_field:FieldConditionType;
-    close_condition_id_field:int;
-    result_field_scene_field:int;
-    field_stage_interaction_id_field:int;
+    close_condition_id_field:long;
+    result_field_scene_field:long;
+    field_stage_interaction_id_field:long;
     world_map_button_type_field:FieldWorldMapButtonType;
     localize_code_field:uint;
     new_tag_display_field:bool;
 }
 
 table GachaSelectPickupGroupExcel {
-    id_field:int;
+    id_field:long;
     name_kr_field:string;
-    gacha_group_i_d_field:int;
-    character_id_field:int;
+    gacha_group_i_d_field:long;
+    character_id_field:long;
 }
 
 table GroundGridFlat {
@@ -1019,72 +1022,72 @@ table GroundNodeLayerFlat {
 }
 
 table IAWorldRaidSkillDescriptionListExcel {
-    id_field:int;
+    id_field:long;
     global_skill_group_id_field:[string];
-    global_skill_remove_condition_field:[int];
+    global_skill_remove_condition_field:[long];
     global_skill_highlight_resource_field:[SkillSlotHighLightType];
     skill_group_id_field:[string];
     highlight_resource_field:[SkillSlotHighLightType];
 }
 
 table KnockBackExcel {
-    index_field:int;
+    index_field:long;
     dist_field:float;
     speed_field:float;
 }
 
 table LimitedStageExcel {
-    id_field:int;
+    id_field:long;
     name_field:string;
-    season_id_field:int;
+    season_id_field:long;
     stage_difficulty_field:StageDifficulty;
     stage_number_field:string;
     stage_display_field:int;
-    prev_stage_id_field:int;
-    open_date_field:int;
-    open_event_point_field:int;
-    battle_duration_field:int;
+    prev_stage_id_field:long;
+    open_date_field:long;
+    open_event_point_field:long;
+    battle_duration_field:long;
     stage_enter_cost_type_field:ParcelType;
-    stage_enter_cost_id_field:int;
+    stage_enter_cost_id_field:long;
     stage_enter_cost_amount_field:int;
     stage_enter_echelon_count_field:int;
-    star_condition_tactic_rank_s_count_field:int;
-    star_condition_turn_count_field:int;
-    enter_scenario_group_id_field:[int];
-    clear_scenario_group_id_field:[int];
+    star_condition_tactic_rank_s_count_field:long;
+    star_condition_turn_count_field:long;
+    enter_scenario_group_id_field:[long];
+    clear_scenario_group_id_field:[long];
     strategy_map_field:string;
     strategy_map_b_g_field:string;
-    stage_reward_id_field:int;
+    stage_reward_id_field:long;
     max_turn_field:int;
     stage_topography_field:StageTopography;
     recommand_level_field:int;
-    bgm_id_field:int;
+    bgm_id_field:long;
     strategy_environment_field:StrategyEnvironment;
-    ground_i_d_field:int;
+    ground_i_d_field:long;
     content_type_field:ContentType;
-    b_g_m_id_field:int;
+    b_g_m_id_field:long;
     instant_clear_field:bool;
-    buff_content_id_field:int;
+    buff_content_id_field:long;
     challenge_display_field:bool;
 }
 
 table LimitedStageRewardExcel {
-    group_id_field:int;
+    group_id_field:long;
     reward_tag_field:float;
     reward_prob_field:int;
     reward_parcel_type_field:ParcelType;
-    reward_id_field:int;
+    reward_id_field:long;
     reward_amount_field:int;
     is_displayed_field:bool;
 }
 
 table LimitedStageSeasonExcel {
-    id_field:int;
+    id_field:long;
     start_date_field:string;
     end_date_field:string;
-    type_a_count_field:int;
-    type_b_count_field:int;
-    type_c_count_field:int;
+    type_a_count_field:long;
+    type_b_count_field:long;
+    type_c_count_field:long;
 }
 
 table LocalizeFieldExcel {
@@ -1114,21 +1117,21 @@ table MinigameRoadExcel {
 }
 
 table NormalSkillTemplateExcel {
-    index_field:int;
+    index_field:long;
     first_cool_time_field:float;
     cool_time_field:float;
     multi_ani_field:bool;
 }
 
 table ObstacleExcel {
-    index_field:int;
+    index_field:long;
     prefab_name_field:string;
     jump_able_field:bool;
     sub_offset_field:[float];
     x_field:float;
     z_field:float;
-    hp_field:int;
-    max_hp_field:int;
+    hp_field:long;
+    max_hp_field:long;
     block_rate_field:int;
     evasion_rate_field:int;
     destroy_type_field:ObstacleDestroyType;
@@ -1136,7 +1139,7 @@ table ObstacleExcel {
     enemy_point1_osset_field:[float];
     point2_offeset_field:[float];
     enemy_point2_osset_field:[float];
-    sub_obstacle_i_d_field:[int];
+    sub_obstacle_i_d_field:[long];
 }
 
 table PropVector3 {
@@ -1161,16 +1164,16 @@ table ProtocolSettingExcel {
 }
 
 table RecipeCraftExcel {
-    id_field:int;
+    id_field:long;
     dev_name_field:string;
     recipe_type_field:RecipeType;
-    recipe_ingredient_id_field:int;
+    recipe_ingredient_id_field:long;
     recipe_ingredient_dev_name_field:string;
     parcel_type_field:[ParcelType];
-    parcel_id_field:[int];
+    parcel_id_field:[long];
     parcel_dev_name_field:[string];
-    result_amount_min_field:[int];
-    result_amount_max_field:[int];
+    result_amount_min_field:[long];
+    result_amount_max_field:[long];
 }
 
 table Position {
@@ -1204,21 +1207,21 @@ table ScenarioExcel {
 }
 
 table ScenarioReplayExcel {
-    mode_id_field:int;
-    volume_id_field:int;
+    mode_id_field:long;
+    volume_id_field:long;
     replay_type_field:ScenarioModeReplayTypes;
-    chapter_id_field:int;
-    episode_id_field:int;
-    front_scenario_group_id_field:[int];
-    ground_id_field:int;
-    battle_duration_field:int;
-    back_scenario_group_id_field:[int];
+    chapter_id_field:long;
+    episode_id_field:long;
+    front_scenario_group_id_field:[long];
+    ground_id_field:long;
+    battle_duration_field:long;
+    back_scenario_group_id_field:[long];
 }
 
 table ScenarioScriptField1Excel {
-    group_id_field:int;
-    selection_group_field:int;
-    b_g_m_id_field:int;
+    group_id_field:long;
+    selection_group_field:long;
+    b_g_m_id_field:long;
     sound_field:string;
     transition_field:uint;
     b_g_name_field:uint;
@@ -1230,9 +1233,9 @@ table ScenarioScriptField1Excel {
 }
 
 table SpecialLobbyIllustExcel {
-    unique_id_field:int;
+    unique_id_field:long;
     dev_name_field:string;
-    character_costume_unique_id_field:int;
+    character_costume_unique_id_field:long;
     prefab_name_field:string;
     slot_texture_name_field:string;
     reward_texture_name_field:string;
@@ -1248,36 +1251,36 @@ table SystemMailExcel {
     mail_type_field:MailType;
     is_product_mail_field:bool;
     is_variable_expired_day_field:bool;
-    expired_day_field:int;
+    expired_day_field:long;
     sender_field:string;
     comment_field:string;
 }
 
 table TacticArenaSimulatorSettingExcel {
-    order_field:int;
-    repeat_field:int;
+    order_field:long;
+    repeat_field:long;
     attacker_from_field:ArenaSimulatorServer;
-    attacker_user_arena_group_field:int;
-    attacker_user_arena_rank_field:int;
-    attacker_preset_group_id_field:int;
-    attacker_striker_num_field:int;
-    attacker_special_num_field:int;
+    attacker_user_arena_group_field:long;
+    attacker_user_arena_rank_field:long;
+    attacker_preset_group_id_field:long;
+    attacker_striker_num_field:long;
+    attacker_special_num_field:long;
     defender_from_field:ArenaSimulatorServer;
-    defender_user_arena_group_field:int;
-    defender_user_arena_rank_field:int;
-    defender_preset_group_id_field:int;
-    defender_striker_num_field:int;
-    defender_special_num_field:int;
-    ground_id_field:int;
+    defender_user_arena_group_field:long;
+    defender_user_arena_rank_field:long;
+    defender_preset_group_id_field:long;
+    defender_striker_num_field:long;
+    defender_special_num_field:long;
+    ground_id_field:long;
 }
 
 table TacticDamageSimulatorSettingExcel {
     order_field:int;
     repeat_field:int;
-    test_preset_field:int;
-    test_battle_time_field:int;
-    striker_squard_field:int;
-    special_squard_field:int;
+    test_preset_field:long;
+    test_battle_time_field:long;
+    striker_squard_field:long;
+    special_squard_field:long;
     replace_character_cost_regen_field:bool;
     replace_cost_regen_value_field:int;
     use_auto_skill_field:bool;
@@ -1287,22 +1290,32 @@ table TacticDamageSimulatorSettingExcel {
     apply_override_adaptation_field:bool;
     override_favor_level_field:int;
     apply_override_favor_level_field:bool;
-    ground_id_field:int;
-    fixed_character_field:[int];
+    ground_id_field:long;
+    fixed_character_field:[long];
 }
 
 table TacticSimulatorSettingExcel {
-    ground_id_field:int;
-    fixed_echelon_id_field:int;
+    ground_id_field:long;
+    fixed_echelon_id_field:long;
 }
 
 table TacticTimeAttackSimulatorConfigExcel {
-    order_field:int;
-    repeat_field:int;
-    preset_group_id_field:int;
-    attack_striker_num_field:int;
-    attack_special_num_field:int;
-    geas_id_field:int;
+    order_field:long;
+    repeat_field:long;
+    preset_group_id_field:long;
+    attack_striker_num_field:long;
+    attack_special_num_field:long;
+    geas_id_field:long;
+}
+
+table TacticalRelayEchelonBuffExcel {
+    cost_regen_rate_per_favor_rank_field:long;
+    bullet_type_synergy_required_count01_field:int;
+    bullet_type_synergy_rate01_field:long;
+    bullet_type_synergy_required_count02_field:int;
+    bullet_type_synergy_rate02_field:long;
+    bullet_type_synergy_required_count03_field:int;
+    bullet_type_synergy_rate03_field:long;
 }
 
 table TagExcel {
@@ -1311,22 +1324,22 @@ table TagExcel {
 }
 
 table TranscendenceRecipeExcel {
-    id_field:int;
+    id_field:long;
     dev_name_field:string;
     cost_currency_type_field:CurrencyTypes;
-    cost_currency_amount_field:int;
+    cost_currency_amount_field:long;
     parcel_type_field:[ParcelType];
-    parcel_id_field:[int];
+    parcel_id_field:[long];
     parcel_amount_field:[int];
 }
 
 table WeekDungeonFindGiftRewardExcel {
-    stage_reward_id_field:int;
+    stage_reward_id_field:long;
     dev_name_field:string;
     reward_parcel_type_field:[ParcelType];
-    reward_parcel_id_field:[int];
-    reward_parcel_amount_field:[int];
-    reward_parcel_probability_field:[int];
+    reward_parcel_id_field:[long];
+    reward_parcel_amount_field:[long];
+    reward_parcel_probability_field:[long];
     drop_item_model_prefab_path_field:[string];
 }
 
@@ -1642,6 +1655,10 @@ table TacticSimulatorSettingExcelTable {
 
 table TacticTimeAttackSimulatorConfigExcelTable {
     data_list:[TacticTimeAttackSimulatorConfigExcel];
+}
+
+table TacticalRelayEchelonBuffExcelTable {
+    data_list:[TacticalRelayEchelonBuffExcel];
 }
 
 table TagExcelTable {

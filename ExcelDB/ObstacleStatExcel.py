@@ -42,35 +42,35 @@ class ObstacleStatExcel(object):
     def MaxHP1Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ObstacleStatExcel
     def MaxHP100Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ObstacleStatExcel
     def BlockRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ObstacleStatExcel
     def DodgeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ObstacleStatExcel
     def CanNotStandRangeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ObstacleStatExcel
@@ -84,119 +84,119 @@ class ObstacleStatExcel(object):
     def EnhanceLightArmorRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ObstacleStatExcel
     def EnhanceHeavyArmorRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ObstacleStatExcel
     def EnhanceUnarmedRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ObstacleStatExcel
     def EnhanceElasticArmorRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ObstacleStatExcel
     def EnhanceCompositeArmorRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ObstacleStatExcel
     def EnhanceStructureRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ObstacleStatExcel
     def EnhanceNormalArmorRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ObstacleStatExcel
     def ReduceExDamagedRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ObstacleStatExcel
     def ReduceBasicsDamagedRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ObstacleStatExcel
     def ReduceWeakDamagedRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ObstacleStatExcel
     def ReduceResistDamagedRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ObstacleStatExcel
     def AddSummonedObstacleDamagedRatioField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(42))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ObstacleStatExcel
     def DamagedRatioObstacleField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ObstacleStatExcel
     def WeakDamagedRatioField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(46))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ObstacleStatExcel
     def EffectiveDamagedRatioField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ObstacleStatExcel
     def NormalDamagedRatioField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(50))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ObstacleStatExcel
     def ResistDamagedRatioField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(52))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def ObstacleStatExcelStart(builder):
@@ -218,31 +218,31 @@ def AddNameField(builder, nameField):
     ObstacleStatExcelAddNameField(builder, nameField)
 
 def ObstacleStatExcelAddMaxHP1Field(builder, maxHP1Field):
-    builder.PrependInt32Slot(2, maxHP1Field, 0)
+    builder.PrependInt64Slot(2, maxHP1Field, 0)
 
 def AddMaxHP1Field(builder, maxHP1Field):
     ObstacleStatExcelAddMaxHP1Field(builder, maxHP1Field)
 
 def ObstacleStatExcelAddMaxHP100Field(builder, maxHP100Field):
-    builder.PrependInt32Slot(3, maxHP100Field, 0)
+    builder.PrependInt64Slot(3, maxHP100Field, 0)
 
 def AddMaxHP100Field(builder, maxHP100Field):
     ObstacleStatExcelAddMaxHP100Field(builder, maxHP100Field)
 
 def ObstacleStatExcelAddBlockRateField(builder, blockRateField):
-    builder.PrependInt32Slot(4, blockRateField, 0)
+    builder.PrependInt64Slot(4, blockRateField, 0)
 
 def AddBlockRateField(builder, blockRateField):
     ObstacleStatExcelAddBlockRateField(builder, blockRateField)
 
 def ObstacleStatExcelAddDodgeField(builder, dodgeField):
-    builder.PrependInt32Slot(5, dodgeField, 0)
+    builder.PrependInt64Slot(5, dodgeField, 0)
 
 def AddDodgeField(builder, dodgeField):
     ObstacleStatExcelAddDodgeField(builder, dodgeField)
 
 def ObstacleStatExcelAddCanNotStandRangeField(builder, canNotStandRangeField):
-    builder.PrependInt32Slot(6, canNotStandRangeField, 0)
+    builder.PrependInt64Slot(6, canNotStandRangeField, 0)
 
 def AddCanNotStandRangeField(builder, canNotStandRangeField):
     ObstacleStatExcelAddCanNotStandRangeField(builder, canNotStandRangeField)
@@ -254,103 +254,103 @@ def AddHighlightFloaterHeightField(builder, highlightFloaterHeightField):
     ObstacleStatExcelAddHighlightFloaterHeightField(builder, highlightFloaterHeightField)
 
 def ObstacleStatExcelAddEnhanceLightArmorRateField(builder, enhanceLightArmorRateField):
-    builder.PrependInt32Slot(8, enhanceLightArmorRateField, 0)
+    builder.PrependInt64Slot(8, enhanceLightArmorRateField, 0)
 
 def AddEnhanceLightArmorRateField(builder, enhanceLightArmorRateField):
     ObstacleStatExcelAddEnhanceLightArmorRateField(builder, enhanceLightArmorRateField)
 
 def ObstacleStatExcelAddEnhanceHeavyArmorRateField(builder, enhanceHeavyArmorRateField):
-    builder.PrependInt32Slot(9, enhanceHeavyArmorRateField, 0)
+    builder.PrependInt64Slot(9, enhanceHeavyArmorRateField, 0)
 
 def AddEnhanceHeavyArmorRateField(builder, enhanceHeavyArmorRateField):
     ObstacleStatExcelAddEnhanceHeavyArmorRateField(builder, enhanceHeavyArmorRateField)
 
 def ObstacleStatExcelAddEnhanceUnarmedRateField(builder, enhanceUnarmedRateField):
-    builder.PrependInt32Slot(10, enhanceUnarmedRateField, 0)
+    builder.PrependInt64Slot(10, enhanceUnarmedRateField, 0)
 
 def AddEnhanceUnarmedRateField(builder, enhanceUnarmedRateField):
     ObstacleStatExcelAddEnhanceUnarmedRateField(builder, enhanceUnarmedRateField)
 
 def ObstacleStatExcelAddEnhanceElasticArmorRateField(builder, enhanceElasticArmorRateField):
-    builder.PrependInt32Slot(11, enhanceElasticArmorRateField, 0)
+    builder.PrependInt64Slot(11, enhanceElasticArmorRateField, 0)
 
 def AddEnhanceElasticArmorRateField(builder, enhanceElasticArmorRateField):
     ObstacleStatExcelAddEnhanceElasticArmorRateField(builder, enhanceElasticArmorRateField)
 
 def ObstacleStatExcelAddEnhanceCompositeArmorRateField(builder, enhanceCompositeArmorRateField):
-    builder.PrependInt32Slot(12, enhanceCompositeArmorRateField, 0)
+    builder.PrependInt64Slot(12, enhanceCompositeArmorRateField, 0)
 
 def AddEnhanceCompositeArmorRateField(builder, enhanceCompositeArmorRateField):
     ObstacleStatExcelAddEnhanceCompositeArmorRateField(builder, enhanceCompositeArmorRateField)
 
 def ObstacleStatExcelAddEnhanceStructureRateField(builder, enhanceStructureRateField):
-    builder.PrependInt32Slot(13, enhanceStructureRateField, 0)
+    builder.PrependInt64Slot(13, enhanceStructureRateField, 0)
 
 def AddEnhanceStructureRateField(builder, enhanceStructureRateField):
     ObstacleStatExcelAddEnhanceStructureRateField(builder, enhanceStructureRateField)
 
 def ObstacleStatExcelAddEnhanceNormalArmorRateField(builder, enhanceNormalArmorRateField):
-    builder.PrependInt32Slot(14, enhanceNormalArmorRateField, 0)
+    builder.PrependInt64Slot(14, enhanceNormalArmorRateField, 0)
 
 def AddEnhanceNormalArmorRateField(builder, enhanceNormalArmorRateField):
     ObstacleStatExcelAddEnhanceNormalArmorRateField(builder, enhanceNormalArmorRateField)
 
 def ObstacleStatExcelAddReduceExDamagedRateField(builder, reduceExDamagedRateField):
-    builder.PrependInt32Slot(15, reduceExDamagedRateField, 0)
+    builder.PrependInt64Slot(15, reduceExDamagedRateField, 0)
 
 def AddReduceExDamagedRateField(builder, reduceExDamagedRateField):
     ObstacleStatExcelAddReduceExDamagedRateField(builder, reduceExDamagedRateField)
 
 def ObstacleStatExcelAddReduceBasicsDamagedRateField(builder, reduceBasicsDamagedRateField):
-    builder.PrependInt32Slot(16, reduceBasicsDamagedRateField, 0)
+    builder.PrependInt64Slot(16, reduceBasicsDamagedRateField, 0)
 
 def AddReduceBasicsDamagedRateField(builder, reduceBasicsDamagedRateField):
     ObstacleStatExcelAddReduceBasicsDamagedRateField(builder, reduceBasicsDamagedRateField)
 
 def ObstacleStatExcelAddReduceWeakDamagedRateField(builder, reduceWeakDamagedRateField):
-    builder.PrependInt32Slot(17, reduceWeakDamagedRateField, 0)
+    builder.PrependInt64Slot(17, reduceWeakDamagedRateField, 0)
 
 def AddReduceWeakDamagedRateField(builder, reduceWeakDamagedRateField):
     ObstacleStatExcelAddReduceWeakDamagedRateField(builder, reduceWeakDamagedRateField)
 
 def ObstacleStatExcelAddReduceResistDamagedRateField(builder, reduceResistDamagedRateField):
-    builder.PrependInt32Slot(18, reduceResistDamagedRateField, 0)
+    builder.PrependInt64Slot(18, reduceResistDamagedRateField, 0)
 
 def AddReduceResistDamagedRateField(builder, reduceResistDamagedRateField):
     ObstacleStatExcelAddReduceResistDamagedRateField(builder, reduceResistDamagedRateField)
 
 def ObstacleStatExcelAddAddSummonedObstacleDamagedRatioField(builder, addSummonedObstacleDamagedRatioField):
-    builder.PrependInt32Slot(19, addSummonedObstacleDamagedRatioField, 0)
+    builder.PrependInt64Slot(19, addSummonedObstacleDamagedRatioField, 0)
 
 def AddAddSummonedObstacleDamagedRatioField(builder, addSummonedObstacleDamagedRatioField):
     ObstacleStatExcelAddAddSummonedObstacleDamagedRatioField(builder, addSummonedObstacleDamagedRatioField)
 
 def ObstacleStatExcelAddDamagedRatioObstacleField(builder, damagedRatioObstacleField):
-    builder.PrependInt32Slot(20, damagedRatioObstacleField, 0)
+    builder.PrependInt64Slot(20, damagedRatioObstacleField, 0)
 
 def AddDamagedRatioObstacleField(builder, damagedRatioObstacleField):
     ObstacleStatExcelAddDamagedRatioObstacleField(builder, damagedRatioObstacleField)
 
 def ObstacleStatExcelAddWeakDamagedRatioField(builder, weakDamagedRatioField):
-    builder.PrependInt32Slot(21, weakDamagedRatioField, 0)
+    builder.PrependInt64Slot(21, weakDamagedRatioField, 0)
 
 def AddWeakDamagedRatioField(builder, weakDamagedRatioField):
     ObstacleStatExcelAddWeakDamagedRatioField(builder, weakDamagedRatioField)
 
 def ObstacleStatExcelAddEffectiveDamagedRatioField(builder, effectiveDamagedRatioField):
-    builder.PrependInt32Slot(22, effectiveDamagedRatioField, 0)
+    builder.PrependInt64Slot(22, effectiveDamagedRatioField, 0)
 
 def AddEffectiveDamagedRatioField(builder, effectiveDamagedRatioField):
     ObstacleStatExcelAddEffectiveDamagedRatioField(builder, effectiveDamagedRatioField)
 
 def ObstacleStatExcelAddNormalDamagedRatioField(builder, normalDamagedRatioField):
-    builder.PrependInt32Slot(23, normalDamagedRatioField, 0)
+    builder.PrependInt64Slot(23, normalDamagedRatioField, 0)
 
 def AddNormalDamagedRatioField(builder, normalDamagedRatioField):
     ObstacleStatExcelAddNormalDamagedRatioField(builder, normalDamagedRatioField)
 
 def ObstacleStatExcelAddResistDamagedRatioField(builder, resistDamagedRatioField):
-    builder.PrependInt32Slot(24, resistDamagedRatioField, 0)
+    builder.PrependInt64Slot(24, resistDamagedRatioField, 0)
 
 def AddResistDamagedRatioField(builder, resistDamagedRatioField):
     ObstacleStatExcelAddResistDamagedRatioField(builder, resistDamagedRatioField)

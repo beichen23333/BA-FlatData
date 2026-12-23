@@ -28,7 +28,7 @@ class TimeAttackDungeonSeasonManageExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TimeAttackDungeonSeasonManageExcel
@@ -56,14 +56,14 @@ class TimeAttackDungeonSeasonManageExcel(object):
     def UISlotField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TimeAttackDungeonSeasonManageExcel
     def DungeonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TimeAttackDungeonSeasonManageExcel
@@ -71,14 +71,14 @@ class TimeAttackDungeonSeasonManageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # TimeAttackDungeonSeasonManageExcel
     def DifficultyGeasFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # TimeAttackDungeonSeasonManageExcel
@@ -97,14 +97,14 @@ class TimeAttackDungeonSeasonManageExcel(object):
     def TimeAttackDungeonRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TimeAttackDungeonSeasonManageExcel
     def RoomLifeTimeInSecondsField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def TimeAttackDungeonSeasonManageExcelStart(builder):
@@ -114,7 +114,7 @@ def Start(builder):
     TimeAttackDungeonSeasonManageExcelStart(builder)
 
 def TimeAttackDungeonSeasonManageExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     TimeAttackDungeonSeasonManageExcelAddIdField(builder, idField)
@@ -138,13 +138,13 @@ def AddEndDateField(builder, endDateField):
     TimeAttackDungeonSeasonManageExcelAddEndDateField(builder, endDateField)
 
 def TimeAttackDungeonSeasonManageExcelAddUISlotField(builder, uISlotField):
-    builder.PrependInt32Slot(4, uISlotField, 0)
+    builder.PrependInt64Slot(4, uISlotField, 0)
 
 def AddUISlotField(builder, uISlotField):
     TimeAttackDungeonSeasonManageExcelAddUISlotField(builder, uISlotField)
 
 def TimeAttackDungeonSeasonManageExcelAddDungeonIdField(builder, dungeonIdField):
-    builder.PrependInt32Slot(5, dungeonIdField, 0)
+    builder.PrependInt64Slot(5, dungeonIdField, 0)
 
 def AddDungeonIdField(builder, dungeonIdField):
     TimeAttackDungeonSeasonManageExcelAddDungeonIdField(builder, dungeonIdField)
@@ -156,19 +156,19 @@ def AddDifficultyGeasField(builder, difficultyGeasField):
     TimeAttackDungeonSeasonManageExcelAddDifficultyGeasField(builder, difficultyGeasField)
 
 def TimeAttackDungeonSeasonManageExcelStartDifficultyGeasFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartDifficultyGeasFieldVector(builder, numElems: int) -> int:
     return TimeAttackDungeonSeasonManageExcelStartDifficultyGeasFieldVector(builder, numElems)
 
 def TimeAttackDungeonSeasonManageExcelAddTimeAttackDungeonRewardIdField(builder, timeAttackDungeonRewardIdField):
-    builder.PrependInt32Slot(7, timeAttackDungeonRewardIdField, 0)
+    builder.PrependInt64Slot(7, timeAttackDungeonRewardIdField, 0)
 
 def AddTimeAttackDungeonRewardIdField(builder, timeAttackDungeonRewardIdField):
     TimeAttackDungeonSeasonManageExcelAddTimeAttackDungeonRewardIdField(builder, timeAttackDungeonRewardIdField)
 
 def TimeAttackDungeonSeasonManageExcelAddRoomLifeTimeInSecondsField(builder, roomLifeTimeInSecondsField):
-    builder.PrependInt32Slot(8, roomLifeTimeInSecondsField, 0)
+    builder.PrependInt64Slot(8, roomLifeTimeInSecondsField, 0)
 
 def AddRoomLifeTimeInSecondsField(builder, roomLifeTimeInSecondsField):
     TimeAttackDungeonSeasonManageExcelAddRoomLifeTimeInSecondsField(builder, roomLifeTimeInSecondsField)

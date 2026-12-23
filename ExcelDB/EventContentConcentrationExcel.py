@@ -28,14 +28,14 @@ class EventContentConcentrationExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentConcentrationExcel
     def CostGoodsIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentConcentrationExcel
@@ -80,13 +80,13 @@ def Start(builder):
     EventContentConcentrationExcelStart(builder)
 
 def EventContentConcentrationExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentConcentrationExcelAddEventContentIdField(builder, eventContentIdField)
 
 def EventContentConcentrationExcelAddCostGoodsIdField(builder, costGoodsIdField):
-    builder.PrependInt32Slot(1, costGoodsIdField, 0)
+    builder.PrependInt64Slot(1, costGoodsIdField, 0)
 
 def AddCostGoodsIdField(builder, costGoodsIdField):
     EventContentConcentrationExcelAddCostGoodsIdField(builder, costGoodsIdField)

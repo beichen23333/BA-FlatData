@@ -28,14 +28,14 @@ class ProductAutoSelectionGroupExcel(object):
     def ProductAutoSelectionGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ProductAutoSelectionGroupExcel
     def CharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ProductAutoSelectionGroupExcel
@@ -70,14 +70,14 @@ class ProductAutoSelectionGroupExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ProductAutoSelectionGroupExcel
     def RewardParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ProductAutoSelectionGroupExcel
@@ -97,14 +97,14 @@ class ProductAutoSelectionGroupExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ProductAutoSelectionGroupExcel
     def ResultAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ProductAutoSelectionGroupExcel
@@ -130,7 +130,7 @@ class ProductAutoSelectionGroupExcel(object):
     def ConditionParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def ProductAutoSelectionGroupExcelStart(builder):
@@ -140,13 +140,13 @@ def Start(builder):
     ProductAutoSelectionGroupExcelStart(builder)
 
 def ProductAutoSelectionGroupExcelAddProductAutoSelectionGroupIdField(builder, productAutoSelectionGroupIdField):
-    builder.PrependInt32Slot(0, productAutoSelectionGroupIdField, 0)
+    builder.PrependInt64Slot(0, productAutoSelectionGroupIdField, 0)
 
 def AddProductAutoSelectionGroupIdField(builder, productAutoSelectionGroupIdField):
     ProductAutoSelectionGroupExcelAddProductAutoSelectionGroupIdField(builder, productAutoSelectionGroupIdField)
 
 def ProductAutoSelectionGroupExcelAddCharacterIdField(builder, characterIdField):
-    builder.PrependInt32Slot(1, characterIdField, 0)
+    builder.PrependInt64Slot(1, characterIdField, 0)
 
 def AddCharacterIdField(builder, characterIdField):
     ProductAutoSelectionGroupExcelAddCharacterIdField(builder, characterIdField)
@@ -170,7 +170,7 @@ def AddRewardParcelIdField(builder, rewardParcelIdField):
     ProductAutoSelectionGroupExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def ProductAutoSelectionGroupExcelStartRewardParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelIdFieldVector(builder, numElems: int) -> int:
     return ProductAutoSelectionGroupExcelStartRewardParcelIdFieldVector(builder, numElems)
@@ -182,7 +182,7 @@ def AddResultAmountField(builder, resultAmountField):
     ProductAutoSelectionGroupExcelAddResultAmountField(builder, resultAmountField)
 
 def ProductAutoSelectionGroupExcelStartResultAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartResultAmountFieldVector(builder, numElems: int) -> int:
     return ProductAutoSelectionGroupExcelStartResultAmountFieldVector(builder, numElems)
@@ -194,7 +194,7 @@ def AddConditionParcelTypeField(builder, conditionParcelTypeField):
     ProductAutoSelectionGroupExcelAddConditionParcelTypeField(builder, conditionParcelTypeField)
 
 def ProductAutoSelectionGroupExcelAddConditionParcelIdField(builder, conditionParcelIdField):
-    builder.PrependInt32Slot(6, conditionParcelIdField, 0)
+    builder.PrependInt64Slot(6, conditionParcelIdField, 0)
 
 def AddConditionParcelIdField(builder, conditionParcelIdField):
     ProductAutoSelectionGroupExcelAddConditionParcelIdField(builder, conditionParcelIdField)

@@ -28,14 +28,14 @@ class MinigameTBGEncounterOptionExcel(object):
     def OptionGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGEncounterOptionExcel
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGEncounterOptionExcel
@@ -63,7 +63,7 @@ class MinigameTBGEncounterOptionExcel(object):
     def OptionSuccessRewardGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGEncounterOptionExcel
@@ -115,13 +115,13 @@ def Start(builder):
     MinigameTBGEncounterOptionExcelStart(builder)
 
 def MinigameTBGEncounterOptionExcelAddOptionGroupIdField(builder, optionGroupIdField):
-    builder.PrependInt32Slot(0, optionGroupIdField, 0)
+    builder.PrependInt64Slot(0, optionGroupIdField, 0)
 
 def AddOptionGroupIdField(builder, optionGroupIdField):
     MinigameTBGEncounterOptionExcelAddOptionGroupIdField(builder, optionGroupIdField)
 
 def MinigameTBGEncounterOptionExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(1, uniqueIdField, 0)
+    builder.PrependInt64Slot(1, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     MinigameTBGEncounterOptionExcelAddUniqueIdField(builder, uniqueIdField)
@@ -145,7 +145,7 @@ def AddOptionSuccessLocalizeField(builder, optionSuccessLocalizeField):
     MinigameTBGEncounterOptionExcelAddOptionSuccessLocalizeField(builder, optionSuccessLocalizeField)
 
 def MinigameTBGEncounterOptionExcelAddOptionSuccessRewardGroupIdField(builder, optionSuccessRewardGroupIdField):
-    builder.PrependInt32Slot(5, optionSuccessRewardGroupIdField, 0)
+    builder.PrependInt64Slot(5, optionSuccessRewardGroupIdField, 0)
 
 def AddOptionSuccessRewardGroupIdField(builder, optionSuccessRewardGroupIdField):
     MinigameTBGEncounterOptionExcelAddOptionSuccessRewardGroupIdField(builder, optionSuccessRewardGroupIdField)

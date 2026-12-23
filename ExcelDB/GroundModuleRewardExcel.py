@@ -42,21 +42,21 @@ class GroundModuleRewardExcel(object):
     def RewardParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GroundModuleRewardExcel
     def RewardParcelAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GroundModuleRewardExcel
     def RewardParcelProbabilityField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GroundModuleRewardExcel
@@ -92,19 +92,19 @@ def AddRewardParcelTypeField(builder, rewardParcelTypeField):
     GroundModuleRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
 
 def GroundModuleRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField):
-    builder.PrependInt32Slot(2, rewardParcelIdField, 0)
+    builder.PrependInt64Slot(2, rewardParcelIdField, 0)
 
 def AddRewardParcelIdField(builder, rewardParcelIdField):
     GroundModuleRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def GroundModuleRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField):
-    builder.PrependInt32Slot(3, rewardParcelAmountField, 0)
+    builder.PrependInt64Slot(3, rewardParcelAmountField, 0)
 
 def AddRewardParcelAmountField(builder, rewardParcelAmountField):
     GroundModuleRewardExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)
 
 def GroundModuleRewardExcelAddRewardParcelProbabilityField(builder, rewardParcelProbabilityField):
-    builder.PrependInt32Slot(4, rewardParcelProbabilityField, 0)
+    builder.PrependInt64Slot(4, rewardParcelProbabilityField, 0)
 
 def AddRewardParcelProbabilityField(builder, rewardParcelProbabilityField):
     GroundModuleRewardExcelAddRewardParcelProbabilityField(builder, rewardParcelProbabilityField)

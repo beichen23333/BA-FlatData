@@ -28,7 +28,7 @@ class EliminateRaidStageLimitedRewardExcel(object):
     def LimitedRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidStageLimitedRewardExcel
@@ -63,14 +63,14 @@ class EliminateRaidStageLimitedRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EliminateRaidStageLimitedRewardExcel
     def LimitedRewardParcelUniqueIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EliminateRaidStageLimitedRewardExcel
@@ -90,14 +90,14 @@ class EliminateRaidStageLimitedRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EliminateRaidStageLimitedRewardExcel
     def LimitedRewardAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EliminateRaidStageLimitedRewardExcel
@@ -119,7 +119,7 @@ def Start(builder):
     EliminateRaidStageLimitedRewardExcelStart(builder)
 
 def EliminateRaidStageLimitedRewardExcelAddLimitedRewardIdField(builder, limitedRewardIdField):
-    builder.PrependInt32Slot(0, limitedRewardIdField, 0)
+    builder.PrependInt64Slot(0, limitedRewardIdField, 0)
 
 def AddLimitedRewardIdField(builder, limitedRewardIdField):
     EliminateRaidStageLimitedRewardExcelAddLimitedRewardIdField(builder, limitedRewardIdField)
@@ -143,7 +143,7 @@ def AddLimitedRewardParcelUniqueIdField(builder, limitedRewardParcelUniqueIdFiel
     EliminateRaidStageLimitedRewardExcelAddLimitedRewardParcelUniqueIdField(builder, limitedRewardParcelUniqueIdField)
 
 def EliminateRaidStageLimitedRewardExcelStartLimitedRewardParcelUniqueIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartLimitedRewardParcelUniqueIdFieldVector(builder, numElems: int) -> int:
     return EliminateRaidStageLimitedRewardExcelStartLimitedRewardParcelUniqueIdFieldVector(builder, numElems)
@@ -155,7 +155,7 @@ def AddLimitedRewardAmountField(builder, limitedRewardAmountField):
     EliminateRaidStageLimitedRewardExcelAddLimitedRewardAmountField(builder, limitedRewardAmountField)
 
 def EliminateRaidStageLimitedRewardExcelStartLimitedRewardAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartLimitedRewardAmountFieldVector(builder, numElems: int) -> int:
     return EliminateRaidStageLimitedRewardExcelStartLimitedRewardAmountFieldVector(builder, numElems)

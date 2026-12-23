@@ -28,21 +28,21 @@ class ShopRecruitMileageExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitMileageExcel
     def MileageGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitMileageExcel
     def MileageRewardGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitMileageExcel
@@ -56,7 +56,7 @@ class ShopRecruitMileageExcel(object):
     def RequiredRecruitAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitMileageExcel
@@ -91,14 +91,14 @@ class ShopRecruitMileageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ShopRecruitMileageExcel
     def RewardParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ShopRecruitMileageExcel
@@ -118,14 +118,14 @@ class ShopRecruitMileageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ShopRecruitMileageExcel
     def RewardParcelAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ShopRecruitMileageExcel
@@ -147,19 +147,19 @@ def Start(builder):
     ShopRecruitMileageExcelStart(builder)
 
 def ShopRecruitMileageExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     ShopRecruitMileageExcelAddIdField(builder, idField)
 
 def ShopRecruitMileageExcelAddMileageGroupIdField(builder, mileageGroupIdField):
-    builder.PrependInt32Slot(1, mileageGroupIdField, 0)
+    builder.PrependInt64Slot(1, mileageGroupIdField, 0)
 
 def AddMileageGroupIdField(builder, mileageGroupIdField):
     ShopRecruitMileageExcelAddMileageGroupIdField(builder, mileageGroupIdField)
 
 def ShopRecruitMileageExcelAddMileageRewardGroupIdField(builder, mileageRewardGroupIdField):
-    builder.PrependInt32Slot(2, mileageRewardGroupIdField, 0)
+    builder.PrependInt64Slot(2, mileageRewardGroupIdField, 0)
 
 def AddMileageRewardGroupIdField(builder, mileageRewardGroupIdField):
     ShopRecruitMileageExcelAddMileageRewardGroupIdField(builder, mileageRewardGroupIdField)
@@ -171,7 +171,7 @@ def AddIsLoopField(builder, isLoopField):
     ShopRecruitMileageExcelAddIsLoopField(builder, isLoopField)
 
 def ShopRecruitMileageExcelAddRequiredRecruitAmountField(builder, requiredRecruitAmountField):
-    builder.PrependInt32Slot(4, requiredRecruitAmountField, 0)
+    builder.PrependInt64Slot(4, requiredRecruitAmountField, 0)
 
 def AddRequiredRecruitAmountField(builder, requiredRecruitAmountField):
     ShopRecruitMileageExcelAddRequiredRecruitAmountField(builder, requiredRecruitAmountField)
@@ -195,7 +195,7 @@ def AddRewardParcelIdField(builder, rewardParcelIdField):
     ShopRecruitMileageExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def ShopRecruitMileageExcelStartRewardParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelIdFieldVector(builder, numElems: int) -> int:
     return ShopRecruitMileageExcelStartRewardParcelIdFieldVector(builder, numElems)
@@ -207,7 +207,7 @@ def AddRewardParcelAmountField(builder, rewardParcelAmountField):
     ShopRecruitMileageExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)
 
 def ShopRecruitMileageExcelStartRewardParcelAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelAmountFieldVector(builder, numElems: int) -> int:
     return ShopRecruitMileageExcelStartRewardParcelAmountFieldVector(builder, numElems)

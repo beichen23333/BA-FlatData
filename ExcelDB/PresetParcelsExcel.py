@@ -35,21 +35,21 @@ class PresetParcelsExcel(object):
     def ParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PresetParcelsExcel
     def PresetGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PresetParcelsExcel
     def ParcelAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def PresetParcelsExcelStart(builder):
@@ -65,19 +65,19 @@ def AddParcelTypeField(builder, parcelTypeField):
     PresetParcelsExcelAddParcelTypeField(builder, parcelTypeField)
 
 def PresetParcelsExcelAddParcelIdField(builder, parcelIdField):
-    builder.PrependInt32Slot(1, parcelIdField, 0)
+    builder.PrependInt64Slot(1, parcelIdField, 0)
 
 def AddParcelIdField(builder, parcelIdField):
     PresetParcelsExcelAddParcelIdField(builder, parcelIdField)
 
 def PresetParcelsExcelAddPresetGroupIdField(builder, presetGroupIdField):
-    builder.PrependInt32Slot(2, presetGroupIdField, 0)
+    builder.PrependInt64Slot(2, presetGroupIdField, 0)
 
 def AddPresetGroupIdField(builder, presetGroupIdField):
     PresetParcelsExcelAddPresetGroupIdField(builder, presetGroupIdField)
 
 def PresetParcelsExcelAddParcelAmountField(builder, parcelAmountField):
-    builder.PrependInt32Slot(3, parcelAmountField, 0)
+    builder.PrependInt64Slot(3, parcelAmountField, 0)
 
 def AddParcelAmountField(builder, parcelAmountField):
     PresetParcelsExcelAddParcelAmountField(builder, parcelAmountField)

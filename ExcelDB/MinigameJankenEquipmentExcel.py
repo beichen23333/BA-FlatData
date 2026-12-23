@@ -28,21 +28,21 @@ class MinigameJankenEquipmentExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenEquipmentExcel
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenEquipmentExcel
     def EquipmentGroupField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenEquipmentExcel
@@ -63,21 +63,21 @@ class MinigameJankenEquipmentExcel(object):
     def UnlockConditionStageField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenEquipmentExcel
     def AttackPowerField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenEquipmentExcel
     def HitPointField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenEquipmentExcel
@@ -101,19 +101,19 @@ def Start(builder):
     MinigameJankenEquipmentExcelStart(builder)
 
 def MinigameJankenEquipmentExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     MinigameJankenEquipmentExcelAddIdField(builder, idField)
 
 def MinigameJankenEquipmentExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(1, eventContentIdField, 0)
+    builder.PrependInt64Slot(1, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MinigameJankenEquipmentExcelAddEventContentIdField(builder, eventContentIdField)
 
 def MinigameJankenEquipmentExcelAddEquipmentGroupField(builder, equipmentGroupField):
-    builder.PrependInt32Slot(2, equipmentGroupField, 0)
+    builder.PrependInt64Slot(2, equipmentGroupField, 0)
 
 def AddEquipmentGroupField(builder, equipmentGroupField):
     MinigameJankenEquipmentExcelAddEquipmentGroupField(builder, equipmentGroupField)
@@ -131,19 +131,19 @@ def AddLocalizeIdField(builder, localizeIdField):
     MinigameJankenEquipmentExcelAddLocalizeIdField(builder, localizeIdField)
 
 def MinigameJankenEquipmentExcelAddUnlockConditionStageField(builder, unlockConditionStageField):
-    builder.PrependInt32Slot(5, unlockConditionStageField, 0)
+    builder.PrependInt64Slot(5, unlockConditionStageField, 0)
 
 def AddUnlockConditionStageField(builder, unlockConditionStageField):
     MinigameJankenEquipmentExcelAddUnlockConditionStageField(builder, unlockConditionStageField)
 
 def MinigameJankenEquipmentExcelAddAttackPowerField(builder, attackPowerField):
-    builder.PrependInt32Slot(6, attackPowerField, 0)
+    builder.PrependInt64Slot(6, attackPowerField, 0)
 
 def AddAttackPowerField(builder, attackPowerField):
     MinigameJankenEquipmentExcelAddAttackPowerField(builder, attackPowerField)
 
 def MinigameJankenEquipmentExcelAddHitPointField(builder, hitPointField):
-    builder.PrependInt32Slot(7, hitPointField, 0)
+    builder.PrependInt64Slot(7, hitPointField, 0)
 
 def AddHitPointField(builder, hitPointField):
     MinigameJankenEquipmentExcelAddHitPointField(builder, hitPointField)

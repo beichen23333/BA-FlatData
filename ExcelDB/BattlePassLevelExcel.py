@@ -28,14 +28,14 @@ class BattlePassLevelExcel(object):
     def BattlePassIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassLevelExcel
     def LevelField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassLevelExcel
@@ -52,13 +52,13 @@ def Start(builder):
     BattlePassLevelExcelStart(builder)
 
 def BattlePassLevelExcelAddBattlePassIdField(builder, battlePassIdField):
-    builder.PrependInt32Slot(0, battlePassIdField, 0)
+    builder.PrependInt64Slot(0, battlePassIdField, 0)
 
 def AddBattlePassIdField(builder, battlePassIdField):
     BattlePassLevelExcelAddBattlePassIdField(builder, battlePassIdField)
 
 def BattlePassLevelExcelAddLevelField(builder, levelField):
-    builder.PrependInt32Slot(1, levelField, 0)
+    builder.PrependInt64Slot(1, levelField, 0)
 
 def AddLevelField(builder, levelField):
     BattlePassLevelExcelAddLevelField(builder, levelField)

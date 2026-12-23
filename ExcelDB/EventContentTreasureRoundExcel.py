@@ -28,7 +28,7 @@ class EventContentTreasureRoundExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentTreasureRoundExcel
@@ -76,14 +76,14 @@ class EventContentTreasureRoundExcel(object):
     def CellCheckGoodsIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentTreasureRoundExcel
     def CellRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentTreasureRoundExcel
@@ -91,14 +91,14 @@ class EventContentTreasureRoundExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EventContentTreasureRoundExcel
     def RewardIDFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EventContentTreasureRoundExcel
@@ -151,7 +151,7 @@ class EventContentTreasureRoundExcel(object):
     def CertainOpenGoodsIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentTreasureRoundExcel
@@ -168,7 +168,7 @@ def Start(builder):
     EventContentTreasureRoundExcelStart(builder)
 
 def EventContentTreasureRoundExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentTreasureRoundExcelAddEventContentIdField(builder, eventContentIdField)
@@ -198,13 +198,13 @@ def AddCellVisualSortUnstructedField(builder, cellVisualSortUnstructedField):
     EventContentTreasureRoundExcelAddCellVisualSortUnstructedField(builder, cellVisualSortUnstructedField)
 
 def EventContentTreasureRoundExcelAddCellCheckGoodsIdField(builder, cellCheckGoodsIdField):
-    builder.PrependInt32Slot(4, cellCheckGoodsIdField, 0)
+    builder.PrependInt64Slot(4, cellCheckGoodsIdField, 0)
 
 def AddCellCheckGoodsIdField(builder, cellCheckGoodsIdField):
     EventContentTreasureRoundExcelAddCellCheckGoodsIdField(builder, cellCheckGoodsIdField)
 
 def EventContentTreasureRoundExcelAddCellRewardIdField(builder, cellRewardIdField):
-    builder.PrependInt32Slot(5, cellRewardIdField, 0)
+    builder.PrependInt64Slot(5, cellRewardIdField, 0)
 
 def AddCellRewardIdField(builder, cellRewardIdField):
     EventContentTreasureRoundExcelAddCellRewardIdField(builder, cellRewardIdField)
@@ -216,7 +216,7 @@ def AddRewardIDField(builder, rewardIDField):
     EventContentTreasureRoundExcelAddRewardIDField(builder, rewardIDField)
 
 def EventContentTreasureRoundExcelStartRewardIDFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardIDFieldVector(builder, numElems: int) -> int:
     return EventContentTreasureRoundExcelStartRewardIDFieldVector(builder, numElems)
@@ -240,7 +240,7 @@ def AddTreasureCellImagePathField(builder, treasureCellImagePathField):
     EventContentTreasureRoundExcelAddTreasureCellImagePathField(builder, treasureCellImagePathField)
 
 def EventContentTreasureRoundExcelAddCertainOpenGoodsIdField(builder, certainOpenGoodsIdField):
-    builder.PrependInt32Slot(9, certainOpenGoodsIdField, 0)
+    builder.PrependInt64Slot(9, certainOpenGoodsIdField, 0)
 
 def AddCertainOpenGoodsIdField(builder, certainOpenGoodsIdField):
     EventContentTreasureRoundExcelAddCertainOpenGoodsIdField(builder, certainOpenGoodsIdField)

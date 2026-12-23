@@ -28,14 +28,14 @@ class MiniGameRhythmExcel(object):
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRhythmExcel
     def RhythmBgmIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRhythmExcel
@@ -63,63 +63,63 @@ class MiniGameRhythmExcel(object):
     def OpenStageScoreAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRhythmExcel
     def MaxHpField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRhythmExcel
     def MissDamageField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRhythmExcel
     def CriticalHPRestoreValueField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRhythmExcel
     def MaxScoreField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRhythmExcel
     def FeverScoreRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRhythmExcel
     def NoteScoreRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRhythmExcel
     def ComboScoreRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRhythmExcel
     def AttackScoreRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRhythmExcel
@@ -140,7 +140,7 @@ class MiniGameRhythmExcel(object):
     def MaxHpScoreField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRhythmExcel
@@ -171,13 +171,13 @@ def Start(builder):
     MiniGameRhythmExcelStart(builder)
 
 def MiniGameRhythmExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(0, uniqueIdField, 0)
+    builder.PrependInt64Slot(0, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     MiniGameRhythmExcelAddUniqueIdField(builder, uniqueIdField)
 
 def MiniGameRhythmExcelAddRhythmBgmIdField(builder, rhythmBgmIdField):
-    builder.PrependInt32Slot(1, rhythmBgmIdField, 0)
+    builder.PrependInt64Slot(1, rhythmBgmIdField, 0)
 
 def AddRhythmBgmIdField(builder, rhythmBgmIdField):
     MiniGameRhythmExcelAddRhythmBgmIdField(builder, rhythmBgmIdField)
@@ -201,55 +201,55 @@ def AddIsSpecialField(builder, isSpecialField):
     MiniGameRhythmExcelAddIsSpecialField(builder, isSpecialField)
 
 def MiniGameRhythmExcelAddOpenStageScoreAmountField(builder, openStageScoreAmountField):
-    builder.PrependInt32Slot(5, openStageScoreAmountField, 0)
+    builder.PrependInt64Slot(5, openStageScoreAmountField, 0)
 
 def AddOpenStageScoreAmountField(builder, openStageScoreAmountField):
     MiniGameRhythmExcelAddOpenStageScoreAmountField(builder, openStageScoreAmountField)
 
 def MiniGameRhythmExcelAddMaxHpField(builder, maxHpField):
-    builder.PrependInt32Slot(6, maxHpField, 0)
+    builder.PrependInt64Slot(6, maxHpField, 0)
 
 def AddMaxHpField(builder, maxHpField):
     MiniGameRhythmExcelAddMaxHpField(builder, maxHpField)
 
 def MiniGameRhythmExcelAddMissDamageField(builder, missDamageField):
-    builder.PrependInt32Slot(7, missDamageField, 0)
+    builder.PrependInt64Slot(7, missDamageField, 0)
 
 def AddMissDamageField(builder, missDamageField):
     MiniGameRhythmExcelAddMissDamageField(builder, missDamageField)
 
 def MiniGameRhythmExcelAddCriticalHPRestoreValueField(builder, criticalHPRestoreValueField):
-    builder.PrependInt32Slot(8, criticalHPRestoreValueField, 0)
+    builder.PrependInt64Slot(8, criticalHPRestoreValueField, 0)
 
 def AddCriticalHPRestoreValueField(builder, criticalHPRestoreValueField):
     MiniGameRhythmExcelAddCriticalHPRestoreValueField(builder, criticalHPRestoreValueField)
 
 def MiniGameRhythmExcelAddMaxScoreField(builder, maxScoreField):
-    builder.PrependInt32Slot(9, maxScoreField, 0)
+    builder.PrependInt64Slot(9, maxScoreField, 0)
 
 def AddMaxScoreField(builder, maxScoreField):
     MiniGameRhythmExcelAddMaxScoreField(builder, maxScoreField)
 
 def MiniGameRhythmExcelAddFeverScoreRateField(builder, feverScoreRateField):
-    builder.PrependInt32Slot(10, feverScoreRateField, 0)
+    builder.PrependInt64Slot(10, feverScoreRateField, 0)
 
 def AddFeverScoreRateField(builder, feverScoreRateField):
     MiniGameRhythmExcelAddFeverScoreRateField(builder, feverScoreRateField)
 
 def MiniGameRhythmExcelAddNoteScoreRateField(builder, noteScoreRateField):
-    builder.PrependInt32Slot(11, noteScoreRateField, 0)
+    builder.PrependInt64Slot(11, noteScoreRateField, 0)
 
 def AddNoteScoreRateField(builder, noteScoreRateField):
     MiniGameRhythmExcelAddNoteScoreRateField(builder, noteScoreRateField)
 
 def MiniGameRhythmExcelAddComboScoreRateField(builder, comboScoreRateField):
-    builder.PrependInt32Slot(12, comboScoreRateField, 0)
+    builder.PrependInt64Slot(12, comboScoreRateField, 0)
 
 def AddComboScoreRateField(builder, comboScoreRateField):
     MiniGameRhythmExcelAddComboScoreRateField(builder, comboScoreRateField)
 
 def MiniGameRhythmExcelAddAttackScoreRateField(builder, attackScoreRateField):
-    builder.PrependInt32Slot(13, attackScoreRateField, 0)
+    builder.PrependInt64Slot(13, attackScoreRateField, 0)
 
 def AddAttackScoreRateField(builder, attackScoreRateField):
     MiniGameRhythmExcelAddAttackScoreRateField(builder, attackScoreRateField)
@@ -267,7 +267,7 @@ def AddFeverAttackRateField(builder, feverAttackRateField):
     MiniGameRhythmExcelAddFeverAttackRateField(builder, feverAttackRateField)
 
 def MiniGameRhythmExcelAddMaxHpScoreField(builder, maxHpScoreField):
-    builder.PrependInt32Slot(16, maxHpScoreField, 0)
+    builder.PrependInt64Slot(16, maxHpScoreField, 0)
 
 def AddMaxHpScoreField(builder, maxHpScoreField):
     MiniGameRhythmExcelAddMaxHpScoreField(builder, maxHpScoreField)

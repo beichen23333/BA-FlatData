@@ -28,7 +28,7 @@ class CharacterEngraveExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterEngraveExcel
@@ -42,7 +42,7 @@ class CharacterEngraveExcel(object):
     def NodeTreeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def CharacterEngraveExcelStart(builder):
@@ -52,7 +52,7 @@ def Start(builder):
     CharacterEngraveExcelStart(builder)
 
 def CharacterEngraveExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     CharacterEngraveExcelAddIdField(builder, idField)
@@ -64,7 +64,7 @@ def AddUnlockAllNodeField(builder, unlockAllNodeField):
     CharacterEngraveExcelAddUnlockAllNodeField(builder, unlockAllNodeField)
 
 def CharacterEngraveExcelAddNodeTreeIdField(builder, nodeTreeIdField):
-    builder.PrependInt32Slot(2, nodeTreeIdField, 0)
+    builder.PrependInt64Slot(2, nodeTreeIdField, 0)
 
 def AddNodeTreeIdField(builder, nodeTreeIdField):
     CharacterEngraveExcelAddNodeTreeIdField(builder, nodeTreeIdField)

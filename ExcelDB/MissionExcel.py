@@ -28,7 +28,7 @@ class MissionExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MissionExcel
@@ -98,7 +98,7 @@ class MissionExcel(object):
     def EndDayField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MissionExcel
@@ -119,7 +119,7 @@ class MissionExcel(object):
     def DisplayOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MissionExcel
@@ -127,14 +127,14 @@ class MissionExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MissionExcel
     def PreMissionIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MissionExcel
@@ -160,7 +160,7 @@ class MissionExcel(object):
     def AccountLevelField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MissionExcel
@@ -214,7 +214,7 @@ class MissionExcel(object):
     def ChallengeStageShortcutField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(42))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MissionExcel
@@ -228,7 +228,7 @@ class MissionExcel(object):
     def CompleteConditionCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(46))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MissionExcel
@@ -236,14 +236,14 @@ class MissionExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MissionExcel
     def CompleteConditionParameterFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MissionExcel
@@ -324,14 +324,14 @@ class MissionExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(56))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MissionExcel
     def MissionRewardParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(56))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MissionExcel
@@ -380,7 +380,7 @@ def Start(builder):
     MissionExcelStart(builder)
 
 def MissionExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     MissionExcelAddIdField(builder, idField)
@@ -440,7 +440,7 @@ def AddEndDateField(builder, endDateField):
     MissionExcelAddEndDateField(builder, endDateField)
 
 def MissionExcelAddEndDayField(builder, endDayField):
-    builder.PrependInt32Slot(10, endDayField, 0)
+    builder.PrependInt64Slot(10, endDayField, 0)
 
 def AddEndDayField(builder, endDayField):
     MissionExcelAddEndDayField(builder, endDayField)
@@ -458,7 +458,7 @@ def AddDateAutoReferField(builder, dateAutoReferField):
     MissionExcelAddDateAutoReferField(builder, dateAutoReferField)
 
 def MissionExcelAddDisplayOrderField(builder, displayOrderField):
-    builder.PrependInt32Slot(13, displayOrderField, 0)
+    builder.PrependInt64Slot(13, displayOrderField, 0)
 
 def AddDisplayOrderField(builder, displayOrderField):
     MissionExcelAddDisplayOrderField(builder, displayOrderField)
@@ -470,7 +470,7 @@ def AddPreMissionIdField(builder, preMissionIdField):
     MissionExcelAddPreMissionIdField(builder, preMissionIdField)
 
 def MissionExcelStartPreMissionIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartPreMissionIdFieldVector(builder, numElems: int) -> int:
     return MissionExcelStartPreMissionIdFieldVector(builder, numElems)
@@ -482,7 +482,7 @@ def AddTargetGroupField(builder, targetGroupField):
     MissionExcelAddTargetGroupField(builder, targetGroupField)
 
 def MissionExcelAddAccountLevelField(builder, accountLevelField):
-    builder.PrependInt32Slot(16, accountLevelField, 0)
+    builder.PrependInt64Slot(16, accountLevelField, 0)
 
 def AddAccountLevelField(builder, accountLevelField):
     MissionExcelAddAccountLevelField(builder, accountLevelField)
@@ -512,7 +512,7 @@ def StartShortcutUIFieldVector(builder, numElems: int) -> int:
     return MissionExcelStartShortcutUIFieldVector(builder, numElems)
 
 def MissionExcelAddChallengeStageShortcutField(builder, challengeStageShortcutField):
-    builder.PrependInt32Slot(19, challengeStageShortcutField, 0)
+    builder.PrependInt64Slot(19, challengeStageShortcutField, 0)
 
 def AddChallengeStageShortcutField(builder, challengeStageShortcutField):
     MissionExcelAddChallengeStageShortcutField(builder, challengeStageShortcutField)
@@ -524,7 +524,7 @@ def AddCompleteConditionTypeField(builder, completeConditionTypeField):
     MissionExcelAddCompleteConditionTypeField(builder, completeConditionTypeField)
 
 def MissionExcelAddCompleteConditionCountField(builder, completeConditionCountField):
-    builder.PrependInt32Slot(21, completeConditionCountField, 0)
+    builder.PrependInt64Slot(21, completeConditionCountField, 0)
 
 def AddCompleteConditionCountField(builder, completeConditionCountField):
     MissionExcelAddCompleteConditionCountField(builder, completeConditionCountField)
@@ -536,7 +536,7 @@ def AddCompleteConditionParameterField(builder, completeConditionParameterField)
     MissionExcelAddCompleteConditionParameterField(builder, completeConditionParameterField)
 
 def MissionExcelStartCompleteConditionParameterFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartCompleteConditionParameterFieldVector(builder, numElems: int) -> int:
     return MissionExcelStartCompleteConditionParameterFieldVector(builder, numElems)
@@ -578,7 +578,7 @@ def AddMissionRewardParcelIdField(builder, missionRewardParcelIdField):
     MissionExcelAddMissionRewardParcelIdField(builder, missionRewardParcelIdField)
 
 def MissionExcelStartMissionRewardParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartMissionRewardParcelIdFieldVector(builder, numElems: int) -> int:
     return MissionExcelStartMissionRewardParcelIdFieldVector(builder, numElems)

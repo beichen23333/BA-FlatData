@@ -126,14 +126,14 @@ class ConstCombatExcel(object):
     def MaxRaidTicketCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def MaxRaidBossSkillSlotField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
@@ -161,7 +161,7 @@ class ConstCombatExcel(object):
     def TimeLimitAlarmField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(42))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
@@ -182,42 +182,42 @@ class ConstCombatExcel(object):
     def SkillSlotCoolTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def EnemyRegenCostField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(50))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def ChampionRegenCostField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(52))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def PlayerRegenCostDelayField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(54))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def PlayerAutoUseStartDelayField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(56))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def CrowdControlFactorField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(58))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
@@ -238,84 +238,84 @@ class ConstCombatExcel(object):
     def DefenceConstAField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(64))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def DefenceConstBField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(66))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def DefenceConstCField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(68))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def DefenceConstDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(70))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def AccuracyConstAField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(72))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def AccuracyConstBField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(74))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def AccuracyConstCField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(76))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def AccuracyConstDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(78))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def CriticalConstAField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(80))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def CriticalConstBField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(82))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def CriticalConstCField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(84))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def CriticalConstDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(86))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
@@ -336,42 +336,42 @@ class ConstCombatExcel(object):
     def TimeLineActionRotateSpeedField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(92))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def BodyRotateSpeedField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(94))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def NormalTimeScaleField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(96))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def FastTimeScaleField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(98))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def BulletTimeScaleField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(100))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def UIDisplayDelayAfterSkillCutInField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(102))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
@@ -385,7 +385,7 @@ class ConstCombatExcel(object):
     def SlowTimeScaleField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(106))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
@@ -434,21 +434,21 @@ class ConstCombatExcel(object):
     def AllowedMaxTimeScaleField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(120))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def RandomAnimationOutputField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(122))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def SummonedTeleportDistanceField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(124))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
@@ -462,56 +462,56 @@ class ConstCombatExcel(object):
     def WORLDBOSSBATTLELITTLEField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(128))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def WORLDBOSSBATTLEMIDDLEField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(130))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def WORLDBOSSBATTLEHIGHField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(132))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def WORLDBOSSBATTLEVERYHIGHField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(134))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def WorldRaidAutoSyncTermSecondField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(136))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def WorldRaidBossHpDecreaseTermField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(138))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def WorldRaidBossParcelReactionDelayField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(140))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def RaidRankingJumpMinimumWaitingTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(142))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
@@ -525,21 +525,21 @@ class ConstCombatExcel(object):
     def AuraExitThresholdMarginField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(146))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def TSAInteractionDamageFactorField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(148))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def VictoryInteractionRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(150))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
@@ -574,14 +574,14 @@ class ConstCombatExcel(object):
     def EchelonMaxOverloadCostField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(160))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def EchelonExtensionMaxOverloadCostField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(162))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
@@ -595,21 +595,21 @@ class ConstCombatExcel(object):
     def EchelonExtensionCostRegenRatioField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(166))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def EchelonOverloadCostRegenRatioField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(168))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
     def EchelonExtensionOverloadCostRegenRatioField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(170))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCombatExcel
@@ -759,13 +759,13 @@ def AddShowRaidListCountField(builder, showRaidListCountField):
     ConstCombatExcelAddShowRaidListCountField(builder, showRaidListCountField)
 
 def ConstCombatExcelAddMaxRaidTicketCountField(builder, maxRaidTicketCountField):
-    builder.PrependInt32Slot(14, maxRaidTicketCountField, 0)
+    builder.PrependInt64Slot(14, maxRaidTicketCountField, 0)
 
 def AddMaxRaidTicketCountField(builder, maxRaidTicketCountField):
     ConstCombatExcelAddMaxRaidTicketCountField(builder, maxRaidTicketCountField)
 
 def ConstCombatExcelAddMaxRaidBossSkillSlotField(builder, maxRaidBossSkillSlotField):
-    builder.PrependInt32Slot(15, maxRaidBossSkillSlotField, 0)
+    builder.PrependInt64Slot(15, maxRaidBossSkillSlotField, 0)
 
 def AddMaxRaidBossSkillSlotField(builder, maxRaidBossSkillSlotField):
     ConstCombatExcelAddMaxRaidBossSkillSlotField(builder, maxRaidBossSkillSlotField)
@@ -789,7 +789,7 @@ def AddVictoryTimelinePathField(builder, victoryTimelinePathField):
     ConstCombatExcelAddVictoryTimelinePathField(builder, victoryTimelinePathField)
 
 def ConstCombatExcelAddTimeLimitAlarmField(builder, timeLimitAlarmField):
-    builder.PrependInt32Slot(19, timeLimitAlarmField, 0)
+    builder.PrependInt64Slot(19, timeLimitAlarmField, 0)
 
 def AddTimeLimitAlarmField(builder, timeLimitAlarmField):
     ConstCombatExcelAddTimeLimitAlarmField(builder, timeLimitAlarmField)
@@ -807,37 +807,37 @@ def AddEchelonInitCommonCostField(builder, echelonInitCommonCostField):
     ConstCombatExcelAddEchelonInitCommonCostField(builder, echelonInitCommonCostField)
 
 def ConstCombatExcelAddSkillSlotCoolTimeField(builder, skillSlotCoolTimeField):
-    builder.PrependInt32Slot(22, skillSlotCoolTimeField, 0)
+    builder.PrependInt64Slot(22, skillSlotCoolTimeField, 0)
 
 def AddSkillSlotCoolTimeField(builder, skillSlotCoolTimeField):
     ConstCombatExcelAddSkillSlotCoolTimeField(builder, skillSlotCoolTimeField)
 
 def ConstCombatExcelAddEnemyRegenCostField(builder, enemyRegenCostField):
-    builder.PrependInt32Slot(23, enemyRegenCostField, 0)
+    builder.PrependInt64Slot(23, enemyRegenCostField, 0)
 
 def AddEnemyRegenCostField(builder, enemyRegenCostField):
     ConstCombatExcelAddEnemyRegenCostField(builder, enemyRegenCostField)
 
 def ConstCombatExcelAddChampionRegenCostField(builder, championRegenCostField):
-    builder.PrependInt32Slot(24, championRegenCostField, 0)
+    builder.PrependInt64Slot(24, championRegenCostField, 0)
 
 def AddChampionRegenCostField(builder, championRegenCostField):
     ConstCombatExcelAddChampionRegenCostField(builder, championRegenCostField)
 
 def ConstCombatExcelAddPlayerRegenCostDelayField(builder, playerRegenCostDelayField):
-    builder.PrependInt32Slot(25, playerRegenCostDelayField, 0)
+    builder.PrependInt64Slot(25, playerRegenCostDelayField, 0)
 
 def AddPlayerRegenCostDelayField(builder, playerRegenCostDelayField):
     ConstCombatExcelAddPlayerRegenCostDelayField(builder, playerRegenCostDelayField)
 
 def ConstCombatExcelAddPlayerAutoUseStartDelayField(builder, playerAutoUseStartDelayField):
-    builder.PrependInt32Slot(26, playerAutoUseStartDelayField, 0)
+    builder.PrependInt64Slot(26, playerAutoUseStartDelayField, 0)
 
 def AddPlayerAutoUseStartDelayField(builder, playerAutoUseStartDelayField):
     ConstCombatExcelAddPlayerAutoUseStartDelayField(builder, playerAutoUseStartDelayField)
 
 def ConstCombatExcelAddCrowdControlFactorField(builder, crowdControlFactorField):
-    builder.PrependInt32Slot(27, crowdControlFactorField, 0)
+    builder.PrependInt64Slot(27, crowdControlFactorField, 0)
 
 def AddCrowdControlFactorField(builder, crowdControlFactorField):
     ConstCombatExcelAddCrowdControlFactorField(builder, crowdControlFactorField)
@@ -855,73 +855,73 @@ def AddEliminateRaidOpenScenarioIdField(builder, eliminateRaidOpenScenarioIdFiel
     ConstCombatExcelAddEliminateRaidOpenScenarioIdField(builder, eliminateRaidOpenScenarioIdField)
 
 def ConstCombatExcelAddDefenceConstAField(builder, defenceConstAField):
-    builder.PrependInt32Slot(30, defenceConstAField, 0)
+    builder.PrependInt64Slot(30, defenceConstAField, 0)
 
 def AddDefenceConstAField(builder, defenceConstAField):
     ConstCombatExcelAddDefenceConstAField(builder, defenceConstAField)
 
 def ConstCombatExcelAddDefenceConstBField(builder, defenceConstBField):
-    builder.PrependInt32Slot(31, defenceConstBField, 0)
+    builder.PrependInt64Slot(31, defenceConstBField, 0)
 
 def AddDefenceConstBField(builder, defenceConstBField):
     ConstCombatExcelAddDefenceConstBField(builder, defenceConstBField)
 
 def ConstCombatExcelAddDefenceConstCField(builder, defenceConstCField):
-    builder.PrependInt32Slot(32, defenceConstCField, 0)
+    builder.PrependInt64Slot(32, defenceConstCField, 0)
 
 def AddDefenceConstCField(builder, defenceConstCField):
     ConstCombatExcelAddDefenceConstCField(builder, defenceConstCField)
 
 def ConstCombatExcelAddDefenceConstDField(builder, defenceConstDField):
-    builder.PrependInt32Slot(33, defenceConstDField, 0)
+    builder.PrependInt64Slot(33, defenceConstDField, 0)
 
 def AddDefenceConstDField(builder, defenceConstDField):
     ConstCombatExcelAddDefenceConstDField(builder, defenceConstDField)
 
 def ConstCombatExcelAddAccuracyConstAField(builder, accuracyConstAField):
-    builder.PrependInt32Slot(34, accuracyConstAField, 0)
+    builder.PrependInt64Slot(34, accuracyConstAField, 0)
 
 def AddAccuracyConstAField(builder, accuracyConstAField):
     ConstCombatExcelAddAccuracyConstAField(builder, accuracyConstAField)
 
 def ConstCombatExcelAddAccuracyConstBField(builder, accuracyConstBField):
-    builder.PrependInt32Slot(35, accuracyConstBField, 0)
+    builder.PrependInt64Slot(35, accuracyConstBField, 0)
 
 def AddAccuracyConstBField(builder, accuracyConstBField):
     ConstCombatExcelAddAccuracyConstBField(builder, accuracyConstBField)
 
 def ConstCombatExcelAddAccuracyConstCField(builder, accuracyConstCField):
-    builder.PrependInt32Slot(36, accuracyConstCField, 0)
+    builder.PrependInt64Slot(36, accuracyConstCField, 0)
 
 def AddAccuracyConstCField(builder, accuracyConstCField):
     ConstCombatExcelAddAccuracyConstCField(builder, accuracyConstCField)
 
 def ConstCombatExcelAddAccuracyConstDField(builder, accuracyConstDField):
-    builder.PrependInt32Slot(37, accuracyConstDField, 0)
+    builder.PrependInt64Slot(37, accuracyConstDField, 0)
 
 def AddAccuracyConstDField(builder, accuracyConstDField):
     ConstCombatExcelAddAccuracyConstDField(builder, accuracyConstDField)
 
 def ConstCombatExcelAddCriticalConstAField(builder, criticalConstAField):
-    builder.PrependInt32Slot(38, criticalConstAField, 0)
+    builder.PrependInt64Slot(38, criticalConstAField, 0)
 
 def AddCriticalConstAField(builder, criticalConstAField):
     ConstCombatExcelAddCriticalConstAField(builder, criticalConstAField)
 
 def ConstCombatExcelAddCriticalConstBField(builder, criticalConstBField):
-    builder.PrependInt32Slot(39, criticalConstBField, 0)
+    builder.PrependInt64Slot(39, criticalConstBField, 0)
 
 def AddCriticalConstBField(builder, criticalConstBField):
     ConstCombatExcelAddCriticalConstBField(builder, criticalConstBField)
 
 def ConstCombatExcelAddCriticalConstCField(builder, criticalConstCField):
-    builder.PrependInt32Slot(40, criticalConstCField, 0)
+    builder.PrependInt64Slot(40, criticalConstCField, 0)
 
 def AddCriticalConstCField(builder, criticalConstCField):
     ConstCombatExcelAddCriticalConstCField(builder, criticalConstCField)
 
 def ConstCombatExcelAddCriticalConstDField(builder, criticalConstDField):
-    builder.PrependInt32Slot(41, criticalConstDField, 0)
+    builder.PrependInt64Slot(41, criticalConstDField, 0)
 
 def AddCriticalConstDField(builder, criticalConstDField):
     ConstCombatExcelAddCriticalConstDField(builder, criticalConstDField)
@@ -939,37 +939,37 @@ def AddEmojiDefaultTimeField(builder, emojiDefaultTimeField):
     ConstCombatExcelAddEmojiDefaultTimeField(builder, emojiDefaultTimeField)
 
 def ConstCombatExcelAddTimeLineActionRotateSpeedField(builder, timeLineActionRotateSpeedField):
-    builder.PrependInt32Slot(44, timeLineActionRotateSpeedField, 0)
+    builder.PrependInt64Slot(44, timeLineActionRotateSpeedField, 0)
 
 def AddTimeLineActionRotateSpeedField(builder, timeLineActionRotateSpeedField):
     ConstCombatExcelAddTimeLineActionRotateSpeedField(builder, timeLineActionRotateSpeedField)
 
 def ConstCombatExcelAddBodyRotateSpeedField(builder, bodyRotateSpeedField):
-    builder.PrependInt32Slot(45, bodyRotateSpeedField, 0)
+    builder.PrependInt64Slot(45, bodyRotateSpeedField, 0)
 
 def AddBodyRotateSpeedField(builder, bodyRotateSpeedField):
     ConstCombatExcelAddBodyRotateSpeedField(builder, bodyRotateSpeedField)
 
 def ConstCombatExcelAddNormalTimeScaleField(builder, normalTimeScaleField):
-    builder.PrependInt32Slot(46, normalTimeScaleField, 0)
+    builder.PrependInt64Slot(46, normalTimeScaleField, 0)
 
 def AddNormalTimeScaleField(builder, normalTimeScaleField):
     ConstCombatExcelAddNormalTimeScaleField(builder, normalTimeScaleField)
 
 def ConstCombatExcelAddFastTimeScaleField(builder, fastTimeScaleField):
-    builder.PrependInt32Slot(47, fastTimeScaleField, 0)
+    builder.PrependInt64Slot(47, fastTimeScaleField, 0)
 
 def AddFastTimeScaleField(builder, fastTimeScaleField):
     ConstCombatExcelAddFastTimeScaleField(builder, fastTimeScaleField)
 
 def ConstCombatExcelAddBulletTimeScaleField(builder, bulletTimeScaleField):
-    builder.PrependInt32Slot(48, bulletTimeScaleField, 0)
+    builder.PrependInt64Slot(48, bulletTimeScaleField, 0)
 
 def AddBulletTimeScaleField(builder, bulletTimeScaleField):
     ConstCombatExcelAddBulletTimeScaleField(builder, bulletTimeScaleField)
 
 def ConstCombatExcelAddUIDisplayDelayAfterSkillCutInField(builder, uIDisplayDelayAfterSkillCutInField):
-    builder.PrependInt32Slot(49, uIDisplayDelayAfterSkillCutInField, 0)
+    builder.PrependInt64Slot(49, uIDisplayDelayAfterSkillCutInField, 0)
 
 def AddUIDisplayDelayAfterSkillCutInField(builder, uIDisplayDelayAfterSkillCutInField):
     ConstCombatExcelAddUIDisplayDelayAfterSkillCutInField(builder, uIDisplayDelayAfterSkillCutInField)
@@ -981,7 +981,7 @@ def AddUseInitialRangeForCoverMoveField(builder, useInitialRangeForCoverMoveFiel
     ConstCombatExcelAddUseInitialRangeForCoverMoveField(builder, useInitialRangeForCoverMoveField)
 
 def ConstCombatExcelAddSlowTimeScaleField(builder, slowTimeScaleField):
-    builder.PrependInt32Slot(51, slowTimeScaleField, 0)
+    builder.PrependInt64Slot(51, slowTimeScaleField, 0)
 
 def AddSlowTimeScaleField(builder, slowTimeScaleField):
     ConstCombatExcelAddSlowTimeScaleField(builder, slowTimeScaleField)
@@ -1023,19 +1023,19 @@ def AddCheckCheaterMaxUseCostArenaField(builder, checkCheaterMaxUseCostArenaFiel
     ConstCombatExcelAddCheckCheaterMaxUseCostArenaField(builder, checkCheaterMaxUseCostArenaField)
 
 def ConstCombatExcelAddAllowedMaxTimeScaleField(builder, allowedMaxTimeScaleField):
-    builder.PrependInt32Slot(58, allowedMaxTimeScaleField, 0)
+    builder.PrependInt64Slot(58, allowedMaxTimeScaleField, 0)
 
 def AddAllowedMaxTimeScaleField(builder, allowedMaxTimeScaleField):
     ConstCombatExcelAddAllowedMaxTimeScaleField(builder, allowedMaxTimeScaleField)
 
 def ConstCombatExcelAddRandomAnimationOutputField(builder, randomAnimationOutputField):
-    builder.PrependInt32Slot(59, randomAnimationOutputField, 0)
+    builder.PrependInt64Slot(59, randomAnimationOutputField, 0)
 
 def AddRandomAnimationOutputField(builder, randomAnimationOutputField):
     ConstCombatExcelAddRandomAnimationOutputField(builder, randomAnimationOutputField)
 
 def ConstCombatExcelAddSummonedTeleportDistanceField(builder, summonedTeleportDistanceField):
-    builder.PrependInt32Slot(60, summonedTeleportDistanceField, 0)
+    builder.PrependInt64Slot(60, summonedTeleportDistanceField, 0)
 
 def AddSummonedTeleportDistanceField(builder, summonedTeleportDistanceField):
     ConstCombatExcelAddSummonedTeleportDistanceField(builder, summonedTeleportDistanceField)
@@ -1047,49 +1047,49 @@ def AddArenaMinimumClearTimeField(builder, arenaMinimumClearTimeField):
     ConstCombatExcelAddArenaMinimumClearTimeField(builder, arenaMinimumClearTimeField)
 
 def ConstCombatExcelAddWORLDBOSSBATTLELITTLEField(builder, wORLDBOSSBATTLELITTLEField):
-    builder.PrependInt32Slot(62, wORLDBOSSBATTLELITTLEField, 0)
+    builder.PrependInt64Slot(62, wORLDBOSSBATTLELITTLEField, 0)
 
 def AddWORLDBOSSBATTLELITTLEField(builder, wORLDBOSSBATTLELITTLEField):
     ConstCombatExcelAddWORLDBOSSBATTLELITTLEField(builder, wORLDBOSSBATTLELITTLEField)
 
 def ConstCombatExcelAddWORLDBOSSBATTLEMIDDLEField(builder, wORLDBOSSBATTLEMIDDLEField):
-    builder.PrependInt32Slot(63, wORLDBOSSBATTLEMIDDLEField, 0)
+    builder.PrependInt64Slot(63, wORLDBOSSBATTLEMIDDLEField, 0)
 
 def AddWORLDBOSSBATTLEMIDDLEField(builder, wORLDBOSSBATTLEMIDDLEField):
     ConstCombatExcelAddWORLDBOSSBATTLEMIDDLEField(builder, wORLDBOSSBATTLEMIDDLEField)
 
 def ConstCombatExcelAddWORLDBOSSBATTLEHIGHField(builder, wORLDBOSSBATTLEHIGHField):
-    builder.PrependInt32Slot(64, wORLDBOSSBATTLEHIGHField, 0)
+    builder.PrependInt64Slot(64, wORLDBOSSBATTLEHIGHField, 0)
 
 def AddWORLDBOSSBATTLEHIGHField(builder, wORLDBOSSBATTLEHIGHField):
     ConstCombatExcelAddWORLDBOSSBATTLEHIGHField(builder, wORLDBOSSBATTLEHIGHField)
 
 def ConstCombatExcelAddWORLDBOSSBATTLEVERYHIGHField(builder, wORLDBOSSBATTLEVERYHIGHField):
-    builder.PrependInt32Slot(65, wORLDBOSSBATTLEVERYHIGHField, 0)
+    builder.PrependInt64Slot(65, wORLDBOSSBATTLEVERYHIGHField, 0)
 
 def AddWORLDBOSSBATTLEVERYHIGHField(builder, wORLDBOSSBATTLEVERYHIGHField):
     ConstCombatExcelAddWORLDBOSSBATTLEVERYHIGHField(builder, wORLDBOSSBATTLEVERYHIGHField)
 
 def ConstCombatExcelAddWorldRaidAutoSyncTermSecondField(builder, worldRaidAutoSyncTermSecondField):
-    builder.PrependInt32Slot(66, worldRaidAutoSyncTermSecondField, 0)
+    builder.PrependInt64Slot(66, worldRaidAutoSyncTermSecondField, 0)
 
 def AddWorldRaidAutoSyncTermSecondField(builder, worldRaidAutoSyncTermSecondField):
     ConstCombatExcelAddWorldRaidAutoSyncTermSecondField(builder, worldRaidAutoSyncTermSecondField)
 
 def ConstCombatExcelAddWorldRaidBossHpDecreaseTermField(builder, worldRaidBossHpDecreaseTermField):
-    builder.PrependInt32Slot(67, worldRaidBossHpDecreaseTermField, 0)
+    builder.PrependInt64Slot(67, worldRaidBossHpDecreaseTermField, 0)
 
 def AddWorldRaidBossHpDecreaseTermField(builder, worldRaidBossHpDecreaseTermField):
     ConstCombatExcelAddWorldRaidBossHpDecreaseTermField(builder, worldRaidBossHpDecreaseTermField)
 
 def ConstCombatExcelAddWorldRaidBossParcelReactionDelayField(builder, worldRaidBossParcelReactionDelayField):
-    builder.PrependInt32Slot(68, worldRaidBossParcelReactionDelayField, 0)
+    builder.PrependInt64Slot(68, worldRaidBossParcelReactionDelayField, 0)
 
 def AddWorldRaidBossParcelReactionDelayField(builder, worldRaidBossParcelReactionDelayField):
     ConstCombatExcelAddWorldRaidBossParcelReactionDelayField(builder, worldRaidBossParcelReactionDelayField)
 
 def ConstCombatExcelAddRaidRankingJumpMinimumWaitingTimeField(builder, raidRankingJumpMinimumWaitingTimeField):
-    builder.PrependInt32Slot(69, raidRankingJumpMinimumWaitingTimeField, 0)
+    builder.PrependInt64Slot(69, raidRankingJumpMinimumWaitingTimeField, 0)
 
 def AddRaidRankingJumpMinimumWaitingTimeField(builder, raidRankingJumpMinimumWaitingTimeField):
     ConstCombatExcelAddRaidRankingJumpMinimumWaitingTimeField(builder, raidRankingJumpMinimumWaitingTimeField)
@@ -1101,19 +1101,19 @@ def AddEffectTeleportDistanceField(builder, effectTeleportDistanceField):
     ConstCombatExcelAddEffectTeleportDistanceField(builder, effectTeleportDistanceField)
 
 def ConstCombatExcelAddAuraExitThresholdMarginField(builder, auraExitThresholdMarginField):
-    builder.PrependInt32Slot(71, auraExitThresholdMarginField, 0)
+    builder.PrependInt64Slot(71, auraExitThresholdMarginField, 0)
 
 def AddAuraExitThresholdMarginField(builder, auraExitThresholdMarginField):
     ConstCombatExcelAddAuraExitThresholdMarginField(builder, auraExitThresholdMarginField)
 
 def ConstCombatExcelAddTSAInteractionDamageFactorField(builder, tSAInteractionDamageFactorField):
-    builder.PrependInt32Slot(72, tSAInteractionDamageFactorField, 0)
+    builder.PrependInt64Slot(72, tSAInteractionDamageFactorField, 0)
 
 def AddTSAInteractionDamageFactorField(builder, tSAInteractionDamageFactorField):
     ConstCombatExcelAddTSAInteractionDamageFactorField(builder, tSAInteractionDamageFactorField)
 
 def ConstCombatExcelAddVictoryInteractionRateField(builder, victoryInteractionRateField):
-    builder.PrependInt32Slot(73, victoryInteractionRateField, 0)
+    builder.PrependInt64Slot(73, victoryInteractionRateField, 0)
 
 def AddVictoryInteractionRateField(builder, victoryInteractionRateField):
     ConstCombatExcelAddVictoryInteractionRateField(builder, victoryInteractionRateField)
@@ -1143,13 +1143,13 @@ def AddEchelonExtensionEchelonMaxCommonCostField(builder, echelonExtensionEchelo
     ConstCombatExcelAddEchelonExtensionEchelonMaxCommonCostField(builder, echelonExtensionEchelonMaxCommonCostField)
 
 def ConstCombatExcelAddEchelonMaxOverloadCostField(builder, echelonMaxOverloadCostField):
-    builder.PrependInt32Slot(78, echelonMaxOverloadCostField, 0)
+    builder.PrependInt64Slot(78, echelonMaxOverloadCostField, 0)
 
 def AddEchelonMaxOverloadCostField(builder, echelonMaxOverloadCostField):
     ConstCombatExcelAddEchelonMaxOverloadCostField(builder, echelonMaxOverloadCostField)
 
 def ConstCombatExcelAddEchelonExtensionMaxOverloadCostField(builder, echelonExtensionMaxOverloadCostField):
-    builder.PrependInt32Slot(79, echelonExtensionMaxOverloadCostField, 0)
+    builder.PrependInt64Slot(79, echelonExtensionMaxOverloadCostField, 0)
 
 def AddEchelonExtensionMaxOverloadCostField(builder, echelonExtensionMaxOverloadCostField):
     ConstCombatExcelAddEchelonExtensionMaxOverloadCostField(builder, echelonExtensionMaxOverloadCostField)
@@ -1161,19 +1161,19 @@ def AddEchelonExtensionEchelonInitCommonCostField(builder, echelonExtensionEchel
     ConstCombatExcelAddEchelonExtensionEchelonInitCommonCostField(builder, echelonExtensionEchelonInitCommonCostField)
 
 def ConstCombatExcelAddEchelonExtensionCostRegenRatioField(builder, echelonExtensionCostRegenRatioField):
-    builder.PrependInt32Slot(81, echelonExtensionCostRegenRatioField, 0)
+    builder.PrependInt64Slot(81, echelonExtensionCostRegenRatioField, 0)
 
 def AddEchelonExtensionCostRegenRatioField(builder, echelonExtensionCostRegenRatioField):
     ConstCombatExcelAddEchelonExtensionCostRegenRatioField(builder, echelonExtensionCostRegenRatioField)
 
 def ConstCombatExcelAddEchelonOverloadCostRegenRatioField(builder, echelonOverloadCostRegenRatioField):
-    builder.PrependInt32Slot(82, echelonOverloadCostRegenRatioField, 0)
+    builder.PrependInt64Slot(82, echelonOverloadCostRegenRatioField, 0)
 
 def AddEchelonOverloadCostRegenRatioField(builder, echelonOverloadCostRegenRatioField):
     ConstCombatExcelAddEchelonOverloadCostRegenRatioField(builder, echelonOverloadCostRegenRatioField)
 
 def ConstCombatExcelAddEchelonExtensionOverloadCostRegenRatioField(builder, echelonExtensionOverloadCostRegenRatioField):
-    builder.PrependInt32Slot(83, echelonExtensionOverloadCostRegenRatioField, 0)
+    builder.PrependInt64Slot(83, echelonExtensionOverloadCostRegenRatioField, 0)
 
 def AddEchelonExtensionOverloadCostRegenRatioField(builder, echelonExtensionOverloadCostRegenRatioField):
     ConstCombatExcelAddEchelonExtensionOverloadCostRegenRatioField(builder, echelonExtensionOverloadCostRegenRatioField)

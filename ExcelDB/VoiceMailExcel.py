@@ -28,14 +28,14 @@ class VoiceMailExcel(object):
     def VoiceMailIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # VoiceMailExcel
     def CharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # VoiceMailExcel
@@ -49,7 +49,7 @@ class VoiceMailExcel(object):
     def UnlockFavorLevelField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # VoiceMailExcel
@@ -57,14 +57,14 @@ class VoiceMailExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # VoiceMailExcel
     def PreConditionVoiceMailIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # VoiceMailExcel
@@ -83,14 +83,14 @@ class VoiceMailExcel(object):
     def VoiceMailRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # VoiceMailExcel
     def GroupDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # VoiceMailExcel
@@ -127,13 +127,13 @@ def Start(builder):
     VoiceMailExcelStart(builder)
 
 def VoiceMailExcelAddVoiceMailIdField(builder, voiceMailIdField):
-    builder.PrependInt32Slot(0, voiceMailIdField, 0)
+    builder.PrependInt64Slot(0, voiceMailIdField, 0)
 
 def AddVoiceMailIdField(builder, voiceMailIdField):
     VoiceMailExcelAddVoiceMailIdField(builder, voiceMailIdField)
 
 def VoiceMailExcelAddCharacterIdField(builder, characterIdField):
-    builder.PrependInt32Slot(1, characterIdField, 0)
+    builder.PrependInt64Slot(1, characterIdField, 0)
 
 def AddCharacterIdField(builder, characterIdField):
     VoiceMailExcelAddCharacterIdField(builder, characterIdField)
@@ -145,7 +145,7 @@ def AddVoiceMailTypeField(builder, voiceMailTypeField):
     VoiceMailExcelAddVoiceMailTypeField(builder, voiceMailTypeField)
 
 def VoiceMailExcelAddUnlockFavorLevelField(builder, unlockFavorLevelField):
-    builder.PrependInt32Slot(3, unlockFavorLevelField, 0)
+    builder.PrependInt64Slot(3, unlockFavorLevelField, 0)
 
 def AddUnlockFavorLevelField(builder, unlockFavorLevelField):
     VoiceMailExcelAddUnlockFavorLevelField(builder, unlockFavorLevelField)
@@ -157,19 +157,19 @@ def AddPreConditionVoiceMailIdField(builder, preConditionVoiceMailIdField):
     VoiceMailExcelAddPreConditionVoiceMailIdField(builder, preConditionVoiceMailIdField)
 
 def VoiceMailExcelStartPreConditionVoiceMailIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartPreConditionVoiceMailIdFieldVector(builder, numElems: int) -> int:
     return VoiceMailExcelStartPreConditionVoiceMailIdFieldVector(builder, numElems)
 
 def VoiceMailExcelAddVoiceMailRewardIdField(builder, voiceMailRewardIdField):
-    builder.PrependInt32Slot(5, voiceMailRewardIdField, 0)
+    builder.PrependInt64Slot(5, voiceMailRewardIdField, 0)
 
 def AddVoiceMailRewardIdField(builder, voiceMailRewardIdField):
     VoiceMailExcelAddVoiceMailRewardIdField(builder, voiceMailRewardIdField)
 
 def VoiceMailExcelAddGroupDurationField(builder, groupDurationField):
-    builder.PrependInt32Slot(6, groupDurationField, 0)
+    builder.PrependInt64Slot(6, groupDurationField, 0)
 
 def AddGroupDurationField(builder, groupDurationField):
     VoiceMailExcelAddGroupDurationField(builder, groupDurationField)

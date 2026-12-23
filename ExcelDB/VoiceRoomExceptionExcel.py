@@ -28,7 +28,7 @@ class VoiceRoomExceptionExcel(object):
     def CostumeUniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # VoiceRoomExceptionExcel
@@ -42,7 +42,7 @@ class VoiceRoomExceptionExcel(object):
     def LinkedCostumeUniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def VoiceRoomExceptionExcelStart(builder):
@@ -52,7 +52,7 @@ def Start(builder):
     VoiceRoomExceptionExcelStart(builder)
 
 def VoiceRoomExceptionExcelAddCostumeUniqueIdField(builder, costumeUniqueIdField):
-    builder.PrependInt32Slot(0, costumeUniqueIdField, 0)
+    builder.PrependInt64Slot(0, costumeUniqueIdField, 0)
 
 def AddCostumeUniqueIdField(builder, costumeUniqueIdField):
     VoiceRoomExceptionExcelAddCostumeUniqueIdField(builder, costumeUniqueIdField)
@@ -64,7 +64,7 @@ def AddLinkedCharacterVoicePrintTypeField(builder, linkedCharacterVoicePrintType
     VoiceRoomExceptionExcelAddLinkedCharacterVoicePrintTypeField(builder, linkedCharacterVoicePrintTypeField)
 
 def VoiceRoomExceptionExcelAddLinkedCostumeUniqueIdField(builder, linkedCostumeUniqueIdField):
-    builder.PrependInt32Slot(2, linkedCostumeUniqueIdField, 0)
+    builder.PrependInt64Slot(2, linkedCostumeUniqueIdField, 0)
 
 def AddLinkedCostumeUniqueIdField(builder, linkedCostumeUniqueIdField):
     VoiceRoomExceptionExcelAddLinkedCostumeUniqueIdField(builder, linkedCostumeUniqueIdField)

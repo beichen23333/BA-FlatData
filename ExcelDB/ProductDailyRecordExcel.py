@@ -28,7 +28,7 @@ class ProductDailyRecordExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ProductDailyRecordExcel
@@ -49,21 +49,21 @@ class ProductDailyRecordExcel(object):
     def PriceField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ProductDailyRecordExcel
     def PurchaseCountLimitField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ProductDailyRecordExcel
     def RewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ProductDailyRecordExcel
@@ -98,14 +98,14 @@ class ProductDailyRecordExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ProductDailyRecordExcel
     def ParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ProductDailyRecordExcel
@@ -125,14 +125,14 @@ class ProductDailyRecordExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ProductDailyRecordExcel
     def ParcelAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ProductDailyRecordExcel
@@ -161,7 +161,7 @@ def Start(builder):
     ProductDailyRecordExcelStart(builder)
 
 def ProductDailyRecordExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     ProductDailyRecordExcelAddIdField(builder, idField)
@@ -179,19 +179,19 @@ def AddStoreTypeField(builder, storeTypeField):
     ProductDailyRecordExcelAddStoreTypeField(builder, storeTypeField)
 
 def ProductDailyRecordExcelAddPriceField(builder, priceField):
-    builder.PrependInt32Slot(3, priceField, 0)
+    builder.PrependInt64Slot(3, priceField, 0)
 
 def AddPriceField(builder, priceField):
     ProductDailyRecordExcelAddPriceField(builder, priceField)
 
 def ProductDailyRecordExcelAddPurchaseCountLimitField(builder, purchaseCountLimitField):
-    builder.PrependInt32Slot(4, purchaseCountLimitField, 0)
+    builder.PrependInt64Slot(4, purchaseCountLimitField, 0)
 
 def AddPurchaseCountLimitField(builder, purchaseCountLimitField):
     ProductDailyRecordExcelAddPurchaseCountLimitField(builder, purchaseCountLimitField)
 
 def ProductDailyRecordExcelAddRewardIdField(builder, rewardIdField):
-    builder.PrependInt32Slot(5, rewardIdField, 0)
+    builder.PrependInt64Slot(5, rewardIdField, 0)
 
 def AddRewardIdField(builder, rewardIdField):
     ProductDailyRecordExcelAddRewardIdField(builder, rewardIdField)
@@ -215,7 +215,7 @@ def AddParcelIdField(builder, parcelIdField):
     ProductDailyRecordExcelAddParcelIdField(builder, parcelIdField)
 
 def ProductDailyRecordExcelStartParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartParcelIdFieldVector(builder, numElems: int) -> int:
     return ProductDailyRecordExcelStartParcelIdFieldVector(builder, numElems)
@@ -227,7 +227,7 @@ def AddParcelAmountField(builder, parcelAmountField):
     ProductDailyRecordExcelAddParcelAmountField(builder, parcelAmountField)
 
 def ProductDailyRecordExcelStartParcelAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartParcelAmountFieldVector(builder, numElems: int) -> int:
     return ProductDailyRecordExcelStartParcelAmountFieldVector(builder, numElems)

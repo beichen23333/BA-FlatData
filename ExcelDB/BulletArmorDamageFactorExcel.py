@@ -49,7 +49,7 @@ class BulletArmorDamageFactorExcel(object):
     def DamageRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BulletArmorDamageFactorExcel
@@ -63,14 +63,14 @@ class BulletArmorDamageFactorExcel(object):
     def MinDamageRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BulletArmorDamageFactorExcel
     def MaxDamageRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BulletArmorDamageFactorExcel
@@ -105,7 +105,7 @@ def AddArmorTypeField(builder, armorTypeField):
     BulletArmorDamageFactorExcelAddArmorTypeField(builder, armorTypeField)
 
 def BulletArmorDamageFactorExcelAddDamageRateField(builder, damageRateField):
-    builder.PrependInt32Slot(3, damageRateField, 0)
+    builder.PrependInt64Slot(3, damageRateField, 0)
 
 def AddDamageRateField(builder, damageRateField):
     BulletArmorDamageFactorExcelAddDamageRateField(builder, damageRateField)
@@ -117,13 +117,13 @@ def AddDamageAttributeField(builder, damageAttributeField):
     BulletArmorDamageFactorExcelAddDamageAttributeField(builder, damageAttributeField)
 
 def BulletArmorDamageFactorExcelAddMinDamageRateField(builder, minDamageRateField):
-    builder.PrependInt32Slot(5, minDamageRateField, 0)
+    builder.PrependInt64Slot(5, minDamageRateField, 0)
 
 def AddMinDamageRateField(builder, minDamageRateField):
     BulletArmorDamageFactorExcelAddMinDamageRateField(builder, minDamageRateField)
 
 def BulletArmorDamageFactorExcelAddMaxDamageRateField(builder, maxDamageRateField):
-    builder.PrependInt32Slot(6, maxDamageRateField, 0)
+    builder.PrependInt64Slot(6, maxDamageRateField, 0)
 
 def AddMaxDamageRateField(builder, maxDamageRateField):
     BulletArmorDamageFactorExcelAddMaxDamageRateField(builder, maxDamageRateField)

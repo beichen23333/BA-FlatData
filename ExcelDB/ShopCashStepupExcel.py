@@ -28,7 +28,7 @@ class ShopCashStepupExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopCashStepupExcel
@@ -50,14 +50,14 @@ class ShopCashStepupExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ShopCashStepupExcel
     def ShopCashIdsFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ShopCashStepupExcel
@@ -159,7 +159,7 @@ class ShopCashStepupExcel(object):
     def ProductSaleDayField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopCashStepupExcel
@@ -176,7 +176,7 @@ def Start(builder):
     ShopCashStepupExcelStart(builder)
 
 def ShopCashStepupExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     ShopCashStepupExcelAddIdField(builder, idField)
@@ -200,7 +200,7 @@ def AddShopCashIdsField(builder, shopCashIdsField):
     ShopCashStepupExcelAddShopCashIdsField(builder, shopCashIdsField)
 
 def ShopCashStepupExcelStartShopCashIdsFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartShopCashIdsFieldVector(builder, numElems: int) -> int:
     return ShopCashStepupExcelStartShopCashIdsFieldVector(builder, numElems)
@@ -272,7 +272,7 @@ def AddSalePeriodToField(builder, salePeriodToField):
     ShopCashStepupExcelAddSalePeriodToField(builder, salePeriodToField)
 
 def ShopCashStepupExcelAddProductSaleDayField(builder, productSaleDayField):
-    builder.PrependInt32Slot(14, productSaleDayField, 0)
+    builder.PrependInt64Slot(14, productSaleDayField, 0)
 
 def AddProductSaleDayField(builder, productSaleDayField):
     ShopCashStepupExcelAddProductSaleDayField(builder, productSaleDayField)

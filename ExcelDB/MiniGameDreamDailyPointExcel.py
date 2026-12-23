@@ -28,42 +28,42 @@ class MiniGameDreamDailyPointExcel(object):
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamDailyPointExcel
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamDailyPointExcel
     def TotalParameterMinField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamDailyPointExcel
     def TotalParameterMaxField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamDailyPointExcel
     def DailyPointCoefficientField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDreamDailyPointExcel
     def DailyPointCorrectionValueField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def MiniGameDreamDailyPointExcelStart(builder):
@@ -73,37 +73,37 @@ def Start(builder):
     MiniGameDreamDailyPointExcelStart(builder)
 
 def MiniGameDreamDailyPointExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(0, uniqueIdField, 0)
+    builder.PrependInt64Slot(0, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     MiniGameDreamDailyPointExcelAddUniqueIdField(builder, uniqueIdField)
 
 def MiniGameDreamDailyPointExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(1, eventContentIdField, 0)
+    builder.PrependInt64Slot(1, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MiniGameDreamDailyPointExcelAddEventContentIdField(builder, eventContentIdField)
 
 def MiniGameDreamDailyPointExcelAddTotalParameterMinField(builder, totalParameterMinField):
-    builder.PrependInt32Slot(2, totalParameterMinField, 0)
+    builder.PrependInt64Slot(2, totalParameterMinField, 0)
 
 def AddTotalParameterMinField(builder, totalParameterMinField):
     MiniGameDreamDailyPointExcelAddTotalParameterMinField(builder, totalParameterMinField)
 
 def MiniGameDreamDailyPointExcelAddTotalParameterMaxField(builder, totalParameterMaxField):
-    builder.PrependInt32Slot(3, totalParameterMaxField, 0)
+    builder.PrependInt64Slot(3, totalParameterMaxField, 0)
 
 def AddTotalParameterMaxField(builder, totalParameterMaxField):
     MiniGameDreamDailyPointExcelAddTotalParameterMaxField(builder, totalParameterMaxField)
 
 def MiniGameDreamDailyPointExcelAddDailyPointCoefficientField(builder, dailyPointCoefficientField):
-    builder.PrependInt32Slot(4, dailyPointCoefficientField, 0)
+    builder.PrependInt64Slot(4, dailyPointCoefficientField, 0)
 
 def AddDailyPointCoefficientField(builder, dailyPointCoefficientField):
     MiniGameDreamDailyPointExcelAddDailyPointCoefficientField(builder, dailyPointCoefficientField)
 
 def MiniGameDreamDailyPointExcelAddDailyPointCorrectionValueField(builder, dailyPointCorrectionValueField):
-    builder.PrependInt32Slot(5, dailyPointCorrectionValueField, 0)
+    builder.PrependInt64Slot(5, dailyPointCorrectionValueField, 0)
 
 def AddDailyPointCorrectionValueField(builder, dailyPointCorrectionValueField):
     MiniGameDreamDailyPointExcelAddDailyPointCorrectionValueField(builder, dailyPointCorrectionValueField)

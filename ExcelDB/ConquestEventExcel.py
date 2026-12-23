@@ -28,14 +28,14 @@ class ConquestEventExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestEventExcel
     def MainStoryEventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestEventExcel
@@ -91,7 +91,7 @@ class ConquestEventExcel(object):
     def MapEnterScenarioGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestEventExcel
@@ -203,7 +203,7 @@ class ConquestEventExcel(object):
     def IndividualErosionDailyCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(54))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def ConquestEventExcelStart(builder):
@@ -213,13 +213,13 @@ def Start(builder):
     ConquestEventExcelStart(builder)
 
 def ConquestEventExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     ConquestEventExcelAddEventContentIdField(builder, eventContentIdField)
 
 def ConquestEventExcelAddMainStoryEventContentIdField(builder, mainStoryEventContentIdField):
-    builder.PrependInt32Slot(1, mainStoryEventContentIdField, 0)
+    builder.PrependInt64Slot(1, mainStoryEventContentIdField, 0)
 
 def AddMainStoryEventContentIdField(builder, mainStoryEventContentIdField):
     ConquestEventExcelAddMainStoryEventContentIdField(builder, mainStoryEventContentIdField)
@@ -267,7 +267,7 @@ def AddEvnetMapNameLocalizeField(builder, evnetMapNameLocalizeField):
     ConquestEventExcelAddEvnetMapNameLocalizeField(builder, evnetMapNameLocalizeField)
 
 def ConquestEventExcelAddMapEnterScenarioGroupIdField(builder, mapEnterScenarioGroupIdField):
-    builder.PrependInt32Slot(9, mapEnterScenarioGroupIdField, 0)
+    builder.PrependInt64Slot(9, mapEnterScenarioGroupIdField, 0)
 
 def AddMapEnterScenarioGroupIdField(builder, mapEnterScenarioGroupIdField):
     ConquestEventExcelAddMapEnterScenarioGroupIdField(builder, mapEnterScenarioGroupIdField)
@@ -363,7 +363,7 @@ def AddLocalizeTreasureBoxField(builder, localizeTreasureBoxField):
     ConquestEventExcelAddLocalizeTreasureBoxField(builder, localizeTreasureBoxField)
 
 def ConquestEventExcelAddIndividualErosionDailyCountField(builder, individualErosionDailyCountField):
-    builder.PrependInt32Slot(25, individualErosionDailyCountField, 0)
+    builder.PrependInt64Slot(25, individualErosionDailyCountField, 0)
 
 def AddIndividualErosionDailyCountField(builder, individualErosionDailyCountField):
     ConquestEventExcelAddIndividualErosionDailyCountField(builder, individualErosionDailyCountField)

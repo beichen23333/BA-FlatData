@@ -28,14 +28,14 @@ class AcademyTicketExcel(object):
     def LocationRankSumField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyTicketExcel
     def ScheduleTicktetMaxField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def AcademyTicketExcelStart(builder):
@@ -45,13 +45,13 @@ def Start(builder):
     AcademyTicketExcelStart(builder)
 
 def AcademyTicketExcelAddLocationRankSumField(builder, locationRankSumField):
-    builder.PrependInt32Slot(0, locationRankSumField, 0)
+    builder.PrependInt64Slot(0, locationRankSumField, 0)
 
 def AddLocationRankSumField(builder, locationRankSumField):
     AcademyTicketExcelAddLocationRankSumField(builder, locationRankSumField)
 
 def AcademyTicketExcelAddScheduleTicktetMaxField(builder, scheduleTicktetMaxField):
-    builder.PrependInt32Slot(1, scheduleTicktetMaxField, 0)
+    builder.PrependInt64Slot(1, scheduleTicktetMaxField, 0)
 
 def AddScheduleTicktetMaxField(builder, scheduleTicktetMaxField):
     AcademyTicketExcelAddScheduleTicktetMaxField(builder, scheduleTicktetMaxField)

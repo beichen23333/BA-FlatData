@@ -28,28 +28,28 @@ class CharacterDialogBattlePassExcel(object):
     def CostumeUniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogBattlePassExcel
     def OriginalCharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogBattlePassExcel
     def DisplayOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogBattlePassExcel
     def BattlePassIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogBattlePassExcel
@@ -84,14 +84,14 @@ class CharacterDialogBattlePassExcel(object):
     def DialogConditionDetailValueField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogBattlePassExcel
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogBattlePassExcel
@@ -105,7 +105,7 @@ class CharacterDialogBattlePassExcel(object):
     def DurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogBattlePassExcel
@@ -174,7 +174,7 @@ class CharacterDialogBattlePassExcel(object):
     def UnlockBattlePassIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterDialogBattlePassExcel
@@ -191,25 +191,25 @@ def Start(builder):
     CharacterDialogBattlePassExcelStart(builder)
 
 def CharacterDialogBattlePassExcelAddCostumeUniqueIdField(builder, costumeUniqueIdField):
-    builder.PrependInt32Slot(0, costumeUniqueIdField, 0)
+    builder.PrependInt64Slot(0, costumeUniqueIdField, 0)
 
 def AddCostumeUniqueIdField(builder, costumeUniqueIdField):
     CharacterDialogBattlePassExcelAddCostumeUniqueIdField(builder, costumeUniqueIdField)
 
 def CharacterDialogBattlePassExcelAddOriginalCharacterIdField(builder, originalCharacterIdField):
-    builder.PrependInt32Slot(1, originalCharacterIdField, 0)
+    builder.PrependInt64Slot(1, originalCharacterIdField, 0)
 
 def AddOriginalCharacterIdField(builder, originalCharacterIdField):
     CharacterDialogBattlePassExcelAddOriginalCharacterIdField(builder, originalCharacterIdField)
 
 def CharacterDialogBattlePassExcelAddDisplayOrderField(builder, displayOrderField):
-    builder.PrependInt32Slot(2, displayOrderField, 0)
+    builder.PrependInt64Slot(2, displayOrderField, 0)
 
 def AddDisplayOrderField(builder, displayOrderField):
     CharacterDialogBattlePassExcelAddDisplayOrderField(builder, displayOrderField)
 
 def CharacterDialogBattlePassExcelAddBattlePassIDField(builder, battlePassIDField):
-    builder.PrependInt32Slot(3, battlePassIDField, 0)
+    builder.PrependInt64Slot(3, battlePassIDField, 0)
 
 def AddBattlePassIDField(builder, battlePassIDField):
     CharacterDialogBattlePassExcelAddBattlePassIDField(builder, battlePassIDField)
@@ -239,13 +239,13 @@ def AddDialogConditionDetailField(builder, dialogConditionDetailField):
     CharacterDialogBattlePassExcelAddDialogConditionDetailField(builder, dialogConditionDetailField)
 
 def CharacterDialogBattlePassExcelAddDialogConditionDetailValueField(builder, dialogConditionDetailValueField):
-    builder.PrependInt32Slot(8, dialogConditionDetailValueField, 0)
+    builder.PrependInt64Slot(8, dialogConditionDetailValueField, 0)
 
 def AddDialogConditionDetailValueField(builder, dialogConditionDetailValueField):
     CharacterDialogBattlePassExcelAddDialogConditionDetailValueField(builder, dialogConditionDetailValueField)
 
 def CharacterDialogBattlePassExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(9, groupIdField, 0)
+    builder.PrependInt64Slot(9, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     CharacterDialogBattlePassExcelAddGroupIdField(builder, groupIdField)
@@ -257,7 +257,7 @@ def AddDialogTypeField(builder, dialogTypeField):
     CharacterDialogBattlePassExcelAddDialogTypeField(builder, dialogTypeField)
 
 def CharacterDialogBattlePassExcelAddDurationField(builder, durationField):
-    builder.PrependInt32Slot(11, durationField, 0)
+    builder.PrependInt64Slot(11, durationField, 0)
 
 def AddDurationField(builder, durationField):
     CharacterDialogBattlePassExcelAddDurationField(builder, durationField)
@@ -305,7 +305,7 @@ def AddCVCollectionTypeField(builder, cVCollectionTypeField):
     CharacterDialogBattlePassExcelAddCVCollectionTypeField(builder, cVCollectionTypeField)
 
 def CharacterDialogBattlePassExcelAddUnlockBattlePassIdField(builder, unlockBattlePassIdField):
-    builder.PrependInt32Slot(18, unlockBattlePassIdField, 0)
+    builder.PrependInt64Slot(18, unlockBattlePassIdField, 0)
 
 def AddUnlockBattlePassIdField(builder, unlockBattlePassIdField):
     CharacterDialogBattlePassExcelAddUnlockBattlePassIdField(builder, unlockBattlePassIdField)

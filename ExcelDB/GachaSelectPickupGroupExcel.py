@@ -28,21 +28,21 @@ class GachaSelectPickupGroupExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GachaSelectPickupGroupExcel
     def GachaGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GachaSelectPickupGroupExcel
     def CharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def GachaSelectPickupGroupExcelStart(builder):
@@ -52,19 +52,19 @@ def Start(builder):
     GachaSelectPickupGroupExcelStart(builder)
 
 def GachaSelectPickupGroupExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     GachaSelectPickupGroupExcelAddIdField(builder, idField)
 
 def GachaSelectPickupGroupExcelAddGachaGroupIdField(builder, gachaGroupIdField):
-    builder.PrependInt32Slot(1, gachaGroupIdField, 0)
+    builder.PrependInt64Slot(1, gachaGroupIdField, 0)
 
 def AddGachaGroupIdField(builder, gachaGroupIdField):
     GachaSelectPickupGroupExcelAddGachaGroupIdField(builder, gachaGroupIdField)
 
 def GachaSelectPickupGroupExcelAddCharacterIdField(builder, characterIdField):
-    builder.PrependInt32Slot(2, characterIdField, 0)
+    builder.PrependInt64Slot(2, characterIdField, 0)
 
 def AddCharacterIdField(builder, characterIdField):
     GachaSelectPickupGroupExcelAddCharacterIdField(builder, characterIdField)

@@ -42,28 +42,28 @@ class TacticDamageSimulatorSettingExcel(object):
     def TestPresetField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticDamageSimulatorSettingExcel
     def TestBattleTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticDamageSimulatorSettingExcel
     def StrikerSquardField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticDamageSimulatorSettingExcel
     def SpecialSquardField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticDamageSimulatorSettingExcel
@@ -133,7 +133,7 @@ class TacticDamageSimulatorSettingExcel(object):
     def GroundIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticDamageSimulatorSettingExcel
@@ -141,14 +141,14 @@ class TacticDamageSimulatorSettingExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # TacticDamageSimulatorSettingExcel
     def FixedCharacterFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # TacticDamageSimulatorSettingExcel
@@ -182,25 +182,25 @@ def AddRepeatField(builder, repeatField):
     TacticDamageSimulatorSettingExcelAddRepeatField(builder, repeatField)
 
 def TacticDamageSimulatorSettingExcelAddTestPresetField(builder, testPresetField):
-    builder.PrependInt32Slot(2, testPresetField, 0)
+    builder.PrependInt64Slot(2, testPresetField, 0)
 
 def AddTestPresetField(builder, testPresetField):
     TacticDamageSimulatorSettingExcelAddTestPresetField(builder, testPresetField)
 
 def TacticDamageSimulatorSettingExcelAddTestBattleTimeField(builder, testBattleTimeField):
-    builder.PrependInt32Slot(3, testBattleTimeField, 0)
+    builder.PrependInt64Slot(3, testBattleTimeField, 0)
 
 def AddTestBattleTimeField(builder, testBattleTimeField):
     TacticDamageSimulatorSettingExcelAddTestBattleTimeField(builder, testBattleTimeField)
 
 def TacticDamageSimulatorSettingExcelAddStrikerSquardField(builder, strikerSquardField):
-    builder.PrependInt32Slot(4, strikerSquardField, 0)
+    builder.PrependInt64Slot(4, strikerSquardField, 0)
 
 def AddStrikerSquardField(builder, strikerSquardField):
     TacticDamageSimulatorSettingExcelAddStrikerSquardField(builder, strikerSquardField)
 
 def TacticDamageSimulatorSettingExcelAddSpecialSquardField(builder, specialSquardField):
-    builder.PrependInt32Slot(5, specialSquardField, 0)
+    builder.PrependInt64Slot(5, specialSquardField, 0)
 
 def AddSpecialSquardField(builder, specialSquardField):
     TacticDamageSimulatorSettingExcelAddSpecialSquardField(builder, specialSquardField)
@@ -260,7 +260,7 @@ def AddApplyOverrideFavorLevelField(builder, applyOverrideFavorLevelField):
     TacticDamageSimulatorSettingExcelAddApplyOverrideFavorLevelField(builder, applyOverrideFavorLevelField)
 
 def TacticDamageSimulatorSettingExcelAddGroundIdField(builder, groundIdField):
-    builder.PrependInt32Slot(15, groundIdField, 0)
+    builder.PrependInt64Slot(15, groundIdField, 0)
 
 def AddGroundIdField(builder, groundIdField):
     TacticDamageSimulatorSettingExcelAddGroundIdField(builder, groundIdField)
@@ -272,7 +272,7 @@ def AddFixedCharacterField(builder, fixedCharacterField):
     TacticDamageSimulatorSettingExcelAddFixedCharacterField(builder, fixedCharacterField)
 
 def TacticDamageSimulatorSettingExcelStartFixedCharacterFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartFixedCharacterFieldVector(builder, numElems: int) -> int:
     return TacticDamageSimulatorSettingExcelStartFixedCharacterFieldVector(builder, numElems)

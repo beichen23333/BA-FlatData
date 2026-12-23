@@ -28,7 +28,7 @@ class ConquestGroupBonusExcel(object):
     def ConquestBonusIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestGroupBonusExcel
@@ -97,14 +97,14 @@ class ConquestGroupBonusExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ConquestGroupBonusExcel
     def BonusIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ConquestGroupBonusExcel
@@ -151,14 +151,14 @@ class ConquestGroupBonusExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ConquestGroupBonusExcel
     def BonusPercentage1FieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ConquestGroupBonusExcel
@@ -205,14 +205,14 @@ class ConquestGroupBonusExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ConquestGroupBonusExcel
     def BonusPercentage2FieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ConquestGroupBonusExcel
@@ -259,14 +259,14 @@ class ConquestGroupBonusExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ConquestGroupBonusExcel
     def BonusPercentage3FieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ConquestGroupBonusExcel
@@ -288,7 +288,7 @@ def Start(builder):
     ConquestGroupBonusExcelStart(builder)
 
 def ConquestGroupBonusExcelAddConquestBonusIdField(builder, conquestBonusIdField):
-    builder.PrependInt32Slot(0, conquestBonusIdField, 0)
+    builder.PrependInt64Slot(0, conquestBonusIdField, 0)
 
 def AddConquestBonusIdField(builder, conquestBonusIdField):
     ConquestGroupBonusExcelAddConquestBonusIdField(builder, conquestBonusIdField)
@@ -330,7 +330,7 @@ def AddBonusIdField(builder, bonusIdField):
     ConquestGroupBonusExcelAddBonusIdField(builder, bonusIdField)
 
 def ConquestGroupBonusExcelStartBonusIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartBonusIdFieldVector(builder, numElems: int) -> int:
     return ConquestGroupBonusExcelStartBonusIdFieldVector(builder, numElems)
@@ -354,7 +354,7 @@ def AddBonusPercentage1Field(builder, bonusPercentage1Field):
     ConquestGroupBonusExcelAddBonusPercentage1Field(builder, bonusPercentage1Field)
 
 def ConquestGroupBonusExcelStartBonusPercentage1FieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartBonusPercentage1FieldVector(builder, numElems: int) -> int:
     return ConquestGroupBonusExcelStartBonusPercentage1FieldVector(builder, numElems)
@@ -378,7 +378,7 @@ def AddBonusPercentage2Field(builder, bonusPercentage2Field):
     ConquestGroupBonusExcelAddBonusPercentage2Field(builder, bonusPercentage2Field)
 
 def ConquestGroupBonusExcelStartBonusPercentage2FieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartBonusPercentage2FieldVector(builder, numElems: int) -> int:
     return ConquestGroupBonusExcelStartBonusPercentage2FieldVector(builder, numElems)
@@ -402,7 +402,7 @@ def AddBonusPercentage3Field(builder, bonusPercentage3Field):
     ConquestGroupBonusExcelAddBonusPercentage3Field(builder, bonusPercentage3Field)
 
 def ConquestGroupBonusExcelStartBonusPercentage3FieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartBonusPercentage3FieldVector(builder, numElems: int) -> int:
     return ConquestGroupBonusExcelStartBonusPercentage3FieldVector(builder, numElems)

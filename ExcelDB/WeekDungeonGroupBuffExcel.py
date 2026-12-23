@@ -28,7 +28,7 @@ class WeekDungeonGroupBuffExcel(object):
     def WeekDungeonBuffIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WeekDungeonGroupBuffExcel
@@ -66,7 +66,7 @@ def Start(builder):
     WeekDungeonGroupBuffExcelStart(builder)
 
 def WeekDungeonGroupBuffExcelAddWeekDungeonBuffIdField(builder, weekDungeonBuffIdField):
-    builder.PrependInt32Slot(0, weekDungeonBuffIdField, 0)
+    builder.PrependInt64Slot(0, weekDungeonBuffIdField, 0)
 
 def AddWeekDungeonBuffIdField(builder, weekDungeonBuffIdField):
     WeekDungeonGroupBuffExcelAddWeekDungeonBuffIdField(builder, weekDungeonBuffIdField)

@@ -28,14 +28,14 @@ class MiniGameTankLevelExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankLevelExcel
     def StageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankLevelExcel
@@ -49,28 +49,28 @@ class MiniGameTankLevelExcel(object):
     def BGMIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankLevelExcel
     def FirstPatternDistanceField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankLevelExcel
     def GoalCreateDistanceField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankLevelExcel
     def RivalRushDistanceField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankLevelExcel
@@ -78,14 +78,14 @@ class MiniGameTankLevelExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MiniGameTankLevelExcel
     def RivalCharacterIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MiniGameTankLevelExcel
@@ -104,28 +104,28 @@ class MiniGameTankLevelExcel(object):
     def RivalVanishTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankLevelExcel
     def RivalIntervalField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankLevelExcel
     def MinVerticalSpacingField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankLevelExcel
     def MaxVerticalSpacingField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankLevelExcel
@@ -133,14 +133,14 @@ class MiniGameTankLevelExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MiniGameTankLevelExcel
     def ItemIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MiniGameTankLevelExcel
@@ -160,14 +160,14 @@ class MiniGameTankLevelExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MiniGameTankLevelExcel
     def ItemCreateDistanceFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MiniGameTankLevelExcel
@@ -187,14 +187,14 @@ class MiniGameTankLevelExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MiniGameTankLevelExcel
     def ItemIntervalFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MiniGameTankLevelExcel
@@ -216,13 +216,13 @@ def Start(builder):
     MiniGameTankLevelExcelStart(builder)
 
 def MiniGameTankLevelExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MiniGameTankLevelExcelAddEventContentIdField(builder, eventContentIdField)
 
 def MiniGameTankLevelExcelAddStageIdField(builder, stageIdField):
-    builder.PrependInt32Slot(1, stageIdField, 0)
+    builder.PrependInt64Slot(1, stageIdField, 0)
 
 def AddStageIdField(builder, stageIdField):
     MiniGameTankLevelExcelAddStageIdField(builder, stageIdField)
@@ -234,25 +234,25 @@ def AddArtLevelField(builder, artLevelField):
     MiniGameTankLevelExcelAddArtLevelField(builder, artLevelField)
 
 def MiniGameTankLevelExcelAddBGMIdField(builder, bGMIdField):
-    builder.PrependInt32Slot(3, bGMIdField, 0)
+    builder.PrependInt64Slot(3, bGMIdField, 0)
 
 def AddBGMIdField(builder, bGMIdField):
     MiniGameTankLevelExcelAddBGMIdField(builder, bGMIdField)
 
 def MiniGameTankLevelExcelAddFirstPatternDistanceField(builder, firstPatternDistanceField):
-    builder.PrependInt32Slot(4, firstPatternDistanceField, 0)
+    builder.PrependInt64Slot(4, firstPatternDistanceField, 0)
 
 def AddFirstPatternDistanceField(builder, firstPatternDistanceField):
     MiniGameTankLevelExcelAddFirstPatternDistanceField(builder, firstPatternDistanceField)
 
 def MiniGameTankLevelExcelAddGoalCreateDistanceField(builder, goalCreateDistanceField):
-    builder.PrependInt32Slot(5, goalCreateDistanceField, 0)
+    builder.PrependInt64Slot(5, goalCreateDistanceField, 0)
 
 def AddGoalCreateDistanceField(builder, goalCreateDistanceField):
     MiniGameTankLevelExcelAddGoalCreateDistanceField(builder, goalCreateDistanceField)
 
 def MiniGameTankLevelExcelAddRivalRushDistanceField(builder, rivalRushDistanceField):
-    builder.PrependInt32Slot(6, rivalRushDistanceField, 0)
+    builder.PrependInt64Slot(6, rivalRushDistanceField, 0)
 
 def AddRivalRushDistanceField(builder, rivalRushDistanceField):
     MiniGameTankLevelExcelAddRivalRushDistanceField(builder, rivalRushDistanceField)
@@ -264,31 +264,31 @@ def AddRivalCharacterIdField(builder, rivalCharacterIdField):
     MiniGameTankLevelExcelAddRivalCharacterIdField(builder, rivalCharacterIdField)
 
 def MiniGameTankLevelExcelStartRivalCharacterIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRivalCharacterIdFieldVector(builder, numElems: int) -> int:
     return MiniGameTankLevelExcelStartRivalCharacterIdFieldVector(builder, numElems)
 
 def MiniGameTankLevelExcelAddRivalVanishTimeField(builder, rivalVanishTimeField):
-    builder.PrependInt32Slot(8, rivalVanishTimeField, 0)
+    builder.PrependInt64Slot(8, rivalVanishTimeField, 0)
 
 def AddRivalVanishTimeField(builder, rivalVanishTimeField):
     MiniGameTankLevelExcelAddRivalVanishTimeField(builder, rivalVanishTimeField)
 
 def MiniGameTankLevelExcelAddRivalIntervalField(builder, rivalIntervalField):
-    builder.PrependInt32Slot(9, rivalIntervalField, 0)
+    builder.PrependInt64Slot(9, rivalIntervalField, 0)
 
 def AddRivalIntervalField(builder, rivalIntervalField):
     MiniGameTankLevelExcelAddRivalIntervalField(builder, rivalIntervalField)
 
 def MiniGameTankLevelExcelAddMinVerticalSpacingField(builder, minVerticalSpacingField):
-    builder.PrependInt32Slot(10, minVerticalSpacingField, 0)
+    builder.PrependInt64Slot(10, minVerticalSpacingField, 0)
 
 def AddMinVerticalSpacingField(builder, minVerticalSpacingField):
     MiniGameTankLevelExcelAddMinVerticalSpacingField(builder, minVerticalSpacingField)
 
 def MiniGameTankLevelExcelAddMaxVerticalSpacingField(builder, maxVerticalSpacingField):
-    builder.PrependInt32Slot(11, maxVerticalSpacingField, 0)
+    builder.PrependInt64Slot(11, maxVerticalSpacingField, 0)
 
 def AddMaxVerticalSpacingField(builder, maxVerticalSpacingField):
     MiniGameTankLevelExcelAddMaxVerticalSpacingField(builder, maxVerticalSpacingField)
@@ -300,7 +300,7 @@ def AddItemIdField(builder, itemIdField):
     MiniGameTankLevelExcelAddItemIdField(builder, itemIdField)
 
 def MiniGameTankLevelExcelStartItemIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartItemIdFieldVector(builder, numElems: int) -> int:
     return MiniGameTankLevelExcelStartItemIdFieldVector(builder, numElems)
@@ -312,7 +312,7 @@ def AddItemCreateDistanceField(builder, itemCreateDistanceField):
     MiniGameTankLevelExcelAddItemCreateDistanceField(builder, itemCreateDistanceField)
 
 def MiniGameTankLevelExcelStartItemCreateDistanceFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartItemCreateDistanceFieldVector(builder, numElems: int) -> int:
     return MiniGameTankLevelExcelStartItemCreateDistanceFieldVector(builder, numElems)
@@ -324,7 +324,7 @@ def AddItemIntervalField(builder, itemIntervalField):
     MiniGameTankLevelExcelAddItemIntervalField(builder, itemIntervalField)
 
 def MiniGameTankLevelExcelStartItemIntervalFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartItemIntervalFieldVector(builder, numElems: int) -> int:
     return MiniGameTankLevelExcelStartItemIntervalFieldVector(builder, numElems)

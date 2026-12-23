@@ -28,35 +28,35 @@ class CafeRankExcel(object):
     def CafeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CafeRankExcel
     def RankField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CafeRankExcel
     def RecipeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CafeRankExcel
     def ComfortMaxField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CafeRankExcel
     def TagCountMaxField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CafeRankExcel
@@ -141,31 +141,31 @@ def Start(builder):
     CafeRankExcelStart(builder)
 
 def CafeRankExcelAddCafeIdField(builder, cafeIdField):
-    builder.PrependInt32Slot(0, cafeIdField, 0)
+    builder.PrependInt64Slot(0, cafeIdField, 0)
 
 def AddCafeIdField(builder, cafeIdField):
     CafeRankExcelAddCafeIdField(builder, cafeIdField)
 
 def CafeRankExcelAddRankField(builder, rankField):
-    builder.PrependInt32Slot(1, rankField, 0)
+    builder.PrependInt64Slot(1, rankField, 0)
 
 def AddRankField(builder, rankField):
     CafeRankExcelAddRankField(builder, rankField)
 
 def CafeRankExcelAddRecipeIdField(builder, recipeIdField):
-    builder.PrependInt32Slot(2, recipeIdField, 0)
+    builder.PrependInt64Slot(2, recipeIdField, 0)
 
 def AddRecipeIdField(builder, recipeIdField):
     CafeRankExcelAddRecipeIdField(builder, recipeIdField)
 
 def CafeRankExcelAddComfortMaxField(builder, comfortMaxField):
-    builder.PrependInt32Slot(3, comfortMaxField, 0)
+    builder.PrependInt64Slot(3, comfortMaxField, 0)
 
 def AddComfortMaxField(builder, comfortMaxField):
     CafeRankExcelAddComfortMaxField(builder, comfortMaxField)
 
 def CafeRankExcelAddTagCountMaxField(builder, tagCountMaxField):
-    builder.PrependInt32Slot(4, tagCountMaxField, 0)
+    builder.PrependInt64Slot(4, tagCountMaxField, 0)
 
 def AddTagCountMaxField(builder, tagCountMaxField):
     CafeRankExcelAddTagCountMaxField(builder, tagCountMaxField)

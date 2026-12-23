@@ -42,35 +42,35 @@ class TerrainAdaptationFactorExcel(object):
     def ShotFactorField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TerrainAdaptationFactorExcel
     def BlockFactorField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TerrainAdaptationFactorExcel
     def AccuracyFactorField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TerrainAdaptationFactorExcel
     def DodgeFactorField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TerrainAdaptationFactorExcel
     def AttackPowerFactorField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TerrainAdaptationFactorExcel
@@ -113,31 +113,31 @@ def AddTerrainAdaptationStatField(builder, terrainAdaptationStatField):
     TerrainAdaptationFactorExcelAddTerrainAdaptationStatField(builder, terrainAdaptationStatField)
 
 def TerrainAdaptationFactorExcelAddShotFactorField(builder, shotFactorField):
-    builder.PrependInt32Slot(2, shotFactorField, 0)
+    builder.PrependInt64Slot(2, shotFactorField, 0)
 
 def AddShotFactorField(builder, shotFactorField):
     TerrainAdaptationFactorExcelAddShotFactorField(builder, shotFactorField)
 
 def TerrainAdaptationFactorExcelAddBlockFactorField(builder, blockFactorField):
-    builder.PrependInt32Slot(3, blockFactorField, 0)
+    builder.PrependInt64Slot(3, blockFactorField, 0)
 
 def AddBlockFactorField(builder, blockFactorField):
     TerrainAdaptationFactorExcelAddBlockFactorField(builder, blockFactorField)
 
 def TerrainAdaptationFactorExcelAddAccuracyFactorField(builder, accuracyFactorField):
-    builder.PrependInt32Slot(4, accuracyFactorField, 0)
+    builder.PrependInt64Slot(4, accuracyFactorField, 0)
 
 def AddAccuracyFactorField(builder, accuracyFactorField):
     TerrainAdaptationFactorExcelAddAccuracyFactorField(builder, accuracyFactorField)
 
 def TerrainAdaptationFactorExcelAddDodgeFactorField(builder, dodgeFactorField):
-    builder.PrependInt32Slot(5, dodgeFactorField, 0)
+    builder.PrependInt64Slot(5, dodgeFactorField, 0)
 
 def AddDodgeFactorField(builder, dodgeFactorField):
     TerrainAdaptationFactorExcelAddDodgeFactorField(builder, dodgeFactorField)
 
 def TerrainAdaptationFactorExcelAddAttackPowerFactorField(builder, attackPowerFactorField):
-    builder.PrependInt32Slot(6, attackPowerFactorField, 0)
+    builder.PrependInt64Slot(6, attackPowerFactorField, 0)
 
 def AddAttackPowerFactorField(builder, attackPowerFactorField):
     TerrainAdaptationFactorExcelAddAttackPowerFactorField(builder, attackPowerFactorField)

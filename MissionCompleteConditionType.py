@@ -202,3 +202,4 @@ class MissionCompleteConditionType:
     Reset_ClearSpecificPermanentRaidCount = 200
     Reset_CharacterAtSpecificSkillLevelReachCount = 201
     Achieve_VoiceMailListenCount = 202
+    Reset_KillEnemyCount = 203

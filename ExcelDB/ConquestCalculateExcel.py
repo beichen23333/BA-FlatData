@@ -28,7 +28,7 @@ class ConquestCalculateExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestCalculateExcel
@@ -42,14 +42,14 @@ class ConquestCalculateExcel(object):
     def CalculateConditionParcelUniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestCalculateExcel
     def CalculateConditionParcelAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def ConquestCalculateExcelStart(builder):
@@ -59,7 +59,7 @@ def Start(builder):
     ConquestCalculateExcelStart(builder)
 
 def ConquestCalculateExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     ConquestCalculateExcelAddEventContentIdField(builder, eventContentIdField)
@@ -71,13 +71,13 @@ def AddCalculateConditionParcelTypeField(builder, calculateConditionParcelTypeFi
     ConquestCalculateExcelAddCalculateConditionParcelTypeField(builder, calculateConditionParcelTypeField)
 
 def ConquestCalculateExcelAddCalculateConditionParcelUniqueIdField(builder, calculateConditionParcelUniqueIdField):
-    builder.PrependInt32Slot(2, calculateConditionParcelUniqueIdField, 0)
+    builder.PrependInt64Slot(2, calculateConditionParcelUniqueIdField, 0)
 
 def AddCalculateConditionParcelUniqueIdField(builder, calculateConditionParcelUniqueIdField):
     ConquestCalculateExcelAddCalculateConditionParcelUniqueIdField(builder, calculateConditionParcelUniqueIdField)
 
 def ConquestCalculateExcelAddCalculateConditionParcelAmountField(builder, calculateConditionParcelAmountField):
-    builder.PrependInt32Slot(3, calculateConditionParcelAmountField, 0)
+    builder.PrependInt64Slot(3, calculateConditionParcelAmountField, 0)
 
 def AddCalculateConditionParcelAmountField(builder, calculateConditionParcelAmountField):
     ConquestCalculateExcelAddCalculateConditionParcelAmountField(builder, calculateConditionParcelAmountField)

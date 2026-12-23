@@ -28,21 +28,21 @@ class InteractiveWorldRaidSeasonManageExcel(object):
     def SeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidSeasonManageExcel
     def PhaseIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidSeasonManageExcel
     def PhaseStartConditionField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidSeasonManageExcel
@@ -105,14 +105,14 @@ class InteractiveWorldRaidSeasonManageExcel(object):
     def SeasonOpenConditionField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidSeasonManageExcel
     def WorldRaidLobbyEnterScenarioField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidSeasonManageExcel
@@ -169,14 +169,14 @@ class InteractiveWorldRaidSeasonManageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # InteractiveWorldRaidSeasonManageExcel
     def OpenRaidBossGroupIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # InteractiveWorldRaidSeasonManageExcel
@@ -236,14 +236,14 @@ class InteractiveWorldRaidSeasonManageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(50))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # InteractiveWorldRaidSeasonManageExcel
     def ScenarioOutputConditionIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(50))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # InteractiveWorldRaidSeasonManageExcel
@@ -263,14 +263,14 @@ class InteractiveWorldRaidSeasonManageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(52))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # InteractiveWorldRaidSeasonManageExcel
     def ConditionScenarioGroupidFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(52))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # InteractiveWorldRaidSeasonManageExcel
@@ -289,7 +289,7 @@ class InteractiveWorldRaidSeasonManageExcel(object):
     def CarrierSkillGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(54))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidSeasonManageExcel
@@ -313,19 +313,19 @@ def Start(builder):
     InteractiveWorldRaidSeasonManageExcelStart(builder)
 
 def InteractiveWorldRaidSeasonManageExcelAddSeasonIdField(builder, seasonIdField):
-    builder.PrependInt32Slot(0, seasonIdField, 0)
+    builder.PrependInt64Slot(0, seasonIdField, 0)
 
 def AddSeasonIdField(builder, seasonIdField):
     InteractiveWorldRaidSeasonManageExcelAddSeasonIdField(builder, seasonIdField)
 
 def InteractiveWorldRaidSeasonManageExcelAddPhaseIdField(builder, phaseIdField):
-    builder.PrependInt32Slot(1, phaseIdField, 0)
+    builder.PrependInt64Slot(1, phaseIdField, 0)
 
 def AddPhaseIdField(builder, phaseIdField):
     InteractiveWorldRaidSeasonManageExcelAddPhaseIdField(builder, phaseIdField)
 
 def InteractiveWorldRaidSeasonManageExcelAddPhaseStartConditionField(builder, phaseStartConditionField):
-    builder.PrependInt32Slot(2, phaseStartConditionField, 0)
+    builder.PrependInt64Slot(2, phaseStartConditionField, 0)
 
 def AddPhaseStartConditionField(builder, phaseStartConditionField):
     InteractiveWorldRaidSeasonManageExcelAddPhaseStartConditionField(builder, phaseStartConditionField)
@@ -379,13 +379,13 @@ def AddWorldRaidLobbyBannerShowField(builder, worldRaidLobbyBannerShowField):
     InteractiveWorldRaidSeasonManageExcelAddWorldRaidLobbyBannerShowField(builder, worldRaidLobbyBannerShowField)
 
 def InteractiveWorldRaidSeasonManageExcelAddSeasonOpenConditionField(builder, seasonOpenConditionField):
-    builder.PrependInt32Slot(11, seasonOpenConditionField, 0)
+    builder.PrependInt64Slot(11, seasonOpenConditionField, 0)
 
 def AddSeasonOpenConditionField(builder, seasonOpenConditionField):
     InteractiveWorldRaidSeasonManageExcelAddSeasonOpenConditionField(builder, seasonOpenConditionField)
 
 def InteractiveWorldRaidSeasonManageExcelAddWorldRaidLobbyEnterScenarioField(builder, worldRaidLobbyEnterScenarioField):
-    builder.PrependInt32Slot(12, worldRaidLobbyEnterScenarioField, 0)
+    builder.PrependInt64Slot(12, worldRaidLobbyEnterScenarioField, 0)
 
 def AddWorldRaidLobbyEnterScenarioField(builder, worldRaidLobbyEnterScenarioField):
     InteractiveWorldRaidSeasonManageExcelAddWorldRaidLobbyEnterScenarioField(builder, worldRaidLobbyEnterScenarioField)
@@ -439,7 +439,7 @@ def AddOpenRaidBossGroupIdField(builder, openRaidBossGroupIdField):
     InteractiveWorldRaidSeasonManageExcelAddOpenRaidBossGroupIdField(builder, openRaidBossGroupIdField)
 
 def InteractiveWorldRaidSeasonManageExcelStartOpenRaidBossGroupIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartOpenRaidBossGroupIdFieldVector(builder, numElems: int) -> int:
     return InteractiveWorldRaidSeasonManageExcelStartOpenRaidBossGroupIdFieldVector(builder, numElems)
@@ -475,7 +475,7 @@ def AddScenarioOutputConditionIdField(builder, scenarioOutputConditionIdField):
     InteractiveWorldRaidSeasonManageExcelAddScenarioOutputConditionIdField(builder, scenarioOutputConditionIdField)
 
 def InteractiveWorldRaidSeasonManageExcelStartScenarioOutputConditionIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartScenarioOutputConditionIdFieldVector(builder, numElems: int) -> int:
     return InteractiveWorldRaidSeasonManageExcelStartScenarioOutputConditionIdFieldVector(builder, numElems)
@@ -487,13 +487,13 @@ def AddConditionScenarioGroupidField(builder, conditionScenarioGroupidField):
     InteractiveWorldRaidSeasonManageExcelAddConditionScenarioGroupidField(builder, conditionScenarioGroupidField)
 
 def InteractiveWorldRaidSeasonManageExcelStartConditionScenarioGroupidFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartConditionScenarioGroupidFieldVector(builder, numElems: int) -> int:
     return InteractiveWorldRaidSeasonManageExcelStartConditionScenarioGroupidFieldVector(builder, numElems)
 
 def InteractiveWorldRaidSeasonManageExcelAddCarrierSkillGroupIdField(builder, carrierSkillGroupIdField):
-    builder.PrependInt32Slot(25, carrierSkillGroupIdField, 0)
+    builder.PrependInt64Slot(25, carrierSkillGroupIdField, 0)
 
 def AddCarrierSkillGroupIdField(builder, carrierSkillGroupIdField):
     InteractiveWorldRaidSeasonManageExcelAddCarrierSkillGroupIdField(builder, carrierSkillGroupIdField)

@@ -28,7 +28,7 @@ class GachaSelectPickupGroupExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GachaSelectPickupGroupExcel
@@ -42,14 +42,14 @@ class GachaSelectPickupGroupExcel(object):
     def GachaGroupIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GachaSelectPickupGroupExcel
     def CharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def GachaSelectPickupGroupExcelStart(builder):
@@ -59,7 +59,7 @@ def Start(builder):
     GachaSelectPickupGroupExcelStart(builder)
 
 def GachaSelectPickupGroupExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     GachaSelectPickupGroupExcelAddIdField(builder, idField)
@@ -71,13 +71,13 @@ def AddNameKrField(builder, nameKrField):
     GachaSelectPickupGroupExcelAddNameKrField(builder, nameKrField)
 
 def GachaSelectPickupGroupExcelAddGachaGroupIDField(builder, gachaGroupIDField):
-    builder.PrependInt32Slot(2, gachaGroupIDField, 0)
+    builder.PrependInt64Slot(2, gachaGroupIDField, 0)
 
 def AddGachaGroupIDField(builder, gachaGroupIDField):
     GachaSelectPickupGroupExcelAddGachaGroupIDField(builder, gachaGroupIDField)
 
 def GachaSelectPickupGroupExcelAddCharacterIdField(builder, characterIdField):
-    builder.PrependInt32Slot(3, characterIdField, 0)
+    builder.PrependInt64Slot(3, characterIdField, 0)
 
 def AddCharacterIdField(builder, characterIdField):
     GachaSelectPickupGroupExcelAddCharacterIdField(builder, characterIdField)

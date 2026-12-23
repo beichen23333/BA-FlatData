@@ -28,7 +28,7 @@ class WorldRaidStageExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WorldRaidStageExcel
@@ -49,7 +49,7 @@ class WorldRaidStageExcel(object):
     def WorldRaidBossGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WorldRaidStageExcel
@@ -70,7 +70,7 @@ class WorldRaidStageExcel(object):
     def RaidCharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WorldRaidStageExcel
@@ -78,14 +78,14 @@ class WorldRaidStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # WorldRaidStageExcel
     def BossCharacterIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # WorldRaidStageExcel
@@ -104,7 +104,7 @@ class WorldRaidStageExcel(object):
     def AssistCharacterLimitCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WorldRaidStageExcel
@@ -125,42 +125,42 @@ class WorldRaidStageExcel(object):
     def RaidEnterAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WorldRaidStageExcel
     def ReEnterAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WorldRaidStageExcel
     def BattleDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WorldRaidStageExcel
     def GroundIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WorldRaidStageExcel
     def RaidBattleEndRewardGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WorldRaidStageExcel
     def RaidRewardGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WorldRaidStageExcel
@@ -255,21 +255,21 @@ class WorldRaidStageExcel(object):
     def TimeLinePhaseField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WorldRaidStageExcel
     def EnterScenarioKeyField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(50))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WorldRaidStageExcel
     def ClearScenarioKeyField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(52))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WorldRaidStageExcel
@@ -283,7 +283,7 @@ class WorldRaidStageExcel(object):
     def FixedEchelonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(56))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WorldRaidStageExcel
@@ -311,7 +311,7 @@ class WorldRaidStageExcel(object):
     def DamageToWorldBossField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(64))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WorldRaidStageExcel
@@ -382,7 +382,7 @@ def Start(builder):
     WorldRaidStageExcelStart(builder)
 
 def WorldRaidStageExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     WorldRaidStageExcelAddIdField(builder, idField)
@@ -400,7 +400,7 @@ def AddUseBossAIPhaseSyncField(builder, useBossAIPhaseSyncField):
     WorldRaidStageExcelAddUseBossAIPhaseSyncField(builder, useBossAIPhaseSyncField)
 
 def WorldRaidStageExcelAddWorldRaidBossGroupIdField(builder, worldRaidBossGroupIdField):
-    builder.PrependInt32Slot(3, worldRaidBossGroupIdField, 0)
+    builder.PrependInt64Slot(3, worldRaidBossGroupIdField, 0)
 
 def AddWorldRaidBossGroupIdField(builder, worldRaidBossGroupIdField):
     WorldRaidStageExcelAddWorldRaidBossGroupIdField(builder, worldRaidBossGroupIdField)
@@ -418,7 +418,7 @@ def AddBGPathField(builder, bGPathField):
     WorldRaidStageExcelAddBGPathField(builder, bGPathField)
 
 def WorldRaidStageExcelAddRaidCharacterIdField(builder, raidCharacterIdField):
-    builder.PrependInt32Slot(6, raidCharacterIdField, 0)
+    builder.PrependInt64Slot(6, raidCharacterIdField, 0)
 
 def AddRaidCharacterIdField(builder, raidCharacterIdField):
     WorldRaidStageExcelAddRaidCharacterIdField(builder, raidCharacterIdField)
@@ -430,13 +430,13 @@ def AddBossCharacterIdField(builder, bossCharacterIdField):
     WorldRaidStageExcelAddBossCharacterIdField(builder, bossCharacterIdField)
 
 def WorldRaidStageExcelStartBossCharacterIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartBossCharacterIdFieldVector(builder, numElems: int) -> int:
     return WorldRaidStageExcelStartBossCharacterIdFieldVector(builder, numElems)
 
 def WorldRaidStageExcelAddAssistCharacterLimitCountField(builder, assistCharacterLimitCountField):
-    builder.PrependInt32Slot(8, assistCharacterLimitCountField, 0)
+    builder.PrependInt64Slot(8, assistCharacterLimitCountField, 0)
 
 def AddAssistCharacterLimitCountField(builder, assistCharacterLimitCountField):
     WorldRaidStageExcelAddAssistCharacterLimitCountField(builder, assistCharacterLimitCountField)
@@ -454,37 +454,37 @@ def AddDifficultyOpenConditionField(builder, difficultyOpenConditionField):
     WorldRaidStageExcelAddDifficultyOpenConditionField(builder, difficultyOpenConditionField)
 
 def WorldRaidStageExcelAddRaidEnterAmountField(builder, raidEnterAmountField):
-    builder.PrependInt32Slot(11, raidEnterAmountField, 0)
+    builder.PrependInt64Slot(11, raidEnterAmountField, 0)
 
 def AddRaidEnterAmountField(builder, raidEnterAmountField):
     WorldRaidStageExcelAddRaidEnterAmountField(builder, raidEnterAmountField)
 
 def WorldRaidStageExcelAddReEnterAmountField(builder, reEnterAmountField):
-    builder.PrependInt32Slot(12, reEnterAmountField, 0)
+    builder.PrependInt64Slot(12, reEnterAmountField, 0)
 
 def AddReEnterAmountField(builder, reEnterAmountField):
     WorldRaidStageExcelAddReEnterAmountField(builder, reEnterAmountField)
 
 def WorldRaidStageExcelAddBattleDurationField(builder, battleDurationField):
-    builder.PrependInt32Slot(13, battleDurationField, 0)
+    builder.PrependInt64Slot(13, battleDurationField, 0)
 
 def AddBattleDurationField(builder, battleDurationField):
     WorldRaidStageExcelAddBattleDurationField(builder, battleDurationField)
 
 def WorldRaidStageExcelAddGroundIdField(builder, groundIdField):
-    builder.PrependInt32Slot(14, groundIdField, 0)
+    builder.PrependInt64Slot(14, groundIdField, 0)
 
 def AddGroundIdField(builder, groundIdField):
     WorldRaidStageExcelAddGroundIdField(builder, groundIdField)
 
 def WorldRaidStageExcelAddRaidBattleEndRewardGroupIdField(builder, raidBattleEndRewardGroupIdField):
-    builder.PrependInt32Slot(15, raidBattleEndRewardGroupIdField, 0)
+    builder.PrependInt64Slot(15, raidBattleEndRewardGroupIdField, 0)
 
 def AddRaidBattleEndRewardGroupIdField(builder, raidBattleEndRewardGroupIdField):
     WorldRaidStageExcelAddRaidBattleEndRewardGroupIdField(builder, raidBattleEndRewardGroupIdField)
 
 def WorldRaidStageExcelAddRaidRewardGroupIdField(builder, raidRewardGroupIdField):
-    builder.PrependInt32Slot(16, raidRewardGroupIdField, 0)
+    builder.PrependInt64Slot(16, raidRewardGroupIdField, 0)
 
 def AddRaidRewardGroupIdField(builder, raidRewardGroupIdField):
     WorldRaidStageExcelAddRaidRewardGroupIdField(builder, raidRewardGroupIdField)
@@ -538,19 +538,19 @@ def AddPhaseChangeTimelinePathField(builder, phaseChangeTimelinePathField):
     WorldRaidStageExcelAddPhaseChangeTimelinePathField(builder, phaseChangeTimelinePathField)
 
 def WorldRaidStageExcelAddTimeLinePhaseField(builder, timeLinePhaseField):
-    builder.PrependInt32Slot(22, timeLinePhaseField, 0)
+    builder.PrependInt64Slot(22, timeLinePhaseField, 0)
 
 def AddTimeLinePhaseField(builder, timeLinePhaseField):
     WorldRaidStageExcelAddTimeLinePhaseField(builder, timeLinePhaseField)
 
 def WorldRaidStageExcelAddEnterScenarioKeyField(builder, enterScenarioKeyField):
-    builder.PrependInt32Slot(23, enterScenarioKeyField, 0)
+    builder.PrependInt64Slot(23, enterScenarioKeyField, 0)
 
 def AddEnterScenarioKeyField(builder, enterScenarioKeyField):
     WorldRaidStageExcelAddEnterScenarioKeyField(builder, enterScenarioKeyField)
 
 def WorldRaidStageExcelAddClearScenarioKeyField(builder, clearScenarioKeyField):
-    builder.PrependInt32Slot(24, clearScenarioKeyField, 0)
+    builder.PrependInt64Slot(24, clearScenarioKeyField, 0)
 
 def AddClearScenarioKeyField(builder, clearScenarioKeyField):
     WorldRaidStageExcelAddClearScenarioKeyField(builder, clearScenarioKeyField)
@@ -562,7 +562,7 @@ def AddUseFixedEchelonField(builder, useFixedEchelonField):
     WorldRaidStageExcelAddUseFixedEchelonField(builder, useFixedEchelonField)
 
 def WorldRaidStageExcelAddFixedEchelonIdField(builder, fixedEchelonIdField):
-    builder.PrependInt32Slot(26, fixedEchelonIdField, 0)
+    builder.PrependInt64Slot(26, fixedEchelonIdField, 0)
 
 def AddFixedEchelonIdField(builder, fixedEchelonIdField):
     WorldRaidStageExcelAddFixedEchelonIdField(builder, fixedEchelonIdField)
@@ -586,7 +586,7 @@ def AddBossBGInfoKeyField(builder, bossBGInfoKeyField):
     WorldRaidStageExcelAddBossBGInfoKeyField(builder, bossBGInfoKeyField)
 
 def WorldRaidStageExcelAddDamageToWorldBossField(builder, damageToWorldBossField):
-    builder.PrependInt32Slot(30, damageToWorldBossField, 0)
+    builder.PrependInt64Slot(30, damageToWorldBossField, 0)
 
 def AddDamageToWorldBossField(builder, damageToWorldBossField):
     WorldRaidStageExcelAddDamageToWorldBossField(builder, damageToWorldBossField)

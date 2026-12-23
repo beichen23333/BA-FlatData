@@ -28,28 +28,28 @@ class MinigameJankenVoiceExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenVoiceExcel
     def CharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenVoiceExcel
     def CostumeUniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenVoiceExcel
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenVoiceExcel
@@ -70,7 +70,7 @@ class MinigameJankenVoiceExcel(object):
     def DurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameJankenVoiceExcel
@@ -101,25 +101,25 @@ def Start(builder):
     MinigameJankenVoiceExcelStart(builder)
 
 def MinigameJankenVoiceExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     MinigameJankenVoiceExcelAddIdField(builder, idField)
 
 def MinigameJankenVoiceExcelAddCharacterIdField(builder, characterIdField):
-    builder.PrependInt32Slot(1, characterIdField, 0)
+    builder.PrependInt64Slot(1, characterIdField, 0)
 
 def AddCharacterIdField(builder, characterIdField):
     MinigameJankenVoiceExcelAddCharacterIdField(builder, characterIdField)
 
 def MinigameJankenVoiceExcelAddCostumeUniqueIdField(builder, costumeUniqueIdField):
-    builder.PrependInt32Slot(2, costumeUniqueIdField, 0)
+    builder.PrependInt64Slot(2, costumeUniqueIdField, 0)
 
 def AddCostumeUniqueIdField(builder, costumeUniqueIdField):
     MinigameJankenVoiceExcelAddCostumeUniqueIdField(builder, costumeUniqueIdField)
 
 def MinigameJankenVoiceExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(3, eventContentIdField, 0)
+    builder.PrependInt64Slot(3, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MinigameJankenVoiceExcelAddEventContentIdField(builder, eventContentIdField)
@@ -137,7 +137,7 @@ def AddAnimationNameField(builder, animationNameField):
     MinigameJankenVoiceExcelAddAnimationNameField(builder, animationNameField)
 
 def MinigameJankenVoiceExcelAddDurationField(builder, durationField):
-    builder.PrependInt32Slot(6, durationField, 0)
+    builder.PrependInt64Slot(6, durationField, 0)
 
 def AddDurationField(builder, durationField):
     MinigameJankenVoiceExcelAddDurationField(builder, durationField)

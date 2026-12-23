@@ -28,7 +28,7 @@ class ShopFilterClassifiedExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopFilterClassifiedExcel
@@ -49,7 +49,7 @@ class ShopFilterClassifiedExcel(object):
     def ConsumeParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopFilterClassifiedExcel
@@ -63,7 +63,7 @@ class ShopFilterClassifiedExcel(object):
     def GoodsIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def ShopFilterClassifiedExcelStart(builder):
@@ -73,7 +73,7 @@ def Start(builder):
     ShopFilterClassifiedExcelStart(builder)
 
 def ShopFilterClassifiedExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     ShopFilterClassifiedExcelAddIdField(builder, idField)
@@ -91,7 +91,7 @@ def AddConsumeParcelTypeField(builder, consumeParcelTypeField):
     ShopFilterClassifiedExcelAddConsumeParcelTypeField(builder, consumeParcelTypeField)
 
 def ShopFilterClassifiedExcelAddConsumeParcelIdField(builder, consumeParcelIdField):
-    builder.PrependInt32Slot(3, consumeParcelIdField, 0)
+    builder.PrependInt64Slot(3, consumeParcelIdField, 0)
 
 def AddConsumeParcelIdField(builder, consumeParcelIdField):
     ShopFilterClassifiedExcelAddConsumeParcelIdField(builder, consumeParcelIdField)
@@ -103,7 +103,7 @@ def AddShopFilterTypeField(builder, shopFilterTypeField):
     ShopFilterClassifiedExcelAddShopFilterTypeField(builder, shopFilterTypeField)
 
 def ShopFilterClassifiedExcelAddGoodsIdField(builder, goodsIdField):
-    builder.PrependInt32Slot(5, goodsIdField, 0)
+    builder.PrependInt64Slot(5, goodsIdField, 0)
 
 def AddGoodsIdField(builder, goodsIdField):
     ShopFilterClassifiedExcelAddGoodsIdField(builder, goodsIdField)

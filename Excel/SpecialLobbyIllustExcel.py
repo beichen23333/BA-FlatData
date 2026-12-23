@@ -28,7 +28,7 @@ class SpecialLobbyIllustExcel(object):
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SpecialLobbyIllustExcel
@@ -42,7 +42,7 @@ class SpecialLobbyIllustExcel(object):
     def CharacterCostumeUniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SpecialLobbyIllustExcel
@@ -73,7 +73,7 @@ def Start(builder):
     SpecialLobbyIllustExcelStart(builder)
 
 def SpecialLobbyIllustExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(0, uniqueIdField, 0)
+    builder.PrependInt64Slot(0, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     SpecialLobbyIllustExcelAddUniqueIdField(builder, uniqueIdField)
@@ -85,7 +85,7 @@ def AddDevNameField(builder, devNameField):
     SpecialLobbyIllustExcelAddDevNameField(builder, devNameField)
 
 def SpecialLobbyIllustExcelAddCharacterCostumeUniqueIdField(builder, characterCostumeUniqueIdField):
-    builder.PrependInt32Slot(2, characterCostumeUniqueIdField, 0)
+    builder.PrependInt64Slot(2, characterCostumeUniqueIdField, 0)
 
 def AddCharacterCostumeUniqueIdField(builder, characterCostumeUniqueIdField):
     SpecialLobbyIllustExcelAddCharacterCostumeUniqueIdField(builder, characterCostumeUniqueIdField)

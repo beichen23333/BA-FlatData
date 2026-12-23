@@ -28,42 +28,42 @@ class ArenaNPCExcel(object):
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ArenaNPCExcel
     def RankField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ArenaNPCExcel
     def NPCAccountLevelField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ArenaNPCExcel
     def NPCLevelField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ArenaNPCExcel
     def NPCLevelDeviationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ArenaNPCExcel
     def NPCStarGradeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ArenaNPCExcel
@@ -98,14 +98,14 @@ class ArenaNPCExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ArenaNPCExcel
     def ExceptionMainCharacterIdsFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ArenaNPCExcel
@@ -125,14 +125,14 @@ class ArenaNPCExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ArenaNPCExcel
     def ExceptionSupportCharacterIdsFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ArenaNPCExcel
@@ -152,14 +152,14 @@ class ArenaNPCExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ArenaNPCExcel
     def ExceptionTSSIdsFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ArenaNPCExcel
@@ -181,37 +181,37 @@ def Start(builder):
     ArenaNPCExcelStart(builder)
 
 def ArenaNPCExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(0, uniqueIdField, 0)
+    builder.PrependInt64Slot(0, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     ArenaNPCExcelAddUniqueIdField(builder, uniqueIdField)
 
 def ArenaNPCExcelAddRankField(builder, rankField):
-    builder.PrependInt32Slot(1, rankField, 0)
+    builder.PrependInt64Slot(1, rankField, 0)
 
 def AddRankField(builder, rankField):
     ArenaNPCExcelAddRankField(builder, rankField)
 
 def ArenaNPCExcelAddNPCAccountLevelField(builder, nPCAccountLevelField):
-    builder.PrependInt32Slot(2, nPCAccountLevelField, 0)
+    builder.PrependInt64Slot(2, nPCAccountLevelField, 0)
 
 def AddNPCAccountLevelField(builder, nPCAccountLevelField):
     ArenaNPCExcelAddNPCAccountLevelField(builder, nPCAccountLevelField)
 
 def ArenaNPCExcelAddNPCLevelField(builder, nPCLevelField):
-    builder.PrependInt32Slot(3, nPCLevelField, 0)
+    builder.PrependInt64Slot(3, nPCLevelField, 0)
 
 def AddNPCLevelField(builder, nPCLevelField):
     ArenaNPCExcelAddNPCLevelField(builder, nPCLevelField)
 
 def ArenaNPCExcelAddNPCLevelDeviationField(builder, nPCLevelDeviationField):
-    builder.PrependInt32Slot(4, nPCLevelDeviationField, 0)
+    builder.PrependInt64Slot(4, nPCLevelDeviationField, 0)
 
 def AddNPCLevelDeviationField(builder, nPCLevelDeviationField):
     ArenaNPCExcelAddNPCLevelDeviationField(builder, nPCLevelDeviationField)
 
 def ArenaNPCExcelAddNPCStarGradeField(builder, nPCStarGradeField):
-    builder.PrependInt32Slot(5, nPCStarGradeField, 0)
+    builder.PrependInt64Slot(5, nPCStarGradeField, 0)
 
 def AddNPCStarGradeField(builder, nPCStarGradeField):
     ArenaNPCExcelAddNPCStarGradeField(builder, nPCStarGradeField)
@@ -235,7 +235,7 @@ def AddExceptionMainCharacterIdsField(builder, exceptionMainCharacterIdsField):
     ArenaNPCExcelAddExceptionMainCharacterIdsField(builder, exceptionMainCharacterIdsField)
 
 def ArenaNPCExcelStartExceptionMainCharacterIdsFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartExceptionMainCharacterIdsFieldVector(builder, numElems: int) -> int:
     return ArenaNPCExcelStartExceptionMainCharacterIdsFieldVector(builder, numElems)
@@ -247,7 +247,7 @@ def AddExceptionSupportCharacterIdsField(builder, exceptionSupportCharacterIdsFi
     ArenaNPCExcelAddExceptionSupportCharacterIdsField(builder, exceptionSupportCharacterIdsField)
 
 def ArenaNPCExcelStartExceptionSupportCharacterIdsFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartExceptionSupportCharacterIdsFieldVector(builder, numElems: int) -> int:
     return ArenaNPCExcelStartExceptionSupportCharacterIdsFieldVector(builder, numElems)
@@ -259,7 +259,7 @@ def AddExceptionTSSIdsField(builder, exceptionTSSIdsField):
     ArenaNPCExcelAddExceptionTSSIdsField(builder, exceptionTSSIdsField)
 
 def ArenaNPCExcelStartExceptionTSSIdsFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartExceptionTSSIdsFieldVector(builder, numElems: int) -> int:
     return ArenaNPCExcelStartExceptionTSSIdsFieldVector(builder, numElems)

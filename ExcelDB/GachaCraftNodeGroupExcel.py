@@ -28,21 +28,21 @@ class GachaCraftNodeGroupExcel(object):
     def NodeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GachaCraftNodeGroupExcel
     def GachaGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GachaCraftNodeGroupExcel
     def ProbWeightField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def GachaCraftNodeGroupExcelStart(builder):
@@ -52,19 +52,19 @@ def Start(builder):
     GachaCraftNodeGroupExcelStart(builder)
 
 def GachaCraftNodeGroupExcelAddNodeIdField(builder, nodeIdField):
-    builder.PrependInt32Slot(0, nodeIdField, 0)
+    builder.PrependInt64Slot(0, nodeIdField, 0)
 
 def AddNodeIdField(builder, nodeIdField):
     GachaCraftNodeGroupExcelAddNodeIdField(builder, nodeIdField)
 
 def GachaCraftNodeGroupExcelAddGachaGroupIdField(builder, gachaGroupIdField):
-    builder.PrependInt32Slot(1, gachaGroupIdField, 0)
+    builder.PrependInt64Slot(1, gachaGroupIdField, 0)
 
 def AddGachaGroupIdField(builder, gachaGroupIdField):
     GachaCraftNodeGroupExcelAddGachaGroupIdField(builder, gachaGroupIdField)
 
 def GachaCraftNodeGroupExcelAddProbWeightField(builder, probWeightField):
-    builder.PrependInt32Slot(2, probWeightField, 0)
+    builder.PrependInt64Slot(2, probWeightField, 0)
 
 def AddProbWeightField(builder, probWeightField):
     GachaCraftNodeGroupExcelAddProbWeightField(builder, probWeightField)

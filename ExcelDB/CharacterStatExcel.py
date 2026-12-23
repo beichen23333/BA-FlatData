@@ -28,357 +28,357 @@ class CharacterStatExcel(object):
     def CharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def StabilityRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def StabilityPointField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def AttackPower1Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def AttackPower100Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def MaxHP1Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def MaxHP100Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def DefensePower1Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def DefensePower100Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def HealPower1Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def HealPower100Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def DodgePointField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def AccuracyPointField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def CriticalPointField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def CriticalResistPointField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def CriticalDamageRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def CriticalDamageResistRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def BlockRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def HealEffectivenessRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def OppressionPowerField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(42))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def OppressionResistField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def DefensePenetration1Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(46))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def DefensePenetration100Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def DefensePenetrationResist1Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(50))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def DefensePenetrationResist100Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(52))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def EnhanceExplosionRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(54))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def EnhancePierceRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(56))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def EnhanceMysticRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(58))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def EnhanceSonicRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(60))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def EnhanceChemicalRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(62))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def EnhanceSiegeRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(64))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def EnhanceNormalRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(66))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def EnhanceLightArmorRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(68))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def EnhanceHeavyArmorRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(70))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def EnhanceUnarmedRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(72))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def EnhanceElasticArmorRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(74))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def EnhanceCompositeArmorRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(76))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def EnhanceStructureRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(78))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def EnhanceNormalArmorRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(80))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def ExtendBuffDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(82))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def ExtendDebuffDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(84))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def ExtendCrowdControlDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(86))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def AmmoCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(88))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def AmmoCostField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(90))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def IgnoreDelayCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(92))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def NormalAttackSpeedField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(94))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def RangeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(96))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def InitialRangeRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(98))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def MoveSpeedField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(100))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def SightPointField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(102))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def ActiveGaugeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(104))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
@@ -399,280 +399,280 @@ class CharacterStatExcel(object):
     def StrategyMobilityField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(110))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def ActionCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(112))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def StrategySightRangeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(114))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def DamageRatioField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(116))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def DamagedRatioField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(118))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def DamageRatio2IncreaseField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(120))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def DamageRatio2DecreaseField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(122))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def DamagedRatio2IncreaseField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(124))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def DamagedRatio2DecreaseField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(126))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def ExDamagedRatioIncreaseField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(128))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def ExDamagedRatioDecreaseField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(130))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def EnhanceExDamageRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(132))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def ReduceExDamagedRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(134))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def EnhanceBasicsDamageRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(136))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def ReduceBasicsDamagedRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(138))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def EnhanceWeakDamageRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(140))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def ReduceWeakDamagedRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(142))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def EnhanceResistDamageRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(144))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def ReduceResistDamagedRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(146))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def WeakDamagedRatioField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(148))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def EffectiveDamagedRatioField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(150))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def NormalDamagedRatioField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(152))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def ResistDamagedRatioField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(154))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def AddDamageRatioSynergyBulletTypeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(156))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def AddSummonedObstacleDamagedRatioField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(158))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def DamagedRatioObstacleField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(160))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def HealRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(162))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def HealLightArmorRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(164))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def HealHeavyArmorRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(166))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def HealUnarmedRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(168))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def HealElasticArmorRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(170))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def HealNormalArmorRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(172))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def HealedExplosionRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(174))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def HealedPierceRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(176))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def HealedMysticRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(178))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def HealedSonicRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(180))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def HealedNormalRateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(182))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def AddStreetTerrainFactorField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(184))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def AddOutdoorTerrainFactorField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(186))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
     def AddIndoorTerrainFactorField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(188))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterStatExcel
@@ -700,7 +700,7 @@ class CharacterStatExcel(object):
     def RegenCostField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(196))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def CharacterStatExcelStart(builder):
@@ -710,307 +710,307 @@ def Start(builder):
     CharacterStatExcelStart(builder)
 
 def CharacterStatExcelAddCharacterIdField(builder, characterIdField):
-    builder.PrependInt32Slot(0, characterIdField, 0)
+    builder.PrependInt64Slot(0, characterIdField, 0)
 
 def AddCharacterIdField(builder, characterIdField):
     CharacterStatExcelAddCharacterIdField(builder, characterIdField)
 
 def CharacterStatExcelAddStabilityRateField(builder, stabilityRateField):
-    builder.PrependInt32Slot(1, stabilityRateField, 0)
+    builder.PrependInt64Slot(1, stabilityRateField, 0)
 
 def AddStabilityRateField(builder, stabilityRateField):
     CharacterStatExcelAddStabilityRateField(builder, stabilityRateField)
 
 def CharacterStatExcelAddStabilityPointField(builder, stabilityPointField):
-    builder.PrependInt32Slot(2, stabilityPointField, 0)
+    builder.PrependInt64Slot(2, stabilityPointField, 0)
 
 def AddStabilityPointField(builder, stabilityPointField):
     CharacterStatExcelAddStabilityPointField(builder, stabilityPointField)
 
 def CharacterStatExcelAddAttackPower1Field(builder, attackPower1Field):
-    builder.PrependInt32Slot(3, attackPower1Field, 0)
+    builder.PrependInt64Slot(3, attackPower1Field, 0)
 
 def AddAttackPower1Field(builder, attackPower1Field):
     CharacterStatExcelAddAttackPower1Field(builder, attackPower1Field)
 
 def CharacterStatExcelAddAttackPower100Field(builder, attackPower100Field):
-    builder.PrependInt32Slot(4, attackPower100Field, 0)
+    builder.PrependInt64Slot(4, attackPower100Field, 0)
 
 def AddAttackPower100Field(builder, attackPower100Field):
     CharacterStatExcelAddAttackPower100Field(builder, attackPower100Field)
 
 def CharacterStatExcelAddMaxHP1Field(builder, maxHP1Field):
-    builder.PrependInt32Slot(5, maxHP1Field, 0)
+    builder.PrependInt64Slot(5, maxHP1Field, 0)
 
 def AddMaxHP1Field(builder, maxHP1Field):
     CharacterStatExcelAddMaxHP1Field(builder, maxHP1Field)
 
 def CharacterStatExcelAddMaxHP100Field(builder, maxHP100Field):
-    builder.PrependInt32Slot(6, maxHP100Field, 0)
+    builder.PrependInt64Slot(6, maxHP100Field, 0)
 
 def AddMaxHP100Field(builder, maxHP100Field):
     CharacterStatExcelAddMaxHP100Field(builder, maxHP100Field)
 
 def CharacterStatExcelAddDefensePower1Field(builder, defensePower1Field):
-    builder.PrependInt32Slot(7, defensePower1Field, 0)
+    builder.PrependInt64Slot(7, defensePower1Field, 0)
 
 def AddDefensePower1Field(builder, defensePower1Field):
     CharacterStatExcelAddDefensePower1Field(builder, defensePower1Field)
 
 def CharacterStatExcelAddDefensePower100Field(builder, defensePower100Field):
-    builder.PrependInt32Slot(8, defensePower100Field, 0)
+    builder.PrependInt64Slot(8, defensePower100Field, 0)
 
 def AddDefensePower100Field(builder, defensePower100Field):
     CharacterStatExcelAddDefensePower100Field(builder, defensePower100Field)
 
 def CharacterStatExcelAddHealPower1Field(builder, healPower1Field):
-    builder.PrependInt32Slot(9, healPower1Field, 0)
+    builder.PrependInt64Slot(9, healPower1Field, 0)
 
 def AddHealPower1Field(builder, healPower1Field):
     CharacterStatExcelAddHealPower1Field(builder, healPower1Field)
 
 def CharacterStatExcelAddHealPower100Field(builder, healPower100Field):
-    builder.PrependInt32Slot(10, healPower100Field, 0)
+    builder.PrependInt64Slot(10, healPower100Field, 0)
 
 def AddHealPower100Field(builder, healPower100Field):
     CharacterStatExcelAddHealPower100Field(builder, healPower100Field)
 
 def CharacterStatExcelAddDodgePointField(builder, dodgePointField):
-    builder.PrependInt32Slot(11, dodgePointField, 0)
+    builder.PrependInt64Slot(11, dodgePointField, 0)
 
 def AddDodgePointField(builder, dodgePointField):
     CharacterStatExcelAddDodgePointField(builder, dodgePointField)
 
 def CharacterStatExcelAddAccuracyPointField(builder, accuracyPointField):
-    builder.PrependInt32Slot(12, accuracyPointField, 0)
+    builder.PrependInt64Slot(12, accuracyPointField, 0)
 
 def AddAccuracyPointField(builder, accuracyPointField):
     CharacterStatExcelAddAccuracyPointField(builder, accuracyPointField)
 
 def CharacterStatExcelAddCriticalPointField(builder, criticalPointField):
-    builder.PrependInt32Slot(13, criticalPointField, 0)
+    builder.PrependInt64Slot(13, criticalPointField, 0)
 
 def AddCriticalPointField(builder, criticalPointField):
     CharacterStatExcelAddCriticalPointField(builder, criticalPointField)
 
 def CharacterStatExcelAddCriticalResistPointField(builder, criticalResistPointField):
-    builder.PrependInt32Slot(14, criticalResistPointField, 0)
+    builder.PrependInt64Slot(14, criticalResistPointField, 0)
 
 def AddCriticalResistPointField(builder, criticalResistPointField):
     CharacterStatExcelAddCriticalResistPointField(builder, criticalResistPointField)
 
 def CharacterStatExcelAddCriticalDamageRateField(builder, criticalDamageRateField):
-    builder.PrependInt32Slot(15, criticalDamageRateField, 0)
+    builder.PrependInt64Slot(15, criticalDamageRateField, 0)
 
 def AddCriticalDamageRateField(builder, criticalDamageRateField):
     CharacterStatExcelAddCriticalDamageRateField(builder, criticalDamageRateField)
 
 def CharacterStatExcelAddCriticalDamageResistRateField(builder, criticalDamageResistRateField):
-    builder.PrependInt32Slot(16, criticalDamageResistRateField, 0)
+    builder.PrependInt64Slot(16, criticalDamageResistRateField, 0)
 
 def AddCriticalDamageResistRateField(builder, criticalDamageResistRateField):
     CharacterStatExcelAddCriticalDamageResistRateField(builder, criticalDamageResistRateField)
 
 def CharacterStatExcelAddBlockRateField(builder, blockRateField):
-    builder.PrependInt32Slot(17, blockRateField, 0)
+    builder.PrependInt64Slot(17, blockRateField, 0)
 
 def AddBlockRateField(builder, blockRateField):
     CharacterStatExcelAddBlockRateField(builder, blockRateField)
 
 def CharacterStatExcelAddHealEffectivenessRateField(builder, healEffectivenessRateField):
-    builder.PrependInt32Slot(18, healEffectivenessRateField, 0)
+    builder.PrependInt64Slot(18, healEffectivenessRateField, 0)
 
 def AddHealEffectivenessRateField(builder, healEffectivenessRateField):
     CharacterStatExcelAddHealEffectivenessRateField(builder, healEffectivenessRateField)
 
 def CharacterStatExcelAddOppressionPowerField(builder, oppressionPowerField):
-    builder.PrependInt32Slot(19, oppressionPowerField, 0)
+    builder.PrependInt64Slot(19, oppressionPowerField, 0)
 
 def AddOppressionPowerField(builder, oppressionPowerField):
     CharacterStatExcelAddOppressionPowerField(builder, oppressionPowerField)
 
 def CharacterStatExcelAddOppressionResistField(builder, oppressionResistField):
-    builder.PrependInt32Slot(20, oppressionResistField, 0)
+    builder.PrependInt64Slot(20, oppressionResistField, 0)
 
 def AddOppressionResistField(builder, oppressionResistField):
     CharacterStatExcelAddOppressionResistField(builder, oppressionResistField)
 
 def CharacterStatExcelAddDefensePenetration1Field(builder, defensePenetration1Field):
-    builder.PrependInt32Slot(21, defensePenetration1Field, 0)
+    builder.PrependInt64Slot(21, defensePenetration1Field, 0)
 
 def AddDefensePenetration1Field(builder, defensePenetration1Field):
     CharacterStatExcelAddDefensePenetration1Field(builder, defensePenetration1Field)
 
 def CharacterStatExcelAddDefensePenetration100Field(builder, defensePenetration100Field):
-    builder.PrependInt32Slot(22, defensePenetration100Field, 0)
+    builder.PrependInt64Slot(22, defensePenetration100Field, 0)
 
 def AddDefensePenetration100Field(builder, defensePenetration100Field):
     CharacterStatExcelAddDefensePenetration100Field(builder, defensePenetration100Field)
 
 def CharacterStatExcelAddDefensePenetrationResist1Field(builder, defensePenetrationResist1Field):
-    builder.PrependInt32Slot(23, defensePenetrationResist1Field, 0)
+    builder.PrependInt64Slot(23, defensePenetrationResist1Field, 0)
 
 def AddDefensePenetrationResist1Field(builder, defensePenetrationResist1Field):
     CharacterStatExcelAddDefensePenetrationResist1Field(builder, defensePenetrationResist1Field)
 
 def CharacterStatExcelAddDefensePenetrationResist100Field(builder, defensePenetrationResist100Field):
-    builder.PrependInt32Slot(24, defensePenetrationResist100Field, 0)
+    builder.PrependInt64Slot(24, defensePenetrationResist100Field, 0)
 
 def AddDefensePenetrationResist100Field(builder, defensePenetrationResist100Field):
     CharacterStatExcelAddDefensePenetrationResist100Field(builder, defensePenetrationResist100Field)
 
 def CharacterStatExcelAddEnhanceExplosionRateField(builder, enhanceExplosionRateField):
-    builder.PrependInt32Slot(25, enhanceExplosionRateField, 0)
+    builder.PrependInt64Slot(25, enhanceExplosionRateField, 0)
 
 def AddEnhanceExplosionRateField(builder, enhanceExplosionRateField):
     CharacterStatExcelAddEnhanceExplosionRateField(builder, enhanceExplosionRateField)
 
 def CharacterStatExcelAddEnhancePierceRateField(builder, enhancePierceRateField):
-    builder.PrependInt32Slot(26, enhancePierceRateField, 0)
+    builder.PrependInt64Slot(26, enhancePierceRateField, 0)
 
 def AddEnhancePierceRateField(builder, enhancePierceRateField):
     CharacterStatExcelAddEnhancePierceRateField(builder, enhancePierceRateField)
 
 def CharacterStatExcelAddEnhanceMysticRateField(builder, enhanceMysticRateField):
-    builder.PrependInt32Slot(27, enhanceMysticRateField, 0)
+    builder.PrependInt64Slot(27, enhanceMysticRateField, 0)
 
 def AddEnhanceMysticRateField(builder, enhanceMysticRateField):
     CharacterStatExcelAddEnhanceMysticRateField(builder, enhanceMysticRateField)
 
 def CharacterStatExcelAddEnhanceSonicRateField(builder, enhanceSonicRateField):
-    builder.PrependInt32Slot(28, enhanceSonicRateField, 0)
+    builder.PrependInt64Slot(28, enhanceSonicRateField, 0)
 
 def AddEnhanceSonicRateField(builder, enhanceSonicRateField):
     CharacterStatExcelAddEnhanceSonicRateField(builder, enhanceSonicRateField)
 
 def CharacterStatExcelAddEnhanceChemicalRateField(builder, enhanceChemicalRateField):
-    builder.PrependInt32Slot(29, enhanceChemicalRateField, 0)
+    builder.PrependInt64Slot(29, enhanceChemicalRateField, 0)
 
 def AddEnhanceChemicalRateField(builder, enhanceChemicalRateField):
     CharacterStatExcelAddEnhanceChemicalRateField(builder, enhanceChemicalRateField)
 
 def CharacterStatExcelAddEnhanceSiegeRateField(builder, enhanceSiegeRateField):
-    builder.PrependInt32Slot(30, enhanceSiegeRateField, 0)
+    builder.PrependInt64Slot(30, enhanceSiegeRateField, 0)
 
 def AddEnhanceSiegeRateField(builder, enhanceSiegeRateField):
     CharacterStatExcelAddEnhanceSiegeRateField(builder, enhanceSiegeRateField)
 
 def CharacterStatExcelAddEnhanceNormalRateField(builder, enhanceNormalRateField):
-    builder.PrependInt32Slot(31, enhanceNormalRateField, 0)
+    builder.PrependInt64Slot(31, enhanceNormalRateField, 0)
 
 def AddEnhanceNormalRateField(builder, enhanceNormalRateField):
     CharacterStatExcelAddEnhanceNormalRateField(builder, enhanceNormalRateField)
 
 def CharacterStatExcelAddEnhanceLightArmorRateField(builder, enhanceLightArmorRateField):
-    builder.PrependInt32Slot(32, enhanceLightArmorRateField, 0)
+    builder.PrependInt64Slot(32, enhanceLightArmorRateField, 0)
 
 def AddEnhanceLightArmorRateField(builder, enhanceLightArmorRateField):
     CharacterStatExcelAddEnhanceLightArmorRateField(builder, enhanceLightArmorRateField)
 
 def CharacterStatExcelAddEnhanceHeavyArmorRateField(builder, enhanceHeavyArmorRateField):
-    builder.PrependInt32Slot(33, enhanceHeavyArmorRateField, 0)
+    builder.PrependInt64Slot(33, enhanceHeavyArmorRateField, 0)
 
 def AddEnhanceHeavyArmorRateField(builder, enhanceHeavyArmorRateField):
     CharacterStatExcelAddEnhanceHeavyArmorRateField(builder, enhanceHeavyArmorRateField)
 
 def CharacterStatExcelAddEnhanceUnarmedRateField(builder, enhanceUnarmedRateField):
-    builder.PrependInt32Slot(34, enhanceUnarmedRateField, 0)
+    builder.PrependInt64Slot(34, enhanceUnarmedRateField, 0)
 
 def AddEnhanceUnarmedRateField(builder, enhanceUnarmedRateField):
     CharacterStatExcelAddEnhanceUnarmedRateField(builder, enhanceUnarmedRateField)
 
 def CharacterStatExcelAddEnhanceElasticArmorRateField(builder, enhanceElasticArmorRateField):
-    builder.PrependInt32Slot(35, enhanceElasticArmorRateField, 0)
+    builder.PrependInt64Slot(35, enhanceElasticArmorRateField, 0)
 
 def AddEnhanceElasticArmorRateField(builder, enhanceElasticArmorRateField):
     CharacterStatExcelAddEnhanceElasticArmorRateField(builder, enhanceElasticArmorRateField)
 
 def CharacterStatExcelAddEnhanceCompositeArmorRateField(builder, enhanceCompositeArmorRateField):
-    builder.PrependInt32Slot(36, enhanceCompositeArmorRateField, 0)
+    builder.PrependInt64Slot(36, enhanceCompositeArmorRateField, 0)
 
 def AddEnhanceCompositeArmorRateField(builder, enhanceCompositeArmorRateField):
     CharacterStatExcelAddEnhanceCompositeArmorRateField(builder, enhanceCompositeArmorRateField)
 
 def CharacterStatExcelAddEnhanceStructureRateField(builder, enhanceStructureRateField):
-    builder.PrependInt32Slot(37, enhanceStructureRateField, 0)
+    builder.PrependInt64Slot(37, enhanceStructureRateField, 0)
 
 def AddEnhanceStructureRateField(builder, enhanceStructureRateField):
     CharacterStatExcelAddEnhanceStructureRateField(builder, enhanceStructureRateField)
 
 def CharacterStatExcelAddEnhanceNormalArmorRateField(builder, enhanceNormalArmorRateField):
-    builder.PrependInt32Slot(38, enhanceNormalArmorRateField, 0)
+    builder.PrependInt64Slot(38, enhanceNormalArmorRateField, 0)
 
 def AddEnhanceNormalArmorRateField(builder, enhanceNormalArmorRateField):
     CharacterStatExcelAddEnhanceNormalArmorRateField(builder, enhanceNormalArmorRateField)
 
 def CharacterStatExcelAddExtendBuffDurationField(builder, extendBuffDurationField):
-    builder.PrependInt32Slot(39, extendBuffDurationField, 0)
+    builder.PrependInt64Slot(39, extendBuffDurationField, 0)
 
 def AddExtendBuffDurationField(builder, extendBuffDurationField):
     CharacterStatExcelAddExtendBuffDurationField(builder, extendBuffDurationField)
 
 def CharacterStatExcelAddExtendDebuffDurationField(builder, extendDebuffDurationField):
-    builder.PrependInt32Slot(40, extendDebuffDurationField, 0)
+    builder.PrependInt64Slot(40, extendDebuffDurationField, 0)
 
 def AddExtendDebuffDurationField(builder, extendDebuffDurationField):
     CharacterStatExcelAddExtendDebuffDurationField(builder, extendDebuffDurationField)
 
 def CharacterStatExcelAddExtendCrowdControlDurationField(builder, extendCrowdControlDurationField):
-    builder.PrependInt32Slot(41, extendCrowdControlDurationField, 0)
+    builder.PrependInt64Slot(41, extendCrowdControlDurationField, 0)
 
 def AddExtendCrowdControlDurationField(builder, extendCrowdControlDurationField):
     CharacterStatExcelAddExtendCrowdControlDurationField(builder, extendCrowdControlDurationField)
 
 def CharacterStatExcelAddAmmoCountField(builder, ammoCountField):
-    builder.PrependInt32Slot(42, ammoCountField, 0)
+    builder.PrependInt64Slot(42, ammoCountField, 0)
 
 def AddAmmoCountField(builder, ammoCountField):
     CharacterStatExcelAddAmmoCountField(builder, ammoCountField)
 
 def CharacterStatExcelAddAmmoCostField(builder, ammoCostField):
-    builder.PrependInt32Slot(43, ammoCostField, 0)
+    builder.PrependInt64Slot(43, ammoCostField, 0)
 
 def AddAmmoCostField(builder, ammoCostField):
     CharacterStatExcelAddAmmoCostField(builder, ammoCostField)
 
 def CharacterStatExcelAddIgnoreDelayCountField(builder, ignoreDelayCountField):
-    builder.PrependInt32Slot(44, ignoreDelayCountField, 0)
+    builder.PrependInt64Slot(44, ignoreDelayCountField, 0)
 
 def AddIgnoreDelayCountField(builder, ignoreDelayCountField):
     CharacterStatExcelAddIgnoreDelayCountField(builder, ignoreDelayCountField)
 
 def CharacterStatExcelAddNormalAttackSpeedField(builder, normalAttackSpeedField):
-    builder.PrependInt32Slot(45, normalAttackSpeedField, 0)
+    builder.PrependInt64Slot(45, normalAttackSpeedField, 0)
 
 def AddNormalAttackSpeedField(builder, normalAttackSpeedField):
     CharacterStatExcelAddNormalAttackSpeedField(builder, normalAttackSpeedField)
 
 def CharacterStatExcelAddRangeField(builder, rangeField):
-    builder.PrependInt32Slot(46, rangeField, 0)
+    builder.PrependInt64Slot(46, rangeField, 0)
 
 def AddRangeField(builder, rangeField):
     CharacterStatExcelAddRangeField(builder, rangeField)
 
 def CharacterStatExcelAddInitialRangeRateField(builder, initialRangeRateField):
-    builder.PrependInt32Slot(47, initialRangeRateField, 0)
+    builder.PrependInt64Slot(47, initialRangeRateField, 0)
 
 def AddInitialRangeRateField(builder, initialRangeRateField):
     CharacterStatExcelAddInitialRangeRateField(builder, initialRangeRateField)
 
 def CharacterStatExcelAddMoveSpeedField(builder, moveSpeedField):
-    builder.PrependInt32Slot(48, moveSpeedField, 0)
+    builder.PrependInt64Slot(48, moveSpeedField, 0)
 
 def AddMoveSpeedField(builder, moveSpeedField):
     CharacterStatExcelAddMoveSpeedField(builder, moveSpeedField)
 
 def CharacterStatExcelAddSightPointField(builder, sightPointField):
-    builder.PrependInt32Slot(49, sightPointField, 0)
+    builder.PrependInt64Slot(49, sightPointField, 0)
 
 def AddSightPointField(builder, sightPointField):
     CharacterStatExcelAddSightPointField(builder, sightPointField)
 
 def CharacterStatExcelAddActiveGaugeField(builder, activeGaugeField):
-    builder.PrependInt32Slot(50, activeGaugeField, 0)
+    builder.PrependInt64Slot(50, activeGaugeField, 0)
 
 def AddActiveGaugeField(builder, activeGaugeField):
     CharacterStatExcelAddActiveGaugeField(builder, activeGaugeField)
@@ -1028,241 +1028,241 @@ def AddGroggyTimeField(builder, groggyTimeField):
     CharacterStatExcelAddGroggyTimeField(builder, groggyTimeField)
 
 def CharacterStatExcelAddStrategyMobilityField(builder, strategyMobilityField):
-    builder.PrependInt32Slot(53, strategyMobilityField, 0)
+    builder.PrependInt64Slot(53, strategyMobilityField, 0)
 
 def AddStrategyMobilityField(builder, strategyMobilityField):
     CharacterStatExcelAddStrategyMobilityField(builder, strategyMobilityField)
 
 def CharacterStatExcelAddActionCountField(builder, actionCountField):
-    builder.PrependInt32Slot(54, actionCountField, 0)
+    builder.PrependInt64Slot(54, actionCountField, 0)
 
 def AddActionCountField(builder, actionCountField):
     CharacterStatExcelAddActionCountField(builder, actionCountField)
 
 def CharacterStatExcelAddStrategySightRangeField(builder, strategySightRangeField):
-    builder.PrependInt32Slot(55, strategySightRangeField, 0)
+    builder.PrependInt64Slot(55, strategySightRangeField, 0)
 
 def AddStrategySightRangeField(builder, strategySightRangeField):
     CharacterStatExcelAddStrategySightRangeField(builder, strategySightRangeField)
 
 def CharacterStatExcelAddDamageRatioField(builder, damageRatioField):
-    builder.PrependInt32Slot(56, damageRatioField, 0)
+    builder.PrependInt64Slot(56, damageRatioField, 0)
 
 def AddDamageRatioField(builder, damageRatioField):
     CharacterStatExcelAddDamageRatioField(builder, damageRatioField)
 
 def CharacterStatExcelAddDamagedRatioField(builder, damagedRatioField):
-    builder.PrependInt32Slot(57, damagedRatioField, 0)
+    builder.PrependInt64Slot(57, damagedRatioField, 0)
 
 def AddDamagedRatioField(builder, damagedRatioField):
     CharacterStatExcelAddDamagedRatioField(builder, damagedRatioField)
 
 def CharacterStatExcelAddDamageRatio2IncreaseField(builder, damageRatio2IncreaseField):
-    builder.PrependInt32Slot(58, damageRatio2IncreaseField, 0)
+    builder.PrependInt64Slot(58, damageRatio2IncreaseField, 0)
 
 def AddDamageRatio2IncreaseField(builder, damageRatio2IncreaseField):
     CharacterStatExcelAddDamageRatio2IncreaseField(builder, damageRatio2IncreaseField)
 
 def CharacterStatExcelAddDamageRatio2DecreaseField(builder, damageRatio2DecreaseField):
-    builder.PrependInt32Slot(59, damageRatio2DecreaseField, 0)
+    builder.PrependInt64Slot(59, damageRatio2DecreaseField, 0)
 
 def AddDamageRatio2DecreaseField(builder, damageRatio2DecreaseField):
     CharacterStatExcelAddDamageRatio2DecreaseField(builder, damageRatio2DecreaseField)
 
 def CharacterStatExcelAddDamagedRatio2IncreaseField(builder, damagedRatio2IncreaseField):
-    builder.PrependInt32Slot(60, damagedRatio2IncreaseField, 0)
+    builder.PrependInt64Slot(60, damagedRatio2IncreaseField, 0)
 
 def AddDamagedRatio2IncreaseField(builder, damagedRatio2IncreaseField):
     CharacterStatExcelAddDamagedRatio2IncreaseField(builder, damagedRatio2IncreaseField)
 
 def CharacterStatExcelAddDamagedRatio2DecreaseField(builder, damagedRatio2DecreaseField):
-    builder.PrependInt32Slot(61, damagedRatio2DecreaseField, 0)
+    builder.PrependInt64Slot(61, damagedRatio2DecreaseField, 0)
 
 def AddDamagedRatio2DecreaseField(builder, damagedRatio2DecreaseField):
     CharacterStatExcelAddDamagedRatio2DecreaseField(builder, damagedRatio2DecreaseField)
 
 def CharacterStatExcelAddExDamagedRatioIncreaseField(builder, exDamagedRatioIncreaseField):
-    builder.PrependInt32Slot(62, exDamagedRatioIncreaseField, 0)
+    builder.PrependInt64Slot(62, exDamagedRatioIncreaseField, 0)
 
 def AddExDamagedRatioIncreaseField(builder, exDamagedRatioIncreaseField):
     CharacterStatExcelAddExDamagedRatioIncreaseField(builder, exDamagedRatioIncreaseField)
 
 def CharacterStatExcelAddExDamagedRatioDecreaseField(builder, exDamagedRatioDecreaseField):
-    builder.PrependInt32Slot(63, exDamagedRatioDecreaseField, 0)
+    builder.PrependInt64Slot(63, exDamagedRatioDecreaseField, 0)
 
 def AddExDamagedRatioDecreaseField(builder, exDamagedRatioDecreaseField):
     CharacterStatExcelAddExDamagedRatioDecreaseField(builder, exDamagedRatioDecreaseField)
 
 def CharacterStatExcelAddEnhanceExDamageRateField(builder, enhanceExDamageRateField):
-    builder.PrependInt32Slot(64, enhanceExDamageRateField, 0)
+    builder.PrependInt64Slot(64, enhanceExDamageRateField, 0)
 
 def AddEnhanceExDamageRateField(builder, enhanceExDamageRateField):
     CharacterStatExcelAddEnhanceExDamageRateField(builder, enhanceExDamageRateField)
 
 def CharacterStatExcelAddReduceExDamagedRateField(builder, reduceExDamagedRateField):
-    builder.PrependInt32Slot(65, reduceExDamagedRateField, 0)
+    builder.PrependInt64Slot(65, reduceExDamagedRateField, 0)
 
 def AddReduceExDamagedRateField(builder, reduceExDamagedRateField):
     CharacterStatExcelAddReduceExDamagedRateField(builder, reduceExDamagedRateField)
 
 def CharacterStatExcelAddEnhanceBasicsDamageRateField(builder, enhanceBasicsDamageRateField):
-    builder.PrependInt32Slot(66, enhanceBasicsDamageRateField, 0)
+    builder.PrependInt64Slot(66, enhanceBasicsDamageRateField, 0)
 
 def AddEnhanceBasicsDamageRateField(builder, enhanceBasicsDamageRateField):
     CharacterStatExcelAddEnhanceBasicsDamageRateField(builder, enhanceBasicsDamageRateField)
 
 def CharacterStatExcelAddReduceBasicsDamagedRateField(builder, reduceBasicsDamagedRateField):
-    builder.PrependInt32Slot(67, reduceBasicsDamagedRateField, 0)
+    builder.PrependInt64Slot(67, reduceBasicsDamagedRateField, 0)
 
 def AddReduceBasicsDamagedRateField(builder, reduceBasicsDamagedRateField):
     CharacterStatExcelAddReduceBasicsDamagedRateField(builder, reduceBasicsDamagedRateField)
 
 def CharacterStatExcelAddEnhanceWeakDamageRateField(builder, enhanceWeakDamageRateField):
-    builder.PrependInt32Slot(68, enhanceWeakDamageRateField, 0)
+    builder.PrependInt64Slot(68, enhanceWeakDamageRateField, 0)
 
 def AddEnhanceWeakDamageRateField(builder, enhanceWeakDamageRateField):
     CharacterStatExcelAddEnhanceWeakDamageRateField(builder, enhanceWeakDamageRateField)
 
 def CharacterStatExcelAddReduceWeakDamagedRateField(builder, reduceWeakDamagedRateField):
-    builder.PrependInt32Slot(69, reduceWeakDamagedRateField, 0)
+    builder.PrependInt64Slot(69, reduceWeakDamagedRateField, 0)
 
 def AddReduceWeakDamagedRateField(builder, reduceWeakDamagedRateField):
     CharacterStatExcelAddReduceWeakDamagedRateField(builder, reduceWeakDamagedRateField)
 
 def CharacterStatExcelAddEnhanceResistDamageRateField(builder, enhanceResistDamageRateField):
-    builder.PrependInt32Slot(70, enhanceResistDamageRateField, 0)
+    builder.PrependInt64Slot(70, enhanceResistDamageRateField, 0)
 
 def AddEnhanceResistDamageRateField(builder, enhanceResistDamageRateField):
     CharacterStatExcelAddEnhanceResistDamageRateField(builder, enhanceResistDamageRateField)
 
 def CharacterStatExcelAddReduceResistDamagedRateField(builder, reduceResistDamagedRateField):
-    builder.PrependInt32Slot(71, reduceResistDamagedRateField, 0)
+    builder.PrependInt64Slot(71, reduceResistDamagedRateField, 0)
 
 def AddReduceResistDamagedRateField(builder, reduceResistDamagedRateField):
     CharacterStatExcelAddReduceResistDamagedRateField(builder, reduceResistDamagedRateField)
 
 def CharacterStatExcelAddWeakDamagedRatioField(builder, weakDamagedRatioField):
-    builder.PrependInt32Slot(72, weakDamagedRatioField, 0)
+    builder.PrependInt64Slot(72, weakDamagedRatioField, 0)
 
 def AddWeakDamagedRatioField(builder, weakDamagedRatioField):
     CharacterStatExcelAddWeakDamagedRatioField(builder, weakDamagedRatioField)
 
 def CharacterStatExcelAddEffectiveDamagedRatioField(builder, effectiveDamagedRatioField):
-    builder.PrependInt32Slot(73, effectiveDamagedRatioField, 0)
+    builder.PrependInt64Slot(73, effectiveDamagedRatioField, 0)
 
 def AddEffectiveDamagedRatioField(builder, effectiveDamagedRatioField):
     CharacterStatExcelAddEffectiveDamagedRatioField(builder, effectiveDamagedRatioField)
 
 def CharacterStatExcelAddNormalDamagedRatioField(builder, normalDamagedRatioField):
-    builder.PrependInt32Slot(74, normalDamagedRatioField, 0)
+    builder.PrependInt64Slot(74, normalDamagedRatioField, 0)
 
 def AddNormalDamagedRatioField(builder, normalDamagedRatioField):
     CharacterStatExcelAddNormalDamagedRatioField(builder, normalDamagedRatioField)
 
 def CharacterStatExcelAddResistDamagedRatioField(builder, resistDamagedRatioField):
-    builder.PrependInt32Slot(75, resistDamagedRatioField, 0)
+    builder.PrependInt64Slot(75, resistDamagedRatioField, 0)
 
 def AddResistDamagedRatioField(builder, resistDamagedRatioField):
     CharacterStatExcelAddResistDamagedRatioField(builder, resistDamagedRatioField)
 
 def CharacterStatExcelAddAddDamageRatioSynergyBulletTypeField(builder, addDamageRatioSynergyBulletTypeField):
-    builder.PrependInt32Slot(76, addDamageRatioSynergyBulletTypeField, 0)
+    builder.PrependInt64Slot(76, addDamageRatioSynergyBulletTypeField, 0)
 
 def AddAddDamageRatioSynergyBulletTypeField(builder, addDamageRatioSynergyBulletTypeField):
     CharacterStatExcelAddAddDamageRatioSynergyBulletTypeField(builder, addDamageRatioSynergyBulletTypeField)
 
 def CharacterStatExcelAddAddSummonedObstacleDamagedRatioField(builder, addSummonedObstacleDamagedRatioField):
-    builder.PrependInt32Slot(77, addSummonedObstacleDamagedRatioField, 0)
+    builder.PrependInt64Slot(77, addSummonedObstacleDamagedRatioField, 0)
 
 def AddAddSummonedObstacleDamagedRatioField(builder, addSummonedObstacleDamagedRatioField):
     CharacterStatExcelAddAddSummonedObstacleDamagedRatioField(builder, addSummonedObstacleDamagedRatioField)
 
 def CharacterStatExcelAddDamagedRatioObstacleField(builder, damagedRatioObstacleField):
-    builder.PrependInt32Slot(78, damagedRatioObstacleField, 0)
+    builder.PrependInt64Slot(78, damagedRatioObstacleField, 0)
 
 def AddDamagedRatioObstacleField(builder, damagedRatioObstacleField):
     CharacterStatExcelAddDamagedRatioObstacleField(builder, damagedRatioObstacleField)
 
 def CharacterStatExcelAddHealRateField(builder, healRateField):
-    builder.PrependInt32Slot(79, healRateField, 0)
+    builder.PrependInt64Slot(79, healRateField, 0)
 
 def AddHealRateField(builder, healRateField):
     CharacterStatExcelAddHealRateField(builder, healRateField)
 
 def CharacterStatExcelAddHealLightArmorRateField(builder, healLightArmorRateField):
-    builder.PrependInt32Slot(80, healLightArmorRateField, 0)
+    builder.PrependInt64Slot(80, healLightArmorRateField, 0)
 
 def AddHealLightArmorRateField(builder, healLightArmorRateField):
     CharacterStatExcelAddHealLightArmorRateField(builder, healLightArmorRateField)
 
 def CharacterStatExcelAddHealHeavyArmorRateField(builder, healHeavyArmorRateField):
-    builder.PrependInt32Slot(81, healHeavyArmorRateField, 0)
+    builder.PrependInt64Slot(81, healHeavyArmorRateField, 0)
 
 def AddHealHeavyArmorRateField(builder, healHeavyArmorRateField):
     CharacterStatExcelAddHealHeavyArmorRateField(builder, healHeavyArmorRateField)
 
 def CharacterStatExcelAddHealUnarmedRateField(builder, healUnarmedRateField):
-    builder.PrependInt32Slot(82, healUnarmedRateField, 0)
+    builder.PrependInt64Slot(82, healUnarmedRateField, 0)
 
 def AddHealUnarmedRateField(builder, healUnarmedRateField):
     CharacterStatExcelAddHealUnarmedRateField(builder, healUnarmedRateField)
 
 def CharacterStatExcelAddHealElasticArmorRateField(builder, healElasticArmorRateField):
-    builder.PrependInt32Slot(83, healElasticArmorRateField, 0)
+    builder.PrependInt64Slot(83, healElasticArmorRateField, 0)
 
 def AddHealElasticArmorRateField(builder, healElasticArmorRateField):
     CharacterStatExcelAddHealElasticArmorRateField(builder, healElasticArmorRateField)
 
 def CharacterStatExcelAddHealNormalArmorRateField(builder, healNormalArmorRateField):
-    builder.PrependInt32Slot(84, healNormalArmorRateField, 0)
+    builder.PrependInt64Slot(84, healNormalArmorRateField, 0)
 
 def AddHealNormalArmorRateField(builder, healNormalArmorRateField):
     CharacterStatExcelAddHealNormalArmorRateField(builder, healNormalArmorRateField)
 
 def CharacterStatExcelAddHealedExplosionRateField(builder, healedExplosionRateField):
-    builder.PrependInt32Slot(85, healedExplosionRateField, 0)
+    builder.PrependInt64Slot(85, healedExplosionRateField, 0)
 
 def AddHealedExplosionRateField(builder, healedExplosionRateField):
     CharacterStatExcelAddHealedExplosionRateField(builder, healedExplosionRateField)
 
 def CharacterStatExcelAddHealedPierceRateField(builder, healedPierceRateField):
-    builder.PrependInt32Slot(86, healedPierceRateField, 0)
+    builder.PrependInt64Slot(86, healedPierceRateField, 0)
 
 def AddHealedPierceRateField(builder, healedPierceRateField):
     CharacterStatExcelAddHealedPierceRateField(builder, healedPierceRateField)
 
 def CharacterStatExcelAddHealedMysticRateField(builder, healedMysticRateField):
-    builder.PrependInt32Slot(87, healedMysticRateField, 0)
+    builder.PrependInt64Slot(87, healedMysticRateField, 0)
 
 def AddHealedMysticRateField(builder, healedMysticRateField):
     CharacterStatExcelAddHealedMysticRateField(builder, healedMysticRateField)
 
 def CharacterStatExcelAddHealedSonicRateField(builder, healedSonicRateField):
-    builder.PrependInt32Slot(88, healedSonicRateField, 0)
+    builder.PrependInt64Slot(88, healedSonicRateField, 0)
 
 def AddHealedSonicRateField(builder, healedSonicRateField):
     CharacterStatExcelAddHealedSonicRateField(builder, healedSonicRateField)
 
 def CharacterStatExcelAddHealedNormalRateField(builder, healedNormalRateField):
-    builder.PrependInt32Slot(89, healedNormalRateField, 0)
+    builder.PrependInt64Slot(89, healedNormalRateField, 0)
 
 def AddHealedNormalRateField(builder, healedNormalRateField):
     CharacterStatExcelAddHealedNormalRateField(builder, healedNormalRateField)
 
 def CharacterStatExcelAddAddStreetTerrainFactorField(builder, addStreetTerrainFactorField):
-    builder.PrependInt32Slot(90, addStreetTerrainFactorField, 0)
+    builder.PrependInt64Slot(90, addStreetTerrainFactorField, 0)
 
 def AddAddStreetTerrainFactorField(builder, addStreetTerrainFactorField):
     CharacterStatExcelAddAddStreetTerrainFactorField(builder, addStreetTerrainFactorField)
 
 def CharacterStatExcelAddAddOutdoorTerrainFactorField(builder, addOutdoorTerrainFactorField):
-    builder.PrependInt32Slot(91, addOutdoorTerrainFactorField, 0)
+    builder.PrependInt64Slot(91, addOutdoorTerrainFactorField, 0)
 
 def AddAddOutdoorTerrainFactorField(builder, addOutdoorTerrainFactorField):
     CharacterStatExcelAddAddOutdoorTerrainFactorField(builder, addOutdoorTerrainFactorField)
 
 def CharacterStatExcelAddAddIndoorTerrainFactorField(builder, addIndoorTerrainFactorField):
-    builder.PrependInt32Slot(92, addIndoorTerrainFactorField, 0)
+    builder.PrependInt64Slot(92, addIndoorTerrainFactorField, 0)
 
 def AddAddIndoorTerrainFactorField(builder, addIndoorTerrainFactorField):
     CharacterStatExcelAddAddIndoorTerrainFactorField(builder, addIndoorTerrainFactorField)
@@ -1286,7 +1286,7 @@ def AddIndoorBattleAdaptationField(builder, indoorBattleAdaptationField):
     CharacterStatExcelAddIndoorBattleAdaptationField(builder, indoorBattleAdaptationField)
 
 def CharacterStatExcelAddRegenCostField(builder, regenCostField):
-    builder.PrependInt32Slot(96, regenCostField, 0)
+    builder.PrependInt64Slot(96, regenCostField, 0)
 
 def AddRegenCostField(builder, regenCostField):
     CharacterStatExcelAddRegenCostField(builder, regenCostField)

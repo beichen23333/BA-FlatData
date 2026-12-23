@@ -28,7 +28,7 @@ class GoodsExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GoodsExcel
@@ -84,14 +84,14 @@ class GoodsExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # GoodsExcel
     def ConsumeParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # GoodsExcel
@@ -111,14 +111,14 @@ class GoodsExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # GoodsExcel
     def ConsumeParcelAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # GoodsExcel
@@ -192,14 +192,14 @@ class GoodsExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # GoodsExcel
     def ConsumeGachaTicketTypeAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # GoodsExcel
@@ -218,7 +218,7 @@ class GoodsExcel(object):
     def CombinedGachaCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GoodsExcel
@@ -233,14 +233,14 @@ class GoodsExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # GoodsExcel
     def ConsumeExtraStepFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # GoodsExcel
@@ -260,14 +260,14 @@ class GoodsExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # GoodsExcel
     def ConsumeExtraAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # GoodsExcel
@@ -321,14 +321,14 @@ class GoodsExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # GoodsExcel
     def ParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # GoodsExcel
@@ -348,14 +348,14 @@ class GoodsExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # GoodsExcel
     def ParcelAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # GoodsExcel
@@ -377,7 +377,7 @@ def Start(builder):
     GoodsExcelStart(builder)
 
 def GoodsExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     GoodsExcelAddIdField(builder, idField)
@@ -419,7 +419,7 @@ def AddConsumeParcelIdField(builder, consumeParcelIdField):
     GoodsExcelAddConsumeParcelIdField(builder, consumeParcelIdField)
 
 def GoodsExcelStartConsumeParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartConsumeParcelIdFieldVector(builder, numElems: int) -> int:
     return GoodsExcelStartConsumeParcelIdFieldVector(builder, numElems)
@@ -431,7 +431,7 @@ def AddConsumeParcelAmountField(builder, consumeParcelAmountField):
     GoodsExcelAddConsumeParcelAmountField(builder, consumeParcelAmountField)
 
 def GoodsExcelStartConsumeParcelAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartConsumeParcelAmountFieldVector(builder, numElems: int) -> int:
     return GoodsExcelStartConsumeParcelAmountFieldVector(builder, numElems)
@@ -467,13 +467,13 @@ def AddConsumeGachaTicketTypeAmountField(builder, consumeGachaTicketTypeAmountFi
     GoodsExcelAddConsumeGachaTicketTypeAmountField(builder, consumeGachaTicketTypeAmountField)
 
 def GoodsExcelStartConsumeGachaTicketTypeAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartConsumeGachaTicketTypeAmountFieldVector(builder, numElems: int) -> int:
     return GoodsExcelStartConsumeGachaTicketTypeAmountFieldVector(builder, numElems)
 
 def GoodsExcelAddCombinedGachaCostIdField(builder, combinedGachaCostIdField):
-    builder.PrependInt32Slot(10, combinedGachaCostIdField, 0)
+    builder.PrependInt64Slot(10, combinedGachaCostIdField, 0)
 
 def AddCombinedGachaCostIdField(builder, combinedGachaCostIdField):
     GoodsExcelAddCombinedGachaCostIdField(builder, combinedGachaCostIdField)
@@ -491,7 +491,7 @@ def AddConsumeExtraStepField(builder, consumeExtraStepField):
     GoodsExcelAddConsumeExtraStepField(builder, consumeExtraStepField)
 
 def GoodsExcelStartConsumeExtraStepFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartConsumeExtraStepFieldVector(builder, numElems: int) -> int:
     return GoodsExcelStartConsumeExtraStepFieldVector(builder, numElems)
@@ -503,7 +503,7 @@ def AddConsumeExtraAmountField(builder, consumeExtraAmountField):
     GoodsExcelAddConsumeExtraAmountField(builder, consumeExtraAmountField)
 
 def GoodsExcelStartConsumeExtraAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartConsumeExtraAmountFieldVector(builder, numElems: int) -> int:
     return GoodsExcelStartConsumeExtraAmountFieldVector(builder, numElems)
@@ -533,7 +533,7 @@ def AddParcelIdField(builder, parcelIdField):
     GoodsExcelAddParcelIdField(builder, parcelIdField)
 
 def GoodsExcelStartParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartParcelIdFieldVector(builder, numElems: int) -> int:
     return GoodsExcelStartParcelIdFieldVector(builder, numElems)
@@ -545,7 +545,7 @@ def AddParcelAmountField(builder, parcelAmountField):
     GoodsExcelAddParcelAmountField(builder, parcelAmountField)
 
 def GoodsExcelStartParcelAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartParcelAmountFieldVector(builder, numElems: int) -> int:
     return GoodsExcelStartParcelAmountFieldVector(builder, numElems)

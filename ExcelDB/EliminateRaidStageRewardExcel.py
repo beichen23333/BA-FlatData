@@ -28,7 +28,7 @@ class EliminateRaidStageRewardExcel(object):
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidStageRewardExcel
@@ -42,7 +42,7 @@ class EliminateRaidStageRewardExcel(object):
     def ClearStageRewardProbField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidStageRewardExcel
@@ -56,14 +56,14 @@ class EliminateRaidStageRewardExcel(object):
     def ClearStageRewardParcelUniqueIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidStageRewardExcel
     def ClearStageRewardAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def EliminateRaidStageRewardExcelStart(builder):
@@ -73,7 +73,7 @@ def Start(builder):
     EliminateRaidStageRewardExcelStart(builder)
 
 def EliminateRaidStageRewardExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(0, groupIdField, 0)
+    builder.PrependInt64Slot(0, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     EliminateRaidStageRewardExcelAddGroupIdField(builder, groupIdField)
@@ -85,7 +85,7 @@ def AddIsClearStageRewardHideInfoField(builder, isClearStageRewardHideInfoField)
     EliminateRaidStageRewardExcelAddIsClearStageRewardHideInfoField(builder, isClearStageRewardHideInfoField)
 
 def EliminateRaidStageRewardExcelAddClearStageRewardProbField(builder, clearStageRewardProbField):
-    builder.PrependInt32Slot(2, clearStageRewardProbField, 0)
+    builder.PrependInt64Slot(2, clearStageRewardProbField, 0)
 
 def AddClearStageRewardProbField(builder, clearStageRewardProbField):
     EliminateRaidStageRewardExcelAddClearStageRewardProbField(builder, clearStageRewardProbField)
@@ -97,13 +97,13 @@ def AddClearStageRewardParcelTypeField(builder, clearStageRewardParcelTypeField)
     EliminateRaidStageRewardExcelAddClearStageRewardParcelTypeField(builder, clearStageRewardParcelTypeField)
 
 def EliminateRaidStageRewardExcelAddClearStageRewardParcelUniqueIDField(builder, clearStageRewardParcelUniqueIDField):
-    builder.PrependInt32Slot(4, clearStageRewardParcelUniqueIDField, 0)
+    builder.PrependInt64Slot(4, clearStageRewardParcelUniqueIDField, 0)
 
 def AddClearStageRewardParcelUniqueIDField(builder, clearStageRewardParcelUniqueIDField):
     EliminateRaidStageRewardExcelAddClearStageRewardParcelUniqueIDField(builder, clearStageRewardParcelUniqueIDField)
 
 def EliminateRaidStageRewardExcelAddClearStageRewardAmountField(builder, clearStageRewardAmountField):
-    builder.PrependInt32Slot(5, clearStageRewardAmountField, 0)
+    builder.PrependInt64Slot(5, clearStageRewardAmountField, 0)
 
 def AddClearStageRewardAmountField(builder, clearStageRewardAmountField):
     EliminateRaidStageRewardExcelAddClearStageRewardAmountField(builder, clearStageRewardAmountField)

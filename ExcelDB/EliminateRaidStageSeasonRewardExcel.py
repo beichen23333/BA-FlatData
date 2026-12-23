@@ -28,7 +28,7 @@ class EliminateRaidStageSeasonRewardExcel(object):
     def SeasonRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EliminateRaidStageSeasonRewardExcel
@@ -63,14 +63,14 @@ class EliminateRaidStageSeasonRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EliminateRaidStageSeasonRewardExcel
     def SeasonRewardParcelUniqueIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EliminateRaidStageSeasonRewardExcel
@@ -90,14 +90,14 @@ class EliminateRaidStageSeasonRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EliminateRaidStageSeasonRewardExcel
     def SeasonRewardAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EliminateRaidStageSeasonRewardExcel
@@ -119,7 +119,7 @@ def Start(builder):
     EliminateRaidStageSeasonRewardExcelStart(builder)
 
 def EliminateRaidStageSeasonRewardExcelAddSeasonRewardIdField(builder, seasonRewardIdField):
-    builder.PrependInt32Slot(0, seasonRewardIdField, 0)
+    builder.PrependInt64Slot(0, seasonRewardIdField, 0)
 
 def AddSeasonRewardIdField(builder, seasonRewardIdField):
     EliminateRaidStageSeasonRewardExcelAddSeasonRewardIdField(builder, seasonRewardIdField)
@@ -143,7 +143,7 @@ def AddSeasonRewardParcelUniqueIdField(builder, seasonRewardParcelUniqueIdField)
     EliminateRaidStageSeasonRewardExcelAddSeasonRewardParcelUniqueIdField(builder, seasonRewardParcelUniqueIdField)
 
 def EliminateRaidStageSeasonRewardExcelStartSeasonRewardParcelUniqueIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartSeasonRewardParcelUniqueIdFieldVector(builder, numElems: int) -> int:
     return EliminateRaidStageSeasonRewardExcelStartSeasonRewardParcelUniqueIdFieldVector(builder, numElems)
@@ -155,7 +155,7 @@ def AddSeasonRewardAmountField(builder, seasonRewardAmountField):
     EliminateRaidStageSeasonRewardExcelAddSeasonRewardAmountField(builder, seasonRewardAmountField)
 
 def EliminateRaidStageSeasonRewardExcelStartSeasonRewardAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartSeasonRewardAmountFieldVector(builder, numElems: int) -> int:
     return EliminateRaidStageSeasonRewardExcelStartSeasonRewardAmountFieldVector(builder, numElems)

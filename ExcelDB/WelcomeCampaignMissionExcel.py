@@ -28,14 +28,14 @@ class WelcomeCampaignMissionExcel(object):
     def SeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WelcomeCampaignMissionExcel
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WelcomeCampaignMissionExcel
@@ -64,14 +64,14 @@ class WelcomeCampaignMissionExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # WelcomeCampaignMissionExcel
     def PreMissionIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # WelcomeCampaignMissionExcel
@@ -145,7 +145,7 @@ class WelcomeCampaignMissionExcel(object):
     def CompleteConditionCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WelcomeCampaignMissionExcel
@@ -153,14 +153,14 @@ class WelcomeCampaignMissionExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # WelcomeCampaignMissionExcel
     def CompleteConditionParameterFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # WelcomeCampaignMissionExcel
@@ -241,14 +241,14 @@ class WelcomeCampaignMissionExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # WelcomeCampaignMissionExcel
     def MissionRewardParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # WelcomeCampaignMissionExcel
@@ -297,13 +297,13 @@ def Start(builder):
     WelcomeCampaignMissionExcelStart(builder)
 
 def WelcomeCampaignMissionExcelAddSeasonIdField(builder, seasonIdField):
-    builder.PrependInt32Slot(0, seasonIdField, 0)
+    builder.PrependInt64Slot(0, seasonIdField, 0)
 
 def AddSeasonIdField(builder, seasonIdField):
     WelcomeCampaignMissionExcelAddSeasonIdField(builder, seasonIdField)
 
 def WelcomeCampaignMissionExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(1, idField, 0)
+    builder.PrependInt64Slot(1, idField, 0)
 
 def AddIdField(builder, idField):
     WelcomeCampaignMissionExcelAddIdField(builder, idField)
@@ -333,7 +333,7 @@ def AddPreMissionIdField(builder, preMissionIdField):
     WelcomeCampaignMissionExcelAddPreMissionIdField(builder, preMissionIdField)
 
 def WelcomeCampaignMissionExcelStartPreMissionIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartPreMissionIdFieldVector(builder, numElems: int) -> int:
     return WelcomeCampaignMissionExcelStartPreMissionIdFieldVector(builder, numElems)
@@ -381,7 +381,7 @@ def AddCompleteConditionTypeField(builder, completeConditionTypeField):
     WelcomeCampaignMissionExcelAddCompleteConditionTypeField(builder, completeConditionTypeField)
 
 def WelcomeCampaignMissionExcelAddCompleteConditionCountField(builder, completeConditionCountField):
-    builder.PrependInt32Slot(12, completeConditionCountField, 0)
+    builder.PrependInt64Slot(12, completeConditionCountField, 0)
 
 def AddCompleteConditionCountField(builder, completeConditionCountField):
     WelcomeCampaignMissionExcelAddCompleteConditionCountField(builder, completeConditionCountField)
@@ -393,7 +393,7 @@ def AddCompleteConditionParameterField(builder, completeConditionParameterField)
     WelcomeCampaignMissionExcelAddCompleteConditionParameterField(builder, completeConditionParameterField)
 
 def WelcomeCampaignMissionExcelStartCompleteConditionParameterFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartCompleteConditionParameterFieldVector(builder, numElems: int) -> int:
     return WelcomeCampaignMissionExcelStartCompleteConditionParameterFieldVector(builder, numElems)
@@ -435,7 +435,7 @@ def AddMissionRewardParcelIdField(builder, missionRewardParcelIdField):
     WelcomeCampaignMissionExcelAddMissionRewardParcelIdField(builder, missionRewardParcelIdField)
 
 def WelcomeCampaignMissionExcelStartMissionRewardParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartMissionRewardParcelIdFieldVector(builder, numElems: int) -> int:
     return WelcomeCampaignMissionExcelStartMissionRewardParcelIdFieldVector(builder, numElems)

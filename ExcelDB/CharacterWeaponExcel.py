@@ -28,7 +28,7 @@ class CharacterWeaponExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterWeaponExcel
@@ -42,7 +42,7 @@ class CharacterWeaponExcel(object):
     def SetRecipeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterWeaponExcel
@@ -56,42 +56,42 @@ class CharacterWeaponExcel(object):
     def AttackPowerField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterWeaponExcel
     def AttackPower100Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterWeaponExcel
     def MaxHPField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterWeaponExcel
     def MaxHP100Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterWeaponExcel
     def HealPowerField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterWeaponExcel
     def HealPower100Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterWeaponExcel
@@ -126,14 +126,14 @@ class CharacterWeaponExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # CharacterWeaponExcel
     def RecipeIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # CharacterWeaponExcel
@@ -227,14 +227,14 @@ class CharacterWeaponExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # CharacterWeaponExcel
     def StatValueFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # CharacterWeaponExcel
@@ -256,7 +256,7 @@ def Start(builder):
     CharacterWeaponExcelStart(builder)
 
 def CharacterWeaponExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     CharacterWeaponExcelAddIdField(builder, idField)
@@ -268,7 +268,7 @@ def AddImagePathField(builder, imagePathField):
     CharacterWeaponExcelAddImagePathField(builder, imagePathField)
 
 def CharacterWeaponExcelAddSetRecipeField(builder, setRecipeField):
-    builder.PrependInt32Slot(2, setRecipeField, 0)
+    builder.PrependInt64Slot(2, setRecipeField, 0)
 
 def AddSetRecipeField(builder, setRecipeField):
     CharacterWeaponExcelAddSetRecipeField(builder, setRecipeField)
@@ -280,37 +280,37 @@ def AddStatLevelUpTypeField(builder, statLevelUpTypeField):
     CharacterWeaponExcelAddStatLevelUpTypeField(builder, statLevelUpTypeField)
 
 def CharacterWeaponExcelAddAttackPowerField(builder, attackPowerField):
-    builder.PrependInt32Slot(4, attackPowerField, 0)
+    builder.PrependInt64Slot(4, attackPowerField, 0)
 
 def AddAttackPowerField(builder, attackPowerField):
     CharacterWeaponExcelAddAttackPowerField(builder, attackPowerField)
 
 def CharacterWeaponExcelAddAttackPower100Field(builder, attackPower100Field):
-    builder.PrependInt32Slot(5, attackPower100Field, 0)
+    builder.PrependInt64Slot(5, attackPower100Field, 0)
 
 def AddAttackPower100Field(builder, attackPower100Field):
     CharacterWeaponExcelAddAttackPower100Field(builder, attackPower100Field)
 
 def CharacterWeaponExcelAddMaxHPField(builder, maxHPField):
-    builder.PrependInt32Slot(6, maxHPField, 0)
+    builder.PrependInt64Slot(6, maxHPField, 0)
 
 def AddMaxHPField(builder, maxHPField):
     CharacterWeaponExcelAddMaxHPField(builder, maxHPField)
 
 def CharacterWeaponExcelAddMaxHP100Field(builder, maxHP100Field):
-    builder.PrependInt32Slot(7, maxHP100Field, 0)
+    builder.PrependInt64Slot(7, maxHP100Field, 0)
 
 def AddMaxHP100Field(builder, maxHP100Field):
     CharacterWeaponExcelAddMaxHP100Field(builder, maxHP100Field)
 
 def CharacterWeaponExcelAddHealPowerField(builder, healPowerField):
-    builder.PrependInt32Slot(8, healPowerField, 0)
+    builder.PrependInt64Slot(8, healPowerField, 0)
 
 def AddHealPowerField(builder, healPowerField):
     CharacterWeaponExcelAddHealPowerField(builder, healPowerField)
 
 def CharacterWeaponExcelAddHealPower100Field(builder, healPower100Field):
-    builder.PrependInt32Slot(9, healPower100Field, 0)
+    builder.PrependInt64Slot(9, healPower100Field, 0)
 
 def AddHealPower100Field(builder, healPower100Field):
     CharacterWeaponExcelAddHealPower100Field(builder, healPower100Field)
@@ -334,7 +334,7 @@ def AddRecipeIdField(builder, recipeIdField):
     CharacterWeaponExcelAddRecipeIdField(builder, recipeIdField)
 
 def CharacterWeaponExcelStartRecipeIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRecipeIdFieldVector(builder, numElems: int) -> int:
     return CharacterWeaponExcelStartRecipeIdFieldVector(builder, numElems)
@@ -382,7 +382,7 @@ def AddStatValueField(builder, statValueField):
     CharacterWeaponExcelAddStatValueField(builder, statValueField)
 
 def CharacterWeaponExcelStartStatValueFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartStatValueFieldVector(builder, numElems: int) -> int:
     return CharacterWeaponExcelStartStatValueFieldVector(builder, numElems)

@@ -35,14 +35,14 @@ class ConstEventCommonExcel(object):
     def EventStrategyPlayTimeLimitInSecondsField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstEventCommonExcel
     def SubEventChangeLimitSecondsField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstEventCommonExcel
@@ -56,7 +56,7 @@ class ConstEventCommonExcel(object):
     def CardShopProbWeightCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstEventCommonExcel
@@ -84,7 +84,7 @@ class ConstEventCommonExcel(object):
     def SpecialOperactionCollectionGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstEventCommonExcel
@@ -135,13 +135,13 @@ def AddEventContentHardStageCountField(builder, eventContentHardStageCountField)
     ConstEventCommonExcelAddEventContentHardStageCountField(builder, eventContentHardStageCountField)
 
 def ConstEventCommonExcelAddEventStrategyPlayTimeLimitInSecondsField(builder, eventStrategyPlayTimeLimitInSecondsField):
-    builder.PrependInt32Slot(1, eventStrategyPlayTimeLimitInSecondsField, 0)
+    builder.PrependInt64Slot(1, eventStrategyPlayTimeLimitInSecondsField, 0)
 
 def AddEventStrategyPlayTimeLimitInSecondsField(builder, eventStrategyPlayTimeLimitInSecondsField):
     ConstEventCommonExcelAddEventStrategyPlayTimeLimitInSecondsField(builder, eventStrategyPlayTimeLimitInSecondsField)
 
 def ConstEventCommonExcelAddSubEventChangeLimitSecondsField(builder, subEventChangeLimitSecondsField):
-    builder.PrependInt32Slot(2, subEventChangeLimitSecondsField, 0)
+    builder.PrependInt64Slot(2, subEventChangeLimitSecondsField, 0)
 
 def AddSubEventChangeLimitSecondsField(builder, subEventChangeLimitSecondsField):
     ConstEventCommonExcelAddSubEventChangeLimitSecondsField(builder, subEventChangeLimitSecondsField)
@@ -153,7 +153,7 @@ def AddSubEventInstantClearField(builder, subEventInstantClearField):
     ConstEventCommonExcelAddSubEventInstantClearField(builder, subEventInstantClearField)
 
 def ConstEventCommonExcelAddCardShopProbWeightCountField(builder, cardShopProbWeightCountField):
-    builder.PrependInt32Slot(4, cardShopProbWeightCountField, 0)
+    builder.PrependInt64Slot(4, cardShopProbWeightCountField, 0)
 
 def AddCardShopProbWeightCountField(builder, cardShopProbWeightCountField):
     ConstEventCommonExcelAddCardShopProbWeightCountField(builder, cardShopProbWeightCountField)
@@ -177,7 +177,7 @@ def AddMeetupScenarioReplayTitleLocalizeField(builder, meetupScenarioReplayTitle
     ConstEventCommonExcelAddMeetupScenarioReplayTitleLocalizeField(builder, meetupScenarioReplayTitleLocalizeField)
 
 def ConstEventCommonExcelAddSpecialOperactionCollectionGroupIdField(builder, specialOperactionCollectionGroupIdField):
-    builder.PrependInt32Slot(8, specialOperactionCollectionGroupIdField, 0)
+    builder.PrependInt64Slot(8, specialOperactionCollectionGroupIdField, 0)
 
 def AddSpecialOperactionCollectionGroupIdField(builder, specialOperactionCollectionGroupIdField):
     ConstEventCommonExcelAddSpecialOperactionCollectionGroupIdField(builder, specialOperactionCollectionGroupIdField)

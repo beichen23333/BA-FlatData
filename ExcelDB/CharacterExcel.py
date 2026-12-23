@@ -28,7 +28,7 @@ class CharacterExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterExcel
@@ -42,7 +42,7 @@ class CharacterExcel(object):
     def CostumeGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterExcel
@@ -238,28 +238,28 @@ class CharacterExcel(object):
     def PersonalityIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(64))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterExcel
     def CharacterAIIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(66))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterExcel
     def ExternalBTIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(68))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterExcel
     def MainCombatStyleIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(70))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterExcel
@@ -342,14 +342,14 @@ class CharacterExcel(object):
     def BodyRadiusField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(88))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterExcel
     def RandomEffectRadiusField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(90))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterExcel
@@ -468,7 +468,7 @@ class CharacterExcel(object):
     def AirUnitHeightField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(124))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterExcel
@@ -502,7 +502,7 @@ class CharacterExcel(object):
     def SecretStoneItemIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(128))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterExcel
@@ -516,7 +516,7 @@ class CharacterExcel(object):
     def CharacterPieceItemIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(132))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterExcel
@@ -530,7 +530,7 @@ class CharacterExcel(object):
     def CombineRecipeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(136))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def CharacterExcelStart(builder):
@@ -540,7 +540,7 @@ def Start(builder):
     CharacterExcelStart(builder)
 
 def CharacterExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     CharacterExcelAddIdField(builder, idField)
@@ -552,7 +552,7 @@ def AddDevNameField(builder, devNameField):
     CharacterExcelAddDevNameField(builder, devNameField)
 
 def CharacterExcelAddCostumeGroupIdField(builder, costumeGroupIdField):
-    builder.PrependInt32Slot(2, costumeGroupIdField, 0)
+    builder.PrependInt64Slot(2, costumeGroupIdField, 0)
 
 def AddCostumeGroupIdField(builder, costumeGroupIdField):
     CharacterExcelAddCostumeGroupIdField(builder, costumeGroupIdField)
@@ -720,25 +720,25 @@ def AddJumpableField(builder, jumpableField):
     CharacterExcelAddJumpableField(builder, jumpableField)
 
 def CharacterExcelAddPersonalityIdField(builder, personalityIdField):
-    builder.PrependInt32Slot(30, personalityIdField, 0)
+    builder.PrependInt64Slot(30, personalityIdField, 0)
 
 def AddPersonalityIdField(builder, personalityIdField):
     CharacterExcelAddPersonalityIdField(builder, personalityIdField)
 
 def CharacterExcelAddCharacterAIIdField(builder, characterAIIdField):
-    builder.PrependInt32Slot(31, characterAIIdField, 0)
+    builder.PrependInt64Slot(31, characterAIIdField, 0)
 
 def AddCharacterAIIdField(builder, characterAIIdField):
     CharacterExcelAddCharacterAIIdField(builder, characterAIIdField)
 
 def CharacterExcelAddExternalBTIdField(builder, externalBTIdField):
-    builder.PrependInt32Slot(32, externalBTIdField, 0)
+    builder.PrependInt64Slot(32, externalBTIdField, 0)
 
 def AddExternalBTIdField(builder, externalBTIdField):
     CharacterExcelAddExternalBTIdField(builder, externalBTIdField)
 
 def CharacterExcelAddMainCombatStyleIdField(builder, mainCombatStyleIdField):
-    builder.PrependInt32Slot(33, mainCombatStyleIdField, 0)
+    builder.PrependInt64Slot(33, mainCombatStyleIdField, 0)
 
 def AddMainCombatStyleIdField(builder, mainCombatStyleIdField):
     CharacterExcelAddMainCombatStyleIdField(builder, mainCombatStyleIdField)
@@ -798,13 +798,13 @@ def AddDisplayEnemyInfoField(builder, displayEnemyInfoField):
     CharacterExcelAddDisplayEnemyInfoField(builder, displayEnemyInfoField)
 
 def CharacterExcelAddBodyRadiusField(builder, bodyRadiusField):
-    builder.PrependInt32Slot(42, bodyRadiusField, 0)
+    builder.PrependInt64Slot(42, bodyRadiusField, 0)
 
 def AddBodyRadiusField(builder, bodyRadiusField):
     CharacterExcelAddBodyRadiusField(builder, bodyRadiusField)
 
 def CharacterExcelAddRandomEffectRadiusField(builder, randomEffectRadiusField):
-    builder.PrependInt32Slot(43, randomEffectRadiusField, 0)
+    builder.PrependInt64Slot(43, randomEffectRadiusField, 0)
 
 def AddRandomEffectRadiusField(builder, randomEffectRadiusField):
     CharacterExcelAddRandomEffectRadiusField(builder, randomEffectRadiusField)
@@ -906,7 +906,7 @@ def AddIsAirUnitField(builder, isAirUnitField):
     CharacterExcelAddIsAirUnitField(builder, isAirUnitField)
 
 def CharacterExcelAddAirUnitHeightField(builder, airUnitHeightField):
-    builder.PrependInt32Slot(60, airUnitHeightField, 0)
+    builder.PrependInt64Slot(60, airUnitHeightField, 0)
 
 def AddAirUnitHeightField(builder, airUnitHeightField):
     CharacterExcelAddAirUnitHeightField(builder, airUnitHeightField)
@@ -924,7 +924,7 @@ def StartTagsFieldVector(builder, numElems: int) -> int:
     return CharacterExcelStartTagsFieldVector(builder, numElems)
 
 def CharacterExcelAddSecretStoneItemIdField(builder, secretStoneItemIdField):
-    builder.PrependInt32Slot(62, secretStoneItemIdField, 0)
+    builder.PrependInt64Slot(62, secretStoneItemIdField, 0)
 
 def AddSecretStoneItemIdField(builder, secretStoneItemIdField):
     CharacterExcelAddSecretStoneItemIdField(builder, secretStoneItemIdField)
@@ -936,7 +936,7 @@ def AddSecretStoneItemAmountField(builder, secretStoneItemAmountField):
     CharacterExcelAddSecretStoneItemAmountField(builder, secretStoneItemAmountField)
 
 def CharacterExcelAddCharacterPieceItemIdField(builder, characterPieceItemIdField):
-    builder.PrependInt32Slot(64, characterPieceItemIdField, 0)
+    builder.PrependInt64Slot(64, characterPieceItemIdField, 0)
 
 def AddCharacterPieceItemIdField(builder, characterPieceItemIdField):
     CharacterExcelAddCharacterPieceItemIdField(builder, characterPieceItemIdField)
@@ -948,7 +948,7 @@ def AddCharacterPieceItemAmountField(builder, characterPieceItemAmountField):
     CharacterExcelAddCharacterPieceItemAmountField(builder, characterPieceItemAmountField)
 
 def CharacterExcelAddCombineRecipeIdField(builder, combineRecipeIdField):
-    builder.PrependInt32Slot(66, combineRecipeIdField, 0)
+    builder.PrependInt64Slot(66, combineRecipeIdField, 0)
 
 def AddCombineRecipeIdField(builder, combineRecipeIdField):
     CharacterExcelAddCombineRecipeIdField(builder, combineRecipeIdField)

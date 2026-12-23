@@ -28,14 +28,14 @@ class MiniGameRhythmBgmExcel(object):
     def RhythmBgmIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRhythmBgmExcel
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRhythmBgmExcel
@@ -49,14 +49,14 @@ class MiniGameRhythmBgmExcel(object):
     def BpmField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRhythmBgmExcel
     def BgmField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRhythmBgmExcel
@@ -101,13 +101,13 @@ def Start(builder):
     MiniGameRhythmBgmExcelStart(builder)
 
 def MiniGameRhythmBgmExcelAddRhythmBgmIdField(builder, rhythmBgmIdField):
-    builder.PrependInt32Slot(0, rhythmBgmIdField, 0)
+    builder.PrependInt64Slot(0, rhythmBgmIdField, 0)
 
 def AddRhythmBgmIdField(builder, rhythmBgmIdField):
     MiniGameRhythmBgmExcelAddRhythmBgmIdField(builder, rhythmBgmIdField)
 
 def MiniGameRhythmBgmExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(1, eventContentIdField, 0)
+    builder.PrependInt64Slot(1, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MiniGameRhythmBgmExcelAddEventContentIdField(builder, eventContentIdField)
@@ -119,13 +119,13 @@ def AddStageSelectImagePathField(builder, stageSelectImagePathField):
     MiniGameRhythmBgmExcelAddStageSelectImagePathField(builder, stageSelectImagePathField)
 
 def MiniGameRhythmBgmExcelAddBpmField(builder, bpmField):
-    builder.PrependInt32Slot(3, bpmField, 0)
+    builder.PrependInt64Slot(3, bpmField, 0)
 
 def AddBpmField(builder, bpmField):
     MiniGameRhythmBgmExcelAddBpmField(builder, bpmField)
 
 def MiniGameRhythmBgmExcelAddBgmField(builder, bgmField):
-    builder.PrependInt32Slot(4, bgmField, 0)
+    builder.PrependInt64Slot(4, bgmField, 0)
 
 def AddBgmField(builder, bgmField):
     MiniGameRhythmBgmExcelAddBgmField(builder, bgmField)

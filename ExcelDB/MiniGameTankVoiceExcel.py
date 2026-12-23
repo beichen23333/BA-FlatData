@@ -28,21 +28,21 @@ class MiniGameTankVoiceExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankVoiceExcel
     def CharacterGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankVoiceExcel
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankVoiceExcel
@@ -94,19 +94,19 @@ def Start(builder):
     MiniGameTankVoiceExcelStart(builder)
 
 def MiniGameTankVoiceExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MiniGameTankVoiceExcelAddEventContentIdField(builder, eventContentIdField)
 
 def MiniGameTankVoiceExcelAddCharacterGroupIdField(builder, characterGroupIdField):
-    builder.PrependInt32Slot(1, characterGroupIdField, 0)
+    builder.PrependInt64Slot(1, characterGroupIdField, 0)
 
 def AddCharacterGroupIdField(builder, characterGroupIdField):
     MiniGameTankVoiceExcelAddCharacterGroupIdField(builder, characterGroupIdField)
 
 def MiniGameTankVoiceExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(2, uniqueIdField, 0)
+    builder.PrependInt64Slot(2, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     MiniGameTankVoiceExcelAddUniqueIdField(builder, uniqueIdField)

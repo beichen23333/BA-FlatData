@@ -28,28 +28,28 @@ class FieldQuestGroupExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldQuestGroupExcel
     def SkipFromInteractionIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldQuestGroupExcel
     def SkipToInteractionIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldQuestGroupExcel
     def NextSceneIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldQuestGroupExcel
@@ -66,25 +66,25 @@ def Start(builder):
     FieldQuestGroupExcelStart(builder)
 
 def FieldQuestGroupExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     FieldQuestGroupExcelAddIdField(builder, idField)
 
 def FieldQuestGroupExcelAddSkipFromInteractionIdField(builder, skipFromInteractionIdField):
-    builder.PrependInt32Slot(1, skipFromInteractionIdField, 0)
+    builder.PrependInt64Slot(1, skipFromInteractionIdField, 0)
 
 def AddSkipFromInteractionIdField(builder, skipFromInteractionIdField):
     FieldQuestGroupExcelAddSkipFromInteractionIdField(builder, skipFromInteractionIdField)
 
 def FieldQuestGroupExcelAddSkipToInteractionIdField(builder, skipToInteractionIdField):
-    builder.PrependInt32Slot(2, skipToInteractionIdField, 0)
+    builder.PrependInt64Slot(2, skipToInteractionIdField, 0)
 
 def AddSkipToInteractionIdField(builder, skipToInteractionIdField):
     FieldQuestGroupExcelAddSkipToInteractionIdField(builder, skipToInteractionIdField)
 
 def FieldQuestGroupExcelAddNextSceneIdField(builder, nextSceneIdField):
-    builder.PrependInt32Slot(3, nextSceneIdField, 0)
+    builder.PrependInt64Slot(3, nextSceneIdField, 0)
 
 def AddNextSceneIdField(builder, nextSceneIdField):
     FieldQuestGroupExcelAddNextSceneIdField(builder, nextSceneIdField)

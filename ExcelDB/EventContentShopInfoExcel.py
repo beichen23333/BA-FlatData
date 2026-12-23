@@ -28,7 +28,7 @@ class EventContentShopInfoExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentShopInfoExcel
@@ -77,14 +77,14 @@ class EventContentShopInfoExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EventContentShopInfoExcel
     def CostParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EventContentShopInfoExcel
@@ -117,14 +117,14 @@ class EventContentShopInfoExcel(object):
     def AutoRefreshCoolTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentShopInfoExcel
     def RefreshAbleCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentShopInfoExcel
@@ -132,14 +132,14 @@ class EventContentShopInfoExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EventContentShopInfoExcel
     def GoodsIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EventContentShopInfoExcel
@@ -182,7 +182,7 @@ def Start(builder):
     EventContentShopInfoExcelStart(builder)
 
 def EventContentShopInfoExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentShopInfoExcelAddEventContentIdField(builder, eventContentIdField)
@@ -218,7 +218,7 @@ def AddCostParcelIdField(builder, costParcelIdField):
     EventContentShopInfoExcelAddCostParcelIdField(builder, costParcelIdField)
 
 def EventContentShopInfoExcelStartCostParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartCostParcelIdFieldVector(builder, numElems: int) -> int:
     return EventContentShopInfoExcelStartCostParcelIdFieldVector(builder, numElems)
@@ -236,13 +236,13 @@ def AddIsSoldOutDimmedField(builder, isSoldOutDimmedField):
     EventContentShopInfoExcelAddIsSoldOutDimmedField(builder, isSoldOutDimmedField)
 
 def EventContentShopInfoExcelAddAutoRefreshCoolTimeField(builder, autoRefreshCoolTimeField):
-    builder.PrependInt32Slot(7, autoRefreshCoolTimeField, 0)
+    builder.PrependInt64Slot(7, autoRefreshCoolTimeField, 0)
 
 def AddAutoRefreshCoolTimeField(builder, autoRefreshCoolTimeField):
     EventContentShopInfoExcelAddAutoRefreshCoolTimeField(builder, autoRefreshCoolTimeField)
 
 def EventContentShopInfoExcelAddRefreshAbleCountField(builder, refreshAbleCountField):
-    builder.PrependInt32Slot(8, refreshAbleCountField, 0)
+    builder.PrependInt64Slot(8, refreshAbleCountField, 0)
 
 def AddRefreshAbleCountField(builder, refreshAbleCountField):
     EventContentShopInfoExcelAddRefreshAbleCountField(builder, refreshAbleCountField)
@@ -254,7 +254,7 @@ def AddGoodsIdField(builder, goodsIdField):
     EventContentShopInfoExcelAddGoodsIdField(builder, goodsIdField)
 
 def EventContentShopInfoExcelStartGoodsIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartGoodsIdFieldVector(builder, numElems: int) -> int:
     return EventContentShopInfoExcelStartGoodsIdFieldVector(builder, numElems)

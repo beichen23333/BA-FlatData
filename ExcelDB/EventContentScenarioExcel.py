@@ -28,14 +28,14 @@ class EventContentScenarioExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentScenarioExcel
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentScenarioExcel
@@ -56,14 +56,14 @@ class EventContentScenarioExcel(object):
     def OrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentScenarioExcel
     def RecollectionNumberField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentScenarioExcel
@@ -92,14 +92,14 @@ class EventContentScenarioExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EventContentScenarioExcel
     def ScenarioGroupIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EventContentScenarioExcel
@@ -125,21 +125,21 @@ class EventContentScenarioExcel(object):
     def ConditionAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentScenarioExcel
     def ConditionEventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentScenarioExcel
     def ClearedScenarioGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentScenarioExcel
@@ -195,14 +195,14 @@ class EventContentScenarioExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EventContentScenarioExcel
     def RewardIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EventContentScenarioExcel
@@ -251,13 +251,13 @@ def Start(builder):
     EventContentScenarioExcelStart(builder)
 
 def EventContentScenarioExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     EventContentScenarioExcelAddIdField(builder, idField)
 
 def EventContentScenarioExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(1, eventContentIdField, 0)
+    builder.PrependInt64Slot(1, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentScenarioExcelAddEventContentIdField(builder, eventContentIdField)
@@ -275,13 +275,13 @@ def AddReplayDisplayGroupField(builder, replayDisplayGroupField):
     EventContentScenarioExcelAddReplayDisplayGroupField(builder, replayDisplayGroupField)
 
 def EventContentScenarioExcelAddOrderField(builder, orderField):
-    builder.PrependInt32Slot(4, orderField, 0)
+    builder.PrependInt64Slot(4, orderField, 0)
 
 def AddOrderField(builder, orderField):
     EventContentScenarioExcelAddOrderField(builder, orderField)
 
 def EventContentScenarioExcelAddRecollectionNumberField(builder, recollectionNumberField):
-    builder.PrependInt32Slot(5, recollectionNumberField, 0)
+    builder.PrependInt64Slot(5, recollectionNumberField, 0)
 
 def AddRecollectionNumberField(builder, recollectionNumberField):
     EventContentScenarioExcelAddRecollectionNumberField(builder, recollectionNumberField)
@@ -311,7 +311,7 @@ def AddScenarioGroupIdField(builder, scenarioGroupIdField):
     EventContentScenarioExcelAddScenarioGroupIdField(builder, scenarioGroupIdField)
 
 def EventContentScenarioExcelStartScenarioGroupIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartScenarioGroupIdFieldVector(builder, numElems: int) -> int:
     return EventContentScenarioExcelStartScenarioGroupIdFieldVector(builder, numElems)
@@ -323,19 +323,19 @@ def AddScenarioConditionTypeField(builder, scenarioConditionTypeField):
     EventContentScenarioExcelAddScenarioConditionTypeField(builder, scenarioConditionTypeField)
 
 def EventContentScenarioExcelAddConditionAmountField(builder, conditionAmountField):
-    builder.PrependInt32Slot(11, conditionAmountField, 0)
+    builder.PrependInt64Slot(11, conditionAmountField, 0)
 
 def AddConditionAmountField(builder, conditionAmountField):
     EventContentScenarioExcelAddConditionAmountField(builder, conditionAmountField)
 
 def EventContentScenarioExcelAddConditionEventContentIdField(builder, conditionEventContentIdField):
-    builder.PrependInt32Slot(12, conditionEventContentIdField, 0)
+    builder.PrependInt64Slot(12, conditionEventContentIdField, 0)
 
 def AddConditionEventContentIdField(builder, conditionEventContentIdField):
     EventContentScenarioExcelAddConditionEventContentIdField(builder, conditionEventContentIdField)
 
 def EventContentScenarioExcelAddClearedScenarioGroupIdField(builder, clearedScenarioGroupIdField):
-    builder.PrependInt32Slot(13, clearedScenarioGroupIdField, 0)
+    builder.PrependInt64Slot(13, clearedScenarioGroupIdField, 0)
 
 def AddClearedScenarioGroupIdField(builder, clearedScenarioGroupIdField):
     EventContentScenarioExcelAddClearedScenarioGroupIdField(builder, clearedScenarioGroupIdField)
@@ -377,7 +377,7 @@ def AddRewardIdField(builder, rewardIdField):
     EventContentScenarioExcelAddRewardIdField(builder, rewardIdField)
 
 def EventContentScenarioExcelStartRewardIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardIdFieldVector(builder, numElems: int) -> int:
     return EventContentScenarioExcelStartRewardIdFieldVector(builder, numElems)

@@ -63,14 +63,14 @@ class ConstCommonExcel(object):
     def BaseTimeScaleField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def AcademyFavorZoneIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
@@ -84,21 +84,21 @@ class ConstCommonExcel(object):
     def CafeMonologueIntervalMillisecField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def CafeMonologueDefaultDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def CafeBubbleIdleDurationMilliSecField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
@@ -334,7 +334,7 @@ class ConstCommonExcel(object):
     def AcademyEnterCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(80))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
@@ -417,28 +417,28 @@ class ConstCommonExcel(object):
     def JoinOrCreateClanCoolTimeFromHourField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(98))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def ClanMaxMemberField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(100))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def ClanSearchResultCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(102))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def ClanMaxApplicantField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(104))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
@@ -452,7 +452,7 @@ class ConstCommonExcel(object):
     def ClanRejoinCoolTimeFromSecondField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(108))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
@@ -466,70 +466,70 @@ class ConstCommonExcel(object):
     def CallNameRenameCoolTimeFromHourField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(112))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def CallNameMinimumLengthField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(114))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def CallNameMaximumLengthField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(116))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def LobbyToScreenModeWaitTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(118))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def ScreenshotToLobbyButtonHideDelayField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(120))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def PrologueScenarioID01Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(122))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def PrologueScenarioID02Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(124))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def TutorialHardStage11Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(126))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def TutorialSpeedButtonStageField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(128))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def TutorialCharacterDefaultCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(130))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
@@ -543,28 +543,28 @@ class ConstCommonExcel(object):
     def AdventureStrategyPlayTimeLimitInSecondsField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(134))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def WeekDungoenTacticPlayTimeLimitInSecondsField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(136))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def RaidTacticPlayTimeLimitInSecondsField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(138))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def RaidOpponentListAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(140))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
@@ -572,14 +572,14 @@ class ConstCommonExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(142))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ConstCommonExcel
     def CraftBaseGoldRequiredFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(142))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ConstCommonExcel
@@ -717,42 +717,42 @@ class ConstCommonExcel(object):
     def LimitedStageDailyClearCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(178))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def LimitedStageEntryTimeLimitField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(180))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def LimitedStageEntryTimeBufferField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(182))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def LimitedStagePointAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(184))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def LimitedStagePointPerApMinField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(186))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def LimitedStagePointPerApMaxField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(188))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
@@ -794,14 +794,14 @@ class ConstCommonExcel(object):
     def RaidEnterCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(200))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def RaidTicketCostField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(202))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
@@ -829,21 +829,21 @@ class ConstCommonExcel(object):
     def TimeAttackDungeonEnterCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(210))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def TimeAttackDungeonEnterCostField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(212))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def ClanLeaderTransferLastLoginLimitField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(214))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
@@ -884,7 +884,7 @@ class ConstCommonExcel(object):
     def MaxApMasterCoinPerWeekField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(220))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
@@ -892,14 +892,14 @@ class ConstCommonExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(222))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ConstCommonExcel
     def PlusMaxApMasterCoinPerWeekProductMonthlyId1FieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(222))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ConstCommonExcel
@@ -918,7 +918,7 @@ class ConstCommonExcel(object):
     def PlusMaxApMasterCoinPerWeek1Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(224))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
@@ -926,14 +926,14 @@ class ConstCommonExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(226))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ConstCommonExcel
     def PlusMaxApMasterCoinPerWeekProductMonthlyId2FieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(226))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ConstCommonExcel
@@ -952,35 +952,35 @@ class ConstCommonExcel(object):
     def PlusMaxApMasterCoinPerWeek2Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(228))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def CraftOpenExpTier1Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(230))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def CraftOpenExpTier2Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(232))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def CraftOpenExpTier3Field(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(234))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def CharacterEquipmentGearSlotField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(236))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
@@ -1043,35 +1043,35 @@ class ConstCommonExcel(object):
     def IdCardDefaultCharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(254))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def IdCardDefaultBgIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(256))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def WorldRaidGemEnterCostField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(258))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def WorldRaidGemEnterAmoutField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(260))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def FriendIdCardCommentMaxLengthField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(262))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
@@ -1162,14 +1162,14 @@ class ConstCommonExcel(object):
     def EmblemDefaultIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(288))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def StudentFrameDefaultIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(290))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
@@ -1197,7 +1197,7 @@ class ConstCommonExcel(object):
     def BirthdayMailParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(298))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
@@ -1288,7 +1288,7 @@ class ConstCommonExcel(object):
     def CafeRandomVisitMinComfortBonusField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(324))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
@@ -1365,7 +1365,7 @@ class ConstCommonExcel(object):
     def BattlePassFlavorTextIdleDurationMilliSecField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(346))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
@@ -1421,21 +1421,21 @@ class ConstCommonExcel(object):
     def SelectionWaitTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(362))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def RewardWaitTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(364))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
     def EpisodeContinueWaitTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(366))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstCommonExcel
@@ -1636,13 +1636,13 @@ def AddTacticRankClearTimeField(builder, tacticRankClearTimeField):
     ConstCommonExcelAddTacticRankClearTimeField(builder, tacticRankClearTimeField)
 
 def ConstCommonExcelAddBaseTimeScaleField(builder, baseTimeScaleField):
-    builder.PrependInt32Slot(5, baseTimeScaleField, 0)
+    builder.PrependInt64Slot(5, baseTimeScaleField, 0)
 
 def AddBaseTimeScaleField(builder, baseTimeScaleField):
     ConstCommonExcelAddBaseTimeScaleField(builder, baseTimeScaleField)
 
 def ConstCommonExcelAddAcademyFavorZoneIdField(builder, academyFavorZoneIdField):
-    builder.PrependInt32Slot(6, academyFavorZoneIdField, 0)
+    builder.PrependInt64Slot(6, academyFavorZoneIdField, 0)
 
 def AddAcademyFavorZoneIdField(builder, academyFavorZoneIdField):
     ConstCommonExcelAddAcademyFavorZoneIdField(builder, academyFavorZoneIdField)
@@ -1654,19 +1654,19 @@ def AddCafePresetSlotCountField(builder, cafePresetSlotCountField):
     ConstCommonExcelAddCafePresetSlotCountField(builder, cafePresetSlotCountField)
 
 def ConstCommonExcelAddCafeMonologueIntervalMillisecField(builder, cafeMonologueIntervalMillisecField):
-    builder.PrependInt32Slot(8, cafeMonologueIntervalMillisecField, 0)
+    builder.PrependInt64Slot(8, cafeMonologueIntervalMillisecField, 0)
 
 def AddCafeMonologueIntervalMillisecField(builder, cafeMonologueIntervalMillisecField):
     ConstCommonExcelAddCafeMonologueIntervalMillisecField(builder, cafeMonologueIntervalMillisecField)
 
 def ConstCommonExcelAddCafeMonologueDefaultDurationField(builder, cafeMonologueDefaultDurationField):
-    builder.PrependInt32Slot(9, cafeMonologueDefaultDurationField, 0)
+    builder.PrependInt64Slot(9, cafeMonologueDefaultDurationField, 0)
 
 def AddCafeMonologueDefaultDurationField(builder, cafeMonologueDefaultDurationField):
     ConstCommonExcelAddCafeMonologueDefaultDurationField(builder, cafeMonologueDefaultDurationField)
 
 def ConstCommonExcelAddCafeBubbleIdleDurationMilliSecField(builder, cafeBubbleIdleDurationMilliSecField):
-    builder.PrependInt32Slot(10, cafeBubbleIdleDurationMilliSecField, 0)
+    builder.PrependInt64Slot(10, cafeBubbleIdleDurationMilliSecField, 0)
 
 def AddCafeBubbleIdleDurationMilliSecField(builder, cafeBubbleIdleDurationMilliSecField):
     ConstCommonExcelAddCafeBubbleIdleDurationMilliSecField(builder, cafeBubbleIdleDurationMilliSecField)
@@ -1846,7 +1846,7 @@ def AddAcademyEnterCostTypeField(builder, academyEnterCostTypeField):
     ConstCommonExcelAddAcademyEnterCostTypeField(builder, academyEnterCostTypeField)
 
 def ConstCommonExcelAddAcademyEnterCostIdField(builder, academyEnterCostIdField):
-    builder.PrependInt32Slot(38, academyEnterCostIdField, 0)
+    builder.PrependInt64Slot(38, academyEnterCostIdField, 0)
 
 def AddAcademyEnterCostIdField(builder, academyEnterCostIdField):
     ConstCommonExcelAddAcademyEnterCostIdField(builder, academyEnterCostIdField)
@@ -1906,25 +1906,25 @@ def StartEquipmentSlotOpenLevelFieldVector(builder, numElems: int) -> int:
     return ConstCommonExcelStartEquipmentSlotOpenLevelFieldVector(builder, numElems)
 
 def ConstCommonExcelAddJoinOrCreateClanCoolTimeFromHourField(builder, joinOrCreateClanCoolTimeFromHourField):
-    builder.PrependInt32Slot(47, joinOrCreateClanCoolTimeFromHourField, 0)
+    builder.PrependInt64Slot(47, joinOrCreateClanCoolTimeFromHourField, 0)
 
 def AddJoinOrCreateClanCoolTimeFromHourField(builder, joinOrCreateClanCoolTimeFromHourField):
     ConstCommonExcelAddJoinOrCreateClanCoolTimeFromHourField(builder, joinOrCreateClanCoolTimeFromHourField)
 
 def ConstCommonExcelAddClanMaxMemberField(builder, clanMaxMemberField):
-    builder.PrependInt32Slot(48, clanMaxMemberField, 0)
+    builder.PrependInt64Slot(48, clanMaxMemberField, 0)
 
 def AddClanMaxMemberField(builder, clanMaxMemberField):
     ConstCommonExcelAddClanMaxMemberField(builder, clanMaxMemberField)
 
 def ConstCommonExcelAddClanSearchResultCountField(builder, clanSearchResultCountField):
-    builder.PrependInt32Slot(49, clanSearchResultCountField, 0)
+    builder.PrependInt64Slot(49, clanSearchResultCountField, 0)
 
 def AddClanSearchResultCountField(builder, clanSearchResultCountField):
     ConstCommonExcelAddClanSearchResultCountField(builder, clanSearchResultCountField)
 
 def ConstCommonExcelAddClanMaxApplicantField(builder, clanMaxApplicantField):
-    builder.PrependInt32Slot(50, clanMaxApplicantField, 0)
+    builder.PrependInt64Slot(50, clanMaxApplicantField, 0)
 
 def AddClanMaxApplicantField(builder, clanMaxApplicantField):
     ConstCommonExcelAddClanMaxApplicantField(builder, clanMaxApplicantField)
@@ -1936,7 +1936,7 @@ def AddClanKickHistoryMaxField(builder, clanKickHistoryMaxField):
     ConstCommonExcelAddClanKickHistoryMaxField(builder, clanKickHistoryMaxField)
 
 def ConstCommonExcelAddClanRejoinCoolTimeFromSecondField(builder, clanRejoinCoolTimeFromSecondField):
-    builder.PrependInt32Slot(52, clanRejoinCoolTimeFromSecondField, 0)
+    builder.PrependInt64Slot(52, clanRejoinCoolTimeFromSecondField, 0)
 
 def AddClanRejoinCoolTimeFromSecondField(builder, clanRejoinCoolTimeFromSecondField):
     ConstCommonExcelAddClanRejoinCoolTimeFromSecondField(builder, clanRejoinCoolTimeFromSecondField)
@@ -1948,61 +1948,61 @@ def AddClanWordBalloonMaxCharacterField(builder, clanWordBalloonMaxCharacterFiel
     ConstCommonExcelAddClanWordBalloonMaxCharacterField(builder, clanWordBalloonMaxCharacterField)
 
 def ConstCommonExcelAddCallNameRenameCoolTimeFromHourField(builder, callNameRenameCoolTimeFromHourField):
-    builder.PrependInt32Slot(54, callNameRenameCoolTimeFromHourField, 0)
+    builder.PrependInt64Slot(54, callNameRenameCoolTimeFromHourField, 0)
 
 def AddCallNameRenameCoolTimeFromHourField(builder, callNameRenameCoolTimeFromHourField):
     ConstCommonExcelAddCallNameRenameCoolTimeFromHourField(builder, callNameRenameCoolTimeFromHourField)
 
 def ConstCommonExcelAddCallNameMinimumLengthField(builder, callNameMinimumLengthField):
-    builder.PrependInt32Slot(55, callNameMinimumLengthField, 0)
+    builder.PrependInt64Slot(55, callNameMinimumLengthField, 0)
 
 def AddCallNameMinimumLengthField(builder, callNameMinimumLengthField):
     ConstCommonExcelAddCallNameMinimumLengthField(builder, callNameMinimumLengthField)
 
 def ConstCommonExcelAddCallNameMaximumLengthField(builder, callNameMaximumLengthField):
-    builder.PrependInt32Slot(56, callNameMaximumLengthField, 0)
+    builder.PrependInt64Slot(56, callNameMaximumLengthField, 0)
 
 def AddCallNameMaximumLengthField(builder, callNameMaximumLengthField):
     ConstCommonExcelAddCallNameMaximumLengthField(builder, callNameMaximumLengthField)
 
 def ConstCommonExcelAddLobbyToScreenModeWaitTimeField(builder, lobbyToScreenModeWaitTimeField):
-    builder.PrependInt32Slot(57, lobbyToScreenModeWaitTimeField, 0)
+    builder.PrependInt64Slot(57, lobbyToScreenModeWaitTimeField, 0)
 
 def AddLobbyToScreenModeWaitTimeField(builder, lobbyToScreenModeWaitTimeField):
     ConstCommonExcelAddLobbyToScreenModeWaitTimeField(builder, lobbyToScreenModeWaitTimeField)
 
 def ConstCommonExcelAddScreenshotToLobbyButtonHideDelayField(builder, screenshotToLobbyButtonHideDelayField):
-    builder.PrependInt32Slot(58, screenshotToLobbyButtonHideDelayField, 0)
+    builder.PrependInt64Slot(58, screenshotToLobbyButtonHideDelayField, 0)
 
 def AddScreenshotToLobbyButtonHideDelayField(builder, screenshotToLobbyButtonHideDelayField):
     ConstCommonExcelAddScreenshotToLobbyButtonHideDelayField(builder, screenshotToLobbyButtonHideDelayField)
 
 def ConstCommonExcelAddPrologueScenarioID01Field(builder, prologueScenarioID01Field):
-    builder.PrependInt32Slot(59, prologueScenarioID01Field, 0)
+    builder.PrependInt64Slot(59, prologueScenarioID01Field, 0)
 
 def AddPrologueScenarioID01Field(builder, prologueScenarioID01Field):
     ConstCommonExcelAddPrologueScenarioID01Field(builder, prologueScenarioID01Field)
 
 def ConstCommonExcelAddPrologueScenarioID02Field(builder, prologueScenarioID02Field):
-    builder.PrependInt32Slot(60, prologueScenarioID02Field, 0)
+    builder.PrependInt64Slot(60, prologueScenarioID02Field, 0)
 
 def AddPrologueScenarioID02Field(builder, prologueScenarioID02Field):
     ConstCommonExcelAddPrologueScenarioID02Field(builder, prologueScenarioID02Field)
 
 def ConstCommonExcelAddTutorialHardStage11Field(builder, tutorialHardStage11Field):
-    builder.PrependInt32Slot(61, tutorialHardStage11Field, 0)
+    builder.PrependInt64Slot(61, tutorialHardStage11Field, 0)
 
 def AddTutorialHardStage11Field(builder, tutorialHardStage11Field):
     ConstCommonExcelAddTutorialHardStage11Field(builder, tutorialHardStage11Field)
 
 def ConstCommonExcelAddTutorialSpeedButtonStageField(builder, tutorialSpeedButtonStageField):
-    builder.PrependInt32Slot(62, tutorialSpeedButtonStageField, 0)
+    builder.PrependInt64Slot(62, tutorialSpeedButtonStageField, 0)
 
 def AddTutorialSpeedButtonStageField(builder, tutorialSpeedButtonStageField):
     ConstCommonExcelAddTutorialSpeedButtonStageField(builder, tutorialSpeedButtonStageField)
 
 def ConstCommonExcelAddTutorialCharacterDefaultCountField(builder, tutorialCharacterDefaultCountField):
-    builder.PrependInt32Slot(63, tutorialCharacterDefaultCountField, 0)
+    builder.PrependInt64Slot(63, tutorialCharacterDefaultCountField, 0)
 
 def AddTutorialCharacterDefaultCountField(builder, tutorialCharacterDefaultCountField):
     ConstCommonExcelAddTutorialCharacterDefaultCountField(builder, tutorialCharacterDefaultCountField)
@@ -2014,25 +2014,25 @@ def AddTutorialShopCategoryTypeField(builder, tutorialShopCategoryTypeField):
     ConstCommonExcelAddTutorialShopCategoryTypeField(builder, tutorialShopCategoryTypeField)
 
 def ConstCommonExcelAddAdventureStrategyPlayTimeLimitInSecondsField(builder, adventureStrategyPlayTimeLimitInSecondsField):
-    builder.PrependInt32Slot(65, adventureStrategyPlayTimeLimitInSecondsField, 0)
+    builder.PrependInt64Slot(65, adventureStrategyPlayTimeLimitInSecondsField, 0)
 
 def AddAdventureStrategyPlayTimeLimitInSecondsField(builder, adventureStrategyPlayTimeLimitInSecondsField):
     ConstCommonExcelAddAdventureStrategyPlayTimeLimitInSecondsField(builder, adventureStrategyPlayTimeLimitInSecondsField)
 
 def ConstCommonExcelAddWeekDungoenTacticPlayTimeLimitInSecondsField(builder, weekDungoenTacticPlayTimeLimitInSecondsField):
-    builder.PrependInt32Slot(66, weekDungoenTacticPlayTimeLimitInSecondsField, 0)
+    builder.PrependInt64Slot(66, weekDungoenTacticPlayTimeLimitInSecondsField, 0)
 
 def AddWeekDungoenTacticPlayTimeLimitInSecondsField(builder, weekDungoenTacticPlayTimeLimitInSecondsField):
     ConstCommonExcelAddWeekDungoenTacticPlayTimeLimitInSecondsField(builder, weekDungoenTacticPlayTimeLimitInSecondsField)
 
 def ConstCommonExcelAddRaidTacticPlayTimeLimitInSecondsField(builder, raidTacticPlayTimeLimitInSecondsField):
-    builder.PrependInt32Slot(67, raidTacticPlayTimeLimitInSecondsField, 0)
+    builder.PrependInt64Slot(67, raidTacticPlayTimeLimitInSecondsField, 0)
 
 def AddRaidTacticPlayTimeLimitInSecondsField(builder, raidTacticPlayTimeLimitInSecondsField):
     ConstCommonExcelAddRaidTacticPlayTimeLimitInSecondsField(builder, raidTacticPlayTimeLimitInSecondsField)
 
 def ConstCommonExcelAddRaidOpponentListAmountField(builder, raidOpponentListAmountField):
-    builder.PrependInt32Slot(68, raidOpponentListAmountField, 0)
+    builder.PrependInt64Slot(68, raidOpponentListAmountField, 0)
 
 def AddRaidOpponentListAmountField(builder, raidOpponentListAmountField):
     ConstCommonExcelAddRaidOpponentListAmountField(builder, raidOpponentListAmountField)
@@ -2044,7 +2044,7 @@ def AddCraftBaseGoldRequiredField(builder, craftBaseGoldRequiredField):
     ConstCommonExcelAddCraftBaseGoldRequiredField(builder, craftBaseGoldRequiredField)
 
 def ConstCommonExcelStartCraftBaseGoldRequiredFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartCraftBaseGoldRequiredFieldVector(builder, numElems: int) -> int:
     return ConstCommonExcelStartCraftBaseGoldRequiredFieldVector(builder, numElems)
@@ -2152,37 +2152,37 @@ def AddCafeSummonCoolTimeFromHourField(builder, cafeSummonCoolTimeFromHourField)
     ConstCommonExcelAddCafeSummonCoolTimeFromHourField(builder, cafeSummonCoolTimeFromHourField)
 
 def ConstCommonExcelAddLimitedStageDailyClearCountField(builder, limitedStageDailyClearCountField):
-    builder.PrependInt32Slot(87, limitedStageDailyClearCountField, 0)
+    builder.PrependInt64Slot(87, limitedStageDailyClearCountField, 0)
 
 def AddLimitedStageDailyClearCountField(builder, limitedStageDailyClearCountField):
     ConstCommonExcelAddLimitedStageDailyClearCountField(builder, limitedStageDailyClearCountField)
 
 def ConstCommonExcelAddLimitedStageEntryTimeLimitField(builder, limitedStageEntryTimeLimitField):
-    builder.PrependInt32Slot(88, limitedStageEntryTimeLimitField, 0)
+    builder.PrependInt64Slot(88, limitedStageEntryTimeLimitField, 0)
 
 def AddLimitedStageEntryTimeLimitField(builder, limitedStageEntryTimeLimitField):
     ConstCommonExcelAddLimitedStageEntryTimeLimitField(builder, limitedStageEntryTimeLimitField)
 
 def ConstCommonExcelAddLimitedStageEntryTimeBufferField(builder, limitedStageEntryTimeBufferField):
-    builder.PrependInt32Slot(89, limitedStageEntryTimeBufferField, 0)
+    builder.PrependInt64Slot(89, limitedStageEntryTimeBufferField, 0)
 
 def AddLimitedStageEntryTimeBufferField(builder, limitedStageEntryTimeBufferField):
     ConstCommonExcelAddLimitedStageEntryTimeBufferField(builder, limitedStageEntryTimeBufferField)
 
 def ConstCommonExcelAddLimitedStagePointAmountField(builder, limitedStagePointAmountField):
-    builder.PrependInt32Slot(90, limitedStagePointAmountField, 0)
+    builder.PrependInt64Slot(90, limitedStagePointAmountField, 0)
 
 def AddLimitedStagePointAmountField(builder, limitedStagePointAmountField):
     ConstCommonExcelAddLimitedStagePointAmountField(builder, limitedStagePointAmountField)
 
 def ConstCommonExcelAddLimitedStagePointPerApMinField(builder, limitedStagePointPerApMinField):
-    builder.PrependInt32Slot(91, limitedStagePointPerApMinField, 0)
+    builder.PrependInt64Slot(91, limitedStagePointPerApMinField, 0)
 
 def AddLimitedStagePointPerApMinField(builder, limitedStagePointPerApMinField):
     ConstCommonExcelAddLimitedStagePointPerApMinField(builder, limitedStagePointPerApMinField)
 
 def ConstCommonExcelAddLimitedStagePointPerApMaxField(builder, limitedStagePointPerApMaxField):
-    builder.PrependInt32Slot(92, limitedStagePointPerApMaxField, 0)
+    builder.PrependInt64Slot(92, limitedStagePointPerApMaxField, 0)
 
 def AddLimitedStagePointPerApMaxField(builder, limitedStagePointPerApMaxField):
     ConstCommonExcelAddLimitedStagePointPerApMaxField(builder, limitedStagePointPerApMaxField)
@@ -2218,13 +2218,13 @@ def AddRaidEnterCostTypeField(builder, raidEnterCostTypeField):
     ConstCommonExcelAddRaidEnterCostTypeField(builder, raidEnterCostTypeField)
 
 def ConstCommonExcelAddRaidEnterCostIdField(builder, raidEnterCostIdField):
-    builder.PrependInt32Slot(98, raidEnterCostIdField, 0)
+    builder.PrependInt64Slot(98, raidEnterCostIdField, 0)
 
 def AddRaidEnterCostIdField(builder, raidEnterCostIdField):
     ConstCommonExcelAddRaidEnterCostIdField(builder, raidEnterCostIdField)
 
 def ConstCommonExcelAddRaidTicketCostField(builder, raidTicketCostField):
-    builder.PrependInt32Slot(99, raidTicketCostField, 0)
+    builder.PrependInt64Slot(99, raidTicketCostField, 0)
 
 def AddRaidTicketCostField(builder, raidTicketCostField):
     ConstCommonExcelAddRaidTicketCostField(builder, raidTicketCostField)
@@ -2248,19 +2248,19 @@ def AddTimeAttackDungeonEnterCostTypeField(builder, timeAttackDungeonEnterCostTy
     ConstCommonExcelAddTimeAttackDungeonEnterCostTypeField(builder, timeAttackDungeonEnterCostTypeField)
 
 def ConstCommonExcelAddTimeAttackDungeonEnterCostIdField(builder, timeAttackDungeonEnterCostIdField):
-    builder.PrependInt32Slot(103, timeAttackDungeonEnterCostIdField, 0)
+    builder.PrependInt64Slot(103, timeAttackDungeonEnterCostIdField, 0)
 
 def AddTimeAttackDungeonEnterCostIdField(builder, timeAttackDungeonEnterCostIdField):
     ConstCommonExcelAddTimeAttackDungeonEnterCostIdField(builder, timeAttackDungeonEnterCostIdField)
 
 def ConstCommonExcelAddTimeAttackDungeonEnterCostField(builder, timeAttackDungeonEnterCostField):
-    builder.PrependInt32Slot(104, timeAttackDungeonEnterCostField, 0)
+    builder.PrependInt64Slot(104, timeAttackDungeonEnterCostField, 0)
 
 def AddTimeAttackDungeonEnterCostField(builder, timeAttackDungeonEnterCostField):
     ConstCommonExcelAddTimeAttackDungeonEnterCostField(builder, timeAttackDungeonEnterCostField)
 
 def ConstCommonExcelAddClanLeaderTransferLastLoginLimitField(builder, clanLeaderTransferLastLoginLimitField):
-    builder.PrependInt32Slot(105, clanLeaderTransferLastLoginLimitField, 0)
+    builder.PrependInt64Slot(105, clanLeaderTransferLastLoginLimitField, 0)
 
 def AddClanLeaderTransferLastLoginLimitField(builder, clanLeaderTransferLastLoginLimitField):
     ConstCommonExcelAddClanLeaderTransferLastLoginLimitField(builder, clanLeaderTransferLastLoginLimitField)
@@ -2284,7 +2284,7 @@ def StartCommonFavorItemTagsFieldVector(builder, numElems: int) -> int:
     return ConstCommonExcelStartCommonFavorItemTagsFieldVector(builder, numElems)
 
 def ConstCommonExcelAddMaxApMasterCoinPerWeekField(builder, maxApMasterCoinPerWeekField):
-    builder.PrependInt32Slot(108, maxApMasterCoinPerWeekField, 0)
+    builder.PrependInt64Slot(108, maxApMasterCoinPerWeekField, 0)
 
 def AddMaxApMasterCoinPerWeekField(builder, maxApMasterCoinPerWeekField):
     ConstCommonExcelAddMaxApMasterCoinPerWeekField(builder, maxApMasterCoinPerWeekField)
@@ -2296,13 +2296,13 @@ def AddPlusMaxApMasterCoinPerWeekProductMonthlyId1Field(builder, plusMaxApMaster
     ConstCommonExcelAddPlusMaxApMasterCoinPerWeekProductMonthlyId1Field(builder, plusMaxApMasterCoinPerWeekProductMonthlyId1Field)
 
 def ConstCommonExcelStartPlusMaxApMasterCoinPerWeekProductMonthlyId1FieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartPlusMaxApMasterCoinPerWeekProductMonthlyId1FieldVector(builder, numElems: int) -> int:
     return ConstCommonExcelStartPlusMaxApMasterCoinPerWeekProductMonthlyId1FieldVector(builder, numElems)
 
 def ConstCommonExcelAddPlusMaxApMasterCoinPerWeek1Field(builder, plusMaxApMasterCoinPerWeek1Field):
-    builder.PrependInt32Slot(110, plusMaxApMasterCoinPerWeek1Field, 0)
+    builder.PrependInt64Slot(110, plusMaxApMasterCoinPerWeek1Field, 0)
 
 def AddPlusMaxApMasterCoinPerWeek1Field(builder, plusMaxApMasterCoinPerWeek1Field):
     ConstCommonExcelAddPlusMaxApMasterCoinPerWeek1Field(builder, plusMaxApMasterCoinPerWeek1Field)
@@ -2314,37 +2314,37 @@ def AddPlusMaxApMasterCoinPerWeekProductMonthlyId2Field(builder, plusMaxApMaster
     ConstCommonExcelAddPlusMaxApMasterCoinPerWeekProductMonthlyId2Field(builder, plusMaxApMasterCoinPerWeekProductMonthlyId2Field)
 
 def ConstCommonExcelStartPlusMaxApMasterCoinPerWeekProductMonthlyId2FieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartPlusMaxApMasterCoinPerWeekProductMonthlyId2FieldVector(builder, numElems: int) -> int:
     return ConstCommonExcelStartPlusMaxApMasterCoinPerWeekProductMonthlyId2FieldVector(builder, numElems)
 
 def ConstCommonExcelAddPlusMaxApMasterCoinPerWeek2Field(builder, plusMaxApMasterCoinPerWeek2Field):
-    builder.PrependInt32Slot(112, plusMaxApMasterCoinPerWeek2Field, 0)
+    builder.PrependInt64Slot(112, plusMaxApMasterCoinPerWeek2Field, 0)
 
 def AddPlusMaxApMasterCoinPerWeek2Field(builder, plusMaxApMasterCoinPerWeek2Field):
     ConstCommonExcelAddPlusMaxApMasterCoinPerWeek2Field(builder, plusMaxApMasterCoinPerWeek2Field)
 
 def ConstCommonExcelAddCraftOpenExpTier1Field(builder, craftOpenExpTier1Field):
-    builder.PrependInt32Slot(113, craftOpenExpTier1Field, 0)
+    builder.PrependInt64Slot(113, craftOpenExpTier1Field, 0)
 
 def AddCraftOpenExpTier1Field(builder, craftOpenExpTier1Field):
     ConstCommonExcelAddCraftOpenExpTier1Field(builder, craftOpenExpTier1Field)
 
 def ConstCommonExcelAddCraftOpenExpTier2Field(builder, craftOpenExpTier2Field):
-    builder.PrependInt32Slot(114, craftOpenExpTier2Field, 0)
+    builder.PrependInt64Slot(114, craftOpenExpTier2Field, 0)
 
 def AddCraftOpenExpTier2Field(builder, craftOpenExpTier2Field):
     ConstCommonExcelAddCraftOpenExpTier2Field(builder, craftOpenExpTier2Field)
 
 def ConstCommonExcelAddCraftOpenExpTier3Field(builder, craftOpenExpTier3Field):
-    builder.PrependInt32Slot(115, craftOpenExpTier3Field, 0)
+    builder.PrependInt64Slot(115, craftOpenExpTier3Field, 0)
 
 def AddCraftOpenExpTier3Field(builder, craftOpenExpTier3Field):
     ConstCommonExcelAddCraftOpenExpTier3Field(builder, craftOpenExpTier3Field)
 
 def ConstCommonExcelAddCharacterEquipmentGearSlotField(builder, characterEquipmentGearSlotField):
-    builder.PrependInt32Slot(116, characterEquipmentGearSlotField, 0)
+    builder.PrependInt64Slot(116, characterEquipmentGearSlotField, 0)
 
 def AddCharacterEquipmentGearSlotField(builder, characterEquipmentGearSlotField):
     ConstCommonExcelAddCharacterEquipmentGearSlotField(builder, characterEquipmentGearSlotField)
@@ -2398,31 +2398,31 @@ def AddFriendsMaxApplicantField(builder, friendsMaxApplicantField):
     ConstCommonExcelAddFriendsMaxApplicantField(builder, friendsMaxApplicantField)
 
 def ConstCommonExcelAddIdCardDefaultCharacterIdField(builder, idCardDefaultCharacterIdField):
-    builder.PrependInt32Slot(125, idCardDefaultCharacterIdField, 0)
+    builder.PrependInt64Slot(125, idCardDefaultCharacterIdField, 0)
 
 def AddIdCardDefaultCharacterIdField(builder, idCardDefaultCharacterIdField):
     ConstCommonExcelAddIdCardDefaultCharacterIdField(builder, idCardDefaultCharacterIdField)
 
 def ConstCommonExcelAddIdCardDefaultBgIdField(builder, idCardDefaultBgIdField):
-    builder.PrependInt32Slot(126, idCardDefaultBgIdField, 0)
+    builder.PrependInt64Slot(126, idCardDefaultBgIdField, 0)
 
 def AddIdCardDefaultBgIdField(builder, idCardDefaultBgIdField):
     ConstCommonExcelAddIdCardDefaultBgIdField(builder, idCardDefaultBgIdField)
 
 def ConstCommonExcelAddWorldRaidGemEnterCostField(builder, worldRaidGemEnterCostField):
-    builder.PrependInt32Slot(127, worldRaidGemEnterCostField, 0)
+    builder.PrependInt64Slot(127, worldRaidGemEnterCostField, 0)
 
 def AddWorldRaidGemEnterCostField(builder, worldRaidGemEnterCostField):
     ConstCommonExcelAddWorldRaidGemEnterCostField(builder, worldRaidGemEnterCostField)
 
 def ConstCommonExcelAddWorldRaidGemEnterAmoutField(builder, worldRaidGemEnterAmoutField):
-    builder.PrependInt32Slot(128, worldRaidGemEnterAmoutField, 0)
+    builder.PrependInt64Slot(128, worldRaidGemEnterAmoutField, 0)
 
 def AddWorldRaidGemEnterAmoutField(builder, worldRaidGemEnterAmoutField):
     ConstCommonExcelAddWorldRaidGemEnterAmoutField(builder, worldRaidGemEnterAmoutField)
 
 def ConstCommonExcelAddFriendIdCardCommentMaxLengthField(builder, friendIdCardCommentMaxLengthField):
-    builder.PrependInt32Slot(129, friendIdCardCommentMaxLengthField, 0)
+    builder.PrependInt64Slot(129, friendIdCardCommentMaxLengthField, 0)
 
 def AddFriendIdCardCommentMaxLengthField(builder, friendIdCardCommentMaxLengthField):
     ConstCommonExcelAddFriendIdCardCommentMaxLengthField(builder, friendIdCardCommentMaxLengthField)
@@ -2500,13 +2500,13 @@ def AddRenewalDisplayOrderDayField(builder, renewalDisplayOrderDayField):
     ConstCommonExcelAddRenewalDisplayOrderDayField(builder, renewalDisplayOrderDayField)
 
 def ConstCommonExcelAddEmblemDefaultIdField(builder, emblemDefaultIdField):
-    builder.PrependInt32Slot(142, emblemDefaultIdField, 0)
+    builder.PrependInt64Slot(142, emblemDefaultIdField, 0)
 
 def AddEmblemDefaultIdField(builder, emblemDefaultIdField):
     ConstCommonExcelAddEmblemDefaultIdField(builder, emblemDefaultIdField)
 
 def ConstCommonExcelAddStudentFrameDefaultIdField(builder, studentFrameDefaultIdField):
-    builder.PrependInt32Slot(143, studentFrameDefaultIdField, 0)
+    builder.PrependInt64Slot(143, studentFrameDefaultIdField, 0)
 
 def AddStudentFrameDefaultIdField(builder, studentFrameDefaultIdField):
     ConstCommonExcelAddStudentFrameDefaultIdField(builder, studentFrameDefaultIdField)
@@ -2530,7 +2530,7 @@ def AddBirthdayMailParcelTypeField(builder, birthdayMailParcelTypeField):
     ConstCommonExcelAddBirthdayMailParcelTypeField(builder, birthdayMailParcelTypeField)
 
 def ConstCommonExcelAddBirthdayMailParcelIdField(builder, birthdayMailParcelIdField):
-    builder.PrependInt32Slot(147, birthdayMailParcelIdField, 0)
+    builder.PrependInt64Slot(147, birthdayMailParcelIdField, 0)
 
 def AddBirthdayMailParcelIdField(builder, birthdayMailParcelIdField):
     ConstCommonExcelAddBirthdayMailParcelIdField(builder, birthdayMailParcelIdField)
@@ -2608,7 +2608,7 @@ def AddMaxBlockedUserCountField(builder, maxBlockedUserCountField):
     ConstCommonExcelAddMaxBlockedUserCountField(builder, maxBlockedUserCountField)
 
 def ConstCommonExcelAddCafeRandomVisitMinComfortBonusField(builder, cafeRandomVisitMinComfortBonusField):
-    builder.PrependInt32Slot(160, cafeRandomVisitMinComfortBonusField, 0)
+    builder.PrependInt64Slot(160, cafeRandomVisitMinComfortBonusField, 0)
 
 def AddCafeRandomVisitMinComfortBonusField(builder, cafeRandomVisitMinComfortBonusField):
     ConstCommonExcelAddCafeRandomVisitMinComfortBonusField(builder, cafeRandomVisitMinComfortBonusField)
@@ -2674,7 +2674,7 @@ def AddExpiryBattlePassItemReceiveDayField(builder, expiryBattlePassItemReceiveD
     ConstCommonExcelAddExpiryBattlePassItemReceiveDayField(builder, expiryBattlePassItemReceiveDayField)
 
 def ConstCommonExcelAddBattlePassFlavorTextIdleDurationMilliSecField(builder, battlePassFlavorTextIdleDurationMilliSecField):
-    builder.PrependInt32Slot(171, battlePassFlavorTextIdleDurationMilliSecField, 0)
+    builder.PrependInt64Slot(171, battlePassFlavorTextIdleDurationMilliSecField, 0)
 
 def AddBattlePassFlavorTextIdleDurationMilliSecField(builder, battlePassFlavorTextIdleDurationMilliSecField):
     ConstCommonExcelAddBattlePassFlavorTextIdleDurationMilliSecField(builder, battlePassFlavorTextIdleDurationMilliSecField)
@@ -2722,19 +2722,19 @@ def AddCraftPresetNameMaxLengthField(builder, craftPresetNameMaxLengthField):
     ConstCommonExcelAddCraftPresetNameMaxLengthField(builder, craftPresetNameMaxLengthField)
 
 def ConstCommonExcelAddSelectionWaitTimeField(builder, selectionWaitTimeField):
-    builder.PrependInt32Slot(179, selectionWaitTimeField, 0)
+    builder.PrependInt64Slot(179, selectionWaitTimeField, 0)
 
 def AddSelectionWaitTimeField(builder, selectionWaitTimeField):
     ConstCommonExcelAddSelectionWaitTimeField(builder, selectionWaitTimeField)
 
 def ConstCommonExcelAddRewardWaitTimeField(builder, rewardWaitTimeField):
-    builder.PrependInt32Slot(180, rewardWaitTimeField, 0)
+    builder.PrependInt64Slot(180, rewardWaitTimeField, 0)
 
 def AddRewardWaitTimeField(builder, rewardWaitTimeField):
     ConstCommonExcelAddRewardWaitTimeField(builder, rewardWaitTimeField)
 
 def ConstCommonExcelAddEpisodeContinueWaitTimeField(builder, episodeContinueWaitTimeField):
-    builder.PrependInt32Slot(181, episodeContinueWaitTimeField, 0)
+    builder.PrependInt64Slot(181, episodeContinueWaitTimeField, 0)
 
 def AddEpisodeContinueWaitTimeField(builder, episodeContinueWaitTimeField):
     ConstCommonExcelAddEpisodeContinueWaitTimeField(builder, episodeContinueWaitTimeField)

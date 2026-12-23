@@ -28,7 +28,7 @@ class FieldWorldMapZoneExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldWorldMapZoneExcel
@@ -56,7 +56,7 @@ class FieldWorldMapZoneExcel(object):
     def OpenConditionIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldWorldMapZoneExcel
@@ -70,21 +70,21 @@ class FieldWorldMapZoneExcel(object):
     def CloseConditionIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldWorldMapZoneExcel
     def ResultFieldSceneField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldWorldMapZoneExcel
     def FieldStageInteractionIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldWorldMapZoneExcel
@@ -115,7 +115,7 @@ def Start(builder):
     FieldWorldMapZoneExcelStart(builder)
 
 def FieldWorldMapZoneExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     FieldWorldMapZoneExcelAddIdField(builder, idField)
@@ -139,7 +139,7 @@ def AddOpenConditionTypeField(builder, openConditionTypeField):
     FieldWorldMapZoneExcelAddOpenConditionTypeField(builder, openConditionTypeField)
 
 def FieldWorldMapZoneExcelAddOpenConditionIdField(builder, openConditionIdField):
-    builder.PrependInt32Slot(4, openConditionIdField, 0)
+    builder.PrependInt64Slot(4, openConditionIdField, 0)
 
 def AddOpenConditionIdField(builder, openConditionIdField):
     FieldWorldMapZoneExcelAddOpenConditionIdField(builder, openConditionIdField)
@@ -151,19 +151,19 @@ def AddCloseConditionTypeField(builder, closeConditionTypeField):
     FieldWorldMapZoneExcelAddCloseConditionTypeField(builder, closeConditionTypeField)
 
 def FieldWorldMapZoneExcelAddCloseConditionIdField(builder, closeConditionIdField):
-    builder.PrependInt32Slot(6, closeConditionIdField, 0)
+    builder.PrependInt64Slot(6, closeConditionIdField, 0)
 
 def AddCloseConditionIdField(builder, closeConditionIdField):
     FieldWorldMapZoneExcelAddCloseConditionIdField(builder, closeConditionIdField)
 
 def FieldWorldMapZoneExcelAddResultFieldSceneField(builder, resultFieldSceneField):
-    builder.PrependInt32Slot(7, resultFieldSceneField, 0)
+    builder.PrependInt64Slot(7, resultFieldSceneField, 0)
 
 def AddResultFieldSceneField(builder, resultFieldSceneField):
     FieldWorldMapZoneExcelAddResultFieldSceneField(builder, resultFieldSceneField)
 
 def FieldWorldMapZoneExcelAddFieldStageInteractionIdField(builder, fieldStageInteractionIdField):
-    builder.PrependInt32Slot(8, fieldStageInteractionIdField, 0)
+    builder.PrependInt64Slot(8, fieldStageInteractionIdField, 0)
 
 def AddFieldStageInteractionIdField(builder, fieldStageInteractionIdField):
     FieldWorldMapZoneExcelAddFieldStageInteractionIdField(builder, fieldStageInteractionIdField)

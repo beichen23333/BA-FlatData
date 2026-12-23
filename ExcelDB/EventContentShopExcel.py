@@ -28,14 +28,14 @@ class EventContentShopExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentShopExcel
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentShopExcel
@@ -64,14 +64,14 @@ class EventContentShopExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EventContentShopExcel
     def GoodsIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EventContentShopExcel
@@ -90,7 +90,7 @@ class EventContentShopExcel(object):
     def DisplayOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentShopExcel
@@ -111,14 +111,14 @@ class EventContentShopExcel(object):
     def PurchaseCooltimeMinField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentShopExcel
     def PurchaseCountLimitField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentShopExcel
@@ -149,13 +149,13 @@ def Start(builder):
     EventContentShopExcelStart(builder)
 
 def EventContentShopExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentShopExcelAddEventContentIdField(builder, eventContentIdField)
 
 def EventContentShopExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(1, idField, 0)
+    builder.PrependInt64Slot(1, idField, 0)
 
 def AddIdField(builder, idField):
     EventContentShopExcelAddIdField(builder, idField)
@@ -185,13 +185,13 @@ def AddGoodsIdField(builder, goodsIdField):
     EventContentShopExcelAddGoodsIdField(builder, goodsIdField)
 
 def EventContentShopExcelStartGoodsIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartGoodsIdFieldVector(builder, numElems: int) -> int:
     return EventContentShopExcelStartGoodsIdFieldVector(builder, numElems)
 
 def EventContentShopExcelAddDisplayOrderField(builder, displayOrderField):
-    builder.PrependInt32Slot(6, displayOrderField, 0)
+    builder.PrependInt64Slot(6, displayOrderField, 0)
 
 def AddDisplayOrderField(builder, displayOrderField):
     EventContentShopExcelAddDisplayOrderField(builder, displayOrderField)
@@ -209,13 +209,13 @@ def AddSalePeriodToField(builder, salePeriodToField):
     EventContentShopExcelAddSalePeriodToField(builder, salePeriodToField)
 
 def EventContentShopExcelAddPurchaseCooltimeMinField(builder, purchaseCooltimeMinField):
-    builder.PrependInt32Slot(9, purchaseCooltimeMinField, 0)
+    builder.PrependInt64Slot(9, purchaseCooltimeMinField, 0)
 
 def AddPurchaseCooltimeMinField(builder, purchaseCooltimeMinField):
     EventContentShopExcelAddPurchaseCooltimeMinField(builder, purchaseCooltimeMinField)
 
 def EventContentShopExcelAddPurchaseCountLimitField(builder, purchaseCountLimitField):
-    builder.PrependInt32Slot(10, purchaseCountLimitField, 0)
+    builder.PrependInt64Slot(10, purchaseCountLimitField, 0)
 
 def AddPurchaseCountLimitField(builder, purchaseCountLimitField):
     EventContentShopExcelAddPurchaseCountLimitField(builder, purchaseCountLimitField)

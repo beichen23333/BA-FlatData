@@ -28,7 +28,7 @@ class ConquestTileExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestTileExcel
@@ -42,7 +42,7 @@ class ConquestTileExcel(object):
     def EventIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestTileExcel
@@ -98,7 +98,7 @@ class ConquestTileExcel(object):
     def GroupBonusIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestTileExcel
@@ -112,7 +112,7 @@ class ConquestTileExcel(object):
     def ConquestCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestTileExcel
@@ -133,7 +133,7 @@ class ConquestTileExcel(object):
     def ManageCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestTileExcel
@@ -147,14 +147,14 @@ class ConquestTileExcel(object):
     def ConquestRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestTileExcel
     def MassErosionIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestTileExcel
@@ -168,7 +168,7 @@ class ConquestTileExcel(object):
     def Upgrade2CostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestTileExcel
@@ -189,7 +189,7 @@ class ConquestTileExcel(object):
     def Upgrade3CostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(50))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestTileExcel
@@ -206,7 +206,7 @@ def Start(builder):
     ConquestTileExcelStart(builder)
 
 def ConquestTileExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     ConquestTileExcelAddIdField(builder, idField)
@@ -218,7 +218,7 @@ def AddNameField(builder, nameField):
     ConquestTileExcelAddNameField(builder, nameField)
 
 def ConquestTileExcelAddEventIdField(builder, eventIdField):
-    builder.PrependInt32Slot(2, eventIdField, 0)
+    builder.PrependInt64Slot(2, eventIdField, 0)
 
 def AddEventIdField(builder, eventIdField):
     ConquestTileExcelAddEventIdField(builder, eventIdField)
@@ -266,7 +266,7 @@ def AddNotMapFogField(builder, notMapFogField):
     ConquestTileExcelAddNotMapFogField(builder, notMapFogField)
 
 def ConquestTileExcelAddGroupBonusIdField(builder, groupBonusIdField):
-    builder.PrependInt32Slot(10, groupBonusIdField, 0)
+    builder.PrependInt64Slot(10, groupBonusIdField, 0)
 
 def AddGroupBonusIdField(builder, groupBonusIdField):
     ConquestTileExcelAddGroupBonusIdField(builder, groupBonusIdField)
@@ -278,7 +278,7 @@ def AddConquestCostTypeField(builder, conquestCostTypeField):
     ConquestTileExcelAddConquestCostTypeField(builder, conquestCostTypeField)
 
 def ConquestTileExcelAddConquestCostIdField(builder, conquestCostIdField):
-    builder.PrependInt32Slot(12, conquestCostIdField, 0)
+    builder.PrependInt64Slot(12, conquestCostIdField, 0)
 
 def AddConquestCostIdField(builder, conquestCostIdField):
     ConquestTileExcelAddConquestCostIdField(builder, conquestCostIdField)
@@ -296,7 +296,7 @@ def AddManageCostTypeField(builder, manageCostTypeField):
     ConquestTileExcelAddManageCostTypeField(builder, manageCostTypeField)
 
 def ConquestTileExcelAddManageCostIdField(builder, manageCostIdField):
-    builder.PrependInt32Slot(15, manageCostIdField, 0)
+    builder.PrependInt64Slot(15, manageCostIdField, 0)
 
 def AddManageCostIdField(builder, manageCostIdField):
     ConquestTileExcelAddManageCostIdField(builder, manageCostIdField)
@@ -308,13 +308,13 @@ def AddManageCostAmountField(builder, manageCostAmountField):
     ConquestTileExcelAddManageCostAmountField(builder, manageCostAmountField)
 
 def ConquestTileExcelAddConquestRewardIdField(builder, conquestRewardIdField):
-    builder.PrependInt32Slot(17, conquestRewardIdField, 0)
+    builder.PrependInt64Slot(17, conquestRewardIdField, 0)
 
 def AddConquestRewardIdField(builder, conquestRewardIdField):
     ConquestTileExcelAddConquestRewardIdField(builder, conquestRewardIdField)
 
 def ConquestTileExcelAddMassErosionIdField(builder, massErosionIdField):
-    builder.PrependInt32Slot(18, massErosionIdField, 0)
+    builder.PrependInt64Slot(18, massErosionIdField, 0)
 
 def AddMassErosionIdField(builder, massErosionIdField):
     ConquestTileExcelAddMassErosionIdField(builder, massErosionIdField)
@@ -326,7 +326,7 @@ def AddUpgrade2CostTypeField(builder, upgrade2CostTypeField):
     ConquestTileExcelAddUpgrade2CostTypeField(builder, upgrade2CostTypeField)
 
 def ConquestTileExcelAddUpgrade2CostIdField(builder, upgrade2CostIdField):
-    builder.PrependInt32Slot(20, upgrade2CostIdField, 0)
+    builder.PrependInt64Slot(20, upgrade2CostIdField, 0)
 
 def AddUpgrade2CostIdField(builder, upgrade2CostIdField):
     ConquestTileExcelAddUpgrade2CostIdField(builder, upgrade2CostIdField)
@@ -344,7 +344,7 @@ def AddUpgrade3CostTypeField(builder, upgrade3CostTypeField):
     ConquestTileExcelAddUpgrade3CostTypeField(builder, upgrade3CostTypeField)
 
 def ConquestTileExcelAddUpgrade3CostIdField(builder, upgrade3CostIdField):
-    builder.PrependInt32Slot(23, upgrade3CostIdField, 0)
+    builder.PrependInt64Slot(23, upgrade3CostIdField, 0)
 
 def AddUpgrade3CostIdField(builder, upgrade3CostIdField):
     ConquestTileExcelAddUpgrade3CostIdField(builder, upgrade3CostIdField)

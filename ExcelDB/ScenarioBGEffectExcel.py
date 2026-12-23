@@ -56,21 +56,21 @@ class ScenarioBGEffectExcel(object):
     def ScrollTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioBGEffectExcel
     def ScrollFromField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioBGEffectExcel
     def ScrollToField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def ScenarioBGEffectExcelStart(builder):
@@ -104,19 +104,19 @@ def AddScrollField(builder, scrollField):
     ScenarioBGEffectExcelAddScrollField(builder, scrollField)
 
 def ScenarioBGEffectExcelAddScrollTimeField(builder, scrollTimeField):
-    builder.PrependInt32Slot(4, scrollTimeField, 0)
+    builder.PrependInt64Slot(4, scrollTimeField, 0)
 
 def AddScrollTimeField(builder, scrollTimeField):
     ScenarioBGEffectExcelAddScrollTimeField(builder, scrollTimeField)
 
 def ScenarioBGEffectExcelAddScrollFromField(builder, scrollFromField):
-    builder.PrependInt32Slot(5, scrollFromField, 0)
+    builder.PrependInt64Slot(5, scrollFromField, 0)
 
 def AddScrollFromField(builder, scrollFromField):
     ScenarioBGEffectExcelAddScrollFromField(builder, scrollFromField)
 
 def ScenarioBGEffectExcelAddScrollToField(builder, scrollToField):
-    builder.PrependInt32Slot(6, scrollToField, 0)
+    builder.PrependInt64Slot(6, scrollToField, 0)
 
 def AddScrollToField(builder, scrollToField):
     ScenarioBGEffectExcelAddScrollToField(builder, scrollToField)

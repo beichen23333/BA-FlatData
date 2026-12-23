@@ -28,14 +28,14 @@ class FieldMasteryExcel(object):
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldMasteryExcel
     def SeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldMasteryExcel
@@ -49,7 +49,7 @@ class FieldMasteryExcel(object):
     def ExpAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldMasteryExcel
@@ -63,14 +63,14 @@ class FieldMasteryExcel(object):
     def TokenIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldMasteryExcel
     def TokenRequirementField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldMasteryExcel
@@ -84,7 +84,7 @@ class FieldMasteryExcel(object):
     def AccomplishmentConditionIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def FieldMasteryExcelStart(builder):
@@ -94,13 +94,13 @@ def Start(builder):
     FieldMasteryExcelStart(builder)
 
 def FieldMasteryExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(0, uniqueIdField, 0)
+    builder.PrependInt64Slot(0, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     FieldMasteryExcelAddUniqueIdField(builder, uniqueIdField)
 
 def FieldMasteryExcelAddSeasonIdField(builder, seasonIdField):
-    builder.PrependInt32Slot(1, seasonIdField, 0)
+    builder.PrependInt64Slot(1, seasonIdField, 0)
 
 def AddSeasonIdField(builder, seasonIdField):
     FieldMasteryExcelAddSeasonIdField(builder, seasonIdField)
@@ -112,7 +112,7 @@ def AddOrderField(builder, orderField):
     FieldMasteryExcelAddOrderField(builder, orderField)
 
 def FieldMasteryExcelAddExpAmountField(builder, expAmountField):
-    builder.PrependInt32Slot(3, expAmountField, 0)
+    builder.PrependInt64Slot(3, expAmountField, 0)
 
 def AddExpAmountField(builder, expAmountField):
     FieldMasteryExcelAddExpAmountField(builder, expAmountField)
@@ -124,13 +124,13 @@ def AddTokenTypeField(builder, tokenTypeField):
     FieldMasteryExcelAddTokenTypeField(builder, tokenTypeField)
 
 def FieldMasteryExcelAddTokenIdField(builder, tokenIdField):
-    builder.PrependInt32Slot(5, tokenIdField, 0)
+    builder.PrependInt64Slot(5, tokenIdField, 0)
 
 def AddTokenIdField(builder, tokenIdField):
     FieldMasteryExcelAddTokenIdField(builder, tokenIdField)
 
 def FieldMasteryExcelAddTokenRequirementField(builder, tokenRequirementField):
-    builder.PrependInt32Slot(6, tokenRequirementField, 0)
+    builder.PrependInt64Slot(6, tokenRequirementField, 0)
 
 def AddTokenRequirementField(builder, tokenRequirementField):
     FieldMasteryExcelAddTokenRequirementField(builder, tokenRequirementField)
@@ -142,7 +142,7 @@ def AddAccomplishmentConditionTypeField(builder, accomplishmentConditionTypeFiel
     FieldMasteryExcelAddAccomplishmentConditionTypeField(builder, accomplishmentConditionTypeField)
 
 def FieldMasteryExcelAddAccomplishmentConditionIdField(builder, accomplishmentConditionIdField):
-    builder.PrependInt32Slot(8, accomplishmentConditionIdField, 0)
+    builder.PrependInt64Slot(8, accomplishmentConditionIdField, 0)
 
 def AddAccomplishmentConditionIdField(builder, accomplishmentConditionIdField):
     FieldMasteryExcelAddAccomplishmentConditionIdField(builder, accomplishmentConditionIdField)

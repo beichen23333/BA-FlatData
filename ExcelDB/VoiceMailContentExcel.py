@@ -28,21 +28,21 @@ class VoiceMailContentExcel(object):
     def VoiceMailContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # VoiceMailContentExcel
     def VoiceMailIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # VoiceMailContentExcel
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # VoiceMailContentExcel
@@ -73,19 +73,19 @@ def Start(builder):
     VoiceMailContentExcelStart(builder)
 
 def VoiceMailContentExcelAddVoiceMailContentIdField(builder, voiceMailContentIdField):
-    builder.PrependInt32Slot(0, voiceMailContentIdField, 0)
+    builder.PrependInt64Slot(0, voiceMailContentIdField, 0)
 
 def AddVoiceMailContentIdField(builder, voiceMailContentIdField):
     VoiceMailContentExcelAddVoiceMailContentIdField(builder, voiceMailContentIdField)
 
 def VoiceMailContentExcelAddVoiceMailIdField(builder, voiceMailIdField):
-    builder.PrependInt32Slot(1, voiceMailIdField, 0)
+    builder.PrependInt64Slot(1, voiceMailIdField, 0)
 
 def AddVoiceMailIdField(builder, voiceMailIdField):
     VoiceMailContentExcelAddVoiceMailIdField(builder, voiceMailIdField)
 
 def VoiceMailContentExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(2, groupIdField, 0)
+    builder.PrependInt64Slot(2, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     VoiceMailContentExcelAddGroupIdField(builder, groupIdField)

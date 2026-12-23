@@ -170,6 +170,7 @@ from .JankenVoiceCondition import JankenVoiceCondition
 from .RoadPuzzleMapTileType import RoadPuzzleMapTileType
 from .RoadPuzzleRailTileType import RoadPuzzleRailTileType
 from .RoadPuzzleVoiceCondition import RoadPuzzleVoiceCondition
+from .RoadPuzzleSkillType import RoadPuzzleSkillType
 from .Geas import Geas
 from .TBGObjectType import TBGObjectType
 from .TBGOptionSuccessType import TBGOptionSuccessType

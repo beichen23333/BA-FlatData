@@ -28,7 +28,7 @@ class LimitedStageSeasonExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # LimitedStageSeasonExcel
@@ -49,21 +49,21 @@ class LimitedStageSeasonExcel(object):
     def TypeACountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # LimitedStageSeasonExcel
     def TypeBCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # LimitedStageSeasonExcel
     def TypeCCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def LimitedStageSeasonExcelStart(builder):
@@ -73,7 +73,7 @@ def Start(builder):
     LimitedStageSeasonExcelStart(builder)
 
 def LimitedStageSeasonExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     LimitedStageSeasonExcelAddIdField(builder, idField)
@@ -91,19 +91,19 @@ def AddEndDateField(builder, endDateField):
     LimitedStageSeasonExcelAddEndDateField(builder, endDateField)
 
 def LimitedStageSeasonExcelAddTypeACountField(builder, typeACountField):
-    builder.PrependInt32Slot(3, typeACountField, 0)
+    builder.PrependInt64Slot(3, typeACountField, 0)
 
 def AddTypeACountField(builder, typeACountField):
     LimitedStageSeasonExcelAddTypeACountField(builder, typeACountField)
 
 def LimitedStageSeasonExcelAddTypeBCountField(builder, typeBCountField):
-    builder.PrependInt32Slot(4, typeBCountField, 0)
+    builder.PrependInt64Slot(4, typeBCountField, 0)
 
 def AddTypeBCountField(builder, typeBCountField):
     LimitedStageSeasonExcelAddTypeBCountField(builder, typeBCountField)
 
 def LimitedStageSeasonExcelAddTypeCCountField(builder, typeCCountField):
-    builder.PrependInt32Slot(5, typeCCountField, 0)
+    builder.PrependInt64Slot(5, typeCCountField, 0)
 
 def AddTypeCCountField(builder, typeCCountField):
     LimitedStageSeasonExcelAddTypeCCountField(builder, typeCCountField)

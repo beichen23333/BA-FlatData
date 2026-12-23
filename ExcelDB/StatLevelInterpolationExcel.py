@@ -28,7 +28,7 @@ class StatLevelInterpolationExcel(object):
     def LevelField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # StatLevelInterpolationExcel
@@ -36,14 +36,14 @@ class StatLevelInterpolationExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # StatLevelInterpolationExcel
     def StatTypeIndexFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # StatLevelInterpolationExcel
@@ -65,7 +65,7 @@ def Start(builder):
     StatLevelInterpolationExcelStart(builder)
 
 def StatLevelInterpolationExcelAddLevelField(builder, levelField):
-    builder.PrependInt32Slot(0, levelField, 0)
+    builder.PrependInt64Slot(0, levelField, 0)
 
 def AddLevelField(builder, levelField):
     StatLevelInterpolationExcelAddLevelField(builder, levelField)
@@ -77,7 +77,7 @@ def AddStatTypeIndexField(builder, statTypeIndexField):
     StatLevelInterpolationExcelAddStatTypeIndexField(builder, statTypeIndexField)
 
 def StatLevelInterpolationExcelStartStatTypeIndexFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartStatTypeIndexFieldVector(builder, numElems: int) -> int:
     return StatLevelInterpolationExcelStartStatTypeIndexFieldVector(builder, numElems)

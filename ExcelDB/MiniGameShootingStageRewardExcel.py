@@ -28,21 +28,21 @@ class MiniGameShootingStageRewardExcel(object):
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameShootingStageRewardExcel
     def RewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameShootingStageRewardExcel
     def ClearSectionField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameShootingStageRewardExcel
@@ -77,14 +77,14 @@ class MiniGameShootingStageRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MiniGameShootingStageRewardExcel
     def RewardParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MiniGameShootingStageRewardExcel
@@ -133,19 +133,19 @@ def Start(builder):
     MiniGameShootingStageRewardExcelStart(builder)
 
 def MiniGameShootingStageRewardExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(0, groupIdField, 0)
+    builder.PrependInt64Slot(0, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     MiniGameShootingStageRewardExcelAddGroupIdField(builder, groupIdField)
 
 def MiniGameShootingStageRewardExcelAddRewardIdField(builder, rewardIdField):
-    builder.PrependInt32Slot(1, rewardIdField, 0)
+    builder.PrependInt64Slot(1, rewardIdField, 0)
 
 def AddRewardIdField(builder, rewardIdField):
     MiniGameShootingStageRewardExcelAddRewardIdField(builder, rewardIdField)
 
 def MiniGameShootingStageRewardExcelAddClearSectionField(builder, clearSectionField):
-    builder.PrependInt32Slot(2, clearSectionField, 0)
+    builder.PrependInt64Slot(2, clearSectionField, 0)
 
 def AddClearSectionField(builder, clearSectionField):
     MiniGameShootingStageRewardExcelAddClearSectionField(builder, clearSectionField)
@@ -169,7 +169,7 @@ def AddRewardParcelIdField(builder, rewardParcelIdField):
     MiniGameShootingStageRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def MiniGameShootingStageRewardExcelStartRewardParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelIdFieldVector(builder, numElems: int) -> int:
     return MiniGameShootingStageRewardExcelStartRewardParcelIdFieldVector(builder, numElems)

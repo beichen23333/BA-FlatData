@@ -28,14 +28,14 @@ class CharacterGearExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterGearExcel
     def CharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterGearExcel
@@ -49,35 +49,35 @@ class CharacterGearExcel(object):
     def TierField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterGearExcel
     def NextTierEquipmentField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterGearExcel
     def RecipeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterGearExcel
     def OpenFavorLevelField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterGearExcel
     def MaxLevelField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterGearExcel
@@ -119,14 +119,14 @@ class CharacterGearExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # CharacterGearExcel
     def MinStatValueFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # CharacterGearExcel
@@ -146,14 +146,14 @@ class CharacterGearExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # CharacterGearExcel
     def MaxStatValueFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # CharacterGearExcel
@@ -216,13 +216,13 @@ def Start(builder):
     CharacterGearExcelStart(builder)
 
 def CharacterGearExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     CharacterGearExcelAddIdField(builder, idField)
 
 def CharacterGearExcelAddCharacterIdField(builder, characterIdField):
-    builder.PrependInt32Slot(1, characterIdField, 0)
+    builder.PrependInt64Slot(1, characterIdField, 0)
 
 def AddCharacterIdField(builder, characterIdField):
     CharacterGearExcelAddCharacterIdField(builder, characterIdField)
@@ -234,31 +234,31 @@ def AddStatLevelUpTypeField(builder, statLevelUpTypeField):
     CharacterGearExcelAddStatLevelUpTypeField(builder, statLevelUpTypeField)
 
 def CharacterGearExcelAddTierField(builder, tierField):
-    builder.PrependInt32Slot(3, tierField, 0)
+    builder.PrependInt64Slot(3, tierField, 0)
 
 def AddTierField(builder, tierField):
     CharacterGearExcelAddTierField(builder, tierField)
 
 def CharacterGearExcelAddNextTierEquipmentField(builder, nextTierEquipmentField):
-    builder.PrependInt32Slot(4, nextTierEquipmentField, 0)
+    builder.PrependInt64Slot(4, nextTierEquipmentField, 0)
 
 def AddNextTierEquipmentField(builder, nextTierEquipmentField):
     CharacterGearExcelAddNextTierEquipmentField(builder, nextTierEquipmentField)
 
 def CharacterGearExcelAddRecipeIdField(builder, recipeIdField):
-    builder.PrependInt32Slot(5, recipeIdField, 0)
+    builder.PrependInt64Slot(5, recipeIdField, 0)
 
 def AddRecipeIdField(builder, recipeIdField):
     CharacterGearExcelAddRecipeIdField(builder, recipeIdField)
 
 def CharacterGearExcelAddOpenFavorLevelField(builder, openFavorLevelField):
-    builder.PrependInt32Slot(6, openFavorLevelField, 0)
+    builder.PrependInt64Slot(6, openFavorLevelField, 0)
 
 def AddOpenFavorLevelField(builder, openFavorLevelField):
     CharacterGearExcelAddOpenFavorLevelField(builder, openFavorLevelField)
 
 def CharacterGearExcelAddMaxLevelField(builder, maxLevelField):
-    builder.PrependInt32Slot(7, maxLevelField, 0)
+    builder.PrependInt64Slot(7, maxLevelField, 0)
 
 def AddMaxLevelField(builder, maxLevelField):
     CharacterGearExcelAddMaxLevelField(builder, maxLevelField)
@@ -288,7 +288,7 @@ def AddMinStatValueField(builder, minStatValueField):
     CharacterGearExcelAddMinStatValueField(builder, minStatValueField)
 
 def CharacterGearExcelStartMinStatValueFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartMinStatValueFieldVector(builder, numElems: int) -> int:
     return CharacterGearExcelStartMinStatValueFieldVector(builder, numElems)
@@ -300,7 +300,7 @@ def AddMaxStatValueField(builder, maxStatValueField):
     CharacterGearExcelAddMaxStatValueField(builder, maxStatValueField)
 
 def CharacterGearExcelStartMaxStatValueFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartMaxStatValueFieldVector(builder, numElems: int) -> int:
     return CharacterGearExcelStartMaxStatValueFieldVector(builder, numElems)

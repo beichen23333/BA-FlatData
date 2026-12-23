@@ -28,14 +28,14 @@ class MinigameCCGEnemyExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameCCGEnemyExcel
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameCCGEnemyExcel
@@ -56,7 +56,7 @@ class MinigameCCGEnemyExcel(object):
     def CharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def MinigameCCGEnemyExcelStart(builder):
@@ -66,13 +66,13 @@ def Start(builder):
     MinigameCCGEnemyExcelStart(builder)
 
 def MinigameCCGEnemyExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     MinigameCCGEnemyExcelAddIdField(builder, idField)
 
 def MinigameCCGEnemyExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(1, groupIdField, 0)
+    builder.PrependInt64Slot(1, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     MinigameCCGEnemyExcelAddGroupIdField(builder, groupIdField)
@@ -90,7 +90,7 @@ def AddOrderField(builder, orderField):
     MinigameCCGEnemyExcelAddOrderField(builder, orderField)
 
 def MinigameCCGEnemyExcelAddCharacterIdField(builder, characterIdField):
-    builder.PrependInt32Slot(4, characterIdField, 0)
+    builder.PrependInt64Slot(4, characterIdField, 0)
 
 def AddCharacterIdField(builder, characterIdField):
     MinigameCCGEnemyExcelAddCharacterIdField(builder, characterIdField)

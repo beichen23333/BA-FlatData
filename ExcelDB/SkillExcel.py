@@ -28,7 +28,7 @@ class SkillExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SkillExcel
@@ -175,7 +175,7 @@ class SkillExcel(object):
     def RequireLevelUpMaterialField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(46))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SkillExcel
@@ -210,14 +210,14 @@ class SkillExcel(object):
     def AdditionalToolTipIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(56))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SkillExcel
     def SelectExSkillToolTipIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(58))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SkillExcel
@@ -269,7 +269,7 @@ def Start(builder):
     SkillExcelStart(builder)
 
 def SkillExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     SkillExcelAddIdField(builder, idField)
@@ -395,7 +395,7 @@ def AddRequireCharacterLevelField(builder, requireCharacterLevelField):
     SkillExcelAddRequireCharacterLevelField(builder, requireCharacterLevelField)
 
 def SkillExcelAddRequireLevelUpMaterialField(builder, requireLevelUpMaterialField):
-    builder.PrependInt32Slot(21, requireLevelUpMaterialField, 0)
+    builder.PrependInt64Slot(21, requireLevelUpMaterialField, 0)
 
 def AddRequireLevelUpMaterialField(builder, requireLevelUpMaterialField):
     SkillExcelAddRequireLevelUpMaterialField(builder, requireLevelUpMaterialField)
@@ -425,13 +425,13 @@ def AddPublicSpeechDurationField(builder, publicSpeechDurationField):
     SkillExcelAddPublicSpeechDurationField(builder, publicSpeechDurationField)
 
 def SkillExcelAddAdditionalToolTipIdField(builder, additionalToolTipIdField):
-    builder.PrependInt32Slot(26, additionalToolTipIdField, 0)
+    builder.PrependInt64Slot(26, additionalToolTipIdField, 0)
 
 def AddAdditionalToolTipIdField(builder, additionalToolTipIdField):
     SkillExcelAddAdditionalToolTipIdField(builder, additionalToolTipIdField)
 
 def SkillExcelAddSelectExSkillToolTipIdField(builder, selectExSkillToolTipIdField):
-    builder.PrependInt32Slot(27, selectExSkillToolTipIdField, 0)
+    builder.PrependInt64Slot(27, selectExSkillToolTipIdField, 0)
 
 def AddSelectExSkillToolTipIdField(builder, selectExSkillToolTipIdField):
     SkillExcelAddSelectExSkillToolTipIdField(builder, selectExSkillToolTipIdField)

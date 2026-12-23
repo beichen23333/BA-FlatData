@@ -28,7 +28,7 @@ class ConquestUnitExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestUnitExcel
@@ -105,28 +105,28 @@ class ConquestUnitExcel(object):
     def UnitGroupField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestUnitExcel
     def PrevUnitGroupField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestUnitExcel
     def BattleDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestUnitExcel
     def GroundIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestUnitExcel
@@ -187,7 +187,7 @@ class ConquestUnitExcel(object):
     def GroupBuffIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestUnitExcel
@@ -201,7 +201,7 @@ class ConquestUnitExcel(object):
     def StageEnterCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(42))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestUnitExcel
@@ -222,7 +222,7 @@ class ConquestUnitExcel(object):
     def ManageEchelonStageEnterCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestUnitExcel
@@ -236,21 +236,21 @@ class ConquestUnitExcel(object):
     def EnterScenarioGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(52))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestUnitExcel
     def ClearScenarioGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(54))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestUnitExcel
     def ConquestRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(56))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestUnitExcel
@@ -271,14 +271,14 @@ class ConquestUnitExcel(object):
     def TacticRewardExpField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(62))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestUnitExcel
     def FixedEchelonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(64))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConquestUnitExcel
@@ -295,7 +295,7 @@ def Start(builder):
     ConquestUnitExcelStart(builder)
 
 def ConquestUnitExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     ConquestUnitExcelAddIdField(builder, idField)
@@ -361,25 +361,25 @@ def AddTeamField(builder, teamField):
     ConquestUnitExcelAddTeamField(builder, teamField)
 
 def ConquestUnitExcelAddUnitGroupField(builder, unitGroupField):
-    builder.PrependInt32Slot(11, unitGroupField, 0)
+    builder.PrependInt64Slot(11, unitGroupField, 0)
 
 def AddUnitGroupField(builder, unitGroupField):
     ConquestUnitExcelAddUnitGroupField(builder, unitGroupField)
 
 def ConquestUnitExcelAddPrevUnitGroupField(builder, prevUnitGroupField):
-    builder.PrependInt32Slot(12, prevUnitGroupField, 0)
+    builder.PrependInt64Slot(12, prevUnitGroupField, 0)
 
 def AddPrevUnitGroupField(builder, prevUnitGroupField):
     ConquestUnitExcelAddPrevUnitGroupField(builder, prevUnitGroupField)
 
 def ConquestUnitExcelAddBattleDurationField(builder, battleDurationField):
-    builder.PrependInt32Slot(13, battleDurationField, 0)
+    builder.PrependInt64Slot(13, battleDurationField, 0)
 
 def AddBattleDurationField(builder, battleDurationField):
     ConquestUnitExcelAddBattleDurationField(builder, battleDurationField)
 
 def ConquestUnitExcelAddGroundIdField(builder, groundIdField):
-    builder.PrependInt32Slot(14, groundIdField, 0)
+    builder.PrependInt64Slot(14, groundIdField, 0)
 
 def AddGroundIdField(builder, groundIdField):
     ConquestUnitExcelAddGroundIdField(builder, groundIdField)
@@ -409,7 +409,7 @@ def StartStarGoalAmountFieldVector(builder, numElems: int) -> int:
     return ConquestUnitExcelStartStarGoalAmountFieldVector(builder, numElems)
 
 def ConquestUnitExcelAddGroupBuffIdField(builder, groupBuffIdField):
-    builder.PrependInt32Slot(17, groupBuffIdField, 0)
+    builder.PrependInt64Slot(17, groupBuffIdField, 0)
 
 def AddGroupBuffIdField(builder, groupBuffIdField):
     ConquestUnitExcelAddGroupBuffIdField(builder, groupBuffIdField)
@@ -421,7 +421,7 @@ def AddStageEnterCostTypeField(builder, stageEnterCostTypeField):
     ConquestUnitExcelAddStageEnterCostTypeField(builder, stageEnterCostTypeField)
 
 def ConquestUnitExcelAddStageEnterCostIdField(builder, stageEnterCostIdField):
-    builder.PrependInt32Slot(19, stageEnterCostIdField, 0)
+    builder.PrependInt64Slot(19, stageEnterCostIdField, 0)
 
 def AddStageEnterCostIdField(builder, stageEnterCostIdField):
     ConquestUnitExcelAddStageEnterCostIdField(builder, stageEnterCostIdField)
@@ -439,7 +439,7 @@ def AddManageEchelonStageEnterCostTypeField(builder, manageEchelonStageEnterCost
     ConquestUnitExcelAddManageEchelonStageEnterCostTypeField(builder, manageEchelonStageEnterCostTypeField)
 
 def ConquestUnitExcelAddManageEchelonStageEnterCostIdField(builder, manageEchelonStageEnterCostIdField):
-    builder.PrependInt32Slot(22, manageEchelonStageEnterCostIdField, 0)
+    builder.PrependInt64Slot(22, manageEchelonStageEnterCostIdField, 0)
 
 def AddManageEchelonStageEnterCostIdField(builder, manageEchelonStageEnterCostIdField):
     ConquestUnitExcelAddManageEchelonStageEnterCostIdField(builder, manageEchelonStageEnterCostIdField)
@@ -451,19 +451,19 @@ def AddManageEchelonStageEnterCostAmountField(builder, manageEchelonStageEnterCo
     ConquestUnitExcelAddManageEchelonStageEnterCostAmountField(builder, manageEchelonStageEnterCostAmountField)
 
 def ConquestUnitExcelAddEnterScenarioGroupIdField(builder, enterScenarioGroupIdField):
-    builder.PrependInt32Slot(24, enterScenarioGroupIdField, 0)
+    builder.PrependInt64Slot(24, enterScenarioGroupIdField, 0)
 
 def AddEnterScenarioGroupIdField(builder, enterScenarioGroupIdField):
     ConquestUnitExcelAddEnterScenarioGroupIdField(builder, enterScenarioGroupIdField)
 
 def ConquestUnitExcelAddClearScenarioGroupIdField(builder, clearScenarioGroupIdField):
-    builder.PrependInt32Slot(25, clearScenarioGroupIdField, 0)
+    builder.PrependInt64Slot(25, clearScenarioGroupIdField, 0)
 
 def AddClearScenarioGroupIdField(builder, clearScenarioGroupIdField):
     ConquestUnitExcelAddClearScenarioGroupIdField(builder, clearScenarioGroupIdField)
 
 def ConquestUnitExcelAddConquestRewardIdField(builder, conquestRewardIdField):
-    builder.PrependInt32Slot(26, conquestRewardIdField, 0)
+    builder.PrependInt64Slot(26, conquestRewardIdField, 0)
 
 def AddConquestRewardIdField(builder, conquestRewardIdField):
     ConquestUnitExcelAddConquestRewardIdField(builder, conquestRewardIdField)
@@ -481,13 +481,13 @@ def AddRecommandLevelField(builder, recommandLevelField):
     ConquestUnitExcelAddRecommandLevelField(builder, recommandLevelField)
 
 def ConquestUnitExcelAddTacticRewardExpField(builder, tacticRewardExpField):
-    builder.PrependInt32Slot(29, tacticRewardExpField, 0)
+    builder.PrependInt64Slot(29, tacticRewardExpField, 0)
 
 def AddTacticRewardExpField(builder, tacticRewardExpField):
     ConquestUnitExcelAddTacticRewardExpField(builder, tacticRewardExpField)
 
 def ConquestUnitExcelAddFixedEchelonIdField(builder, fixedEchelonIdField):
-    builder.PrependInt32Slot(30, fixedEchelonIdField, 0)
+    builder.PrependInt64Slot(30, fixedEchelonIdField, 0)
 
 def AddFixedEchelonIdField(builder, fixedEchelonIdField):
     ConquestUnitExcelAddFixedEchelonIdField(builder, fixedEchelonIdField)

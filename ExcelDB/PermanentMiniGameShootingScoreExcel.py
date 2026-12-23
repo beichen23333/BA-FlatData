@@ -28,42 +28,42 @@ class PermanentMiniGameShootingScoreExcel(object):
     def PermanentEventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PermanentMiniGameShootingScoreExcel
     def DifficultyScoreNormalField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PermanentMiniGameShootingScoreExcel
     def DifficultyScoreHardField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PermanentMiniGameShootingScoreExcel
     def DifficultyScoreFreeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PermanentMiniGameShootingScoreExcel
     def TimeMaxScoreField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PermanentMiniGameShootingScoreExcel
     def PerSecMinusScoreField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def PermanentMiniGameShootingScoreExcelStart(builder):
@@ -73,37 +73,37 @@ def Start(builder):
     PermanentMiniGameShootingScoreExcelStart(builder)
 
 def PermanentMiniGameShootingScoreExcelAddPermanentEventContentIdField(builder, permanentEventContentIdField):
-    builder.PrependInt32Slot(0, permanentEventContentIdField, 0)
+    builder.PrependInt64Slot(0, permanentEventContentIdField, 0)
 
 def AddPermanentEventContentIdField(builder, permanentEventContentIdField):
     PermanentMiniGameShootingScoreExcelAddPermanentEventContentIdField(builder, permanentEventContentIdField)
 
 def PermanentMiniGameShootingScoreExcelAddDifficultyScoreNormalField(builder, difficultyScoreNormalField):
-    builder.PrependInt32Slot(1, difficultyScoreNormalField, 0)
+    builder.PrependInt64Slot(1, difficultyScoreNormalField, 0)
 
 def AddDifficultyScoreNormalField(builder, difficultyScoreNormalField):
     PermanentMiniGameShootingScoreExcelAddDifficultyScoreNormalField(builder, difficultyScoreNormalField)
 
 def PermanentMiniGameShootingScoreExcelAddDifficultyScoreHardField(builder, difficultyScoreHardField):
-    builder.PrependInt32Slot(2, difficultyScoreHardField, 0)
+    builder.PrependInt64Slot(2, difficultyScoreHardField, 0)
 
 def AddDifficultyScoreHardField(builder, difficultyScoreHardField):
     PermanentMiniGameShootingScoreExcelAddDifficultyScoreHardField(builder, difficultyScoreHardField)
 
 def PermanentMiniGameShootingScoreExcelAddDifficultyScoreFreeField(builder, difficultyScoreFreeField):
-    builder.PrependInt32Slot(3, difficultyScoreFreeField, 0)
+    builder.PrependInt64Slot(3, difficultyScoreFreeField, 0)
 
 def AddDifficultyScoreFreeField(builder, difficultyScoreFreeField):
     PermanentMiniGameShootingScoreExcelAddDifficultyScoreFreeField(builder, difficultyScoreFreeField)
 
 def PermanentMiniGameShootingScoreExcelAddTimeMaxScoreField(builder, timeMaxScoreField):
-    builder.PrependInt32Slot(4, timeMaxScoreField, 0)
+    builder.PrependInt64Slot(4, timeMaxScoreField, 0)
 
 def AddTimeMaxScoreField(builder, timeMaxScoreField):
     PermanentMiniGameShootingScoreExcelAddTimeMaxScoreField(builder, timeMaxScoreField)
 
 def PermanentMiniGameShootingScoreExcelAddPerSecMinusScoreField(builder, perSecMinusScoreField):
-    builder.PrependInt32Slot(5, perSecMinusScoreField, 0)
+    builder.PrependInt64Slot(5, perSecMinusScoreField, 0)
 
 def AddPerSecMinusScoreField(builder, perSecMinusScoreField):
     PermanentMiniGameShootingScoreExcelAddPerSecMinusScoreField(builder, perSecMinusScoreField)

@@ -28,14 +28,14 @@ class RecipeSelectionGroupExcel(object):
     def RecipeSelectionGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # RecipeSelectionGroupExcel
     def RecipeSelectionGroupComponentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # RecipeSelectionGroupExcel
@@ -49,21 +49,21 @@ class RecipeSelectionGroupExcel(object):
     def ParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # RecipeSelectionGroupExcel
     def ResultAmountMinField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # RecipeSelectionGroupExcel
     def ResultAmountMaxField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def RecipeSelectionGroupExcelStart(builder):
@@ -73,13 +73,13 @@ def Start(builder):
     RecipeSelectionGroupExcelStart(builder)
 
 def RecipeSelectionGroupExcelAddRecipeSelectionGroupIdField(builder, recipeSelectionGroupIdField):
-    builder.PrependInt32Slot(0, recipeSelectionGroupIdField, 0)
+    builder.PrependInt64Slot(0, recipeSelectionGroupIdField, 0)
 
 def AddRecipeSelectionGroupIdField(builder, recipeSelectionGroupIdField):
     RecipeSelectionGroupExcelAddRecipeSelectionGroupIdField(builder, recipeSelectionGroupIdField)
 
 def RecipeSelectionGroupExcelAddRecipeSelectionGroupComponentIdField(builder, recipeSelectionGroupComponentIdField):
-    builder.PrependInt32Slot(1, recipeSelectionGroupComponentIdField, 0)
+    builder.PrependInt64Slot(1, recipeSelectionGroupComponentIdField, 0)
 
 def AddRecipeSelectionGroupComponentIdField(builder, recipeSelectionGroupComponentIdField):
     RecipeSelectionGroupExcelAddRecipeSelectionGroupComponentIdField(builder, recipeSelectionGroupComponentIdField)
@@ -91,19 +91,19 @@ def AddParcelTypeField(builder, parcelTypeField):
     RecipeSelectionGroupExcelAddParcelTypeField(builder, parcelTypeField)
 
 def RecipeSelectionGroupExcelAddParcelIdField(builder, parcelIdField):
-    builder.PrependInt32Slot(3, parcelIdField, 0)
+    builder.PrependInt64Slot(3, parcelIdField, 0)
 
 def AddParcelIdField(builder, parcelIdField):
     RecipeSelectionGroupExcelAddParcelIdField(builder, parcelIdField)
 
 def RecipeSelectionGroupExcelAddResultAmountMinField(builder, resultAmountMinField):
-    builder.PrependInt32Slot(4, resultAmountMinField, 0)
+    builder.PrependInt64Slot(4, resultAmountMinField, 0)
 
 def AddResultAmountMinField(builder, resultAmountMinField):
     RecipeSelectionGroupExcelAddResultAmountMinField(builder, resultAmountMinField)
 
 def RecipeSelectionGroupExcelAddResultAmountMaxField(builder, resultAmountMaxField):
-    builder.PrependInt32Slot(5, resultAmountMaxField, 0)
+    builder.PrependInt64Slot(5, resultAmountMaxField, 0)
 
 def AddResultAmountMaxField(builder, resultAmountMaxField):
     RecipeSelectionGroupExcelAddResultAmountMaxField(builder, resultAmountMaxField)

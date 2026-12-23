@@ -28,14 +28,14 @@ class GachaCraftNodeExcel(object):
     def IDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GachaCraftNodeExcel
     def TierField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GachaCraftNodeExcel
@@ -49,7 +49,7 @@ class GachaCraftNodeExcel(object):
     def NodeQualityField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GachaCraftNodeExcel
@@ -70,7 +70,7 @@ class GachaCraftNodeExcel(object):
     def PropertyField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def GachaCraftNodeExcelStart(builder):
@@ -80,13 +80,13 @@ def Start(builder):
     GachaCraftNodeExcelStart(builder)
 
 def GachaCraftNodeExcelAddIDField(builder, iDField):
-    builder.PrependInt32Slot(0, iDField, 0)
+    builder.PrependInt64Slot(0, iDField, 0)
 
 def AddIDField(builder, iDField):
     GachaCraftNodeExcelAddIDField(builder, iDField)
 
 def GachaCraftNodeExcelAddTierField(builder, tierField):
-    builder.PrependInt32Slot(1, tierField, 0)
+    builder.PrependInt64Slot(1, tierField, 0)
 
 def AddTierField(builder, tierField):
     GachaCraftNodeExcelAddTierField(builder, tierField)
@@ -98,7 +98,7 @@ def AddQuickCraftNodeDisplayOrderField(builder, quickCraftNodeDisplayOrderField)
     GachaCraftNodeExcelAddQuickCraftNodeDisplayOrderField(builder, quickCraftNodeDisplayOrderField)
 
 def GachaCraftNodeExcelAddNodeQualityField(builder, nodeQualityField):
-    builder.PrependInt32Slot(3, nodeQualityField, 0)
+    builder.PrependInt64Slot(3, nodeQualityField, 0)
 
 def AddNodeQualityField(builder, nodeQualityField):
     GachaCraftNodeExcelAddNodeQualityField(builder, nodeQualityField)
@@ -116,7 +116,7 @@ def AddLocalizeKeyField(builder, localizeKeyField):
     GachaCraftNodeExcelAddLocalizeKeyField(builder, localizeKeyField)
 
 def GachaCraftNodeExcelAddPropertyField(builder, propertyField):
-    builder.PrependInt32Slot(6, propertyField, 0)
+    builder.PrependInt64Slot(6, propertyField, 0)
 
 def AddPropertyField(builder, propertyField):
     GachaCraftNodeExcelAddPropertyField(builder, propertyField)

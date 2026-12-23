@@ -126,14 +126,14 @@ class LocalizeSkillEffectExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # LocalizeSkillEffectExcel
     def SharedCharacterParcelsFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # LocalizeSkillEffectExcel
@@ -240,7 +240,7 @@ def AddSharedCharacterParcelsField(builder, sharedCharacterParcelsField):
     LocalizeSkillEffectExcelAddSharedCharacterParcelsField(builder, sharedCharacterParcelsField)
 
 def LocalizeSkillEffectExcelStartSharedCharacterParcelsFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartSharedCharacterParcelsFieldVector(builder, numElems: int) -> int:
     return LocalizeSkillEffectExcelStartSharedCharacterParcelsFieldVector(builder, numElems)

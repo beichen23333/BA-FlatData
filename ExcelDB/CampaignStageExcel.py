@@ -28,7 +28,7 @@ class CampaignStageExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CampaignStageExcel
@@ -56,14 +56,14 @@ class CampaignStageExcel(object):
     def CleardScenarioIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CampaignStageExcel
     def BattleDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CampaignStageExcel
@@ -77,7 +77,7 @@ class CampaignStageExcel(object):
     def StageEnterCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CampaignStageExcel
@@ -98,14 +98,14 @@ class CampaignStageExcel(object):
     def StarConditionTacticRankSCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CampaignStageExcel
     def StarConditionTurnCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CampaignStageExcel
@@ -113,14 +113,14 @@ class CampaignStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # CampaignStageExcel
     def EnterScenarioGroupIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # CampaignStageExcel
@@ -140,14 +140,14 @@ class CampaignStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # CampaignStageExcel
     def ClearScenarioGroupIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # CampaignStageExcel
@@ -180,7 +180,7 @@ class CampaignStageExcel(object):
     def CampaignStageRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CampaignStageExcel
@@ -216,14 +216,14 @@ class CampaignStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(46))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # CampaignStageExcel
     def MinEquipmentTierForGuideFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(46))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # CampaignStageExcel
@@ -243,14 +243,14 @@ class CampaignStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # CampaignStageExcel
     def MinSkillLevelForGuideFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # CampaignStageExcel
@@ -269,7 +269,7 @@ class CampaignStageExcel(object):
     def BgmIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(50))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CampaignStageExcel
@@ -283,7 +283,7 @@ class CampaignStageExcel(object):
     def GroundIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(54))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CampaignStageExcel
@@ -304,7 +304,7 @@ class CampaignStageExcel(object):
     def BGMIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(60))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CampaignStageExcel
@@ -318,14 +318,14 @@ class CampaignStageExcel(object):
     def TacticRewardExpField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(64))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CampaignStageExcel
     def FixedEchelonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(66))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CampaignStageExcel
@@ -349,7 +349,7 @@ def Start(builder):
     CampaignStageExcelStart(builder)
 
 def CampaignStageExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     CampaignStageExcelAddIdField(builder, idField)
@@ -373,13 +373,13 @@ def AddStageNumberField(builder, stageNumberField):
     CampaignStageExcelAddStageNumberField(builder, stageNumberField)
 
 def CampaignStageExcelAddCleardScenarioIdField(builder, cleardScenarioIdField):
-    builder.PrependInt32Slot(4, cleardScenarioIdField, 0)
+    builder.PrependInt64Slot(4, cleardScenarioIdField, 0)
 
 def AddCleardScenarioIdField(builder, cleardScenarioIdField):
     CampaignStageExcelAddCleardScenarioIdField(builder, cleardScenarioIdField)
 
 def CampaignStageExcelAddBattleDurationField(builder, battleDurationField):
-    builder.PrependInt32Slot(5, battleDurationField, 0)
+    builder.PrependInt64Slot(5, battleDurationField, 0)
 
 def AddBattleDurationField(builder, battleDurationField):
     CampaignStageExcelAddBattleDurationField(builder, battleDurationField)
@@ -391,7 +391,7 @@ def AddStageEnterCostTypeField(builder, stageEnterCostTypeField):
     CampaignStageExcelAddStageEnterCostTypeField(builder, stageEnterCostTypeField)
 
 def CampaignStageExcelAddStageEnterCostIdField(builder, stageEnterCostIdField):
-    builder.PrependInt32Slot(7, stageEnterCostIdField, 0)
+    builder.PrependInt64Slot(7, stageEnterCostIdField, 0)
 
 def AddStageEnterCostIdField(builder, stageEnterCostIdField):
     CampaignStageExcelAddStageEnterCostIdField(builder, stageEnterCostIdField)
@@ -409,13 +409,13 @@ def AddStageEnterEchelonCountField(builder, stageEnterEchelonCountField):
     CampaignStageExcelAddStageEnterEchelonCountField(builder, stageEnterEchelonCountField)
 
 def CampaignStageExcelAddStarConditionTacticRankSCountField(builder, starConditionTacticRankSCountField):
-    builder.PrependInt32Slot(10, starConditionTacticRankSCountField, 0)
+    builder.PrependInt64Slot(10, starConditionTacticRankSCountField, 0)
 
 def AddStarConditionTacticRankSCountField(builder, starConditionTacticRankSCountField):
     CampaignStageExcelAddStarConditionTacticRankSCountField(builder, starConditionTacticRankSCountField)
 
 def CampaignStageExcelAddStarConditionTurnCountField(builder, starConditionTurnCountField):
-    builder.PrependInt32Slot(11, starConditionTurnCountField, 0)
+    builder.PrependInt64Slot(11, starConditionTurnCountField, 0)
 
 def AddStarConditionTurnCountField(builder, starConditionTurnCountField):
     CampaignStageExcelAddStarConditionTurnCountField(builder, starConditionTurnCountField)
@@ -427,7 +427,7 @@ def AddEnterScenarioGroupIdField(builder, enterScenarioGroupIdField):
     CampaignStageExcelAddEnterScenarioGroupIdField(builder, enterScenarioGroupIdField)
 
 def CampaignStageExcelStartEnterScenarioGroupIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartEnterScenarioGroupIdFieldVector(builder, numElems: int) -> int:
     return CampaignStageExcelStartEnterScenarioGroupIdFieldVector(builder, numElems)
@@ -439,7 +439,7 @@ def AddClearScenarioGroupIdField(builder, clearScenarioGroupIdField):
     CampaignStageExcelAddClearScenarioGroupIdField(builder, clearScenarioGroupIdField)
 
 def CampaignStageExcelStartClearScenarioGroupIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartClearScenarioGroupIdFieldVector(builder, numElems: int) -> int:
     return CampaignStageExcelStartClearScenarioGroupIdFieldVector(builder, numElems)
@@ -457,7 +457,7 @@ def AddStrategyMapBGField(builder, strategyMapBGField):
     CampaignStageExcelAddStrategyMapBGField(builder, strategyMapBGField)
 
 def CampaignStageExcelAddCampaignStageRewardIdField(builder, campaignStageRewardIdField):
-    builder.PrependInt32Slot(16, campaignStageRewardIdField, 0)
+    builder.PrependInt64Slot(16, campaignStageRewardIdField, 0)
 
 def AddCampaignStageRewardIdField(builder, campaignStageRewardIdField):
     CampaignStageExcelAddCampaignStageRewardIdField(builder, campaignStageRewardIdField)
@@ -493,7 +493,7 @@ def AddMinEquipmentTierForGuideField(builder, minEquipmentTierForGuideField):
     CampaignStageExcelAddMinEquipmentTierForGuideField(builder, minEquipmentTierForGuideField)
 
 def CampaignStageExcelStartMinEquipmentTierForGuideFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartMinEquipmentTierForGuideFieldVector(builder, numElems: int) -> int:
     return CampaignStageExcelStartMinEquipmentTierForGuideFieldVector(builder, numElems)
@@ -505,13 +505,13 @@ def AddMinSkillLevelForGuideField(builder, minSkillLevelForGuideField):
     CampaignStageExcelAddMinSkillLevelForGuideField(builder, minSkillLevelForGuideField)
 
 def CampaignStageExcelStartMinSkillLevelForGuideFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartMinSkillLevelForGuideFieldVector(builder, numElems: int) -> int:
     return CampaignStageExcelStartMinSkillLevelForGuideFieldVector(builder, numElems)
 
 def CampaignStageExcelAddBgmIdField(builder, bgmIdField):
-    builder.PrependInt32Slot(23, bgmIdField, 0)
+    builder.PrependInt64Slot(23, bgmIdField, 0)
 
 def AddBgmIdField(builder, bgmIdField):
     CampaignStageExcelAddBgmIdField(builder, bgmIdField)
@@ -523,7 +523,7 @@ def AddStrategyEnvironmentField(builder, strategyEnvironmentField):
     CampaignStageExcelAddStrategyEnvironmentField(builder, strategyEnvironmentField)
 
 def CampaignStageExcelAddGroundIdField(builder, groundIdField):
-    builder.PrependInt32Slot(25, groundIdField, 0)
+    builder.PrependInt64Slot(25, groundIdField, 0)
 
 def AddGroundIdField(builder, groundIdField):
     CampaignStageExcelAddGroundIdField(builder, groundIdField)
@@ -541,7 +541,7 @@ def AddContentTypeField(builder, contentTypeField):
     CampaignStageExcelAddContentTypeField(builder, contentTypeField)
 
 def CampaignStageExcelAddBGMIdField(builder, bGMIdField):
-    builder.PrependInt32Slot(28, bGMIdField, 0)
+    builder.PrependInt64Slot(28, bGMIdField, 0)
 
 def AddBGMIdField(builder, bGMIdField):
     CampaignStageExcelAddBGMIdField(builder, bGMIdField)
@@ -553,13 +553,13 @@ def AddFirstClearReportEventNameField(builder, firstClearReportEventNameField):
     CampaignStageExcelAddFirstClearReportEventNameField(builder, firstClearReportEventNameField)
 
 def CampaignStageExcelAddTacticRewardExpField(builder, tacticRewardExpField):
-    builder.PrependInt32Slot(30, tacticRewardExpField, 0)
+    builder.PrependInt64Slot(30, tacticRewardExpField, 0)
 
 def AddTacticRewardExpField(builder, tacticRewardExpField):
     CampaignStageExcelAddTacticRewardExpField(builder, tacticRewardExpField)
 
 def CampaignStageExcelAddFixedEchelonIdField(builder, fixedEchelonIdField):
-    builder.PrependInt32Slot(31, fixedEchelonIdField, 0)
+    builder.PrependInt64Slot(31, fixedEchelonIdField, 0)
 
 def AddFixedEchelonIdField(builder, fixedEchelonIdField):
     CampaignStageExcelAddFixedEchelonIdField(builder, fixedEchelonIdField)

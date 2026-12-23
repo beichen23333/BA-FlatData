@@ -28,14 +28,14 @@ class EventContentClueSearchRoundExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentClueSearchRoundExcel
     def RoundField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentClueSearchRoundExcel
@@ -63,7 +63,7 @@ class EventContentClueSearchRoundExcel(object):
     def RewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentClueSearchRoundExcel
@@ -98,14 +98,14 @@ class EventContentClueSearchRoundExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EventContentClueSearchRoundExcel
     def ClueIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EventContentClueSearchRoundExcel
@@ -125,14 +125,14 @@ class EventContentClueSearchRoundExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EventContentClueSearchRoundExcel
     def ClueCostAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EventContentClueSearchRoundExcel
@@ -175,13 +175,13 @@ def Start(builder):
     EventContentClueSearchRoundExcelStart(builder)
 
 def EventContentClueSearchRoundExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentClueSearchRoundExcelAddEventContentIdField(builder, eventContentIdField)
 
 def EventContentClueSearchRoundExcelAddRoundField(builder, roundField):
-    builder.PrependInt32Slot(1, roundField, 0)
+    builder.PrependInt64Slot(1, roundField, 0)
 
 def AddRoundField(builder, roundField):
     EventContentClueSearchRoundExcelAddRoundField(builder, roundField)
@@ -205,7 +205,7 @@ def AddLocalizeldField(builder, localizeldField):
     EventContentClueSearchRoundExcelAddLocalizeldField(builder, localizeldField)
 
 def EventContentClueSearchRoundExcelAddRewardIdField(builder, rewardIdField):
-    builder.PrependInt32Slot(5, rewardIdField, 0)
+    builder.PrependInt64Slot(5, rewardIdField, 0)
 
 def AddRewardIdField(builder, rewardIdField):
     EventContentClueSearchRoundExcelAddRewardIdField(builder, rewardIdField)
@@ -229,7 +229,7 @@ def AddClueIdField(builder, clueIdField):
     EventContentClueSearchRoundExcelAddClueIdField(builder, clueIdField)
 
 def EventContentClueSearchRoundExcelStartClueIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartClueIdFieldVector(builder, numElems: int) -> int:
     return EventContentClueSearchRoundExcelStartClueIdFieldVector(builder, numElems)
@@ -241,7 +241,7 @@ def AddClueCostAmountField(builder, clueCostAmountField):
     EventContentClueSearchRoundExcelAddClueCostAmountField(builder, clueCostAmountField)
 
 def EventContentClueSearchRoundExcelStartClueCostAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartClueCostAmountFieldVector(builder, numElems: int) -> int:
     return EventContentClueSearchRoundExcelStartClueCostAmountFieldVector(builder, numElems)

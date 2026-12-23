@@ -28,14 +28,14 @@ class GachaCombinedCostExcel(object):
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GachaCombinedCostExcel
     def PriorityField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GachaCombinedCostExcel
@@ -49,7 +49,7 @@ class GachaCombinedCostExcel(object):
     def ConsumeGachaTicketTypeAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GachaCombinedCostExcel
@@ -63,14 +63,14 @@ class GachaCombinedCostExcel(object):
     def ConsumeParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # GachaCombinedCostExcel
     def ConsumeParcelAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def GachaCombinedCostExcelStart(builder):
@@ -80,13 +80,13 @@ def Start(builder):
     GachaCombinedCostExcelStart(builder)
 
 def GachaCombinedCostExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(0, groupIdField, 0)
+    builder.PrependInt64Slot(0, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     GachaCombinedCostExcelAddGroupIdField(builder, groupIdField)
 
 def GachaCombinedCostExcelAddPriorityField(builder, priorityField):
-    builder.PrependInt32Slot(1, priorityField, 0)
+    builder.PrependInt64Slot(1, priorityField, 0)
 
 def AddPriorityField(builder, priorityField):
     GachaCombinedCostExcelAddPriorityField(builder, priorityField)
@@ -98,7 +98,7 @@ def AddConsumeGachaTicketTypeField(builder, consumeGachaTicketTypeField):
     GachaCombinedCostExcelAddConsumeGachaTicketTypeField(builder, consumeGachaTicketTypeField)
 
 def GachaCombinedCostExcelAddConsumeGachaTicketTypeAmountField(builder, consumeGachaTicketTypeAmountField):
-    builder.PrependInt32Slot(3, consumeGachaTicketTypeAmountField, 0)
+    builder.PrependInt64Slot(3, consumeGachaTicketTypeAmountField, 0)
 
 def AddConsumeGachaTicketTypeAmountField(builder, consumeGachaTicketTypeAmountField):
     GachaCombinedCostExcelAddConsumeGachaTicketTypeAmountField(builder, consumeGachaTicketTypeAmountField)
@@ -110,13 +110,13 @@ def AddConsumeParcelTypeField(builder, consumeParcelTypeField):
     GachaCombinedCostExcelAddConsumeParcelTypeField(builder, consumeParcelTypeField)
 
 def GachaCombinedCostExcelAddConsumeParcelIdField(builder, consumeParcelIdField):
-    builder.PrependInt32Slot(5, consumeParcelIdField, 0)
+    builder.PrependInt64Slot(5, consumeParcelIdField, 0)
 
 def AddConsumeParcelIdField(builder, consumeParcelIdField):
     GachaCombinedCostExcelAddConsumeParcelIdField(builder, consumeParcelIdField)
 
 def GachaCombinedCostExcelAddConsumeParcelAmountField(builder, consumeParcelAmountField):
-    builder.PrependInt32Slot(6, consumeParcelAmountField, 0)
+    builder.PrependInt64Slot(6, consumeParcelAmountField, 0)
 
 def AddConsumeParcelAmountField(builder, consumeParcelAmountField):
     GachaCombinedCostExcelAddConsumeParcelAmountField(builder, consumeParcelAmountField)

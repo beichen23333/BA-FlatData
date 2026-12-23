@@ -28,7 +28,7 @@ class LocalizeCharProfileExcel(object):
     def CharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # LocalizeCharProfileExcel
@@ -318,7 +318,7 @@ def Start(builder):
     LocalizeCharProfileExcelStart(builder)
 
 def LocalizeCharProfileExcelAddCharacterIdField(builder, characterIdField):
-    builder.PrependInt32Slot(0, characterIdField, 0)
+    builder.PrependInt64Slot(0, characterIdField, 0)
 
 def AddCharacterIdField(builder, characterIdField):
     LocalizeCharProfileExcelAddCharacterIdField(builder, characterIdField)

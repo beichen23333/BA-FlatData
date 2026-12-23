@@ -28,7 +28,7 @@ class FixedEchelonSettingExcel(object):
     def FixedEchelonIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FixedEchelonSettingExcel
@@ -50,14 +50,14 @@ class FixedEchelonSettingExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # FixedEchelonSettingExcel
     def MainCharacterIDFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # FixedEchelonSettingExcel
@@ -455,14 +455,14 @@ class FixedEchelonSettingExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # FixedEchelonSettingExcel
     def SupportCharacterIDFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # FixedEchelonSettingExcel
@@ -859,7 +859,7 @@ class FixedEchelonSettingExcel(object):
     def InteractionTSCharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(70))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def FixedEchelonSettingExcelStart(builder):
@@ -869,7 +869,7 @@ def Start(builder):
     FixedEchelonSettingExcelStart(builder)
 
 def FixedEchelonSettingExcelAddFixedEchelonIDField(builder, fixedEchelonIDField):
-    builder.PrependInt32Slot(0, fixedEchelonIDField, 0)
+    builder.PrependInt64Slot(0, fixedEchelonIDField, 0)
 
 def AddFixedEchelonIDField(builder, fixedEchelonIDField):
     FixedEchelonSettingExcelAddFixedEchelonIDField(builder, fixedEchelonIDField)
@@ -893,7 +893,7 @@ def AddMainCharacterIDField(builder, mainCharacterIDField):
     FixedEchelonSettingExcelAddMainCharacterIDField(builder, mainCharacterIDField)
 
 def FixedEchelonSettingExcelStartMainCharacterIDFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartMainCharacterIDFieldVector(builder, numElems: int) -> int:
     return FixedEchelonSettingExcelStartMainCharacterIDFieldVector(builder, numElems)
@@ -1073,7 +1073,7 @@ def AddSupportCharacterIDField(builder, supportCharacterIDField):
     FixedEchelonSettingExcelAddSupportCharacterIDField(builder, supportCharacterIDField)
 
 def FixedEchelonSettingExcelStartSupportCharacterIDFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartSupportCharacterIDFieldVector(builder, numElems: int) -> int:
     return FixedEchelonSettingExcelStartSupportCharacterIDFieldVector(builder, numElems)
@@ -1247,7 +1247,7 @@ def StartSupportCharacterGearLevelFieldVector(builder, numElems: int) -> int:
     return FixedEchelonSettingExcelStartSupportCharacterGearLevelFieldVector(builder, numElems)
 
 def FixedEchelonSettingExcelAddInteractionTSCharacterIdField(builder, interactionTSCharacterIdField):
-    builder.PrependInt32Slot(33, interactionTSCharacterIdField, 0)
+    builder.PrependInt64Slot(33, interactionTSCharacterIdField, 0)
 
 def AddInteractionTSCharacterIdField(builder, interactionTSCharacterIdField):
     FixedEchelonSettingExcelAddInteractionTSCharacterIdField(builder, interactionTSCharacterIdField)

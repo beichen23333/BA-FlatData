@@ -28,14 +28,14 @@ class TimeAttackDungeonRewardExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TimeAttackDungeonRewardExcel
     def RewardMaxPointField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TimeAttackDungeonRewardExcel
@@ -70,14 +70,14 @@ class TimeAttackDungeonRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # TimeAttackDungeonRewardExcel
     def RewardMinPointFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # TimeAttackDungeonRewardExcel
@@ -124,14 +124,14 @@ class TimeAttackDungeonRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # TimeAttackDungeonRewardExcel
     def RewardParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # TimeAttackDungeonRewardExcel
@@ -151,14 +151,14 @@ class TimeAttackDungeonRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # TimeAttackDungeonRewardExcel
     def RewardParcelDefaultAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # TimeAttackDungeonRewardExcel
@@ -178,14 +178,14 @@ class TimeAttackDungeonRewardExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # TimeAttackDungeonRewardExcel
     def RewardParcelMaxAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # TimeAttackDungeonRewardExcel
@@ -207,13 +207,13 @@ def Start(builder):
     TimeAttackDungeonRewardExcelStart(builder)
 
 def TimeAttackDungeonRewardExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     TimeAttackDungeonRewardExcelAddIdField(builder, idField)
 
 def TimeAttackDungeonRewardExcelAddRewardMaxPointField(builder, rewardMaxPointField):
-    builder.PrependInt32Slot(1, rewardMaxPointField, 0)
+    builder.PrependInt64Slot(1, rewardMaxPointField, 0)
 
 def AddRewardMaxPointField(builder, rewardMaxPointField):
     TimeAttackDungeonRewardExcelAddRewardMaxPointField(builder, rewardMaxPointField)
@@ -237,7 +237,7 @@ def AddRewardMinPointField(builder, rewardMinPointField):
     TimeAttackDungeonRewardExcelAddRewardMinPointField(builder, rewardMinPointField)
 
 def TimeAttackDungeonRewardExcelStartRewardMinPointFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardMinPointFieldVector(builder, numElems: int) -> int:
     return TimeAttackDungeonRewardExcelStartRewardMinPointFieldVector(builder, numElems)
@@ -261,7 +261,7 @@ def AddRewardParcelIdField(builder, rewardParcelIdField):
     TimeAttackDungeonRewardExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def TimeAttackDungeonRewardExcelStartRewardParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelIdFieldVector(builder, numElems: int) -> int:
     return TimeAttackDungeonRewardExcelStartRewardParcelIdFieldVector(builder, numElems)
@@ -273,7 +273,7 @@ def AddRewardParcelDefaultAmountField(builder, rewardParcelDefaultAmountField):
     TimeAttackDungeonRewardExcelAddRewardParcelDefaultAmountField(builder, rewardParcelDefaultAmountField)
 
 def TimeAttackDungeonRewardExcelStartRewardParcelDefaultAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelDefaultAmountFieldVector(builder, numElems: int) -> int:
     return TimeAttackDungeonRewardExcelStartRewardParcelDefaultAmountFieldVector(builder, numElems)
@@ -285,7 +285,7 @@ def AddRewardParcelMaxAmountField(builder, rewardParcelMaxAmountField):
     TimeAttackDungeonRewardExcelAddRewardParcelMaxAmountField(builder, rewardParcelMaxAmountField)
 
 def TimeAttackDungeonRewardExcelStartRewardParcelMaxAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelMaxAmountFieldVector(builder, numElems: int) -> int:
     return TimeAttackDungeonRewardExcelStartRewardParcelMaxAmountFieldVector(builder, numElems)

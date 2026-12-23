@@ -28,14 +28,14 @@ class FieldSNSPostExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldSNSPostExcel
     def GroupInteractionIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldSNSPostExcel
@@ -49,7 +49,7 @@ class FieldSNSPostExcel(object):
     def SNSPostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldSNSPostExcel
@@ -63,42 +63,42 @@ class FieldSNSPostExcel(object):
     def OrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldSNSPostExcel
     def DelayTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldSNSPostExcel
     def RepostMinNumField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldSNSPostExcel
     def RepostMaxNumField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldSNSPostExcel
     def FavorMinNumField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldSNSPostExcel
     def FavorMaxNumField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def FieldSNSPostExcelStart(builder):
@@ -108,13 +108,13 @@ def Start(builder):
     FieldSNSPostExcelStart(builder)
 
 def FieldSNSPostExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     FieldSNSPostExcelAddIdField(builder, idField)
 
 def FieldSNSPostExcelAddGroupInteractionIdField(builder, groupInteractionIdField):
-    builder.PrependInt32Slot(1, groupInteractionIdField, 0)
+    builder.PrependInt64Slot(1, groupInteractionIdField, 0)
 
 def AddGroupInteractionIdField(builder, groupInteractionIdField):
     FieldSNSPostExcelAddGroupInteractionIdField(builder, groupInteractionIdField)
@@ -126,7 +126,7 @@ def AddPostTypeField(builder, postTypeField):
     FieldSNSPostExcelAddPostTypeField(builder, postTypeField)
 
 def FieldSNSPostExcelAddSNSPostIdField(builder, sNSPostIdField):
-    builder.PrependInt32Slot(3, sNSPostIdField, 0)
+    builder.PrependInt64Slot(3, sNSPostIdField, 0)
 
 def AddSNSPostIdField(builder, sNSPostIdField):
     FieldSNSPostExcelAddSNSPostIdField(builder, sNSPostIdField)
@@ -138,37 +138,37 @@ def AddIsSequenceField(builder, isSequenceField):
     FieldSNSPostExcelAddIsSequenceField(builder, isSequenceField)
 
 def FieldSNSPostExcelAddOrderField(builder, orderField):
-    builder.PrependInt32Slot(5, orderField, 0)
+    builder.PrependInt64Slot(5, orderField, 0)
 
 def AddOrderField(builder, orderField):
     FieldSNSPostExcelAddOrderField(builder, orderField)
 
 def FieldSNSPostExcelAddDelayTimeField(builder, delayTimeField):
-    builder.PrependInt32Slot(6, delayTimeField, 0)
+    builder.PrependInt64Slot(6, delayTimeField, 0)
 
 def AddDelayTimeField(builder, delayTimeField):
     FieldSNSPostExcelAddDelayTimeField(builder, delayTimeField)
 
 def FieldSNSPostExcelAddRepostMinNumField(builder, repostMinNumField):
-    builder.PrependInt32Slot(7, repostMinNumField, 0)
+    builder.PrependInt64Slot(7, repostMinNumField, 0)
 
 def AddRepostMinNumField(builder, repostMinNumField):
     FieldSNSPostExcelAddRepostMinNumField(builder, repostMinNumField)
 
 def FieldSNSPostExcelAddRepostMaxNumField(builder, repostMaxNumField):
-    builder.PrependInt32Slot(8, repostMaxNumField, 0)
+    builder.PrependInt64Slot(8, repostMaxNumField, 0)
 
 def AddRepostMaxNumField(builder, repostMaxNumField):
     FieldSNSPostExcelAddRepostMaxNumField(builder, repostMaxNumField)
 
 def FieldSNSPostExcelAddFavorMinNumField(builder, favorMinNumField):
-    builder.PrependInt32Slot(9, favorMinNumField, 0)
+    builder.PrependInt64Slot(9, favorMinNumField, 0)
 
 def AddFavorMinNumField(builder, favorMinNumField):
     FieldSNSPostExcelAddFavorMinNumField(builder, favorMinNumField)
 
 def FieldSNSPostExcelAddFavorMaxNumField(builder, favorMaxNumField):
-    builder.PrependInt32Slot(10, favorMaxNumField, 0)
+    builder.PrependInt64Slot(10, favorMaxNumField, 0)
 
 def AddFavorMaxNumField(builder, favorMaxNumField):
     FieldSNSPostExcelAddFavorMaxNumField(builder, favorMaxNumField)

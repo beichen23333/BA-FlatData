@@ -98,7 +98,7 @@ class ConstContentsExcel(object):
     def VoiceMailCharacterCoolTimeDayField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ConstContentsExcel
@@ -108,8 +108,29 @@ class ConstContentsExcel(object):
             return self._tab.String(o + self._tab.Pos)
         return None
 
+    # ConstContentsExcel
+    def VoiceMailBgmVolumePercentField(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+        return 0
+
+    # ConstContentsExcel
+    def VoiceMailVoiceVolumePercentField(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+        return 0
+
+    # ConstContentsExcel
+    def VoiceMailSFXVolumePercentField(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+        return 0
+
 def ConstContentsExcelStart(builder):
-    builder.StartObject(12)
+    builder.StartObject(15)
 
 def Start(builder):
     ConstContentsExcelStart(builder)
@@ -175,7 +196,7 @@ def AddCharacterUsageAggregateCycleInHoursField(builder, characterUsageAggregate
     ConstContentsExcelAddCharacterUsageAggregateCycleInHoursField(builder, characterUsageAggregateCycleInHoursField)
 
 def ConstContentsExcelAddVoiceMailCharacterCoolTimeDayField(builder, voiceMailCharacterCoolTimeDayField):
-    builder.PrependInt32Slot(10, voiceMailCharacterCoolTimeDayField, 0)
+    builder.PrependInt64Slot(10, voiceMailCharacterCoolTimeDayField, 0)
 
 def AddVoiceMailCharacterCoolTimeDayField(builder, voiceMailCharacterCoolTimeDayField):
     ConstContentsExcelAddVoiceMailCharacterCoolTimeDayField(builder, voiceMailCharacterCoolTimeDayField)
@@ -185,6 +206,24 @@ def ConstContentsExcelAddPermanentMiniGameInitialsField(builder, permanentMiniGa
 
 def AddPermanentMiniGameInitialsField(builder, permanentMiniGameInitialsField):
     ConstContentsExcelAddPermanentMiniGameInitialsField(builder, permanentMiniGameInitialsField)
+
+def ConstContentsExcelAddVoiceMailBgmVolumePercentField(builder, voiceMailBgmVolumePercentField):
+    builder.PrependInt32Slot(12, voiceMailBgmVolumePercentField, 0)
+
+def AddVoiceMailBgmVolumePercentField(builder, voiceMailBgmVolumePercentField):
+    ConstContentsExcelAddVoiceMailBgmVolumePercentField(builder, voiceMailBgmVolumePercentField)
+
+def ConstContentsExcelAddVoiceMailVoiceVolumePercentField(builder, voiceMailVoiceVolumePercentField):
+    builder.PrependInt32Slot(13, voiceMailVoiceVolumePercentField, 0)
+
+def AddVoiceMailVoiceVolumePercentField(builder, voiceMailVoiceVolumePercentField):
+    ConstContentsExcelAddVoiceMailVoiceVolumePercentField(builder, voiceMailVoiceVolumePercentField)
+
+def ConstContentsExcelAddVoiceMailSFXVolumePercentField(builder, voiceMailSFXVolumePercentField):
+    builder.PrependInt32Slot(14, voiceMailSFXVolumePercentField, 0)
+
+def AddVoiceMailSFXVolumePercentField(builder, voiceMailSFXVolumePercentField):
+    ConstContentsExcelAddVoiceMailSFXVolumePercentField(builder, voiceMailSFXVolumePercentField)
 
 def ConstContentsExcelEnd(builder):
     return builder.EndObject()

@@ -28,7 +28,7 @@ class MinigameTBGSeasonExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGSeasonExcel
@@ -49,35 +49,35 @@ class MinigameTBGSeasonExcel(object):
     def DefaultItemDiceIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGSeasonExcel
     def EchelonSlot1CharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGSeasonExcel
     def EchelonSlot2CharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGSeasonExcel
     def EchelonSlot3CharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGSeasonExcel
     def EchelonSlot4CharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGSeasonExcel
@@ -119,14 +119,14 @@ class MinigameTBGSeasonExcel(object):
     def EventUseCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGSeasonExcel
     def SessionUseCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGSeasonExcel
@@ -140,7 +140,7 @@ class MinigameTBGSeasonExcel(object):
     def EchelonRevivalCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGSeasonExcel
@@ -154,7 +154,7 @@ class MinigameTBGSeasonExcel(object):
     def EchelonRevivalSessionCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGSeasonExcel
@@ -255,7 +255,7 @@ def Start(builder):
     MinigameTBGSeasonExcelStart(builder)
 
 def MinigameTBGSeasonExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MinigameTBGSeasonExcelAddEventContentIdField(builder, eventContentIdField)
@@ -273,31 +273,31 @@ def AddDefaultEchelonHpField(builder, defaultEchelonHpField):
     MinigameTBGSeasonExcelAddDefaultEchelonHpField(builder, defaultEchelonHpField)
 
 def MinigameTBGSeasonExcelAddDefaultItemDiceIdField(builder, defaultItemDiceIdField):
-    builder.PrependInt32Slot(3, defaultItemDiceIdField, 0)
+    builder.PrependInt64Slot(3, defaultItemDiceIdField, 0)
 
 def AddDefaultItemDiceIdField(builder, defaultItemDiceIdField):
     MinigameTBGSeasonExcelAddDefaultItemDiceIdField(builder, defaultItemDiceIdField)
 
 def MinigameTBGSeasonExcelAddEchelonSlot1CharacterIdField(builder, echelonSlot1CharacterIdField):
-    builder.PrependInt32Slot(4, echelonSlot1CharacterIdField, 0)
+    builder.PrependInt64Slot(4, echelonSlot1CharacterIdField, 0)
 
 def AddEchelonSlot1CharacterIdField(builder, echelonSlot1CharacterIdField):
     MinigameTBGSeasonExcelAddEchelonSlot1CharacterIdField(builder, echelonSlot1CharacterIdField)
 
 def MinigameTBGSeasonExcelAddEchelonSlot2CharacterIdField(builder, echelonSlot2CharacterIdField):
-    builder.PrependInt32Slot(5, echelonSlot2CharacterIdField, 0)
+    builder.PrependInt64Slot(5, echelonSlot2CharacterIdField, 0)
 
 def AddEchelonSlot2CharacterIdField(builder, echelonSlot2CharacterIdField):
     MinigameTBGSeasonExcelAddEchelonSlot2CharacterIdField(builder, echelonSlot2CharacterIdField)
 
 def MinigameTBGSeasonExcelAddEchelonSlot3CharacterIdField(builder, echelonSlot3CharacterIdField):
-    builder.PrependInt32Slot(6, echelonSlot3CharacterIdField, 0)
+    builder.PrependInt64Slot(6, echelonSlot3CharacterIdField, 0)
 
 def AddEchelonSlot3CharacterIdField(builder, echelonSlot3CharacterIdField):
     MinigameTBGSeasonExcelAddEchelonSlot3CharacterIdField(builder, echelonSlot3CharacterIdField)
 
 def MinigameTBGSeasonExcelAddEchelonSlot4CharacterIdField(builder, echelonSlot4CharacterIdField):
-    builder.PrependInt32Slot(7, echelonSlot4CharacterIdField, 0)
+    builder.PrependInt64Slot(7, echelonSlot4CharacterIdField, 0)
 
 def AddEchelonSlot4CharacterIdField(builder, echelonSlot4CharacterIdField):
     MinigameTBGSeasonExcelAddEchelonSlot4CharacterIdField(builder, echelonSlot4CharacterIdField)
@@ -333,13 +333,13 @@ def AddEventUseCostTypeField(builder, eventUseCostTypeField):
     MinigameTBGSeasonExcelAddEventUseCostTypeField(builder, eventUseCostTypeField)
 
 def MinigameTBGSeasonExcelAddEventUseCostIdField(builder, eventUseCostIdField):
-    builder.PrependInt32Slot(13, eventUseCostIdField, 0)
+    builder.PrependInt64Slot(13, eventUseCostIdField, 0)
 
 def AddEventUseCostIdField(builder, eventUseCostIdField):
     MinigameTBGSeasonExcelAddEventUseCostIdField(builder, eventUseCostIdField)
 
 def MinigameTBGSeasonExcelAddSessionUseCostIdField(builder, sessionUseCostIdField):
-    builder.PrependInt32Slot(14, sessionUseCostIdField, 0)
+    builder.PrependInt64Slot(14, sessionUseCostIdField, 0)
 
 def AddSessionUseCostIdField(builder, sessionUseCostIdField):
     MinigameTBGSeasonExcelAddSessionUseCostIdField(builder, sessionUseCostIdField)
@@ -351,7 +351,7 @@ def AddEchelonRevivalCostTypeField(builder, echelonRevivalCostTypeField):
     MinigameTBGSeasonExcelAddEchelonRevivalCostTypeField(builder, echelonRevivalCostTypeField)
 
 def MinigameTBGSeasonExcelAddEchelonRevivalCostIdField(builder, echelonRevivalCostIdField):
-    builder.PrependInt32Slot(16, echelonRevivalCostIdField, 0)
+    builder.PrependInt64Slot(16, echelonRevivalCostIdField, 0)
 
 def AddEchelonRevivalCostIdField(builder, echelonRevivalCostIdField):
     MinigameTBGSeasonExcelAddEchelonRevivalCostIdField(builder, echelonRevivalCostIdField)
@@ -363,7 +363,7 @@ def AddEchelonRevivalCostAmountField(builder, echelonRevivalCostAmountField):
     MinigameTBGSeasonExcelAddEchelonRevivalCostAmountField(builder, echelonRevivalCostAmountField)
 
 def MinigameTBGSeasonExcelAddEchelonRevivalSessionCostIdField(builder, echelonRevivalSessionCostIdField):
-    builder.PrependInt32Slot(18, echelonRevivalSessionCostIdField, 0)
+    builder.PrependInt64Slot(18, echelonRevivalSessionCostIdField, 0)
 
 def AddEchelonRevivalSessionCostIdField(builder, echelonRevivalSessionCostIdField):
     MinigameTBGSeasonExcelAddEchelonRevivalSessionCostIdField(builder, echelonRevivalSessionCostIdField)

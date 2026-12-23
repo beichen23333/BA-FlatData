@@ -28,14 +28,14 @@ class FieldQuestExcel(object):
     def FieldSeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldQuestExcel
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldQuestExcel
@@ -49,21 +49,21 @@ class FieldQuestExcel(object):
     def FieldDateIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldQuestExcel
     def OpendateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldQuestExcel
     def QuestGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldQuestExcel
@@ -77,7 +77,7 @@ class FieldQuestExcel(object):
     def RewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldQuestExcel
@@ -108,13 +108,13 @@ def Start(builder):
     FieldQuestExcelStart(builder)
 
 def FieldQuestExcelAddFieldSeasonIdField(builder, fieldSeasonIdField):
-    builder.PrependInt32Slot(0, fieldSeasonIdField, 0)
+    builder.PrependInt64Slot(0, fieldSeasonIdField, 0)
 
 def AddFieldSeasonIdField(builder, fieldSeasonIdField):
     FieldQuestExcelAddFieldSeasonIdField(builder, fieldSeasonIdField)
 
 def FieldQuestExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(1, uniqueIdField, 0)
+    builder.PrependInt64Slot(1, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     FieldQuestExcelAddUniqueIdField(builder, uniqueIdField)
@@ -126,19 +126,19 @@ def AddIsDailyField(builder, isDailyField):
     FieldQuestExcelAddIsDailyField(builder, isDailyField)
 
 def FieldQuestExcelAddFieldDateIdField(builder, fieldDateIdField):
-    builder.PrependInt32Slot(3, fieldDateIdField, 0)
+    builder.PrependInt64Slot(3, fieldDateIdField, 0)
 
 def AddFieldDateIdField(builder, fieldDateIdField):
     FieldQuestExcelAddFieldDateIdField(builder, fieldDateIdField)
 
 def FieldQuestExcelAddOpendateField(builder, opendateField):
-    builder.PrependInt32Slot(4, opendateField, 0)
+    builder.PrependInt64Slot(4, opendateField, 0)
 
 def AddOpendateField(builder, opendateField):
     FieldQuestExcelAddOpendateField(builder, opendateField)
 
 def FieldQuestExcelAddQuestGroupIdField(builder, questGroupIdField):
-    builder.PrependInt32Slot(5, questGroupIdField, 0)
+    builder.PrependInt64Slot(5, questGroupIdField, 0)
 
 def AddQuestGroupIdField(builder, questGroupIdField):
     FieldQuestExcelAddQuestGroupIdField(builder, questGroupIdField)
@@ -150,7 +150,7 @@ def AddAssetPathField(builder, assetPathField):
     FieldQuestExcelAddAssetPathField(builder, assetPathField)
 
 def FieldQuestExcelAddRewardIdField(builder, rewardIdField):
-    builder.PrependInt32Slot(7, rewardIdField, 0)
+    builder.PrependInt64Slot(7, rewardIdField, 0)
 
 def AddRewardIdField(builder, rewardIdField):
     FieldQuestExcelAddRewardIdField(builder, rewardIdField)

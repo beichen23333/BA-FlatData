@@ -28,14 +28,14 @@ class MinigameTBGEncounterRewardExcel(object):
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGEncounterRewardExcel
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGEncounterRewardExcel
@@ -49,7 +49,7 @@ class MinigameTBGEncounterRewardExcel(object):
     def ParemeterField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGEncounterRewardExcel
@@ -63,14 +63,14 @@ class MinigameTBGEncounterRewardExcel(object):
     def ParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGEncounterRewardExcel
     def AmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameTBGEncounterRewardExcel
@@ -87,13 +87,13 @@ def Start(builder):
     MinigameTBGEncounterRewardExcelStart(builder)
 
 def MinigameTBGEncounterRewardExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(0, groupIdField, 0)
+    builder.PrependInt64Slot(0, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     MinigameTBGEncounterRewardExcelAddGroupIdField(builder, groupIdField)
 
 def MinigameTBGEncounterRewardExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(1, uniqueIdField, 0)
+    builder.PrependInt64Slot(1, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     MinigameTBGEncounterRewardExcelAddUniqueIdField(builder, uniqueIdField)
@@ -105,7 +105,7 @@ def AddTBGOptionSuccessTypeField(builder, tBGOptionSuccessTypeField):
     MinigameTBGEncounterRewardExcelAddTBGOptionSuccessTypeField(builder, tBGOptionSuccessTypeField)
 
 def MinigameTBGEncounterRewardExcelAddParemeterField(builder, paremeterField):
-    builder.PrependInt32Slot(3, paremeterField, 0)
+    builder.PrependInt64Slot(3, paremeterField, 0)
 
 def AddParemeterField(builder, paremeterField):
     MinigameTBGEncounterRewardExcelAddParemeterField(builder, paremeterField)
@@ -117,13 +117,13 @@ def AddParcelTypeField(builder, parcelTypeField):
     MinigameTBGEncounterRewardExcelAddParcelTypeField(builder, parcelTypeField)
 
 def MinigameTBGEncounterRewardExcelAddParcelIdField(builder, parcelIdField):
-    builder.PrependInt32Slot(5, parcelIdField, 0)
+    builder.PrependInt64Slot(5, parcelIdField, 0)
 
 def AddParcelIdField(builder, parcelIdField):
     MinigameTBGEncounterRewardExcelAddParcelIdField(builder, parcelIdField)
 
 def MinigameTBGEncounterRewardExcelAddAmountField(builder, amountField):
-    builder.PrependInt32Slot(6, amountField, 0)
+    builder.PrependInt64Slot(6, amountField, 0)
 
 def AddAmountField(builder, amountField):
     MinigameTBGEncounterRewardExcelAddAmountField(builder, amountField)

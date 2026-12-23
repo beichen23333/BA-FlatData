@@ -28,7 +28,7 @@ class TacticalRelayStageRewardExcel(object):
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticalRelayStageRewardExcel
@@ -63,7 +63,7 @@ class TacticalRelayStageRewardExcel(object):
     def RewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticalRelayStageRewardExcel
@@ -87,7 +87,7 @@ def Start(builder):
     TacticalRelayStageRewardExcelStart(builder)
 
 def TacticalRelayStageRewardExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(0, groupIdField, 0)
+    builder.PrependInt64Slot(0, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     TacticalRelayStageRewardExcelAddGroupIdField(builder, groupIdField)
@@ -117,7 +117,7 @@ def AddRewardParcelTypeField(builder, rewardParcelTypeField):
     TacticalRelayStageRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
 
 def TacticalRelayStageRewardExcelAddRewardIdField(builder, rewardIdField):
-    builder.PrependInt32Slot(5, rewardIdField, 0)
+    builder.PrependInt64Slot(5, rewardIdField, 0)
 
 def AddRewardIdField(builder, rewardIdField):
     TacticalRelayStageRewardExcelAddRewardIdField(builder, rewardIdField)

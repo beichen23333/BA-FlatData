@@ -28,7 +28,7 @@ class CurrencyExcel(object):
     def IDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CurrencyExcel
@@ -98,14 +98,14 @@ class CurrencyExcel(object):
     def ChargeLimitField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CurrencyExcel
     def OverChargeLimitField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CurrencyExcel
@@ -126,7 +126,7 @@ class CurrencyExcel(object):
     def DailyRefillAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CurrencyExcel
@@ -134,14 +134,14 @@ class CurrencyExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # CurrencyExcel
     def DailyRefillTimeFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # CurrencyExcel
@@ -181,14 +181,14 @@ class CurrencyExcel(object):
     def ExpiryChangeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(42))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CurrencyExcel
     def ExpiryChangeAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CurrencyExcel
@@ -202,7 +202,7 @@ class CurrencyExcel(object):
     def ResetAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def CurrencyExcelStart(builder):
@@ -212,7 +212,7 @@ def Start(builder):
     CurrencyExcelStart(builder)
 
 def CurrencyExcelAddIDField(builder, iDField):
-    builder.PrependInt32Slot(0, iDField, 0)
+    builder.PrependInt64Slot(0, iDField, 0)
 
 def AddIDField(builder, iDField):
     CurrencyExcelAddIDField(builder, iDField)
@@ -272,13 +272,13 @@ def AddCurrencyAdditionalChargeTypeField(builder, currencyAdditionalChargeTypeFi
     CurrencyExcelAddCurrencyAdditionalChargeTypeField(builder, currencyAdditionalChargeTypeField)
 
 def CurrencyExcelAddChargeLimitField(builder, chargeLimitField):
-    builder.PrependInt32Slot(10, chargeLimitField, 0)
+    builder.PrependInt64Slot(10, chargeLimitField, 0)
 
 def AddChargeLimitField(builder, chargeLimitField):
     CurrencyExcelAddChargeLimitField(builder, chargeLimitField)
 
 def CurrencyExcelAddOverChargeLimitField(builder, overChargeLimitField):
-    builder.PrependInt32Slot(11, overChargeLimitField, 0)
+    builder.PrependInt64Slot(11, overChargeLimitField, 0)
 
 def AddOverChargeLimitField(builder, overChargeLimitField):
     CurrencyExcelAddOverChargeLimitField(builder, overChargeLimitField)
@@ -296,7 +296,7 @@ def AddDailyRefillTypeField(builder, dailyRefillTypeField):
     CurrencyExcelAddDailyRefillTypeField(builder, dailyRefillTypeField)
 
 def CurrencyExcelAddDailyRefillAmountField(builder, dailyRefillAmountField):
-    builder.PrependInt32Slot(14, dailyRefillAmountField, 0)
+    builder.PrependInt64Slot(14, dailyRefillAmountField, 0)
 
 def AddDailyRefillAmountField(builder, dailyRefillAmountField):
     CurrencyExcelAddDailyRefillAmountField(builder, dailyRefillAmountField)
@@ -308,7 +308,7 @@ def AddDailyRefillTimeField(builder, dailyRefillTimeField):
     CurrencyExcelAddDailyRefillTimeField(builder, dailyRefillTimeField)
 
 def CurrencyExcelStartDailyRefillTimeFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartDailyRefillTimeFieldVector(builder, numElems: int) -> int:
     return CurrencyExcelStartDailyRefillTimeFieldVector(builder, numElems)
@@ -332,13 +332,13 @@ def AddExpiryChangeParcelTypeField(builder, expiryChangeParcelTypeField):
     CurrencyExcelAddExpiryChangeParcelTypeField(builder, expiryChangeParcelTypeField)
 
 def CurrencyExcelAddExpiryChangeIdField(builder, expiryChangeIdField):
-    builder.PrependInt32Slot(19, expiryChangeIdField, 0)
+    builder.PrependInt64Slot(19, expiryChangeIdField, 0)
 
 def AddExpiryChangeIdField(builder, expiryChangeIdField):
     CurrencyExcelAddExpiryChangeIdField(builder, expiryChangeIdField)
 
 def CurrencyExcelAddExpiryChangeAmountField(builder, expiryChangeAmountField):
-    builder.PrependInt32Slot(20, expiryChangeAmountField, 0)
+    builder.PrependInt64Slot(20, expiryChangeAmountField, 0)
 
 def AddExpiryChangeAmountField(builder, expiryChangeAmountField):
     CurrencyExcelAddExpiryChangeAmountField(builder, expiryChangeAmountField)
@@ -350,7 +350,7 @@ def AddResetTypeField(builder, resetTypeField):
     CurrencyExcelAddResetTypeField(builder, resetTypeField)
 
 def CurrencyExcelAddResetAmountField(builder, resetAmountField):
-    builder.PrependInt32Slot(22, resetAmountField, 0)
+    builder.PrependInt64Slot(22, resetAmountField, 0)
 
 def AddResetAmountField(builder, resetAmountField):
     CurrencyExcelAddResetAmountField(builder, resetAmountField)

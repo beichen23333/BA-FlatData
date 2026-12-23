@@ -28,7 +28,7 @@ class EventContentArchiveBannerOffsetExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentArchiveBannerOffsetExcel
@@ -66,7 +66,7 @@ def Start(builder):
     EventContentArchiveBannerOffsetExcelStart(builder)
 
 def EventContentArchiveBannerOffsetExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentArchiveBannerOffsetExcelAddEventContentIdField(builder, eventContentIdField)

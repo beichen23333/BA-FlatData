@@ -35,7 +35,7 @@ class ClearDeckRuleExcel(object):
     def SizeLimitField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def ClearDeckRuleExcelStart(builder):
@@ -51,7 +51,7 @@ def AddContentTypeField(builder, contentTypeField):
     ClearDeckRuleExcelAddContentTypeField(builder, contentTypeField)
 
 def ClearDeckRuleExcelAddSizeLimitField(builder, sizeLimitField):
-    builder.PrependInt32Slot(1, sizeLimitField, 0)
+    builder.PrependInt64Slot(1, sizeLimitField, 0)
 
 def AddSizeLimitField(builder, sizeLimitField):
     ClearDeckRuleExcelAddSizeLimitField(builder, sizeLimitField)

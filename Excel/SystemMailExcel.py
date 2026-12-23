@@ -49,7 +49,7 @@ class SystemMailExcel(object):
     def ExpiredDayField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SystemMailExcel
@@ -91,7 +91,7 @@ def AddIsVariableExpiredDayField(builder, isVariableExpiredDayField):
     SystemMailExcelAddIsVariableExpiredDayField(builder, isVariableExpiredDayField)
 
 def SystemMailExcelAddExpiredDayField(builder, expiredDayField):
-    builder.PrependInt32Slot(3, expiredDayField, 0)
+    builder.PrependInt64Slot(3, expiredDayField, 0)
 
 def AddExpiredDayField(builder, expiredDayField):
     SystemMailExcelAddExpiredDayField(builder, expiredDayField)

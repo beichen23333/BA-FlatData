@@ -28,7 +28,7 @@ class ShopRecruitExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitExcel
@@ -49,28 +49,28 @@ class ShopRecruitExcel(object):
     def OneGachaGoodsIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitExcel
     def TenGachaGoodsIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitExcel
     def WishListOneGachaGoodsIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitExcel
     def WishListTenGachaGoodsIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitExcel
@@ -91,7 +91,7 @@ class ShopRecruitExcel(object):
     def DisplayOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitExcel
@@ -106,14 +106,14 @@ class ShopRecruitExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ShopRecruitExcel
     def VideoIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ShopRecruitExcel
@@ -132,7 +132,7 @@ class ShopRecruitExcel(object):
     def LinkedRobbyBannerIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitExcel
@@ -140,14 +140,14 @@ class ShopRecruitExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ShopRecruitExcel
     def InfoCharacterIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ShopRecruitExcel
@@ -187,28 +187,28 @@ class ShopRecruitExcel(object):
     def RecruitCoinIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitExcel
     def RecruitSellectionShopIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitExcel
     def RecruitStackItemIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(42))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitExcel
     def RecruitMileageGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitExcel
@@ -222,14 +222,14 @@ class ShopRecruitExcel(object):
     def PurchaseCooltimeMinField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitExcel
     def PurchaseCountLimitField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(50))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitExcel
@@ -243,7 +243,7 @@ class ShopRecruitExcel(object):
     def SalePeriodDayParameterField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(54))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitExcel
@@ -271,7 +271,7 @@ class ShopRecruitExcel(object):
     def DirectPayInvisibleTokenIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(62))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitExcel
@@ -285,42 +285,42 @@ class ShopRecruitExcel(object):
     def SelectAbleGachaGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(66))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitExcel
     def MaxSelectCharacterNumField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(68))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitExcel
     def RecruitStackIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(70))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitExcel
     def HalfStackDisplayItemIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(72))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitExcel
     def HalfStackGachaGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(74))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitExcel
     def FullStackGachaGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(76))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitExcel
@@ -334,21 +334,21 @@ class ShopRecruitExcel(object):
     def WishListHalfStackGachaGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(80))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitExcel
     def WishListFullStackGachaGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(82))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopRecruitExcel
     def RecruitSeasonField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(84))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def ShopRecruitExcelStart(builder):
@@ -358,7 +358,7 @@ def Start(builder):
     ShopRecruitExcelStart(builder)
 
 def ShopRecruitExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     ShopRecruitExcelAddIdField(builder, idField)
@@ -376,25 +376,25 @@ def AddIsLegacyField(builder, isLegacyField):
     ShopRecruitExcelAddIsLegacyField(builder, isLegacyField)
 
 def ShopRecruitExcelAddOneGachaGoodsIdField(builder, oneGachaGoodsIdField):
-    builder.PrependInt32Slot(3, oneGachaGoodsIdField, 0)
+    builder.PrependInt64Slot(3, oneGachaGoodsIdField, 0)
 
 def AddOneGachaGoodsIdField(builder, oneGachaGoodsIdField):
     ShopRecruitExcelAddOneGachaGoodsIdField(builder, oneGachaGoodsIdField)
 
 def ShopRecruitExcelAddTenGachaGoodsIdField(builder, tenGachaGoodsIdField):
-    builder.PrependInt32Slot(4, tenGachaGoodsIdField, 0)
+    builder.PrependInt64Slot(4, tenGachaGoodsIdField, 0)
 
 def AddTenGachaGoodsIdField(builder, tenGachaGoodsIdField):
     ShopRecruitExcelAddTenGachaGoodsIdField(builder, tenGachaGoodsIdField)
 
 def ShopRecruitExcelAddWishListOneGachaGoodsIdField(builder, wishListOneGachaGoodsIdField):
-    builder.PrependInt32Slot(5, wishListOneGachaGoodsIdField, 0)
+    builder.PrependInt64Slot(5, wishListOneGachaGoodsIdField, 0)
 
 def AddWishListOneGachaGoodsIdField(builder, wishListOneGachaGoodsIdField):
     ShopRecruitExcelAddWishListOneGachaGoodsIdField(builder, wishListOneGachaGoodsIdField)
 
 def ShopRecruitExcelAddWishListTenGachaGoodsIdField(builder, wishListTenGachaGoodsIdField):
-    builder.PrependInt32Slot(6, wishListTenGachaGoodsIdField, 0)
+    builder.PrependInt64Slot(6, wishListTenGachaGoodsIdField, 0)
 
 def AddWishListTenGachaGoodsIdField(builder, wishListTenGachaGoodsIdField):
     ShopRecruitExcelAddWishListTenGachaGoodsIdField(builder, wishListTenGachaGoodsIdField)
@@ -412,7 +412,7 @@ def AddDisplayTagField(builder, displayTagField):
     ShopRecruitExcelAddDisplayTagField(builder, displayTagField)
 
 def ShopRecruitExcelAddDisplayOrderField(builder, displayOrderField):
-    builder.PrependInt32Slot(9, displayOrderField, 0)
+    builder.PrependInt64Slot(9, displayOrderField, 0)
 
 def AddDisplayOrderField(builder, displayOrderField):
     ShopRecruitExcelAddDisplayOrderField(builder, displayOrderField)
@@ -430,13 +430,13 @@ def AddVideoIdField(builder, videoIdField):
     ShopRecruitExcelAddVideoIdField(builder, videoIdField)
 
 def ShopRecruitExcelStartVideoIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartVideoIdFieldVector(builder, numElems: int) -> int:
     return ShopRecruitExcelStartVideoIdFieldVector(builder, numElems)
 
 def ShopRecruitExcelAddLinkedRobbyBannerIdField(builder, linkedRobbyBannerIdField):
-    builder.PrependInt32Slot(12, linkedRobbyBannerIdField, 0)
+    builder.PrependInt64Slot(12, linkedRobbyBannerIdField, 0)
 
 def AddLinkedRobbyBannerIdField(builder, linkedRobbyBannerIdField):
     ShopRecruitExcelAddLinkedRobbyBannerIdField(builder, linkedRobbyBannerIdField)
@@ -448,7 +448,7 @@ def AddInfoCharacterIdField(builder, infoCharacterIdField):
     ShopRecruitExcelAddInfoCharacterIdField(builder, infoCharacterIdField)
 
 def ShopRecruitExcelStartInfoCharacterIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartInfoCharacterIdFieldVector(builder, numElems: int) -> int:
     return ShopRecruitExcelStartInfoCharacterIdFieldVector(builder, numElems)
@@ -472,25 +472,25 @@ def AddSalePeriodToField(builder, salePeriodToField):
     ShopRecruitExcelAddSalePeriodToField(builder, salePeriodToField)
 
 def ShopRecruitExcelAddRecruitCoinIdField(builder, recruitCoinIdField):
-    builder.PrependInt32Slot(17, recruitCoinIdField, 0)
+    builder.PrependInt64Slot(17, recruitCoinIdField, 0)
 
 def AddRecruitCoinIdField(builder, recruitCoinIdField):
     ShopRecruitExcelAddRecruitCoinIdField(builder, recruitCoinIdField)
 
 def ShopRecruitExcelAddRecruitSellectionShopIdField(builder, recruitSellectionShopIdField):
-    builder.PrependInt32Slot(18, recruitSellectionShopIdField, 0)
+    builder.PrependInt64Slot(18, recruitSellectionShopIdField, 0)
 
 def AddRecruitSellectionShopIdField(builder, recruitSellectionShopIdField):
     ShopRecruitExcelAddRecruitSellectionShopIdField(builder, recruitSellectionShopIdField)
 
 def ShopRecruitExcelAddRecruitStackItemIdField(builder, recruitStackItemIdField):
-    builder.PrependInt32Slot(19, recruitStackItemIdField, 0)
+    builder.PrependInt64Slot(19, recruitStackItemIdField, 0)
 
 def AddRecruitStackItemIdField(builder, recruitStackItemIdField):
     ShopRecruitExcelAddRecruitStackItemIdField(builder, recruitStackItemIdField)
 
 def ShopRecruitExcelAddRecruitMileageGroupIdField(builder, recruitMileageGroupIdField):
-    builder.PrependInt32Slot(20, recruitMileageGroupIdField, 0)
+    builder.PrependInt64Slot(20, recruitMileageGroupIdField, 0)
 
 def AddRecruitMileageGroupIdField(builder, recruitMileageGroupIdField):
     ShopRecruitExcelAddRecruitMileageGroupIdField(builder, recruitMileageGroupIdField)
@@ -502,13 +502,13 @@ def AddMileageCountFreeRecruitField(builder, mileageCountFreeRecruitField):
     ShopRecruitExcelAddMileageCountFreeRecruitField(builder, mileageCountFreeRecruitField)
 
 def ShopRecruitExcelAddPurchaseCooltimeMinField(builder, purchaseCooltimeMinField):
-    builder.PrependInt32Slot(22, purchaseCooltimeMinField, 0)
+    builder.PrependInt64Slot(22, purchaseCooltimeMinField, 0)
 
 def AddPurchaseCooltimeMinField(builder, purchaseCooltimeMinField):
     ShopRecruitExcelAddPurchaseCooltimeMinField(builder, purchaseCooltimeMinField)
 
 def ShopRecruitExcelAddPurchaseCountLimitField(builder, purchaseCountLimitField):
-    builder.PrependInt32Slot(23, purchaseCountLimitField, 0)
+    builder.PrependInt64Slot(23, purchaseCountLimitField, 0)
 
 def AddPurchaseCountLimitField(builder, purchaseCountLimitField):
     ShopRecruitExcelAddPurchaseCountLimitField(builder, purchaseCountLimitField)
@@ -520,7 +520,7 @@ def AddPurchaseCountResetTypeField(builder, purchaseCountResetTypeField):
     ShopRecruitExcelAddPurchaseCountResetTypeField(builder, purchaseCountResetTypeField)
 
 def ShopRecruitExcelAddSalePeriodDayParameterField(builder, salePeriodDayParameterField):
-    builder.PrependInt32Slot(25, salePeriodDayParameterField, 0)
+    builder.PrependInt64Slot(25, salePeriodDayParameterField, 0)
 
 def AddSalePeriodDayParameterField(builder, salePeriodDayParameterField):
     ShopRecruitExcelAddSalePeriodDayParameterField(builder, salePeriodDayParameterField)
@@ -544,7 +544,7 @@ def AddIsSelectRecruitField(builder, isSelectRecruitField):
     ShopRecruitExcelAddIsSelectRecruitField(builder, isSelectRecruitField)
 
 def ShopRecruitExcelAddDirectPayInvisibleTokenIdField(builder, directPayInvisibleTokenIdField):
-    builder.PrependInt32Slot(29, directPayInvisibleTokenIdField, 0)
+    builder.PrependInt64Slot(29, directPayInvisibleTokenIdField, 0)
 
 def AddDirectPayInvisibleTokenIdField(builder, directPayInvisibleTokenIdField):
     ShopRecruitExcelAddDirectPayInvisibleTokenIdField(builder, directPayInvisibleTokenIdField)
@@ -556,37 +556,37 @@ def AddDirectPayProductIdField(builder, directPayProductIdField):
     ShopRecruitExcelAddDirectPayProductIdField(builder, directPayProductIdField)
 
 def ShopRecruitExcelAddSelectAbleGachaGroupIdField(builder, selectAbleGachaGroupIdField):
-    builder.PrependInt32Slot(31, selectAbleGachaGroupIdField, 0)
+    builder.PrependInt64Slot(31, selectAbleGachaGroupIdField, 0)
 
 def AddSelectAbleGachaGroupIdField(builder, selectAbleGachaGroupIdField):
     ShopRecruitExcelAddSelectAbleGachaGroupIdField(builder, selectAbleGachaGroupIdField)
 
 def ShopRecruitExcelAddMaxSelectCharacterNumField(builder, maxSelectCharacterNumField):
-    builder.PrependInt32Slot(32, maxSelectCharacterNumField, 0)
+    builder.PrependInt64Slot(32, maxSelectCharacterNumField, 0)
 
 def AddMaxSelectCharacterNumField(builder, maxSelectCharacterNumField):
     ShopRecruitExcelAddMaxSelectCharacterNumField(builder, maxSelectCharacterNumField)
 
 def ShopRecruitExcelAddRecruitStackIdField(builder, recruitStackIdField):
-    builder.PrependInt32Slot(33, recruitStackIdField, 0)
+    builder.PrependInt64Slot(33, recruitStackIdField, 0)
 
 def AddRecruitStackIdField(builder, recruitStackIdField):
     ShopRecruitExcelAddRecruitStackIdField(builder, recruitStackIdField)
 
 def ShopRecruitExcelAddHalfStackDisplayItemIdField(builder, halfStackDisplayItemIdField):
-    builder.PrependInt32Slot(34, halfStackDisplayItemIdField, 0)
+    builder.PrependInt64Slot(34, halfStackDisplayItemIdField, 0)
 
 def AddHalfStackDisplayItemIdField(builder, halfStackDisplayItemIdField):
     ShopRecruitExcelAddHalfStackDisplayItemIdField(builder, halfStackDisplayItemIdField)
 
 def ShopRecruitExcelAddHalfStackGachaGroupIdField(builder, halfStackGachaGroupIdField):
-    builder.PrependInt32Slot(35, halfStackGachaGroupIdField, 0)
+    builder.PrependInt64Slot(35, halfStackGachaGroupIdField, 0)
 
 def AddHalfStackGachaGroupIdField(builder, halfStackGachaGroupIdField):
     ShopRecruitExcelAddHalfStackGachaGroupIdField(builder, halfStackGachaGroupIdField)
 
 def ShopRecruitExcelAddFullStackGachaGroupIdField(builder, fullStackGachaGroupIdField):
-    builder.PrependInt32Slot(36, fullStackGachaGroupIdField, 0)
+    builder.PrependInt64Slot(36, fullStackGachaGroupIdField, 0)
 
 def AddFullStackGachaGroupIdField(builder, fullStackGachaGroupIdField):
     ShopRecruitExcelAddFullStackGachaGroupIdField(builder, fullStackGachaGroupIdField)
@@ -598,19 +598,19 @@ def AddWishListConfigField(builder, wishListConfigField):
     ShopRecruitExcelAddWishListConfigField(builder, wishListConfigField)
 
 def ShopRecruitExcelAddWishListHalfStackGachaGroupIdField(builder, wishListHalfStackGachaGroupIdField):
-    builder.PrependInt32Slot(38, wishListHalfStackGachaGroupIdField, 0)
+    builder.PrependInt64Slot(38, wishListHalfStackGachaGroupIdField, 0)
 
 def AddWishListHalfStackGachaGroupIdField(builder, wishListHalfStackGachaGroupIdField):
     ShopRecruitExcelAddWishListHalfStackGachaGroupIdField(builder, wishListHalfStackGachaGroupIdField)
 
 def ShopRecruitExcelAddWishListFullStackGachaGroupIdField(builder, wishListFullStackGachaGroupIdField):
-    builder.PrependInt32Slot(39, wishListFullStackGachaGroupIdField, 0)
+    builder.PrependInt64Slot(39, wishListFullStackGachaGroupIdField, 0)
 
 def AddWishListFullStackGachaGroupIdField(builder, wishListFullStackGachaGroupIdField):
     ShopRecruitExcelAddWishListFullStackGachaGroupIdField(builder, wishListFullStackGachaGroupIdField)
 
 def ShopRecruitExcelAddRecruitSeasonField(builder, recruitSeasonField):
-    builder.PrependInt32Slot(40, recruitSeasonField, 0)
+    builder.PrependInt64Slot(40, recruitSeasonField, 0)
 
 def AddRecruitSeasonField(builder, recruitSeasonField):
     ShopRecruitExcelAddRecruitSeasonField(builder, recruitSeasonField)

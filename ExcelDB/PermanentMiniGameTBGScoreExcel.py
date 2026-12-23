@@ -28,28 +28,28 @@ class PermanentMiniGameTBGScoreExcel(object):
     def PermanentEventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PermanentMiniGameTBGScoreExcel
     def AreaClearScoreField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PermanentMiniGameTBGScoreExcel
     def EncounterScoreField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PermanentMiniGameTBGScoreExcel
     def HiddenBonusField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def PermanentMiniGameTBGScoreExcelStart(builder):
@@ -59,25 +59,25 @@ def Start(builder):
     PermanentMiniGameTBGScoreExcelStart(builder)
 
 def PermanentMiniGameTBGScoreExcelAddPermanentEventContentIdField(builder, permanentEventContentIdField):
-    builder.PrependInt32Slot(0, permanentEventContentIdField, 0)
+    builder.PrependInt64Slot(0, permanentEventContentIdField, 0)
 
 def AddPermanentEventContentIdField(builder, permanentEventContentIdField):
     PermanentMiniGameTBGScoreExcelAddPermanentEventContentIdField(builder, permanentEventContentIdField)
 
 def PermanentMiniGameTBGScoreExcelAddAreaClearScoreField(builder, areaClearScoreField):
-    builder.PrependInt32Slot(1, areaClearScoreField, 0)
+    builder.PrependInt64Slot(1, areaClearScoreField, 0)
 
 def AddAreaClearScoreField(builder, areaClearScoreField):
     PermanentMiniGameTBGScoreExcelAddAreaClearScoreField(builder, areaClearScoreField)
 
 def PermanentMiniGameTBGScoreExcelAddEncounterScoreField(builder, encounterScoreField):
-    builder.PrependInt32Slot(2, encounterScoreField, 0)
+    builder.PrependInt64Slot(2, encounterScoreField, 0)
 
 def AddEncounterScoreField(builder, encounterScoreField):
     PermanentMiniGameTBGScoreExcelAddEncounterScoreField(builder, encounterScoreField)
 
 def PermanentMiniGameTBGScoreExcelAddHiddenBonusField(builder, hiddenBonusField):
-    builder.PrependInt32Slot(3, hiddenBonusField, 0)
+    builder.PrependInt64Slot(3, hiddenBonusField, 0)
 
 def AddHiddenBonusField(builder, hiddenBonusField):
     PermanentMiniGameTBGScoreExcelAddHiddenBonusField(builder, hiddenBonusField)

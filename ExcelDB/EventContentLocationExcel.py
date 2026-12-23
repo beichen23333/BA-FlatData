@@ -28,14 +28,14 @@ class EventContentLocationExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentLocationExcel
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentLocationExcel
@@ -77,14 +77,14 @@ class EventContentLocationExcel(object):
     def ScheduleEventPointCostParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentLocationExcel
     def ScheduleEventPointCostParcelAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentLocationExcel
@@ -98,14 +98,14 @@ class EventContentLocationExcel(object):
     def RewardParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentLocationExcel
     def InformationGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def EventContentLocationExcelStart(builder):
@@ -115,13 +115,13 @@ def Start(builder):
     EventContentLocationExcelStart(builder)
 
 def EventContentLocationExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentLocationExcelAddEventContentIdField(builder, eventContentIdField)
 
 def EventContentLocationExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(1, idField, 0)
+    builder.PrependInt64Slot(1, idField, 0)
 
 def AddIdField(builder, idField):
     EventContentLocationExcelAddIdField(builder, idField)
@@ -157,13 +157,13 @@ def AddScheduleEventPointCostParcelTypeField(builder, scheduleEventPointCostParc
     EventContentLocationExcelAddScheduleEventPointCostParcelTypeField(builder, scheduleEventPointCostParcelTypeField)
 
 def EventContentLocationExcelAddScheduleEventPointCostParcelIdField(builder, scheduleEventPointCostParcelIdField):
-    builder.PrependInt32Slot(7, scheduleEventPointCostParcelIdField, 0)
+    builder.PrependInt64Slot(7, scheduleEventPointCostParcelIdField, 0)
 
 def AddScheduleEventPointCostParcelIdField(builder, scheduleEventPointCostParcelIdField):
     EventContentLocationExcelAddScheduleEventPointCostParcelIdField(builder, scheduleEventPointCostParcelIdField)
 
 def EventContentLocationExcelAddScheduleEventPointCostParcelAmountField(builder, scheduleEventPointCostParcelAmountField):
-    builder.PrependInt32Slot(8, scheduleEventPointCostParcelAmountField, 0)
+    builder.PrependInt64Slot(8, scheduleEventPointCostParcelAmountField, 0)
 
 def AddScheduleEventPointCostParcelAmountField(builder, scheduleEventPointCostParcelAmountField):
     EventContentLocationExcelAddScheduleEventPointCostParcelAmountField(builder, scheduleEventPointCostParcelAmountField)
@@ -175,13 +175,13 @@ def AddRewardParcelTypeField(builder, rewardParcelTypeField):
     EventContentLocationExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
 
 def EventContentLocationExcelAddRewardParcelIdField(builder, rewardParcelIdField):
-    builder.PrependInt32Slot(10, rewardParcelIdField, 0)
+    builder.PrependInt64Slot(10, rewardParcelIdField, 0)
 
 def AddRewardParcelIdField(builder, rewardParcelIdField):
     EventContentLocationExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def EventContentLocationExcelAddInformationGroupIdField(builder, informationGroupIdField):
-    builder.PrependInt32Slot(11, informationGroupIdField, 0)
+    builder.PrependInt64Slot(11, informationGroupIdField, 0)
 
 def AddInformationGroupIdField(builder, informationGroupIdField):
     EventContentLocationExcelAddInformationGroupIdField(builder, informationGroupIdField)

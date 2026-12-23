@@ -28,7 +28,7 @@ class EventContentChangeScenarioExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentChangeScenarioExcel
@@ -42,14 +42,14 @@ class EventContentChangeScenarioExcel(object):
     def ChangeCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentChangeScenarioExcel
     def ScenarioGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def EventContentChangeScenarioExcelStart(builder):
@@ -59,7 +59,7 @@ def Start(builder):
     EventContentChangeScenarioExcelStart(builder)
 
 def EventContentChangeScenarioExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentChangeScenarioExcelAddEventContentIdField(builder, eventContentIdField)
@@ -71,13 +71,13 @@ def AddChangeTypeField(builder, changeTypeField):
     EventContentChangeScenarioExcelAddChangeTypeField(builder, changeTypeField)
 
 def EventContentChangeScenarioExcelAddChangeCountField(builder, changeCountField):
-    builder.PrependInt32Slot(2, changeCountField, 0)
+    builder.PrependInt64Slot(2, changeCountField, 0)
 
 def AddChangeCountField(builder, changeCountField):
     EventContentChangeScenarioExcelAddChangeCountField(builder, changeCountField)
 
 def EventContentChangeScenarioExcelAddScenarioGroupIdField(builder, scenarioGroupIdField):
-    builder.PrependInt32Slot(3, scenarioGroupIdField, 0)
+    builder.PrependInt64Slot(3, scenarioGroupIdField, 0)
 
 def AddScenarioGroupIdField(builder, scenarioGroupIdField):
     EventContentChangeScenarioExcelAddScenarioGroupIdField(builder, scenarioGroupIdField)

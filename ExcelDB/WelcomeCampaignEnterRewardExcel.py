@@ -28,7 +28,7 @@ class WelcomeCampaignEnterRewardExcel(object):
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WelcomeCampaignEnterRewardExcel
@@ -42,14 +42,14 @@ class WelcomeCampaignEnterRewardExcel(object):
     def RewardParcelUniqueIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WelcomeCampaignEnterRewardExcel
     def RewardAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def WelcomeCampaignEnterRewardExcelStart(builder):
@@ -59,7 +59,7 @@ def Start(builder):
     WelcomeCampaignEnterRewardExcelStart(builder)
 
 def WelcomeCampaignEnterRewardExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(0, groupIdField, 0)
+    builder.PrependInt64Slot(0, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     WelcomeCampaignEnterRewardExcelAddGroupIdField(builder, groupIdField)
@@ -71,13 +71,13 @@ def AddRewardParcelTypeField(builder, rewardParcelTypeField):
     WelcomeCampaignEnterRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
 
 def WelcomeCampaignEnterRewardExcelAddRewardParcelUniqueIDField(builder, rewardParcelUniqueIDField):
-    builder.PrependInt32Slot(2, rewardParcelUniqueIDField, 0)
+    builder.PrependInt64Slot(2, rewardParcelUniqueIDField, 0)
 
 def AddRewardParcelUniqueIDField(builder, rewardParcelUniqueIDField):
     WelcomeCampaignEnterRewardExcelAddRewardParcelUniqueIDField(builder, rewardParcelUniqueIDField)
 
 def WelcomeCampaignEnterRewardExcelAddRewardAmountField(builder, rewardAmountField):
-    builder.PrependInt32Slot(3, rewardAmountField, 0)
+    builder.PrependInt64Slot(3, rewardAmountField, 0)
 
 def AddRewardAmountField(builder, rewardAmountField):
     WelcomeCampaignEnterRewardExcelAddRewardAmountField(builder, rewardAmountField)

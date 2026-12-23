@@ -28,7 +28,7 @@ class ObstacleExcel(object):
     def IndexField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ObstacleExcel
@@ -90,14 +90,14 @@ class ObstacleExcel(object):
     def HpField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ObstacleExcel
     def MaxHpField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ObstacleExcel
@@ -234,14 +234,14 @@ class ObstacleExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ObstacleExcel
     def SubObstacleIDFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ObstacleExcel
@@ -263,7 +263,7 @@ def Start(builder):
     ObstacleExcelStart(builder)
 
 def ObstacleExcelAddIndexField(builder, indexField):
-    builder.PrependInt32Slot(0, indexField, 0)
+    builder.PrependInt64Slot(0, indexField, 0)
 
 def AddIndexField(builder, indexField):
     ObstacleExcelAddIndexField(builder, indexField)
@@ -305,13 +305,13 @@ def AddZField(builder, zField):
     ObstacleExcelAddZField(builder, zField)
 
 def ObstacleExcelAddHpField(builder, hpField):
-    builder.PrependInt32Slot(6, hpField, 0)
+    builder.PrependInt64Slot(6, hpField, 0)
 
 def AddHpField(builder, hpField):
     ObstacleExcelAddHpField(builder, hpField)
 
 def ObstacleExcelAddMaxHpField(builder, maxHpField):
-    builder.PrependInt32Slot(7, maxHpField, 0)
+    builder.PrependInt64Slot(7, maxHpField, 0)
 
 def AddMaxHpField(builder, maxHpField):
     ObstacleExcelAddMaxHpField(builder, maxHpField)
@@ -389,7 +389,7 @@ def AddSubObstacleIDField(builder, subObstacleIDField):
     ObstacleExcelAddSubObstacleIDField(builder, subObstacleIDField)
 
 def ObstacleExcelStartSubObstacleIDFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartSubObstacleIDFieldVector(builder, numElems: int) -> int:
     return ObstacleExcelStartSubObstacleIDFieldVector(builder, numElems)

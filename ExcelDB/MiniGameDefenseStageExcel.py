@@ -28,7 +28,7 @@ class MiniGameDefenseStageExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDefenseStageExcel
@@ -42,7 +42,7 @@ class MiniGameDefenseStageExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDefenseStageExcel
@@ -77,7 +77,7 @@ class MiniGameDefenseStageExcel(object):
     def PrevStageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDefenseStageExcel
@@ -91,7 +91,7 @@ class MiniGameDefenseStageExcel(object):
     def BattleDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDefenseStageExcel
@@ -105,7 +105,7 @@ class MiniGameDefenseStageExcel(object):
     def StageEnterCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDefenseStageExcel
@@ -119,7 +119,7 @@ class MiniGameDefenseStageExcel(object):
     def EventContentStageRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDefenseStageExcel
@@ -127,14 +127,14 @@ class MiniGameDefenseStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MiniGameDefenseStageExcel
     def EnterScenarioGroupIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MiniGameDefenseStageExcel
@@ -154,14 +154,14 @@ class MiniGameDefenseStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MiniGameDefenseStageExcel
     def ClearScenarioGroupIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MiniGameDefenseStageExcel
@@ -194,7 +194,7 @@ class MiniGameDefenseStageExcel(object):
     def GroundIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(40))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDefenseStageExcel
@@ -276,14 +276,14 @@ class MiniGameDefenseStageExcel(object):
     def FixedEchelonField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(52))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDefenseStageExcel
     def MininageDefenseFixedStatIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(54))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameDefenseStageExcel
@@ -300,7 +300,7 @@ def Start(builder):
     MiniGameDefenseStageExcelStart(builder)
 
 def MiniGameDefenseStageExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     MiniGameDefenseStageExcelAddIdField(builder, idField)
@@ -312,7 +312,7 @@ def AddNameField(builder, nameField):
     MiniGameDefenseStageExcelAddNameField(builder, nameField)
 
 def MiniGameDefenseStageExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(2, eventContentIdField, 0)
+    builder.PrependInt64Slot(2, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MiniGameDefenseStageExcelAddEventContentIdField(builder, eventContentIdField)
@@ -342,7 +342,7 @@ def AddStageDisplayField(builder, stageDisplayField):
     MiniGameDefenseStageExcelAddStageDisplayField(builder, stageDisplayField)
 
 def MiniGameDefenseStageExcelAddPrevStageIdField(builder, prevStageIdField):
-    builder.PrependInt32Slot(7, prevStageIdField, 0)
+    builder.PrependInt64Slot(7, prevStageIdField, 0)
 
 def AddPrevStageIdField(builder, prevStageIdField):
     MiniGameDefenseStageExcelAddPrevStageIdField(builder, prevStageIdField)
@@ -354,7 +354,7 @@ def AddEchelonExtensionTypeField(builder, echelonExtensionTypeField):
     MiniGameDefenseStageExcelAddEchelonExtensionTypeField(builder, echelonExtensionTypeField)
 
 def MiniGameDefenseStageExcelAddBattleDurationField(builder, battleDurationField):
-    builder.PrependInt32Slot(9, battleDurationField, 0)
+    builder.PrependInt64Slot(9, battleDurationField, 0)
 
 def AddBattleDurationField(builder, battleDurationField):
     MiniGameDefenseStageExcelAddBattleDurationField(builder, battleDurationField)
@@ -366,7 +366,7 @@ def AddStageEnterCostTypeField(builder, stageEnterCostTypeField):
     MiniGameDefenseStageExcelAddStageEnterCostTypeField(builder, stageEnterCostTypeField)
 
 def MiniGameDefenseStageExcelAddStageEnterCostIdField(builder, stageEnterCostIdField):
-    builder.PrependInt32Slot(11, stageEnterCostIdField, 0)
+    builder.PrependInt64Slot(11, stageEnterCostIdField, 0)
 
 def AddStageEnterCostIdField(builder, stageEnterCostIdField):
     MiniGameDefenseStageExcelAddStageEnterCostIdField(builder, stageEnterCostIdField)
@@ -378,7 +378,7 @@ def AddStageEnterCostAmountField(builder, stageEnterCostAmountField):
     MiniGameDefenseStageExcelAddStageEnterCostAmountField(builder, stageEnterCostAmountField)
 
 def MiniGameDefenseStageExcelAddEventContentStageRewardIdField(builder, eventContentStageRewardIdField):
-    builder.PrependInt32Slot(13, eventContentStageRewardIdField, 0)
+    builder.PrependInt64Slot(13, eventContentStageRewardIdField, 0)
 
 def AddEventContentStageRewardIdField(builder, eventContentStageRewardIdField):
     MiniGameDefenseStageExcelAddEventContentStageRewardIdField(builder, eventContentStageRewardIdField)
@@ -390,7 +390,7 @@ def AddEnterScenarioGroupIdField(builder, enterScenarioGroupIdField):
     MiniGameDefenseStageExcelAddEnterScenarioGroupIdField(builder, enterScenarioGroupIdField)
 
 def MiniGameDefenseStageExcelStartEnterScenarioGroupIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartEnterScenarioGroupIdFieldVector(builder, numElems: int) -> int:
     return MiniGameDefenseStageExcelStartEnterScenarioGroupIdFieldVector(builder, numElems)
@@ -402,7 +402,7 @@ def AddClearScenarioGroupIdField(builder, clearScenarioGroupIdField):
     MiniGameDefenseStageExcelAddClearScenarioGroupIdField(builder, clearScenarioGroupIdField)
 
 def MiniGameDefenseStageExcelStartClearScenarioGroupIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartClearScenarioGroupIdFieldVector(builder, numElems: int) -> int:
     return MiniGameDefenseStageExcelStartClearScenarioGroupIdFieldVector(builder, numElems)
@@ -420,7 +420,7 @@ def AddRecommandLevelField(builder, recommandLevelField):
     MiniGameDefenseStageExcelAddRecommandLevelField(builder, recommandLevelField)
 
 def MiniGameDefenseStageExcelAddGroundIDField(builder, groundIDField):
-    builder.PrependInt32Slot(18, groundIDField, 0)
+    builder.PrependInt64Slot(18, groundIDField, 0)
 
 def AddGroundIDField(builder, groundIDField):
     MiniGameDefenseStageExcelAddGroundIDField(builder, groundIDField)
@@ -468,13 +468,13 @@ def AddDefenseFormationBGPrefabScaleField(builder, defenseFormationBGPrefabScale
     MiniGameDefenseStageExcelAddDefenseFormationBGPrefabScaleField(builder, defenseFormationBGPrefabScaleField)
 
 def MiniGameDefenseStageExcelAddFixedEchelonField(builder, fixedEchelonField):
-    builder.PrependInt32Slot(24, fixedEchelonField, 0)
+    builder.PrependInt64Slot(24, fixedEchelonField, 0)
 
 def AddFixedEchelonField(builder, fixedEchelonField):
     MiniGameDefenseStageExcelAddFixedEchelonField(builder, fixedEchelonField)
 
 def MiniGameDefenseStageExcelAddMininageDefenseFixedStatIdField(builder, mininageDefenseFixedStatIdField):
-    builder.PrependInt32Slot(25, mininageDefenseFixedStatIdField, 0)
+    builder.PrependInt64Slot(25, mininageDefenseFixedStatIdField, 0)
 
 def AddMininageDefenseFixedStatIdField(builder, mininageDefenseFixedStatIdField):
     MiniGameDefenseStageExcelAddMininageDefenseFixedStatIdField(builder, mininageDefenseFixedStatIdField)

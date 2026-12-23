@@ -77,14 +77,14 @@ class ShopInfoExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ShopInfoExcel
     def CostParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ShopInfoExcel
@@ -103,7 +103,7 @@ class ShopInfoExcel(object):
     def AutoRefreshCoolTimeField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopInfoExcel
@@ -124,7 +124,7 @@ class ShopInfoExcel(object):
     def RefreshAbleCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopInfoExcel
@@ -132,14 +132,14 @@ class ShopInfoExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # ShopInfoExcel
     def GoodsIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # ShopInfoExcel
@@ -193,7 +193,7 @@ class ShopInfoExcel(object):
     def DisplayParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopInfoExcel
@@ -344,13 +344,13 @@ def AddCostParcelIdField(builder, costParcelIdField):
     ShopInfoExcelAddCostParcelIdField(builder, costParcelIdField)
 
 def ShopInfoExcelStartCostParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartCostParcelIdFieldVector(builder, numElems: int) -> int:
     return ShopInfoExcelStartCostParcelIdFieldVector(builder, numElems)
 
 def ShopInfoExcelAddAutoRefreshCoolTimeField(builder, autoRefreshCoolTimeField):
-    builder.PrependInt32Slot(5, autoRefreshCoolTimeField, 0)
+    builder.PrependInt64Slot(5, autoRefreshCoolTimeField, 0)
 
 def AddAutoRefreshCoolTimeField(builder, autoRefreshCoolTimeField):
     ShopInfoExcelAddAutoRefreshCoolTimeField(builder, autoRefreshCoolTimeField)
@@ -368,7 +368,7 @@ def AddShopRefreshPeriodTypeField(builder, shopRefreshPeriodTypeField):
     ShopInfoExcelAddShopRefreshPeriodTypeField(builder, shopRefreshPeriodTypeField)
 
 def ShopInfoExcelAddRefreshAbleCountField(builder, refreshAbleCountField):
-    builder.PrependInt32Slot(8, refreshAbleCountField, 0)
+    builder.PrependInt64Slot(8, refreshAbleCountField, 0)
 
 def AddRefreshAbleCountField(builder, refreshAbleCountField):
     ShopInfoExcelAddRefreshAbleCountField(builder, refreshAbleCountField)
@@ -380,7 +380,7 @@ def AddGoodsIdField(builder, goodsIdField):
     ShopInfoExcelAddGoodsIdField(builder, goodsIdField)
 
 def ShopInfoExcelStartGoodsIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartGoodsIdFieldVector(builder, numElems: int) -> int:
     return ShopInfoExcelStartGoodsIdFieldVector(builder, numElems)
@@ -416,7 +416,7 @@ def AddDisplayParcelTypeField(builder, displayParcelTypeField):
     ShopInfoExcelAddDisplayParcelTypeField(builder, displayParcelTypeField)
 
 def ShopInfoExcelAddDisplayParcelIdField(builder, displayParcelIdField):
-    builder.PrependInt32Slot(15, displayParcelIdField, 0)
+    builder.PrependInt64Slot(15, displayParcelIdField, 0)
 
 def AddDisplayParcelIdField(builder, displayParcelIdField):
     ShopInfoExcelAddDisplayParcelIdField(builder, displayParcelIdField)

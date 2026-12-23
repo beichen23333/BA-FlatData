@@ -36,14 +36,14 @@ class EquipmentLevelExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EquipmentLevelExcel
     def TierLevelExpFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EquipmentLevelExcel
@@ -63,14 +63,14 @@ class EquipmentLevelExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EquipmentLevelExcel
     def TotalExpFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EquipmentLevelExcel
@@ -104,7 +104,7 @@ def AddTierLevelExpField(builder, tierLevelExpField):
     EquipmentLevelExcelAddTierLevelExpField(builder, tierLevelExpField)
 
 def EquipmentLevelExcelStartTierLevelExpFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartTierLevelExpFieldVector(builder, numElems: int) -> int:
     return EquipmentLevelExcelStartTierLevelExpFieldVector(builder, numElems)
@@ -116,7 +116,7 @@ def AddTotalExpField(builder, totalExpField):
     EquipmentLevelExcelAddTotalExpField(builder, totalExpField)
 
 def EquipmentLevelExcelStartTotalExpFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartTotalExpFieldVector(builder, numElems: int) -> int:
     return EquipmentLevelExcelStartTotalExpFieldVector(builder, numElems)

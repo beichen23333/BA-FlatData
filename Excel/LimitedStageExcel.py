@@ -28,7 +28,7 @@ class LimitedStageExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # LimitedStageExcel
@@ -42,7 +42,7 @@ class LimitedStageExcel(object):
     def SeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # LimitedStageExcel
@@ -70,28 +70,28 @@ class LimitedStageExcel(object):
     def PrevStageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # LimitedStageExcel
     def OpenDateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # LimitedStageExcel
     def OpenEventPointField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # LimitedStageExcel
     def BattleDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # LimitedStageExcel
@@ -105,7 +105,7 @@ class LimitedStageExcel(object):
     def StageEnterCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # LimitedStageExcel
@@ -126,14 +126,14 @@ class LimitedStageExcel(object):
     def StarConditionTacticRankSCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # LimitedStageExcel
     def StarConditionTurnCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # LimitedStageExcel
@@ -141,14 +141,14 @@ class LimitedStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # LimitedStageExcel
     def EnterScenarioGroupIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # LimitedStageExcel
@@ -168,14 +168,14 @@ class LimitedStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # LimitedStageExcel
     def ClearScenarioGroupIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # LimitedStageExcel
@@ -208,7 +208,7 @@ class LimitedStageExcel(object):
     def StageRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # LimitedStageExcel
@@ -236,7 +236,7 @@ class LimitedStageExcel(object):
     def BgmIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(52))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # LimitedStageExcel
@@ -250,7 +250,7 @@ class LimitedStageExcel(object):
     def GroundIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(56))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # LimitedStageExcel
@@ -264,7 +264,7 @@ class LimitedStageExcel(object):
     def BGMIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(60))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # LimitedStageExcel
@@ -278,7 +278,7 @@ class LimitedStageExcel(object):
     def BuffContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(64))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # LimitedStageExcel
@@ -295,7 +295,7 @@ def Start(builder):
     LimitedStageExcelStart(builder)
 
 def LimitedStageExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     LimitedStageExcelAddIdField(builder, idField)
@@ -307,7 +307,7 @@ def AddNameField(builder, nameField):
     LimitedStageExcelAddNameField(builder, nameField)
 
 def LimitedStageExcelAddSeasonIdField(builder, seasonIdField):
-    builder.PrependInt32Slot(2, seasonIdField, 0)
+    builder.PrependInt64Slot(2, seasonIdField, 0)
 
 def AddSeasonIdField(builder, seasonIdField):
     LimitedStageExcelAddSeasonIdField(builder, seasonIdField)
@@ -331,25 +331,25 @@ def AddStageDisplayField(builder, stageDisplayField):
     LimitedStageExcelAddStageDisplayField(builder, stageDisplayField)
 
 def LimitedStageExcelAddPrevStageIdField(builder, prevStageIdField):
-    builder.PrependInt32Slot(6, prevStageIdField, 0)
+    builder.PrependInt64Slot(6, prevStageIdField, 0)
 
 def AddPrevStageIdField(builder, prevStageIdField):
     LimitedStageExcelAddPrevStageIdField(builder, prevStageIdField)
 
 def LimitedStageExcelAddOpenDateField(builder, openDateField):
-    builder.PrependInt32Slot(7, openDateField, 0)
+    builder.PrependInt64Slot(7, openDateField, 0)
 
 def AddOpenDateField(builder, openDateField):
     LimitedStageExcelAddOpenDateField(builder, openDateField)
 
 def LimitedStageExcelAddOpenEventPointField(builder, openEventPointField):
-    builder.PrependInt32Slot(8, openEventPointField, 0)
+    builder.PrependInt64Slot(8, openEventPointField, 0)
 
 def AddOpenEventPointField(builder, openEventPointField):
     LimitedStageExcelAddOpenEventPointField(builder, openEventPointField)
 
 def LimitedStageExcelAddBattleDurationField(builder, battleDurationField):
-    builder.PrependInt32Slot(9, battleDurationField, 0)
+    builder.PrependInt64Slot(9, battleDurationField, 0)
 
 def AddBattleDurationField(builder, battleDurationField):
     LimitedStageExcelAddBattleDurationField(builder, battleDurationField)
@@ -361,7 +361,7 @@ def AddStageEnterCostTypeField(builder, stageEnterCostTypeField):
     LimitedStageExcelAddStageEnterCostTypeField(builder, stageEnterCostTypeField)
 
 def LimitedStageExcelAddStageEnterCostIdField(builder, stageEnterCostIdField):
-    builder.PrependInt32Slot(11, stageEnterCostIdField, 0)
+    builder.PrependInt64Slot(11, stageEnterCostIdField, 0)
 
 def AddStageEnterCostIdField(builder, stageEnterCostIdField):
     LimitedStageExcelAddStageEnterCostIdField(builder, stageEnterCostIdField)
@@ -379,13 +379,13 @@ def AddStageEnterEchelonCountField(builder, stageEnterEchelonCountField):
     LimitedStageExcelAddStageEnterEchelonCountField(builder, stageEnterEchelonCountField)
 
 def LimitedStageExcelAddStarConditionTacticRankSCountField(builder, starConditionTacticRankSCountField):
-    builder.PrependInt32Slot(14, starConditionTacticRankSCountField, 0)
+    builder.PrependInt64Slot(14, starConditionTacticRankSCountField, 0)
 
 def AddStarConditionTacticRankSCountField(builder, starConditionTacticRankSCountField):
     LimitedStageExcelAddStarConditionTacticRankSCountField(builder, starConditionTacticRankSCountField)
 
 def LimitedStageExcelAddStarConditionTurnCountField(builder, starConditionTurnCountField):
-    builder.PrependInt32Slot(15, starConditionTurnCountField, 0)
+    builder.PrependInt64Slot(15, starConditionTurnCountField, 0)
 
 def AddStarConditionTurnCountField(builder, starConditionTurnCountField):
     LimitedStageExcelAddStarConditionTurnCountField(builder, starConditionTurnCountField)
@@ -397,7 +397,7 @@ def AddEnterScenarioGroupIdField(builder, enterScenarioGroupIdField):
     LimitedStageExcelAddEnterScenarioGroupIdField(builder, enterScenarioGroupIdField)
 
 def LimitedStageExcelStartEnterScenarioGroupIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartEnterScenarioGroupIdFieldVector(builder, numElems: int) -> int:
     return LimitedStageExcelStartEnterScenarioGroupIdFieldVector(builder, numElems)
@@ -409,7 +409,7 @@ def AddClearScenarioGroupIdField(builder, clearScenarioGroupIdField):
     LimitedStageExcelAddClearScenarioGroupIdField(builder, clearScenarioGroupIdField)
 
 def LimitedStageExcelStartClearScenarioGroupIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartClearScenarioGroupIdFieldVector(builder, numElems: int) -> int:
     return LimitedStageExcelStartClearScenarioGroupIdFieldVector(builder, numElems)
@@ -427,7 +427,7 @@ def AddStrategyMapBGField(builder, strategyMapBGField):
     LimitedStageExcelAddStrategyMapBGField(builder, strategyMapBGField)
 
 def LimitedStageExcelAddStageRewardIdField(builder, stageRewardIdField):
-    builder.PrependInt32Slot(20, stageRewardIdField, 0)
+    builder.PrependInt64Slot(20, stageRewardIdField, 0)
 
 def AddStageRewardIdField(builder, stageRewardIdField):
     LimitedStageExcelAddStageRewardIdField(builder, stageRewardIdField)
@@ -451,7 +451,7 @@ def AddRecommandLevelField(builder, recommandLevelField):
     LimitedStageExcelAddRecommandLevelField(builder, recommandLevelField)
 
 def LimitedStageExcelAddBgmIdField(builder, bgmIdField):
-    builder.PrependInt32Slot(24, bgmIdField, 0)
+    builder.PrependInt64Slot(24, bgmIdField, 0)
 
 def AddBgmIdField(builder, bgmIdField):
     LimitedStageExcelAddBgmIdField(builder, bgmIdField)
@@ -463,7 +463,7 @@ def AddStrategyEnvironmentField(builder, strategyEnvironmentField):
     LimitedStageExcelAddStrategyEnvironmentField(builder, strategyEnvironmentField)
 
 def LimitedStageExcelAddGroundIDField(builder, groundIDField):
-    builder.PrependInt32Slot(26, groundIDField, 0)
+    builder.PrependInt64Slot(26, groundIDField, 0)
 
 def AddGroundIDField(builder, groundIDField):
     LimitedStageExcelAddGroundIDField(builder, groundIDField)
@@ -475,7 +475,7 @@ def AddContentTypeField(builder, contentTypeField):
     LimitedStageExcelAddContentTypeField(builder, contentTypeField)
 
 def LimitedStageExcelAddBGMIdField(builder, bGMIdField):
-    builder.PrependInt32Slot(28, bGMIdField, 0)
+    builder.PrependInt64Slot(28, bGMIdField, 0)
 
 def AddBGMIdField(builder, bGMIdField):
     LimitedStageExcelAddBGMIdField(builder, bGMIdField)
@@ -487,7 +487,7 @@ def AddInstantClearField(builder, instantClearField):
     LimitedStageExcelAddInstantClearField(builder, instantClearField)
 
 def LimitedStageExcelAddBuffContentIdField(builder, buffContentIdField):
-    builder.PrependInt32Slot(30, buffContentIdField, 0)
+    builder.PrependInt64Slot(30, buffContentIdField, 0)
 
 def AddBuffContentIdField(builder, buffContentIdField):
     LimitedStageExcelAddBuffContentIdField(builder, buffContentIdField)

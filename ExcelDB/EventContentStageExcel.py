@@ -28,7 +28,7 @@ class EventContentStageExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentStageExcel
@@ -42,7 +42,7 @@ class EventContentStageExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentStageExcel
@@ -70,42 +70,42 @@ class EventContentStageExcel(object):
     def PrevStageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentStageExcel
     def OpenDateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentStageExcel
     def OpenEventPointField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentStageExcel
     def OpenConditionScenarioPermanentSubEventIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentStageExcel
     def PrevStageSubEventIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentStageExcel
     def OpenConditionScenarioIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentStageExcel
@@ -119,14 +119,14 @@ class EventContentStageExcel(object):
     def OpenConditionContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentStageExcel
     def BattleDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentStageExcel
@@ -140,7 +140,7 @@ class EventContentStageExcel(object):
     def StageEnterCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentStageExcel
@@ -161,14 +161,14 @@ class EventContentStageExcel(object):
     def StarConditionTacticRankSCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(42))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentStageExcel
     def StarConditionTurnCountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(44))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentStageExcel
@@ -176,14 +176,14 @@ class EventContentStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(46))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EventContentStageExcel
     def EnterScenarioGroupIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(46))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EventContentStageExcel
@@ -203,14 +203,14 @@ class EventContentStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EventContentStageExcel
     def ClearScenarioGroupIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(48))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EventContentStageExcel
@@ -243,7 +243,7 @@ class EventContentStageExcel(object):
     def EventContentStageRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(54))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentStageExcel
@@ -271,7 +271,7 @@ class EventContentStageExcel(object):
     def BgmIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(62))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentStageExcel
@@ -285,7 +285,7 @@ class EventContentStageExcel(object):
     def GroundIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(66))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentStageExcel
@@ -299,7 +299,7 @@ class EventContentStageExcel(object):
     def BGMIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(70))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentStageExcel
@@ -313,14 +313,14 @@ class EventContentStageExcel(object):
     def BuffContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(74))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentStageExcel
     def FixedEchelonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(76))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentStageExcel
@@ -419,7 +419,7 @@ def Start(builder):
     EventContentStageExcelStart(builder)
 
 def EventContentStageExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     EventContentStageExcelAddIdField(builder, idField)
@@ -431,7 +431,7 @@ def AddNameField(builder, nameField):
     EventContentStageExcelAddNameField(builder, nameField)
 
 def EventContentStageExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(2, eventContentIdField, 0)
+    builder.PrependInt64Slot(2, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentStageExcelAddEventContentIdField(builder, eventContentIdField)
@@ -455,37 +455,37 @@ def AddStageDisplayField(builder, stageDisplayField):
     EventContentStageExcelAddStageDisplayField(builder, stageDisplayField)
 
 def EventContentStageExcelAddPrevStageIdField(builder, prevStageIdField):
-    builder.PrependInt32Slot(6, prevStageIdField, 0)
+    builder.PrependInt64Slot(6, prevStageIdField, 0)
 
 def AddPrevStageIdField(builder, prevStageIdField):
     EventContentStageExcelAddPrevStageIdField(builder, prevStageIdField)
 
 def EventContentStageExcelAddOpenDateField(builder, openDateField):
-    builder.PrependInt32Slot(7, openDateField, 0)
+    builder.PrependInt64Slot(7, openDateField, 0)
 
 def AddOpenDateField(builder, openDateField):
     EventContentStageExcelAddOpenDateField(builder, openDateField)
 
 def EventContentStageExcelAddOpenEventPointField(builder, openEventPointField):
-    builder.PrependInt32Slot(8, openEventPointField, 0)
+    builder.PrependInt64Slot(8, openEventPointField, 0)
 
 def AddOpenEventPointField(builder, openEventPointField):
     EventContentStageExcelAddOpenEventPointField(builder, openEventPointField)
 
 def EventContentStageExcelAddOpenConditionScenarioPermanentSubEventIdField(builder, openConditionScenarioPermanentSubEventIdField):
-    builder.PrependInt32Slot(9, openConditionScenarioPermanentSubEventIdField, 0)
+    builder.PrependInt64Slot(9, openConditionScenarioPermanentSubEventIdField, 0)
 
 def AddOpenConditionScenarioPermanentSubEventIdField(builder, openConditionScenarioPermanentSubEventIdField):
     EventContentStageExcelAddOpenConditionScenarioPermanentSubEventIdField(builder, openConditionScenarioPermanentSubEventIdField)
 
 def EventContentStageExcelAddPrevStageSubEventIdField(builder, prevStageSubEventIdField):
-    builder.PrependInt32Slot(10, prevStageSubEventIdField, 0)
+    builder.PrependInt64Slot(10, prevStageSubEventIdField, 0)
 
 def AddPrevStageSubEventIdField(builder, prevStageSubEventIdField):
     EventContentStageExcelAddPrevStageSubEventIdField(builder, prevStageSubEventIdField)
 
 def EventContentStageExcelAddOpenConditionScenarioIdField(builder, openConditionScenarioIdField):
-    builder.PrependInt32Slot(11, openConditionScenarioIdField, 0)
+    builder.PrependInt64Slot(11, openConditionScenarioIdField, 0)
 
 def AddOpenConditionScenarioIdField(builder, openConditionScenarioIdField):
     EventContentStageExcelAddOpenConditionScenarioIdField(builder, openConditionScenarioIdField)
@@ -497,13 +497,13 @@ def AddOpenConditionContentTypeField(builder, openConditionContentTypeField):
     EventContentStageExcelAddOpenConditionContentTypeField(builder, openConditionContentTypeField)
 
 def EventContentStageExcelAddOpenConditionContentIdField(builder, openConditionContentIdField):
-    builder.PrependInt32Slot(13, openConditionContentIdField, 0)
+    builder.PrependInt64Slot(13, openConditionContentIdField, 0)
 
 def AddOpenConditionContentIdField(builder, openConditionContentIdField):
     EventContentStageExcelAddOpenConditionContentIdField(builder, openConditionContentIdField)
 
 def EventContentStageExcelAddBattleDurationField(builder, battleDurationField):
-    builder.PrependInt32Slot(14, battleDurationField, 0)
+    builder.PrependInt64Slot(14, battleDurationField, 0)
 
 def AddBattleDurationField(builder, battleDurationField):
     EventContentStageExcelAddBattleDurationField(builder, battleDurationField)
@@ -515,7 +515,7 @@ def AddStageEnterCostTypeField(builder, stageEnterCostTypeField):
     EventContentStageExcelAddStageEnterCostTypeField(builder, stageEnterCostTypeField)
 
 def EventContentStageExcelAddStageEnterCostIdField(builder, stageEnterCostIdField):
-    builder.PrependInt32Slot(16, stageEnterCostIdField, 0)
+    builder.PrependInt64Slot(16, stageEnterCostIdField, 0)
 
 def AddStageEnterCostIdField(builder, stageEnterCostIdField):
     EventContentStageExcelAddStageEnterCostIdField(builder, stageEnterCostIdField)
@@ -533,13 +533,13 @@ def AddStageEnterEchelonCountField(builder, stageEnterEchelonCountField):
     EventContentStageExcelAddStageEnterEchelonCountField(builder, stageEnterEchelonCountField)
 
 def EventContentStageExcelAddStarConditionTacticRankSCountField(builder, starConditionTacticRankSCountField):
-    builder.PrependInt32Slot(19, starConditionTacticRankSCountField, 0)
+    builder.PrependInt64Slot(19, starConditionTacticRankSCountField, 0)
 
 def AddStarConditionTacticRankSCountField(builder, starConditionTacticRankSCountField):
     EventContentStageExcelAddStarConditionTacticRankSCountField(builder, starConditionTacticRankSCountField)
 
 def EventContentStageExcelAddStarConditionTurnCountField(builder, starConditionTurnCountField):
-    builder.PrependInt32Slot(20, starConditionTurnCountField, 0)
+    builder.PrependInt64Slot(20, starConditionTurnCountField, 0)
 
 def AddStarConditionTurnCountField(builder, starConditionTurnCountField):
     EventContentStageExcelAddStarConditionTurnCountField(builder, starConditionTurnCountField)
@@ -551,7 +551,7 @@ def AddEnterScenarioGroupIdField(builder, enterScenarioGroupIdField):
     EventContentStageExcelAddEnterScenarioGroupIdField(builder, enterScenarioGroupIdField)
 
 def EventContentStageExcelStartEnterScenarioGroupIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartEnterScenarioGroupIdFieldVector(builder, numElems: int) -> int:
     return EventContentStageExcelStartEnterScenarioGroupIdFieldVector(builder, numElems)
@@ -563,7 +563,7 @@ def AddClearScenarioGroupIdField(builder, clearScenarioGroupIdField):
     EventContentStageExcelAddClearScenarioGroupIdField(builder, clearScenarioGroupIdField)
 
 def EventContentStageExcelStartClearScenarioGroupIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartClearScenarioGroupIdFieldVector(builder, numElems: int) -> int:
     return EventContentStageExcelStartClearScenarioGroupIdFieldVector(builder, numElems)
@@ -581,7 +581,7 @@ def AddStrategyMapBGField(builder, strategyMapBGField):
     EventContentStageExcelAddStrategyMapBGField(builder, strategyMapBGField)
 
 def EventContentStageExcelAddEventContentStageRewardIdField(builder, eventContentStageRewardIdField):
-    builder.PrependInt32Slot(25, eventContentStageRewardIdField, 0)
+    builder.PrependInt64Slot(25, eventContentStageRewardIdField, 0)
 
 def AddEventContentStageRewardIdField(builder, eventContentStageRewardIdField):
     EventContentStageExcelAddEventContentStageRewardIdField(builder, eventContentStageRewardIdField)
@@ -605,7 +605,7 @@ def AddRecommandLevelField(builder, recommandLevelField):
     EventContentStageExcelAddRecommandLevelField(builder, recommandLevelField)
 
 def EventContentStageExcelAddBgmIdField(builder, bgmIdField):
-    builder.PrependInt32Slot(29, bgmIdField, 0)
+    builder.PrependInt64Slot(29, bgmIdField, 0)
 
 def AddBgmIdField(builder, bgmIdField):
     EventContentStageExcelAddBgmIdField(builder, bgmIdField)
@@ -617,7 +617,7 @@ def AddStrategyEnvironmentField(builder, strategyEnvironmentField):
     EventContentStageExcelAddStrategyEnvironmentField(builder, strategyEnvironmentField)
 
 def EventContentStageExcelAddGroundIDField(builder, groundIDField):
-    builder.PrependInt32Slot(31, groundIDField, 0)
+    builder.PrependInt64Slot(31, groundIDField, 0)
 
 def AddGroundIDField(builder, groundIDField):
     EventContentStageExcelAddGroundIDField(builder, groundIDField)
@@ -629,7 +629,7 @@ def AddContentTypeField(builder, contentTypeField):
     EventContentStageExcelAddContentTypeField(builder, contentTypeField)
 
 def EventContentStageExcelAddBGMIdField(builder, bGMIdField):
-    builder.PrependInt32Slot(33, bGMIdField, 0)
+    builder.PrependInt64Slot(33, bGMIdField, 0)
 
 def AddBGMIdField(builder, bGMIdField):
     EventContentStageExcelAddBGMIdField(builder, bGMIdField)
@@ -641,13 +641,13 @@ def AddInstantClearField(builder, instantClearField):
     EventContentStageExcelAddInstantClearField(builder, instantClearField)
 
 def EventContentStageExcelAddBuffContentIdField(builder, buffContentIdField):
-    builder.PrependInt32Slot(35, buffContentIdField, 0)
+    builder.PrependInt64Slot(35, buffContentIdField, 0)
 
 def AddBuffContentIdField(builder, buffContentIdField):
     EventContentStageExcelAddBuffContentIdField(builder, buffContentIdField)
 
 def EventContentStageExcelAddFixedEchelonIdField(builder, fixedEchelonIdField):
-    builder.PrependInt32Slot(36, fixedEchelonIdField, 0)
+    builder.PrependInt64Slot(36, fixedEchelonIdField, 0)
 
 def AddFixedEchelonIdField(builder, fixedEchelonIdField):
     EventContentStageExcelAddFixedEchelonIdField(builder, fixedEchelonIdField)

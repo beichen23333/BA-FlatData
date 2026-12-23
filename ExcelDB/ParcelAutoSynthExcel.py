@@ -35,28 +35,28 @@ class ParcelAutoSynthExcel(object):
     def RequireParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ParcelAutoSynthExcel
     def RequireParcelAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ParcelAutoSynthExcel
     def SynthStartAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ParcelAutoSynthExcel
     def SynthEndAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ParcelAutoSynthExcel
@@ -77,14 +77,14 @@ class ParcelAutoSynthExcel(object):
     def ResultParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ParcelAutoSynthExcel
     def ResultParcelAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def ParcelAutoSynthExcelStart(builder):
@@ -100,25 +100,25 @@ def AddRequireParcelTypeField(builder, requireParcelTypeField):
     ParcelAutoSynthExcelAddRequireParcelTypeField(builder, requireParcelTypeField)
 
 def ParcelAutoSynthExcelAddRequireParcelIdField(builder, requireParcelIdField):
-    builder.PrependInt32Slot(1, requireParcelIdField, 0)
+    builder.PrependInt64Slot(1, requireParcelIdField, 0)
 
 def AddRequireParcelIdField(builder, requireParcelIdField):
     ParcelAutoSynthExcelAddRequireParcelIdField(builder, requireParcelIdField)
 
 def ParcelAutoSynthExcelAddRequireParcelAmountField(builder, requireParcelAmountField):
-    builder.PrependInt32Slot(2, requireParcelAmountField, 0)
+    builder.PrependInt64Slot(2, requireParcelAmountField, 0)
 
 def AddRequireParcelAmountField(builder, requireParcelAmountField):
     ParcelAutoSynthExcelAddRequireParcelAmountField(builder, requireParcelAmountField)
 
 def ParcelAutoSynthExcelAddSynthStartAmountField(builder, synthStartAmountField):
-    builder.PrependInt32Slot(3, synthStartAmountField, 0)
+    builder.PrependInt64Slot(3, synthStartAmountField, 0)
 
 def AddSynthStartAmountField(builder, synthStartAmountField):
     ParcelAutoSynthExcelAddSynthStartAmountField(builder, synthStartAmountField)
 
 def ParcelAutoSynthExcelAddSynthEndAmountField(builder, synthEndAmountField):
-    builder.PrependInt32Slot(4, synthEndAmountField, 0)
+    builder.PrependInt64Slot(4, synthEndAmountField, 0)
 
 def AddSynthEndAmountField(builder, synthEndAmountField):
     ParcelAutoSynthExcelAddSynthEndAmountField(builder, synthEndAmountField)
@@ -136,13 +136,13 @@ def AddResultParcelTypeField(builder, resultParcelTypeField):
     ParcelAutoSynthExcelAddResultParcelTypeField(builder, resultParcelTypeField)
 
 def ParcelAutoSynthExcelAddResultParcelIdField(builder, resultParcelIdField):
-    builder.PrependInt32Slot(7, resultParcelIdField, 0)
+    builder.PrependInt64Slot(7, resultParcelIdField, 0)
 
 def AddResultParcelIdField(builder, resultParcelIdField):
     ParcelAutoSynthExcelAddResultParcelIdField(builder, resultParcelIdField)
 
 def ParcelAutoSynthExcelAddResultParcelAmountField(builder, resultParcelAmountField):
-    builder.PrependInt32Slot(8, resultParcelAmountField, 0)
+    builder.PrependInt64Slot(8, resultParcelAmountField, 0)
 
 def AddResultParcelAmountField(builder, resultParcelAmountField):
     ParcelAutoSynthExcelAddResultParcelAmountField(builder, resultParcelAmountField)

@@ -55,7 +55,7 @@ class OpenConditionExcel(object):
     def ShortcutPopupPriorityField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # OpenConditionExcel
@@ -103,21 +103,21 @@ class OpenConditionExcel(object):
     def AccountLevelField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # OpenConditionExcel
     def ScenarioModeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # OpenConditionExcel
     def CampaignStageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # OpenConditionExcel
@@ -138,7 +138,7 @@ class OpenConditionExcel(object):
     def OpenHourField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # OpenConditionExcel
@@ -152,28 +152,28 @@ class OpenConditionExcel(object):
     def CloseHourField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # OpenConditionExcel
     def OpenedCafeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # OpenConditionExcel
     def CafeIdforCafeRankField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # OpenConditionExcel
     def CafeRankField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # OpenConditionExcel
@@ -215,7 +215,7 @@ def StartLockUIFieldVector(builder, numElems: int) -> int:
     return OpenConditionExcelStartLockUIFieldVector(builder, numElems)
 
 def OpenConditionExcelAddShortcutPopupPriorityField(builder, shortcutPopupPriorityField):
-    builder.PrependInt32Slot(2, shortcutPopupPriorityField, 0)
+    builder.PrependInt64Slot(2, shortcutPopupPriorityField, 0)
 
 def AddShortcutPopupPriorityField(builder, shortcutPopupPriorityField):
     OpenConditionExcelAddShortcutPopupPriorityField(builder, shortcutPopupPriorityField)
@@ -251,19 +251,19 @@ def AddHideWhenLockedField(builder, hideWhenLockedField):
     OpenConditionExcelAddHideWhenLockedField(builder, hideWhenLockedField)
 
 def OpenConditionExcelAddAccountLevelField(builder, accountLevelField):
-    builder.PrependInt32Slot(7, accountLevelField, 0)
+    builder.PrependInt64Slot(7, accountLevelField, 0)
 
 def AddAccountLevelField(builder, accountLevelField):
     OpenConditionExcelAddAccountLevelField(builder, accountLevelField)
 
 def OpenConditionExcelAddScenarioModeIdField(builder, scenarioModeIdField):
-    builder.PrependInt32Slot(8, scenarioModeIdField, 0)
+    builder.PrependInt64Slot(8, scenarioModeIdField, 0)
 
 def AddScenarioModeIdField(builder, scenarioModeIdField):
     OpenConditionExcelAddScenarioModeIdField(builder, scenarioModeIdField)
 
 def OpenConditionExcelAddCampaignStageIdField(builder, campaignStageIdField):
-    builder.PrependInt32Slot(9, campaignStageIdField, 0)
+    builder.PrependInt64Slot(9, campaignStageIdField, 0)
 
 def AddCampaignStageIdField(builder, campaignStageIdField):
     OpenConditionExcelAddCampaignStageIdField(builder, campaignStageIdField)
@@ -281,7 +281,7 @@ def AddOpenDayOfWeekField(builder, openDayOfWeekField):
     OpenConditionExcelAddOpenDayOfWeekField(builder, openDayOfWeekField)
 
 def OpenConditionExcelAddOpenHourField(builder, openHourField):
-    builder.PrependInt32Slot(12, openHourField, 0)
+    builder.PrependInt64Slot(12, openHourField, 0)
 
 def AddOpenHourField(builder, openHourField):
     OpenConditionExcelAddOpenHourField(builder, openHourField)
@@ -293,25 +293,25 @@ def AddCloseDayOfWeekField(builder, closeDayOfWeekField):
     OpenConditionExcelAddCloseDayOfWeekField(builder, closeDayOfWeekField)
 
 def OpenConditionExcelAddCloseHourField(builder, closeHourField):
-    builder.PrependInt32Slot(14, closeHourField, 0)
+    builder.PrependInt64Slot(14, closeHourField, 0)
 
 def AddCloseHourField(builder, closeHourField):
     OpenConditionExcelAddCloseHourField(builder, closeHourField)
 
 def OpenConditionExcelAddOpenedCafeIdField(builder, openedCafeIdField):
-    builder.PrependInt32Slot(15, openedCafeIdField, 0)
+    builder.PrependInt64Slot(15, openedCafeIdField, 0)
 
 def AddOpenedCafeIdField(builder, openedCafeIdField):
     OpenConditionExcelAddOpenedCafeIdField(builder, openedCafeIdField)
 
 def OpenConditionExcelAddCafeIdforCafeRankField(builder, cafeIdforCafeRankField):
-    builder.PrependInt32Slot(16, cafeIdforCafeRankField, 0)
+    builder.PrependInt64Slot(16, cafeIdforCafeRankField, 0)
 
 def AddCafeIdforCafeRankField(builder, cafeIdforCafeRankField):
     OpenConditionExcelAddCafeIdforCafeRankField(builder, cafeIdforCafeRankField)
 
 def OpenConditionExcelAddCafeRankField(builder, cafeRankField):
-    builder.PrependInt32Slot(17, cafeRankField, 0)
+    builder.PrependInt64Slot(17, cafeRankField, 0)
 
 def AddCafeRankField(builder, cafeRankField):
     OpenConditionExcelAddCafeRankField(builder, cafeRankField)

@@ -28,28 +28,28 @@ class FieldCurtainCallFreeModeExcel(object):
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldCurtainCallFreeModeExcel
     def OpenDateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldCurtainCallFreeModeExcel
     def SetFieldDateIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldCurtainCallFreeModeExcel
     def SetFieldQuestOpenDateField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def FieldCurtainCallFreeModeExcelStart(builder):
@@ -59,25 +59,25 @@ def Start(builder):
     FieldCurtainCallFreeModeExcelStart(builder)
 
 def FieldCurtainCallFreeModeExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(0, uniqueIdField, 0)
+    builder.PrependInt64Slot(0, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     FieldCurtainCallFreeModeExcelAddUniqueIdField(builder, uniqueIdField)
 
 def FieldCurtainCallFreeModeExcelAddOpenDateField(builder, openDateField):
-    builder.PrependInt32Slot(1, openDateField, 0)
+    builder.PrependInt64Slot(1, openDateField, 0)
 
 def AddOpenDateField(builder, openDateField):
     FieldCurtainCallFreeModeExcelAddOpenDateField(builder, openDateField)
 
 def FieldCurtainCallFreeModeExcelAddSetFieldDateIDField(builder, setFieldDateIDField):
-    builder.PrependInt32Slot(2, setFieldDateIDField, 0)
+    builder.PrependInt64Slot(2, setFieldDateIDField, 0)
 
 def AddSetFieldDateIDField(builder, setFieldDateIDField):
     FieldCurtainCallFreeModeExcelAddSetFieldDateIDField(builder, setFieldDateIDField)
 
 def FieldCurtainCallFreeModeExcelAddSetFieldQuestOpenDateField(builder, setFieldQuestOpenDateField):
-    builder.PrependInt32Slot(3, setFieldQuestOpenDateField, 0)
+    builder.PrependInt64Slot(3, setFieldQuestOpenDateField, 0)
 
 def AddSetFieldQuestOpenDateField(builder, setFieldQuestOpenDateField):
     FieldCurtainCallFreeModeExcelAddSetFieldQuestOpenDateField(builder, setFieldQuestOpenDateField)

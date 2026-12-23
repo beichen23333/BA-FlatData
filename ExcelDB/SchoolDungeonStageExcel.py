@@ -28,7 +28,7 @@ class SchoolDungeonStageExcel(object):
     def StageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SchoolDungeonStageExcel
@@ -49,14 +49,14 @@ class SchoolDungeonStageExcel(object):
     def BattleDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SchoolDungeonStageExcel
     def PrevStageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SchoolDungeonStageExcel
@@ -91,14 +91,14 @@ class SchoolDungeonStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # SchoolDungeonStageExcel
     def StageEnterCostIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # SchoolDungeonStageExcel
@@ -118,14 +118,14 @@ class SchoolDungeonStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # SchoolDungeonStageExcel
     def StageEnterCostAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # SchoolDungeonStageExcel
@@ -145,14 +145,14 @@ class SchoolDungeonStageExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # SchoolDungeonStageExcel
     def StageEnterCostMinimumAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # SchoolDungeonStageExcel
@@ -239,21 +239,21 @@ class SchoolDungeonStageExcel(object):
     def RecommandLevelField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SchoolDungeonStageExcel
     def StageRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SchoolDungeonStageExcel
     def PlayTimeLimitInSecondsField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # SchoolDungeonStageExcel
@@ -277,7 +277,7 @@ def Start(builder):
     SchoolDungeonStageExcelStart(builder)
 
 def SchoolDungeonStageExcelAddStageIdField(builder, stageIdField):
-    builder.PrependInt32Slot(0, stageIdField, 0)
+    builder.PrependInt64Slot(0, stageIdField, 0)
 
 def AddStageIdField(builder, stageIdField):
     SchoolDungeonStageExcelAddStageIdField(builder, stageIdField)
@@ -295,13 +295,13 @@ def AddDifficultyField(builder, difficultyField):
     SchoolDungeonStageExcelAddDifficultyField(builder, difficultyField)
 
 def SchoolDungeonStageExcelAddBattleDurationField(builder, battleDurationField):
-    builder.PrependInt32Slot(3, battleDurationField, 0)
+    builder.PrependInt64Slot(3, battleDurationField, 0)
 
 def AddBattleDurationField(builder, battleDurationField):
     SchoolDungeonStageExcelAddBattleDurationField(builder, battleDurationField)
 
 def SchoolDungeonStageExcelAddPrevStageIdField(builder, prevStageIdField):
-    builder.PrependInt32Slot(4, prevStageIdField, 0)
+    builder.PrependInt64Slot(4, prevStageIdField, 0)
 
 def AddPrevStageIdField(builder, prevStageIdField):
     SchoolDungeonStageExcelAddPrevStageIdField(builder, prevStageIdField)
@@ -325,7 +325,7 @@ def AddStageEnterCostIdField(builder, stageEnterCostIdField):
     SchoolDungeonStageExcelAddStageEnterCostIdField(builder, stageEnterCostIdField)
 
 def SchoolDungeonStageExcelStartStageEnterCostIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartStageEnterCostIdFieldVector(builder, numElems: int) -> int:
     return SchoolDungeonStageExcelStartStageEnterCostIdFieldVector(builder, numElems)
@@ -337,7 +337,7 @@ def AddStageEnterCostAmountField(builder, stageEnterCostAmountField):
     SchoolDungeonStageExcelAddStageEnterCostAmountField(builder, stageEnterCostAmountField)
 
 def SchoolDungeonStageExcelStartStageEnterCostAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartStageEnterCostAmountFieldVector(builder, numElems: int) -> int:
     return SchoolDungeonStageExcelStartStageEnterCostAmountFieldVector(builder, numElems)
@@ -349,7 +349,7 @@ def AddStageEnterCostMinimumAmountField(builder, stageEnterCostMinimumAmountFiel
     SchoolDungeonStageExcelAddStageEnterCostMinimumAmountField(builder, stageEnterCostMinimumAmountField)
 
 def SchoolDungeonStageExcelStartStageEnterCostMinimumAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartStageEnterCostMinimumAmountFieldVector(builder, numElems: int) -> int:
     return SchoolDungeonStageExcelStartStageEnterCostMinimumAmountFieldVector(builder, numElems)
@@ -391,19 +391,19 @@ def AddStageTopographyField(builder, stageTopographyField):
     SchoolDungeonStageExcelAddStageTopographyField(builder, stageTopographyField)
 
 def SchoolDungeonStageExcelAddRecommandLevelField(builder, recommandLevelField):
-    builder.PrependInt32Slot(13, recommandLevelField, 0)
+    builder.PrependInt64Slot(13, recommandLevelField, 0)
 
 def AddRecommandLevelField(builder, recommandLevelField):
     SchoolDungeonStageExcelAddRecommandLevelField(builder, recommandLevelField)
 
 def SchoolDungeonStageExcelAddStageRewardIdField(builder, stageRewardIdField):
-    builder.PrependInt32Slot(14, stageRewardIdField, 0)
+    builder.PrependInt64Slot(14, stageRewardIdField, 0)
 
 def AddStageRewardIdField(builder, stageRewardIdField):
     SchoolDungeonStageExcelAddStageRewardIdField(builder, stageRewardIdField)
 
 def SchoolDungeonStageExcelAddPlayTimeLimitInSecondsField(builder, playTimeLimitInSecondsField):
-    builder.PrependInt32Slot(15, playTimeLimitInSecondsField, 0)
+    builder.PrependInt64Slot(15, playTimeLimitInSecondsField, 0)
 
 def AddPlayTimeLimitInSecondsField(builder, playTimeLimitInSecondsField):
     SchoolDungeonStageExcelAddPlayTimeLimitInSecondsField(builder, playTimeLimitInSecondsField)

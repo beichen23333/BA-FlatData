@@ -28,21 +28,21 @@ class BattlePassFlavorTextExcel(object):
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassFlavorTextExcel
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassFlavorTextExcel
     def TextGroupField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassFlavorTextExcel
@@ -56,7 +56,7 @@ class BattlePassFlavorTextExcel(object):
     def SortField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def BattlePassFlavorTextExcelStart(builder):
@@ -66,19 +66,19 @@ def Start(builder):
     BattlePassFlavorTextExcelStart(builder)
 
 def BattlePassFlavorTextExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(0, groupIdField, 0)
+    builder.PrependInt64Slot(0, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     BattlePassFlavorTextExcelAddGroupIdField(builder, groupIdField)
 
 def BattlePassFlavorTextExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(1, idField, 0)
+    builder.PrependInt64Slot(1, idField, 0)
 
 def AddIdField(builder, idField):
     BattlePassFlavorTextExcelAddIdField(builder, idField)
 
 def BattlePassFlavorTextExcelAddTextGroupField(builder, textGroupField):
-    builder.PrependInt32Slot(2, textGroupField, 0)
+    builder.PrependInt64Slot(2, textGroupField, 0)
 
 def AddTextGroupField(builder, textGroupField):
     BattlePassFlavorTextExcelAddTextGroupField(builder, textGroupField)
@@ -90,7 +90,7 @@ def AddLocalizeCodeIdField(builder, localizeCodeIdField):
     BattlePassFlavorTextExcelAddLocalizeCodeIdField(builder, localizeCodeIdField)
 
 def BattlePassFlavorTextExcelAddSortField(builder, sortField):
-    builder.PrependInt32Slot(4, sortField, 0)
+    builder.PrependInt64Slot(4, sortField, 0)
 
 def AddSortField(builder, sortField):
     BattlePassFlavorTextExcelAddSortField(builder, sortField)

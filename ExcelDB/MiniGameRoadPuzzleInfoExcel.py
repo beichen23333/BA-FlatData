@@ -28,7 +28,7 @@ class MiniGameRoadPuzzleInfoExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRoadPuzzleInfoExcel
@@ -42,21 +42,21 @@ class MiniGameRoadPuzzleInfoExcel(object):
     def EventUseCostIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRoadPuzzleInfoExcel
     def CostGoodsIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRoadPuzzleInfoExcel
     def RailSetRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameRoadPuzzleInfoExcel
@@ -73,7 +73,7 @@ def Start(builder):
     MiniGameRoadPuzzleInfoExcelStart(builder)
 
 def MiniGameRoadPuzzleInfoExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MiniGameRoadPuzzleInfoExcelAddEventContentIdField(builder, eventContentIdField)
@@ -85,19 +85,19 @@ def AddEventUseCostTypeField(builder, eventUseCostTypeField):
     MiniGameRoadPuzzleInfoExcelAddEventUseCostTypeField(builder, eventUseCostTypeField)
 
 def MiniGameRoadPuzzleInfoExcelAddEventUseCostIdField(builder, eventUseCostIdField):
-    builder.PrependInt32Slot(2, eventUseCostIdField, 0)
+    builder.PrependInt64Slot(2, eventUseCostIdField, 0)
 
 def AddEventUseCostIdField(builder, eventUseCostIdField):
     MiniGameRoadPuzzleInfoExcelAddEventUseCostIdField(builder, eventUseCostIdField)
 
 def MiniGameRoadPuzzleInfoExcelAddCostGoodsIdField(builder, costGoodsIdField):
-    builder.PrependInt32Slot(3, costGoodsIdField, 0)
+    builder.PrependInt64Slot(3, costGoodsIdField, 0)
 
 def AddCostGoodsIdField(builder, costGoodsIdField):
     MiniGameRoadPuzzleInfoExcelAddCostGoodsIdField(builder, costGoodsIdField)
 
 def MiniGameRoadPuzzleInfoExcelAddRailSetRewardIdField(builder, railSetRewardIdField):
-    builder.PrependInt32Slot(4, railSetRewardIdField, 0)
+    builder.PrependInt64Slot(4, railSetRewardIdField, 0)
 
 def AddRailSetRewardIdField(builder, railSetRewardIdField):
     MiniGameRoadPuzzleInfoExcelAddRailSetRewardIdField(builder, railSetRewardIdField)

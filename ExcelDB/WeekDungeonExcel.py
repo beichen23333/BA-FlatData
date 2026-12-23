@@ -28,7 +28,7 @@ class WeekDungeonExcel(object):
     def StageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WeekDungeonExcel
@@ -49,14 +49,14 @@ class WeekDungeonExcel(object):
     def BattleDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WeekDungeonExcel
     def PrevStageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WeekDungeonExcel
@@ -91,14 +91,14 @@ class WeekDungeonExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # WeekDungeonExcel
     def StageEnterCostIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # WeekDungeonExcel
@@ -212,35 +212,35 @@ class WeekDungeonExcel(object):
     def RecommandLevelField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WeekDungeonExcel
     def StageRewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WeekDungeonExcel
     def PlayTimeLimitInSecondsField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WeekDungeonExcel
     def BattleRewardExpField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(34))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WeekDungeonExcel
     def BattleRewardPlayerExpField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(36))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # WeekDungeonExcel
@@ -248,14 +248,14 @@ class WeekDungeonExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # WeekDungeonExcel
     def GroupBuffIDFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(38))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # WeekDungeonExcel
@@ -311,7 +311,7 @@ def Start(builder):
     WeekDungeonExcelStart(builder)
 
 def WeekDungeonExcelAddStageIdField(builder, stageIdField):
-    builder.PrependInt32Slot(0, stageIdField, 0)
+    builder.PrependInt64Slot(0, stageIdField, 0)
 
 def AddStageIdField(builder, stageIdField):
     WeekDungeonExcelAddStageIdField(builder, stageIdField)
@@ -329,13 +329,13 @@ def AddDifficultyField(builder, difficultyField):
     WeekDungeonExcelAddDifficultyField(builder, difficultyField)
 
 def WeekDungeonExcelAddBattleDurationField(builder, battleDurationField):
-    builder.PrependInt32Slot(3, battleDurationField, 0)
+    builder.PrependInt64Slot(3, battleDurationField, 0)
 
 def AddBattleDurationField(builder, battleDurationField):
     WeekDungeonExcelAddBattleDurationField(builder, battleDurationField)
 
 def WeekDungeonExcelAddPrevStageIdField(builder, prevStageIdField):
-    builder.PrependInt32Slot(4, prevStageIdField, 0)
+    builder.PrependInt64Slot(4, prevStageIdField, 0)
 
 def AddPrevStageIdField(builder, prevStageIdField):
     WeekDungeonExcelAddPrevStageIdField(builder, prevStageIdField)
@@ -359,7 +359,7 @@ def AddStageEnterCostIdField(builder, stageEnterCostIdField):
     WeekDungeonExcelAddStageEnterCostIdField(builder, stageEnterCostIdField)
 
 def WeekDungeonExcelStartStageEnterCostIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartStageEnterCostIdFieldVector(builder, numElems: int) -> int:
     return WeekDungeonExcelStartStageEnterCostIdFieldVector(builder, numElems)
@@ -413,31 +413,31 @@ def AddStageTopographyField(builder, stageTopographyField):
     WeekDungeonExcelAddStageTopographyField(builder, stageTopographyField)
 
 def WeekDungeonExcelAddRecommandLevelField(builder, recommandLevelField):
-    builder.PrependInt32Slot(12, recommandLevelField, 0)
+    builder.PrependInt64Slot(12, recommandLevelField, 0)
 
 def AddRecommandLevelField(builder, recommandLevelField):
     WeekDungeonExcelAddRecommandLevelField(builder, recommandLevelField)
 
 def WeekDungeonExcelAddStageRewardIdField(builder, stageRewardIdField):
-    builder.PrependInt32Slot(13, stageRewardIdField, 0)
+    builder.PrependInt64Slot(13, stageRewardIdField, 0)
 
 def AddStageRewardIdField(builder, stageRewardIdField):
     WeekDungeonExcelAddStageRewardIdField(builder, stageRewardIdField)
 
 def WeekDungeonExcelAddPlayTimeLimitInSecondsField(builder, playTimeLimitInSecondsField):
-    builder.PrependInt32Slot(14, playTimeLimitInSecondsField, 0)
+    builder.PrependInt64Slot(14, playTimeLimitInSecondsField, 0)
 
 def AddPlayTimeLimitInSecondsField(builder, playTimeLimitInSecondsField):
     WeekDungeonExcelAddPlayTimeLimitInSecondsField(builder, playTimeLimitInSecondsField)
 
 def WeekDungeonExcelAddBattleRewardExpField(builder, battleRewardExpField):
-    builder.PrependInt32Slot(15, battleRewardExpField, 0)
+    builder.PrependInt64Slot(15, battleRewardExpField, 0)
 
 def AddBattleRewardExpField(builder, battleRewardExpField):
     WeekDungeonExcelAddBattleRewardExpField(builder, battleRewardExpField)
 
 def WeekDungeonExcelAddBattleRewardPlayerExpField(builder, battleRewardPlayerExpField):
-    builder.PrependInt32Slot(16, battleRewardPlayerExpField, 0)
+    builder.PrependInt64Slot(16, battleRewardPlayerExpField, 0)
 
 def AddBattleRewardPlayerExpField(builder, battleRewardPlayerExpField):
     WeekDungeonExcelAddBattleRewardPlayerExpField(builder, battleRewardPlayerExpField)
@@ -449,7 +449,7 @@ def AddGroupBuffIDField(builder, groupBuffIDField):
     WeekDungeonExcelAddGroupBuffIDField(builder, groupBuffIDField)
 
 def WeekDungeonExcelStartGroupBuffIDFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartGroupBuffIDFieldVector(builder, numElems: int) -> int:
     return WeekDungeonExcelStartGroupBuffIDFieldVector(builder, numElems)

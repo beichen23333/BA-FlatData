@@ -28,7 +28,7 @@ class PossessionCheckExcel(object):
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PossessionCheckExcel
@@ -42,7 +42,7 @@ class PossessionCheckExcel(object):
     def DefaultParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PossessionCheckExcel
@@ -63,7 +63,7 @@ class PossessionCheckExcel(object):
     def ReplaceParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # PossessionCheckExcel
@@ -80,7 +80,7 @@ def Start(builder):
     PossessionCheckExcelStart(builder)
 
 def PossessionCheckExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(0, uniqueIdField, 0)
+    builder.PrependInt64Slot(0, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     PossessionCheckExcelAddUniqueIdField(builder, uniqueIdField)
@@ -92,7 +92,7 @@ def AddDefaultParcelTypeField(builder, defaultParcelTypeField):
     PossessionCheckExcelAddDefaultParcelTypeField(builder, defaultParcelTypeField)
 
 def PossessionCheckExcelAddDefaultParcelIdField(builder, defaultParcelIdField):
-    builder.PrependInt32Slot(2, defaultParcelIdField, 0)
+    builder.PrependInt64Slot(2, defaultParcelIdField, 0)
 
 def AddDefaultParcelIdField(builder, defaultParcelIdField):
     PossessionCheckExcelAddDefaultParcelIdField(builder, defaultParcelIdField)
@@ -110,7 +110,7 @@ def AddReplaceParcelTypeField(builder, replaceParcelTypeField):
     PossessionCheckExcelAddReplaceParcelTypeField(builder, replaceParcelTypeField)
 
 def PossessionCheckExcelAddReplaceParcelIdField(builder, replaceParcelIdField):
-    builder.PrependInt32Slot(5, replaceParcelIdField, 0)
+    builder.PrependInt64Slot(5, replaceParcelIdField, 0)
 
 def AddReplaceParcelIdField(builder, replaceParcelIdField):
     PossessionCheckExcelAddReplaceParcelIdField(builder, replaceParcelIdField)

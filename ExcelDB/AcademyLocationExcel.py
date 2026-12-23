@@ -28,7 +28,7 @@ class AcademyLocationExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyLocationExcel
@@ -84,14 +84,14 @@ class AcademyLocationExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # AcademyLocationExcel
     def OpenConditionCountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # AcademyLocationExcel
@@ -117,14 +117,14 @@ class AcademyLocationExcel(object):
     def RewardParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # AcademyLocationExcel
     def OpenTeacherRankField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def AcademyLocationExcelStart(builder):
@@ -134,7 +134,7 @@ def Start(builder):
     AcademyLocationExcelStart(builder)
 
 def AcademyLocationExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     AcademyLocationExcelAddIdField(builder, idField)
@@ -176,7 +176,7 @@ def AddOpenConditionCountField(builder, openConditionCountField):
     AcademyLocationExcelAddOpenConditionCountField(builder, openConditionCountField)
 
 def AcademyLocationExcelStartOpenConditionCountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartOpenConditionCountFieldVector(builder, numElems: int) -> int:
     return AcademyLocationExcelStartOpenConditionCountFieldVector(builder, numElems)
@@ -188,13 +188,13 @@ def AddRewardParcelTypeField(builder, rewardParcelTypeField):
     AcademyLocationExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
 
 def AcademyLocationExcelAddRewardParcelIdField(builder, rewardParcelIdField):
-    builder.PrependInt32Slot(7, rewardParcelIdField, 0)
+    builder.PrependInt64Slot(7, rewardParcelIdField, 0)
 
 def AddRewardParcelIdField(builder, rewardParcelIdField):
     AcademyLocationExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def AcademyLocationExcelAddOpenTeacherRankField(builder, openTeacherRankField):
-    builder.PrependInt32Slot(8, openTeacherRankField, 0)
+    builder.PrependInt64Slot(8, openTeacherRankField, 0)
 
 def AddOpenTeacherRankField(builder, openTeacherRankField):
     AcademyLocationExcelAddOpenTeacherRankField(builder, openTeacherRankField)

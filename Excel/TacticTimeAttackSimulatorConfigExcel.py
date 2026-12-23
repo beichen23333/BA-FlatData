@@ -28,42 +28,42 @@ class TacticTimeAttackSimulatorConfigExcel(object):
     def OrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticTimeAttackSimulatorConfigExcel
     def RepeatField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticTimeAttackSimulatorConfigExcel
     def PresetGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticTimeAttackSimulatorConfigExcel
     def AttackStrikerNumField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticTimeAttackSimulatorConfigExcel
     def AttackSpecialNumField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # TacticTimeAttackSimulatorConfigExcel
     def GeasIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def TacticTimeAttackSimulatorConfigExcelStart(builder):
@@ -73,37 +73,37 @@ def Start(builder):
     TacticTimeAttackSimulatorConfigExcelStart(builder)
 
 def TacticTimeAttackSimulatorConfigExcelAddOrderField(builder, orderField):
-    builder.PrependInt32Slot(0, orderField, 0)
+    builder.PrependInt64Slot(0, orderField, 0)
 
 def AddOrderField(builder, orderField):
     TacticTimeAttackSimulatorConfigExcelAddOrderField(builder, orderField)
 
 def TacticTimeAttackSimulatorConfigExcelAddRepeatField(builder, repeatField):
-    builder.PrependInt32Slot(1, repeatField, 0)
+    builder.PrependInt64Slot(1, repeatField, 0)
 
 def AddRepeatField(builder, repeatField):
     TacticTimeAttackSimulatorConfigExcelAddRepeatField(builder, repeatField)
 
 def TacticTimeAttackSimulatorConfigExcelAddPresetGroupIdField(builder, presetGroupIdField):
-    builder.PrependInt32Slot(2, presetGroupIdField, 0)
+    builder.PrependInt64Slot(2, presetGroupIdField, 0)
 
 def AddPresetGroupIdField(builder, presetGroupIdField):
     TacticTimeAttackSimulatorConfigExcelAddPresetGroupIdField(builder, presetGroupIdField)
 
 def TacticTimeAttackSimulatorConfigExcelAddAttackStrikerNumField(builder, attackStrikerNumField):
-    builder.PrependInt32Slot(3, attackStrikerNumField, 0)
+    builder.PrependInt64Slot(3, attackStrikerNumField, 0)
 
 def AddAttackStrikerNumField(builder, attackStrikerNumField):
     TacticTimeAttackSimulatorConfigExcelAddAttackStrikerNumField(builder, attackStrikerNumField)
 
 def TacticTimeAttackSimulatorConfigExcelAddAttackSpecialNumField(builder, attackSpecialNumField):
-    builder.PrependInt32Slot(4, attackSpecialNumField, 0)
+    builder.PrependInt64Slot(4, attackSpecialNumField, 0)
 
 def AddAttackSpecialNumField(builder, attackSpecialNumField):
     TacticTimeAttackSimulatorConfigExcelAddAttackSpecialNumField(builder, attackSpecialNumField)
 
 def TacticTimeAttackSimulatorConfigExcelAddGeasIdField(builder, geasIdField):
-    builder.PrependInt32Slot(5, geasIdField, 0)
+    builder.PrependInt64Slot(5, geasIdField, 0)
 
 def AddGeasIdField(builder, geasIdField):
     TacticTimeAttackSimulatorConfigExcelAddGeasIdField(builder, geasIdField)

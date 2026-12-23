@@ -42,14 +42,14 @@ class ScenarioModeSpoilerPopupExcel(object):
     def VolumeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioModeSpoilerPopupExcel
     def ChapterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ScenarioModeSpoilerPopupExcel
@@ -77,7 +77,7 @@ class ScenarioModeSpoilerPopupExcel(object):
     def ConditionScenarioModeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def ScenarioModeSpoilerPopupExcelStart(builder):
@@ -99,13 +99,13 @@ def AddSubTypeField(builder, subTypeField):
     ScenarioModeSpoilerPopupExcelAddSubTypeField(builder, subTypeField)
 
 def ScenarioModeSpoilerPopupExcelAddVolumeIdField(builder, volumeIdField):
-    builder.PrependInt32Slot(2, volumeIdField, 0)
+    builder.PrependInt64Slot(2, volumeIdField, 0)
 
 def AddVolumeIdField(builder, volumeIdField):
     ScenarioModeSpoilerPopupExcelAddVolumeIdField(builder, volumeIdField)
 
 def ScenarioModeSpoilerPopupExcelAddChapterIdField(builder, chapterIdField):
-    builder.PrependInt32Slot(3, chapterIdField, 0)
+    builder.PrependInt64Slot(3, chapterIdField, 0)
 
 def AddChapterIdField(builder, chapterIdField):
     ScenarioModeSpoilerPopupExcelAddChapterIdField(builder, chapterIdField)
@@ -129,7 +129,7 @@ def AddPopupTypeField(builder, popupTypeField):
     ScenarioModeSpoilerPopupExcelAddPopupTypeField(builder, popupTypeField)
 
 def ScenarioModeSpoilerPopupExcelAddConditionScenarioModeIdField(builder, conditionScenarioModeIdField):
-    builder.PrependInt32Slot(7, conditionScenarioModeIdField, 0)
+    builder.PrependInt64Slot(7, conditionScenarioModeIdField, 0)
 
 def AddConditionScenarioModeIdField(builder, conditionScenarioModeIdField):
     ScenarioModeSpoilerPopupExcelAddConditionScenarioModeIdField(builder, conditionScenarioModeIdField)

@@ -28,7 +28,7 @@ class StoryStrategyExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # StoryStrategyExcel
@@ -56,14 +56,14 @@ class StoryStrategyExcel(object):
     def BattleDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # StoryStrategyExcel
     def WhiteListIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # StoryStrategyExcel
@@ -112,7 +112,7 @@ class StoryStrategyExcel(object):
     def BGMIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # StoryStrategyExcel
@@ -129,7 +129,7 @@ def Start(builder):
     StoryStrategyExcelStart(builder)
 
 def StoryStrategyExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     StoryStrategyExcelAddIdField(builder, idField)
@@ -153,13 +153,13 @@ def AddStageEnterEchelonCountField(builder, stageEnterEchelonCountField):
     StoryStrategyExcelAddStageEnterEchelonCountField(builder, stageEnterEchelonCountField)
 
 def StoryStrategyExcelAddBattleDurationField(builder, battleDurationField):
-    builder.PrependInt32Slot(4, battleDurationField, 0)
+    builder.PrependInt64Slot(4, battleDurationField, 0)
 
 def AddBattleDurationField(builder, battleDurationField):
     StoryStrategyExcelAddBattleDurationField(builder, battleDurationField)
 
 def StoryStrategyExcelAddWhiteListIdField(builder, whiteListIdField):
-    builder.PrependInt32Slot(5, whiteListIdField, 0)
+    builder.PrependInt64Slot(5, whiteListIdField, 0)
 
 def AddWhiteListIdField(builder, whiteListIdField):
     StoryStrategyExcelAddWhiteListIdField(builder, whiteListIdField)
@@ -201,7 +201,7 @@ def AddContentTypeField(builder, contentTypeField):
     StoryStrategyExcelAddContentTypeField(builder, contentTypeField)
 
 def StoryStrategyExcelAddBGMIdField(builder, bGMIdField):
-    builder.PrependInt32Slot(12, bGMIdField, 0)
+    builder.PrependInt64Slot(12, bGMIdField, 0)
 
 def AddBGMIdField(builder, bGMIdField):
     StoryStrategyExcelAddBGMIdField(builder, bGMIdField)

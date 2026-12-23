@@ -28,28 +28,28 @@ class InteractiveWorldRaidStatusPresetExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidStatusPresetExcel
     def WorldRaidSeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidStatusPresetExcel
     def WorldRaidPhaseIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidStatusPresetExcel
     def ScenarioModeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidStatusPresetExcel
@@ -57,14 +57,14 @@ class InteractiveWorldRaidStatusPresetExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # InteractiveWorldRaidStatusPresetExcel
     def IAWorldRaidGroupIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # InteractiveWorldRaidStatusPresetExcel
@@ -84,14 +84,14 @@ class InteractiveWorldRaidStatusPresetExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # InteractiveWorldRaidStatusPresetExcel
     def EventContentStageIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # InteractiveWorldRaidStatusPresetExcel
@@ -111,14 +111,14 @@ class InteractiveWorldRaidStatusPresetExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # InteractiveWorldRaidStatusPresetExcel
     def EventContentScenarioIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # InteractiveWorldRaidStatusPresetExcel
@@ -140,25 +140,25 @@ def Start(builder):
     InteractiveWorldRaidStatusPresetExcelStart(builder)
 
 def InteractiveWorldRaidStatusPresetExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     InteractiveWorldRaidStatusPresetExcelAddIdField(builder, idField)
 
 def InteractiveWorldRaidStatusPresetExcelAddWorldRaidSeasonIdField(builder, worldRaidSeasonIdField):
-    builder.PrependInt32Slot(1, worldRaidSeasonIdField, 0)
+    builder.PrependInt64Slot(1, worldRaidSeasonIdField, 0)
 
 def AddWorldRaidSeasonIdField(builder, worldRaidSeasonIdField):
     InteractiveWorldRaidStatusPresetExcelAddWorldRaidSeasonIdField(builder, worldRaidSeasonIdField)
 
 def InteractiveWorldRaidStatusPresetExcelAddWorldRaidPhaseIdField(builder, worldRaidPhaseIdField):
-    builder.PrependInt32Slot(2, worldRaidPhaseIdField, 0)
+    builder.PrependInt64Slot(2, worldRaidPhaseIdField, 0)
 
 def AddWorldRaidPhaseIdField(builder, worldRaidPhaseIdField):
     InteractiveWorldRaidStatusPresetExcelAddWorldRaidPhaseIdField(builder, worldRaidPhaseIdField)
 
 def InteractiveWorldRaidStatusPresetExcelAddScenarioModeIdField(builder, scenarioModeIdField):
-    builder.PrependInt32Slot(3, scenarioModeIdField, 0)
+    builder.PrependInt64Slot(3, scenarioModeIdField, 0)
 
 def AddScenarioModeIdField(builder, scenarioModeIdField):
     InteractiveWorldRaidStatusPresetExcelAddScenarioModeIdField(builder, scenarioModeIdField)
@@ -170,7 +170,7 @@ def AddIAWorldRaidGroupIdField(builder, iAWorldRaidGroupIdField):
     InteractiveWorldRaidStatusPresetExcelAddIAWorldRaidGroupIdField(builder, iAWorldRaidGroupIdField)
 
 def InteractiveWorldRaidStatusPresetExcelStartIAWorldRaidGroupIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartIAWorldRaidGroupIdFieldVector(builder, numElems: int) -> int:
     return InteractiveWorldRaidStatusPresetExcelStartIAWorldRaidGroupIdFieldVector(builder, numElems)
@@ -182,7 +182,7 @@ def AddEventContentStageIdField(builder, eventContentStageIdField):
     InteractiveWorldRaidStatusPresetExcelAddEventContentStageIdField(builder, eventContentStageIdField)
 
 def InteractiveWorldRaidStatusPresetExcelStartEventContentStageIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartEventContentStageIdFieldVector(builder, numElems: int) -> int:
     return InteractiveWorldRaidStatusPresetExcelStartEventContentStageIdFieldVector(builder, numElems)
@@ -194,7 +194,7 @@ def AddEventContentScenarioIdField(builder, eventContentScenarioIdField):
     InteractiveWorldRaidStatusPresetExcelAddEventContentScenarioIdField(builder, eventContentScenarioIdField)
 
 def InteractiveWorldRaidStatusPresetExcelStartEventContentScenarioIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartEventContentScenarioIdFieldVector(builder, numElems: int) -> int:
     return InteractiveWorldRaidStatusPresetExcelStartEventContentScenarioIdFieldVector(builder, numElems)

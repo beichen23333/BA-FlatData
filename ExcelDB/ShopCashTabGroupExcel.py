@@ -28,7 +28,7 @@ class ShopCashTabGroupExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ShopCashTabGroupExcel
@@ -140,7 +140,7 @@ def Start(builder):
     ShopCashTabGroupExcelStart(builder)
 
 def ShopCashTabGroupExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     ShopCashTabGroupExcelAddIdField(builder, idField)

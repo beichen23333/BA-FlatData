@@ -28,7 +28,7 @@ class MinigameCCGEnemyGroupExcel(object):
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameCCGEnemyGroupExcel
@@ -42,7 +42,7 @@ class MinigameCCGEnemyGroupExcel(object):
     def EnemyBGMField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameCCGEnemyGroupExcel
@@ -66,7 +66,7 @@ def Start(builder):
     MinigameCCGEnemyGroupExcelStart(builder)
 
 def MinigameCCGEnemyGroupExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(0, groupIdField, 0)
+    builder.PrependInt64Slot(0, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     MinigameCCGEnemyGroupExcelAddGroupIdField(builder, groupIdField)
@@ -78,7 +78,7 @@ def AddEnemyAIField(builder, enemyAIField):
     MinigameCCGEnemyGroupExcelAddEnemyAIField(builder, enemyAIField)
 
 def MinigameCCGEnemyGroupExcelAddEnemyBGMField(builder, enemyBGMField):
-    builder.PrependInt32Slot(2, enemyBGMField, 0)
+    builder.PrependInt64Slot(2, enemyBGMField, 0)
 
 def AddEnemyBGMField(builder, enemyBGMField):
     MinigameCCGEnemyGroupExcelAddEnemyBGMField(builder, enemyBGMField)

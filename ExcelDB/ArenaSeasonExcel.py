@@ -28,7 +28,7 @@ class ArenaSeasonExcel(object):
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ArenaSeasonExcel
@@ -49,21 +49,21 @@ class ArenaSeasonExcel(object):
     def SeasonGroupLimitField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ArenaSeasonExcel
     def PrevSeasonIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ArenaSeasonExcel
     def InformationGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def ArenaSeasonExcelStart(builder):
@@ -73,7 +73,7 @@ def Start(builder):
     ArenaSeasonExcelStart(builder)
 
 def ArenaSeasonExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(0, uniqueIdField, 0)
+    builder.PrependInt64Slot(0, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     ArenaSeasonExcelAddUniqueIdField(builder, uniqueIdField)
@@ -91,19 +91,19 @@ def AddSeasonEndDateField(builder, seasonEndDateField):
     ArenaSeasonExcelAddSeasonEndDateField(builder, seasonEndDateField)
 
 def ArenaSeasonExcelAddSeasonGroupLimitField(builder, seasonGroupLimitField):
-    builder.PrependInt32Slot(3, seasonGroupLimitField, 0)
+    builder.PrependInt64Slot(3, seasonGroupLimitField, 0)
 
 def AddSeasonGroupLimitField(builder, seasonGroupLimitField):
     ArenaSeasonExcelAddSeasonGroupLimitField(builder, seasonGroupLimitField)
 
 def ArenaSeasonExcelAddPrevSeasonIdField(builder, prevSeasonIdField):
-    builder.PrependInt32Slot(4, prevSeasonIdField, 0)
+    builder.PrependInt64Slot(4, prevSeasonIdField, 0)
 
 def AddPrevSeasonIdField(builder, prevSeasonIdField):
     ArenaSeasonExcelAddPrevSeasonIdField(builder, prevSeasonIdField)
 
 def ArenaSeasonExcelAddInformationGroupIdField(builder, informationGroupIdField):
-    builder.PrependInt32Slot(5, informationGroupIdField, 0)
+    builder.PrependInt64Slot(5, informationGroupIdField, 0)
 
 def AddInformationGroupIdField(builder, informationGroupIdField):
     ArenaSeasonExcelAddInformationGroupIdField(builder, informationGroupIdField)

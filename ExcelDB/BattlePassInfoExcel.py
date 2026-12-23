@@ -28,42 +28,42 @@ class BattlePassInfoExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassInfoExcel
     def FreeRewardGroupIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassInfoExcel
     def PurchaseRewardGroupIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassInfoExcel
     def NormalProductGroupIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassInfoExcel
     def PremiumProductGroupIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassInfoExcel
     def DiscountPremiumProductGroupIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassInfoExcel
@@ -77,7 +77,7 @@ class BattlePassInfoExcel(object):
     def PassLvUpGoodsIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassInfoExcel
@@ -106,14 +106,14 @@ class BattlePassInfoExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # BattlePassInfoExcel
     def VideoIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # BattlePassInfoExcel
@@ -132,21 +132,21 @@ class BattlePassInfoExcel(object):
     def FlavorTextGroupIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassInfoExcel
     def ExclusiveRewardIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassInfoExcel
     def ExclusiveEmblemIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # BattlePassInfoExcel
@@ -184,37 +184,37 @@ def Start(builder):
     BattlePassInfoExcelStart(builder)
 
 def BattlePassInfoExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     BattlePassInfoExcelAddIdField(builder, idField)
 
 def BattlePassInfoExcelAddFreeRewardGroupIDField(builder, freeRewardGroupIDField):
-    builder.PrependInt32Slot(1, freeRewardGroupIDField, 0)
+    builder.PrependInt64Slot(1, freeRewardGroupIDField, 0)
 
 def AddFreeRewardGroupIDField(builder, freeRewardGroupIDField):
     BattlePassInfoExcelAddFreeRewardGroupIDField(builder, freeRewardGroupIDField)
 
 def BattlePassInfoExcelAddPurchaseRewardGroupIDField(builder, purchaseRewardGroupIDField):
-    builder.PrependInt32Slot(2, purchaseRewardGroupIDField, 0)
+    builder.PrependInt64Slot(2, purchaseRewardGroupIDField, 0)
 
 def AddPurchaseRewardGroupIDField(builder, purchaseRewardGroupIDField):
     BattlePassInfoExcelAddPurchaseRewardGroupIDField(builder, purchaseRewardGroupIDField)
 
 def BattlePassInfoExcelAddNormalProductGroupIDField(builder, normalProductGroupIDField):
-    builder.PrependInt32Slot(3, normalProductGroupIDField, 0)
+    builder.PrependInt64Slot(3, normalProductGroupIDField, 0)
 
 def AddNormalProductGroupIDField(builder, normalProductGroupIDField):
     BattlePassInfoExcelAddNormalProductGroupIDField(builder, normalProductGroupIDField)
 
 def BattlePassInfoExcelAddPremiumProductGroupIDField(builder, premiumProductGroupIDField):
-    builder.PrependInt32Slot(4, premiumProductGroupIDField, 0)
+    builder.PrependInt64Slot(4, premiumProductGroupIDField, 0)
 
 def AddPremiumProductGroupIDField(builder, premiumProductGroupIDField):
     BattlePassInfoExcelAddPremiumProductGroupIDField(builder, premiumProductGroupIDField)
 
 def BattlePassInfoExcelAddDiscountPremiumProductGroupIDField(builder, discountPremiumProductGroupIDField):
-    builder.PrependInt32Slot(5, discountPremiumProductGroupIDField, 0)
+    builder.PrependInt64Slot(5, discountPremiumProductGroupIDField, 0)
 
 def AddDiscountPremiumProductGroupIDField(builder, discountPremiumProductGroupIDField):
     BattlePassInfoExcelAddDiscountPremiumProductGroupIDField(builder, discountPremiumProductGroupIDField)
@@ -226,7 +226,7 @@ def AddNextLvNeedExpField(builder, nextLvNeedExpField):
     BattlePassInfoExcelAddNextLvNeedExpField(builder, nextLvNeedExpField)
 
 def BattlePassInfoExcelAddPassLvUpGoodsIDField(builder, passLvUpGoodsIDField):
-    builder.PrependInt32Slot(7, passLvUpGoodsIDField, 0)
+    builder.PrependInt64Slot(7, passLvUpGoodsIDField, 0)
 
 def AddPassLvUpGoodsIDField(builder, passLvUpGoodsIDField):
     BattlePassInfoExcelAddPassLvUpGoodsIDField(builder, passLvUpGoodsIDField)
@@ -256,25 +256,25 @@ def AddVideoIdField(builder, videoIdField):
     BattlePassInfoExcelAddVideoIdField(builder, videoIdField)
 
 def BattlePassInfoExcelStartVideoIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartVideoIdFieldVector(builder, numElems: int) -> int:
     return BattlePassInfoExcelStartVideoIdFieldVector(builder, numElems)
 
 def BattlePassInfoExcelAddFlavorTextGroupIDField(builder, flavorTextGroupIDField):
-    builder.PrependInt32Slot(12, flavorTextGroupIDField, 0)
+    builder.PrependInt64Slot(12, flavorTextGroupIDField, 0)
 
 def AddFlavorTextGroupIDField(builder, flavorTextGroupIDField):
     BattlePassInfoExcelAddFlavorTextGroupIDField(builder, flavorTextGroupIDField)
 
 def BattlePassInfoExcelAddExclusiveRewardIDField(builder, exclusiveRewardIDField):
-    builder.PrependInt32Slot(13, exclusiveRewardIDField, 0)
+    builder.PrependInt64Slot(13, exclusiveRewardIDField, 0)
 
 def AddExclusiveRewardIDField(builder, exclusiveRewardIDField):
     BattlePassInfoExcelAddExclusiveRewardIDField(builder, exclusiveRewardIDField)
 
 def BattlePassInfoExcelAddExclusiveEmblemIDField(builder, exclusiveEmblemIDField):
-    builder.PrependInt32Slot(14, exclusiveEmblemIDField, 0)
+    builder.PrependInt64Slot(14, exclusiveEmblemIDField, 0)
 
 def AddExclusiveEmblemIDField(builder, exclusiveEmblemIDField):
     BattlePassInfoExcelAddExclusiveEmblemIDField(builder, exclusiveEmblemIDField)

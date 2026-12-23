@@ -28,21 +28,21 @@ class ProductSelectionGroupExcel(object):
     def ProductSelectionGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ProductSelectionGroupExcel
     def ProductSelectionGroupComponentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ProductSelectionGroupExcel
     def DisplayOrderField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ProductSelectionGroupExcel
@@ -56,14 +56,14 @@ class ProductSelectionGroupExcel(object):
     def ParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ProductSelectionGroupExcel
     def ResultAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # ProductSelectionGroupExcel
@@ -77,7 +77,7 @@ class ProductSelectionGroupExcel(object):
     def ConditionParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def ProductSelectionGroupExcelStart(builder):
@@ -87,19 +87,19 @@ def Start(builder):
     ProductSelectionGroupExcelStart(builder)
 
 def ProductSelectionGroupExcelAddProductSelectionGroupIdField(builder, productSelectionGroupIdField):
-    builder.PrependInt32Slot(0, productSelectionGroupIdField, 0)
+    builder.PrependInt64Slot(0, productSelectionGroupIdField, 0)
 
 def AddProductSelectionGroupIdField(builder, productSelectionGroupIdField):
     ProductSelectionGroupExcelAddProductSelectionGroupIdField(builder, productSelectionGroupIdField)
 
 def ProductSelectionGroupExcelAddProductSelectionGroupComponentIdField(builder, productSelectionGroupComponentIdField):
-    builder.PrependInt32Slot(1, productSelectionGroupComponentIdField, 0)
+    builder.PrependInt64Slot(1, productSelectionGroupComponentIdField, 0)
 
 def AddProductSelectionGroupComponentIdField(builder, productSelectionGroupComponentIdField):
     ProductSelectionGroupExcelAddProductSelectionGroupComponentIdField(builder, productSelectionGroupComponentIdField)
 
 def ProductSelectionGroupExcelAddDisplayOrderField(builder, displayOrderField):
-    builder.PrependInt32Slot(2, displayOrderField, 0)
+    builder.PrependInt64Slot(2, displayOrderField, 0)
 
 def AddDisplayOrderField(builder, displayOrderField):
     ProductSelectionGroupExcelAddDisplayOrderField(builder, displayOrderField)
@@ -111,13 +111,13 @@ def AddParcelTypeField(builder, parcelTypeField):
     ProductSelectionGroupExcelAddParcelTypeField(builder, parcelTypeField)
 
 def ProductSelectionGroupExcelAddParcelIdField(builder, parcelIdField):
-    builder.PrependInt32Slot(4, parcelIdField, 0)
+    builder.PrependInt64Slot(4, parcelIdField, 0)
 
 def AddParcelIdField(builder, parcelIdField):
     ProductSelectionGroupExcelAddParcelIdField(builder, parcelIdField)
 
 def ProductSelectionGroupExcelAddResultAmountField(builder, resultAmountField):
-    builder.PrependInt32Slot(5, resultAmountField, 0)
+    builder.PrependInt64Slot(5, resultAmountField, 0)
 
 def AddResultAmountField(builder, resultAmountField):
     ProductSelectionGroupExcelAddResultAmountField(builder, resultAmountField)
@@ -129,7 +129,7 @@ def AddConditionParcelTypeField(builder, conditionParcelTypeField):
     ProductSelectionGroupExcelAddConditionParcelTypeField(builder, conditionParcelTypeField)
 
 def ProductSelectionGroupExcelAddConditionParcelIdField(builder, conditionParcelIdField):
-    builder.PrependInt32Slot(7, conditionParcelIdField, 0)
+    builder.PrependInt64Slot(7, conditionParcelIdField, 0)
 
 def AddConditionParcelIdField(builder, conditionParcelIdField):
     ProductSelectionGroupExcelAddConditionParcelIdField(builder, conditionParcelIdField)

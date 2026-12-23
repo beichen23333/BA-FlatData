@@ -28,7 +28,7 @@ class DuplicateBonusExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # DuplicateBonusExcel
@@ -42,14 +42,14 @@ class DuplicateBonusExcel(object):
     def ItemIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # DuplicateBonusExcel
     def CharacterIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # DuplicateBonusExcel
@@ -63,14 +63,14 @@ class DuplicateBonusExcel(object):
     def RewardParcelIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # DuplicateBonusExcel
     def RewardParcelAmountField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def DuplicateBonusExcelStart(builder):
@@ -80,7 +80,7 @@ def Start(builder):
     DuplicateBonusExcelStart(builder)
 
 def DuplicateBonusExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     DuplicateBonusExcelAddIdField(builder, idField)
@@ -92,13 +92,13 @@ def AddItemCategoryField(builder, itemCategoryField):
     DuplicateBonusExcelAddItemCategoryField(builder, itemCategoryField)
 
 def DuplicateBonusExcelAddItemIdField(builder, itemIdField):
-    builder.PrependInt32Slot(2, itemIdField, 0)
+    builder.PrependInt64Slot(2, itemIdField, 0)
 
 def AddItemIdField(builder, itemIdField):
     DuplicateBonusExcelAddItemIdField(builder, itemIdField)
 
 def DuplicateBonusExcelAddCharacterIdField(builder, characterIdField):
-    builder.PrependInt32Slot(3, characterIdField, 0)
+    builder.PrependInt64Slot(3, characterIdField, 0)
 
 def AddCharacterIdField(builder, characterIdField):
     DuplicateBonusExcelAddCharacterIdField(builder, characterIdField)
@@ -110,13 +110,13 @@ def AddRewardParcelTypeField(builder, rewardParcelTypeField):
     DuplicateBonusExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
 
 def DuplicateBonusExcelAddRewardParcelIdField(builder, rewardParcelIdField):
-    builder.PrependInt32Slot(5, rewardParcelIdField, 0)
+    builder.PrependInt64Slot(5, rewardParcelIdField, 0)
 
 def AddRewardParcelIdField(builder, rewardParcelIdField):
     DuplicateBonusExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def DuplicateBonusExcelAddRewardParcelAmountField(builder, rewardParcelAmountField):
-    builder.PrependInt32Slot(6, rewardParcelAmountField, 0)
+    builder.PrependInt64Slot(6, rewardParcelAmountField, 0)
 
 def AddRewardParcelAmountField(builder, rewardParcelAmountField):
     DuplicateBonusExcelAddRewardParcelAmountField(builder, rewardParcelAmountField)

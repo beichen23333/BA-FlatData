@@ -28,21 +28,21 @@ class MinigameRoadPuzzleRailTileExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameRoadPuzzleRailTileExcel
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameRoadPuzzleRailTileExcel
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameRoadPuzzleRailTileExcel
@@ -66,26 +66,33 @@ class MinigameRoadPuzzleRailTileExcel(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 0
 
+    # MinigameRoadPuzzleRailTileExcel
+    def IsUniversalField(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
+        if o != 0:
+            return bool(self._tab.Get(flatbuffers.number_types.BoolFlags, o + self._tab.Pos))
+        return False
+
 def MinigameRoadPuzzleRailTileExcelStart(builder):
-    builder.StartObject(6)
+    builder.StartObject(7)
 
 def Start(builder):
     MinigameRoadPuzzleRailTileExcelStart(builder)
 
 def MinigameRoadPuzzleRailTileExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MinigameRoadPuzzleRailTileExcelAddEventContentIdField(builder, eventContentIdField)
 
 def MinigameRoadPuzzleRailTileExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(1, uniqueIdField, 0)
+    builder.PrependInt64Slot(1, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     MinigameRoadPuzzleRailTileExcelAddUniqueIdField(builder, uniqueIdField)
 
 def MinigameRoadPuzzleRailTileExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(2, groupIdField, 0)
+    builder.PrependInt64Slot(2, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     MinigameRoadPuzzleRailTileExcelAddGroupIdField(builder, groupIdField)
@@ -107,6 +114,12 @@ def MinigameRoadPuzzleRailTileExcelAddRailTileTypeField(builder, railTileTypeFie
 
 def AddRailTileTypeField(builder, railTileTypeField):
     MinigameRoadPuzzleRailTileExcelAddRailTileTypeField(builder, railTileTypeField)
+
+def MinigameRoadPuzzleRailTileExcelAddIsUniversalField(builder, isUniversalField):
+    builder.PrependBoolSlot(6, isUniversalField, 0)
+
+def AddIsUniversalField(builder, isUniversalField):
+    MinigameRoadPuzzleRailTileExcelAddIsUniversalField(builder, isUniversalField)
 
 def MinigameRoadPuzzleRailTileExcelEnd(builder):
     return builder.EndObject()

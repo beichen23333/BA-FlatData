@@ -28,21 +28,21 @@ class InteractiveWorldRaidBossGroupExcel(object):
     def IdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidBossGroupExcel
     def WorldRaidBossGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidBossGroupExcel
     def WorldBossHPLinkGroupField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidBossGroupExcel
@@ -91,7 +91,7 @@ class InteractiveWorldRaidBossGroupExcel(object):
     def WorldBossHPField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidBossGroupExcel
@@ -112,7 +112,7 @@ class InteractiveWorldRaidBossGroupExcel(object):
     def WorldBossClearRewardGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidBossGroupExcel
@@ -120,14 +120,14 @@ class InteractiveWorldRaidBossGroupExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # InteractiveWorldRaidBossGroupExcel
     def AnotherBossKilledFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(30))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # InteractiveWorldRaidBossGroupExcel
@@ -146,7 +146,7 @@ class InteractiveWorldRaidBossGroupExcel(object):
     def EchelonConstraintGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(32))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidBossGroupExcel
@@ -181,7 +181,7 @@ class InteractiveWorldRaidBossGroupExcel(object):
     def BossGroupOpenConditionField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(42))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # InteractiveWorldRaidBossGroupExcel
@@ -205,19 +205,19 @@ def Start(builder):
     InteractiveWorldRaidBossGroupExcelStart(builder)
 
 def InteractiveWorldRaidBossGroupExcelAddIdField(builder, idField):
-    builder.PrependInt32Slot(0, idField, 0)
+    builder.PrependInt64Slot(0, idField, 0)
 
 def AddIdField(builder, idField):
     InteractiveWorldRaidBossGroupExcelAddIdField(builder, idField)
 
 def InteractiveWorldRaidBossGroupExcelAddWorldRaidBossGroupIdField(builder, worldRaidBossGroupIdField):
-    builder.PrependInt32Slot(1, worldRaidBossGroupIdField, 0)
+    builder.PrependInt64Slot(1, worldRaidBossGroupIdField, 0)
 
 def AddWorldRaidBossGroupIdField(builder, worldRaidBossGroupIdField):
     InteractiveWorldRaidBossGroupExcelAddWorldRaidBossGroupIdField(builder, worldRaidBossGroupIdField)
 
 def InteractiveWorldRaidBossGroupExcelAddWorldBossHPLinkGroupField(builder, worldBossHPLinkGroupField):
-    builder.PrependInt32Slot(2, worldBossHPLinkGroupField, 0)
+    builder.PrependInt64Slot(2, worldBossHPLinkGroupField, 0)
 
 def AddWorldBossHPLinkGroupField(builder, worldBossHPLinkGroupField):
     InteractiveWorldRaidBossGroupExcelAddWorldBossHPLinkGroupField(builder, worldBossHPLinkGroupField)
@@ -259,7 +259,7 @@ def AddWorldBossListParcelField(builder, worldBossListParcelField):
     InteractiveWorldRaidBossGroupExcelAddWorldBossListParcelField(builder, worldBossListParcelField)
 
 def InteractiveWorldRaidBossGroupExcelAddWorldBossHPField(builder, worldBossHPField):
-    builder.PrependInt32Slot(9, worldBossHPField, 0)
+    builder.PrependInt64Slot(9, worldBossHPField, 0)
 
 def AddWorldBossHPField(builder, worldBossHPField):
     InteractiveWorldRaidBossGroupExcelAddWorldBossHPField(builder, worldBossHPField)
@@ -277,7 +277,7 @@ def AddHideAnotherBossKilledField(builder, hideAnotherBossKilledField):
     InteractiveWorldRaidBossGroupExcelAddHideAnotherBossKilledField(builder, hideAnotherBossKilledField)
 
 def InteractiveWorldRaidBossGroupExcelAddWorldBossClearRewardGroupIdField(builder, worldBossClearRewardGroupIdField):
-    builder.PrependInt32Slot(12, worldBossClearRewardGroupIdField, 0)
+    builder.PrependInt64Slot(12, worldBossClearRewardGroupIdField, 0)
 
 def AddWorldBossClearRewardGroupIdField(builder, worldBossClearRewardGroupIdField):
     InteractiveWorldRaidBossGroupExcelAddWorldBossClearRewardGroupIdField(builder, worldBossClearRewardGroupIdField)
@@ -289,13 +289,13 @@ def AddAnotherBossKilledField(builder, anotherBossKilledField):
     InteractiveWorldRaidBossGroupExcelAddAnotherBossKilledField(builder, anotherBossKilledField)
 
 def InteractiveWorldRaidBossGroupExcelStartAnotherBossKilledFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartAnotherBossKilledFieldVector(builder, numElems: int) -> int:
     return InteractiveWorldRaidBossGroupExcelStartAnotherBossKilledFieldVector(builder, numElems)
 
 def InteractiveWorldRaidBossGroupExcelAddEchelonConstraintGroupIdField(builder, echelonConstraintGroupIdField):
-    builder.PrependInt32Slot(14, echelonConstraintGroupIdField, 0)
+    builder.PrependInt64Slot(14, echelonConstraintGroupIdField, 0)
 
 def AddEchelonConstraintGroupIdField(builder, echelonConstraintGroupIdField):
     InteractiveWorldRaidBossGroupExcelAddEchelonConstraintGroupIdField(builder, echelonConstraintGroupIdField)
@@ -325,7 +325,7 @@ def AddExclusiveOperatorBossDamagedField(builder, exclusiveOperatorBossDamagedFi
     InteractiveWorldRaidBossGroupExcelAddExclusiveOperatorBossDamagedField(builder, exclusiveOperatorBossDamagedField)
 
 def InteractiveWorldRaidBossGroupExcelAddBossGroupOpenConditionField(builder, bossGroupOpenConditionField):
-    builder.PrependInt32Slot(19, bossGroupOpenConditionField, 0)
+    builder.PrependInt64Slot(19, bossGroupOpenConditionField, 0)
 
 def AddBossGroupOpenConditionField(builder, bossGroupOpenConditionField):
     InteractiveWorldRaidBossGroupExcelAddBossGroupOpenConditionField(builder, bossGroupOpenConditionField)

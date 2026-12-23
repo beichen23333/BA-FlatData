@@ -28,35 +28,35 @@ class MiniGameTankScoreExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankScoreExcel
     def DistanceScoreField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankScoreExcel
     def DestroyScoreField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankScoreExcel
     def MinComboValueField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankScoreExcel
     def ComboStepIntervalField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankScoreExcel
@@ -77,42 +77,42 @@ class MiniGameTankScoreExcel(object):
     def ComboDurationField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankScoreExcel
     def RivalDestroyScoreField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankScoreExcel
     def BossTimeMaxScoreField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(22))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankScoreExcel
     def BossPerSecMinusScoreField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(24))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankScoreExcel
     def BossHitScoreField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(26))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankScoreExcel
     def BossHitMinusScoreField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(28))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def MiniGameTankScoreExcelStart(builder):
@@ -122,31 +122,31 @@ def Start(builder):
     MiniGameTankScoreExcelStart(builder)
 
 def MiniGameTankScoreExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MiniGameTankScoreExcelAddEventContentIdField(builder, eventContentIdField)
 
 def MiniGameTankScoreExcelAddDistanceScoreField(builder, distanceScoreField):
-    builder.PrependInt32Slot(1, distanceScoreField, 0)
+    builder.PrependInt64Slot(1, distanceScoreField, 0)
 
 def AddDistanceScoreField(builder, distanceScoreField):
     MiniGameTankScoreExcelAddDistanceScoreField(builder, distanceScoreField)
 
 def MiniGameTankScoreExcelAddDestroyScoreField(builder, destroyScoreField):
-    builder.PrependInt32Slot(2, destroyScoreField, 0)
+    builder.PrependInt64Slot(2, destroyScoreField, 0)
 
 def AddDestroyScoreField(builder, destroyScoreField):
     MiniGameTankScoreExcelAddDestroyScoreField(builder, destroyScoreField)
 
 def MiniGameTankScoreExcelAddMinComboValueField(builder, minComboValueField):
-    builder.PrependInt32Slot(3, minComboValueField, 0)
+    builder.PrependInt64Slot(3, minComboValueField, 0)
 
 def AddMinComboValueField(builder, minComboValueField):
     MiniGameTankScoreExcelAddMinComboValueField(builder, minComboValueField)
 
 def MiniGameTankScoreExcelAddComboStepIntervalField(builder, comboStepIntervalField):
-    builder.PrependInt32Slot(4, comboStepIntervalField, 0)
+    builder.PrependInt64Slot(4, comboStepIntervalField, 0)
 
 def AddComboStepIntervalField(builder, comboStepIntervalField):
     MiniGameTankScoreExcelAddComboStepIntervalField(builder, comboStepIntervalField)
@@ -164,37 +164,37 @@ def AddMaxComboMultiplierField(builder, maxComboMultiplierField):
     MiniGameTankScoreExcelAddMaxComboMultiplierField(builder, maxComboMultiplierField)
 
 def MiniGameTankScoreExcelAddComboDurationField(builder, comboDurationField):
-    builder.PrependInt32Slot(7, comboDurationField, 0)
+    builder.PrependInt64Slot(7, comboDurationField, 0)
 
 def AddComboDurationField(builder, comboDurationField):
     MiniGameTankScoreExcelAddComboDurationField(builder, comboDurationField)
 
 def MiniGameTankScoreExcelAddRivalDestroyScoreField(builder, rivalDestroyScoreField):
-    builder.PrependInt32Slot(8, rivalDestroyScoreField, 0)
+    builder.PrependInt64Slot(8, rivalDestroyScoreField, 0)
 
 def AddRivalDestroyScoreField(builder, rivalDestroyScoreField):
     MiniGameTankScoreExcelAddRivalDestroyScoreField(builder, rivalDestroyScoreField)
 
 def MiniGameTankScoreExcelAddBossTimeMaxScoreField(builder, bossTimeMaxScoreField):
-    builder.PrependInt32Slot(9, bossTimeMaxScoreField, 0)
+    builder.PrependInt64Slot(9, bossTimeMaxScoreField, 0)
 
 def AddBossTimeMaxScoreField(builder, bossTimeMaxScoreField):
     MiniGameTankScoreExcelAddBossTimeMaxScoreField(builder, bossTimeMaxScoreField)
 
 def MiniGameTankScoreExcelAddBossPerSecMinusScoreField(builder, bossPerSecMinusScoreField):
-    builder.PrependInt32Slot(10, bossPerSecMinusScoreField, 0)
+    builder.PrependInt64Slot(10, bossPerSecMinusScoreField, 0)
 
 def AddBossPerSecMinusScoreField(builder, bossPerSecMinusScoreField):
     MiniGameTankScoreExcelAddBossPerSecMinusScoreField(builder, bossPerSecMinusScoreField)
 
 def MiniGameTankScoreExcelAddBossHitScoreField(builder, bossHitScoreField):
-    builder.PrependInt32Slot(11, bossHitScoreField, 0)
+    builder.PrependInt64Slot(11, bossHitScoreField, 0)
 
 def AddBossHitScoreField(builder, bossHitScoreField):
     MiniGameTankScoreExcelAddBossHitScoreField(builder, bossHitScoreField)
 
 def MiniGameTankScoreExcelAddBossHitMinusScoreField(builder, bossHitMinusScoreField):
-    builder.PrependInt32Slot(12, bossHitMinusScoreField, 0)
+    builder.PrependInt64Slot(12, bossHitMinusScoreField, 0)
 
 def AddBossHitMinusScoreField(builder, bossHitMinusScoreField):
     MiniGameTankScoreExcelAddBossHitMinusScoreField(builder, bossHitMinusScoreField)

@@ -28,7 +28,7 @@ class EventContentStageRewardExcel(object):
     def GroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentStageRewardExcel
@@ -56,7 +56,7 @@ class EventContentStageRewardExcel(object):
     def RewardIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentStageRewardExcel
@@ -80,7 +80,7 @@ def Start(builder):
     EventContentStageRewardExcelStart(builder)
 
 def EventContentStageRewardExcelAddGroupIdField(builder, groupIdField):
-    builder.PrependInt32Slot(0, groupIdField, 0)
+    builder.PrependInt64Slot(0, groupIdField, 0)
 
 def AddGroupIdField(builder, groupIdField):
     EventContentStageRewardExcelAddGroupIdField(builder, groupIdField)
@@ -104,7 +104,7 @@ def AddRewardParcelTypeField(builder, rewardParcelTypeField):
     EventContentStageRewardExcelAddRewardParcelTypeField(builder, rewardParcelTypeField)
 
 def EventContentStageRewardExcelAddRewardIdField(builder, rewardIdField):
-    builder.PrependInt32Slot(4, rewardIdField, 0)
+    builder.PrependInt64Slot(4, rewardIdField, 0)
 
 def AddRewardIdField(builder, rewardIdField):
     EventContentStageRewardExcelAddRewardIdField(builder, rewardIdField)

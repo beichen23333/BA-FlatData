@@ -28,21 +28,21 @@ class MiniGameTankPatternExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankPatternExcel
     def StageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankPatternExcel
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankPatternExcel
@@ -56,21 +56,21 @@ class MiniGameTankPatternExcel(object):
     def BaseWeightField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankPatternExcel
     def MinReqSpeedField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankPatternExcel
     def MaxReqSpeedField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MiniGameTankPatternExcel
@@ -84,7 +84,7 @@ class MiniGameTankPatternExcel(object):
     def SpacingField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def MiniGameTankPatternExcelStart(builder):
@@ -94,19 +94,19 @@ def Start(builder):
     MiniGameTankPatternExcelStart(builder)
 
 def MiniGameTankPatternExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MiniGameTankPatternExcelAddEventContentIdField(builder, eventContentIdField)
 
 def MiniGameTankPatternExcelAddStageIdField(builder, stageIdField):
-    builder.PrependInt32Slot(1, stageIdField, 0)
+    builder.PrependInt64Slot(1, stageIdField, 0)
 
 def AddStageIdField(builder, stageIdField):
     MiniGameTankPatternExcelAddStageIdField(builder, stageIdField)
 
 def MiniGameTankPatternExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(2, uniqueIdField, 0)
+    builder.PrependInt64Slot(2, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     MiniGameTankPatternExcelAddUniqueIdField(builder, uniqueIdField)
@@ -118,19 +118,19 @@ def AddPatternField(builder, patternField):
     MiniGameTankPatternExcelAddPatternField(builder, patternField)
 
 def MiniGameTankPatternExcelAddBaseWeightField(builder, baseWeightField):
-    builder.PrependInt32Slot(4, baseWeightField, 0)
+    builder.PrependInt64Slot(4, baseWeightField, 0)
 
 def AddBaseWeightField(builder, baseWeightField):
     MiniGameTankPatternExcelAddBaseWeightField(builder, baseWeightField)
 
 def MiniGameTankPatternExcelAddMinReqSpeedField(builder, minReqSpeedField):
-    builder.PrependInt32Slot(5, minReqSpeedField, 0)
+    builder.PrependInt64Slot(5, minReqSpeedField, 0)
 
 def AddMinReqSpeedField(builder, minReqSpeedField):
     MiniGameTankPatternExcelAddMinReqSpeedField(builder, minReqSpeedField)
 
 def MiniGameTankPatternExcelAddMaxReqSpeedField(builder, maxReqSpeedField):
-    builder.PrependInt32Slot(6, maxReqSpeedField, 0)
+    builder.PrependInt64Slot(6, maxReqSpeedField, 0)
 
 def AddMaxReqSpeedField(builder, maxReqSpeedField):
     MiniGameTankPatternExcelAddMaxReqSpeedField(builder, maxReqSpeedField)
@@ -142,7 +142,7 @@ def AddMaxConsecutiveField(builder, maxConsecutiveField):
     MiniGameTankPatternExcelAddMaxConsecutiveField(builder, maxConsecutiveField)
 
 def MiniGameTankPatternExcelAddSpacingField(builder, spacingField):
-    builder.PrependInt32Slot(8, spacingField, 0)
+    builder.PrependInt64Slot(8, spacingField, 0)
 
 def AddSpacingField(builder, spacingField):
     MiniGameTankPatternExcelAddSpacingField(builder, spacingField)

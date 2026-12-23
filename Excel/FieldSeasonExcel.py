@@ -28,7 +28,7 @@ class FieldSeasonExcel(object):
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldSeasonExcel
@@ -42,21 +42,21 @@ class FieldSeasonExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldSeasonExcel
     def EntryDateIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldSeasonExcel
     def InstantEntryDateIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldSeasonExcel
@@ -77,14 +77,14 @@ class FieldSeasonExcel(object):
     def LobbyBGMChangeStageIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldSeasonExcel
     def FieldPrefabControlIDField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # FieldSeasonExcel
@@ -122,7 +122,7 @@ def Start(builder):
     FieldSeasonExcelStart(builder)
 
 def FieldSeasonExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(0, uniqueIdField, 0)
+    builder.PrependInt64Slot(0, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     FieldSeasonExcelAddUniqueIdField(builder, uniqueIdField)
@@ -134,19 +134,19 @@ def AddFieldContentTypeField(builder, fieldContentTypeField):
     FieldSeasonExcelAddFieldContentTypeField(builder, fieldContentTypeField)
 
 def FieldSeasonExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(2, eventContentIdField, 0)
+    builder.PrependInt64Slot(2, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     FieldSeasonExcelAddEventContentIdField(builder, eventContentIdField)
 
 def FieldSeasonExcelAddEntryDateIdField(builder, entryDateIdField):
-    builder.PrependInt32Slot(3, entryDateIdField, 0)
+    builder.PrependInt64Slot(3, entryDateIdField, 0)
 
 def AddEntryDateIdField(builder, entryDateIdField):
     FieldSeasonExcelAddEntryDateIdField(builder, entryDateIdField)
 
 def FieldSeasonExcelAddInstantEntryDateIdField(builder, instantEntryDateIdField):
-    builder.PrependInt32Slot(4, instantEntryDateIdField, 0)
+    builder.PrependInt64Slot(4, instantEntryDateIdField, 0)
 
 def AddInstantEntryDateIdField(builder, instantEntryDateIdField):
     FieldSeasonExcelAddInstantEntryDateIdField(builder, instantEntryDateIdField)
@@ -164,13 +164,13 @@ def AddEndDateField(builder, endDateField):
     FieldSeasonExcelAddEndDateField(builder, endDateField)
 
 def FieldSeasonExcelAddLobbyBGMChangeStageIdField(builder, lobbyBGMChangeStageIdField):
-    builder.PrependInt32Slot(7, lobbyBGMChangeStageIdField, 0)
+    builder.PrependInt64Slot(7, lobbyBGMChangeStageIdField, 0)
 
 def AddLobbyBGMChangeStageIdField(builder, lobbyBGMChangeStageIdField):
     FieldSeasonExcelAddLobbyBGMChangeStageIdField(builder, lobbyBGMChangeStageIdField)
 
 def FieldSeasonExcelAddFieldPrefabControlIDField(builder, fieldPrefabControlIDField):
-    builder.PrependInt32Slot(8, fieldPrefabControlIDField, 0)
+    builder.PrependInt64Slot(8, fieldPrefabControlIDField, 0)
 
 def AddFieldPrefabControlIDField(builder, fieldPrefabControlIDField):
     FieldSeasonExcelAddFieldPrefabControlIDField(builder, fieldPrefabControlIDField)

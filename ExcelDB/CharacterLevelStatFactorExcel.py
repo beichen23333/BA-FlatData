@@ -28,35 +28,35 @@ class CharacterLevelStatFactorExcel(object):
     def LevelField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterLevelStatFactorExcel
     def CriticalFactorField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterLevelStatFactorExcel
     def StabilityFactorField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(8))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterLevelStatFactorExcel
     def DefenceFactorField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(10))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # CharacterLevelStatFactorExcel
     def AccuracyFactorField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
 def CharacterLevelStatFactorExcelStart(builder):
@@ -66,31 +66,31 @@ def Start(builder):
     CharacterLevelStatFactorExcelStart(builder)
 
 def CharacterLevelStatFactorExcelAddLevelField(builder, levelField):
-    builder.PrependInt32Slot(0, levelField, 0)
+    builder.PrependInt64Slot(0, levelField, 0)
 
 def AddLevelField(builder, levelField):
     CharacterLevelStatFactorExcelAddLevelField(builder, levelField)
 
 def CharacterLevelStatFactorExcelAddCriticalFactorField(builder, criticalFactorField):
-    builder.PrependInt32Slot(1, criticalFactorField, 0)
+    builder.PrependInt64Slot(1, criticalFactorField, 0)
 
 def AddCriticalFactorField(builder, criticalFactorField):
     CharacterLevelStatFactorExcelAddCriticalFactorField(builder, criticalFactorField)
 
 def CharacterLevelStatFactorExcelAddStabilityFactorField(builder, stabilityFactorField):
-    builder.PrependInt32Slot(2, stabilityFactorField, 0)
+    builder.PrependInt64Slot(2, stabilityFactorField, 0)
 
 def AddStabilityFactorField(builder, stabilityFactorField):
     CharacterLevelStatFactorExcelAddStabilityFactorField(builder, stabilityFactorField)
 
 def CharacterLevelStatFactorExcelAddDefenceFactorField(builder, defenceFactorField):
-    builder.PrependInt32Slot(3, defenceFactorField, 0)
+    builder.PrependInt64Slot(3, defenceFactorField, 0)
 
 def AddDefenceFactorField(builder, defenceFactorField):
     CharacterLevelStatFactorExcelAddDefenceFactorField(builder, defenceFactorField)
 
 def CharacterLevelStatFactorExcelAddAccuracyFactorField(builder, accuracyFactorField):
-    builder.PrependInt32Slot(4, accuracyFactorField, 0)
+    builder.PrependInt64Slot(4, accuracyFactorField, 0)
 
 def AddAccuracyFactorField(builder, accuracyFactorField):
     CharacterLevelStatFactorExcelAddAccuracyFactorField(builder, accuracyFactorField)

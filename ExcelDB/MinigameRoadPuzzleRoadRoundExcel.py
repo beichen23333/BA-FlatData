@@ -28,14 +28,14 @@ class MinigameRoadPuzzleRoadRoundExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameRoadPuzzleRoadRoundExcel
     def UniqueIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameRoadPuzzleRoadRoundExcel
@@ -56,28 +56,28 @@ class MinigameRoadPuzzleRoadRoundExcel(object):
     def EnterScenarioGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameRoadPuzzleRoadRoundExcel
     def EndScenarioGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameRoadPuzzleRoadRoundExcel
     def MapGroupIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameRoadPuzzleRoadRoundExcel
     def RoundRewardField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(18))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # MinigameRoadPuzzleRoadRoundExcel
@@ -85,14 +85,14 @@ class MinigameRoadPuzzleRoadRoundExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # MinigameRoadPuzzleRoadRoundExcel
     def AdditionalRewardIDFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(20))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # MinigameRoadPuzzleRoadRoundExcel
@@ -141,13 +141,13 @@ def Start(builder):
     MinigameRoadPuzzleRoadRoundExcelStart(builder)
 
 def MinigameRoadPuzzleRoadRoundExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     MinigameRoadPuzzleRoadRoundExcelAddEventContentIdField(builder, eventContentIdField)
 
 def MinigameRoadPuzzleRoadRoundExcelAddUniqueIdField(builder, uniqueIdField):
-    builder.PrependInt32Slot(1, uniqueIdField, 0)
+    builder.PrependInt64Slot(1, uniqueIdField, 0)
 
 def AddUniqueIdField(builder, uniqueIdField):
     MinigameRoadPuzzleRoadRoundExcelAddUniqueIdField(builder, uniqueIdField)
@@ -165,25 +165,25 @@ def AddIsLoopField(builder, isLoopField):
     MinigameRoadPuzzleRoadRoundExcelAddIsLoopField(builder, isLoopField)
 
 def MinigameRoadPuzzleRoadRoundExcelAddEnterScenarioGroupIdField(builder, enterScenarioGroupIdField):
-    builder.PrependInt32Slot(4, enterScenarioGroupIdField, 0)
+    builder.PrependInt64Slot(4, enterScenarioGroupIdField, 0)
 
 def AddEnterScenarioGroupIdField(builder, enterScenarioGroupIdField):
     MinigameRoadPuzzleRoadRoundExcelAddEnterScenarioGroupIdField(builder, enterScenarioGroupIdField)
 
 def MinigameRoadPuzzleRoadRoundExcelAddEndScenarioGroupIdField(builder, endScenarioGroupIdField):
-    builder.PrependInt32Slot(5, endScenarioGroupIdField, 0)
+    builder.PrependInt64Slot(5, endScenarioGroupIdField, 0)
 
 def AddEndScenarioGroupIdField(builder, endScenarioGroupIdField):
     MinigameRoadPuzzleRoadRoundExcelAddEndScenarioGroupIdField(builder, endScenarioGroupIdField)
 
 def MinigameRoadPuzzleRoadRoundExcelAddMapGroupIdField(builder, mapGroupIdField):
-    builder.PrependInt32Slot(6, mapGroupIdField, 0)
+    builder.PrependInt64Slot(6, mapGroupIdField, 0)
 
 def AddMapGroupIdField(builder, mapGroupIdField):
     MinigameRoadPuzzleRoadRoundExcelAddMapGroupIdField(builder, mapGroupIdField)
 
 def MinigameRoadPuzzleRoadRoundExcelAddRoundRewardField(builder, roundRewardField):
-    builder.PrependInt32Slot(7, roundRewardField, 0)
+    builder.PrependInt64Slot(7, roundRewardField, 0)
 
 def AddRoundRewardField(builder, roundRewardField):
     MinigameRoadPuzzleRoadRoundExcelAddRoundRewardField(builder, roundRewardField)
@@ -195,7 +195,7 @@ def AddAdditionalRewardIDField(builder, additionalRewardIDField):
     MinigameRoadPuzzleRoadRoundExcelAddAdditionalRewardIDField(builder, additionalRewardIDField)
 
 def MinigameRoadPuzzleRoadRoundExcelStartAdditionalRewardIDFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartAdditionalRewardIDFieldVector(builder, numElems: int) -> int:
     return MinigameRoadPuzzleRoadRoundExcelStartAdditionalRewardIDFieldVector(builder, numElems)

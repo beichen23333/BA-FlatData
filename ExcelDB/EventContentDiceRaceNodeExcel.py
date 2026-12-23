@@ -28,14 +28,14 @@ class EventContentDiceRaceNodeExcel(object):
     def EventContentIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(4))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentDiceRaceNodeExcel
     def NodeIdField(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(6))
         if o != 0:
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, o + self._tab.Pos)
         return 0
 
     # EventContentDiceRaceNodeExcel
@@ -84,14 +84,14 @@ class EventContentDiceRaceNodeExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EventContentDiceRaceNodeExcel
     def RewardParcelIdFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(14))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EventContentDiceRaceNodeExcel
@@ -111,14 +111,14 @@ class EventContentDiceRaceNodeExcel(object):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
             a = self._tab.Vector(o)
-            return self._tab.Get(flatbuffers.number_types.Int32Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 4))
+            return self._tab.Get(flatbuffers.number_types.Int64Flags, a + flatbuffers.number_types.UOffsetTFlags.py_type(j * 8))
         return 0
 
     # EventContentDiceRaceNodeExcel
     def RewardAmountFieldAsNumpy(self):
         o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
         if o != 0:
-            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int32Flags, o)
+            return self._tab.GetVectorAsNumpy(flatbuffers.number_types.Int64Flags, o)
         return 0
 
     # EventContentDiceRaceNodeExcel
@@ -140,13 +140,13 @@ def Start(builder):
     EventContentDiceRaceNodeExcelStart(builder)
 
 def EventContentDiceRaceNodeExcelAddEventContentIdField(builder, eventContentIdField):
-    builder.PrependInt32Slot(0, eventContentIdField, 0)
+    builder.PrependInt64Slot(0, eventContentIdField, 0)
 
 def AddEventContentIdField(builder, eventContentIdField):
     EventContentDiceRaceNodeExcelAddEventContentIdField(builder, eventContentIdField)
 
 def EventContentDiceRaceNodeExcelAddNodeIdField(builder, nodeIdField):
-    builder.PrependInt32Slot(1, nodeIdField, 0)
+    builder.PrependInt64Slot(1, nodeIdField, 0)
 
 def AddNodeIdField(builder, nodeIdField):
     EventContentDiceRaceNodeExcelAddNodeIdField(builder, nodeIdField)
@@ -182,7 +182,7 @@ def AddRewardParcelIdField(builder, rewardParcelIdField):
     EventContentDiceRaceNodeExcelAddRewardParcelIdField(builder, rewardParcelIdField)
 
 def EventContentDiceRaceNodeExcelStartRewardParcelIdFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardParcelIdFieldVector(builder, numElems: int) -> int:
     return EventContentDiceRaceNodeExcelStartRewardParcelIdFieldVector(builder, numElems)
@@ -194,7 +194,7 @@ def AddRewardAmountField(builder, rewardAmountField):
     EventContentDiceRaceNodeExcelAddRewardAmountField(builder, rewardAmountField)
 
 def EventContentDiceRaceNodeExcelStartRewardAmountFieldVector(builder, numElems):
-    return builder.StartVector(4, numElems, 4)
+    return builder.StartVector(8, numElems, 8)
 
 def StartRewardAmountFieldVector(builder, numElems: int) -> int:
     return EventContentDiceRaceNodeExcelStartRewardAmountFieldVector(builder, numElems)
